@@ -1217,6 +1217,14 @@
       "unit": "seconds"
     },
     {
+      "constant": "MIN_OPEN_WATER",
+      "featureId": "lothlorien:swan",
+      "file": "lothlorien_bp/scripts/swan_rules.js",
+      "id": "lothlorien:rule/swan-open-water",
+      "label": "Swan Open Water",
+      "unit": "units"
+    },
+    {
       "constant": "EFFECTS",
       "featureId": "lothlorien:athelas_salve",
       "file": "lothlorien_bp/scripts/athelas.js",

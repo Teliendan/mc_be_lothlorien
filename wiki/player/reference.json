@@ -371,7 +371,7 @@
       "sections": [
         {
           "title": "Encounter",
-          "text": "Look on Lothlórien waters and nearby rivers. Swans float at the surface and walk on land. Each player's own Harmony decides how far swans keep from that player; alarms and negative Harmony take precedence over a food lure."
+          "text": "Look on lakes, rivers and large ponds in and near Lothlórien. Wild swans appear only on open water of at least {{lothlorien:rule/swan-open-water}} surface blocks, about 4 × 4, so the small water basins in elven villages have none. Swans float at the surface and walk on land. Each player's own Harmony decides how far swans keep from that player; alarms and negative Harmony take precedence over a food lure."
         }
       ],
       "spoilers": [],
