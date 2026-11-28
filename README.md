@@ -2,7 +2,7 @@
 
 ![Lothlórien promo banner](docs/media/promo_banner_1280.png)
 
-Towering Mallorn woodland, wildlife, elven villages and a forest that remembers how you treat it. Lothlórien is a rare, peaceful biome: golden Mallorn trees reach into the sky, elves live in their crowns, and a skin pack with six elf skins comes with it.
+Towering Mallorn woodland, wildlife, elven villages and a forest that remembers how you treat it. Lothlórien is a peaceful biome: golden Mallorn trees reach into the sky, elves live in their crowns, and a skin pack with six elf skins comes with it.
 
 > **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_lothlorien/releases).
 
@@ -31,6 +31,8 @@ Towering Mallorn woodland, wildlife, elven villages and a forest that remembers 
 3. Create a world and turn on the Lothlórien **behavior pack** (its resource pack comes with it).
 
 The biome and its buildings appear only in **newly generated chunks**. Start a new world, or explore areas you have not visited yet. Back up an existing world before you add the pack to it.
+
+**Finding the forest.** Lothlórien grows in place of some oak, birch and flower forests. It is one biome among the others: sometimes you start right inside it, and from a desert, ocean or snowy plains it can be a longer trip. Most of your world stays ordinary Minecraft. Not every stretch of the forest has an elven village, so give yourself time to explore: a village shows from afar as a cluster of very tall trees, and at night its lanterns give it away. With cheats on, `/locate biome lothlorien:lothlorien` and `/locate structure lothlorien:elven_village` point the way; cheats turn off achievements for that world.
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
