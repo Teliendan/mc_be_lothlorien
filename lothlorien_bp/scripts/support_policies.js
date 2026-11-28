@@ -16,6 +16,10 @@ export const SUPPORT_POLICIES = {
       "minecraft:muddy_mangrove_roots"
     ]
   },
+  "lothlorien:chrysalis": {
+    "mount": "face",
+    "allowed": null
+  },
   "lothlorien:deer_antler": {
     "mount": "face",
     "allowed": null

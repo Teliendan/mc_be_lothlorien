@@ -8,7 +8,7 @@ parity still need side-by-side in-game checks.
 
 | Policy | Complete block inventory (prefix `lothlorien:`) | Counterpart / reason |
 | --- | --- | --- |
-| Pop, no waterlogging | `athelas`, `elanor`, `golden_fern`, `nectar_bloom`, `niphredil` | Land flowers/herbs/fern; owner decision |
+| Pop, no waterlogging | `athelas`, `chrysalis`, `elanor`, `golden_fern`, `nectar_bloom`, `niphredil` | Land flowers/herbs/fern; owner decision |
 | Pop, no waterlogging | `western_corn`, `mallorn_acorn`, `great_mallorn_nut` | Land crop and saplings |
 | Pop, no waterlogging | `mallorn_blossom`, `mallorn_leaf_carpet` | Petals/leaf litter; native loot counts every segment |
 | Waterlog, survive | `mallorn_slab`, `mallorn_heartwood_slab`, `mallorn_stairs`, `mallorn_heartwood_stairs` | Single slabs/stairs; current native concrete sample recipe |

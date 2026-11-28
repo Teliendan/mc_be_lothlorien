@@ -721,3 +721,7 @@ lothlorien.message.deer.startled=§7The white deer is still startled. Give it a 
 lothlorien.message.deer.fed=§7The white deer eats the acorn and its wounds ease.
 ## Context: Feeding a white deer an acorn outside the Lothlórien biome: it eats it like ordinary food but only guides inside the forest.
 lothlorien.message.deer.outside=§7The white deer eats the acorn. Beyond Lothlórien it leads no one.
+## Context: A small twig with a butterfly chrysalis hanging from it; placed on a block, it hatches into a butterfly.
+tile.lothlorien:chrysalis.name=Chrysalis
+## Context: A small twig with a butterfly chrysalis hanging from it; placed on a block, it hatches into a butterfly.
+item.lothlorien:chrysalis=Chrysalis

@@ -112,6 +112,18 @@
     "lothlorien:grass_overlay": {
       "textures": "textures/blocks/grass_top"
     },
+    "lothlorien:chrysalis_0": {
+      "textures": "textures/blocks/chrysalis_0"
+    },
+    "lothlorien:chrysalis_1": {
+      "textures": "textures/blocks/chrysalis_1"
+    },
+    "lothlorien:chrysalis_2": {
+      "textures": "textures/blocks/chrysalis_2"
+    },
+    "lothlorien:chrysalis_3": {
+      "textures": "textures/blocks/chrysalis_3"
+    },
     "lothlorien:nectar_bloom_0": {
       "textures": "textures/blocks/nectar_bloom_0"
     },

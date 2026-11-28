@@ -565,6 +565,10 @@
         }
       }
     },
+    "lothlorien:chrysalis": {
+      "profile": "flower",
+      "harvest": "Instant, any tool or hand; native default self-drop at every stage, paused or not (owner 2026-11-28: players move it)."
+    },
     "lothlorien:nectar_bloom": {
       "profile": "flower",
       "harvest": "Owner exception 2026-10-11: shears or Silk Touch collect exactly one bloom at every nectar stage; hand/other unenchanted tools do not. Exclusive native pools with explosion_decay; nectar filling/bottle interaction and material settings unchanged."

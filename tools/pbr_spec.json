@@ -128,6 +128,18 @@
     "blocks/athelas": {
       "like": "blocks/fern"
     },
+    "blocks/chrysalis_0": {
+      "like": "blocks/cocoa_stage_0"
+    },
+    "blocks/chrysalis_1": {
+      "like": "blocks/cocoa_stage_0"
+    },
+    "blocks/chrysalis_2": {
+      "like": "blocks/cocoa_stage_0"
+    },
+    "blocks/chrysalis_3": {
+      "like": "blocks/cocoa_stage_0"
+    },
     "blocks/deer_antler": {
       "like": "blocks/bone_block_side"
     },
@@ -897,6 +909,9 @@
           "like": "items/experience_bottle"
         }
       ]
+    },
+    "items/chrysalis": {
+      "like": "blocks/cocoa_stage_0"
     },
     "items/deer_antler": {
       "like": "items/bone"

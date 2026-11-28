@@ -7,6 +7,7 @@ import "./grass_overlay.js";
 import "./bonemeal.js";
 import "./crop.js";
 import "./nectar.js";
+import "./chrysalis.js";
 import "./fireflies.js";
 import "./animal_food.js";
 import "./dew.js";

@@ -17,6 +17,7 @@ restriction needs an explicitly approved rule. Every item entry ends with `set_c
 | Ordinary leaves, any other tool, hand, command decay | cannot collect the block | independent 2% (1-2 sticks), 2% (1 Mallorn acorn); both can drop together | Fortune table below | 2026-10-10 (acorn rarity, Fortune) | `leaf_harvest.mjs` |
 | Golden Mallorn leaves | any tool, unconditional self-drop, no decay | itself; sticks at the ordinary rate except with shears or Silk Touch; no acorns | same stick pools and gates | 2026-11-02 (sticks) | `leaf_harvest.mjs` |
 | Nectar bloom (all 4 stages) | shears or Silk Touch | itself (two exclusive self-item pools: shears; Silk Touch and not shears) | none | 2026-10-11 (supersedes the any-tool change) | `ordinary_harvest.mjs` |
+| Chrysalis (all stages, paused or not) | hand, any tool; instant mining (0) | itself (native default self-drop, no loot file; also support loss, piston, water, explosion) | none | 2026-11-28 (players move it) | `chrysalis.mjs` |
 | Star canopy | any tool or hand; the pickaxe is the efficient tool (`minecraft:is_pickaxe_item_destructible`, mining 3.5, blast resistance 6, the deepslate-tile counterpart) | one tile, unconditional self-item | none | 2026-10-10 | `star_canopy_harvest.mjs` |
 | Golden fern | hand, shears, any tool; instant mining (0) | exactly one golden fern; no wheat seeds | no Fortune bonus | 2026-10-13 | `golden_fern_harvest.mjs` |
 | Western corn, young (growth 0-6) | any | 0 grain, exactly 1 seed | none | 2026-10-10 (wheat counterpart) | `western_corn_harvest.mjs` |

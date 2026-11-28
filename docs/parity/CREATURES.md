@@ -45,7 +45,7 @@ selected slot's item type, native JSON before script).
   remove a natural swan; eggs, summons and born cygnets exempt). Adult feather shedding, wheat/corn breeding, fall
   `damage_sensor` (= chicken). Breeders do not heal.
 - Squirrels: acorn from a Friend inside Lothlorien starts an errand (10-14 blocks away, dig 3-5 s, return, gift from
-  `loot_tables/gifts/squirrel.json`, 4 weighted entries; every rolled stack is spawned). Cooldown in the
+  `loot_tables/gifts/squirrel.json`, 5 weighted entries since 2026-11-28: Chrysalis, Nectar Bloom, Mallorn blossom, athelas, corn seeds, no leaf litter; every rolled stack is spawned). Cooldown in the
   `gift_ready_at` dynamic property. Not a Friend: refusal messages; outside Lothlorien and leashed squirrels are fed
   (domesticated = persistent; `squirrel.outside` says it runs no errands there). Inside, feeding does not domesticate (owner 2026-10-20). R8 (2026-11-22): a hurt Friend's acorn starts the errand and heals it; a hurt squirrel on cooldown eats, heals and says `squirrel.fed`; busy, alarmed and every errand ending answer (`squirrel.busy`, `squirrel.startled`, `squirrel.stop_leashed`, `squirrel.abort`); leaving the forest mid-errand does not end it (the errand re-checks band, dimension, lead, alarm and life, not the biome). Powder-snow walking,
   `leashable_to`, no freezing immunity.
@@ -74,6 +74,7 @@ selected slot's item type, native JSON before script).
 ## Songbird, butterfly, firefly
 - Owner 2026-10-20: songbirds fly independently (`follow_mob` removed, no flock substitute). `leashable_to` on
   songbird and butterfly; `emit_flap` on butterfly and firefly; native grain/flower healing and persistence.
+- Butterfly hatched from a Chrysalis (2026-11-28, 1.26.65, not yet in game): persistent, `minecraft:home` radius 12 with `random_hover` (bee / baby happy ghast pair); a lead release moves the home, a flower lure does not (it returns when the lure ends). Wild butterflies change only by the `pick_wing` refactor.
 - Intentional omissions: no parrot pet/shoulder/cookie rules, no bee hive/pollination/poison, no butterfly bottle.
 - Firefly bottle: the script owns catch/release (before event, next tick). A bottled firefly keeps its name and
   injured health in localized RawMessage lore (stackable items cannot hold dynamic properties in API 2.8); a healthy

@@ -10,8 +10,8 @@ See [Bringing wildlife home](BRINGING_HOME.md) for current policy and acceptance
 
 Archetype: small shy ground animal with a gift errand. Analogue: rabbit/chicken for the body, the white deer for the errand
 (guide beacon, `follow_target_leader`). Built 2026-10-02, **tried in game by the owner the same day: works very well** (spawn, wariness, Friend errand and gifts); sounds are placeholders. Owner brief: brown (no gold or silver); give it a nut and, **as a Friend of Lothlorien
-only**, it runs off and brings back a small gift; the gifts make leaf litter and ground petals renewable, and sometimes
-athelas or corn seeds.
+only**, it runs off and brings back a small gift; the gifts make ground petals renewable and bring Nectar Blooms, Chrysalises, athelas or corn seeds
+(owner 2026-11-28: leaf litter is no longer a gift; a squirrel gift is the only source of a Chrysalis).
 Files: BP `entities/squirrel.json`, `spawn_rules/squirrel.json`, `loot_tables/gifts/squirrel.json`, `scripts/squirrel.js` +
 `squirrel_rules.js`, the alarm in `scripts/deer.js`, flight in `entities/squirrel.json` (`state_wild`). RP `entity/squirrel.entity.json`, `models/entity/squirrel.geo.json`,
 `animations/squirrel.animation.json`, `render_controllers/squirrel.render_controllers.json`,
@@ -30,7 +30,7 @@ Files: BP `entities/squirrel.json`, `spawn_rules/squirrel.json`, `loot_tables/gi
 | The errand | Friend only. The acorn is eaten when the errand starts. `state_guiding` follows a moved guide_beacon: away 10-14 blocks (20s at most), dig 3-5s, return. Within 2.5 blocks horizontally (and 2 vertically) of the player, every stack rolled from the table is spawned at its feet, then cooldown, optional hearts and chat. No terrain clearing or teleport |
 | Endings | player 40+ horizontal blocks away, 2 min, lost Friend/dead/invalid/Spectator player, dead/invalid squirrel, original-dimension departure, lead or alarm end it without a gift; acorn is gone. Every ending tells the player why (`abort`, `alarmed`, `stop_leashed`); only a gone player or a dead squirrel is silent. A tick that throws ends the errand at once with `abort`. Running past the forest edge is **not** an ending (R8: the errand finishes wherever it runs). An errand that cannot finish (for example the player stands on an unreachable platform) ends at the 2 min cap with the abort message. Optional deed errors do not interrupt accepted errands |
 | Cooldown | 10 minutes of world time after known delivery (`lothlorien:gift_ready_at`). Set when the gift is spawned |
-| Gift table | `loot_tables/gifts/squirrel.json`, one roll; unchanged four entries: leaf litter 28 x2-4, Mallorn blossom 28 x2-4, Western Corn seeds 14 x1-3, athelas 8 x1-2. Earlier extra flowers/acorn list was stale; none restored. Balance source is the loot table |
+| Gift table | `loot_tables/gifts/squirrel.json`, one roll, five entries (owner 2026-11-28, weights sum to 100): Chrysalis 25 x1, Nectar Bloom 20 x1, Mallorn blossom 30 x2-4, athelas 15 x1-2, Western Corn seeds 10 x1-3. Leaf litter was removed. Earlier extra flowers/acorn list was stale; none restored. Balance source is the loot table |
 | Drops | none (XP 1-2 on player kill) |
 | Animations | procedural Molang: `idle` (tail and head sway), `walk` (diagonal legs, body bob, tail), vanilla `look_at_target` |
 | Sounds | **placeholder**: vanilla rabbit sounds at pitch 1.5-1.9, a faint chicken step |
@@ -53,5 +53,5 @@ Files: BP `entities/squirrel.json`, `spawn_rules/squirrel.json`, `loot_tables/gi
 Owner tried squirrel and deer in game 2026-10-02 ("very good"); the swan floats with an occasional dip, left as is.
 
 - **Shared wariness:** same table and groups as the deer ("Implementation" in `deer.md`; `WARY_TYPES` in `deer_rules.js`). Animals saved by a build before LM-01 carry no flight group and stay fearless until the first alarm (owner 2026-11-11: no migration).
-- **Squirrel errand** reuses the white deer machinery: `squirrel.js` drives `follow_target_leader` with a moved `guide_beacon`; `white_deer.js` exports `stand` (the beacon is `minecraft:transient`; no sweep, so no registry); acceptance consumes the stack synchronously and the four-entry gift table is rolled with `LootTableManager`. Gifts need **Friend** (owner rule 2026-10-02, for squirrel and white deer); luring and taming stay open to
+- **Squirrel errand** reuses the white deer machinery: `squirrel.js` drives `follow_target_leader` with a moved `guide_beacon`; `white_deer.js` exports `stand` (the beacon is `minecraft:transient`; no sweep, so no registry); acceptance consumes the stack synchronously and the five-entry gift table is rolled with `LootTableManager`. Gifts need **Friend** (owner rule 2026-10-02, for squirrel and white deer); luring and taming stay open to
   calm players. Outside or leashed squirrel feeding adds `kept`; inside wild healing and errands do not (owner 2026-10-20). Decisions and limits: parity doc.

@@ -33,7 +33,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "0bddd3d1b9c35b94ddaef83cfdb29e422e36f95378f3e43c4245976fbda2cace"
+        "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
@@ -56,7 +56,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "540066b570533e559c8c6e3bb5b71642adbe063b2dbd110a12529ad5a9040eb0"
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_blossom.json",
@@ -75,7 +75,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "540066b570533e559c8c6e3bb5b71642adbe063b2dbd110a12529ad5a9040eb0"
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_leaf_carpet.json",
@@ -113,7 +113,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_fence_gate.json",
@@ -128,7 +128,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_fence_gate.json",
@@ -211,7 +211,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -230,7 +230,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -249,7 +249,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -268,7 +268,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -287,7 +287,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/scripts/nectar.js",
@@ -306,7 +306,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/scripts/dew.js",
@@ -325,7 +325,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/scripts/fireflies.js",
@@ -344,7 +344,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "a3bd78e527d241b9ee9056dcc27872634c96320454570966626c765a7dc2c5ff"
+        "sha256": "536289b9f83a759573d6193494812bc4dfb9f8e32e71d7f6d3184bf40fe289d0"
       },
       {
         "path": "lothlorien_bp/scripts/bonemeal.js",

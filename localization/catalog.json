@@ -20583,6 +20583,114 @@
               "status": "ai-draft"
             }
           }
+        },
+        "tile.lothlorien:chrysalis.name": {
+          "source": "Chrysalis",
+          "context": {
+            "meaning": "A small twig with a butterfly chrysalis hanging from it; placed on a block, it hatches into a butterfly.",
+            "location": "lothlorien_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Motýlí kukla",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Crisálida",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Crisálida",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Crisálida",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Crisálida",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Schmetterlingspuppe",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Chrysalide",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Poczwarka",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "item.lothlorien:chrysalis": {
+          "source": "Chrysalis",
+          "context": {
+            "meaning": "A small twig with a butterfly chrysalis hanging from it; placed on a block, it hatches into a butterfly.",
+            "location": "lothlorien_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Motýlí kukla",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Crisálida",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Crisálida",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Crisálida",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Crisálida",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Schmetterlingspuppe",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Chrysalide",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Poczwarka",
+              "based_on": "30544450beba175f55347abd8a20c43360908781c833d21f8fc7413e1ca6c4a4",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     },

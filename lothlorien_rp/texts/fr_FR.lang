@@ -360,3 +360,5 @@ lothlorien.message.squirrel.outside=§7L’écureuil grignote le gland. En dehor
 lothlorien.message.deer.startled=§7Le cerf blanc est encore effrayé. Laissez-lui un instant.
 lothlorien.message.deer.fed=§7Le cerf blanc mange le gland et ses blessures s’apaisent.
 lothlorien.message.deer.outside=§7Le cerf blanc mange le gland. En dehors de Lothlórien, il ne guide personne.
+tile.lothlorien:chrysalis.name=Chrysalide
+item.lothlorien:chrysalis=Chrysalide

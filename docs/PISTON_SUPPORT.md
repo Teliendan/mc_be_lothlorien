@@ -5,7 +5,7 @@ Implementation commit: `Implement piston support survival and retire diagnostic 
 Verified probe source and engine results are archived in commit `852dc3b`;
 the temporary blocks, commands, translations and experiment notes are retired.
 
-All 23 supported production definitions use native `popped`: antlers, four lamps,
+All 24 supported production definitions use native `popped` (the chrysalis joined 2026-11-28 as a mounted block on `lothlorien:motion_support`, face-bound like the antler; 14 definitions now carry it): antlers, chrysalis, four lamps,
 both wood sets' buttons/plates/doors, six soil plants/sprouts, Western corn,
 both segmented covers, nectar blooms and both rope definitions. A stationary
 attachment also breaks when its original support departs, even if valid support

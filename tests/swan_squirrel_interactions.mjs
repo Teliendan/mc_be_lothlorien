@@ -26,12 +26,12 @@ async function squirrel() {
   return h;
 }
 
-await test("owner keeps exact four-entry gift table and native hazard/lead policies", async () => {
+await test("owner keeps exact five-entry gift table (2026-11-28) and native hazard/lead policies", async () => {
   const json = name => JSON.parse(readFileSync(new URL(`../lothlorien_bp/${name}`, import.meta.url)));
   const entries = json("loot_tables/gifts/squirrel.json").pools[0]; assert.equal(entries.rolls, 1);
   assert.deepEqual(entries.entries.map(e => [e.name, e.weight, e.functions[0].count]), [
-    ["lothlorien:mallorn_leaf_carpet", 28, { min: 2, max: 4 }], ["lothlorien:mallorn_blossom", 28, { min: 2, max: 4 }],
-    ["lothlorien:western_corn_seeds", 14, { min: 1, max: 3 }], ["lothlorien:athelas", 8, { min: 1, max: 2 }],
+    ["lothlorien:chrysalis", 25, 1], ["lothlorien:nectar_bloom", 20, 1], ["lothlorien:mallorn_blossom", 30, { min: 2, max: 4 }],
+    ["lothlorien:athelas", 15, { min: 1, max: 2 }], ["lothlorien:western_corn_seeds", 10, { min: 1, max: 3 }],
   ]);
   const q = json("entities/squirrel.json")["minecraft:entity"].components;
   assert.deepEqual(q["minecraft:can_stand_on_powder_snow"], {}); assert.deepEqual(q["minecraft:leashable_to"], {});

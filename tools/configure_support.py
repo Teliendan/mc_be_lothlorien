@@ -15,7 +15,7 @@ _stairs_spec = importlib.util.spec_from_file_location("stairs_water", STAIRS_SOU
 _stairs = importlib.util.module_from_spec(_stairs_spec)
 _stairs_spec.loader.exec_module(_stairs)
 MOUNTED = {"deer_antler", "elven_lantern", "elven_lantern_heartwood", "firefly_jar", "elven_chandelier",
-           "mallorn_button", "mallorn_heartwood_button"}
+           "mallorn_button", "mallorn_heartwood_button", "chrysalis"}
 EXTRA = {"mallorn_door", "mallorn_heartwood_door", "elven_rope", "elven_rope_hanging"}
 COVERS = {"mallorn_leaf_carpet", "mallorn_blossom"}
 # Owner decision 2026-11-04: "stair trick" (`support.shape` stair on a block without stair
@@ -28,9 +28,9 @@ NO_SUPPORT = {"athelas", "elanor", "niphredil", "golden_fern", "mallorn_acorn", 
               "firefly_jar", "phial_light", "mallorn_button", "mallorn_heartwood_button",
               "mallorn_pressure_plate", "mallorn_heartwood_pressure_plate", "mallorn_door",
               "mallorn_heartwood_door", "mallorn_fence_gate", "mallorn_heartwood_fence_gate",
-              "nectar_bloom"} | COVERS | ROPES
+              "nectar_bloom", "chrysalis"} | COVERS | ROPES
 SNOWLOGGABLE = {"athelas", "elanor", "golden_fern", "niphredil"}
-WATER_POP = {"athelas", "elanor", "golden_fern", "nectar_bloom", "niphredil",
+WATER_POP = {"athelas", "elanor", "golden_fern", "nectar_bloom", "niphredil", "chrysalis",
              "western_corn", "mallorn_acorn", "great_mallorn_nut"} | COVERS
 WATER_SOLID = {"mallorn_log", "mallorn_wood", "mallorn_stripped_log", "mallorn_stripped_wood",
                "mallorn_planks", "mallorn_heartwood_planks", "mallorn_double_slab",

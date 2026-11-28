@@ -73,6 +73,9 @@
     "antlers": [
       "antlers.mjs"
     ],
+    "chrysalis": [
+      "chrysalis.mjs"
+    ],
     "white-deer": [
       "white_deer.mjs"
     ],

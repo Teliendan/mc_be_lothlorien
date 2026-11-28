@@ -16,7 +16,7 @@ Towering Mallorn woodland, wildlife, elven villages and a forest that remembers 
 - **Elves:** villagers with professions and trades, and the Loremaster, a teacher who sets lessons and requests.
 - **Elven Wardens:** archers who watch over the forest and its people.
 - **Harmony and Renown:** Harmony measures how peacefully you behave in the forest; Renown is earned with the elves and unlocks trades and gifts.
-- **Wildlife:** deer, the rare white deer, swans, songbirds, ground squirrels, butterflies, fireflies and the unicorn. Some give venison, swan meat or antlers; fireflies can be caught in bottles.
+- **Wildlife:** deer, the rare white deer, swans, songbirds, ground squirrels, butterflies, fireflies and the unicorn. Some give venison, swan meat or antlers; fireflies can be caught in bottles, and a squirrel's gift can be a chrysalis that hatches into a butterfly.
 - **Woodland places:** root shrines, flower gardens and leaf memorials found in the wild.
 - **Sindarin voice:** elves and wardens speak short Sindarin phrases.
 - **Soundscape:** harp music in elven villages, and sounds at shrines and memorials.

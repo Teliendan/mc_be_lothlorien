@@ -360,3 +360,5 @@ lothlorien.message.squirrel.outside=§7La ardilla mordisquea la bellota. Fuera d
 lothlorien.message.deer.startled=§7El ciervo blanco aún está asustado. Dale un momento.
 lothlorien.message.deer.fed=§7El ciervo blanco se come la bellota y sus heridas mejoran.
 lothlorien.message.deer.outside=§7El ciervo blanco se come la bellota. Fuera de Lothlórien no guía a nadie.
+tile.lothlorien:chrysalis.name=Crisálida
+item.lothlorien:chrysalis=Crisálida

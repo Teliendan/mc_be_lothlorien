@@ -110,6 +110,15 @@ Creature groups: [CREATURES.md](CREATURES.md).
   cleanup), and pushes spiders/cave spiders within 8 blocks away from the nearest holder (5-tick pass, 24 per holder,
   type order alternates). Spectators and dead holders are skipped.
 
+## Chrysalis
+Final design 2026-11-28, Bedrock 1.26.65 (documented and offline-tested, not yet seen in game). Generator `tools/make_chrysalis.py`, script `chrysalis.js` + `chrysalis_rules.js`, tests `tests/chrysalis.mjs`.
+- Block + item `lothlorien:chrysalis`; placeable on top of, on the four wall sides of and under any block that is not air or liquid (owner answer 1 = the mod's mounted-decoration rule, as the antler and lanterns; thin blocks hold it). It pops and drops itself when its support goes; water pops it; fire burns it (flower profile, no drop); pistons pop it. Breaking by hand or any tool drops one chrysalis at every stage, paused or not (default self-drop, no loot file).
+- Only source: Ground Squirrel gifts (25 percent). No recipe, trade, worldgen, compost, pot or fuel use (owner).
+- Growth: `minecraft:tick` 3600-8400 ticks, looping, **only in the unpaused permutation** (a paused chrysalis has no timer); `lothlorien:stage` 0-3 then, at stage 3 in daylight (world time 23000-12000), the block vanishes and a `lothlorien:butterfly` hatches (see `mobs/butterfly.md`, "Hatched"). About 20 minutes on average (12-28), development goes on at night, hatching waits for daylight (re-check every 3-7 minutes). Daylight is world time, so it also hatches underground and in the Nether/End. It develops only within simulation distance, like crops; whether the tick schedule survives save and reload is unverified.
+- Golden Dandelion, mirrored from the vanilla baby animals (Bedrock 26.10 changelog; Minecraft Wiki "Golden Dandelion", read 2026-11-28): the first use pauses it (particle `minecraft:pause_mob_growth`, sound `mob.pause_growth`), the second makes it grow again with its age reset (owner answer 2 = back to the fresh stage, full time again; `minecraft:reset_mob_growth`, `mob.reset_growth`). Each use consumes one dandelion (not in Creative). No paused look: a paused vanilla baby looks the same.
+- Bone meal does nothing: no flower/plant tag, vanilla hatching blocks and baby animals ignore it too.
+- Interactable-block side effects (native arm swing on any right click, sneaking needed to build against it) are accepted: nobody builds against a torch-sized twig.
+
 ## Owner decisions
 - 2026-10-23: gate hinge choice by solid neighbours and the exact wall-connection filter are closed as cosmetic limits.
 - 2026-10-23: litter replacement (replacing vanilla leaf litter) is not being done.

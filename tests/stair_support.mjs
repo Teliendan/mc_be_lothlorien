@@ -9,7 +9,7 @@ const STAIR_TRICK = ['athelas', 'elanor', 'niphredil', 'golden_fern', 'mallorn_a
   'western_corn', 'deer_antler', 'elven_lantern', 'elven_lantern_heartwood', 'elven_chandelier', 'firefly_jar',
   'phial_light', 'mallorn_button', 'mallorn_heartwood_button', 'mallorn_pressure_plate',
   'mallorn_heartwood_pressure_plate', 'mallorn_door', 'mallorn_heartwood_door', 'mallorn_fence_gate',
-  'mallorn_heartwood_fence_gate', 'mallorn_leaf_carpet', 'mallorn_blossom', 'nectar_bloom',
+  'mallorn_heartwood_fence_gate', 'mallorn_leaf_carpet', 'mallorn_blossom', 'nectar_bloom', 'chrysalis',
   'elven_rope', 'elven_rope_hanging']; // ropes: owner 2026-11-22 (were fence, chain-like centre support)
 const STAIR_STATES = new Set(['minecraft:vertical_half']);
 const names = readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));

@@ -360,3 +360,5 @@ lothlorien.message.squirrel.outside=§7Wiewiórka podgryza żołądź. Poza Loth
 lothlorien.message.deer.startled=§7Biały jeleń jest jeszcze wystraszony. Daj mu chwilę.
 lothlorien.message.deer.fed=§7Biały jeleń zjada żołądź i jego rany się goją.
 lothlorien.message.deer.outside=§7Biały jeleń zjada żołądź. Poza Lothlórien nikogo nie prowadzi.
+tile.lothlorien:chrysalis.name=Poczwarka
+item.lothlorien:chrysalis=Poczwarka

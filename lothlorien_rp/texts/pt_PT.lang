@@ -360,3 +360,5 @@ lothlorien.message.squirrel.outside=§7O esquilo trinca a bolota. Fora de Lothl�
 lothlorien.message.deer.startled=§7O veado branco ainda está assustado. Dá-lhe um momento.
 lothlorien.message.deer.fed=§7O veado branco come a bolota e as suas feridas aliviam.
 lothlorien.message.deer.outside=§7O veado branco come a bolota. Fora de Lothlórien não guia ninguém.
+tile.lothlorien:chrysalis.name=Crisálida
+item.lothlorien:chrysalis=Crisálida

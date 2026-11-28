@@ -378,6 +378,13 @@
     "alt": "Nectar Bloom"
   },
   {
+    "id": "lothlorien:chrysalis/icon",
+    "featureId": "lothlorien:chrysalis",
+    "source": "lothlorien_rp/textures/items/chrysalis.png",
+    "kind": "item",
+    "alt": "Chrysalis"
+  },
+  {
     "id": "lothlorien:niphredil/icon",
     "featureId": "lothlorien:niphredil",
     "source": "lothlorien_rp/textures/items/niphredil.png",

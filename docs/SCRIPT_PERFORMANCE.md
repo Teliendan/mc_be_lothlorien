@@ -35,7 +35,7 @@ Random-tick component callbacks (added 2026-11-11, finding LW-06; counts are est
 The script is also called on every random tick of: a cover (`lothlorien:dew_cover`, `dew.js`), corn (`lothlorien:crop`,
 `crop.js`), a sapling (`trees.js`), a Great Mallorn sprout (`great_mallorn.js`), a nectar bloom (`nectar.js`), a fence
 gate (`lothlorien:gate_wall`, `blocks.js`), a decaying Mallorn leaf (`lothlorien:leaf_decaying`, `trees.js`; only the
-two decay permutations, short-lived) and each of the 13 definitions that still carry `lothlorien:motion_support`.
+two decay permutations, short-lived) and each of the 14 definitions that still carry `lothlorien:motion_support` (the chrysalis, 2026-11-28), and, per unpaused chrysalis, one native `minecraft:tick` every 3-7 minutes (`lothlorien:chrysalis_growth`, `chrysalis.js`): one JS callback, no loop over world content, so no job and no budget test. Paused chrysalises have no timer.
 Calls per second = blocks of that kind in ticking range / mean random-tick interval of one block. LW-02 estimate: the
 10 list-filtered definitions (flowers, ferns, saplings, corn, leaf carpet, blossoms, nectar bloom) on
 `lothlorien:motion_support` cost about 240 callbacks per second per player before (estimate); they now use

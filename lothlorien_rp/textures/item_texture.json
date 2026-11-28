@@ -80,6 +80,9 @@
     "lothlorien:mallorn_heartwood_chest_boat": {
       "textures": "textures/items/mallorn_heartwood_chest_boat"
     },
+    "lothlorien:chrysalis": {
+      "textures": "textures/items/chrysalis"
+    },
     "lothlorien:nectar_bloom": {
       "textures": "textures/items/nectar_bloom"
     },

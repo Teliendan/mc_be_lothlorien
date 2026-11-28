@@ -360,3 +360,5 @@ lothlorien.message.squirrel.outside=§7Das Waldhörnchen knabbert an der Eichel.
 lothlorien.message.deer.startled=§7Der weiße Hirsch ist noch verschreckt. Gib ihm einen Moment.
 lothlorien.message.deer.fed=§7Der weiße Hirsch frisst die Eichel, und seine Wunden heilen.
 lothlorien.message.deer.outside=§7Der weiße Hirsch frisst die Eichel. Außerhalb von Lothlórien führt er niemanden.
+tile.lothlorien:chrysalis.name=Schmetterlingspuppe
+item.lothlorien:chrysalis=Schmetterlingspuppe

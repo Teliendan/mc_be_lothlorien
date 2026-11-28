@@ -779,6 +779,14 @@
     {
       "featureId": "lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_music_rules.js"
+    },
+    {
+      "featureId": "lothlorien:chrysalis",
+      "pattern": "lothlorien_bp/scripts/chrysalis.js"
+    },
+    {
+      "featureId": "lothlorien:chrysalis",
+      "pattern": "lothlorien_bp/scripts/chrysalis_rules.js"
     }
   ],
   "defaultSelfDrops": [
@@ -1338,6 +1346,16 @@
       "label": "Welcome threshold",
       "member": "/1",
       "unit": "Renown"
+    },
+    {
+      "constant": "HOME_RADIUS",
+      "featureId": "lothlorien:chrysalis",
+      "file": "lothlorien_bp/scripts/chrysalis_rules.js",
+      "id": "lothlorien:rule/chrysalis-home",
+      "label": "Chrysalis Butterfly Home Radius",
+      "member": "",
+      "scale": 1,
+      "unit": "blocks"
     }
   ],
   "schemaVersion": 2,

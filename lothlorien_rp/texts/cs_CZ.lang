@@ -360,3 +360,5 @@ lothlorien.message.squirrel.outside=§7Veverka si pochutnává na žaludu. Mimo 
 lothlorien.message.deer.startled=§7Bílý jelen je ještě vyplašený. Dejte mu chvilku.
 lothlorien.message.deer.fed=§7Bílý jelen žalud snědl a rány se mu hojí.
 lothlorien.message.deer.outside=§7Bílý jelen žalud snědl. Mimo Lothlórien ale nikoho nevede.
+tile.lothlorien:chrysalis.name=Motýlí kukla
+item.lothlorien:chrysalis=Motýlí kukla

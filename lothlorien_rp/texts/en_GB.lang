@@ -361,3 +361,5 @@ lothlorien.message.squirrel.outside=§7The squirrel nibbles the acorn. Beyond Lo
 lothlorien.message.deer.startled=§7The white deer is still startled. Give it a moment.
 lothlorien.message.deer.fed=§7The white deer eats the acorn and its wounds ease.
 lothlorien.message.deer.outside=§7The white deer eats the acorn. Beyond Lothlórien it leads no one.
+tile.lothlorien:chrysalis.name=Chrysalis
+item.lothlorien:chrysalis=Chrysalis

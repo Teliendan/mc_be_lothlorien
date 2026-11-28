@@ -15,6 +15,10 @@
           ],
           "default": 0,
           "client_sync": true
+        },
+        "lothlorien:hatched": {
+          "type": "bool",
+          "default": false
         }
       }
     },
@@ -104,7 +108,16 @@
       },
       "minecraft:pushable_by_entity": {},
       "minecraft:pushable_by_block": {},
-      "minecraft:leashable": {},
+      "minecraft:leashable": {
+        "on_leash": {
+          "event": "lothlorien:leashed",
+          "target": "self"
+        },
+        "on_unleash": {
+          "event": "lothlorien:rehome",
+          "target": "self"
+        }
+      },
       "minecraft:leashable_to": {},
       "minecraft:game_event_movement_tracking": {
         "emit_flap": true
@@ -281,6 +294,9 @@
     },
     "events": {
       "minecraft:entity_spawned": {
+        "trigger": "lothlorien:pick_wing"
+      },
+      "lothlorien:pick_wing": {
         "randomize": [
           {
             "weight": 1,
@@ -332,17 +348,69 @@
           }
         ]
       },
+      "lothlorien:hatched": {
+        "sequence": [
+          {
+            "trigger": "lothlorien:pick_wing"
+          },
+          {
+            "set_property": {
+              "lothlorien:hatched": true
+            },
+            "add": {
+              "component_groups": [
+                "lothlorien:kept",
+                "lothlorien:home_birth"
+              ]
+            },
+            "set_home_position": {}
+          }
+        ]
+      },
       "lothlorien:fed": {
         "add": {
           "component_groups": [
             "lothlorien:kept"
           ]
         }
+      },
+      "lothlorien:leashed": {
+        "remove": {
+          "component_groups": [
+            "lothlorien:home_birth"
+          ]
+        }
+      },
+      "lothlorien:rehome": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "lothlorien:hatched"
+            },
+            "set_home_position": {},
+            "add": {
+              "component_groups": [
+                "lothlorien:home_birth"
+              ]
+            }
+          }
+        ]
       }
     },
     "component_groups": {
       "lothlorien:kept": {
         "minecraft:persistent": {}
+      },
+      "lothlorien:home_birth": {
+        "minecraft:home": {
+          "restriction_type": "random_movement",
+          "restriction_radius": 12
+        },
+        "minecraft:behavior.move_towards_home_restriction": {
+          "priority": 3,
+          "speed_multiplier": 1.0
+        }
       }
     }
   }
