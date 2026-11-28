@@ -1795,7 +1795,7 @@
         {
           "id": "lothlorien:chrysalis/obtain",
           "kind": "gift",
-          "text": "Ground Squirrels sometimes bring one back from an errand.",
+          "text": "Ground Squirrels often bring one back from an errand: about every other gift is a Chrysalis.",
           "related": [
             "lothlorien:squirrel"
           ]
@@ -1809,7 +1809,7 @@
         },
         {
           "path": "lothlorien_bp/blocks/chrysalis.json",
-          "sha256": "d207cfe14acd85421a16d2b780471004b3619aa7da2d5a99f735b425e411ae2d"
+          "sha256": "9cd8bd7aa9d708288ecc346e75e8d426213bdd16521f2f86cfc11a8d5e368682"
         },
         {
           "path": "lothlorien_bp/items/chrysalis.json",
@@ -1817,7 +1817,7 @@
         },
         {
           "path": "lothlorien_bp/loot_tables/gifts/squirrel.json",
-          "sha256": "73a3f0e9c29f71d67c221b18b64f0a8b12e05764f299eedcafde5b2e6af3d7f8"
+          "sha256": "3a3278d3040a77213a34601e9d92899544e953635085b75dd86cd5900789adcb"
         }
       ]
     },
@@ -2154,7 +2154,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/butterfly.json",
@@ -2183,7 +2183,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/deer.json",
@@ -2220,7 +2220,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/elf.json",
@@ -2265,7 +2265,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/elven_warden.json",
@@ -2307,7 +2307,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/firefly.json",
@@ -2340,7 +2340,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/songbird.json",
@@ -2369,7 +2369,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/squirrel.json",
@@ -2406,7 +2406,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/swan.json",
@@ -2443,7 +2443,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/unicorn.json",
@@ -2485,7 +2485,7 @@
       "evidence": [
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/entities/white_deer.json",
@@ -2524,7 +2524,7 @@
         },
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/scripts/harmony.js",
@@ -2559,7 +2559,7 @@
         },
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/scripts/renown_game.js",
@@ -2594,7 +2594,7 @@
         },
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         }
       ]
     },
@@ -2621,7 +2621,7 @@
         },
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/scripts/trade.js",
@@ -2656,7 +2656,7 @@
         },
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/scripts/animal_food.js",
@@ -2955,7 +2955,7 @@
         },
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure",
@@ -2986,7 +2986,7 @@
         },
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/structures/lothlorien/flower_garden_01.mcstructure",
@@ -3019,7 +3019,7 @@
         },
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/structures/lothlorien/memorial_leaf_01.mcstructure",
@@ -3050,7 +3050,7 @@
         },
         {
           "path": "docs/parity/CREATURES.md",
-          "sha256": "415533870f7ac6654fa1bb9afa59fbf98e47e5e488493bd184d89871c8b22582"
+          "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
         },
         {
           "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_east.mcstructure",
