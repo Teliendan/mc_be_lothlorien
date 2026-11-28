@@ -6,7 +6,7 @@ Output (overwritten every run): lothlorien_bp/blocks/chrysalis.json, items/chrys
 lothlorien_rp/models/blocks/chrysalis_{floor,wall,ceiling}.geo.json, textures/blocks/chrysalis_0..3.png and
 textures/items/chrysalis.png. The atlas lines (terrain_texture.json, item_texture.json) are written once by hand.
 
-A small twig with a hanging chrysalis (stalk, cap, body, tip: 7 units tall), standing on a block, sticking out of a wall
+A small twig with a hanging chrysalis (a slim teardrop pod, 7 units tall and at most 3 wide: stalk, neck, gold band, body, lower, tip), standing on a block, sticking out of a wall
 or hanging under a block. `lothlorien:stage` 0-3 = fresh green, gold-green, bronze, ready (dark, wing veins);
 `lothlorien:paused` removes the growth tick (a Golden Dandelion). Behaviour: scripts/chrysalis.js.
 
@@ -14,8 +14,9 @@ Texture layout (16x16, one layout for all four stages; only the chrysalis colour
   cols 0-3, rows 0-9    twig, vertical strips (down, south/west, north/east, up), stretched along a vertical face
   cols 0-6, rows 10-13  twig, horizontal strips, one row per shade, for faces that run along x or z
   (0, 14)               twig cut end
-  chrysalis, 1 texel = 1 unit: body sides/top/bottom 4x4 at cols 4-15 rows 0-7; cap and tip 2x2 top/bottom and 2x1
-  sides at cols 8-15 rows 8-11; stalk 1 texel at (7, 8).
+  chrysalis, 1 texel = 1 unit, regions at cols 4-15 rows 0-8: body 3x2 sides + 3x3 top/bottom, gold band 3x1 sides +
+  3x3 top/bottom, lower and neck 2x1 sides + 2x2 top/bottom, tip 1x1 faces, stalk 1 texel at (14, 8). Wing veins only on
+  the body.
 """
 from pathlib import Path
 from PIL import Image
@@ -41,29 +42,42 @@ RAMPS = [
 STALK = "#2a2420"
 
 # Painted regions: name -> (x, y, rows). Rows are top to bottom as seen from outside; light from the top-left.
-BODY_LIT = ["GGGG", "LLMM", "LGMD", "MMDD"]
-BODY_SHADE = ["GGGG", "MLMD", "MMDD", "DDDD"]
-REGIONS = {
-    "body_n": (4, 0, BODY_LIT), "body_e": (8, 0, BODY_SHADE), "body_s": (12, 0, BODY_SHADE), "body_w": (4, 4, BODY_LIT),
-    "body_up": (8, 4, ["LLMM", "LMMM", "MMMD", "MMDD"]), "body_down": (12, 4, ["MMDD", "MDDD", "DDDD", "DDDD"]),
-    "cap_up": (8, 8, ["LL", "LM"]), "cap_down": (10, 8, ["MD", "DD"]),
-    "tip_up": (12, 8, ["MM", "MD"]), "tip_down": (14, 8, ["DD", "DD"]),
-    "cap_n": (8, 10, ["LM"]), "cap_e": (10, 10, ["MD"]), "cap_s": (12, 10, ["MD"]), "cap_w": (14, 10, ["LM"]),
-    "tip_n": (8, 11, ["MD"]), "tip_e": (10, 11, ["DD"]), "tip_s": (12, 11, ["DD"]), "tip_w": (14, 11, ["MD"]),
-    "stalk": (7, 8, ["S"]),
-}
+def _sides(part, y, rows_lit, rows_shade, w, x0=4, step=None):
+    step = step or w
+    out = {}
+    for k, (f, rows) in enumerate((("n", rows_lit), ("e", rows_shade), ("s", rows_shade), ("w", rows_lit))):
+        out[f"{part}_{f}"] = (x0 + k * step, y, rows)
+    return out
+
+
+REGIONS = {}
+REGIONS.update(_sides("body", 0, ["LLM", "LGD"], ["MMD", "DMD"], 3))
+REGIONS.update(_sides("band", 2, ["GGG"], ["GGG"], 3))
+REGIONS.update({"band_up": (4, 3, ["GGG", "GGG", "GGG"]), "band_down": (7, 3, ["GGG", "GGG", "GGG"]),
+                "body_up": (10, 3, ["LLM", "LMM", "MMD"]), "body_down": (13, 3, ["MMD", "MDD", "DDD"])})
+REGIONS.update(_sides("lower", 6, ["MD"], ["DD"], 2, 4))
+REGIONS.update(_sides("neck", 7, ["LM"], ["MD"], 2, 4))
+REGIONS.update({"neck_up": (12, 6, ["LL", "LM"]), "neck_down": (14, 6, ["MD", "DD"]),
+                "lower_up": (4, 8, ["MM", "MD"]), "lower_down": (6, 8, ["DD", "DD"]),
+                "tip_up": (8, 8, ["M"]), "tip_down": (9, 8, ["D"]),
+                "tip_n": (10, 8, ["M"]), "tip_e": (11, 8, ["D"]), "tip_s": (12, 8, ["D"]), "tip_w": (13, 8, ["M"]),
+                "stalk": (14, 8, ["S"])})
 FACE_REGION = {"north": "n", "east": "e", "south": "s", "west": "w", "up": "up", "down": "down"}
 VEIN_STAGE = 3
+
+
+def part_of(name):
+    return name.split("_")[0]
 
 
 def texture(stage):
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     ramp = {k: hexc(v) for k, v in RAMPS[stage].items()}
     ramp["S"] = hexc(STALK)
-    for x0, y0, rows in REGIONS.values():
+    for name, (x0, y0, rows) in REGIONS.items():
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
-                if ch == "M" and stage == VEIN_STAGE and (i + j) % 3 == 1 and len(row) == 4:
+                if ch == "M" and stage == VEIN_STAGE and (i + j) % 3 == 1 and len(row) == 3 and part_of(name) == "body":
                     ch = "V"
                 img.putpixel((x0 + i, y0 + j), ramp[ch])
     for k, base in enumerate(TWIG):
@@ -116,17 +130,19 @@ def icon():
 
 # ---- geometry: world boxes (x, y, z, sx, sy, sz, region-set), x negated for the geo (mirrored-x rule) ----
 def hanging(cx, cz, ytop):
-    """The chrysalis stack hanging from y = ytop, centred on (cx, cz)."""
+    """Slim teardrop hanging from y = ytop: stalk 1, neck 2, band 3 (gold), body 3x2, lower 2, tip 1 (7 tall, 3 wide)."""
     return [(cx - .5, ytop - 1, cz - .5, 1, 1, 1, "stalk"),
-            (cx - 1, ytop - 2, cz - 1, 2, 1, 2, "cap"),
-            (cx - 2, ytop - 6, cz - 2, 4, 4, 4, "body"),
-            (cx - 1, ytop - 7, cz - 1, 2, 1, 2, "tip")]
+            (cx - 1, ytop - 2, cz - 1, 2, 1, 2, "neck"),
+            (cx - 1.5, ytop - 3, cz - 1.5, 3, 1, 3, "band"),
+            (cx - 1.5, ytop - 5, cz - 1.5, 3, 2, 3, "body"),
+            (cx - 1, ytop - 6, cz - 1, 2, 1, 2, "lower"),
+            (cx - .5, ytop - 7, cz - .5, 1, 1, 1, "tip")]
 
 
 MODELS = {
-    "ceiling": [(-3, 14, -.5, 1, 2, 1, "twig"), (-3, 13, -.5, 7, 1, 1, "twig")] + hanging(0, 0, 13),
-    "floor": [(-2.5, 0, -.5, 1, 10, 1, "twig"), (-2.5, 10, -.5, 4, 1, 1, "twig")] + hanging(1, 0, 10),
-    "wall": [(-.5, 12, 2, 1, 1, 6, "twig")] + hanging(0, 2.5, 12),
+    "ceiling": [(-3, 14, -.5, 1, 2, 1, "twig"), (-3, 13, -.5, 7, 1, 1, "twig")] + hanging(.5, 0, 13),
+    "floor": [(-2.5, 0, -.5, 1, 10, 1, "twig"), (-2.5, 10, -.5, 5, 1, 1, "twig")] + hanging(.5, 0, 10),
+    "wall": [(-.5, 12, 2, 1, 1, 6, "twig")] + hanging(0, 3.5, 12),
 }
 
 
@@ -182,12 +198,12 @@ ROTATION = {"north": 0, "west": 90, "south": 180, "east": 270}   # the antler ma
 def block():
     perms = [{"condition": "q.block_state('minecraft:block_face') == 'down'",
               "components": {"minecraft:geometry": f"geometry.{NS}.chrysalis_ceiling",
-                             "minecraft:selection_box": {"origin": [-4, 5, -2], "size": [8, 11, 4]}}}]
+                             "minecraft:selection_box": {"origin": [-3, 6, -2], "size": [7, 10, 4]}}}]
     for face, rot in ROTATION.items():
         perms.append({"condition": f"q.block_state('minecraft:block_face') == '{face}'",
                       "components": {"minecraft:geometry": f"geometry.{NS}.chrysalis_wall",
                                      "minecraft:transformation": {"rotation": [0, rot, 0]},
-                                     "minecraft:selection_box": {"origin": [-2, 4, 0], "size": [4, 9, 8]}}})
+                                     "minecraft:selection_box": {"origin": [-2, 5, 1], "size": [4, 8, 7]}}})
     for stage in range(1, STAGES):
         perms.append({"condition": f"q.block_state('{NS}:stage') == {stage}",
                       "components": {"minecraft:material_instances": material(stage)}})
@@ -201,7 +217,7 @@ def block():
         "components": {
             "minecraft:collision_box": False,
             "minecraft:light_dampening": 0,
-            "minecraft:selection_box": {"origin": [-3, 0, -2], "size": [7, 11, 4]},
+            "minecraft:selection_box": {"origin": [-3, 0, -2], "size": [6, 11, 4]},
             "minecraft:destructible_by_mining": {"seconds_to_destroy": 0},
             "minecraft:destructible_by_explosion": {"explosion_resistance": 0},
             "minecraft:flammable": {"catch_chance_modifier": 60, "destroy_chance_modifier": 100,

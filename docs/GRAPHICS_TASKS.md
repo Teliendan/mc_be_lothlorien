@@ -184,7 +184,7 @@ and remove runtime diagnostics`.
 
 ## Chrysalis (2026-11-28, Bedrock 1.26.65): to check in game
 
-`tools/make_chrysalis.py` writes the three models (`chrysalis_floor|wall|ceiling.geo.json`: a silver-brown twig and a 7-unit-tall hanging chrysalis of stalk, cap, 4x4x4 body and tip), the four stage textures `blocks/chrysalis_0..3.png` and the icon `items/chrysalis.png`. One 16x16 layout for all stages: twig strips in the left columns, the chrysalis faces painted 1 texel = 1 unit. Palette: fresh green, gold-green, bronze, dark ready stage with faint wing veins and no hint of the wing colour; a gold band and dots dim with age. Verdict: to check (render sheets only, not seen in game); the wall model's rotation reuses the antler mapping and is unverified for this model.
+`tools/make_chrysalis.py` writes the three models (`chrysalis_floor|wall|ceiling.geo.json`: a silver-brown twig and a 7-unit-tall, at most 3-wide teardrop pod of stalk, neck, gold band, 3x2x3 body, lower part and tip; slimmed from a 4-wide pod 2026-11-28, owner-approved variant B, the first version is in git history at 231842a), the four stage textures `blocks/chrysalis_0..3.png` and the icon `items/chrysalis.png`. One 16x16 layout for all stages: twig strips in the left columns, the chrysalis faces painted 1 texel = 1 unit (cols 4-15, rows 0-8; wing veins on the body only); selection boxes sized to the pod and twig. Palette: fresh green, gold-green, bronze, dark ready stage with faint wing veins and no hint of the wing colour; a gold band and dots dim with age. Verdict: to check (render sheets only, not seen in game); the wall model's rotation reuses the antler mapping and is unverified for this model.
 
 ## Cutout flicker (Mallorn leaves): solved
 
