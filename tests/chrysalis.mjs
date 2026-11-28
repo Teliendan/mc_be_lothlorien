@@ -197,17 +197,16 @@ await test('butterfly: hatched variant with a home, re-homing on release, wild b
 });
 
 // ---- 6. gift table ----
-await test('squirrel gift table: chrysalis, nectar bloom, blossoms, athelas, corn seeds; no leaf litter', () => {
+await test('squirrel gift table: chrysalis, nectar bloom, athelas, corn seeds; no leaf litter or blossom', () => {
   const entries = bp('loot_tables/gifts/squirrel.json').pools[0].entries;
-  assert.deepEqual(entries.map(x => [x.name, x.weight]), [['lothlorien:chrysalis', 25], ['lothlorien:nectar_bloom', 20],
-    ['lothlorien:mallorn_blossom', 30], ['lothlorien:athelas', 15], ['lothlorien:western_corn_seeds', 10]]);
+  assert.deepEqual(entries.map(x => [x.name, x.weight]), [['lothlorien:chrysalis', 50], ['lothlorien:nectar_bloom', 25],
+    ['lothlorien:athelas', 10], ['lothlorien:western_corn_seeds', 15]]);
   assert.equal(entries.reduce((n, x) => n + x.weight, 0), 100);
   const count = (n) => entries.find(x => x.name === n).functions[0].count;
   assert.equal(count('lothlorien:chrysalis'), 1); assert.equal(count('lothlorien:nectar_bloom'), 1);
-  assert.deepEqual(count('lothlorien:mallorn_blossom'), { min: 2, max: 4 });
   assert.deepEqual(count('lothlorien:athelas'), { min: 1, max: 2 });
   assert.deepEqual(count('lothlorien:western_corn_seeds'), { min: 1, max: 3 });
-  assert.ok(!entries.some(x => x.name === 'lothlorien:mallorn_leaf_carpet'));
+  assert.ok(!entries.some(x => x.name === 'lothlorien:mallorn_leaf_carpet' || x.name === 'lothlorien:mallorn_blossom'));
 });
 
 if (failed) { console.log(`${failed} test(s) failed`); process.exitCode = 1; } else console.log('all tests passed');

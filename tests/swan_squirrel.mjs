@@ -120,14 +120,15 @@ test("squirrel entity: errand group follows the beacon, wolves and monsters stil
   assert.equal(e.components["minecraft:interact"].interactions[0].on_interact.filters.all_of[1].value, ACORN);
 });
 
-test("squirrel gift table has chrysalis, nectar bloom, petals, athelas and corn seeds (no litter), and every item exists in the pack", () => {
+test("squirrel gift table has chrysalis, nectar bloom, athelas and corn seeds (no litter or petals), and every item exists in the pack", () => {
   const entries = readJson("../lothlorien_bp/loot_tables/gifts/squirrel.json").pools[0].entries;
   const ids = entries.map((x) => x.name);
-  for (const want of ["lothlorien:chrysalis", "lothlorien:nectar_bloom", "lothlorien:mallorn_blossom", "lothlorien:athelas", "lothlorien:western_corn_seeds"]) assert.ok(ids.includes(want), want);
+  for (const want of ["lothlorien:chrysalis", "lothlorien:nectar_bloom", "lothlorien:athelas", "lothlorien:western_corn_seeds"]) assert.ok(ids.includes(want), want);
   assert.ok(!ids.includes("lothlorien:mallorn_leaf_carpet"), "leaf litter is no longer a gift");
+  assert.ok(!ids.includes("lothlorien:mallorn_blossom"), "blossom is no longer a gift (Gardeners sell it)");
   for (const id of ids) assert.ok(existsSync(new URL(`../lothlorien_bp/items/${id.split(":")[1]}.json`, import.meta.url)), `item ${id}`);
   const weight = (n) => entries.find((x) => x.name === n).weight;
-  assert.ok(weight("lothlorien:athelas") < weight("lothlorien:mallorn_blossom"), "athelas is rarer than petals");
+  assert.ok(weight("lothlorien:chrysalis") > weight("lothlorien:nectar_bloom"), "the chrysalis is the main gift");
   assert.equal(QR.GIFT_TABLE, "gifts/squirrel");
 });
 
