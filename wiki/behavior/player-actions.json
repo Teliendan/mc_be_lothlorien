@@ -105,7 +105,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/dew.js",
-        "sha256": "eaa19844f1c66ed281ebec1d3307e71ac39de53c11314f51f5b13f4c7afeb078"
+        "sha256": "27cf027b9432acaa83f05c41871122b1f4a2dcaf4daca7e438bb6b96b4f3be13"
       },
       {
         "path": "lothlorien_bp/recipes/star_canopy.json",
@@ -1728,7 +1728,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/dew.js",
-        "sha256": "eaa19844f1c66ed281ebec1d3307e71ac39de53c11314f51f5b13f4c7afeb078"
+        "sha256": "27cf027b9432acaa83f05c41871122b1f4a2dcaf4daca7e438bb6b96b4f3be13"
       },
       {
         "path": "lothlorien_bp/scripts/dew_rules.js",
@@ -1899,7 +1899,7 @@
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/dew.js",
-        "sha256": "eaa19844f1c66ed281ebec1d3307e71ac39de53c11314f51f5b13f4c7afeb078"
+        "sha256": "27cf027b9432acaa83f05c41871122b1f4a2dcaf4daca7e438bb6b96b4f3be13"
       },
       {
         "path": "lothlorien_bp/scripts/dew_rules.js",
@@ -1914,7 +1914,7 @@
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/dew.js",
-        "sha256": "eaa19844f1c66ed281ebec1d3307e71ac39de53c11314f51f5b13f4c7afeb078"
+        "sha256": "27cf027b9432acaa83f05c41871122b1f4a2dcaf4daca7e438bb6b96b4f3be13"
       },
       {
         "path": "lothlorien_bp/scripts/dew_rules.js",

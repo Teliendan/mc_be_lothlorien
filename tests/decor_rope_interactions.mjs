@@ -57,14 +57,14 @@ await scenario('nectar/dew callers still accept glass, reject filled firefly sou
   bloom.setPermutation(bloom.permutation.withState('lothlorien:nectar',3)); const filled = e.player(BOTTLE); e.click(filled,bloom); e.flush();
   assert.equal(bloom.permutation.getState('lothlorien:nectar'),3);
 });
-await scenario('completing the eighth dew drop gives the dew recipes by command; earlier drops do not', e => {
+await scenario('completing the eighth dew drop makes Morning Dew and runs no command (the JSON unlock grants the recipes)', e => {
   e.block('minecraft:stone', {}, { x: 1,y: 63,z: 0 });
   const cover = e.block('lothlorien:mallorn_leaf_carpet', { 'lothlorien:dew': true, 'lothlorien:amount': 1 }, { x: 1,y: 64,z: 0 });
   const p = e.player(DEW, 1, { durability: { damage: 2, maxDurability: 8 } }); e.click(p,cover); e.flush();
-  assert.equal(p.held.typeId, DEW); assert.deepEqual(p.commands, [], 'a non-completing drop gives no recipe');
+  assert.equal(p.held.typeId, DEW); assert.deepEqual(p.commands, []);
   cover.setPermutation(cover.permutation.withState('lothlorien:dew', true)); p.held = e.player(DEW, 1, { durability: { damage: 1, maxDurability: 8 } }).held; e.click(p,cover); e.flush();
   assert.equal(p.held.typeId, 'lothlorien:morning_dew');
-  assert.deepEqual(p.commands, ['recipe give @s lothlorien:star_canopy', 'recipe give @s lothlorien:elven_rope']);
+  assert.deepEqual(p.commands, []);
 });
 await scenario('rope unroll/extension uses dimension bounds and charges once for the placed pieces', e => {
   e.dimension.heightRange = { min: 62, max: 66 }; const wall = e.block('minecraft:stone');
