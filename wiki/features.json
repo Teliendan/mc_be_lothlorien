@@ -751,7 +751,7 @@
         },
         {
           "path": "lothlorien_bp/blocks/mallorn_button.json",
-          "sha256": "3ee2c905812bc70d8fb963af503c88ca7d35ff6073f7989ea71b90793c38ab69"
+          "sha256": "ea9cc4f70ec8f8bf775a694d8004d69dcc88a8033f348aa200a72d2de3191d94"
         },
         {
           "path": "lothlorien_bp/items/mallorn_button.json",
@@ -982,7 +982,7 @@
         },
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_button.json",
-          "sha256": "3168ed3709ba796ff72089464b01325ba8034c410fff519c12b3c0f5daf0e1aa"
+          "sha256": "c07229be9bc1e97ea199e937dec0347f57a8fe7ab3d47df38026d9f7b2bec822"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_button.json",
@@ -1351,7 +1351,7 @@
         },
         {
           "path": "lothlorien_bp/blocks/mallorn_leaves.json",
-          "sha256": "4e1ae1e7860c7890381b86dd8798c843929d6fc05fd07c0179fe4594700e4cb8"
+          "sha256": "f82e29cafd726c5ddef8cfe1b8ac4cfc7cc1def8979e5b7eecce98053c1713ed"
         },
         {
           "path": "lothlorien_bp/items/mallorn_leaves.json",
@@ -1809,7 +1809,7 @@
         },
         {
           "path": "lothlorien_bp/blocks/chrysalis.json",
-          "sha256": "9cd8bd7aa9d708288ecc346e75e8d426213bdd16521f2f86cfc11a8d5e368682"
+          "sha256": "46427fdf73fe573bb4291d3220e1fc7ba7837c078dd62a4d1b11e177d4e50ea6"
         },
         {
           "path": "lothlorien_bp/items/chrysalis.json",

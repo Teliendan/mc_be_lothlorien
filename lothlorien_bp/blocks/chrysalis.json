@@ -243,7 +243,9 @@
             ],
             "looping": true
           },
-          "lothlorien:chrysalis_growth": {}
+          "lothlorien:chrysalis_growth": {},
+          "lothlorien:chrysalis": {},
+          "lothlorien:motion_support": {}
         }
       }
     ]

@@ -84,7 +84,29 @@ def configure_water(block):
         _stairs.configure_stair_water(body)
 
 
+def keep_base_custom_components(block):
+    """A permutation that lists custom components REPLACES the base list in its states (Microsoft Learn, custom
+    components; seen in game on the Starstone Spike Trap, Bedrock 1.26.65, 2026-11-29). Repeat every base custom
+    component there, with its parameters, so it keeps running: the growing chrysalis kept only its growth
+    component (no Golden Dandelion pause, no support check), decaying leaves lost lothlorien:leaves (no frontier
+    re-search on break), a pressed button lost motion_support. Verifier: check_permutation_custom_components."""
+    b = block["minecraft:block"]
+    custom = lambda comps: [k for k in comps if ":" in k and not k.startswith(("minecraft:", "tag:"))]
+    base = {k: b["components"][k] for k in custom(b.get("components", {}))}
+    for permutation in b.get("permutations", []):
+        comps = permutation.get("components", {})
+        if custom(comps):
+            for name, params in base.items():
+                comps.setdefault(name, params)
+
+
 def configure(block):
+    policy = configure_block(block)
+    keep_base_custom_components(block)
+    return policy
+
+
+def configure_block(block):
     b = block["minecraft:block"]
     name = b["description"]["identifier"].split(":")[1]
     c = b["components"]

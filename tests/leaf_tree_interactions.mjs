@@ -329,7 +329,10 @@ assert.deepEqual(read('blocks/mallorn_leaves.json')['minecraft:block'].component
   const leaves = read('blocks/mallorn_leaves.json')['minecraft:block'];
   assert.deepEqual(leaves.description.states[DECAY], [0, 1, 2]);
   assert.equal(leaves.components['lothlorien:leaf_decaying'], undefined, 'ordinary leaves have no random tick');
-  assert.deepEqual(leaves.permutations, [{ condition: "q.block_state('lothlorien:decay') > 0", components: { 'lothlorien:leaf_decaying': {} } }]);
+  // A permutation's custom components replace the base list: the marked states repeat lothlorien:leaves, or its
+  // onBreak (frontier continuation) never runs for a decaying leaf (configure_support.py, 2026-11-29).
+  assert.deepEqual(leaves.permutations, [{ condition: "q.block_state('lothlorien:decay') > 0",
+    components: { 'lothlorien:leaf_decaying': {}, 'lothlorien:leaves': {} } }]);
 }
 assert.equal(read('blocks/mallorn_leaves.json')['minecraft:block'].components['lothlorien:tree_part'], undefined);
 console.log(`ok   leaf/tree interactions: native item/data/render/localization contracts (${++count} groups)`);

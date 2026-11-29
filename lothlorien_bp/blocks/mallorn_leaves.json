@@ -93,7 +93,8 @@
       {
         "condition": "q.block_state('lothlorien:decay') > 0",
         "components": {
-          "lothlorien:leaf_decaying": {}
+          "lothlorien:leaf_decaying": {},
+          "lothlorien:leaves": {}
         }
       }
     ]

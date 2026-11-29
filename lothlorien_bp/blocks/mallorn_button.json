@@ -323,7 +323,11 @@
             ],
             "looping": true
           },
-          "lothlorien:button_release": {}
+          "lothlorien:button_release": {},
+          "lothlorien:button": {
+            "ticks": 30
+          },
+          "lothlorien:motion_support": {}
         }
       }
     ]

@@ -257,6 +257,9 @@
     ],
     "covers": [
       "cover_interactions.mjs"
+    ],
+    "permutation-components": [
+      "permutation_components.mjs"
     ]
   },
   "support_files": {
