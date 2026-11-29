@@ -12,6 +12,11 @@ Player-facing changes of each published release, newest first.
 
 - **Ground Squirrel**: Ground Squirrel gifts now include Nectar Blooms and Chrysalises instead of Mallorn Leaf Litter and Mallorn Blossoms. Every other gift is a Chrysalis.
 
+### Fixed
+
+- **Mallorn Leaves**: Mallorn Leaves far out in a large crown now keep decaying after the tree is cut, instead of stopping partway and leaving floating patches.
+- **Mallorn Button**: A Mallorn Button or Golden Mallorn Button on a wall or ceiling now powers the block it is on, like a vanilla button, so redstone dust on that block turns on.
+
 ## 0.9.1 (2026-11-25)
 
 > ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
