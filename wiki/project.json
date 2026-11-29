@@ -1359,6 +1359,13 @@
     }
   ],
   "schemaVersion": 2,
+  "settingBindings": [
+    {
+      "behaviorId": "lothlorien:mallorn_boat/setting",
+      "featureId": "lothlorien:mallorn_boat",
+      "name": "lothlorien:pretty_boats"
+    }
+  ],
   "structureBindings": [
     {
       "featureId": "lothlorien:root_shrine",

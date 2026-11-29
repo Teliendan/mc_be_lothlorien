@@ -426,6 +426,29 @@
     ]
   },
   {
+    "featureId": "lothlorien:mallorn_boat",
+    "id": "lothlorien:mallorn_boat/setting",
+    "text": "Setting \"More detailed Mallorn boats\": find it in the Lothlórien resource pack's settings (the gear icon next to the pack). Off (the default) shows the simple plank boat; on shows a more detailed, finely stepped model of the same swan-necked boat. It applies to all four Mallorn boats, with or without a chest. Each player chooses it for themselves, and it only changes the look: riders, chests and speed stay the same.",
+    "evidence": [
+      {
+        "path": "docs/mobs/mallorn_boat.md",
+        "sha256": "0e4cc27252c406136886685f6dbf483a0d616e764d25700d13ac4b450048304d"
+      },
+      {
+        "path": "lothlorien_rp/manifest.json",
+        "sha256": "2f8cbaf765ff417b0e1c5c77e5045c5b4a7c74223d322614e51170d211aa8c7a"
+      },
+      {
+        "path": "lothlorien_rp/render_controllers/mallorn_boat.render_controllers.json",
+        "sha256": "ac6f1be0aaa0960e7852a04f46036c275ea7991e983d114618d54f49a52c7770"
+      },
+      {
+        "path": "lothlorien_rp/render_controllers/mallorn_boat_chest.render_controllers.json",
+        "sha256": "3bf18d96357dfe91d59fb0b31d28a68fa3fe59d8244eb1c5e18d85053ce25bc7"
+      }
+    ]
+  },
+  {
     "featureId": "lothlorien:mallorn_button",
     "id": "lothlorien:mallorn_button/use",
     "text": "Place it on any side of a block and press it for a short redstone signal. A nearby wind charge burst also presses it.",
