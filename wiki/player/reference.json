@@ -344,7 +344,7 @@
         }
       ],
       "production": [
-        "Inside Lothlórien, a Friend can offer a Mallorn Acorn to an unalarmed, unleashed squirrel to start an errand; the same acorn heals a hurt squirrel. A squirrel that is startled, already on an errand or resting after a gift says so and keeps the acorn (a hurt one resting after a gift still eats it to heal). It runs away, digs and returns with one of the gifts listed below. After a successful gift, that squirrel has a cooldown of {{lothlorien:rule/errand-cooldown|duration}}. Stay close when it returns. Leashing, damage, separation or losing Friend standing can end the errand, and the squirrel tells you why; running past the forest edge does not. An errand that cannot finish ends after {{lothlorien:rule/errand-timeout|duration}}."
+        "Inside Lothlórien, a Friend can offer a Mallorn Acorn to an unalarmed, unleashed squirrel to start an errand; the same acorn heals a hurt squirrel. A squirrel that is startled, already on an errand or resting after a gift says so and keeps the acorn (a hurt one resting after a gift still eats it to heal). It runs away, digs and returns with one gift: most often a Chrysalis, otherwise a Nectar Bloom, Western Corn Seeds or Athelas. After a successful gift, that squirrel has a cooldown of {{lothlorien:rule/errand-cooldown|duration}}. Stay close when it returns. Leashing, damage, separation or losing Friend standing can end the errand, and the squirrel tells you why; running past the forest edge does not. An errand that cannot finish ends after {{lothlorien:rule/errand-timeout|duration}}."
       ],
       "dropNotes": []
     },
@@ -356,6 +356,10 @@
       {
         "path": "lothlorien_bp/entities/squirrel.json",
         "sha256": "6c491a01876e6460805ebbd76b58d891faa31ebf7630762cd18efda5e8d7876f"
+      },
+      {
+        "path": "lothlorien_bp/loot_tables/gifts/squirrel.json",
+        "sha256": "3a3278d3040a77213a34601e9d92899544e953635085b75dd86cd5900789adcb"
       },
       {
         "path": "lothlorien_bp/scripts/squirrel.js",
