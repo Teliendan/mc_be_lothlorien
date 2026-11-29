@@ -2,6 +2,16 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.9.2 (2026-11-29)
+
+### New
+
+- **Chrysalis**: Ground Squirrels can now bring a Chrysalis. Hang it on a block and within about a day a butterfly of a surprise colour hatches and stays nearby for good. A Golden Dandelion pauses it, as with baby animals.
+
+### Changed
+
+- **Ground Squirrel**: Ground Squirrel gifts now include Nectar Blooms and Chrysalises instead of Mallorn Leaf Litter and Mallorn Blossoms. Every other gift is a Chrysalis.
+
 ## 0.9.1 (2026-11-25)
 
 > ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
