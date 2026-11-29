@@ -70,7 +70,9 @@
         ]
       },
       "minecraft:redstone_producer": {
-        "power": 0
+        "power": 0,
+        "strongly_powered_face": "down",
+        "transform_relative": true
       },
       "lothlorien:button": {
         "ticks": 30
@@ -113,7 +115,8 @@
           },
           "minecraft:redstone_producer": {
             "power": 15,
-            "strongly_powered_face": "down"
+            "strongly_powered_face": "down",
+            "transform_relative": true
           }
         }
       },
@@ -147,7 +150,8 @@
           },
           "minecraft:redstone_producer": {
             "power": 15,
-            "strongly_powered_face": "up"
+            "strongly_powered_face": "down",
+            "transform_relative": true
           }
         }
       },
@@ -181,7 +185,8 @@
           },
           "minecraft:redstone_producer": {
             "power": 15,
-            "strongly_powered_face": "south"
+            "strongly_powered_face": "down",
+            "transform_relative": true
           }
         }
       },
@@ -215,7 +220,8 @@
           },
           "minecraft:redstone_producer": {
             "power": 15,
-            "strongly_powered_face": "north"
+            "strongly_powered_face": "down",
+            "transform_relative": true
           }
         }
       },
@@ -262,7 +268,8 @@
           },
           "minecraft:redstone_producer": {
             "power": 15,
-            "strongly_powered_face": "east"
+            "strongly_powered_face": "down",
+            "transform_relative": true
           }
         }
       },
@@ -309,7 +316,8 @@
           },
           "minecraft:redstone_producer": {
             "power": 15,
-            "strongly_powered_face": "west"
+            "strongly_powered_face": "down",
+            "transform_relative": true
           }
         }
       },

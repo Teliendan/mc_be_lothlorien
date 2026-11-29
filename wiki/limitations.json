@@ -113,7 +113,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_fence_gate.json",
@@ -128,7 +128,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_fence_gate.json",
@@ -211,7 +211,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -230,7 +230,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -249,7 +249,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -268,7 +268,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -287,7 +287,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/scripts/nectar.js",
@@ -306,7 +306,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/scripts/dew.js",
@@ -325,7 +325,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/scripts/fireflies.js",
@@ -344,7 +344,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "b952e05f8593d4332b263e82e39d6c06461588c36b7e65c67d4b0e7b795b00c6"
+        "sha256": "8eede01167843cd775e340e8fd642eb30274ef75232f6a4d399218db946a501d"
       },
       {
         "path": "lothlorien_bp/scripts/bonemeal.js",

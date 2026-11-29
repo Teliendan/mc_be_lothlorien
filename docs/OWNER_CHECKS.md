@@ -48,7 +48,12 @@ list, so four blocks lost handlers in some states; `tools/configure_support.py` 
 Dandelion pauses a growing chrysalis (Chrysalis item 5). (2) Cut the trunk of a large Mallorn: the crown keeps decaying
 past the first stretch until no floating leaves remain (the decaying state had dropped `lothlorien:leaves`, so the
 frontier re-search never ran). (3) Press a Mallorn and a Golden Mallorn Button, break its block within the second it
-stays pressed: the button drops as usual.
+stays pressed: the button drops as usual. Owner in game 2026-11-29: (1)-(3) work.
+
+**Mallorn Button strong power (2026-11-29, Bedrock 1.26.65; fix offline only).** Owner: a button on the side of a
+grass block did not power redstone dust on top of that block (dust beside the button worked). Fixed with the
+Starstone Redstone Output pattern (strong face `down`, `transform_relative: true`, turned by the block rotation).
+Check both buttons on a wall, on a floor and under a ceiling: the block they sit on powers dust on top of it or beside it.
 
 **Chrysalis (2026-11-28, Bedrock 1.26.65; documented and offline-tested only).** Use `/give @s lothlorien:chrysalis 8` and Golden Dandelions. (1) Place on a floor, each wall side and a ceiling (also under Mallorn leaves): model, orientation, outline; placing against air or water is refused. (2) Break by hand and with a tool, break the support, push with a piston, pour water: one chrysalis drops each time. (3) About 20 minutes in daylight: four looks, then a butterfly of a random colour and the chrysalis is gone; at `/time set 13000` a dark one waits, at `/time set 23000` it hatches within about 7 minutes. (4) Leave simulation distance, save, quit and reload: it keeps developing (saved tick schedule unverified). (5) Golden Dandelion on a growing chrysalis (fixed 2026-11-29: its growing state had dropped the dandelion component; see Permutation components below): first use pauses (green downward particles, sound, one used up), second restarts it from the fresh stage; Creative uses nothing; a held dandelion never places the flower instead. (6) Hatched butterfly stays within about 12 blocks for 3-5 minutes, survives leaving and returning, re-homes after a lead release 30 blocks away, flies home after a flower lure (home with `random_hover` on a custom mob is unverified). (7) Squirrel errands give a chrysalis about every other time, otherwise nectar blooms, corn seeds or athelas, never leaf litter or blossoms. Owner 2026-11-28: the slim pod looks good in game and squirrels bring it.
 
