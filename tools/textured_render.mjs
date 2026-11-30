@@ -8,7 +8,7 @@
 // Textures: vanilla ones are downloaded once from Mojang's public bedrock-samples repo at the one pinned commit (workspace reference/vanilla-pin.json)
 // into temp/texture_cache/<tag>/ (PNG/JSON only, nothing executed); mod blocks
 // (lothlorien:*) are read from lothlorien_bp/blocks/*.json (material_instances) + lothlorien_rp/textures/terrain_texture.json. Flipbooks use their first frame.
-import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, rmSync, readdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { encodePng } from "./png.mjs";
 import { execFileSync } from "node:child_process";
@@ -283,6 +283,26 @@ function bannerFaces(out, x, y, z, facing, spec) { // a thin cloth, 2 blocks tal
   else { const c = z + (dz > 0 ? 1 : 15) * k; out.push({ ...f, p0: [x + 2 * k, top, c], p1: [x + 14 * k, top, c], p3: [x + 2 * k, bot, c] }); }
 }
 
+// Custom block geometries that are one whole unrotated 16x16x16 cube draw as full blocks (the Mallorn leaves use one
+// only for their culling rules); read from lothlorien_rp/models/blocks.
+let fullCubes = null;
+function isFullCubeGeometry(id) {
+  if (!fullCubes) {
+    fullCubes = new Set();
+    const dir = join(ROOT, "lothlorien_rp", "models", "blocks");
+    for (const f of existsSync(dir) ? readdirSync(dir) : []) {
+      if (!f.endsWith(".json")) continue;
+      for (const g of JSON.parse(readFileSync(join(dir, f), "utf8"))["minecraft:geometry"] ?? []) {
+        const cubes = (g.bones ?? []).flatMap((b) => (b.rotation ?? [0, 0, 0]).some((v) => v) ? [null] : (b.cubes ?? []));
+        const c = cubes.length === 1 ? cubes[0] : null;
+        if (c && !(c.rotation ?? [0, 0, 0]).some((v) => v) && !c.inflate && String(c.origin) === "-8,0,-8" && String(c.size) === "16,16,16")
+          fullCubes.add(g.description.identifier);
+      }
+    }
+  }
+  return fullCubes.has(id);
+}
+
 const kindCache = new Map();
 // shape class of a block name: cube slab stairs gate fence wall pane trapdoor door plate lantern small post vine water cross
 function kindOf(n) {
@@ -305,7 +325,7 @@ function kindOf(n) {
   else if (name === "vine") kind = "vine";
   else if (/^(flowing_)?water$/.test(name)) kind = "water";
   else if (isCross(name) || /plant_cross|sapling/.test(geo) || /^(athelas|elanor|niphredil|golden_fern|nectar_bloom|western_corn|great_mallorn_nut)/.test(name)) kind = "cross";
-  else if (n.startsWith(MOD_NS) && geo && geo !== "minecraft:geometry.full_block") kind = "small";
+  else if (n.startsWith(MOD_NS) && geo && geo !== "minecraft:geometry.full_block" && !isFullCubeGeometry(geo)) kind = "small";
   else if (/^(chest|trapped_chest|ender_chest|bed|.*_bed|.*_banner|.*_sign|.*_skull|.*_head)$/.test(name)) kind = "small";
   kindCache.set(n, kind);
   return kind;
