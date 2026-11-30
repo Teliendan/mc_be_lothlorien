@@ -5,7 +5,8 @@
 //   renderBlocks(blocksMap, "out.png", opts)         blocksMap = Map("x,y,z" -> { name, states }) (build_village.mjs format); the region is the map's bounding box
 // opts: ppb (pixels per block edge, default 16), rot (0-3 quarter turns of the view), night, nightFactor (ambient light at night, 0.28), lightBlocks (default = night; hidden light blocks stay invisible, at night they glow faint: let
 //       minecraft:light_block_N emit, they stay invisible), bg ([r,g,b]), leaves (false hides leaves, as the flat renderer's default), quiet (no warning print).
-// Textures: vanilla ones are downloaded once from Mojang's public bedrock-samples repo into temp/texture_cache/ (PNG/JSON only, nothing executed); mod blocks
+// Textures: vanilla ones are downloaded once from Mojang's public bedrock-samples repo at the one pinned commit (workspace reference/vanilla-pin.json)
+// into temp/texture_cache/<tag>/ (PNG/JSON only, nothing executed); mod blocks
 // (lothlorien:*) are read from lothlorien_bp/blocks/*.json (material_instances) + lothlorien_rp/textures/terrain_texture.json. Flipbooks use their first frame.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { inflateSync } from "node:zlib";
@@ -15,8 +16,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const CACHE = join(ROOT, "..", "..", "temp", "texture_cache") + "/";
-const RAW = "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/";
+const PIN = JSON.parse(readFileSync(join(ROOT, "..", "..", "reference", "vanilla-pin.json"), "utf8")); // the one vanilla pin
+const CACHE = join(ROOT, "..", "..", "temp", "texture_cache", PIN.tag) + "/";
+const RAW = `https://raw.githubusercontent.com/${PIN.repository}/${PIN.commit}/resource_pack/`;
 const MOD_NS = "lothlorien:";
 
 // ---- PNG / TGA decode, PNG encode (pure JS; only these two formats are ever parsed from downloads) ------------------------
