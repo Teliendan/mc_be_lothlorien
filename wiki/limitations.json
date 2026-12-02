@@ -401,5 +401,20 @@
         "sha256": "76ba647f1df61e9d0ac20d51fe904d658f9f57372514449742f3caeb83190c3b"
       }
     ]
+  },
+  {
+    "featureId": "lothlorien:phial_of_galadriel",
+    "id": "lothlorien:phial_of_galadriel/no-room-for-light",
+    "text": "The phial can only light an empty space at your feet, at your head or just above your head. When all three are filled, its light goes out until you reach open air again. This happens while you climb a ladder, vines, scaffolding or Elven Rope in a shaft one block wide, push through a thick patch of cobwebs, or swim underwater. Light long shafts and cobweb tunnels with torches or lanterns, or drink a Potion of Night Vision.",
+    "evidence": [
+      {
+        "path": "lothlorien_bp/scripts/phial.js",
+        "sha256": "87bc1f9c5ac9e1e3eb5827b95ca25cd3dafb4a3903c7b7ea0542b35b513f61e6"
+      },
+      {
+        "path": "lothlorien_bp/scripts/gift_rules.js",
+        "sha256": "258393605b810b7e87237e5b9d406bf228d39ff264a062f8d6ea226cd7881271"
+      }
+    ]
   }
 ]
