@@ -42,6 +42,39 @@ def forest(n=170, seed=4):
         out.append(["far" if d > vd else "tree2", rng.choice(kinds), rng.randrange(10**6), x, z])
     return out
 DEER_AT = (0.30, 0.93)
+GROUND = [-40, 130, -60, 110, 999]  # x0, x1, z0, z1 of the grass, and the z beyond which it steps up
+LITTER = None  # {"seed": n, "extra": [[sx, dist], ...]}: Mallorn leaf litter round every tree, plus trees just out of frame
+
+
+def litter(trees, plants, extra, seed):
+    """worldgen leaf litter (features/mallorn_leaf_carpet_scatter_feature.json, run with every tree by
+    select_mallorn_tree_with_litter_feature): 90 tries round the tree origin, x/z gaussian in [-5, 5], y gaussian in
+    [-2, 2] (on flat grass only y 0 lands), amount 1-4 weighted 4:3:2:1, random facing, air only. The gaussian is
+    approximated by a mean of four uniforms. extra = origins of trees outside the frame (sx, distance), litter only.
+    Litter comes with the tree, so it keeps its cell from grass and ferns; the flowers keep theirs."""
+    import random
+    rng = random.Random(seed)
+    src = [(t[3], t[4], 2 if t[1] == 'mega' else 1) for t in trees] + [(*ground_at(sx, d), 1) for sx, d in extra]
+    taken = {(p[2], p[4]) for p in plants if p[1] in ('elanor', 'niphredil')}
+    taken |= {(x + i, z + k) for x, z, w in src for i in range(w) for k in range(w)}  # trunks (mega: 2x2)
+    g = lambda e: round((sum(rng.random() for _ in range(4)) / 2 - 1) * e)
+    out = {}
+    for x, z, _ in src:
+        for _ in range(90):
+            dx, dy, dz = g(5), g(2), g(5)
+            c = (x + dx, z + dz)
+            if dy or c in taken or c in out or not (GROUND[0] <= c[0] < GROUND[1] and GROUND[2] <= c[1] < GROUND[3]):
+                continue
+            out[c] = [rng.choices((1, 2, 3, 4), (4, 3, 2, 1))[0], rng.choice(('north', 'east', 'south', 'west'))]
+    return [["ground", x, 0, z, a, f] for (x, z), (a, f) in sorted(out.items())]
+
+
+def with_litter(cfg, spec):
+    """add the litter of cfg's trees (+ spec's out-of-frame trees) and drop the grass and ferns it lies on."""
+    cfg['litter'] = litter(cfg['trees'], cfg['plants'], spec['extra'], spec['seed'])
+    cells = {(q[1], q[3]) for q in cfg['litter']}
+    cfg['plants'] = [q for q in cfg['plants'] if (q[2], q[4]) not in cells]
+    return cfg
 ASPECT = 1.0
 EXTRA_STRUCT = []
 EYE = np.array([1568, 20, 32.]); YAW, PITCH, FOV = 288, 10, 50
@@ -103,12 +136,12 @@ def config(tag, size=512, extra=None):
         kind = 'elanor' if k < 0.12 else 'niphredil' if k < 0.2 else 'fern' if k < 0.35 else 'tallgrass'
         plants.append(["ground", kind, x, 0, z])
     cfg = {"tag": tag, "eye": list(EYE), "dir": [YAW, PITCH], "fov": FOV, "size": size, "structures": st, "trees": trees,
-           "ground": [-40, 130, -60, 110, 999], "plants": plants,
+           "ground": GROUND, "plants": plants, "litter": [],
            "entities": [["mods/lothlorien/lothlorien_rp/models/entity/deer.geo.json", "geometry.lothlorien.deer_buck",
                          "mods/lothlorien/lothlorien_rp/textures/entity/deer/deer_white.png", deer, 0]]}
     if extra:
         cfg.update(extra)
-    return cfg
+    return with_litter(cfg, LITTER) if LITTER else cfg
 
 
 if __name__ == '__main__':
@@ -116,7 +149,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 2:
         o = json.loads(sys.argv[2])
         EYE = np.array(o.get('eye', EYE), float); YAW, PITCH = o.get('dir', [YAW, PITCH]); FOV = o.get('fov', FOV)
-        DEER_AT = tuple(o.get('deer_at', DEER_AT)); FRAME = o.get('frame')
+        DEER_AT = tuple(o.get('deer_at', DEER_AT)); FRAME = o.get('frame'); LITTER = o.get('litter')
         ASPECT = o.get('aspect', 1.0); EXTRA_STRUCT = o.get('extra', [])
         if 'giants' in o: GIANTS = [tuple(g) for g in o['giants']]
         if 'edge' in o: EDGE = [tuple(e) for e in o['edge']]

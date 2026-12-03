@@ -20,6 +20,14 @@ firefly dots and stars are post-processing. Owner decisions: no unicorn; warden 
 reserved for the banner); more forest; greener night over a day variant. Minecraft's pack-menu rendering of the icon is not
 separately confirmed.
 
+2026-12-03 (owner): Mallorn leaf litter added to the icon and the banner (`layout.py` `with_litter`): the worldgen scatter
+round every tree (`mallorn_leaf_carpet_scatter_feature`: amount 1-4, random facing, level ground only, never on a trunk or a
+flower), plus trees standing just outside the frame so a patch lands in the empty foreground (icon: lower right, opposite
+the hart; banner: along the bottom of the lawn, clear of the hart's hooves and the Warden). A litter cell replaces the tall
+grass or fern standing there. The re-render also brings the village as it is now (more lit windows than in October); the
+owner accepted that. The icon stays a scene exception to the workspace pack-icon house style
+(`.claude/skills/bedrock-art/references/pack-icons.md`).
+
 ## Promo banner
 
 Final 2026-10-28: owner chose the "moon" variant. `docs/media/promo_banner_1920.png` (1920x1080), `promo_banner_1280.png`, and
@@ -30,7 +38,7 @@ figure; elves only inside the railings, doing things ("alive, not a school photo
 engine's texture-mesh transform (not compared with the game); elves read as small figures.
 
 Key-art generator: `python -B mods/lothlorien/tools/key_art/make_key_art.py [icon] [banner]` rebuilds both images into
-`temp/key_art/` (pixel-identical to the accepted files, 2026-10-28); install by copying (see its docstring). Generic parts
+`temp/key_art/` (or `--out DIR`; pixel-identical to the installed files, 2026-12-03); install by copying (see its docstring). Generic parts
 (perspective renderer, `.mcstructure` reader, vanilla font) are in `.claude/skills/bedrock-art/scripts/`. Commit: `Add night
 key art: pack icon, promo banner, logo and generator`. The in-game banner pattern is `design/banner.png`.
 

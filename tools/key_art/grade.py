@@ -1,10 +1,10 @@
 """night grading of a rendered buffer set (npz) -> icon candidate.
 Layers: 0 far, 1 tree, 2 ground, 3 lamp, 4 tree2, 10+ entities."""
-import sys, json, math
+import os, sys, json, math
 import numpy as np
 from PIL import Image, ImageFilter
 
-W = 'temp/key_art'
+W = os.environ.get('KEY_ART_DIR', 'temp/key_art')  # work folder; make_key_art.py --out sets it
 
 
 def hexc(h):
@@ -29,7 +29,7 @@ def grade(tag, P):
     light[ent] = hexc(P['moon_ent'])
     # block light (Minecraft-style): level = emitter - manhattan distance, brightness curve L/(4-3L) on L/15
     if P.get('blocklight') and 'lights' in d and len(d['lights']):
-        cfg = json.load(open(f'temp/key_art/{tag}.json'))
+        cfg = json.load(open(f'{W}/{tag}.json'))
         eye = np.array(cfg['eye'], float); ry, rp = math.radians(cfg['dir'][0]), math.radians(cfg['dir'][1])
         fwd = np.array([math.cos(rp)*math.sin(ry), math.sin(rp), math.cos(rp)*math.cos(ry)])
         right = np.cross(fwd, [0, 1, 0]); right /= np.linalg.norm(right); up = np.cross(right, fwd)
@@ -144,7 +144,7 @@ if __name__ == '__main__':
     tag = sys.argv[1]
     P = dict(DEFAULT, **(json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}))
     if 'ff_box' in P:
-        P['fireflies'] = fireflies(f'temp/key_art/{tag}.json', P.get('ff_n', 14), P.get('ff_seed', 5), P['ff_box'])
+        P['fireflies'] = fireflies(f'{W}/{tag}.json', P.get('ff_n', 14), P.get('ff_seed', 5), P['ff_box'])
     img = grade(tag, P)
     if P.get('title'):
         sys.path[:0] = ['.claude/skills/bedrock-art/scripts']

@@ -4,7 +4,7 @@ which soft3d mirrors back, so world east stays east."""
 import json
 from pathlib import Path
 from PIL import Image
-import sys, glob
+import os, sys, glob
 sys.path[:0] = ['.claude/skills/bedrock-art/scripts']
 import mcs
 import numpy as np
@@ -12,7 +12,7 @@ import soft3d
 
 RP = Path('mods/lothlorien/lothlorien_rp')
 VAN = Path('reference/vanilla/current/resource_packs/vanilla/textures/blocks')
-W = Path('temp/key_art')
+W = Path(os.environ.get('KEY_ART_DIR', 'temp/key_art'))
 
 
 def T(n):
@@ -28,7 +28,7 @@ TILES = {'log_side': T('mallorn_log_side'), 'log_top': T('mallorn_log_top'), 'le
          'gold': T('mallorn_golden_leaves'), 'trapdoor': T('mallorn_trapdoor'), 'moss': None, 'moss_tip': None,
          'vine_b': None, 'vine_h': None, 'elanor': T('elanor'), 'niphredil': T('niphredil'), 'jar_glass': T('elven_jar_glass'),
          'jar_inner': T('elven_jar_inner'), 'lamp_h': T('elven_lamp_heartwood'), 'lwood_h': T('elven_lantern_wood_heartwood'),
-         'tallgrass': VAN / 'tallgrass_carried.tga', 'fern': VAN / 'fern_carried.tga'}
+         'tallgrass': VAN / 'tallgrass_carried.tga', 'fern': VAN / 'fern_carried.tga', 'litter': T('mallorn_leaf_carpet')}
 
 
 def newest(name):
@@ -177,6 +177,9 @@ def add_blocks(layer, bl, wx, wy, wz, lamp_layer='lamp'):
             cross(layer, X, Y, Z, short)
         elif short == 'firefly_jar':
             stamp(lamp_layer, 'firefly_jar.geo.json', X, Y, Z, {'glass': 'jar_glass', 'inner': 'jar_inner'}, 'lamp')
+        elif short == 'mallorn_leaf_carpet':  # the plain ground_cover geometry: its grass_overlay twin draws the grass top the scene has already
+            stamp(layer, f"ground_cover_{st.get('lothlorien:amount', 1)}.geo.json", X, Y, Z, {}, 'litter', ['cover'],
+                  xf=[0, YROT[st.get('minecraft:cardinal_direction', 'north')], 0])
         elif short == 'green_carpet':
             cube(layer, X, Y, Z, {k: 'carpet' for k in FACES}, h=1)
         else:

@@ -1,12 +1,12 @@
 """render real structures + entities with soft3d into raw buffers (npz + preview png)."""
-import json, math, sys, time
+import json, math, os, sys, time
 sys.path[:0] = ['mods/lothlorien/tools/key_art', '.claude/skills/bedrock-art/scripts']  # run from the workspace root
 import numpy as np, soft3d
 import scene as scene2
 from PIL import Image
 
 S = 'mods/lothlorien/lothlorien_bp/structures/lothlorien/'
-W = 'temp/key_art'
+W = os.environ.get('KEY_ART_DIR', 'temp/key_art')
 
 
 def entity(path, gid):
@@ -36,6 +36,9 @@ def shoot(cfg):
         scene2.ground(g[0], g[1], g[2], g[3], lambda x, z: -1 + (1 if z > g[4] + (x % 3 == 0) else 0))
     for layer, kind, x, y, z in cfg.get('plants', []):
         scene2.cross(layer, x, y, z, kind)
+    for layer, x, y, z, amount, facing in cfg.get('litter', []):
+        scene2.add_blocks(layer, {(0, 0, 0): ('lothlorien:mallorn_leaf_carpet', {'lothlorien:amount': amount,
+                          'minecraft:cardinal_direction': facing})}, x, y, z)
     geo = scene2.write()
     atlas = soft3d.load(f'{W}/atlas2.png')
     glows = [(scene2.NAMES.index(n) * 16, scene2.NAMES.index(n) * 16 + 16) for n in scene2.GLOW]

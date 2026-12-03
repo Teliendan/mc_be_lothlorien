@@ -1,5 +1,5 @@
 """banner scene config = icon scene builder + extended village + warden with bow + elves on decks."""
-import json, sys, math
+import json, os, sys, math
 sys.path[:0] = ['mods/lothlorien/tools/key_art', '.claude/skills/bedrock-art/scripts']  # run from the workspace root
 import numpy as np
 import layout as b
@@ -37,11 +37,11 @@ def make(tag, o):
                               e[3] if len(e) > 3 else {}])
     # keep generated trees away from the warden
     c['trees'] = [t for t in c['trees'] if math.hypot(t[3] - wx, t[4] - wz) > 8]
-    return c
+    return b.with_litter(c, o['litter']) if 'litter' in o else c
 
 
 if __name__ == '__main__':
     tag = sys.argv[1]
     o = {}
     o.update(json.loads(sys.argv[2]) if len(sys.argv) > 2 else {})
-    json.dump(make(tag, o), open(f'temp/key_art/{tag}.json', 'w'))
+    json.dump(make(tag, o), open(os.environ.get('KEY_ART_DIR', 'temp/key_art') + f'/{tag}.json', 'w'))
