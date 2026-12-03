@@ -416,5 +416,206 @@
         "sha256": "258393605b810b7e87237e5b9d406bf228d39ff264a062f8d6ea226cd7881271"
       }
     ]
+  },
+  {
+    "featureId": "lothlorien:unicorn",
+    "id": "lothlorien:unicorn/no-passive-healing",
+    "text": "A unicorn does not slowly heal on its own like a horse. Give your bonded unicorn Elanor to heal it.",
+    "evidence": [
+      {
+        "path": "docs/parity/CREATURES.md",
+        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+      },
+      {
+        "path": "lothlorien_bp/entities/unicorn.json",
+        "sha256": "76ba647f1df61e9d0ac20d51fe904d658f9f57372514449742f3caeb83190c3b"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:elven_cloak",
+    "id": "lothlorien:elven_cloak/freezing",
+    "text": "Unlike leather armour, the cloak does not protect you from freezing in powder snow. Wear a leather helmet, leggings or boots with it.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/items/elven_cloak.json",
+        "sha256": "331e02036af7f372f728082eda2a30e5b0eb72094f0654840fa6cc6174311d29"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:galadhrim_arrow",
+    "id": "lothlorien:galadhrim_arrow/bow-only",
+    "text": "Only the Bow of the Galadhrim shoots these arrows; an ordinary bow or a crossbow cannot. They also cannot be made into tipped arrows.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/items/bow.json",
+        "sha256": "2ea8172b0b15623c968ea75c25c4040bf4db9f3ddd6b0bb089e306a487b57d4e"
+      },
+      {
+        "path": "lothlorien_bp/items/galadhrim_arrow.json",
+        "sha256": "61fc5c1ab4996a83da2c2cba4aef82db03d9bb96d83c405366aeb1989917647f"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:firefly",
+    "id": "lothlorien:firefly/dispenser",
+    "text": "A dispenser cannot catch or release fireflies. Catch them with a glass bottle and release them by hand.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "docs/parity/CREATURES.md",
+        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+      },
+      {
+        "path": "lothlorien_bp/entities/firefly.json",
+        "sha256": "ca378f2fe0cd5cdce88755a70238de85daf4e8d9765998be7ef17dff5a32880e"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:bottle_of_fireflies",
+    "id": "lothlorien:bottle_of_fireflies/dispenser",
+    "text": "A dispenser cannot catch or release fireflies. Catch them with a glass bottle and release them by hand.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "docs/parity/CREATURES.md",
+        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+      },
+      {
+        "path": "lothlorien_bp/items/bottle_of_fireflies.json",
+        "sha256": "e7d57d04d432dd6cb864f3bca9b90e2bc5cbd3e5c7967e344e8f950dce6ae1bd"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:elven_rope",
+    "id": "lothlorien:elven_rope/dispenser",
+    "text": "A dispenser cannot hang or extend Elven Rope. Place and lengthen it by hand.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/elven_rope.json",
+        "sha256": "9af023aef7ece0643e46451eb14b398d412fb43251191a06ef2eeabc0f65e557"
+      },
+      {
+        "path": "lothlorien_bp/items/elven_rope.json",
+        "sha256": "9ed7629ae84b03e849cc2b8f3eb0f3855f6307b7cb7068f55bae0b4ef12ef286"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:western_corn_seeds",
+    "id": "lothlorien:western_corn_seeds/villager-farmers",
+    "text": "Villager farmers do not plant or harvest Western Corn. Tend your corn fields yourself.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/western_corn.json",
+        "sha256": "3c539d7d04e43d0712e3fabcecb42291f4e8a66a940f0326371e4c77247d88e0"
+      },
+      {
+        "path": "lothlorien_bp/items/western_corn_seeds.json",
+        "sha256": "6ee1ab94280e3bf6b15ac3149e762a41b084011a908011cf6fe7639a420853d8"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:mallorn_planks",
+    "id": "lothlorien:mallorn_planks/anvil-repair",
+    "text": "These planks cannot repair wooden tools in an anvil. Use ordinary planks, such as oak, for the repair.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/mallorn_planks.json",
+        "sha256": "743d84c1fb71768fbfea44aa044baac33e71dc75e6785f8594649db95d3df57a"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:mallorn_heartwood_planks",
+    "id": "lothlorien:mallorn_heartwood_planks/anvil-repair",
+    "text": "These planks cannot repair wooden tools in an anvil. Use ordinary planks, such as oak, for the repair.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/mallorn_heartwood_planks.json",
+        "sha256": "1953254fae199157b6e20627fa6ba275f9c1b30a24ca408b01e6609739cd1bbe"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:mallorn_door",
+    "id": "lothlorien:mallorn_door/hinge-side",
+    "text": "The hinge side does not follow where you click. Placed beside a matching door that faces the same way, the new door hinges on the far side and the two open together; on its own it always hinges on the same side. For double doors, place the second door right next to the first.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/mallorn_door.json",
+        "sha256": "f224fb7373d8be9a8bd28b4864c63dce8f43b38570ac6719782c24942e71cd60"
+      },
+      {
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "148980ebb1045763dec47a88f7f372a715e8de93e64045173383064d6aa7ee15"
+      },
+      {
+        "path": "lothlorien_bp/scripts/control_rules.js",
+        "sha256": "9986d8b39d57629dcaf2973d8f57177f8096a97dcadb58212b1214498a9ff695"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:mallorn_heartwood_door",
+    "id": "lothlorien:mallorn_heartwood_door/hinge-side",
+    "text": "The hinge side does not follow where you click. Placed beside a matching door that faces the same way, the new door hinges on the far side and the two open together; on its own it always hinges on the same side. For double doors, place the second door right next to the first.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",
+        "sha256": "0679d5dab7de626bff831c4af22262324199a7b6e1d94c5188d7e270b852b3dc"
+      },
+      {
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "148980ebb1045763dec47a88f7f372a715e8de93e64045173383064d6aa7ee15"
+      },
+      {
+        "path": "lothlorien_bp/scripts/control_rules.js",
+        "sha256": "9986d8b39d57629dcaf2973d8f57177f8096a97dcadb58212b1214498a9ff695"
+      }
+    ]
   }
 ]
