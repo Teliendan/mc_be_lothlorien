@@ -899,7 +899,7 @@
   {
     "featureId": "lothlorien:mallorn_leaves",
     "id": "lothlorien:mallorn_leaves/use",
-    "text": "Leaves you place never decay. Nectar Blooms refill only with Mallorn Leaves directly above them, and dew forms only under Mallorn Leaves. Naturally grown leaves decay like vanilla leaves: when a log, wood or leaf next to them breaks, leaves that are no longer within ten leaves of a tree's log or wood start to fade, as slowly as oak leaves. Placing a log or leaves that reconnects them stops it. Vanilla and Mallorn leaves connect to each other.",
+    "text": "Nectar Blooms refill only with Mallorn Leaves directly above them, and dew forms only under Mallorn Leaves. Naturally grown leaves decay like vanilla leaves: when a log, wood or leaf next to them breaks, leaves that are no longer within ten leaves of a tree's log or wood start to fade, as slowly as oak leaves. Placing a log or leaves that reconnects them stops it. Vanilla and Mallorn leaves connect to each other.",
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
@@ -2053,7 +2053,7 @@
   {
     "featureId": "lothlorien:morning_dew_mechanic",
     "id": "lothlorien:morning_dew_mechanic/forming",
-    "text": "Dew appears on Mallorn Leaf Litter and Mallorn Blossom only from time {{lothlorien:rule/dew-start}} until before {{lothlorien:rule/dew-end}}: the end of the night and the early morning, a little over three minutes of a normal day. Sleeping through the night lands inside it. The chance of new dew is highest just before sunrise and fades to nothing by the end of the window, so the early part of the morning is the best time.",
+    "text": "Dew appears on Mallorn Leaf Litter and Mallorn Blossom only from the end of the night into the early morning, a little over three minutes of a normal day. Sleeping through the night lands inside it. The chance of new dew is highest just before sunrise and fades to nothing by the end of the window, so the early part of the morning is the best time.",
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/dew.js",

@@ -1733,7 +1733,7 @@
         {
           "id": "lothlorien:morning_dew/obtain",
           "kind": "gathering",
-          "text": "Fill a Dew Bottle with {{lothlorien:rule/dew-drops}} drops of dew from Mallorn Leaf Litter or Mallorn Blossom under Mallorn Leaves. Dew forms only early in the morning (time {{lothlorien:rule/dew-start}} until before {{lothlorien:rule/dew-end}}). Lamplighters also sell it, and the decorated pot at a root shrine holds one.",
+          "text": "Fill a Dew Bottle with {{lothlorien:rule/dew-drops}} drops of dew from Mallorn Leaf Litter or Mallorn Blossom under Mallorn Leaves. Dew forms only from the end of the night into the early morning. Lamplighters also sell it, and the decorated pot at a root shrine holds one.",
           "related": []
         }
       ],

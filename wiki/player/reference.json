@@ -345,7 +345,7 @@
       ],
       "production": [
         "Inside Lothlórien, a Friend can offer a Mallorn Acorn to an unalarmed, unleashed squirrel to start an errand; the same acorn heals a hurt squirrel. It runs away, digs and returns with one gift: most often a Chrysalis, otherwise a Nectar Bloom, Western Corn Seeds or Athelas. Stay close when it returns. After a successful gift, that squirrel has a cooldown of {{lothlorien:rule/errand-cooldown|duration}}.",
-        "A squirrel that is startled, already on an errand or resting after a gift says so and keeps the acorn (a hurt one resting after a gift still eats it to heal). Leashing, damage, separation or losing Friend standing can end the errand, and the squirrel tells you why; running past the forest edge does not. An errand that cannot finish ends after {{lothlorien:rule/errand-timeout|duration}}."
+        "A squirrel that is startled, already on an errand or resting after a gift says so and keeps the acorn (a hurt one resting after a gift still eats it to heal). Leashing, damage, moving more than 40 blocks away or losing Friend standing can end the errand, and the squirrel tells you why; running past the forest edge does not. An errand that cannot finish ends after {{lothlorien:rule/errand-timeout|duration}}."
       ],
       "dropNotes": []
     },
