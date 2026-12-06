@@ -207,7 +207,7 @@
   {
     "featureId": "lothlorien:mallorn_log",
     "id": "lothlorien:mallorn_log/first-person-swing",
-    "text": "Stripping it with an axe works, but your arm does not swing in your own first-person view. Other players, and you in third-person view, see the swing.",
+    "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
@@ -226,7 +226,7 @@
   {
     "featureId": "lothlorien:mallorn_wood",
     "id": "lothlorien:mallorn_wood/first-person-swing",
-    "text": "Stripping it with an axe works, but your arm does not swing in your own first-person view. Other players, and you in third-person view, see the swing.",
+    "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
@@ -245,7 +245,7 @@
   {
     "featureId": "lothlorien:mallorn_slab",
     "id": "lothlorien:mallorn_slab/first-person-swing",
-    "text": "Placing a second slab to make a double slab works, but your arm does not swing in your own first-person view. Other players, and you in third-person view, see the swing.",
+    "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
@@ -264,7 +264,7 @@
   {
     "featureId": "lothlorien:mallorn_heartwood_slab",
     "id": "lothlorien:mallorn_heartwood_slab/first-person-swing",
-    "text": "Placing a second slab to make a double slab works, but your arm does not swing in your own first-person view. Other players, and you in third-person view, see the swing.",
+    "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
@@ -283,7 +283,7 @@
   {
     "featureId": "lothlorien:nectar_bloom",
     "id": "lothlorien:nectar_bloom/first-person-swing",
-    "text": "Filling a glass bottle from a full bloom works, but your arm does not swing in your own first-person view. Other players, and you in third-person view, see the swing.",
+    "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
@@ -302,7 +302,7 @@
   {
     "featureId": "lothlorien:dew_bottle",
     "id": "lothlorien:dew_bottle/first-person-swing",
-    "text": "Collecting dew with a bottle works, but your arm does not swing in your own first-person view. Other players, and you in third-person view, see the swing.",
+    "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
@@ -321,7 +321,7 @@
   {
     "featureId": "lothlorien:bottle_of_fireflies",
     "id": "lothlorien:bottle_of_fireflies/first-person-swing",
-    "text": "Releasing the firefly works, but your arm does not swing in your own first-person view. Other players, and you in third-person view, see the swing.",
+    "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
@@ -340,7 +340,7 @@
   {
     "featureId": "lothlorien:growing",
     "id": "lothlorien:growing/first-person-swing",
-    "text": "Using bone meal on Lothlórien plants, Western Corn and Mallorn saplings works, but your arm does not swing in your own first-person view. Other players, and you in third-person view, see the swing.",
+    "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
