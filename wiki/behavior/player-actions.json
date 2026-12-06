@@ -1676,21 +1676,6 @@
   },
   {
     "featureId": "lothlorien:harmony",
-    "id": "lothlorien:harmony/defending",
-    "text": "Defending the forest is welcome: killing monsters, the animals they ride, or players the wardens are hunting never lowers your Harmony.",
-    "evidence": [
-      {
-        "path": "lothlorien_bp/scripts/harmony.js",
-        "sha256": "229d2dac0e1afed612cbeb44f4051ff3a14ffa73271b3fb2aa51ece3899384c7"
-      },
-      {
-        "path": "lothlorien_bp/scripts/harmony_game.js",
-        "sha256": "86f7b33c50de0aedcad18dbeaa9d61365d5a4bbc41e3955f14c29c19e33478da"
-      }
-    ]
-  },
-  {
-    "featureId": "lothlorien:harmony",
     "id": "lothlorien:harmony/status",
     "text": "Your Harmony status, an icon with its name, appears above the hotbar for a few seconds when it matters: when you enter Lothlórien, when your status changes, after a deed that costs Harmony (at most once every 30 seconds), when an animal or an elf turns you away because of it, when a warden greets you, and when the wardens start shooting at you. The Loremaster's and the traders' conversation windows show it too, below what the elf says.",
     "evidence": [
@@ -1713,6 +1698,44 @@
       {
         "path": "lothlorien_bp/scripts/trade.js",
         "sha256": "1c42f4aa4a300a57492b6dac4b6a8a483fbb0d80b13eed0785b3c5de257cbe35"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:harmony",
+    "id": "lothlorien:harmony/defending",
+    "text": "Defending the forest is welcome: killing monsters, the animals they ride, or players the wardens are hunting never lowers your Harmony.",
+    "evidence": [
+      {
+        "path": "lothlorien_bp/scripts/harmony.js",
+        "sha256": "229d2dac0e1afed612cbeb44f4051ff3a14ffa73271b3fb2aa51ece3899384c7"
+      },
+      {
+        "path": "lothlorien_bp/scripts/harmony_game.js",
+        "sha256": "86f7b33c50de0aedcad18dbeaa9d61365d5a4bbc41e3955f14c29c19e33478da"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:harmony",
+    "id": "lothlorien:harmony/village-territory",
+    "text": "Village decks and the ground beside or beneath them count as Lothlórien for Harmony, including village portions outside the forest biome.",
+    "evidence": [
+      {
+        "path": "lothlorien_bp/scripts/main.js",
+        "sha256": "5b820051ab4d9fdf2fcc6bfc0dfb283cc95122d7567367630d5c0d4d61da3569"
+      },
+      {
+        "path": "lothlorien_bp/scripts/loop_marker.js",
+        "sha256": "cdff8f5f289dffe29510aa5cb16c501af29cf3e6ef4bc97e7a1b8924500db67c"
+      },
+      {
+        "path": "lothlorien_bp/scripts/village_area.js",
+        "sha256": "a5e0e8c0c90796902f957c6d314331a59cd1fb201acea7dbc652051d56b253ea"
+      },
+      {
+        "path": "lothlorien_bp/scripts/village_planner.js",
+        "sha256": "3a1fcb1c5fad8bd356c6a9841c8f97947aa1bcc7b6df2964b41df80c97bb9dfd"
       }
     ]
   },
@@ -2516,29 +2539,6 @@
       {
         "path": "tools/root_shrine.mjs",
         "sha256": "28278cc457f041b57f5ae8c1c626089c20ad9fdfb283de6615d3beb9f299a0bd"
-      }
-    ]
-  },
-  {
-    "featureId": "lothlorien:harmony",
-    "id": "lothlorien:harmony/village-territory",
-    "text": "Village decks and the ground beside or beneath them count as Lothlórien for Harmony, including village portions outside the forest biome.",
-    "evidence": [
-      {
-        "path": "lothlorien_bp/scripts/main.js",
-        "sha256": "5b820051ab4d9fdf2fcc6bfc0dfb283cc95122d7567367630d5c0d4d61da3569"
-      },
-      {
-        "path": "lothlorien_bp/scripts/loop_marker.js",
-        "sha256": "cdff8f5f289dffe29510aa5cb16c501af29cf3e6ef4bc97e7a1b8924500db67c"
-      },
-      {
-        "path": "lothlorien_bp/scripts/village_area.js",
-        "sha256": "a5e0e8c0c90796902f957c6d314331a59cd1fb201acea7dbc652051d56b253ea"
-      },
-      {
-        "path": "lothlorien_bp/scripts/village_planner.js",
-        "sha256": "3a1fcb1c5fad8bd356c6a9841c8f97947aa1bcc7b6df2964b41df80c97bb9dfd"
       }
     ]
   },
