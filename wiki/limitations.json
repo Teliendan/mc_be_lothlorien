@@ -90,7 +90,7 @@
   {
     "featureId": "lothlorien:mallorn_leaves",
     "id": "lothlorien:mallorn_leaves/decay-trigger",
-    "text": "Naturally grown leaves only check for their tree when a log, wood or leaf next to them breaks or is placed. Leaves cut off in another way, such as a log pushed away by a piston or blocks changed with commands, stay until you break a log or leaf beside them.",
+    "text": "Leaves cut off from their tree by a piston moving a log, or by commands, stay until you break a log or leaf beside them.",
     "evidence": [
       {
         "path": "docs/TECHNICAL_NOTES.md",
@@ -501,25 +501,6 @@
       {
         "path": "lothlorien_bp/items/bottle_of_fireflies.json",
         "sha256": "e7d57d04d432dd6cb864f3bca9b90e2bc5cbd3e5c7967e344e8f950dce6ae1bd"
-      }
-    ]
-  },
-  {
-    "featureId": "lothlorien:elven_rope",
-    "id": "lothlorien:elven_rope/dispenser",
-    "text": "A dispenser cannot hang or extend Elven Rope. Place and lengthen it by hand.",
-    "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
-      },
-      {
-        "path": "lothlorien_bp/blocks/elven_rope.json",
-        "sha256": "9af023aef7ece0643e46451eb14b398d412fb43251191a06ef2eeabc0f65e557"
-      },
-      {
-        "path": "lothlorien_bp/items/elven_rope.json",
-        "sha256": "9ed7629ae84b03e849cc2b8f3eb0f3855f6307b7cb7068f55bae0b4ef12ef286"
       }
     ]
   },

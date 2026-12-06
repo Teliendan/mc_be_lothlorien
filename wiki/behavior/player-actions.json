@@ -292,7 +292,7 @@
   {
     "featureId": "lothlorien:galadhrim_arrow",
     "id": "lothlorien:galadhrim_arrow/use",
-    "text": "After hitting a creature, the arrow drops at the hit location for you to collect. Arrows stuck in blocks can also be picked up. Returned arrows can still be lost or destroyed.",
+    "text": "After hitting a creature, the arrow drops at the hit location for you to collect. Arrows stuck in blocks can also be picked up.",
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
@@ -1285,7 +1285,7 @@
   {
     "featureId": "lothlorien:phial_of_galadriel",
     "id": "lothlorien:phial_of_galadriel/use",
-    "text": "Hold it in your offhand: the open air around you lights up to level {{lothlorien:rule/phial-light}}, and spiders and cave spiders within {{lothlorien:rule/phial-radius}} blocks are pushed away. The light only fills empty air, not water or spaces taken by plants or blocks.",
+    "text": "Hold it in your offhand: the open air around you lights up to level {{lothlorien:rule/phial-light}}, and spiders and cave spiders within {{lothlorien:rule/phial-radius}} blocks are pushed away. It gives no light under water.",
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
@@ -1520,7 +1520,7 @@
   {
     "featureId": "lothlorien:firefly",
     "id": "lothlorien:firefly/care",
-    "text": "Tiny hovering insects that glow in the dark. Use a glass bottle to catch one. Its name and current health are kept when released. If your inventory has no room for the filled bottle, the catch is refused: the firefly stays free and a message says to make room.",
+    "text": "Tiny hovering insects that glow in the dark. Use a glass bottle to catch one. A named firefly keeps its name when released. If your inventory has no room for the filled bottle, the catch is refused: the firefly stays free and a message says to make room.",
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",

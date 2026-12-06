@@ -78,7 +78,7 @@
         }
       ],
       "production": [
-        "Antlers found on the ground are naturally generated decorations. Collect them from the forest floor."
+        "Antlers also lie on the forest floor, where you can collect them."
       ],
       "dropNotes": [
         "Fawns drop nothing. Only adult bucks can drop an antler; adult does do not."
@@ -250,7 +250,7 @@
         }
       ],
       "production": [
-        "Use an empty glass bottle on a living firefly to obtain a Bottle of Fireflies. Use it against a block face with air beside it to release the firefly and recover the glass bottle. Its name and remaining health are preserved. Released fireflies do not ordinarily despawn."
+        "Use an empty glass bottle on a living firefly to obtain a Bottle of Fireflies. Use it against a block face with air beside it to release the firefly and recover the glass bottle. A named firefly keeps its name. Released fireflies do not ordinarily despawn."
       ],
       "dropNotes": []
     },
@@ -403,7 +403,7 @@
         }
       ],
       "production": [
-        "Adult swans shed {{lothlorien:rule/swan-shed-count}} feather every {{lothlorien:rule/swan-shed-min}}-{{lothlorien:rule/swan-shed-max}} seconds. Cygnets do not; this is separate from death drops."
+        "Adult swans shed {{lothlorien:rule/swan-shed-count}} feather every {{lothlorien:rule/swan-shed-min}}-{{lothlorien:rule/swan-shed-max}} seconds. Cygnets do not."
       ],
       "dropNotes": [
         "Cygnets drop nothing."
@@ -639,7 +639,7 @@
   {
     "featureId": "lothlorien:silver_belt",
     "details": {
-      "introduction": "Held offhand. Grants Regeneration level {{lothlorien:rule/belt-level}} while your health is strictly below half your maximum.",
+      "introduction": "Held offhand. Grants Regeneration level {{lothlorien:rule/belt-level}} while your health is below half your maximum.",
       "equipment": {
         "summary": "Hold the belt in your offhand to recover health when badly injured.",
         "stats": [
@@ -649,7 +649,7 @@
           },
           {
             "label": "Activation",
-            "value": "Health below {{lothlorien:rule/belt-health-fraction}} of your maximum; exactly that threshold does not trigger it."
+            "value": "Health below {{lothlorien:rule/belt-health-fraction}} of your maximum."
           },
           {
             "label": "Effect",
@@ -781,7 +781,7 @@
   {
     "featureId": "lothlorien:phial_of_galadriel",
     "details": {
-      "introduction": "Held offhand. Creates nearby light in available air and repels spiders. It does not replace plants, solid blocks or fluids.",
+      "introduction": "Held offhand. Lights up the area around you and repels spiders.",
       "equipment": {
         "summary": "Hold the phial in your offhand to light your surroundings and repel spiders.",
         "stats": [
@@ -858,7 +858,7 @@
   {
     "featureId": "lothlorien:galadhrim_arrow",
     "details": {
-      "introduction": "Custom ammunition for the Bow of the Galadhrim.",
+      "introduction": "Arrows for the Bow of the Galadhrim that you can pick up again after a hit.",
       "equipment": {
         "summary": "Recoverable ammunition for the Bow of the Galadhrim.",
         "stats": [
@@ -946,8 +946,7 @@
         ],
         "notes": [
           "Draw fully for the strongest shot.",
-          "Galadhrim Arrows drop where they hit a creature, ready to collect. Ordinary arrows do not gain this recovery effect.",
-          "It cannot replace a normal bow in a dispenser crafting recipe."
+          "Galadhrim Arrows drop where they hit a creature, ready to collect. Ordinary arrows do not gain this recovery effect."
         ]
       }
     },
