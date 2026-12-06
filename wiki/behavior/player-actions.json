@@ -211,7 +211,38 @@
   {
     "featureId": "lothlorien:elven_rope",
     "id": "lothlorien:elven_rope/use",
-    "text": "Use it on a wall to hang a rope, then use more rope on it to make it longer. Jump or move forward to climb, let go to slide down, and sneak to stay at your height. Breaking any piece, or the wall behind it, drops the whole connected rope so you can pick it up. Nothing can hang from the rope, so lanterns and other blocks cannot be attached to it. A Slow Falling potion keeps working while you climb; a Levitation effect overrides the rope.",
+    "text": "Use it on a wall to hang a rope, then use more rope on it to make it longer. Jump or move forward to climb, let go to slide down, and sneak to stay at your height. A Slow Falling potion keeps working while you climb; a Levitation effect overrides the rope.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/elven_rope.json",
+        "sha256": "9af023aef7ece0643e46451eb14b398d412fb43251191a06ef2eeabc0f65e557"
+      },
+      {
+        "path": "lothlorien_bp/blocks/elven_rope_hanging.json",
+        "sha256": "9c407879cc182287085b02a9313e44c24a9c95df4a0d746cbcfbafcd041d39ef"
+      },
+      {
+        "path": "lothlorien_bp/items/elven_rope.json",
+        "sha256": "9ed7629ae84b03e849cc2b8f3eb0f3855f6307b7cb7068f55bae0b4ef12ef286"
+      },
+      {
+        "path": "lothlorien_bp/scripts/elven_rope.js",
+        "sha256": "971a575024815022860b7a63e8e1b4f04ce5c9766d06a3b3d0d10158e8694d47"
+      },
+      {
+        "path": "lothlorien_bp/scripts/elven_rope_rules.js",
+        "sha256": "ed6ea279f15006582e0a6d14529b9d4a0b4bb90979e9c675ae36d10cb894b011"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:elven_rope",
+    "id": "lothlorien:elven_rope/breaking",
+    "text": "Breaking any piece, or the wall behind it, drops the whole connected rope so you can pick it up. Nothing can hang from the rope, so lanterns and other blocks cannot be attached to it.",
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
@@ -299,7 +330,26 @@
   {
     "featureId": "lothlorien:great_mallorn_nut",
     "id": "lothlorien:great_mallorn_nut/use",
-    "text": "Plant to grow a Great Mallorn {{lothlorien:rule/tree-width}} blocks wide and {{lothlorien:rule/tree-height}} blocks tall including roots reaching {{lothlorien:rule/tree-roots}} blocks below ground. The sprout needs light level {{lothlorien:rule/tree-growth-light}} or more. Before growing, it checks for built blocks in the tree's space. If it finds an obstruction, it stays a sprout and warns nearby players with the block name and coordinates. Break the sprout to recover the nut and replant farther from buildings. The nut also fits in a flower pot, where it stays a sprout and comes out again as the nut. Natural terrain and unstripped logs may be replaced, so leave space around anything you want to preserve. Bone meal does not speed growth.",
+    "text": "Plant to grow a Great Mallorn {{lothlorien:rule/tree-width}} blocks wide and {{lothlorien:rule/tree-height}} blocks tall including roots reaching {{lothlorien:rule/tree-roots}} blocks below ground. The sprout needs light level {{lothlorien:rule/tree-growth-light}} or more. Bone meal does not speed growth. The nut also fits in a flower pot, where it stays a sprout and comes out again as the nut.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/great_mallorn_nut.json",
+        "sha256": "896b4c5f750cfa47688453c0b1a98ee5b5ff5306d75bf8c9005846b46770a232"
+      },
+      {
+        "path": "lothlorien_bp/items/great_mallorn_nut.json",
+        "sha256": "0befb10a3b70be5d27d3f00abf06af9ff4d5ecf4d76fe89e21395ff5d082bebd"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:great_mallorn_nut",
+    "id": "lothlorien:great_mallorn_nut/space",
+    "text": "Before growing, it checks for built blocks in the tree's space. If it finds an obstruction, it stays a sprout and warns nearby players with the block name and coordinates. Break the sprout to recover the nut and replant farther from buildings. Natural terrain and unstripped logs may be replaced, so leave space around anything you want to preserve.",
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
@@ -1123,7 +1173,69 @@
   {
     "featureId": "lothlorien:chrysalis",
     "id": "lothlorien:chrysalis/use",
-    "text": "Place it on top of a block, on the side of a block or under a block. It drops if the block it sits on is removed, and breaking it gives it back. Over about 20 minutes it darkens in four steps; then, in daylight, a Butterfly of a random colour hatches and the Chrysalis is gone. The Butterfly never despawns and stays within {{lothlorien:rule/chrysalis-home}} blocks of where it hatched. A lead moves its home to where you release it, and a flower lures it away for a while. A Golden Dandelion pauses the Chrysalis and a second one restarts it from the beginning (both are used up). Bone meal does nothing to it.",
+    "text": "Place it on top of a block, on the side of a block or under a block. It drops if the block it sits on is removed, and breaking it gives it back. Over about 20 minutes it darkens in four steps; then, in daylight, a Butterfly of a random colour hatches and the Chrysalis is gone. Bone meal does nothing to it.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/chrysalis.json",
+        "sha256": "46427fdf73fe573bb4291d3220e1fc7ba7837c078dd62a4d1b11e177d4e50ea6"
+      },
+      {
+        "path": "lothlorien_bp/entities/butterfly.json",
+        "sha256": "0c25b7de0b355b5c8c22c5c2c6b7cf2c21a2c7d3ccb185b63ca75e8a41d5f94c"
+      },
+      {
+        "path": "lothlorien_bp/items/chrysalis.json",
+        "sha256": "9df749a9b395623e458d07b27d3eed050ba7c04bacade29515a439d8a7bc31e2"
+      },
+      {
+        "path": "lothlorien_bp/scripts/chrysalis.js",
+        "sha256": "ff2eae49274dba05ca9a12652774035fb913aac8add89b3590fee50f28382efb"
+      },
+      {
+        "path": "lothlorien_bp/scripts/chrysalis_rules.js",
+        "sha256": "fc565d4dfc0bf5386cacc1d988b854bb354dd878f07161990e0d346c45417642"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:chrysalis",
+    "id": "lothlorien:chrysalis/pausing",
+    "text": "A Golden Dandelion pauses the Chrysalis and a second one restarts it from the beginning (both are used up).",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+      },
+      {
+        "path": "lothlorien_bp/blocks/chrysalis.json",
+        "sha256": "46427fdf73fe573bb4291d3220e1fc7ba7837c078dd62a4d1b11e177d4e50ea6"
+      },
+      {
+        "path": "lothlorien_bp/entities/butterfly.json",
+        "sha256": "0c25b7de0b355b5c8c22c5c2c6b7cf2c21a2c7d3ccb185b63ca75e8a41d5f94c"
+      },
+      {
+        "path": "lothlorien_bp/items/chrysalis.json",
+        "sha256": "9df749a9b395623e458d07b27d3eed050ba7c04bacade29515a439d8a7bc31e2"
+      },
+      {
+        "path": "lothlorien_bp/scripts/chrysalis.js",
+        "sha256": "ff2eae49274dba05ca9a12652774035fb913aac8add89b3590fee50f28382efb"
+      },
+      {
+        "path": "lothlorien_bp/scripts/chrysalis_rules.js",
+        "sha256": "fc565d4dfc0bf5386cacc1d988b854bb354dd878f07161990e0d346c45417642"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:chrysalis",
+    "id": "lothlorien:chrysalis/butterfly",
+    "text": "The Butterfly never despawns and stays within {{lothlorien:rule/chrysalis-home}} blocks of where it hatched. A lead moves its home to where you release it, and a flower lures it away for a while.",
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
@@ -1918,7 +2030,37 @@
   {
     "featureId": "lothlorien:morning_dew_mechanic",
     "id": "lothlorien:morning_dew_mechanic/forming",
-    "text": "Dew appears on Mallorn Leaf Litter and Mallorn Blossom only from time {{lothlorien:rule/dew-start}} until before {{lothlorien:rule/dew-end}}: the end of the night and the early morning, a little over three minutes of a normal day. Sleeping through the night lands inside it. It needs Mallorn Leaves somewhere above the cover, up to forty blocks up; a roof or other blocks in between do not stop it. It forms at random and only where the world is active around a player. Each cover is checked just a few times during the window, so patches are scattered and some covers stay dry; more covers mean more dew. Blossoms get dew about twice as often as leaf litter. The number of segments in the block makes no difference: one segment and a full four-segment block gather dew the same way, one drop at a time. The chance of new dew is highest just before sunrise and fades to nothing by the end of the window, so the early part of the morning is the best time.",
+    "text": "Dew appears on Mallorn Leaf Litter and Mallorn Blossom only from time {{lothlorien:rule/dew-start}} until before {{lothlorien:rule/dew-end}}: the end of the night and the early morning, a little over three minutes of a normal day. Sleeping through the night lands inside it. The chance of new dew is highest just before sunrise and fades to nothing by the end of the window, so the early part of the morning is the best time.",
+    "evidence": [
+      {
+        "path": "lothlorien_bp/scripts/dew.js",
+        "sha256": "27cf027b9432acaa83f05c41871122b1f4a2dcaf4daca7e438bb6b96b4f3be13"
+      },
+      {
+        "path": "lothlorien_bp/scripts/dew_rules.js",
+        "sha256": "869d00bfe9bff61d358b74254d5d032301f35444593e48fe39a29a5138aba68c"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:morning_dew_mechanic",
+    "id": "lothlorien:morning_dew_mechanic/where",
+    "text": "It needs Mallorn Leaves somewhere above the cover, up to forty blocks up; a roof or other blocks in between do not stop it. It forms at random and only where the world is active around a player.",
+    "evidence": [
+      {
+        "path": "lothlorien_bp/scripts/dew.js",
+        "sha256": "27cf027b9432acaa83f05c41871122b1f4a2dcaf4daca7e438bb6b96b4f3be13"
+      },
+      {
+        "path": "lothlorien_bp/scripts/dew_rules.js",
+        "sha256": "869d00bfe9bff61d358b74254d5d032301f35444593e48fe39a29a5138aba68c"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:morning_dew_mechanic",
+    "id": "lothlorien:morning_dew_mechanic/how-much",
+    "text": "Each cover is checked just a few times during the window, so patches are scattered and some covers stay dry; more covers mean more dew. Blossoms get dew about twice as often as leaf litter. The number of segments in the block makes no difference: one segment and a full four-segment block gather dew the same way, one drop at a time.",
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/dew.js",
@@ -1933,7 +2075,22 @@
   {
     "featureId": "lothlorien:morning_dew_mechanic",
     "id": "lothlorien:morning_dew_mechanic/collecting",
-    "text": "Collecting a drop leaves the cover dry, and it can turn dewy again later in the same morning, so one cover can give several drops. Dew you leave alone may also dry by itself, more likely as the morning goes on, and any dew left when the window ends dries out soon afterwards. While dew is visible on a cover, an empty glass bottle or a partly filled Dew Bottle can collect it; each use adds one drop, and the partial bottle keeps its drops between mornings.",
+    "text": "While dew is visible on a cover, an empty glass bottle or a partly filled Dew Bottle can collect it; each use adds one drop, and the partial bottle keeps its drops between mornings. Collecting a drop leaves the cover dry, and it can turn dewy again later in the same morning, so one cover can give several drops.",
+    "evidence": [
+      {
+        "path": "lothlorien_bp/scripts/dew.js",
+        "sha256": "27cf027b9432acaa83f05c41871122b1f4a2dcaf4daca7e438bb6b96b4f3be13"
+      },
+      {
+        "path": "lothlorien_bp/scripts/dew_rules.js",
+        "sha256": "869d00bfe9bff61d358b74254d5d032301f35444593e48fe39a29a5138aba68c"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:morning_dew_mechanic",
+    "id": "lothlorien:morning_dew_mechanic/drying",
+    "text": "Dew you leave alone may also dry by itself, more likely as the morning goes on, and any dew left when the window ends dries out soon afterwards.",
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/dew.js",
@@ -1948,7 +2105,22 @@
   {
     "featureId": "lothlorien:nectar_mechanic",
     "id": "lothlorien:nectar_mechanic/refilling",
-    "text": "A Nectar Bloom hangs beneath Mallorn leaves and refills through three stages. Refilling is random: it only happens while Mallorn leaves (normal or golden) hang directly above the bloom, and a bloom with no leaves above stays as it is. On average it takes about one in-game day (roughly 20 minutes) from empty to full, and it only advances in areas the game is actively simulating near a player. Use an empty glass bottle on a full bloom to get one Mallorn Nectar; the bloom then starts again from empty. Partly filled blooms cannot be bottled. Shears or Silk Touch take the whole bloom instead.",
+    "text": "A Nectar Bloom hangs beneath Mallorn leaves and refills through three stages. Refilling is random: it only happens while Mallorn leaves (normal or golden) hang directly above the bloom, and a bloom with no leaves above stays as it is. On average it takes about one in-game day (roughly 20 minutes) from empty to full, and it only advances in areas the game is actively simulating near a player.",
+    "evidence": [
+      {
+        "path": "lothlorien_bp/scripts/nectar.js",
+        "sha256": "4f59a06740715868db48bd751a749c2d3e89dc25a39e53542f11db6db3e47cfa"
+      },
+      {
+        "path": "lothlorien_bp/scripts/nectar_rules.js",
+        "sha256": "b42376424523de46292379da7f9d798254ef73745d4afb9568eef74d37b8832a"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:nectar_mechanic",
+    "id": "lothlorien:nectar_mechanic/bottling",
+    "text": "Use an empty glass bottle on a full bloom to get one Mallorn Nectar; the bloom then starts again from empty. Partly filled blooms cannot be bottled. Shears or Silk Touch take the whole bloom instead.",
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/nectar.js",
