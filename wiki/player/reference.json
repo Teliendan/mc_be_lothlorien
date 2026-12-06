@@ -435,6 +435,10 @@
       "summary": "A rare, timid forest encounter.",
       "sections": [
         {
+          "title": "Where to find",
+          "text": "Unicorns live alone on open grass anywhere in Lothlórien, far less often than deer. You seldom see two at once."
+        },
+        {
           "title": "Approach",
           "text": "Wild unicorns are wary of strangers; each player's own Harmony decides how far one keeps from that player. Give them space and avoid frightening nearby animals."
         }
@@ -490,6 +494,14 @@
       {
         "path": "lothlorien_bp/scripts/unicorn_rules.js",
         "sha256": "3d8fa344316eafd953e293e405b67f764f35817c382fe7e830a9d546e23ddafb"
+      },
+      {
+        "path": "lothlorien_bp/spawn_rules/unicorn.json",
+        "sha256": "b2d51d191441c4949b1a23390ddae350066893127d28a48deaa7e18ddc863084"
+      },
+      {
+        "path": "lothlorien_bp/spawn_rules/deer.json",
+        "sha256": "3aab1d881a86774bb0c46c27ba8ccc4323e4ef8ccd5ee47e5002dfcb172e7150"
       }
     ]
   },
@@ -499,6 +511,10 @@
       "group": "wildlife",
       "summary": "A solitary white hart, always bearing antlers.",
       "sections": [
+        {
+          "title": "Where to find",
+          "text": "White deer live alone on open grass in Lothlórien, most often deep in the forest. More than 40 blocks from its edge you meet about one for every ten deer; near the edge they are rare. You seldom see two at once."
+        },
         {
           "title": "Approach",
           "text": "A white deer shares the ordinary deer's Harmony-based wariness: each player's own Harmony decides how far it keeps from that player. Approach gently and avoid alarming it."
@@ -545,6 +561,14 @@
       {
         "path": "lothlorien_bp/scripts/white_deer_rules.js",
         "sha256": "2952e95871be2c3747a255d6b4ea055106da2b677aa889f0dddae925e9826ae4"
+      },
+      {
+        "path": "lothlorien_bp/spawn_rules/white_deer.json",
+        "sha256": "f99e5cca099443bcab84b936b5432162f9f2484bc9705b0213d45e055b51b5d0"
+      },
+      {
+        "path": "lothlorien_bp/scripts/depth.js",
+        "sha256": "c240a9140a5f7342def30cce5efeff3a064645a24155598ac1eca7cb8710eba4"
       }
     ]
   },
