@@ -28,8 +28,8 @@
   },
   {
     "featureId": "lothlorien:unicorn",
-    "id": "lothlorien:unicorn/fall-damage",
-    "text": "A unicorn takes ordinary fall damage. Choose a safe route down.",
+    "id": "lothlorien:unicorn/no-passive-healing",
+    "text": "A unicorn does not slowly heal on its own like a horse. Give your bonded unicorn Elanor to heal it.",
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
@@ -38,14 +38,6 @@
       {
         "path": "lothlorien_bp/entities/unicorn.json",
         "sha256": "76ba647f1df61e9d0ac20d51fe904d658f9f57372514449742f3caeb83190c3b"
-      },
-      {
-        "path": "lothlorien_bp/scripts/unicorn.js",
-        "sha256": "f1d790ab36afd577d60a50b85af1491ee2da011500cd9e8087fadaebf10cab57"
-      },
-      {
-        "path": "lothlorien_bp/scripts/unicorn_rules.js",
-        "sha256": "3d8fa344316eafd953e293e405b67f764f35817c382fe7e830a9d546e23ddafb"
       }
     ]
   },
@@ -168,39 +160,47 @@
   },
   {
     "featureId": "lothlorien:mallorn_door",
-    "id": "lothlorien:mallorn_door/mob-opening",
-    "text": "Elves, villagers and other mobs cannot open this door; they only walk through it while it stands open. Where elves or villagers should come and go, leave it open or use a vanilla wooden door: elves and Elven Wardens open those.",
+    "id": "lothlorien:mallorn_door/hinge-side",
+    "text": "The hinge side does not follow where you click. Placed beside a matching door that faces the same way, the new door hinges on the far side and the two open together; on its own it always hinges on the same side. For double doors, place the second door right next to the first.",
     "evidence": [
       {
-        "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "717af75ff39f4c6ceb984b223e3efc31e239c4ef72400022a783288e2c2d8ac7"
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_door.json",
         "sha256": "f224fb7373d8be9a8bd28b4864c63dce8f43b38570ac6719782c24942e71cd60"
       },
       {
-        "path": "lothlorien_bp/entities/elf.json",
-        "sha256": "8d2964c7e31effaf8791f01179908e3baf9f157eae4f1d8f2dc9c6079d2eb5e3"
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "148980ebb1045763dec47a88f7f372a715e8de93e64045173383064d6aa7ee15"
+      },
+      {
+        "path": "lothlorien_bp/scripts/control_rules.js",
+        "sha256": "9986d8b39d57629dcaf2973d8f57177f8096a97dcadb58212b1214498a9ff695"
       }
     ]
   },
   {
     "featureId": "lothlorien:mallorn_heartwood_door",
-    "id": "lothlorien:mallorn_heartwood_door/mob-opening",
-    "text": "Elves, villagers and other mobs cannot open this door; they only walk through it while it stands open. Where elves or villagers should come and go, leave it open or use a vanilla wooden door: elves and Elven Wardens open those.",
+    "id": "lothlorien:mallorn_heartwood_door/hinge-side",
+    "text": "The hinge side does not follow where you click. Placed beside a matching door that faces the same way, the new door hinges on the far side and the two open together; on its own it always hinges on the same side. For double doors, place the second door right next to the first.",
     "evidence": [
       {
-        "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "717af75ff39f4c6ceb984b223e3efc31e239c4ef72400022a783288e2c2d8ac7"
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",
         "sha256": "0679d5dab7de626bff831c4af22262324199a7b6e1d94c5188d7e270b852b3dc"
       },
       {
-        "path": "lothlorien_bp/entities/elf.json",
-        "sha256": "8d2964c7e31effaf8791f01179908e3baf9f157eae4f1d8f2dc9c6079d2eb5e3"
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "148980ebb1045763dec47a88f7f372a715e8de93e64045173383064d6aa7ee15"
+      },
+      {
+        "path": "lothlorien_bp/scripts/control_rules.js",
+        "sha256": "9986d8b39d57629dcaf2973d8f57177f8096a97dcadb58212b1214498a9ff695"
       }
     ]
   },
@@ -419,8 +419,8 @@
   },
   {
     "featureId": "lothlorien:unicorn",
-    "id": "lothlorien:unicorn/no-passive-healing",
-    "text": "A unicorn does not slowly heal on its own like a horse. Give your bonded unicorn Elanor to heal it.",
+    "id": "lothlorien:unicorn/fall-damage",
+    "text": "A unicorn takes ordinary fall damage. Choose a safe route down.",
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
@@ -429,6 +429,14 @@
       {
         "path": "lothlorien_bp/entities/unicorn.json",
         "sha256": "76ba647f1df61e9d0ac20d51fe904d658f9f57372514449742f3caeb83190c3b"
+      },
+      {
+        "path": "lothlorien_bp/scripts/unicorn.js",
+        "sha256": "f1d790ab36afd577d60a50b85af1491ee2da011500cd9e8087fadaebf10cab57"
+      },
+      {
+        "path": "lothlorien_bp/scripts/unicorn_rules.js",
+        "sha256": "3d8fa344316eafd953e293e405b67f764f35817c382fe7e830a9d546e23ddafb"
       }
     ]
   },
@@ -555,47 +563,39 @@
   },
   {
     "featureId": "lothlorien:mallorn_door",
-    "id": "lothlorien:mallorn_door/hinge-side",
-    "text": "The hinge side does not follow where you click. Placed beside a matching door that faces the same way, the new door hinges on the far side and the two open together; on its own it always hinges on the same side. For double doors, place the second door right next to the first.",
+    "id": "lothlorien:mallorn_door/mob-opening",
+    "text": "Elves, villagers and other mobs cannot open this door; they only walk through it while it stands open. Where elves or villagers should come and go, leave it open or use a vanilla wooden door: elves and Elven Wardens open those.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "717af75ff39f4c6ceb984b223e3efc31e239c4ef72400022a783288e2c2d8ac7"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_door.json",
         "sha256": "f224fb7373d8be9a8bd28b4864c63dce8f43b38570ac6719782c24942e71cd60"
       },
       {
-        "path": "lothlorien_bp/scripts/blocks.js",
-        "sha256": "148980ebb1045763dec47a88f7f372a715e8de93e64045173383064d6aa7ee15"
-      },
-      {
-        "path": "lothlorien_bp/scripts/control_rules.js",
-        "sha256": "9986d8b39d57629dcaf2973d8f57177f8096a97dcadb58212b1214498a9ff695"
+        "path": "lothlorien_bp/entities/elf.json",
+        "sha256": "8d2964c7e31effaf8791f01179908e3baf9f157eae4f1d8f2dc9c6079d2eb5e3"
       }
     ]
   },
   {
     "featureId": "lothlorien:mallorn_heartwood_door",
-    "id": "lothlorien:mallorn_heartwood_door/hinge-side",
-    "text": "The hinge side does not follow where you click. Placed beside a matching door that faces the same way, the new door hinges on the far side and the two open together; on its own it always hinges on the same side. For double doors, place the second door right next to the first.",
+    "id": "lothlorien:mallorn_heartwood_door/mob-opening",
+    "text": "Elves, villagers and other mobs cannot open this door; they only walk through it while it stands open. Where elves or villagers should come and go, leave it open or use a vanilla wooden door: elves and Elven Wardens open those.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "32d9686e9d49d16f8df7ec52a0a943e1f98bfdefc3bd8929e8dddf1a7e0facda"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "717af75ff39f4c6ceb984b223e3efc31e239c4ef72400022a783288e2c2d8ac7"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",
         "sha256": "0679d5dab7de626bff831c4af22262324199a7b6e1d94c5188d7e270b852b3dc"
       },
       {
-        "path": "lothlorien_bp/scripts/blocks.js",
-        "sha256": "148980ebb1045763dec47a88f7f372a715e8de93e64045173383064d6aa7ee15"
-      },
-      {
-        "path": "lothlorien_bp/scripts/control_rules.js",
-        "sha256": "9986d8b39d57629dcaf2973d8f57177f8096a97dcadb58212b1214498a9ff695"
+        "path": "lothlorien_bp/entities/elf.json",
+        "sha256": "8d2964c7e31effaf8791f01179908e3baf9f157eae4f1d8f2dc9c6079d2eb5e3"
       }
     ]
   }

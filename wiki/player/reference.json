@@ -114,16 +114,16 @@
           "text": "Gardeners, healers, woodwrights, lamplighters and the Loremaster inhabit newly generated villages. Visit their trees to find lessons, requests and shops."
         },
         {
-          "title": "Trading & progression",
-          "text": "Gardeners, healers, woodwrights and lamplighters buy and sell supplies for emeralds. Guest and Friend stock expands at Welcome, Trusted and Elf-friend Renown; Friend Harmony improves prices. Uneasy standing limits stock to its starting level regardless of Renown, and Shunned or Hated players are refused. Final equipment needs both Elf-friend Renown and Friend Harmony."
+          "title": "Approach",
+          "text": "Elves flee when hurt, and wardens defend them. Healers roam farther during the day and return towards home at dusk."
         },
         {
           "title": "Lessons & requests",
           "text": "Speak with the Loremaster for lessons and profession requests. Finish Chapters I and II to unlock requests. One task slot is shared by deed lessons and requests: accept first, then perform the deed and turn it in. Deliver requests to the matching profession; the Loremaster accepts them when none lives nearby."
         },
         {
-          "title": "Approach",
-          "text": "Elves flee when hurt, and wardens defend them. Healers roam farther during the day and return towards home at dusk."
+          "title": "Trading & progression",
+          "text": "Gardeners, healers, woodwrights and lamplighters buy and sell supplies for emeralds. Guest and Friend stock expands at Welcome, Trusted and Elf-friend Renown; Friend Harmony improves prices. Uneasy standing limits stock to its starting level regardless of Renown, and Shunned or Hated players are refused. Final equipment needs both Elf-friend Renown and Friend Harmony."
         },
         {
           "title": "Healing & friendship",
@@ -745,20 +745,20 @@
             "value": "Chest"
           },
           {
-            "label": "Armor",
-            "value": "{{lothlorien:rule/cloak-armor}} armor points"
-          },
-          {
-            "label": "Durability",
-            "value": "{{lothlorien:rule/cloak-durability}}"
-          },
-          {
             "label": "Activation",
             "value": "Sneak without moving for {{lothlorien:rule/cloak-still-seconds|duration}}."
           },
           {
             "label": "Effect",
             "value": "Invisibility while you remain still and sneaking."
+          },
+          {
+            "label": "Armor",
+            "value": "{{lothlorien:rule/cloak-armor}} armor points"
+          },
+          {
+            "label": "Durability",
+            "value": "{{lothlorien:rule/cloak-durability}}"
           }
         ],
         "notes": [
@@ -924,12 +924,12 @@
         "summary": "A faster-drawing bow with the same damage as a normal bow. Use Galadhrim Arrows to recover ammunition after hits.",
         "stats": [
           {
-            "label": "Damage",
-            "value": "Same damage as a normal bow"
-          },
-          {
             "label": "Full draw",
             "value": "{{lothlorien:rule/bow-draw}} seconds"
+          },
+          {
+            "label": "Damage",
+            "value": "Same damage as a normal bow"
           },
           {
             "label": "Durability",
@@ -945,8 +945,8 @@
           }
         ],
         "notes": [
-          "Draw fully for the strongest shot.",
-          "Galadhrim Arrows drop where they hit a creature, ready to collect. Ordinary arrows do not gain this recovery effect."
+          "Galadhrim Arrows drop where they hit a creature, ready to collect. Ordinary arrows do not gain this recovery effect.",
+          "Draw fully for the strongest shot."
         ]
       }
     },
