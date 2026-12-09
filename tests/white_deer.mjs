@@ -393,7 +393,7 @@ test("guide beacon: invisible, weightless, untouchable helper that removes itsel
   assert.ok(!c["minecraft:is_collidable"] && !c["minecraft:despawn"]);
   assert.deepEqual(c["minecraft:transient"], {}, "never saved: a reload or chunk unload drops it (LM-04 step 1; behaviour in game still to be checked)");
   const t = c["minecraft:timer"];
-  assert.ok(t.time * 20 > W.MAX_TICKS && !t.looping, "outlives the longest session");
+  assert.ok(t.time.min * 20 > W.MAX_TICKS && !t.looping, "outlives the longest session");
   assert.ok(b.component_groups[b.events[t.time_down_event.event].add.component_groups[0]]["minecraft:instant_despawn"]);
   assert.ok(!existsSync(new URL("../lothlorien_bp/spawn_rules/guide_beacon.json", import.meta.url)));
   const client = readJson("../lothlorien_rp/entity/guide_beacon.entity.json")["minecraft:client_entity"].description;

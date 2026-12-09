@@ -48,6 +48,11 @@ test('boat entities retain the installed native physics, bubble state machine, p
       expected.components['minecraft:rideable'].seats[0].position[0] = 0.35;
       expected.component_groups['minecraft:can_ride_default']['minecraft:rideable'].seats[0].position[0] = 0.35;
     }
+    // The 1.26.30 source writes a bare timer number; format 1.26.70 requires {min, max} (owner's Content Log, 2026-12-10).
+    for (const comps of [expected.components, ...Object.values(expected.component_groups)]) {
+      const timer = comps['minecraft:timer'];
+      if (timer && typeof timer.time === 'number') timer.time = { min: timer.time, max: timer.time };
+    }
     assert.deepEqual(actual, expected, `${file}: only the documented Mallorn adaptations may differ from the native counterpart`);
   }
 });

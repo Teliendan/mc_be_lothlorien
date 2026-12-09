@@ -503,7 +503,10 @@
           ]
         },
         "minecraft:timer": {
-          "time": 20,
+          "time": {
+            "min": 20,
+            "max": 20
+          },
           "looping": false,
           "time_down_event": {
             "event": "lothlorien:alarm_over",

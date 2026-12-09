@@ -163,7 +163,7 @@ await test("a bonded unicorn's death is reported to its owner only", async () =>
 // the property lothlorien:offer_ready and triggers offer_taken. The mock has no engine timer, so the entity JSON is checked as data.
 await test("the offer pause is a native non-looping timer group that equals OFFER_GAP_TICKS and ends with offer_ready", async () => {
   const wait = entity.component_groups["lothlorien:offer_wait"];
-  assert.deepEqual(wait, { "minecraft:timer": { time: UR.OFFER_GAP_TICKS / 20, looping: false, time_down_event: { event: "lothlorien:offer_ready", target: "self" } } });
+  assert.deepEqual(wait, { "minecraft:timer": { time: { min: UR.OFFER_GAP_TICKS / 20, max: UR.OFFER_GAP_TICKS / 20 }, looping: false, time_down_event: { event: "lothlorien:offer_ready", target: "self" } } });
   for (const name of Object.keys(entity.component_groups)) if (name !== "lothlorien:offer_wait" && name !== "lothlorien:state_alarmed") {
     assert.equal(entity.component_groups[name]["minecraft:timer"], undefined, `${name}: only the alarm and the pause own a timer`);
   }

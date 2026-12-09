@@ -454,7 +454,10 @@
       },
       "lothlorien:offer_wait": {
         "minecraft:timer": {
-          "time": 10,
+          "time": {
+            "min": 10,
+            "max": 10
+          },
           "looping": false,
           "time_down_event": {
             "event": "lothlorien:offer_ready",
@@ -532,7 +535,10 @@
           ]
         },
         "minecraft:timer": {
-          "time": 20,
+          "time": {
+            "min": 20,
+            "max": 20
+          },
           "looping": false,
           "time_down_event": {
             "event": "lothlorien:alarm_over",

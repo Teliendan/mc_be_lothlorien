@@ -38,7 +38,10 @@
       "minecraft:fire_immune": {},
       "minecraft:transient": {},
       "minecraft:timer": {
-        "time": 330,
+        "time": {
+          "min": 330,
+          "max": 330
+        },
         "looping": false,
         "time_down_event": {
           "event": "lothlorien:expire",

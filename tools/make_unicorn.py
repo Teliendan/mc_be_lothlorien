@@ -121,10 +121,10 @@ def behaviour_entity():
     groups = {
         WILD: {"minecraft:behavior.avoid_mob_type": table.wild_avoid("unicorn"), **OFFER},  # the script refuses by band
         LURE: LURE_GROUP,
-        "lothlorien:offer_wait": {"minecraft:timer": {"time": OFFER_WAIT_SECONDS, "looping": False,
+        "lothlorien:offer_wait": {"minecraft:timer": {"time": {"min": OFFER_WAIT_SECONDS, "max": OFFER_WAIT_SECONDS}, "looping": False,
                                                       "time_down_event": {"event": "lothlorien:offer_ready", "target": "self"}}},
         ALARMED: {"minecraft:behavior.avoid_mob_type": table.alarmed_avoid(), "minecraft:timer": {
-            "time": 20, "looping": False, "time_down_event": {"event": "lothlorien:alarm_over", "target": "self"}}},
+            "time": {"min": 20, "max": 20}, "looping": False, "time_down_event": {"event": "lothlorien:alarm_over", "target": "self"}}},
         # Bonded to a player: rideable by its owner without a saddle (scripts/unicorn.js keeps everyone else off), the best
         # horse's jump, never despawns. No saddle slot, no armor slot, not leashable.
         "lothlorien:bonded": {
