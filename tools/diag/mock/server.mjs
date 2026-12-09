@@ -34,7 +34,11 @@ export class Dimension {
   spawnEntity() { cost("Dimension.spawnEntity"); return undefined; }
   get heightRange() { cost("Dimension.heightRange"); return { min: -64, max: 320 }; }
 }
-export class Block { setPermutation() { cost("Block.setPermutation"); } }
+export class Block {
+  setPermutation() { cost("Block.setPermutation"); }
+  scheduleNamedTick() { cost("Block.scheduleNamedTick"); }
+  hasScheduledNamedTick() { cost("Block.hasScheduledNamedTick"); return false; }
+}
 export class Entity {
   remove() { cost("Entity.remove"); }
   hasTag() { cost("Entity.hasTag"); return false; }

@@ -42,8 +42,7 @@ report callbacks per minute per component id, so these estimates can be replaced
 
 Checked and fine: music is streamed; all block and item textures are 16 px (atlas not enlarged); block models have
 1-5 cubes for flora; worldgen rules are biome-gated; leaves have no tick; entities have
-`conditional_bandwidth_optimization`; no dynamic-property write on a timer, except the Phial ledger: at most one write per
-5-tick pass while its holder changes cell.
+`conditional_bandwidth_optimization`; no dynamic-property write on a timer (the Phial's world-property ledger is gone: its light removes itself by a named block tick, 1.26.70).
 
 Owner decisions (2026-11-10): no thinning of the ambient creatures; dew waits for numbers (a plain radius would leave
 ground ahead of a walking player without dew, because dew builds up over minutes; the candidate fix is a fixed daily

@@ -51,7 +51,8 @@
       },
       "minecraft:support": {
         "shape": "stair"
-      }
+      },
+      "lothlorien:phial_light": {}
     }
   }
 }

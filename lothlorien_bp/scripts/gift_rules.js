@@ -18,9 +18,10 @@ export const PHIAL_POLL_TICKS = 5;
 export const PHIAL_SPIDER_RADIUS = 8;
 export const PHIAL_SPIDER_FORCE = 0.8;
 export const PHIAL_MAX_SPIDERS = 24;
-export const PHIAL_CLEANUP_PER_PASS = 64;
-export const PHIAL_MAX_PENDING_LIGHTS = 256;
-export const PHIAL_OWNERSHIP_PROPERTY = "lothlorien:phial_lights_v1";
+export const PHIAL_TICK_NAME = "phial";         // named block tick of lothlorien:phial_light (<= 31 characters)
+export const PHIAL_TICK_DELAY = 10;             // ticks between two looks of a light at the set of wanted cells
+export const PHIAL_CLEANUP_PER_PASS = 64;       // legacy ownership list entries drained per pass
+export const PHIAL_OWNERSHIP_PROPERTY = "lothlorien:phial_lights_v1"; // pre-1.26.70 list of lights, drained once (docs/TODO.md)
 export const PHIAL_SPIDER_TYPES = Object.freeze(["minecraft:spider", "minecraft:cave_spider"]);
 export const PHIAL_LIGHT_OFFSETS = Object.freeze([{ x: 0, y: 1, z: 0 }, { x: 0, y: 0, z: 0 }, { x: 0, y: 2, z: 0 }]);
 export const FINAL_GIFTS = {

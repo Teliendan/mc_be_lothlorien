@@ -40,16 +40,24 @@ equipping needs a game check. Component evidence: skill `bedrock-items`, `refere
 ## Phial helper block
 
 `gift_rules.js` owns the item and helper ids, light level, candidate offsets, five-tick cadence, the 8-block radius, 0.8
-horizontal impulse, the 24-spider query cap, 64 cleanup reads per pass and the 256-light persisted limit; `make_phial.py`
-syncs the helper's emission from it.
+horizontal impulse, the 24-spider query cap, the named tick (`phial`, every 10 ticks) and the 64 entries per pass of the
+one-time drain of the old ownership list; `make_phial.py` syncs the helper's emission from it and gives the helper block the
+component `lothlorien:phial_light`.
 
-- A world dynamic property holds a compact coordinate ledger, written before the light is placed (at most one write per five-tick pass, covering that pass's additions and removals) so a world stop cannot leave an
-  untracked helper. Movement, unequip, death, departure, Spectator and dimension changes remove unused loaded lights on the next
-  pass. Unloaded lights stay recorded and cleanup rotates through at most 64 entries per pass without loading chunks; at the cap
-  new lights pause. Failed ledger writes keep a dirty flag and retry. Several holders share a desired-cell set, and cleanup
-  removes only exact `lothlorien:phial_light` blocks, never a foreign replacement.
+- Named block tick (1.26.70, API 2.12.0; replaces the world-property ledger of 2026-10): every light carries a tick `phial`
+  (stored with the block). When it fires the light renews it while a holder wants that cell, else removes itself; before the
+  first pass after load nothing is judged. Nothing is written to a world property, there is no cap, and a light left in an
+  unloaded chunk, after a crash or after the holder quit goes out by itself once its chunk is loaded. A block change wipes a
+  block's ticks, so a block a player built over a light is never touched (the removal re-checks the type too). Movement,
+  unequip, death, departure, Spectator and dimension changes remove the lights this session lit on the next pass (no wait for the
+  tick). Several holders share a desired-cell set. A light that cannot get its tick is taken back out at once; a light without
+  one (placed by the old version) gets one on the next pass while wanted. Persistence of the tick across a save and reload is
+  documented, not yet seen in game (`docs/TODO.md`, "Phial light named tick").
+- Old worlds: the former ownership list (`lothlorien:phial_lights_v1`) is drained once: each loaded entry that still is a light
+  gets a tick due at once, handled entries are dropped, unloaded ones wait, and the property is deleted when empty (`startPhial`,
+  TODO: remove the drain one release after 1.26.70).
 - The helper has no collision, selection or drops, can be built over, accepts no fence/wall/pane connections, never obstructs
-  chests, ignores precipitation, is non-flammable and non-conducting, pops under pistons (so it cannot leave the ledger), and
+  chests, ignores precipitation, is non-flammable and non-conducting, pops under pistons, and
   breaks without an item when water arrives. It is hidden from Creative menus (verifier exception in `VERIFIER_WARNINGS.md`).
   Material bookkeeping reuses the flower profile for zero destruction resistance; the functional analogue is the vanilla
   light block. Nothing scans the world for helpers placed by hand, and removing the add-on stops the cleanup service.

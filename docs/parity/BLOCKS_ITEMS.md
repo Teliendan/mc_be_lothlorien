@@ -107,8 +107,8 @@ Creature groups: [CREATURES.md](CREATURES.md).
 - Limits: vanilla wolves/villagers use explicit item lists (custom foods ignored); furnace XP has no schema field.
 
 ## Phial
-- Offhand Phial places one hidden light block at the holder (ledger written before placing; air only; bounded
-  cleanup), and pushes spiders/cave spiders within 8 blocks away from the nearest holder (5-tick pass, 24 per holder,
+- Offhand Phial places one hidden light block at the holder (air only; each light carries a named tick that removes it
+  once no holder wants its cell, 1.26.70), and pushes spiders/cave spiders within 8 blocks away from the nearest holder (5-tick pass, 24 per holder,
   type order alternates). Spectators and dead holders are skipped.
 
 ## Chrysalis

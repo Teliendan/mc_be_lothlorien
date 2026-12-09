@@ -62,6 +62,8 @@ def configure_helper(block, level):
     components["minecraft:connection_rule"] = {"accepts_connections_from": "none"}
     components["minecraft:chest_obstruction"] = {"obstruction_rule": "never"}
     components["minecraft:precipitation_interactions"] = {"precipitation_behavior": "none"}
+    # Named tick "phial" (scripts/phial.js): the light removes itself once no holder wants its cell.
+    components["lothlorien:phial_light"] = {}
 
 
 if __name__ == "__main__":

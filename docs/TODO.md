@@ -118,6 +118,13 @@ Completed source fixes and accepted checks, and where each open retest below is 
   the two-player Friend + Hated check goes to testers.
 - [x] **L8 / L9:** closed as untestable (owner, 2026-11-22); no failure is inferred.
 
+## Phial light named tick (2026-12-10, game 1.26.70)
+
+- [ ] Owner check: walk with the Phial, then quit with it equipped and rejoin without it: no light stays (proves the named tick
+  survives a save). If one stays, add an `onRandomTick` cleanup to `lothlorien:phial_light` (one line) and record the result.
+- [ ] Remove the drain of `lothlorien:phial_lights_v1` from `phial.js` (and `PHIAL_OWNERSHIP_PROPERTY`, `PHIAL_CLEANUP_PER_PASS`) one
+  release after 1.26.70.
+
 ## Bedrock 26.60 impact (2026-10-27, documented only)
 
 Source review against the 26.60 changelog and API 2.11.0 / 2.12.0-beta declarations. Content log on world load: no
