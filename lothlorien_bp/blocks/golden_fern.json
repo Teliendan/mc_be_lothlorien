@@ -86,7 +86,12 @@
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support_native": {},
+      "lothlorien:motion_support": {},
+      "minecraft:neighbor_change": {
+        "neighbor_directions": [
+          "down"
+        ]
+      },
       "minecraft:liquid_detection": {
         "detection_rules": [
           {

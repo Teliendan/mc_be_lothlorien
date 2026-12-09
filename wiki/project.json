@@ -298,11 +298,15 @@
     },
     {
       "featureId": "lothlorien:growing",
+      "pattern": "lothlorien_bp/scripts/cover_rules.js"
+    },
+    {
+      "featureId": "lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/support_motion.js"
     },
     {
       "featureId": "lothlorien:growing",
-      "pattern": "lothlorien_bp/scripts/support_motion_service.js"
+      "pattern": "lothlorien_bp/scripts/support_neighbor.js"
     },
     {
       "featureId": "lothlorien:growing",

@@ -48,7 +48,7 @@ keys no longer work). Blocks (`lothlorien:mallorn_` + `log`, `stripped_log`, `wo
 - **Redstone:** trapdoor, gate and door open by interaction and by redstone through `lothlorien:redstone_toggle`, edge-detected against a stored `powered`
   state because the engine also fires updates on placement and chunk load. Button and plate are `minecraft:redstone_producer`; buttons release after 30 ticks
   through a powered-only native tick; the plate polls every 4 ticks idle / 20 ticks powered with a minimum-hold guard and `placement_filter` `allowed_faces: ["up"]`.
-  East/west wall buttons use `mallorn_button_ew(_pressed)` (a 4x6 box with `uv_rotation` 90). Support loss for buttons and plates is handled by the shared support service (`support_motion.js`).
+  East/west wall buttons use `mallorn_button_ew(_pressed)` (a 4x6 box with `uv_rotation` 90). Support loss for buttons and plates is handled by native neighbour change (`support_motion.js`, `docs/PISTON_SUPPORT.md`).
 - **Icons:** every non-cube plank-family block names an icon geometry in `minecraft:item_visual` whose `item_display_transforms.gui` sets rotation, scale 0.625 and
   `fit_to_frame: false` (poses from Kaioga's 1.26.50 templates; rule in `bedrock-block-families/references/families.md` "Item icons"). Owner-verified 2026-10-01.
 - Items left out (signs, shelf, ...): `NOT_IMPLEMENTED.md`.
@@ -58,7 +58,7 @@ keys no longer work). Blocks (`lothlorien:mallorn_` + `log`, `stripped_log`, `wo
 Files: `scripts/mallorn_tree.js` (pure generator), `scripts/trees.js` (growth, bone meal, decay), `blocks/mallorn_acorn.json` (the sapling), `items/mallorn_acorn.json`.
 
 - **Loop:** leaves drop acorns (2 % per leaf, `loot_tables/blocks/mallorn_leaves.json`), the acorn places the sapling block, which shares the acorn's ID (`lothlorien:mallorn_acorn`, `replace_block_item`, so pot, break and pick-block give the acorn; loot one acorn), the
-  sapling grows a tree. Saplings need the approved soil list including mycelium (`placement_filter` plus the event-driven support service); random growth reads
+  sapling grows a tree. Saplings need the approved soil list including mycelium (`placement_filter` plus native neighbour change); random growth reads
   light >= 9 above, ordinary bone meal can work in darkness. Stage 0 -> 1 -> tree, each step 1/7 per random tick; bone meal advances a step with 45 %. The trunk needs
   room (air, leaves, soft plants). Balance estimate: about 4 acorns if every leaf of a small tree is cleared, so a tree replaces itself; `node tools/tree_stats.mjs [n] [chance]`.
 - **Tree:** each tree draws an archetype (slender, round, spreading, tiered, tall): trunk 6-13, 3-5 level branches just under the crown (a base for a platform), 0-3 low

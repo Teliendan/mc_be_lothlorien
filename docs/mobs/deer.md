@@ -133,9 +133,9 @@ following `bedrock-art/references/style.md`. Accepted in game (1.26.52, 2026-09-
 
 - `lothlorien:deer_antler` is a block; the same-named item (bucks drop it) is its `block_placer`. Traits `placement_position` (`minecraft:block_face`) and `placement_direction`. **Top face = a shed antler on the floor**,
   **side face = mounted antlers on a plaque** against the wall, **ceiling** too; one model (a big mounted pair filling the 16x16 face), rotated by coordinates in `tools/make_antler_block.py`. Selection boxes: floor/ceiling
-  16x4.5x16, wall 16x16x4.5. There is **no `placement_filter`** (it can only name blocks or tags); the item-frame-like survival check is the shared support service (`lothlorien:motion_support`, `scripts/support_motion.js`,
-  offsets in `antler_rules.js`): `beforeOnPlayerPlace` refuses unreadable or air/liquid support, and after `playerBreakBlock` and `blockExplode` neighbours are checked and an unsupported antler is destroyed. No polling.
-  Not covered: pistons, water flow, other mods.
+  16x4.5x16, wall 16x16x4.5. There is **no `placement_filter`** (it can only name blocks or tags); the item-frame-like survival check is `lothlorien:motion_support` (`scripts/support_motion.js`, native `minecraft:neighbor_change`,
+  offsets in `antler_rules.js`): `beforeOnPlayerPlace` refuses unreadable or air/liquid support, and the engine's neighbour event destroys an antler whose support is gone or left by piston. No polling.
+  Not covered: water flow.
 - **Natural drop:** `deer_antler_drop_feature_rules` (after surface pass, tag `lothlorien`, `scatter_chance` 1/16 per chunk, raised from 1/64 on 2026-10-02 because the owner found none), one placement attempt
   within about 3 blocks, one list feature with four facings (equal weights), all `up` (list form since 2026-11-12, verified in game (owner, 1.26.63, 2026-11-17): mixed facings). **Owner decision 2026-10-24: solo antlers, no batches** (three attempts looked like a clump). The feature has its own support rule
   (`may_attach_to.bottom`: grass, dirt, coarse dirt, podzol, dirt with roots, moss, mud, stone; `may_replace: [air]`), so an antler never floats on litter; this excludes about a third of the floor. A save scan found

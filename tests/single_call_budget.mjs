@@ -9,7 +9,8 @@ import * as railRules from "../lothlorien_bp/scripts/rail_mender_rules.js";
 import * as railConn from "../lothlorien_bp/scripts/rail_connections.js";
 import * as worldUtil from "../lothlorien_bp/scripts/world_util.js";
 import { SUPPORT_POLICIES } from "../lothlorien_bp/scripts/support_policies.js";
-import { createSupportMotionService } from "../lothlorien_bp/scripts/support_motion_service.js";
+import { createNeighborSupport } from "../lothlorien_bp/scripts/support_neighbor.js";
+import { coverSurface, hasCollisionBelow } from "../lothlorien_bp/scripts/cover_rules.js";
 import { supportOffset } from "../lothlorien_bp/scripts/antler_rules.js";
 import { cornSoilAllowed, CORN_ORIGIN } from "../lothlorien_bp/scripts/crop_rules.js";
 import { setup } from "./fixtures/wildlife_runtime.mjs";
@@ -310,26 +311,33 @@ await (async () => {
 })();
 
 await (async () => {
+  // A blast removes the floor under 625 flowers and the wall behind 3 ropes of 50 pieces. The engine tells each listening
+  // block once (minecraft:neighbor_change, one event per block per tick); the callbacks only read the support cell and
+  // queue, one job removes in counted steps, and a rope is one walk (not one per piece).
   const jobs = [];
   const key = (p) => `${p.x},${p.y},${p.z}`;
   const build = async () => {
-    const c = { reads: 0, writes: 0 }, cells = new Map(), commands = [], ropeCalls = [], handlers = {};
-    const dimension = { id: "overworld", getBlock(p) { c.reads++; return cells.get(key(p)) ?? air(p); },
+    const c = { reads: 0, writes: 0 }, cells = new Map(), commands = [], items = [], components = new Map();
+    const dimension = { id: "overworld", heightRange: { min: -64, max: 320 }, getBlock(p) { c.reads++; return cells.get(key(p)) ?? air(p); },
+      spawnItem(stack) { c.writes++; items.push(stack.amount); },
       runCommand(command) { c.writes++; commands.push(command); const [, x, y, z] = command.split(" "); put({ x: +x, y: +y, z: +z }, "minecraft:air"); } };
-    const air = (p) => ({ location: { ...p }, dimension, typeId: "minecraft:air", isAir: true, isLiquid: false, permutation: { getState: () => undefined } });
+    const air = (p) => ({ location: { ...p }, dimension, typeId: "minecraft:air", isAir: true, isLiquid: false, permutation: ropePerm("minecraft:air") });
     const put = (p, typeId, states = {}) => cells.set(key(p), { location: { ...p }, dimension, typeId, isAir: typeId === "minecraft:air", isLiquid: false,
-      permutation: { getState: (name) => (name in states ? states[name] : undefined) } });
-    globalThis.__supportAdapter = { ...worldUtil, SUPPORT_POLICIES, createSupportMotionService, supportOffset, cornSoilAllowed, CORN_ORIGIN,
-      dropWholeRope(...call) { ropeCalls.push(call); },
-      system: { currentTick: 0, runTimeout() {}, runJob: (g) => jobs.push(g), beforeEvents: { startup: { subscribe(fn) { fn({ blockComponentRegistry: { registerCustomComponent() {} } }); } } } },
-      world: { afterEvents: new Proxy({}, { get: (_, name) => ({ subscribe: (fn) => { handlers[name] = fn; } }) }) } };
+      permutation: { type: { id: typeId }, getState: (name) => (name in states ? states[name] : undefined) },
+      setType(id) { c.writes++; put(this.location, id); } });
+    const system = { currentTick: 0, runTimeout() {}, runJob: (g) => jobs.push(g), beforeEvents: { startup: { subscribe(fn) {
+      fn({ blockComponentRegistry: { registerCustomComponent: (id, comp) => components.set(id, comp) } }); } } } };
+    const rope = await loadRopeFull({ runJob: system.runJob, beforeEvents: { startup: { subscribe() {} } } }, { explode: [] });
+    globalThis.__supportAdapter = { ...worldUtil, SUPPORT_POLICIES, createNeighborSupport, supportOffset, cornSoilAllowed, CORN_ORIGIN,
+      coverSurface, hasCollisionBelow, permFace: rope.permFace, queueRopeRemoval: rope.queueRopeRemoval, system };
     const src = readFileSync(new URL("../lothlorien_bp/scripts/support_motion.js", import.meta.url), "utf8")
       .replace(/^import \{([^}]+)\} from "[^"]+";/gm, "const {$1} = globalThis.__supportAdapter;");
-    const adapter = await import(`data:text/javascript;base64,${Buffer.from(src).toString("base64")}#${Math.random()}`);
+    await import(`data:text/javascript;base64,${Buffer.from(src).toString("base64")}#${Math.random()}`);
     delete globalThis.__supportAdapter;
-    // 25 x 25 flowers on a grass floor over a stone layer; 3 ropes hang on a wall column. The blast takes the floor, part of
-    // the stone layer and the wall.
-    const exploded = [];
+    // 25 x 25 flowers on a grass floor over a stone layer; 3 ropes hang on a wall column.
+    const exploded = [], events = [];
+    const event = (block, direction, before) => ({ block, dimension, getChanges: () => [{ direction,
+      previousPermutation: { type: { id: before } }, blockPermutation: { type: { id: "minecraft:air" } } }] });
     for (let x = 0; x < 25; x++) for (let z = 0; z < 25; z++) {
       put({ x, y: 1, z }, "lothlorien:elanor"); put({ x, y: 0, z }, "minecraft:grass_block"); put({ x, y: -1, z }, "minecraft:stone");
       exploded.push({ x, y: 0, z });
@@ -338,29 +346,27 @@ await (async () => {
     for (let k = 0; k < 3; k++) for (let y = 10; y < 60; y++) {
       put({ x: 40 + k, y, z: 0 }, ROPE, { "lothlorien:face": "north" }); put({ x: 40 + k, y, z: 1 }, "minecraft:stone"); exploded.push({ x: 40 + k, y, z: 1 });
     }
-    return { c, cells, commands, ropeCalls, handlers, adapter, dimension, exploded };
+    return { c, cells, commands, items, components, events, dimension, exploded, event, air };
   };
-  const state = (r) => JSON.stringify([...r.cells].map(([k, b]) => [k, b.typeId]).sort());
-  const explode = (r) => { for (const p of r.exploded) r.cells.delete(key(p)); };
-  const settled = (r) => JSON.stringify([...r.cells].filter(([, b]) => !b.isAir).map(([k, b]) => [k, b.typeId]).sort());
-  const ref = await build(); explode(ref); // the old callback: invalidate + resetAround per exploded block, inside the event
-  ref.c.reads = ref.c.writes = 0;
-  for (const p of ref.exploded) { ref.adapter.supportMotion.invalidate(ref.dimension, p); ref.adapter.supportMotion.resetAround(ref.dimension, p); }
-  console.log(`     support blast before: ${ref.c.reads} reads + ${ref.c.writes} writes, all inside the ${ref.exploded.length} event callbacks of one tick`);
-  const r = await build(); jobs.length = 0; explode(r);
-  test("support motion: a 1,000-block blast notes positions in the callback and checks the supports in counted steps, same removals as a check per block", () => {
-    assert.ok(r.exploded.length >= 1000, `${r.exploded.length} exploded blocks`);
+  const r = await build(); jobs.length = 0;
+  const component = r.components.get("lothlorien:motion_support");
+  // the blast: the floor and the wall are gone; the engine sends one event to each flower and rope piece beside a lost block
+  const delivered = [];
+  for (const p of r.exploded) r.cells.delete(key(p));
+  for (let x = 0; x < 25; x++) for (let z = 0; z < 25; z++) delivered.push(r.event(r.cells.get(key({ x, y: 1, z })), "Down", "minecraft:grass_block"));
+  for (let k = 0; k < 3; k++) for (let y = 10; y < 60; y++) delivered.push(r.event(r.cells.get(key({ x: 40 + k, y, z: 0 })), "South", "minecraft:stone"));
+  test("support: a blast over 625 flowers and 150 rope pieces is 775 events with one read each and no write, removed by jobs in counted steps", () => {
     r.c.reads = r.c.writes = 0;
-    for (const location of r.exploded) r.handlers.blockExplode({ block: { location }, dimension: r.dimension });
-    assert.equal(r.c.reads + r.c.writes, 0, "the callbacks read and write nothing");
-    assert.equal(jobs.length, 1, "one job for the whole blast");
-    const steps = drive(r.c, jobs.shift());
-    within(`support blast (${r.exploded.length} blocks)`, steps);
-    assert.equal(settled(r), settled(ref), "same world afterwards");
-    assert.equal(r.commands.length, ref.commands.length); assert.equal(r.commands.length, 625, "every flower over the floor pops");
-    assert.equal(r.ropeCalls.length, ref.ropeCalls.length); assert.ok(r.ropeCalls.length > 0, "ropes lost their wall");
-    assert.ok(r.ropeCalls.every((call) => call[3]?.defer === true), "inside the job a rope removal runs as its own job");
-    assert.equal(r.adapter.supportMotion.size(), ref.adapter.supportMotion.size());
+    for (const e of delivered) component.onNeighborChanged(e);
+    assert.ok(r.c.reads <= delivered.length, `${r.c.reads} reads for ${delivered.length} events`);
+    assert.equal(r.c.writes, 0, "the callbacks write nothing");
+    assert.equal(jobs.length, 1, "one support job (the rope job starts from inside it)");
+    const steps = [];
+    while (jobs.length) steps.push(...drive(r.c, jobs.shift()));
+    within(`support blast (${delivered.length} events)`, steps);
+    assert.equal(r.commands.length, 625, "every flower over the floor pops once");
+    assert.equal(r.items.reduce((a, b) => a + b, 0), 150, "one item per rope piece, every piece once");
+    assert.ok([...r.cells.values()].every((b) => b.typeId === "minecraft:air" || b.typeId === "minecraft:stone"), "all attachments are gone");
   });
 })();
 

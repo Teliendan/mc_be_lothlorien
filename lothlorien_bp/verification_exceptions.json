@@ -2,54 +2,6 @@
   "schema_version": 1,
   "exceptions": [
     {
-      "rule": "block.face_only_support",
-      "path": "bp/blocks/elven_chandelier.json",
-      "subject": "",
-      "reason": "Placement filter restricts faces; lothlorien:motion_support and generated policies implement support survival and piston departure. Preserve broad legal support surfaces. Source/production limits: docs/PISTON_SUPPORT.md; 26.52, reviewed 2026-10-13.",
-      "evidence": "docs/VERIFIER_WARNINGS.md",
-      "requires_component": "lothlorien:motion_support"
-    },
-    {
-      "rule": "block.face_only_support",
-      "path": "bp/blocks/elven_lantern.json",
-      "subject": "",
-      "reason": "Placement filter restricts faces; lothlorien:motion_support and generated policies implement support survival and piston departure. Preserve broad legal support surfaces. Source/production limits: docs/PISTON_SUPPORT.md; 26.52, reviewed 2026-10-13.",
-      "evidence": "docs/VERIFIER_WARNINGS.md",
-      "requires_component": "lothlorien:motion_support"
-    },
-    {
-      "rule": "block.face_only_support",
-      "path": "bp/blocks/elven_lantern_heartwood.json",
-      "subject": "",
-      "reason": "Placement filter restricts faces; lothlorien:motion_support and generated policies implement support survival and piston departure. Preserve broad legal support surfaces. Source/production limits: docs/PISTON_SUPPORT.md; 26.52, reviewed 2026-10-13.",
-      "evidence": "docs/VERIFIER_WARNINGS.md",
-      "requires_component": "lothlorien:motion_support"
-    },
-    {
-      "rule": "block.face_only_support",
-      "path": "bp/blocks/firefly_jar.json",
-      "subject": "",
-      "reason": "Placement filter restricts faces; lothlorien:motion_support and generated policies implement support survival and piston departure. Preserve broad legal support surfaces. Source/production limits: docs/PISTON_SUPPORT.md; 26.52, reviewed 2026-10-13.",
-      "evidence": "docs/VERIFIER_WARNINGS.md",
-      "requires_component": "lothlorien:motion_support"
-    },
-    {
-      "rule": "block.face_only_support",
-      "path": "bp/blocks/mallorn_pressure_plate.json",
-      "subject": "",
-      "reason": "Placement filter restricts faces; lothlorien:motion_support and generated policies implement support survival and piston departure. Preserve broad legal support surfaces. Source/production limits: docs/PISTON_SUPPORT.md; 26.52, reviewed 2026-10-13.",
-      "evidence": "docs/VERIFIER_WARNINGS.md",
-      "requires_component": "lothlorien:motion_support"
-    },
-    {
-      "rule": "block.face_only_support",
-      "path": "bp/blocks/mallorn_heartwood_pressure_plate.json",
-      "subject": "",
-      "reason": "Placement filter restricts faces; lothlorien:motion_support and generated policies implement support survival and piston departure. Preserve broad legal support surfaces. Source/production limits: docs/PISTON_SUPPORT.md; 26.52, reviewed 2026-10-13.",
-      "evidence": "docs/VERIFIER_WARNINGS.md",
-      "requires_component": "lothlorien:motion_support"
-    },
-    {
       "rule": "creative.category_missing",
       "path": "bp/blocks/phial_light.json",
       "subject": "",

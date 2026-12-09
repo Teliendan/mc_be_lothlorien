@@ -5,7 +5,7 @@
 //   - Using the rope on the side of a block hangs pieces in the clicked cell, downwards first, then upwards, one per
 //     item up to the stack. Using it on a piece extends that rope the same way (down from its bottom, then up).
 //   - Breaking any piece breaks the whole rope: every piece drops where it was broken. Losing the wall behind any
-//     piece does the same (the shared support service, support_motion.js, handles that).
+//     piece does the same (support_motion.js: native neighbour change events, queueRopeRemoval below).
 //   - Climbing: see startRopeClimbing() and CLIMB in elven_rope_rules.js.
 import { BlockPermutation, EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
 import { brakes, CLIMB, dropStacks, isUnsupported, levitationStep, pieceOffset, wallOffset } from "./elven_rope_rules.js";
@@ -20,7 +20,7 @@ const HANGING_STATE = "minecraft:cardinal_direction";
 const ROPE_IDS = new Set([ROPE_ID, HANGING_ID]);
 
 // the face a rope permutation hangs on, or undefined for any other block
-const permFace = (perm) => (perm?.type.id === ROPE_ID ? perm.getState(FACE_STATE) : perm?.type.id === HANGING_ID ? perm.getState(HANGING_STATE) : undefined);
+export const permFace = (perm) => (perm?.type.id === ROPE_ID ? perm.getState(FACE_STATE) : perm?.type.id === HANGING_ID ? perm.getState(HANGING_STATE) : undefined);
 const faceOf = (block) => (block && ROPE_IDS.has(block.typeId) ? permFace(block.permutation) : undefined);
 
 function hasWall(dimension, { x, y, z }, face) {
@@ -137,7 +137,16 @@ function useRope(player, block, blockFace, itemStack) {
 // Removes every piece of the rope in column (x, z) that is connected to row y and drops all of them, plus one when
 // the piece at y is already gone (`gone`), as stacks at row y. Pieces are counted as they are removed, so two
 // overlapping calls never drop twice.
-function* ropeRemoval(dimension, { x, y, z }, face, creative, gone, b = newBudget()) {
+function* ropeRemoval(dimension, location, face, creative, gone, b = newBudget()) {
+  const column = `${dimension.id}|${location.x},${location.z}|${face}`;
+  removing.set(column, (removing.get(column) ?? 0) + 1);
+  try { yield* ropeWalk(dimension, location, face, creative, gone, b); }
+  finally { if (removing.get(column) > 1) removing.set(column, removing.get(column) - 1); else removing.delete(column); }
+}
+// Columns with a removal walk in progress ("dimension|x,z|face" -> walks), so a queued remainder never starts a second walk
+// over the same rope (a player break or an explosion removes its own rope).
+const removing = new Map();
+function* ropeWalk(dimension, { x, y, z }, face, creative, gone, b) {
   const { minY, maxY } = heightBounds(dimension);
   const piece = (row) => {
     b.reads++;
@@ -176,6 +185,34 @@ export function dropWholeRope(dimension, location, face, { creative = false, gon
   const removal = ropeRemoval(dimension, location, face, creative, gone);
   if (!defer) { runCounted(removal); return; }
   system.runJob((function* () { while (!removal.next().done) yield; })());
+}
+
+// A rope piece whose rope must go (its wall left, or the neighbouring piece vanished, see support_motion.js): one queue,
+// one job, one read per queued piece. The job walks the rope once; the pieces it removed are air by the time their own
+// entries come up and are skipped, so a 64-piece rope costs one walk, not 64 (owner rule 2026-11-21: counted work).
+const queuedRopes = new Map(); // "dimension|x,y,z" -> { dimension, location, face }
+let queuedRopeJob = false;
+function* removeQueuedRopes() {
+  try {
+    const b = newBudget();
+    while (queuedRopes.size) {
+      const [key, { dimension, location, face }] = queuedRopes.entries().next().value;
+      queuedRopes.delete(key);
+      if (b.reads >= ROPE_READS || b.writes >= ROPE_WRITES) { yield; b.reads = b.writes = 0; }
+      b.reads++;
+      if (faceOf(readBlock(dimension, location)) !== face) continue; // already gone
+      if (removing.has(`${dimension.id}|${location.x},${location.z}|${face}`)) continue; // another walk owns this rope
+      yield* ropeRemoval(dimension, location, face, false, false, b);
+    }
+  } finally { queuedRopes.clear(); queuedRopeJob = false; }
+}
+export function queueRopeRemoval(dimension, { x, y, z }, face) {
+  const key = `${dimension.id}|${x},${y},${z}`;
+  if (queuedRopes.has(key)) return;
+  queuedRopes.set(key, { dimension, location: { x, y, z }, face });
+  if (queuedRopeJob) return;
+  queuedRopeJob = true;
+  try { system.runJob(removeQueuedRopes()); } catch { queuedRopes.clear(); queuedRopeJob = false; }
 }
 
 // An explosion fires blockExplode once per destroyed block, and a TNT cluster destroys thousands: the callback only

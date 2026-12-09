@@ -2,7 +2,6 @@ import { world, system } from "@minecraft/server";
 import { BUTTERFLY_ID, GOLDEN_DANDELION, HATCH_EVENT, HATCH_SOUND, PAUSED, STAGE, dandelionUse, growthStep } from "./chrysalis_rules.js";
 import { consumeFromSlot, heldSlot } from "./deferred_use.js";
 import { repeatedUse } from "./use_guard.js";
-import { supportMotion } from "./support_motion.js";
 
 // The chrysalis (docs/parity/BLOCKS_ITEMS.md "Chrysalis"): rules in chrysalis_rules.js.
 // Timer: the native `minecraft:tick` lives only in the unpaused permutation, so a paused chrysalis has no timer at all.
@@ -24,9 +23,8 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
       if (next.action === "advance") {
         block.setPermutation(block.permutation.withState(STAGE, next.stage));
       } else if (next.action === "hatch") {
-        const at = block.center(), dimension = block.dimension, location = { ...block.location };
+        const at = block.center(), dimension = block.dimension;
         block.setType("minecraft:air");   // free the cell before the butterfly appears in it
-        supportMotion.invalidate(dimension, location);
         dimension.spawnEntity(BUTTERFLY_ID, at, { spawnEvent: HATCH_EVENT });
         sound(dimension, HATCH_SOUND.id, at, { volume: HATCH_SOUND.volume, pitch: HATCH_SOUND.pitch });
       }

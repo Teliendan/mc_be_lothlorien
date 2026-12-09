@@ -184,7 +184,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
 });
 
 // A placed or broken block re-checks the Mallorn gates beside it (explosions and pistons are left to the gate's sparse
-// random tick). Button and plate support loss is handled by the shared support service (support_motion.js).
+// random tick). Button and plate support loss is handled by native neighbour change (support_motion.js).
 world.afterEvents.playerPlaceBlock.subscribe(({ block, dimension }) => updateGatesAround(dimension, block.location));
 world.afterEvents.playerBreakBlock.subscribe(({ block, dimension }) => updateGatesAround(dimension, block.location));
 

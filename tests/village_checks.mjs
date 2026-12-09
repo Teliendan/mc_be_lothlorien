@@ -207,12 +207,12 @@ test("supportCheck: wall things (banner, rope, open trapdoor, lichen), hanging p
   f.set(key(1, 1, 0), blk("minecraft:moss_block")); f.set(key(1, 2, 0), blk("lothlorien:elanor", { "lothlorien:on_grass": false }));
   f.set(key(2, 1, 0), blk("minecraft:fern")); // on planks
   f.set(key(-1, 1, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // WP3: leaf drifts on planks are fine (the filter lists planks and heartwood planks)
-  f.set(key(-3, 1, -3), blk("minecraft:stone_bricks")); f.set(key(-3, 2, -3), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // stone bricks: not in the filter
+  f.set(key(-3, 1, -3), blk("minecraft:oak_slab")); f.set(key(-3, 2, -3), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // a slab: not a full top, not in the cover list
   f.set(key(-2, 1, 0), blk("minecraft:moss_block")); f.set(key(-2, 2, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // on moss: fine
   assert.deepEqual(why(f).sort(), [`lothlorien:elanor@0,3,0`, `lothlorien:mallorn_leaf_carpet@-3,2,-3`, `minecraft:fern@2,1,0`].sort());
-  assert.deepEqual(supportCheck(f, { filters: false }).map((v) => v.name).sort(), ["lothlorien:elanor", "minecraft:fern"], "the leaf carpet on stone bricks is flagged by the filter only");
+  assert.deepEqual(supportCheck(f, { filters: false }).map((v) => v.name).sort(), ["lothlorien:elanor", "minecraft:fern"], "the leaf carpet on a slab is flagged by the filter only");
   assert.ok(placementFilter("lothlorien:mallorn_leaf_carpet") && !placementFilter("lothlorien:mallorn_planks"));
-  const carpetOn = new Set(placementFilter("lothlorien:mallorn_leaf_carpet").flatMap((c) => [...(c.blocks ?? [])])); // the list spans several 64-entry conditions
+  const carpetOn = new Set(placementFilter("lothlorien:mallorn_leaf_carpet").flatMap((c) => [...(c.blocks ?? [])])); // the generated script list (the native filter of a cover is face-only)
   assert.ok(carpetOn.has("lothlorien:mallorn_planks") && carpetOn.has("lothlorien:mallorn_heartwood_planks"), "WP3: leaf drifts stand on planks and heartwood planks");
   const hw = flatDeck(2); hw.set(key(0, 0, 0), blk("lothlorien:mallorn_heartwood_planks")); hw.set(key(0, 1, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 3 }));
   assert.deepEqual(why(hw), [], "a leaf drift on a heartwood ring cell");

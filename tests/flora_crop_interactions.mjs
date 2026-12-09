@@ -6,7 +6,8 @@ import * as flora from '../lothlorien_bp/scripts/flora_table.js';
 import * as nectar from '../lothlorien_bp/scripts/nectar_rules.js';
 import * as worldUtil from '../lothlorien_bp/scripts/world_util.js';
 import { SUPPORT_POLICIES } from '../lothlorien_bp/scripts/support_policies.js';
-import { createSupportMotionService } from '../lothlorien_bp/scripts/support_motion_service.js';
+import { createNeighborSupport } from '../lothlorien_bp/scripts/support_neighbor.js';
+import { coverSurface, hasCollisionBelow } from '../lothlorien_bp/scripts/cover_rules.js';
 import { supportOffset } from '../lothlorien_bp/scripts/antler_rules.js';
 let serial = 0, tests = 0;
 const read = path => JSON.parse(readFileSync(new URL('../lothlorien_bp/' + path, import.meta.url), 'utf8'));
@@ -41,10 +42,10 @@ async function scenario(name, test) {
       above() { return dim.getBlock({ ...location, y: location.y + 1 }); } };
     cells.set(key(location), b); return b;
   }
-  const system = { currentTick: 0, run: fn => queue.push(fn), runTimeout: fn => queue.push(fn), beforeEvents: { startup: {
+  const system = { currentTick: 0, run: fn => queue.push(fn), runTimeout: fn => queue.push(fn), runJob(job) { for (const _ of job); }, beforeEvents: { startup: {
     subscribe: fn => fn({ blockComponentRegistry: { registerCustomComponent: (id, c) => components.set(id, c) } }) } } };
-  const context = { ...rules, ...flora, ...nectar, ...worldUtil, SUPPORT_POLICIES, supportOffset, createSupportMotionService,
-    dropWholeRope() {}, world: { beforeEvents: { playerInteractWithBlock: { subscribe: fn => handlers.push(fn) } },
+  const context = { ...rules, ...flora, ...nectar, ...worldUtil, SUPPORT_POLICIES, supportOffset, createNeighborSupport, coverSurface, hasCollisionBelow,
+    permFace: () => undefined, queueRopeRemoval() {}, world: { beforeEvents: { playerInteractWithBlock: { subscribe: fn => handlers.push(fn) } },
       afterEvents: new Proxy({}, { get: () => ({ subscribe() {} }) }) }, system,
     EquipmentSlot: { Mainhand: 'main' }, GameMode: { Creative: 'creative' }, ItemStack: function(id, amount) { return stack(id, amount); },
     repeatedUse: () => false, markOnGrass() {}, swingArm: p => { p.swings = (p.swings ?? 0) + 1; }, noteDeed: (p, id) => deeds.push(id) };
@@ -132,13 +133,17 @@ await scenario('crop random ticks use plant light and reject dirt for farmed pla
   b.getLightLevel = () => 4; tick(); assert.equal(b.permutation.getState('lothlorien:growth'), 1);
   e.block('minecraft:dirt', {}, { x: 0, y: 63, z: 0 }); tick(); assert.equal(b.writes, 1);
 });
-await scenario('support service removes farmed corn after farmland reverts and preserves wild corn on dirt', e => {
-  const component = e.components.get('lothlorien:motion_support_native');
+await scenario('neighbour change removes farmed corn after farmland reverts and preserves wild corn on dirt', e => {
+  const component = e.components.get('lothlorien:motion_support');
   for (const wild of [false, true]) {
+    e.drops.length = 0;
     const b = e.plant('lothlorien:western_corn', { 'lothlorien:growth': 7, 'lothlorien:wild': wild });
     e.block('minecraft:farmland', {}, { x: 0, y: 63, z: 0 }); component.onPlace({ block: b });
-    e.block('minecraft:dirt', {}, { x: 0, y: 63, z: 0 }); e.support.supportMotion.observe(b, { reset: true }); e.flush();
-    assert.equal(e.drops.length, 1, wild ? 'wild support remains valid' : 'farmed crop removed once');
+    assert.equal(e.drops.length, 0, 'valid support at placement');
+    e.block('minecraft:dirt', {}, { x: 0, y: 63, z: 0 });
+    component.onNeighborChanged({ block: b, dimension: e.dim, getChanges: () => [{ direction: 'Down',
+      previousPermutation: { type: { id: 'minecraft:farmland' } }, blockPermutation: { type: { id: 'minecraft:dirt' } } }] });
+    assert.equal(e.drops.length, wild ? 0 : 1, wild ? 'wild support remains valid' : 'farmed crop removed once');
   }
 });
 
@@ -159,7 +164,8 @@ for (const flower of ['elanor', 'niphredil', 'athelas', 'golden_fern']) {
   }
 }
 const cornBlock = read('blocks/western_corn.json')['minecraft:block'];
-assert.ok(cornBlock.components['lothlorien:motion_support_native'] && !cornBlock.components['lothlorien:motion_support']);
+assert.ok(cornBlock.components['lothlorien:motion_support'] && !cornBlock.components['lothlorien:motion_support_native']);
+assert.deepEqual(cornBlock.components['minecraft:neighbor_change'], { neighbor_directions: ['down'] });
 assert.deepEqual(cornBlock.description.states['lothlorien:wild'], [false, true]);
 assert.equal(read('features/western_corn_feature.json')['minecraft:single_block_feature'].places_block.states['lothlorien:wild'], true);
 assert.deepEqual(cornBlock.permutations.find(p => p.condition.includes('lothlorien:wild')).components['minecraft:placement_filter'].conditions[0].block_filter, ['minecraft:farmland']);

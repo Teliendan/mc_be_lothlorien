@@ -35,11 +35,9 @@ Random-tick component callbacks (added 2026-11-11, finding LW-06; counts are est
 The script is also called on every random tick of: a cover (`lothlorien:dew_cover`, `dew.js`), corn (`lothlorien:crop`,
 `crop.js`), a sapling (`trees.js`), a Great Mallorn sprout (`great_mallorn.js`), a nectar bloom (`nectar.js`), a fence
 gate (`lothlorien:gate_wall`, `blocks.js`), a decaying Mallorn leaf (`lothlorien:leaf_decaying`, `trees.js`; only the
-two decay permutations, short-lived) and each of the 14 definitions that still carry `lothlorien:motion_support` (the chrysalis, 2026-11-28), and, per unpaused chrysalis, one native `minecraft:tick` every 3-7 minutes (`lothlorien:chrysalis_growth`, `chrysalis.js`): one JS callback, no loop over world content, so no job and no budget test. Paused chrysalises have no timer.
-Calls per second = blocks of that kind in ticking range / mean random-tick interval of one block. LW-02 estimate: the
-10 list-filtered definitions (flowers, ferns, saplings, corn, leaf carpet, blossoms, nectar bloom) on
-`lothlorien:motion_support` cost about 240 callbacks per second per player before (estimate); they now use
-`lothlorien:motion_support_native` with no random tick, so none after (`PISTON_SUPPORT.md`). The next DIAG build should
+two decay permutations, short-lived) and, per unpaused chrysalis, one native `minecraft:tick` every 3-7 minutes (`lothlorien:chrysalis_growth`, `chrysalis.js`): one JS callback, no loop over world content, so no job and no budget test. Paused chrysalises have no timer.
+Calls per second = blocks of that kind in ticking range / mean random-tick interval of one block. Support survival takes no random tick since 1.26.70 (`minecraft:neighbor_change`, `PISTON_SUPPORT.md`): it ran on 13 definitions
+until then, about 240 callbacks per second per player on the 10 list-filtered ones before LW-02 (estimate). The next DIAG build should
 report callbacks per minute per component id, so these estimates can be replaced by numbers.
 
 Checked and fine: music is streamed; all block and item textures are 16 px (atlas not enlarged); block models have
@@ -386,7 +384,7 @@ Owner decision 2026-11-22: extending a rope matches rope removal, and no event c
 |---|---|---|
 | Extending a rope (`useRope`, 320-piece rope + 64 items -> 384) | ~520 reads + ~70 writes in one call (analytic; walk to both ends, 2 reads per row, a write per piece) | 128 reads, 15 writes per step (8 steps; first step inline) |
 | Rope explosion, 750 exploded pieces of 10 ropes (`elven_rope.js`) | 2,750 reads + 255 writes over 750 callbacks of one tick (each up to 128 reads + 16 writes inline) | callbacks 0 native calls; one job, worst step 128 reads, 16 writes (33 steps) |
-| Support check, 1,150-block blast (`support_motion.js`, 625 flowers, 3 ropes) | 9,225 reads + 625 removals inside 1,150 callbacks of one tick | callbacks 0 native calls (forgetting the block's own record is bookkeeping); one job, worst step 102 reads, 10 writes (94 steps) |
+| Support check, blast over 625 flowers and 3 ropes (`support_motion.js`; 1.26.70 neighbour events) | 9,225 reads + 625 removals inside 1,150 callbacks of one tick (script edit events) | 775 events, one read each and no write; jobs in counted steps, worst step 116 reads, 16 writes (59 steps); a rope is one walk (`tests/single_call_budget.mjs`) |
 | Leaf/log explosion, 1,000 exploded logs, 2,100 leaves (`trees.js`) | callbacks already only noted cells (0 reads); search job already counted | unchanged: worst step 122 reads, 16 writes (123 steps); the search batches cells within 6 blocks of the first, so overlapping blocks share one search |
 
 - Extension: `hangRope` is one counted generator. It walks to both ends (<= 128 reads per step), then reads each row (cell + wall, re-read right before its piece is placed), at most 12 pieces per step, and the

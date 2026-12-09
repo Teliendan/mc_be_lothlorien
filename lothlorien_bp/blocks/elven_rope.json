@@ -60,6 +60,11 @@
         "movement_type": "popped"
       },
       "lothlorien:motion_support": {},
+      "minecraft:neighbor_change": {
+        "neighbor_directions": [
+          "all"
+        ]
+      },
       "minecraft:loot": "loot_tables/blocks/elven_rope.json",
       "minecraft:liquid_detection": {
         "detection_rules": [

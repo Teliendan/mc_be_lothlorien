@@ -160,9 +160,10 @@ for (const id of [LITTER,BLOSSOM]) {
   // Native stacking (owner 2026-11-08): replaceable like vanilla litter, segments added in cover_stack, never cover on cover.
   assert.deepEqual(body.components['minecraft:replaceable'], {}); assert.deepEqual(body.components['lothlorien:cover_stack'], {});
   for (const cover of [LITTER, BLOSSOM]) assert.ok(!SUPPORT_POLICIES[id].allowed.includes(cover), cover);
-  assert.deepEqual(body.components['minecraft:placement_filter'].conditions.flatMap(c => c.block_filter), SUPPORT_POLICIES[id].allowed);
+  // D3: the native filter is face-only; the surfaces are checked by script (support_motion.js, tests/support_motion.mjs)
+  assert.deepEqual(body.components['minecraft:placement_filter'], { conditions: [{ allowed_faces: ['up'] }] });
   for (const support of ['minecraft:glass', 'minecraft:white_wool', 'minecraft:slime', 'minecraft:honey_block',
-    'minecraft:oak_planks', 'minecraft:stonebrick', 'lothlorien:mallorn_double_slab', 'lothlorien:mallorn_heartwood_planks'])
+    'minecraft:oak_planks', 'minecraft:stone_bricks', 'lothlorien:mallorn_double_slab', 'lothlorien:mallorn_heartwood_planks'])
     assert.ok(SUPPORT_POLICIES[id].allowed.includes(support), support);
   for (const support of ['minecraft:furnace', 'minecraft:lit_furnace', 'minecraft:redstone_ore', 'minecraft:lit_redstone_ore',
     'minecraft:redstone_lamp', 'minecraft:lit_redstone_lamp']) assert.ok(SUPPORT_POLICIES[id].allowed.includes(support), support);

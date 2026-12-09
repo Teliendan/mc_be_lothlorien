@@ -1,7 +1,8 @@
 """Apply production support metadata after regenerating blocks; no art changes.
 
 Run python -B tools/configure_support.py after any block generator.
-The native placement filters remain authoritative for eligibility.
+The native placement filters remain authoritative for eligibility, except the two covers (leaf litter, blossom):
+their filter is face-only and the script checks the block below (tools/cover_surfaces.py, D3).
 """
 import json
 import importlib.util
@@ -11,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from block_fmt import FMT, mining  # noqa: E402
+from cover_surfaces import COVER_SUPPORT  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BP = ROOT / "lothlorien_bp"
@@ -49,16 +51,33 @@ SINGLE_WOOD_SHAPES = {prefix + part for prefix in ("mallorn_", "mallorn_heartwoo
                      for part in ("slab", "stairs")}
 
 
-TICKED, NATIVE = "lothlorien:motion_support", "lothlorien:motion_support_native"
+SUPPORT = "lothlorien:motion_support"
+# Where each mount looks for its support (minecraft:neighbor_change). The component without this JSON would be told
+# about all six directions, so every supported block declares its own. Doors: the upper half's support is two cells
+# down and never matches; the engine's multiblock handles it.
+NEIGHBOR_DIRECTIONS = {"floor": ["down"], "door": ["down"], "ceiling": ["up"], "face": ["all"], "rope": ["all"]}
 
 
-def set_support_component(components, native):
-    want, other = (NATIVE, TICKED) if native else (TICKED, NATIVE)
-    if other in components:
-        renamed = [(want if key == other else key, value) for key, value in components.items()]
-        components.clear()
-        components.update(renamed)
-    components[want] = {}
+LEGACY = "lothlorien:motion_support_native"  # before 1.26.70: list-filtered plants had a component without random tick
+
+
+def set_support_component(components, mount):
+    """One support component per block, `minecraft:neighbor_change` right behind it (a stable key order for regen)."""
+    neighbor = {"neighbor_directions": list(NEIGHBOR_DIRECTIONS[mount])}
+    rebuilt, placed = [], False
+    for key, value in components.items():
+        if key == "minecraft:neighbor_change":
+            continue
+        if key in (SUPPORT, LEGACY):
+            if not placed:
+                rebuilt += [(SUPPORT, {}), ("minecraft:neighbor_change", neighbor)]
+                placed = True
+            continue
+        rebuilt.append((key, value))
+    if not placed:
+        rebuilt += [(SUPPORT, {}), ("minecraft:neighbor_change", neighbor)]
+    components.clear()
+    components.update(rebuilt)
 
 
 def write_json(path, data):
@@ -110,6 +129,11 @@ def configure(block):
     return policy
 
 
+def support_mount(name, condition):
+    return ("face" if name in MOUNTED else "rope" if name.startswith("elven_rope") else
+            "door" if name.endswith("_door") else "ceiling" if condition.get("allowed_faces") == ["down"] else "floor")
+
+
 def configure_block(block):
     b = block["minecraft:block"]
     name = b["description"]["identifier"].split(":")[1]
@@ -150,10 +174,10 @@ def configure_block(block):
     if not (placement or name in MOUNTED or name in EXTRA):
         return None
     c["minecraft:movable"] = {"movement_type": "popped"}
-    # Definitions with a native placement block_filter (plants) take no script random tick: the engine pops them
-    # on soil loss and events plus the service's bounded follow-up cover piston jobs. The others (mounted, doors,
-    # ropes, unfiltered) keep the sparse random tick. Pressure plates retain their separate occupancy timer.
-    set_support_component(c, native=bool(placement and placement["conditions"][0].get("block_filter")))
+    mount = support_mount(name, placement["conditions"][0] if placement else {})
+    set_support_component(c, mount)
+    # Native placement_filter lists pop plants on soil loss; neighbor_change adds the piston departure rule and covers
+    # everything the filter cannot. Pressure plates retain their separate occupancy timer.
     if name not in {"mallorn_pressure_plate", "mallorn_heartwood_pressure_plate"}:
         c.pop("minecraft:tick", None)
     if name in COVERS:
@@ -162,9 +186,10 @@ def configure_block(block):
         # A cover never rests on a cover: its own id leaves the support list (the old place-above-and-fold route).
         c["minecraft:replaceable"] = {}
         c["lothlorien:cover_stack"] = {}
-        own = b["description"]["identifier"]
-        for part in placement["conditions"]:
-            part["block_filter"] = [support for support in part["block_filter"] if support != own]
+        # D3: the filter is face-only; beforeOnPlayerPlace and neighbor_change check the block below (never a cover:
+        # its id is not in the list). World generation keeps its own exact list in features/mallorn_*_feature.json.
+        placement = {"conditions": [{"allowed_faces": ["up"]}]}
+        c["minecraft:placement_filter"] = placement
         c["minecraft:loot"] = f"loot_tables/blocks/{name}.json"
         permutations = b.setdefault("permutations", [])
         permutations[:] = [p for p in permutations if not p.get("components", {}).get("minecraft:loot", "").startswith(f"loot_tables/blocks/{name}_")]
@@ -174,14 +199,11 @@ def configure_block(block):
     elif name.startswith("elven_rope"):
         c["minecraft:loot"] = "loot_tables/blocks/elven_rope.json"
     condition = placement["conditions"][0] if placement else {}
-    allowed = condition.get("block_filter")
+    allowed = list(COVER_SUPPORT) if name in COVERS else condition.get("block_filter")
+    policy = {"mount": mount, "allowed": allowed}
     if name in COVERS:
-        # Placement conditions are alternatives; cover support families exceed
-        # the per-condition64-ID native limit, so preserve their complete union.
-        allowed = list(dict.fromkeys(id for part in placement["conditions"] for id in part["block_filter"]))
-    return {"mount": "face" if name in MOUNTED else "rope" if name.startswith("elven_rope") else
-            "door" if name.endswith("_door") else "ceiling" if condition.get("allowed_faces") == ["down"] else "floor",
-            "allowed": allowed}
+        policy["foreign"] = "collision"  # any other namespace than minecraft: and lothlorien: needs collision below
+    return policy
 
 
 def main():

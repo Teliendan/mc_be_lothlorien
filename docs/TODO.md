@@ -131,11 +131,10 @@ Entities and blocks are format 1.26.50, scripts `@minecraft/server` 2.8.0. (Kept
 - Format 1.26.60 bump blockers: `unicorn.json` `rideable.seats` must be an array; single-object `minecraft:collision_box`
   (lanterns, firefly jar, doors, fences, fence gates, slabs, trapdoors). The verifier's 1.26.60 shape check catches both.
 - Workarounds unchanged: MCPE-184249 grass under plants (not in the changelog), rope climbing by script (no native
-  climbable), scripted attachment survival (`neighbor_change` is still experimental: 1.26.60 + Upcoming Creator Features +
-  beta API; 100 delivered per chunk-tick, so a random-tick fallback may stay).
+  climbable), (scripted attachment survival is gone: `neighbor_change` is released in 1.26.70 and replaces it, no fallback by owner decision).
 - Deferred ideas: API 2.11.0 sneak events instead of part of the rope's crouch polling (the rope also reads Jump);
   `SoundInstance`/`isBroadcast` only with a soundscape task (`village_music.js` fade-out stays: `playMusic` is not covered);
-  `onBreak` on `motion_support` for filter blocks (small cleanup); named ticks (beta).
+  named ticks: the Phial light uses them since 1.26.70 (`docs/GIFTS.md`).
   Ignored: `tamedToPlayer`, server-ui 2.3.0, WorldClock, `vibration_properties`, `entity_storage`.
 - Free fixes to look at: redstone dust now bends toward the Mallorn buttons and plates (MCPE-242204); stuck panicking
   mobs stutter less; helper entities without `pushable_by_block` stay put when pistons move blocks.

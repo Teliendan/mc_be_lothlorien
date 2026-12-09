@@ -28,7 +28,7 @@ async function load(file, context) {
   finally { delete globalThis.__chrysalis; }
 }
 async function scenario(body) {
-  const components = new Map(), spawns = [], sounds = [], particles = [], invalidated = [];
+  const components = new Map(), spawns = [], sounds = [], particles = [];
   let tick = 0, timeOfDay = 6000, badSound = false, badParticle = false;
   const dim = { id: 'overworld',
     spawnEntity(id, at, options) { spawns.push({ id, at, options }); },
@@ -37,8 +37,7 @@ async function scenario(body) {
   const system = { get currentTick() { return tick; }, beforeEvents: { startup: {
     subscribe: fn => fn({ blockComponentRegistry: { registerCustomComponent: (id, c) => components.set(id, c) } }) } } };
   const world = { getTimeOfDay: () => timeOfDay, afterEvents: { playerLeave: { subscribe() {} } } };
-  const context = { ...rules, ...worldUtil, world, system, EquipmentSlot: { Mainhand: 'main' }, GameMode: { Creative: 'creative' },
-    supportMotion: { invalidate: (d, l) => invalidated.push(l) } };
+  const context = { ...rules, ...worldUtil, world, system, EquipmentSlot: { Mainhand: 'main' }, GameMode: { Creative: 'creative' } };
   Object.assign(context, await load('deferred_use.js', context));
   Object.assign(context, await load('use_guard.js', context));
   await load('chrysalis.js', context);
@@ -57,7 +56,7 @@ async function scenario(body) {
         setItem(item) { p.held = item; } }) }) };
     return p;
   };
-  await body({ components, spawns, sounds, particles, invalidated, makeBlock, player, dim,
+  await body({ components, spawns, sounds, particles, makeBlock, player, dim,
     setTime: t => { timeOfDay = t; }, advance: n => { tick += n; }, breakSound: () => { badSound = true; }, breakParticle: () => { badParticle = true; } });
 }
 const state = (b, key) => b.permutation.getState(`lothlorien:${key}`);
@@ -84,6 +83,7 @@ await test('block JSON: states, trait, one growth tick in the unpaused permutati
   for (const s of [1, 2, 3])
     assert.equal(geo(`stage') == ${s}`)['minecraft:material_instances']['*'].texture, `lothlorien:chrysalis_${s}`);
   assert.ok(b.components['lothlorien:chrysalis'] && b.components['lothlorien:motion_support']);
+  assert.deepEqual(b.components['minecraft:neighbor_change'], { neighbor_directions: ['all'] });
   assert.equal(b.components['minecraft:movable'].movement_type, 'popped');
   assert.equal(b.components['minecraft:liquid_detection'].detection_rules[0].on_liquid_touches, 'popped');
   assert.equal(b.components['minecraft:loot'], undefined, 'default self-drop');
@@ -122,7 +122,6 @@ await test('onTick: advance keeps face and paused; hatch removes the block and s
     assert.equal(e.spawns.length, 1);
     assert.deepEqual(e.spawns[0], { id: 'lothlorien:butterfly', at: { x: 1.5, y: 64.5, z: 2.5 }, options: { spawnEvent: 'lothlorien:hatched' } });
     assert.equal(e.sounds.length, 1); assert.equal(e.sounds[0][0], rules.HATCH_SOUND.id);
-    assert.deepEqual(e.invalidated, [{ x: 1, y: 64, z: 2 }]);
   });
   await scenario(async e => {
     e.breakSound();

@@ -7,7 +7,6 @@ Invalid/stale records fail; new diagnostics remain visible. No errors are excuse
 
 | Count | Case | Reason and evidence |
 | --- | --- | --- |
-| 6 | Face-only filters: elven_chandelier, elven_lantern, elven_lantern_heartwood, firefly_jar, mallorn_pressure_plate, mallorn_heartwood_pressure_plate | Native filters restrict mounting faces; root `lothlorien:motion_support`, generated support policies and shared support-motion service implement survival after support edits/piston departure. The exception requires that custom component to remain present. [Support design and test limits](PISTON_SUPPORT.md). |
 | 1 | phial_light has no Creative category | Hidden temporary script-owned airlike light, not a player inventory block. [Phial notes](GIFTS.md), [water policy](WATER.md), [materials](BLOCK_MATERIALS.md). |
 | 1 | great_mallorn_nut is not compostable | Owner explicitly confirmed 2026-10-13: must not compost. Preserve rare gift/planting lifecycle; no compostable component. [White deer design](mobs/white_deer.md). |
 | 3 | No entity names for elf_post, loop_marker, rail_mender | Deliberate non-spawn-egg helper omissions. elf_post records village role/location and is assigned/replaced by elves; loop_marker queues village planning and is removed on completion; rail_mender repairs missing structure rail connections once and removes itself. BP/client definitions and scripts/elf_village.js, loop_marker.js, rail_mender.js are the source evidence. |

@@ -83,11 +83,12 @@ Creature groups: [CREATURES.md](CREATURES.md).
   like vanilla leaf litter, so a click on any face or a neighbour face pointing into the cell places there, and `cover_stack`
   (`beforeOnPlayerPlace`) adds one segment to the same cover (direction, dew, grass top kept) or refuses a full one. Another
   block replaces the cover without a drop, as in vanilla; `grass_overlay.js` restores the grass the engine took under it. A
-  cover never rests on a cover (own id left out of the support list). Accepted in game (owner, 2026-11-08, commit 7422e5c).
+  cover never rests on a cover (own id is not a surface). Accepted in game (owner, 2026-11-08, commit 7422e5c).
 - Dew forms by random tick under Mallorn leaves in the morning window (40-block leaf scan, roofs ignored by owner decision),
-  stays collectible; glass bottle -> Dew bottle (8 drops) -> Bottle of morning dew. Supports: owner-chosen full-top
-  surfaces (the 340-id list lives in the block JSON and `support_policies.js`).
-- Known limit: the cover support list is a full-cube list, not a geometry test.
+  stays collectible; glass bottle -> Dew bottle (8 drops) -> Bottle of morning dew. Supports (D3, 2026-12-10):
+  the exact full-top list and Lothlorien's own full blocks (`tools/cover_surfaces.py`, written to `support_policies.js`), plus any
+  other add-on's block with collision; the block JSON filter is face-only, `support_motion.js` checks the block below.
+- Known limit: for `minecraft:` and `lothlorien:` blocks the cover list is a full-cube list, not a geometry test; other add-ons' blocks need only collision (`docs/PISTON_SUPPORT.md`).
 
 ## Lights, decor, ropes
 - Lanterns/chandelier: chandelier = 4 lanterns (tag `lothlorien:elven_lantern`, either metal) + antler, stack 64.

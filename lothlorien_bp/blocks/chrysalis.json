@@ -79,7 +79,12 @@
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {}
+      "lothlorien:motion_support": {},
+      "minecraft:neighbor_change": {
+        "neighbor_directions": [
+          "all"
+        ]
+      }
     },
     "permutations": [
       {

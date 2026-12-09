@@ -112,6 +112,11 @@
         "disable_sound": "close.wooden_door"
       },
       "lothlorien:motion_support": {},
+      "minecraft:neighbor_change": {
+        "neighbor_directions": [
+          "down"
+        ]
+      },
       "minecraft:liquid_detection": {
         "detection_rules": [
           {

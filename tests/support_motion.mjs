@@ -1,312 +1,325 @@
+// Support survival by native neighbour change: the generated policies and block JSON, the production adapter
+// (scripts/support_motion.js) in a fake world, the cover surface rule (owner decision D3) and the rope remainder.
+// The shared module's own rules are in support_neighbor.mjs.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { createSupportMotionService } from "../lothlorien_bp/scripts/support_motion_service.js";
+import { readFileSync, readdirSync } from "node:fs";
 import * as worldUtil from "../lothlorien_bp/scripts/world_util.js";
+import * as ropeRules from "../lothlorien_bp/scripts/elven_rope_rules.js";
 import { SUPPORT_POLICIES } from "../lothlorien_bp/scripts/support_policies.js";
+import { createNeighborSupport } from "../lothlorien_bp/scripts/support_neighbor.js";
 import { supportOffset } from "../lothlorien_bp/scripts/antler_rules.js";
-import { wallOffset } from "../lothlorien_bp/scripts/elven_rope_rules.js";
 import { cornSoilAllowed, CORN_ORIGIN } from "../lothlorien_bp/scripts/crop_rules.js";
+import { COLLISION_SEARCH, coverSurface, hasCollisionBelow } from "../lothlorien_bp/scripts/cover_rules.js";
 
-const key = p => `${p.x},${p.y},${p.z}`;
-const P = { x: 0, y: 0, z: 0 }, S = { x: 1, y: 0, z: 0 }, A = { x: 1, y: 1, z: 0 };
-function rig(options = {}) {
-  let tick = 0;
-  const cells = new Map(), scheduled = [], drops = [], gone = [], settled = [], errors = [];
-  const dimension = { id: "test" }, piston = { isMoving: true, getAttachedBlocksLocations: () => [S] };
-  const put = (p, type, support = S, face = "up") => {
-    const block = { typeId: type, location: { ...p }, dimension, support, face,
-      isAir: type === "minecraft:air", isLiquid: type === "minecraft:water", getComponent: () => piston };
-    cells.set(key(p), block); return block;
-  };
-  const read = (d, p) => cells.get(key(p));
-  const service = createSupportMotionService({ now: () => tick,
-    schedule: (fn, delay) => scheduled.push({ at: tick + delay, fn }), read,
-    describe: b => b?.typeId === "attachment" ? { identity: `${b.typeId}|${b.face}`,
-      supports: [{ position: b.support, valid: s => !s.isAir && !s.isLiquid }] } : undefined,
-    remove: (b, r, reason) => { drops.push(reason); put(b.location, "minecraft:air"); },
-    onGone: (d, r) => gone.push(r.position), onSettled: (d, p) => settled.push(p),
-    warn: e => errors.push(e), ...options });
-  const advance = n => { for (let i = 0; i < n; i++) {
-    tick++; const due = scheduled.filter(s => s.at <= tick);
-    for (const job of due) { scheduled.splice(scheduled.indexOf(job), 1); job.fn(); }
-  } };
-  put(P, "minecraft:piston"); put(S, "minecraft:stone");
-  const attachment = put(A, "attachment");
-  if (options.warm !== false) service.observe(attachment);
-  const activate = () => service.onPiston({ dimension, position: P, axis: { x: 1, y: 0, z: 0 }, isExpanding: true, piston });
-  const finish = () => { piston.isMoving = false; advance(12); };
-  return { put, service, activate, finish, advance, cells, drops, gone, settled, errors, dimension, attachment, piston, scheduled };
-}
+const here = (path) => new URL(path, import.meta.url);
+const blockJson = (id) => JSON.parse(readFileSync(here(`../lothlorien_bp/blocks/${id.split(":")[1]}.json`)))["minecraft:block"];
+const key = (p) => `${p.x},${p.y},${p.z}`;
+const tests = [];
+const test = (name, run) => tests.push({ name, run });
 
-// A piston with nothing captured at sample zero stops sampling: one settle callback
-// at the usual tick when a mod listens, nothing at all when it does not.
-{
-  const quiet = rig({ warm: false, onSettled: undefined });
-  quiet.put(A, "minecraft:air");
-  quiet.activate();
-  assert.equal(quiet.scheduled.length, 0, "no listener, nothing captured: no follow-up samples");
-  const r = rig({ warm: false });
-  r.put(A, "minecraft:air");
-  r.activate();
-  assert.deepEqual(r.scheduled.map(s => s.at), [9], "one jump to the settle sample");
-  r.finish();
-  assert.equal(r.settled.length, 1, "settle callback still runs once");
-}
-
-// No timer/random callback before the first piston event: discover motion locally.
-for (const replacement of ["minecraft:stone", "minecraft:dirt"]) {
-  const r = rig({ warm: false });
-  r.put(S, "minecraft:moving_block"); r.activate();
-  r.put(S, replacement); r.finish();
-  assert.deepEqual(r.drops, ["support-departed"], `cold moving support -> ${replacement}`);
-}
-// Cold head replacement works on all six attachment sides, including distant
-// off-axis cells reported through the piston's attached-block list.
-for (const off of [{x:1,y:0,z:0},{x:-1,y:0,z:0},{x:0,y:1,z:0},
-                   {x:0,y:-1,z:0},{x:0,y:0,z:1},{x:0,y:0,z:-1}]) {
-  const r = rig({ warm: false }); r.cells.delete(key(A));
-  r.put({x:S.x+off.x,y:S.y+off.y,z:S.z+off.z}, "attachment");
-  r.put(S, "minecraft:piston_arm_collision"); r.activate(); r.finish();
-  assert.deepEqual(r.drops, ["support-departed"]);
-}
-{
-  const r = rig({ warm: false }), remote = {x:8,y:3,z:4};
-  r.cells.delete(key(A));
-  r.put({x:8,y:4,z:4}, "attachment", remote);
-  r.piston.getAttachedBlocksLocations = () => [remote];
-  r.put(remote, "minecraft:moving_block"); r.activate();
-  r.put(remote, "minecraft:stone"); r.finish();
-  assert.deepEqual(r.drops, ["support-departed"]);
-}
-// A cold attachment on a stationary piston body remains supported.
-{
-  const r = rig({ warm: false });
-  r.attachment.support = P;
-  r.activate(); r.finish(); assert.equal(r.drops.length, 0);
-}
-// Event-time discovery defers invalid-support destruction until settled. Native
-// popping during the animation therefore cannot produce script loot as well.
-{
-  const r = rig({ warm: false }); r.put(S, "minecraft:air");
-  r.activate(); assert.equal(r.drops.length, 0);
-  r.put(A, "minecraft:air"); r.finish(); assert.equal(r.drops.length, 0);
-}
-// Cold ordinary support removal works through the edit event, with no timer.
-{
-  const r = rig({ warm: false }); r.put(S, "minecraft:air");
-  r.service.resetAround(r.dimension, S);
-  assert.deepEqual(r.drops, ["invalid-support"]);
-}
-// Idle forests schedule no support work, including after one fallback check.
-{
-  const r = rig(); r.advance(20000);
-  assert.equal(r.settled.length, 0); assert.equal(r.drops.length, 0);
-  r.service.observe(r.attachment); r.advance(20000);
-  assert.equal(r.settled.length, 0); assert.equal(r.drops.length, 0);
-}
-
-// Random ticks never create history (generated flora is abundant): an untracked block gets a stateless check.
-{
-  const r = rig({ warm: false });
-  r.service.tick(r.attachment); r.advance(20);
-  assert.equal(r.service.size(), 0, "a valid untracked block is not recorded");
-  assert.equal(r.drops.length, 0);
-  r.put(S, "minecraft:moving_block"); r.service.tick(r.attachment);
-  assert.equal(r.drops.length, 0, "moving support is unknown: nothing happens");
-  r.cells.delete(key(S)); r.service.tick(r.attachment);
-  assert.equal(r.drops.length, 0, "unloaded support is unknown: nothing happens");
-  r.put(S, "minecraft:air"); r.service.tick(r.attachment);
-  assert.deepEqual(r.drops, ["invalid-support"]); assert.equal(r.service.size(), 0);
-}
-// ...while a tracked block reconciles through its history, e.g. a witnessed departure after a timed-out job.
-{
-  const r = rig(); r.put(S, "minecraft:moving_block"); r.activate(); r.advance(45);
-  r.put(S, "minecraft:stone"); r.service.tick(r.attachment);
-  assert.deepEqual(r.drops, ["deferred-support-departed"]);
-}
-// A random tick between a support edit and pistonActivate cannot invent a baseline for the cold piston job.
-{
-  const r = rig({ warm: false }); r.put(S, "minecraft:piston_arm_collision"); r.service.tick(r.attachment);
-  assert.equal(r.service.size(), 0); r.activate(); r.finish(); assert.deepEqual(r.drops, ["support-departed"]);
-}
-
-// Preserve the old support when a scheduled callback precedes pistonActivate.
-{
-  const r = rig(); r.put(S, "minecraft:piston_arm_collision"); r.service.observe(r.attachment);
-  r.activate(); r.finish(); assert.deepEqual(r.drops, ["support-departed"]);
-}
-// A moving placeholder witnesses even a same-type replacement.
-{
-  const r = rig(); r.put(S, "minecraft:moving_block"); r.activate();
-  r.put(S, "minecraft:stone"); r.finish(); assert.equal(r.drops.length, 1);
-}
-// A stationary neighbouring piston body is not evidence of support departure.
-{
-  const r = rig(); r.activate(); r.finish(); assert.equal(r.drops.length, 0);
-}
-// Two local piston jobs share one relationship and cannot duplicate drops.
-{
-  const r = rig(); r.put(S, "minecraft:moving_block"); r.activate(); r.activate();
-  r.put(S, "minecraft:stone"); r.finish(); assert.equal(r.drops.length, 1);
-}
-// A motion elsewhere does not suspend current invalid-support recovery.
-{
-  const r = rig(); r.activate(); const far = { x: 100, y: 1, z: 0 }, soil = { x: 100, y: 0, z: 0 };
-  r.put(soil, "minecraft:stone"); const b = r.put(far, "attachment", soil); r.service.observe(b);
-  r.put(soil, "minecraft:air"); r.service.observe(b); r.advance(3);
-  assert.deepEqual(r.drops, ["invalid-support"]); r.finish(); assert.equal(r.drops.length, 1);
-}
-// An ordinary support edit becomes the baseline, rather than contaminating a later job.
-{
-  const r = rig(); r.put(S, "minecraft:dirt"); r.service.observe(r.attachment); r.advance(3);
-  r.activate(); r.finish(); assert.equal(r.drops.length, 0);
-}
-// Native destruction retires a relationship; callbacks cannot destroy a replacement generation.
-{
-  const r = rig(); r.put(S, "minecraft:moving_block"); r.activate();
-  r.service.invalidate(r.dimension, A); r.put(S, "minecraft:stone");
-  r.service.observe(r.put(A, "attachment"), { reset: true }); r.finish(); assert.equal(r.drops.length, 0);
-}
-{
-  const r = rig(); r.activate(); r.put(A, "minecraft:air"); r.finish();
-  assert.equal(r.drops.length, 0); assert.equal(r.gone.length, 1);
-}
-// Unloaded support cells are unknown; an unresolved piston times out without destruction.
-{
-  const r = rig(); r.cells.delete(key(S)); r.service.observe(r.attachment); r.activate(); r.advance(45);
-  assert.equal(r.drops.length, 0); assert.equal(r.settled.length, 0);
-}
-// Callback failure cannot leave the remaining job records locked forever.
-// Known departure remains actionable after a timeout until local reads settle.
-{
-  const r = rig(); r.put(S, "minecraft:moving_block"); r.activate(); r.advance(45);
-  r.service.observe(r.attachment); assert.equal(r.drops.length, 0);
-  r.put(S, "minecraft:stone"); r.service.observe(r.attachment);
-  assert.deepEqual(r.drops, ["deferred-support-departed"]);
-  r.piston.isMoving = false; r.activate(); r.finish(); assert.equal(r.drops.length, 1);
-}
-// A settling job with an unloaded support preserves its original relationship.
-{
-  const r = rig(); r.activate(); r.cells.delete(key(S)); r.finish();
-  r.put(S, "minecraft:piston_arm_collision"); r.service.observe(r.attachment);
-  r.activate(); r.finish(); assert.deepEqual(r.drops, ["support-departed"]);
-}
-// Reset with a moving support must preserve the old known support as well.
-{
-  const r = rig(); r.put(S, "minecraft:moving_block");
-  r.service.observe(r.attachment, { reset: true }); r.activate();
-  r.put(S, "minecraft:stone"); r.finish(); assert.equal(r.drops.length, 1);
-}
-{
-  const r = rig({ remove: () => { throw new Error("device cleanup failed"); } });
-  r.put(S, "minecraft:moving_block"); r.activate(); r.put(S, "minecraft:stone"); r.finish();
-  assert.equal(r.errors.length, 1); assert.equal(r.settled.length, 1);
-}
-for (const [id, policy] of Object.entries(SUPPORT_POLICIES)) {
-  const block = JSON.parse(readFileSync(new URL(`../lothlorien_bp/blocks/${id.split(":")[1]}.json`, import.meta.url)))["minecraft:block"];
-  assert.equal(block.components["minecraft:movable"].movement_type, "popped", id);
-  const [own, other] = policy.allowed ? ["lothlorien:motion_support_native", "lothlorien:motion_support"] :
-    ["lothlorien:motion_support", "lothlorien:motion_support_native"];
-  assert.ok(block.components[own], id);
-  assert.equal(block.components[other], undefined, `${id}: only one support component`);
-  if (id.endsWith("_pressure_plate")) {
-    assert.deepEqual(block.components["minecraft:tick"].interval_range, [4, 4], id);
-  } else assert.equal(block.components["minecraft:tick"], undefined, `${id}: no support timer`);
-  if (policy.allowed) assert.deepEqual(policy.allowed,
-    [...new Set(block.components["minecraft:placement_filter"].conditions.flatMap(c => c.block_filter))]);
-}
-
-// Timeout recovery without a random tick: a bounded follow-up in the service (40 ticks, up to 3 tries).
-{
-  const r = rig(); r.put(S, "minecraft:moving_block"); r.activate(); r.advance(45);
-  assert.deepEqual(r.drops, []);
-  r.put(S, "minecraft:stone"); r.advance(40);
-  assert.deepEqual(r.drops, ["deferred-support-departed"], "timeout witness reconciles with no random tick");
-}
-{
-  const r = rig(); r.put(S, "minecraft:moving_block"); r.activate(); r.advance(400);
-  assert.deepEqual(r.drops, []); assert.equal(r.scheduled.length, 0, "the follow-up is bounded");
-}
-{
-  // a record pending in a newer job is skipped by the follow-up and settled by that job
-  const r = rig(); r.put(S, "minecraft:moving_block"); r.activate(); r.advance(45);
-  r.activate(); r.put(S, "minecraft:stone"); r.finish(); r.advance(200);
-  assert.equal(r.drops.length, 1, "exactly one drop"); assert.equal(r.scheduled.length, 0);
-}
-
-// Exercise the production adapter rather than only its pure service: reloaded
-// antlers lose support through a player-break event with no preceding callback.
-{
-  const components = new Map(), events = new Map(), tasks = [], cells = new Map(), drops = [];
-  const ropeDrops = [], jobs = [];
-  const drain = () => { for (const job of jobs.splice(0)) while (!job.next().done); }; // an explosion's support checks run as a job
-  const dimension = { id: "cold-adapter", getBlock: p => cells.get(key(p)),
-    runCommand(command) { drops.push(command); const [, x, y, z] = command.split(" "); cells.delete(`${x},${y},${z}`); } };
-  const put = (p, typeId, states = {}) => cells.set(key(p), { location:p, dimension, typeId,
-    isAir:typeId === "minecraft:air", isLiquid:false,
-    permutation:{ getState: name => name in states ? states[name] : name === "minecraft:block_face" ? "up" : undefined } });
-  globalThis.__supportAdapter = {
-    ...worldUtil, SUPPORT_POLICIES, createSupportMotionService, supportOffset, cornSoilAllowed, CORN_ORIGIN, dropWholeRope(...call) { ropeDrops.push(call); },
-    system: { currentTick:0, runTimeout(fn) { tasks.push(fn); }, runJob(gen) { jobs.push(gen); }, beforeEvents:{ startup:{
-      subscribe(fn) { fn({blockComponentRegistry:{registerCustomComponent:(id, c) => components.set(id,c)}}); }
-    } } },
-    world: { afterEvents:new Proxy({}, { get:(_, name) => ({subscribe:fn => events.set(name,fn)}) }) },
-  };
-  const source = readFileSync(new URL("../lothlorien_bp/scripts/support_motion.js", import.meta.url), "utf8")
-    .replace(/^import \{([^}]+)\} from "[^"]+";/gm, "const {$1} = globalThis.__supportAdapter;");
-  const adapter = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
-  delete globalThis.__supportAdapter;
-  const component = components.get("lothlorien:motion_support"), native = components.get("lothlorien:motion_support_native");
-  assert.equal(component.onTick, undefined);
-  assert.equal(typeof component.onRandomTick, "function");
-  assert.equal(native.onRandomTick, undefined, "native-filtered plants take no script random tick");
-  assert.equal(native.beforeOnPlayerPlace, undefined);
-  assert.equal(typeof native.onPlace, "function");
-  assert.equal(tasks.length, 0, "adapter startup schedules no support polling");
-  // ticked block (antler): a valid support leaves no record and no drop; air support drops on its random tick
-  put(A, "lothlorien:deer_antler"); put(S, "minecraft:stone");
-  component.onRandomTick({ block: dimension.getBlock(A) });
-  assert.equal(adapter.supportMotion.size(), 0); assert.deepEqual(drops, []);
-  put(S, "minecraft:air");
-  component.onRandomTick({ block: dimension.getBlock(A) });
-  assert.deepEqual(drops, ["setblock 1 1 0 air destroy"], "antler on air pops on its random tick");
-  drops.length = 0;
-  put(A, "lothlorien:deer_antler"); put(S, "minecraft:air");
-  events.get("playerBreakBlock")({dimension, block:dimension.getBlock(S)});
-  assert.deepEqual(drops, ["setblock 1 1 0 air destroy"]);
-  assert.equal(tasks.length, 0);
-  // Old per-block handlers are gone: this service alone handles support loss from a player break and from an explosion.
-  const attached = [
-    ["deer_antler", { "minecraft:block_face": "up" }],
-    ["elven_lantern", { "minecraft:block_face": "up" }],
-    ["mallorn_button", { "minecraft:block_face": "up" }],
-    ["mallorn_pressure_plate", {}],
-  ];
-  for (const eventName of ["playerBreakBlock", "blockExplode"]) {
-    for (const [name, states] of attached) {
-      cells.clear(); drops.length = 0; ropeDrops.length = 0;
-      put(A, `lothlorien:${name}`, states); put(S, "minecraft:air");
-      events.get(eventName)({ dimension, block: dimension.getBlock(S) }); drain();
-      assert.deepEqual(drops, ["setblock 1 1 0 air destroy"], `${name}: one drop on ${eventName}`);
-    }
-    // rope on the north face: the wall lies to its south
-    const rope = { x: 4, y: 0, z: 4 }, w = wallOffset("north"), wall = { x: 4 + w.x, y: 0, z: 4 + w.z };
-    cells.clear(); drops.length = 0; ropeDrops.length = 0;
-    put(rope, "lothlorien:elven_rope", { "lothlorien:face": "north" }); put(wall, "minecraft:air");
-    events.get(eventName)({ dimension, block: dimension.getBlock(wall) }); drain();
-    assert.equal(ropeDrops.length, 1, `rope: one whole-rope drop on ${eventName}`);
-    assert.equal(ropeDrops[0][2], "north");
-    // an unreadable wall cell is left alone
-    cells.clear(); ropeDrops.length = 0;
-    put(rope, "lothlorien:elven_rope", { "lothlorien:face": "north" }); put(wall, "minecraft:air");
-    const broken = dimension.getBlock(wall); cells.delete(key(wall));
-    events.get(eventName)({ dimension, block: broken }); drain();
-    assert.equal(ropeDrops.length, 0, `rope with an unreadable wall survives ${eventName}`);
+// ---- the fake world -------------------------------------------------------------------------------------------------
+// Passable = no collision. getBlockBelow follows the documented semantics of Dimension.getBlockBelow (2.12.0): the first
+// block below the location that is not air, not a liquid (includeLiquidBlocks false) and not passable
+// (includePassableBlocks false), within maxDistance.
+const PASSABLE = new Set(["addon:vine", "other:flower", "minecraft:short_grass", "lothlorien:mallorn_leaf_carpet"]);
+async function build() {
+  const cells = new Map(), commands = [], items = [], components = new Map(), jobs = [];
+  const stats = { reads: 0, belowCalls: 0, belowOptions: [] };
+  const dimension = { id: "overworld", heightRange: { min: -64, max: 320 }, unloaded: new Set(),
+    getBlock(p) { stats.reads++; if (dimension.unloaded.has(key(p))) throw new Error("unloaded"); return cells.get(key(p)) ?? air(p); },
+    getBlockBelow(location, options = {}) {
+      stats.belowCalls++; stats.belowOptions.push(options);
+      if (dimension.belowThrows) throw new Error("unloaded");
+      const max = options.maxDistance ?? 64;
+      for (let d = 1; d <= max; d++) {
+        const b = cells.get(key({ x: location.x, y: location.y - d, z: location.z }));
+        if (!b || b.isAir || (b.isLiquid && !options.includeLiquidBlocks) || (b.passable && !options.includePassableBlocks)) continue;
+        return b;
+      }
+      return undefined;
+    },
+    spawnItem(stack) { items.push(stack.amount); },
+    runCommand(command) { commands.push(command); const [, x, y, z] = command.split(" "); put({ x: +x, y: +y, z: +z }, "minecraft:air"); } };
+  const air = (p) => ({ location: { ...p }, dimension, typeId: "minecraft:air", isAir: true, isLiquid: false,
+    permutation: { type: { id: "minecraft:air" }, getState: () => undefined } });
+  function put(p, typeId, states = {}) {
+    const cell = { location: { ...p }, ...p, dimension, typeId, isAir: typeId === "minecraft:air", isLiquid: typeId === "minecraft:water",
+      passable: PASSABLE.has(typeId) || typeId.startsWith("lothlorien:elven_rope"),
+      permutation: { type: { id: typeId }, getState: (name) => states[name] },
+      setType(id) { put(this.location, id); } };
+    cells.set(key(p), cell); return cell;
   }
+  const system = { currentTick: 0, runJob: (g) => jobs.push(g), beforeEvents: { startup: { subscribe: (fn) =>
+    fn({ blockComponentRegistry: { registerCustomComponent: (id, c) => components.set(id, c) } }) } } };
+  const ropeContext = { ...ropeRules, BlockPermutation: {}, EquipmentSlot: {}, GameMode: { Creative: "creative" },
+    ItemStack: class { constructor(typeId, amount) { this.typeId = typeId; this.amount = amount; } }, repeatedUse: () => false,
+    readBlock: (d, p) => d.getBlock(p), noteDeed() {}, system: { beforeEvents: { startup: { subscribe() {} } }, runJob: system.runJob },
+    world: { gameRules: { doTileDrops: true }, afterEvents: { playerBreakBlock: { subscribe() {} }, blockExplode: { subscribe() {} } } } };
+  const load = async (file, context) => {
+    globalThis.__supportTest = context;
+    const source = readFileSync(here(`../lothlorien_bp/scripts/${file}`), "utf8").replace(/^import \{([^}]+)\} from "[^"]+";/gm, "const {$1} = globalThis.__supportTest;");
+    try { return await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}#${Math.random()}`); }
+    finally { delete globalThis.__supportTest; }
+  };
+  const rope = await load("elven_rope.js", ropeContext);
+  const adapter = await load("support_motion.js", { ...worldUtil, SUPPORT_POLICIES, createNeighborSupport, supportOffset, cornSoilAllowed, CORN_ORIGIN,
+    coverSurface, hasCollisionBelow, permFace: rope.permFace, queueRopeRemoval: rope.queueRopeRemoval, system });
+  const component = components.get("lothlorien:motion_support");
+  const drain = () => { while (jobs.length) { const job = jobs.shift(); while (!job.next().done); } };
+  // The engine's event: one change on one side; the live world already shows the new block.
+  const permutation = (id) => ({ type: { id }, getState: () => "north" }); // rope pieces here all hang on the north face
+  const event = (block, direction, before, after) => ({ block, dimension, getChanges: () => [{ direction,
+    previousPermutation: permutation(before), blockPermutation: permutation(after) }] });
+  return { cells, commands, items, components, component, stats, dimension, put, drain, event, adapter, rope };
 }
-for (const name of ["mallorn_leaf_carpet", "mallorn_blossom"]) for (let amount = 1; amount <= 4; amount++) {
-  const suffix = amount === 1 ? "" : `_${amount}`;
-  const loot = JSON.parse(readFileSync(new URL(`../lothlorien_bp/loot_tables/blocks/${name}${suffix}.json`, import.meta.url)));
-  assert.equal(loot.pools[0].entries[0].functions[0].count, amount);
+
+// ---- generated data ---------------------------------------------------------------------------------------------------
+const DIRECTIONS = { floor: ["down"], door: ["down"], ceiling: ["up"], face: ["all"], rope: ["all"] };
+test("every policy: popped, one support component, the mount's directions, no random tick, covers' list is the generator's", () => {
+  assert.equal(Object.keys(SUPPORT_POLICIES).length, 24);
+  for (const [id, policy] of Object.entries(SUPPORT_POLICIES)) {
+    const block = blockJson(id), c = block.components;
+    assert.equal(c["minecraft:movable"].movement_type, "popped", id);
+    assert.ok(c["lothlorien:motion_support"], id);
+    assert.equal(c["lothlorien:motion_support_native"], undefined, `${id}: only one support component`);
+    assert.deepEqual(c["minecraft:neighbor_change"], { neighbor_directions: DIRECTIONS[policy.mount] }, `${id} (${policy.mount})`);
+    if (id.endsWith("_pressure_plate")) assert.deepEqual(c["minecraft:tick"].interval_range, [4, 4], id);
+    else assert.equal(c["minecraft:tick"], undefined, `${id}: no support timer`);
+    for (const permutation of block.permutations ?? []) {
+      const own = permutation.components ?? {};
+      if (Object.keys(own).some((k) => k.includes(":") && !k.startsWith("minecraft:") && !k.startsWith("tag:"))) {
+        assert.ok(own["lothlorien:motion_support"], `${id}: a permutation with custom components repeats the support component`);
+      }
+    }
+    if (policy.foreign) continue;
+    if (policy.allowed) assert.deepEqual(policy.allowed, [...new Set(c["minecraft:placement_filter"].conditions.flatMap((cond) => cond.block_filter))], id);
+  }
+});
+test("covers: face-only native filter, exact script lists, foreign namespaces by collision; nothing else has the flag", () => {
+  for (const id of ["lothlorien:mallorn_leaf_carpet", "lothlorien:mallorn_blossom"]) {
+    const policy = SUPPORT_POLICIES[id], c = blockJson(id).components;
+    assert.deepEqual(c["minecraft:placement_filter"], { conditions: [{ allowed_faces: ["up"] }] }, `${id}: no block_filter`);
+    assert.equal(policy.foreign, "collision");
+    assert.deepEqual(policy.allowed.filter((a) => !a.startsWith("minecraft:") && !a.startsWith("lothlorien:")), [], "only the two namespaces are named");
+    assert.deepEqual(policy.allowed.filter((a) => a.startsWith("lothlorien:")).sort(), ["lothlorien:mallorn_double_slab", "lothlorien:mallorn_heartwood_double_slab",
+      "lothlorien:mallorn_heartwood_planks", "lothlorien:mallorn_log", "lothlorien:mallorn_planks", "lothlorien:mallorn_stripped_log",
+      "lothlorien:mallorn_stripped_wood", "lothlorien:mallorn_wood"], "own full blocks only");
+    assert.equal(new Set(policy.allowed).size, policy.allowed.length);
+    assert.ok(!policy.allowed.includes(id), "a cover never rests on a cover");
+    assert.ok(policy.allowed.includes("minecraft:stone_bricks")); assert.ok(!policy.allowed.includes("minecraft:stonebrick"));
+    for (const added of ["polished_calcite", "polished_calcite_bricks", "calcite_pillar", "packed_ice_bricks", "snow_bricks", "chiseled_packed_ice",
+      "chiseled_soulshale", "brittle_ice", "sulfur", "cinnabar", "polished_sulfur", "polished_cinnabar", "sulfur_bricks", "cinnabar_bricks",
+      "chiseled_sulfur", "chiseled_cinnabar"]) assert.ok(policy.allowed.includes(`minecraft:${added}`), added);
+    for (const shape of ["slab", "stairs", "fence", "wall", "trapdoor", "carpet"]) assert.ok(!policy.allowed.some((a) => a.replace("double_slab", "").includes(`_${shape}`)), shape);
+  }
+  assert.deepEqual(Object.entries(SUPPORT_POLICIES).filter(([, p]) => p.foreign).map(([id]) => id).sort(),
+    ["lothlorien:mallorn_blossom", "lothlorien:mallorn_leaf_carpet"]);
+});
+test("world generation keeps its exact native surface list: the cover features' surfaces are inside the script list", () => {
+  const surfaces = (file) => JSON.parse(readFileSync(here(`../lothlorien_bp/features/${file}`)))["minecraft:single_block_feature"].may_attach_to.bottom.map((b) => b.name);
+  for (const [feature, id] of [["mallorn_leaf_carpet_feature.json", "lothlorien:mallorn_leaf_carpet"], ["mallorn_blossom_feature.json", "lothlorien:mallorn_blossom"]]) {
+    const list = surfaces(feature);
+    assert.deepEqual(list, ["minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:podzol", "minecraft:dirt_with_roots",
+      "minecraft:moss_block", "minecraft:mud", "minecraft:farmland"], `${feature}: surfaces unchanged`);
+    for (const surface of list) assert.ok(SUPPORT_POLICIES[id].allowed.includes(surface), `${surface} also holds in survival`);
+  }
+});
+test("the collision call: stable getBlockBelow options, no liquids or passable blocks", () => {
+  assert.deepEqual(COLLISION_SEARCH, { includePassableBlocks: false, includeLiquidBlocks: false, maxDistance: 2 });
+  const d = readFileSync(here("../../../reference/server-2.12.0.d.ts"), "utf8");
+  assert.match(d, /getBlockBelow\(location: Vector3, options\?: BlockSearchOptions\): Block \| undefined;/);
+  const search = /export interface BlockSearchOptions extends BlockFilter \{[\s\S]*?\n\}/.exec(d)[0];
+  for (const option of ["includeLiquidBlocks", "includePassableBlocks", "maxDistance"]) assert.match(search, new RegExp(`${option}\\?:`));
+});
+
+// ---- the production adapter -------------------------------------------------------------------------------------------
+test("the component listens to neighbour changes only: no random tick, no world subscription, no polling", async () => {
+  const w = await build();
+  assert.equal(typeof w.component.onNeighborChanged, "function"); assert.equal(typeof w.component.onPlace, "function");
+  assert.equal(typeof w.component.beforeOnPlayerPlace, "function");
+  for (const forbidden of ["onRandomTick", "onTick", "onPlayerBreak", "onBreak"]) assert.equal(w.component[forbidden], undefined, forbidden);
+  assert.equal(w.components.get("lothlorien:motion_support_native"), undefined);
+  const source = readFileSync(here("../lothlorien_bp/scripts/support_motion.js"), "utf8");
+  assert.doesNotMatch(source, /pistonActivate|blockExplode|playerBreakBlock|playerPlaceBlock|runTimeout|runInterval|world\./);
+  assert.doesNotMatch(source, /support_motion_service/);
+  assert.equal(w.stats.reads, 0, "startup reads nothing");
+});
+const EVENT_CASES = [
+  // [label, block id, states, block position, support position, direction the engine reports]
+  ["floor plant", "lothlorien:elanor", {}, { x: 1, y: 1, z: 0 }, { x: 1, y: 0, z: 0 }, "Down"],
+  ["corn", "lothlorien:western_corn", { "lothlorien:wild": false }, { x: 1, y: 1, z: 0 }, { x: 1, y: 0, z: 0 }, "Down"],
+  ["pressure plate", "lothlorien:mallorn_pressure_plate", {}, { x: 1, y: 1, z: 0 }, { x: 1, y: 0, z: 0 }, "Down"],
+  ["door (lower half)", "lothlorien:mallorn_door", { "minecraft:multi_block_part": 0 }, { x: 1, y: 1, z: 0 }, { x: 1, y: 0, z: 0 }, "Down"],
+  ["ceiling bloom", "lothlorien:nectar_bloom", {}, { x: 1, y: 1, z: 0 }, { x: 1, y: 2, z: 0 }, "Up"],
+  ["antler on a wall", "lothlorien:deer_antler", { "minecraft:block_face": "north" }, { x: 1, y: 1, z: 0 }, { x: 1, y: 1, z: 1 }, "South"],
+  ["lantern on a ceiling", "lothlorien:elven_lantern", { "minecraft:block_face": "down" }, { x: 1, y: 1, z: 0 }, { x: 1, y: 2, z: 0 }, "Up"],
+  ["button", "lothlorien:mallorn_button", { "minecraft:block_face": "east" }, { x: 1, y: 1, z: 0 }, { x: 0, y: 1, z: 0 }, "West"],
+];
+for (const [label, id, states, at, support, direction] of EVENT_CASES) {
+  test(`${label}: support lost drops it once; a piston departure drops it even when stone replaces the stone; a valid change keeps it`, async () => {
+    const listed = SUPPORT_POLICIES[id].allowed;
+    const soilTypes = id === "lothlorien:western_corn" ? ["minecraft:farmland", "minecraft:farmland"] : listed ? [listed[0], listed[1]] : ["minecraft:stone", "minecraft:cobblestone"];
+    // lost support
+    let w = await build(); w.put(support, soilTypes[0]); const b = w.put(at, id, states);
+    w.put(support, "minecraft:air"); w.component.onNeighborChanged(w.event(b, direction, soilTypes[0], "minecraft:air")); w.drain();
+    assert.deepEqual(w.commands, [`setblock ${at.x} ${at.y} ${at.z} air destroy`], `${label}: one drop`);
+    // the same event again, after the native pop: nothing more
+    w.component.onNeighborChanged(w.event(b, direction, soilTypes[0], "minecraft:air")); w.drain();
+    assert.equal(w.commands.length, 1);
+    // departure by a piston: the cell is a moving block, then a valid block takes its place
+    w = await build(); w.put(support, soilTypes[0]); const c = w.put(at, id, states);
+    w.put(support, "minecraft:moving_block"); w.component.onNeighborChanged(w.event(c, direction, soilTypes[0], "minecraft:moving_block"));
+    w.put(support, soilTypes[0]); w.drain();
+    assert.equal(w.commands.length, 1, `${label}: popped by the piston even though valid support arrived`);
+    // a valid block replacing another valid one keeps it
+    w = await build(); w.put(support, soilTypes[1]); const d = w.put(at, id, states);
+    w.component.onNeighborChanged(w.event(d, direction, soilTypes[0], soilTypes[1])); w.drain();
+    assert.deepEqual(w.commands, [], `${label}: kept`);
+    // placement on bad support pops at once
+    w = await build(); w.put(support, "minecraft:air"); const e = w.put(at, id, states);
+    w.component.onPlace({ block: e }); w.drain(); assert.equal(w.commands.length, 1, `${label}: onPlace`);
+  });
 }
-console.log("ok   production support motion: ordering, identical replacements, concurrent jobs, ordinary edits, cold/unloaded cells, lifecycle, callbacks and real loot");
+test("a door's upper half ignores the lower half changing; a neighbour change elsewhere costs no read", async () => {
+  const w = await build();
+  w.put({ x: 1, y: 0, z: 0 }, "minecraft:air"); w.put({ x: 1, y: 1, z: 0 }, "lothlorien:mallorn_door", { "minecraft:multi_block_part": 0 });
+  const top = w.put({ x: 1, y: 2, z: 0 }, "lothlorien:mallorn_door", { "minecraft:multi_block_part": 1 });
+  w.stats.reads = 0;
+  w.component.onNeighborChanged(w.event(top, "Down", "lothlorien:mallorn_door", "minecraft:air")); w.drain();
+  assert.deepEqual(w.commands, []); assert.equal(w.stats.reads, 0);
+  const antler = w.put({ x: 5, y: 1, z: 5 }, "lothlorien:deer_antler", { "minecraft:block_face": "up" });
+  w.component.onNeighborChanged(w.event(antler, "North", "minecraft:stone", "minecraft:air")); w.drain();
+  assert.deepEqual(w.commands, []); assert.equal(w.stats.reads, 0, "a side the antler does not hang on");
+});
+test("an antler is placed only against a solid face, bound to the clicked face", async () => {
+  const w = await build(); w.put({ x: 1, y: 0, z: 0 }, "minecraft:stone");
+  const placing = (face, permutationToPlace = { type: { id: "lothlorien:deer_antler" }, withState(name, value) { return { ...this, state: { [name]: value } }; } }) =>
+    ({ block: w.put({ x: 1, y: 1, z: 0 }, "minecraft:air"), dimension: w.dimension, face, permutationToPlace, cancel: false });
+  const up = placing("Up"); w.component.beforeOnPlayerPlace(up); assert.equal(up.cancel, false); assert.deepEqual(up.permutationToPlace.state, { "minecraft:block_face": "up" });
+  const side = placing("North"); w.component.beforeOnPlayerPlace(side); assert.equal(side.cancel, true, "air behind a side face");
+});
+
+// ---- covers (D3) -----------------------------------------------------------------------------------------------------
+const COVERS = ["lothlorien:mallorn_leaf_carpet", "lothlorien:mallorn_blossom"];
+async function coverWorld(below) {
+  const w = await build(); w.put({ x: 1, y: 0, z: 0 }, below); return w;
+}
+function place(w, cover, at = { x: 1, y: 1, z: 0 }) {
+  const event = { block: w.cells.get(key(at)) ?? w.put(at, "minecraft:air"), dimension: w.dimension, face: "Up", permutationToPlace: { type: { id: cover } }, cancel: false };
+  w.component.beforeOnPlayerPlace(event); return event;
+}
+const LISTED = ["minecraft:grass_block", "minecraft:stone", "minecraft:stone_bricks", "minecraft:oak_planks", "minecraft:polished_calcite", "minecraft:brittle_ice",
+  "minecraft:sulfur", "minecraft:chiseled_cinnabar", "minecraft:snow", "minecraft:glass", "lothlorien:mallorn_planks", "lothlorien:mallorn_double_slab"];
+const REFUSED = ["minecraft:stonebrick", "minecraft:oak_slab", "minecraft:stone_brick_stairs", "minecraft:oak_fence", "minecraft:cobblestone_wall", "minecraft:snow_layer",
+  "minecraft:water", "minecraft:short_grass", "lothlorien:mallorn_slab", "lothlorien:mallorn_stairs", "lothlorien:mallorn_fence", "lothlorien:mallorn_leaves",
+  "lothlorien:mallorn_leaf_carpet", "lothlorien:elven_rope", "minecraft:air"];
+const SOLID_ADDON = ["addon:solid_block", "other:bricks", "third:odd_slab"], PASSABLE_ADDON = ["addon:vine", "other:flower"];
+for (const cover of COVERS) {
+  test(`${cover}: placement on listed surfaces, refused elsewhere in the own namespaces, no collision call for them`, async () => {
+    for (const below of LISTED) { const w = await coverWorld(below); assert.equal(place(w, cover).cancel, false, below); assert.equal(w.stats.belowCalls, 0, `${below}: no search`); }
+    for (const below of REFUSED) { const w = await coverWorld(below); assert.equal(place(w, cover).cancel, true, below); assert.equal(w.stats.belowCalls, 0, `${below}: no search`); }
+  });
+  test(`${cover}: any other add-on's block is allowed with collision, refused when passable, all namespaces alike`, async () => {
+    for (const below of SOLID_ADDON) { const w = await coverWorld(below); assert.equal(place(w, cover).cancel, false, below); assert.equal(w.stats.belowCalls, 1); }
+    for (const below of PASSABLE_ADDON) { const w = await coverWorld(below); assert.equal(place(w, cover).cancel, true, below); }
+    const w = await coverWorld("addon:solid_block");
+    assert.deepEqual(w.stats.belowOptions.length, 0); place(w, cover);
+    assert.deepEqual(w.stats.belowOptions[0], COLLISION_SEARCH, "the search options are the documented ones");
+  });
+  test(`${cover}: a block with collision two cells down does not count (the first solid block must be the one directly below)`, async () => {
+    const w = await build(); w.put({ x: 1, y: -1, z: 0 }, "addon:solid_block"); w.put({ x: 1, y: 0, z: 0 }, "addon:vine");
+    assert.equal(place(w, cover).cancel, true);
+    const water = await build(); water.put({ x: 1, y: -1, z: 0 }, "addon:solid_block"); water.put({ x: 1, y: 0, z: 0 }, "minecraft:water");
+    assert.equal(place(water, cover).cancel, true, "liquid is skipped by the search, so the cell is not the solid one");
+  });
+  test(`${cover}: an unloaded chunk or a failing search cancels the placement and never pops a placed cover`, async () => {
+    const w = await coverWorld("addon:solid_block"); w.dimension.belowThrows = true;
+    assert.equal(place(w, cover).cancel, true);
+    const cover1 = w.put({ x: 1, y: 1, z: 0 }, cover);
+    w.component.onNeighborChanged(w.event(cover1, "Down", "addon:solid_block", "addon:other_block")); w.drain();
+    assert.deepEqual(w.commands, [], "unknown is not removed");
+    const gone = await build(); const lone = gone.put({ x: 1, y: 1, z: 0 }, cover); gone.dimension.unloaded.add("1,0,0");
+    assert.equal(place(gone, cover, { x: 1, y: 1, z: 0 }).cancel, true);
+    gone.component.onNeighborChanged(gone.event(lone, "Down", "minecraft:stone", "minecraft:stone")); gone.drain();
+    assert.deepEqual(gone.commands, []);
+  });
+  test(`${cover}: survival pops it (native loot) when the block below stops qualifying, also when a piston moves it`, async () => {
+    const cases = [
+      ["minecraft:stone", "minecraft:oak_slab", true], ["minecraft:stone", "minecraft:dirt", false], ["minecraft:stone", "minecraft:air", true],
+      ["minecraft:stone", "addon:solid_block", false], ["addon:solid_block", "other:bricks", false], ["addon:solid_block", "addon:vine", true],
+      ["addon:solid_block", "minecraft:oak_stairs", true], ["addon:solid_block", "minecraft:stone", false], ["addon:solid_block", "minecraft:water", true],
+      ["minecraft:stone", "lothlorien:mallorn_slab", true], ["minecraft:stone", "lothlorien:mallorn_log", false],
+    ];
+    for (const [before, after, pops] of cases) {
+      const w = await coverWorld(after); const c = w.put({ x: 1, y: 1, z: 0 }, cover);
+      w.component.onNeighborChanged(w.event(c, "Down", before, after)); w.drain();
+      assert.equal(w.commands.length, pops ? 1 : 0, `${before} -> ${after}`);
+    }
+    const w = await coverWorld("addon:solid_block"); const c = w.put({ x: 1, y: 1, z: 0 }, cover);
+    w.put({ x: 1, y: 0, z: 0 }, "minecraft:moving_block"); w.component.onNeighborChanged(w.event(c, "Down", "addon:solid_block", "minecraft:moving_block"));
+    w.put({ x: 1, y: 0, z: 0 }, "addon:solid_block"); w.drain();
+    assert.equal(w.commands.length, 1, "piston departure pops even though solid support arrived");
+    const cover2 = (await coverWorld("minecraft:stone")); const lone = cover2.put({ x: 1, y: 1, z: 0 }, cover);
+    cover2.component.onPlace({ block: lone }); cover2.drain(); assert.equal(cover2.commands.length, 0);
+    const bad = (await coverWorld("minecraft:oak_slab")); const onBad = bad.put({ x: 1, y: 1, z: 0 }, cover);
+    bad.component.onPlace({ block: onBad }); bad.drain(); assert.equal(bad.commands.length, 1, "placed on a refused block by another route (a command, a structure) pops");
+  });
+}
+test("a segment added to an existing cover re-checks the block below", async () => {
+  const w = await coverWorld("minecraft:oak_slab"); w.put({ x: 1, y: 1, z: 0 }, "lothlorien:mallorn_leaf_carpet");
+  assert.equal(place(w, "lothlorien:mallorn_leaf_carpet").cancel, true);
+});
+
+// ---- ropes ----------------------------------------------------------------------------------------------------------
+const ROPE = "lothlorien:elven_rope";
+async function ropeWorld(pieces = 64) {
+  const w = await build(), column = [];
+  for (let y = 0; y < pieces; y++) { column.push(w.put({ x: 0, y, z: 0 }, ROPE, { "lothlorien:face": "north" })); w.put({ x: 0, y, z: 1 }, "minecraft:stone"); }
+  return Object.assign(w, { column });
+}
+test("rope: the wall behind every piece leaves (a blast): 64 events, one walk, every piece dropped once", async () => {
+  const w = await ropeWorld();
+  for (let y = 0; y < 64; y++) w.put({ x: 0, y, z: 1 }, "minecraft:air");
+  w.stats.reads = 0;
+  for (const piece of w.column) w.component.onNeighborChanged(w.event(piece, "South", "minecraft:stone", "minecraft:air"));
+  w.drain();
+  assert.equal(w.items.reduce((a, b) => a + b, 0), 64); assert.ok(w.column.every((p) => w.cells.get(key(p.location)).typeId === "minecraft:air"));
+  assert.ok(w.stats.reads < 1000, `${w.stats.reads} reads (one walk, not one per piece)`);
+});
+test("rope: one piece popped natively (its wall pushed): both sides go, once, with the popped piece's own loot left to the engine", async () => {
+  const w = await ropeWorld();
+  w.put({ x: 0, y: 30, z: 0 }, "minecraft:air"); w.stats.reads = 0; // the engine popped piece 30 and drops it itself
+  w.component.onNeighborChanged(w.event(w.column[29], "Up", ROPE, "minecraft:air"));
+  w.component.onNeighborChanged(w.event(w.column[31], "Down", ROPE, "minecraft:air"));
+  w.drain();
+  assert.equal(w.items.reduce((a, b) => a + b, 0), 63); assert.ok([...w.cells.values()].every((c) => !c.typeId.startsWith("lothlorien:elven_rope")));
+  // the chain of events the removals cause finds the rope gone and costs little
+  for (const piece of w.column) if (piece.location.y !== 30) w.component.onNeighborChanged(w.event(piece, piece.location.y < 30 ? "Up" : "Down", ROPE, "minecraft:air"));
+  w.drain(); assert.equal(w.items.reduce((a, b) => a + b, 0), 63, "nothing dropped twice");
+  assert.ok(w.stats.reads < 1000, `${w.stats.reads} reads`);
+});
+test("rope: a piece beside a vanished neighbour of ANOTHER kind (a flower, air that was never rope) does nothing", async () => {
+  const w = await ropeWorld(3); w.stats.reads = 0;
+  w.component.onNeighborChanged(w.event(w.column[1], "Up", "minecraft:air", "minecraft:stone"));
+  w.component.onNeighborChanged(w.event(w.column[1], "Up", "minecraft:stone", "minecraft:air"));
+  w.component.onNeighborChanged(w.event(w.column[1], "Up", ROPE, ROPE));
+  w.component.onNeighborChanged(w.event(w.column[1], "East", ROPE, "minecraft:air"));
+  w.drain(); assert.equal(w.items.length, 0); assert.equal(w.stats.reads, 0);
+});
+test("rope: an extension piece appearing (air -> rope) does nothing", async () => {
+  const w = await ropeWorld(3);
+  w.component.onNeighborChanged(w.event(w.column[1], "Up", "minecraft:air", ROPE));
+  w.drain(); assert.equal(w.items.length, 0);
+});
+test("rope: the hanging twin counts as the same rope", async () => {
+  const w = await build();
+  const states = { "minecraft:cardinal_direction": "north" };
+  const pieces = [0, 1, 2].map((y) => w.put({ x: 0, y, z: 0 }, "lothlorien:elven_rope_hanging", states)); for (let y = 0; y < 3; y++) w.put({ x: 0, y, z: 1 }, "minecraft:stone");
+  w.put({ x: 0, y: 1, z: 0 }, "minecraft:air");
+  w.component.onNeighborChanged(w.event(pieces[2], "Down", "lothlorien:elven_rope_hanging", "minecraft:air"));
+  w.component.onNeighborChanged(w.event(pieces[0], "Up", "lothlorien:elven_rope_hanging", "minecraft:air")); w.drain();
+  assert.equal(w.items.reduce((a, b) => a + b, 0), 2, "each side of the gap goes once");
+});
+
+for (const { name, run } of tests) { await run(); console.log(`PASS ${name}`); }
+console.log(`${tests.length} Lothlorien support regressions passed.`);
