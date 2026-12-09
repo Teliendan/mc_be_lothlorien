@@ -18,6 +18,7 @@ import random
 from pathlib import Path
 from PIL import Image
 from artkit import hexc
+from block_fmt import FMT, mining, collision
 from make_mallorn_wood import BARK as MALLORN_BARK, recolour, to_gold
 
 MOD = Path(__file__).resolve().parents[1]
@@ -659,6 +660,11 @@ def box(origin, size):
     return {"origin": list(origin), "size": list(size)}
 
 
+def solid(origin, size):
+    """collision_box value in this mod's block format (a list of min/max boxes from 1.26.70)."""
+    return collision([(origin, size)], FMT)
+
+
 def save_set(tex, name, img, mers):
     """Writes the colour texture only. The MERS maps and texture sets are written by tools/pbr_spec.json
     (workspace skill bedrock-art, scripts/pbr_mers.py; make_pbr in generators.json runs after this). The `mers` maps
@@ -677,7 +683,7 @@ def lamp_block(ident, light, geometry, placement_faces, boxes, extra_perms=None,
     comps = {
         **({} if glass else {"minecraft:tags": ["minecraft:is_pickaxe_item_destructible"]}),
         "minecraft:flammable": False,
-        "minecraft:destructible_by_mining": {"seconds_to_destroy": strength if seconds is None else seconds},
+        "minecraft:destructible_by_mining": mining(strength if seconds is None else seconds, FMT),
         "minecraft:destructible_by_explosion": {"explosion_resistance": strength},
         "minecraft:sound": {"sound": sound},
         "minecraft:light_emission": light,
@@ -696,11 +702,11 @@ def lamp_block(ident, light, geometry, placement_faces, boxes, extra_perms=None,
         "components": comps}
     if extra_perms:
         block["permutations"] = extra_perms
-    return {"format_version": "1.26.50", "minecraft:block": block}
+    return {"format_version": FMT, "minecraft:block": block}
 
 
 def lamp_item(ident, stack=64):
-    item = {"format_version": "1.26.50", "minecraft:item": {
+    item = {"format_version": FMT, "minecraft:item": {
         "description": {"identifier": f"{NS}:{ident}", "menu_category": {
             "category": "items", "group": "minecraft:itemGroup.name.lanterns"}},
         "components": {"minecraft:icon": f"{NS}:{ident}", "minecraft:max_stack_size": stack,
@@ -795,13 +801,13 @@ def main():
     # ---- blocks
     G = f"geometry.{NS}."
     lantern = lamp_block("elven_lantern", 14, G + "elven_lantern", ["up", "down"], {
-        "minecraft:collision_box": box((-5, 0, -5), (10, 16, 10)),
+        "minecraft:collision_box": solid((-5, 0, -5), (10, 16, 10)),
         "minecraft:selection_box": box((-5, 0, -5), (10, 16, 10))}, tile_glow="elven_lantern_glow")
     lantern["minecraft:block"]["components"]["minecraft:material_instances"]["wood"] = {
         "texture": f"{NS}:elven_lantern_wood", "render_method": "opaque"}
     dump(BP / "blocks/elven_lantern.json", lantern)
     heartwood = lamp_block("elven_lantern_heartwood", 14, G + "elven_lantern", ["up", "down"], {
-        "minecraft:collision_box": box((-5, 0, -5), (10, 16, 10)),
+        "minecraft:collision_box": solid((-5, 0, -5), (10, 16, 10)),
         "minecraft:selection_box": box((-5, 0, -5), (10, 16, 10))},
         tile_glow="elven_lantern_glow", map_color="#bd9a58")
     heartwood["minecraft:block"]["components"]["minecraft:material_instances"].update({
@@ -810,7 +816,7 @@ def main():
     dump(BP / "blocks/elven_lantern_heartwood.json", heartwood)
     (BP / "blocks/elven_lantern_arch.json").unlink(missing_ok=True)
     jar = lamp_block("firefly_jar", 11, G + "firefly_jar", ["up"], {
-        "minecraft:collision_box": box((-3, 0, -3), (6, 7, 6)), "minecraft:selection_box": box((-3, 0, -3), (6, 7, 6))},
+        "minecraft:collision_box": solid((-3, 0, -3), (6, 7, 6)), "minecraft:selection_box": box((-3, 0, -3), (6, 7, 6))},
         map_color="#e0b048", tile_glow=None, sound="glass")
     # One render_method per block: the game rejects opaque mixed with transparent ("MaterialInstances can't mix and
     # match opaque and transparent materials"), so lid, knob, moss and flies are blend too (full alpha = solid; a fly's

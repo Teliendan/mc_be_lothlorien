@@ -12,7 +12,7 @@ function assertCollection(block, loot) {
   assert.equal(block.components["minecraft:loot"], route);
   assert.ok(block.components["minecraft:tags"].includes("minecraft:is_pickaxe_item_destructible"),
     "pickaxe remains the efficient mining tool");
-  assert.deepEqual(block.components["minecraft:destructible_by_mining"], { seconds_to_destroy: 3.5 });
+  assert.deepEqual(block.components["minecraft:destructible_by_mining"], { base_time_to_destroy: 3.5 });
   assert.deepEqual(block.components["minecraft:destructible_by_explosion"], { explosion_resistance: 6 });
   for (const permutation of block.permutations ?? [])
     assert.ok(permutation.components["minecraft:loot"] === undefined

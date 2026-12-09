@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
       "identifier": "lothlorien:elven_warden",
@@ -460,9 +460,23 @@
           {
             "filters": {
               "all_of": [
-                { "test": "is_family", "subject": "other", "value": "monster" },
-                { "test": "is_family", "subject": "other", "operator": "!=", "value": "enderman" },
-                { "test": "is_family", "subject": "other", "operator": "!=", "value": "skeleton" }
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "monster"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "!=",
+                  "value": "enderman"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "!=",
+                  "value": "skeleton"
+                }
               ]
             },
             "max_dist": 5,

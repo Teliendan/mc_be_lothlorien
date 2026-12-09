@@ -8,10 +8,14 @@ The texture is a vertical strip of FRAMES 16x16 frames, flipbooked with blended 
 blue, each star on its own phase so they twinkle slowly. Under Vibrant Visuals the stars glow (emissive MERS channel, tools/pbr_spec.json).
 """
 import json
+import sys
 import random
 import re
 from pathlib import Path
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # also when run through runpy
+from block_fmt import FMT, mining  # noqa: E402
 
 MOD = Path(__file__).resolve().parents[1]
 BP, RP = MOD / "lothlorien_bp", MOD / "lothlorien_rp"
@@ -90,13 +94,13 @@ def main():
         entries.append(entry)
     dump(flip, entries)
 
-    dump(BP / "blocks/star_canopy.json", {"format_version": "1.26.50", "minecraft:block": {
+    dump(BP / "blocks/star_canopy.json", {"format_version": FMT, "minecraft:block": {
         "description": {"identifier": f"{NS}:star_canopy"},
         "components": {
             "minecraft:loot": "loot_tables/blocks/star_canopy.json",
             "minecraft:tags": ["minecraft:is_pickaxe_item_destructible"],
             "minecraft:flammable": False,
-            "minecraft:destructible_by_mining": {"seconds_to_destroy": 3.5},
+            "minecraft:destructible_by_mining": mining(3.5, FMT),
             "minecraft:destructible_by_explosion": {"explosion_resistance": 6},
             "minecraft:sound": {"sound": "stone"},
             "minecraft:light_emission": 6,
@@ -104,7 +108,7 @@ def main():
             "minecraft:geometry": "minecraft:geometry.full_block",
             "minecraft:material_instances": {"*": {"texture": f"{NS}:star_canopy", "render_method": "opaque"}},
             "minecraft:redstone_conductivity": {"redstone_conductor": True}}}})
-    dump(BP / "items/star_canopy.json", {"format_version": "1.26.50", "minecraft:item": {
+    dump(BP / "items/star_canopy.json", {"format_version": FMT, "minecraft:item": {
         "description": {"identifier": f"{NS}:star_canopy", "menu_category": {"category": "construction"}},
         "components": {"minecraft:block_placer": {"block": f"{NS}:star_canopy", "aligned_placement": True,
                                                   "replace_block_item": True}}}})

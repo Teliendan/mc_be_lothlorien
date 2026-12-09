@@ -1723,7 +1723,7 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/squirrel.json",
-          "sha256": "6c491a01876e6460805ebbd76b58d891faa31ebf7630762cd18efda5e8d7876f"
+          "sha256": "4af425bc560269247a5b52a6f990d31ca1c5660e9d3da218141c6bf646b48343"
         },
         {
           "path": "lothlorien_bp/scripts/squirrel.js",

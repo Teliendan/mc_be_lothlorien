@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "lothlorien:mallorn_stairs",
@@ -22,7 +22,7 @@
         "minecraft:is_axe_item_destructible"
       ],
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 2.0
+        "base_time_to_destroy": 2.0
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 3
@@ -51,26 +51,26 @@
       },
       "minecraft:collision_box": [
         {
-          "origin": [
-            -8,
+          "min": [
             0,
-            -8
+            0,
+            0
           ],
-          "size": [
+          "max": [
             16,
             8,
             16
           ]
         },
         {
-          "origin": [
-            -8,
+          "min": [
+            0,
             8,
-            -8
+            0
           ],
-          "size": [
+          "max": [
             16,
-            8,
+            16,
             8
           ]
         }
@@ -128,26 +128,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_straight_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 8
               ]
             }
@@ -174,26 +174,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_straight_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 8
               ]
             }
@@ -227,26 +227,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_straight_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 8
               ]
             }
@@ -280,26 +280,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_straight_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 8
               ]
             }
@@ -333,24 +333,24 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_straight_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
@@ -379,24 +379,24 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_straight_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
@@ -432,24 +432,24 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_straight_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
@@ -485,24 +485,24 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_straight_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
@@ -538,26 +538,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_left_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 8,
-                -8
+                8,
+                0
               ],
-              "size": [
-                8,
-                8,
+              "max": [
+                16,
+                16,
                 8
               ]
             }
@@ -583,26 +583,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_left_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 8,
-                -8
+                8,
+                0
               ],
-              "size": [
-                8,
-                8,
+              "max": [
+                16,
+                16,
                 8
               ]
             }
@@ -635,26 +635,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_left_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 8,
-                -8
+                8,
+                0
               ],
-              "size": [
-                8,
-                8,
+              "max": [
+                16,
+                16,
                 8
               ]
             }
@@ -687,26 +687,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_left_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 8,
-                -8
+                8,
+                0
               ],
-              "size": [
-                8,
-                8,
+              "max": [
+                16,
+                16,
                 8
               ]
             }
@@ -739,25 +739,25 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_left_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
-                0,
-                -8
-              ],
-              "size": [
+              "min": [
                 8,
+                0,
+                0
+              ],
+              "max": [
+                16,
                 8,
                 8
               ]
@@ -784,25 +784,25 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_left_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
-                0,
-                -8
-              ],
-              "size": [
+              "min": [
                 8,
+                0,
+                0
+              ],
+              "max": [
+                16,
                 8,
                 8
               ]
@@ -836,25 +836,25 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_left_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
-                0,
-                -8
-              ],
-              "size": [
+              "min": [
                 8,
+                0,
+                0
+              ],
+              "max": [
+                16,
                 8,
                 8
               ]
@@ -888,25 +888,25 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_left_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
-                0,
-                -8
-              ],
-              "size": [
+              "min": [
                 8,
+                0,
+                0
+              ],
+              "max": [
+                16,
                 8,
                 8
               ]
@@ -940,26 +940,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_right_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 8,
-                8,
+                16,
                 8
               ]
             }
@@ -985,26 +985,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_right_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 8,
-                8,
+                16,
                 8
               ]
             }
@@ -1037,26 +1037,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_right_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 8,
-                8,
+                16,
                 8
               ]
             }
@@ -1089,26 +1089,26 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_right_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 8,
-                8,
+                16,
                 8
               ]
             }
@@ -1141,24 +1141,24 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_right_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 0,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 8,
                 8,
                 8
@@ -1186,24 +1186,24 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_right_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 0,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 8,
                 8,
                 8
@@ -1238,24 +1238,24 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_right_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 0,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 8,
                 8,
                 8
@@ -1290,24 +1290,24 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_outer_right_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 0,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 8,
                 8,
                 8
@@ -1342,39 +1342,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_left_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 8
               ]
             },
             {
-              "origin": [
-                -8,
-                8,
-                0
-              ],
-              "size": [
+              "min": [
                 8,
                 8,
                 8
+              ],
+              "max": [
+                16,
+                16,
+                16
               ]
             }
           ],
@@ -1401,39 +1401,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_left_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 8
               ]
             },
             {
-              "origin": [
-                -8,
-                8,
-                0
-              ],
-              "size": [
+              "min": [
                 8,
                 8,
                 8
+              ],
+              "max": [
+                16,
+                16,
+                16
               ]
             }
           ],
@@ -1467,39 +1467,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_left_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 8
               ]
             },
             {
-              "origin": [
-                -8,
-                8,
-                0
-              ],
-              "size": [
+              "min": [
                 8,
                 8,
                 8
+              ],
+              "max": [
+                16,
+                16,
+                16
               ]
             }
           ],
@@ -1533,39 +1533,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_left_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 8
               ]
             },
             {
-              "origin": [
-                -8,
-                8,
-                0
-              ],
-              "size": [
+              "min": [
                 8,
                 8,
                 8
+              ],
+              "max": [
+                16,
+                16,
+                16
               ]
             }
           ],
@@ -1599,39 +1599,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_left_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                8,
                 0,
-                0
-              ],
-              "size": [
-                8,
-                8,
                 8
+              ],
+              "max": [
+                16,
+                8,
+                16
               ]
             }
           ],
@@ -1658,39 +1658,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_left_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                8,
                 0,
-                0
-              ],
-              "size": [
-                8,
-                8,
                 8
+              ],
+              "max": [
+                16,
+                8,
+                16
               ]
             }
           ],
@@ -1724,39 +1724,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_left_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                8,
                 0,
-                0
-              ],
-              "size": [
-                8,
-                8,
                 8
+              ],
+              "max": [
+                16,
+                8,
+                16
               ]
             }
           ],
@@ -1790,39 +1790,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_left_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                8,
                 0,
-                0
-              ],
-              "size": [
-                8,
-                8,
                 8
+              ],
+              "max": [
+                16,
+                8,
+                16
               ]
             }
           ],
@@ -1856,39 +1856,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_right_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
-                8,
-                -8
-              ],
-              "size": [
-                16,
-                8,
-                8
-              ]
-            },
-            {
-              "origin": [
+              "min": [
                 0,
                 8,
                 0
               ],
-              "size": [
-                8,
+              "max": [
+                16,
+                16,
+                8
+              ]
+            },
+            {
+              "min": [
+                0,
                 8,
                 8
+              ],
+              "max": [
+                8,
+                16,
+                16
               ]
             }
           ],
@@ -1915,39 +1915,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_right_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
-                8,
-                -8
-              ],
-              "size": [
-                16,
-                8,
-                8
-              ]
-            },
-            {
-              "origin": [
+              "min": [
                 0,
                 8,
                 0
               ],
-              "size": [
-                8,
+              "max": [
+                16,
+                16,
+                8
+              ]
+            },
+            {
+              "min": [
+                0,
                 8,
                 8
+              ],
+              "max": [
+                8,
+                16,
+                16
               ]
             }
           ],
@@ -1981,39 +1981,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_right_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
-                8,
-                -8
-              ],
-              "size": [
-                16,
-                8,
-                8
-              ]
-            },
-            {
-              "origin": [
+              "min": [
                 0,
                 8,
                 0
               ],
-              "size": [
-                8,
+              "max": [
+                16,
+                16,
+                8
+              ]
+            },
+            {
+              "min": [
+                0,
                 8,
                 8
+              ],
+              "max": [
+                8,
+                16,
+                16
               ]
             }
           ],
@@ -2047,39 +2047,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_right_bottom",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
-                8,
-                -8
-              ],
-              "size": [
-                16,
-                8,
-                8
-              ]
-            },
-            {
-              "origin": [
+              "min": [
                 0,
                 8,
                 0
               ],
-              "size": [
-                8,
+              "max": [
+                16,
+                16,
+                8
+              ]
+            },
+            {
+              "min": [
+                0,
                 8,
                 8
+              ],
+              "max": [
+                8,
+                16,
+                16
               ]
             }
           ],
@@ -2113,39 +2113,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_right_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 0,
-                0
-              ],
-              "size": [
-                8,
-                8,
                 8
+              ],
+              "max": [
+                8,
+                8,
+                16
               ]
             }
           ],
@@ -2172,39 +2172,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_right_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 0,
-                0
-              ],
-              "size": [
-                8,
-                8,
                 8
+              ],
+              "max": [
+                8,
+                8,
+                16
               ]
             }
           ],
@@ -2238,39 +2238,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_right_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 0,
-                0
-              ],
-              "size": [
-                8,
-                8,
                 8
+              ],
+              "max": [
+                8,
+                8,
+                16
               ]
             }
           ],
@@ -2304,39 +2304,39 @@
           "minecraft:geometry": "geometry.lothlorien.mallorn_stairs_inner_right_top",
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
+                0,
                 8,
-                -8
+                0
               ],
-              "size": [
+              "max": [
                 16,
-                8,
+                16,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -8
+                0,
+                0
               ],
-              "size": [
+              "max": [
                 16,
                 8,
                 8
               ]
             },
             {
-              "origin": [
+              "min": [
                 0,
                 0,
-                0
-              ],
-              "size": [
-                8,
-                8,
                 8
+              ],
+              "max": [
+                8,
+                8,
+                16
               ]
             }
           ],

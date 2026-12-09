@@ -1,6 +1,7 @@
 // Production control handlers with a finite clock; native physics/events still require Minecraft.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { collisionBoxes } from "./fixtures/box_compat.mjs";
 import * as rules from "../lothlorien_bp/scripts/control_rules.js";
 import * as worldUtil from "../lothlorien_bp/scripts/world_util.js";
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), "utf8"));
@@ -168,7 +169,7 @@ for (const wood of ["mallorn", "mallorn_heartwood"]) {
       const dy = (c["minecraft:transformation"].translation?.[1] || 0) * 16;
       if (open) assert.equal(c["minecraft:collision_box"], false);
       else {
-        const box = c["minecraft:collision_box"];
+        const box = collisionBoxes(c["minecraft:collision_box"])[0];
         assert.equal(box.origin[1] + dy, 0, "lowering does not move the barrier underground");
         assert.equal(box.origin[1] + dy + box.size[1], 24, "lowered closed gate retains 1.5-block collision");
       }
@@ -202,7 +203,7 @@ for (const wood of ["mallorn", "mallorn_heartwood"]) {
       const c = effective(door, { "minecraft:cardinal_direction": facing, "minecraft:multi_block_part": part,
         "lothlorien:hinge_right": hinge, "lothlorien:open": open });
       if (open) assert.equal(c["minecraft:collision_box"], false, `open ${wood} door ${facing} part ${part}`);
-      else assert.deepEqual(c["minecraft:collision_box"].size, [16, 16, 3], `closed ${wood} door stays a barrier`);
+      else assert.deepEqual(collisionBoxes(c["minecraft:collision_box"])[0].size, [16, 16, 3], `closed ${wood} door stays a barrier`);
     }
   const plate = read(`../lothlorien_bp/blocks/${wood}_pressure_plate.json`)["minecraft:block"];
   for (const pressed of [false, true]) assert.deepEqual(effective(plate, { "lothlorien:powered": pressed })["minecraft:tick"].interval_range,

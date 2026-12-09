@@ -5,7 +5,7 @@
         "description": "pack.description",
         "uuid": "d535a52f-4844-41f8-a99f-343476d5c9dd",
         "version": "0.9.2",
-        "min_engine_version": "1.26.50"
+        "min_engine_version": "1.26.70"
     },
     "modules": [
         {

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { collisionBoxes } from './fixtures/box_compat.mjs';
 
 // Independent geometry oracle: each stair consists of eight half-block voxels.
 // A face stops outgoing water only when all four boundary voxels are occupied.
 function solidFaces(components) {
-  const boxes = components['minecraft:collision_box'];
+  const boxes = collisionBoxes(components['minecraft:collision_box']);
   const angle = (components['minecraft:transformation']?.rotation?.[1] ?? 0) * Math.PI / 180;
   const cos = Math.round(Math.cos(angle)), sin = Math.round(Math.sin(angle));
   const cells = [];

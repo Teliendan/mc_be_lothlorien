@@ -179,7 +179,7 @@ assert.equal(customAmmo.components["minecraft:allow_off_hand"], true,
 assert.equal(customAmmo.components["minecraft:projectile"].minimum_critical_power, rules.BOW.drawSeconds,
   "custom ammo critical threshold matches the quicker native charge");
 const arrow = json("lothlorien_bp", "entities/galadhrim_arrow.json")["minecraft:entity"];
-const vanilla = JSON.parse(readFileSync(new URL("../../../reference/vanilla/current/behavior_packs/vanilla_1.26.50/entities/arrow.json", import.meta.url)))["minecraft:entity"];
+const vanilla = JSON.parse(readFileSync(new URL("../../../reference/vanilla/current/behavior_packs/vanilla_1.26.70/entities/arrow.json", import.meta.url)))["minecraft:entity"];
 assert.deepEqual(arrow.components, vanilla.components, "same native flight and damage");
 for (const [name, group] of Object.entries(arrow.component_groups)) assert.deepEqual(group, vanilla.component_groups[name]);
 assert.deepEqual(arrow.events["minecraft:entity_spawned"].first_valid,

@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
 from json_io import write_json
+from block_fmt import FMT
 
 MOD = Path(__file__).resolve().parents[1]
 ROOT = MOD.parents[1]
@@ -28,7 +29,7 @@ def write(pack, name, value):
 
 
 def item(identifier, components, group=None):
-    return {"format_version": "1.26.50", "minecraft:item": {
+    return {"format_version": FMT, "minecraft:item": {
         "description": {"identifier": identifier, "menu_category": {"category": "equipment", **({"group": group} if group else {})}},
         "components": components}}
 

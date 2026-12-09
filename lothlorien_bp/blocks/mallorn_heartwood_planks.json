@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "lothlorien:mallorn_heartwood_planks"
@@ -10,7 +10,7 @@
         "minecraft:is_axe_item_destructible"
       ],
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 2.0
+        "base_time_to_destroy": 2.0
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 3

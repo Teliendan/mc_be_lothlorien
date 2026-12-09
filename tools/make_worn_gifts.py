@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
 from json_io import write_json
+from block_fmt import FMT
 
 ROOT = Path(__file__).resolve().parents[1]
 BP, RP = ROOT / 'lothlorien_bp', ROOT / 'lothlorien_rp'
@@ -25,7 +26,7 @@ def write(path, value):
 
 def item(name, components):
     write(BP / f'items/{name}.json', {
-        'format_version': '1.26.50', 'minecraft:item': {
+        'format_version': FMT, 'minecraft:item': {
             'description': {'identifier': f'lothlorien:{name}', 'menu_category': {'category': 'equipment'}},
             'components': {'minecraft:icon': f'lothlorien:{name}', 'minecraft:max_stack_size': 1, **components},
         },

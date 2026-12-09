@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync,readdirSync } from "node:fs";
+import { collisionBoxes } from "./fixtures/box_compat.mjs";
 import { register } from "node:module";
 import { isPlanterPanel,planterWalkName,PANEL_DIRS,PANEL_ID,planPlanterPanels,panelBlock } from "../lothlorien_bp/scripts/planter_panels.js";
 import { framePlanters } from "../tools/village_polish.mjs";
@@ -29,7 +30,7 @@ const walk=checkWalk(walkGet,{x0:-2,x1:2,y0:0,y1:3,z0:-2,z1:2},{must:[{x:1,y:1,z
 assert.ok(!walk.violations.some(v=>v.rule==="unreachable"));
 // Collision dimensions come from the actual block, not the old whole-cell assumption.
 const trap=JSON.parse(readFileSync(new URL("../lothlorien_bp/blocks/mallorn_trapdoor.json",import.meta.url)))["minecraft:block"];
-assert.ok(1-2*trap.components["minecraft:collision_box"].size[1]/16>0.6,"two skirts leave enough width for the pinned vanilla player's 0.6 collider");
+assert.ok(1-2*collisionBoxes(trap.components["minecraft:collision_box"])[0].size[1]/16>0.6,"two skirts leave enough width for the pinned vanilla player's 0.6 collider");
 const edge=new Map([[key(0,0,0),blk(PL)],[key(0,1,0),blk("minecraft:moss_block")],[key(-1,0,-1),blk(PL)],[key(1,0,1),blk(PL)]]);
 assert.equal(framePlanters(edge,new Set()).length,4,"a moss-attached side needs no separate floor under its trapdoor");
 assert.deepEqual(supportCheck(edge),[]);

@@ -6,7 +6,11 @@ The native placement filters remain authoritative for eligibility.
 import json
 import importlib.util
 import runpy
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from block_fmt import FMT, mining  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BP = ROOT / "lothlorien_bp"
@@ -118,7 +122,7 @@ def configure_block(block):
         if "lothlorien:flower" not in tags:
             tags.append("lothlorien:flower")
     if name == "deer_antler":
-        c["minecraft:destructible_by_mining"] = {"seconds_to_destroy": 0}
+        c["minecraft:destructible_by_mining"] = mining(0, FMT)
     # Owner 2026-10-10 requests vanilla: retain custom default100/full,48/partial
     # candidates until native oak counts are measured (particle-parity.md).
     if name in FULL_WOOD | SINGLE_WOOD_SHAPES:

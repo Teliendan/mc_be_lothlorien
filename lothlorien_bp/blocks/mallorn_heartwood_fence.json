@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "lothlorien:mallorn_heartwood_fence",
@@ -19,7 +19,7 @@
         "minecraft:has_fence_connections"
       ],
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 2.0
+        "base_time_to_destroy": 2.0
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 3
@@ -67,18 +67,20 @@
           4
         ]
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -2,
-          0,
-          -2
-        ],
-        "size": [
-          4,
-          24,
-          4
-        ]
-      },
+      "minecraft:collision_box": [
+        {
+          "min": [
+            6,
+            0,
+            6
+          ],
+          "max": [
+            10,
+            24,
+            10
+          ]
+        }
+      ],
       "minecraft:geometry": {
         "identifier": "geometry.lothlorien.mallorn_fence",
         "bone_visibility": {
@@ -131,18 +133,20 @@
               10
             ]
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -2,
-              0,
-              -8
-            ],
-            "size": [
-              4,
-              24,
-              10
-            ]
-          }
+          "minecraft:collision_box": [
+            {
+              "min": [
+                6,
+                0,
+                0
+              ],
+              "max": [
+                10,
+                24,
+                10
+              ]
+            }
+          ]
         }
       },
       {
@@ -160,18 +164,20 @@
               10
             ]
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -2,
-              0,
-              -2
-            ],
-            "size": [
-              4,
-              24,
-              10
-            ]
-          }
+          "minecraft:collision_box": [
+            {
+              "min": [
+                6,
+                0,
+                6
+              ],
+              "max": [
+                10,
+                24,
+                16
+              ]
+            }
+          ]
         }
       },
       {
@@ -189,18 +195,20 @@
               4
             ]
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -2,
-              0,
-              -2
-            ],
-            "size": [
-              10,
-              24,
-              4
-            ]
-          }
+          "minecraft:collision_box": [
+            {
+              "min": [
+                0,
+                0,
+                6
+              ],
+              "max": [
+                10,
+                24,
+                10
+              ]
+            }
+          ]
         }
       },
       {
@@ -218,18 +226,20 @@
               4
             ]
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -2
-            ],
-            "size": [
-              10,
-              24,
-              4
-            ]
-          }
+          "minecraft:collision_box": [
+            {
+              "min": [
+                6,
+                0,
+                6
+              ],
+              "max": [
+                16,
+                24,
+                10
+              ]
+            }
+          ]
         }
       },
       {
@@ -247,18 +257,20 @@
               16
             ]
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -2,
-              0,
-              -8
-            ],
-            "size": [
-              4,
-              24,
-              16
-            ]
-          }
+          "minecraft:collision_box": [
+            {
+              "min": [
+                6,
+                0,
+                0
+              ],
+              "max": [
+                10,
+                24,
+                16
+              ]
+            }
+          ]
         }
       },
       {
@@ -276,18 +288,20 @@
               4
             ]
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -2
-            ],
-            "size": [
-              16,
-              24,
-              4
-            ]
-          }
+          "minecraft:collision_box": [
+            {
+              "min": [
+                0,
+                0,
+                6
+              ],
+              "max": [
+                16,
+                24,
+                10
+              ]
+            }
+          ]
         }
       },
       {
@@ -307,27 +321,27 @@
           },
           "minecraft:collision_box": [
             {
-              "origin": [
-                -2,
+              "min": [
+                6,
                 0,
-                -8
+                0
               ],
-              "size": [
-                4,
+              "max": [
+                10,
                 24,
                 10
               ]
             },
             {
-              "origin": [
-                2,
+              "min": [
                 0,
-                -2
+                0,
+                6
               ],
-              "size": [
+              "max": [
                 6,
                 24,
-                4
+                10
               ]
             }
           ]
@@ -350,27 +364,27 @@
           },
           "minecraft:collision_box": [
             {
-              "origin": [
-                -2,
+              "min": [
+                6,
                 0,
-                -8
+                0
               ],
-              "size": [
-                4,
+              "max": [
+                10,
                 24,
                 10
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                10,
                 0,
-                -2
+                6
               ],
-              "size": [
-                6,
+              "max": [
+                16,
                 24,
-                4
+                10
               ]
             }
           ]
@@ -393,27 +407,27 @@
           },
           "minecraft:collision_box": [
             {
-              "origin": [
-                -2,
+              "min": [
+                6,
                 0,
-                -2
+                6
               ],
-              "size": [
-                4,
+              "max": [
+                10,
                 24,
-                10
+                16
               ]
             },
             {
-              "origin": [
-                2,
+              "min": [
                 0,
-                -2
+                0,
+                6
               ],
-              "size": [
+              "max": [
                 6,
                 24,
-                4
+                10
               ]
             }
           ]
@@ -436,27 +450,27 @@
           },
           "minecraft:collision_box": [
             {
-              "origin": [
-                -2,
+              "min": [
+                6,
                 0,
-                -2
+                6
               ],
-              "size": [
-                4,
+              "max": [
+                10,
                 24,
-                10
+                16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                10,
                 0,
-                -2
+                6
               ],
-              "size": [
-                6,
+              "max": [
+                16,
                 24,
-                4
+                10
               ]
             }
           ]
@@ -479,27 +493,27 @@
           },
           "minecraft:collision_box": [
             {
-              "origin": [
-                -2,
+              "min": [
+                6,
                 0,
-                -8
+                0
               ],
-              "size": [
-                4,
+              "max": [
+                10,
                 24,
                 16
               ]
             },
             {
-              "origin": [
-                2,
+              "min": [
                 0,
-                -2
+                0,
+                6
               ],
-              "size": [
+              "max": [
                 6,
                 24,
-                4
+                10
               ]
             }
           ]
@@ -522,27 +536,27 @@
           },
           "minecraft:collision_box": [
             {
-              "origin": [
-                -2,
+              "min": [
+                6,
                 0,
-                -8
+                0
               ],
-              "size": [
-                4,
+              "max": [
+                10,
                 24,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
+                10,
                 0,
-                -2
+                6
               ],
-              "size": [
-                6,
+              "max": [
+                16,
                 24,
-                4
+                10
               ]
             }
           ]
@@ -565,25 +579,25 @@
           },
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -2
+                0,
+                6
               ],
-              "size": [
+              "max": [
                 16,
                 24,
-                4
+                10
               ]
             },
             {
-              "origin": [
-                -2,
+              "min": [
+                6,
                 0,
-                -8
+                0
               ],
-              "size": [
-                4,
+              "max": [
+                10,
                 24,
                 6
               ]
@@ -608,27 +622,27 @@
           },
           "minecraft:collision_box": [
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -2
+                0,
+                6
               ],
-              "size": [
+              "max": [
                 16,
                 24,
-                4
+                10
               ]
             },
             {
-              "origin": [
-                -2,
+              "min": [
+                6,
                 0,
-                2
+                10
               ],
-              "size": [
-                4,
+              "max": [
+                10,
                 24,
-                6
+                16
               ]
             }
           ]
@@ -651,27 +665,27 @@
           },
           "minecraft:collision_box": [
             {
-              "origin": [
-                -2,
+              "min": [
+                6,
                 0,
-                -8
+                0
               ],
-              "size": [
-                4,
+              "max": [
+                10,
                 24,
                 16
               ]
             },
             {
-              "origin": [
-                -8,
+              "min": [
                 0,
-                -2
+                0,
+                6
               ],
-              "size": [
+              "max": [
                 16,
                 24,
-                4
+                10
               ]
             }
           ]

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
       "identifier": "lothlorien:unicorn",
@@ -558,13 +558,15 @@
             "player"
           ],
           "interact_text": "action.interact.mount",
-          "seats": {
-            "position": [
-              0.0,
-              1.1,
-              -0.2
-            ]
-          }
+          "seats": [
+            {
+              "position": [
+                0.0,
+                1.1,
+                -0.2
+              ]
+            }
+          ]
         },
         "minecraft:behavior.player_ride_tamed": {},
         "minecraft:can_power_jump": {},

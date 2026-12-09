@@ -21,6 +21,7 @@ Texture layout (16x16, one layout for all four stages; only the chrysalis colour
 from pathlib import Path
 from PIL import Image
 from json_io import write_json
+from block_fmt import FMT, mining
 from artkit import hexc
 
 MOD = Path(__file__).resolve().parents[1]
@@ -210,7 +211,7 @@ def block():
     perms.append({"condition": f"!q.block_state('{NS}:paused')",
                   "components": {"minecraft:tick": {"interval_range": [3600, 8400], "looping": True},
                                  f"{NS}:chrysalis_growth": {}}})
-    return {"format_version": "1.26.50", "minecraft:block": {
+    return {"format_version": FMT, "minecraft:block": {
         "description": {"identifier": f"{NS}:chrysalis", "menu_category": {"category": "none"},
                         "states": {f"{NS}:stage": list(range(STAGES)), f"{NS}:paused": [False, True]},
                         "traits": {"minecraft:placement_position": {"enabled_states": ["minecraft:block_face"]}}},
@@ -218,7 +219,7 @@ def block():
             "minecraft:collision_box": False,
             "minecraft:light_dampening": 0,
             "minecraft:selection_box": {"origin": [-3, 0, -2], "size": [6, 11, 4]},
-            "minecraft:destructible_by_mining": {"seconds_to_destroy": 0},
+            "minecraft:destructible_by_mining": mining(0, FMT),
             "minecraft:destructible_by_explosion": {"explosion_resistance": 0},
             "minecraft:flammable": {"catch_chance_modifier": 60, "destroy_chance_modifier": 100,
                                    "lava_flammable": "never"},
@@ -231,7 +232,7 @@ def block():
 
 
 def item():
-    return {"format_version": "1.26.50", "minecraft:item": {
+    return {"format_version": FMT, "minecraft:item": {
         "description": {"identifier": f"{NS}:chrysalis", "menu_category": {"category": "nature"}},
         "components": {"minecraft:block_placer": {"block": f"{NS}:chrysalis", "replace_block_item": True},
                        "minecraft:icon": f"{NS}:chrysalis"}}}

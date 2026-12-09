@@ -1,9 +1,11 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
       "identifier": "lothlorien:phial_of_galadriel",
-      "menu_category": { "category": "equipment" }
+      "menu_category": {
+        "category": "equipment"
+      }
     },
     "components": {
       "minecraft:icon": "lothlorien:phial_of_galadriel",

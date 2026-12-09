@@ -543,8 +543,8 @@ await scenario("entityHurt before-subscriptions pass allowedDamageCauses (the en
   assert.equal(seen.length, 2, "the warden and the Harmony handlers are the only before-hurt subscribers");
   assert.deepEqual(seen[0], { allowedDamageCauses: ["projectile"] }, "warden friendly fire: arrows only");
   assert.deepEqual(seen[1], { allowedDamageCauses: ["entityAttack", "projectile", "magic", "maceSmash", "thorns"] }, "Harmony mounts: the causes a player can inflict");
-  const dts = readFileSync(new URL("../../../reference/server-2.8.0.d.ts", import.meta.url), "utf8"); // the manifest's @minecraft/server version
-  for (const cause of seen.flatMap((o) => o.allowedDamageCauses)) assert.ok(new RegExp(`^    ${cause} = '${cause}',$`, "m").test(dts), `${cause} is an EntityDamageCause in 2.8.0`);
+  const dts = readFileSync(new URL("../../../reference/server-2.12.0.d.ts", import.meta.url), "utf8"); // the manifest's @minecraft/server version
+  for (const cause of seen.flatMap((o) => o.allowedDamageCauses)) assert.ok(new RegExp(`^    ${cause} = '${cause}',$`, "m").test(dts), `${cause} is an EntityDamageCause in 2.12.0`);
 });
 
 await scenario("renown: the Harmony nudge comes from a Harmony change (no poll), once, and needs a baseline taken with the lesson", async () => {

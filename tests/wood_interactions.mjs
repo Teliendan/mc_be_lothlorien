@@ -1,6 +1,7 @@
 // Exercise production deferred handlers; Minecraft owns placement physics and native consumers.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { collisionBoxes } from './fixtures/box_compat.mjs';
 import * as controlRules from '../lothlorien_bp/scripts/control_rules.js';
 import * as worldUtil from '../lothlorien_bp/scripts/world_util.js';
 const source = readFileSync(new URL('../lothlorien_bp/scripts/blocks.js', import.meta.url), 'utf8')
@@ -239,8 +240,8 @@ for (const wood of ['mallorn', 'mallorn_heartwood']) {
   const slab = read(`../lothlorien_bp/blocks/${wood}_slab.json`)['minecraft:block'];
   for (const half of ['bottom', 'top']) {
     const c = { ...slab.components, ...(half === 'top' ? slab.permutations[0].components : {}) };
-    assert.deepEqual(c['minecraft:collision_box'], { origin: [-8, half === 'top' ? 8 : 0, -8], size: [16, 8, 16] });
-    assert.deepEqual(c['minecraft:selection_box'], c['minecraft:collision_box']);
+    assert.deepEqual(collisionBoxes(c['minecraft:collision_box']), [{ origin: [-8, half === 'top' ? 8 : 0, -8], size: [16, 8, 16] }]);
+    assert.deepEqual([c['minecraft:selection_box']], collisionBoxes(c['minecraft:collision_box']));
     assert.equal(c['minecraft:light_dampening'], 0); assert.equal(c['minecraft:redstone_conductivity'].redstone_conductor, false);
     assert.equal(c['minecraft:liquid_detection'].detection_rules[0].can_contain_liquid, true);
   }

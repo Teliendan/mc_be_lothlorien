@@ -19,6 +19,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wildlife_wariness as table  # noqa: E402
+from block_fmt import FMT  # noqa: E402
 
 MOD = Path(__file__).resolve().parents[1]
 BP, RP = MOD / "lothlorien_bp", MOD / "lothlorien_rp"
@@ -134,7 +135,7 @@ def behaviour_entity():
                 "seat_count": 1,
                 "family_types": ["player"],
                 "interact_text": "action.interact.mount",
-                "seats": {"position": [0.0, 1.1, -0.2]},
+                "seats": [{"position": [0.0, 1.1, -0.2]}],
             },
             "minecraft:behavior.player_ride_tamed": {},
             "minecraft:can_power_jump": {},
@@ -172,7 +173,7 @@ def behaviour_entity():
         "minecraft:behavior.random_look_around": {"priority": 8},
     }
     return {
-        "format_version": "1.26.50",
+        "format_version": FMT,
         "minecraft:entity": {
             "description": {
                 "identifier": ID,

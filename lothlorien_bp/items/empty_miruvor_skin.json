@@ -1,9 +1,11 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
       "identifier": "lothlorien:empty_miruvor_skin",
-      "menu_category": { "category": "items" }
+      "menu_category": {
+        "category": "items"
+      }
     },
     "components": {
       "minecraft:icon": "lothlorien:empty_miruvor_skin",

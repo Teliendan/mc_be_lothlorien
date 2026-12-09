@@ -6,15 +6,15 @@
     "evidence": [
       {
         "path": "lothlorien_bp/blocks/elven_rope.json",
-        "sha256": "9af023aef7ece0643e46451eb14b398d412fb43251191a06ef2eeabc0f65e557"
+        "sha256": "72684f7432959f9d3ca472bcd84f69da62dc736495b6ff839f311b52231f4b84"
       },
       {
         "path": "lothlorien_bp/blocks/elven_rope_hanging.json",
-        "sha256": "9c407879cc182287085b02a9313e44c24a9c95df4a0d746cbcfbafcd041d39ef"
+        "sha256": "c13857a8122bcb95c9dd8184fb465763b9bd87763821d95f2a77dee7aaa593c3"
       },
       {
         "path": "lothlorien_bp/items/elven_rope.json",
-        "sha256": "9ed7629ae84b03e849cc2b8f3eb0f3855f6307b7cb7068f55bae0b4ef12ef286"
+        "sha256": "cc9e8342c8226735f6d97a2731fbcbfc443d792361a463a2384509819db9e6de"
       },
       {
         "path": "lothlorien_bp/scripts/elven_rope.js",
@@ -37,7 +37,7 @@
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
-        "sha256": "76ba647f1df61e9d0ac20d51fe904d658f9f57372514449742f3caeb83190c3b"
+        "sha256": "8f1e18132fbedf73edba2e4cf96d393fba1610d0737695182afbb6f90de8ae12"
       }
     ]
   },
@@ -52,11 +52,11 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_blossom.json",
-        "sha256": "a74008f790d25db0017b486a89a1aa889f405af78873a55df142217957ebdf3b"
+        "sha256": "3536efbbd62b77acff7eba236d7dd939643eb376385db2b6ff02b5169fbe10e3"
       },
       {
         "path": "lothlorien_bp/items/mallorn_blossom.json",
-        "sha256": "4e399f576fe101ddbe9ce4d3f9c4f439828a9875e217cb832be43c76581d1672"
+        "sha256": "48e48ba12b3c5075e880e192fcbd990762ba9f9d7a3f09bb2199fa7bc2f4be42"
       }
     ]
   },
@@ -71,11 +71,11 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_leaf_carpet.json",
-        "sha256": "8470c7da94f02e84609da31a62ccdf064cab51554b3f983f2e70249f70d5626b"
+        "sha256": "130603b3a5ea372779a2368b8fb4b712ff2b5ffa30f364cac9096f08742c5cdb"
       },
       {
         "path": "lothlorien_bp/items/mallorn_leaf_carpet.json",
-        "sha256": "bfba5d314dabe4e32ffb7130261c2eb906455db6daab26c1ee1d406f7eb09490"
+        "sha256": "c6aa01a99fbb43f2af1b3f81ae1839fb7927590c76550823f7a6ee18bfc2d432"
       }
     ]
   },
@@ -109,7 +109,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_fence_gate.json",
-        "sha256": "481052500e87060aca22eb59e9f127ccc0ee12ca5967332962388ccf6e797ad2"
+        "sha256": "271c0bab2dbbdf5df5632f80ce5c8b5240ae5ed38c96ea2c6bf391040e375697"
       }
     ]
   },
@@ -124,7 +124,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_fence_gate.json",
-        "sha256": "1368e7dfc2044fc7b9133afd1fe241d4a566a2988be2f72d80a58b780bd64dca"
+        "sha256": "3a52201b6ae9c0f216692b2af2352ca838623fda85c226aa22c6805feb47b6ba"
       }
     ]
   },
@@ -169,7 +169,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_door.json",
-        "sha256": "f224fb7373d8be9a8bd28b4864c63dce8f43b38570ac6719782c24942e71cd60"
+        "sha256": "fa23335158625d1a0552e6c9f6e0e64c8c51c74643a4323100233f6a66f4b63b"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -192,7 +192,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",
-        "sha256": "0679d5dab7de626bff831c4af22262324199a7b6e1d94c5188d7e270b852b3dc"
+        "sha256": "9d4fe8f57d35530f40dc16358bc82dfff2d276372523e9a967e22ff87d07f151"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -382,23 +382,23 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/deer.json",
-        "sha256": "0130f14088782adab24c71a7586225fa5a2584a86ce32d8ac09776a5f201cb29"
+        "sha256": "d2ababf993d059cb23709c3af8103de56802b66cb63f254d7f4707c27bec0d62"
       },
       {
         "path": "lothlorien_bp/entities/white_deer.json",
-        "sha256": "b07a97088acc6af7f2c15197bc527cbcc3d3c0b7935958f0ef32c47da8528665"
+        "sha256": "abf7badb094522599cb38c412a45f3075a8475375acea43ebf2795483183946d"
       },
       {
         "path": "lothlorien_bp/entities/swan.json",
-        "sha256": "565147dfce501ff1f670d02dd41d7bb61f086708d4c45c31d9a16a86ef45242b"
+        "sha256": "3d8f3773d5db4799561e3c88b69db6815c17e932afbf3f59e7659751e489f717"
       },
       {
         "path": "lothlorien_bp/entities/squirrel.json",
-        "sha256": "6c491a01876e6460805ebbd76b58d891faa31ebf7630762cd18efda5e8d7876f"
+        "sha256": "4af425bc560269247a5b52a6f990d31ca1c5660e9d3da218141c6bf646b48343"
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
-        "sha256": "76ba647f1df61e9d0ac20d51fe904d658f9f57372514449742f3caeb83190c3b"
+        "sha256": "8f1e18132fbedf73edba2e4cf96d393fba1610d0737695182afbb6f90de8ae12"
       }
     ]
   },
@@ -428,7 +428,7 @@
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
-        "sha256": "76ba647f1df61e9d0ac20d51fe904d658f9f57372514449742f3caeb83190c3b"
+        "sha256": "8f1e18132fbedf73edba2e4cf96d393fba1610d0737695182afbb6f90de8ae12"
       },
       {
         "path": "lothlorien_bp/scripts/unicorn.js",
@@ -451,7 +451,7 @@
       },
       {
         "path": "lothlorien_bp/items/elven_cloak.json",
-        "sha256": "331e02036af7f372f728082eda2a30e5b0eb72094f0654840fa6cc6174311d29"
+        "sha256": "4384b8bfc7e732a4c5ce367ed1380ba42489535e6fb9ceb5eb70bcb9c5449410"
       }
     ]
   },
@@ -466,11 +466,11 @@
       },
       {
         "path": "lothlorien_bp/items/bow.json",
-        "sha256": "2ea8172b0b15623c968ea75c25c4040bf4db9f3ddd6b0bb089e306a487b57d4e"
+        "sha256": "d524895b4a6aacfaf8e1cc08b795615d77052aa92dbfeeb90ff9717557e7925d"
       },
       {
         "path": "lothlorien_bp/items/galadhrim_arrow.json",
-        "sha256": "61fc5c1ab4996a83da2c2cba4aef82db03d9bb96d83c405366aeb1989917647f"
+        "sha256": "dcde064e8e00f8394b756155b452776051eebfa66d80014c6bea6993bf6aa82a"
       }
     ]
   },
@@ -489,7 +489,7 @@
       },
       {
         "path": "lothlorien_bp/entities/firefly.json",
-        "sha256": "ca378f2fe0cd5cdce88755a70238de85daf4e8d9765998be7ef17dff5a32880e"
+        "sha256": "946dd624ae1393f1b4676ae77388c2c1dbd797f6132336b4f076d9cce794bed5"
       }
     ]
   },
@@ -508,7 +508,7 @@
       },
       {
         "path": "lothlorien_bp/items/bottle_of_fireflies.json",
-        "sha256": "e7d57d04d432dd6cb864f3bca9b90e2bc5cbd3e5c7967e344e8f950dce6ae1bd"
+        "sha256": "5c0b0531b09016a4c4e53c3887c586a5f08ae324133e994fcc597040ea35cc80"
       }
     ]
   },
@@ -523,11 +523,11 @@
       },
       {
         "path": "lothlorien_bp/blocks/western_corn.json",
-        "sha256": "3c539d7d04e43d0712e3fabcecb42291f4e8a66a940f0326371e4c77247d88e0"
+        "sha256": "c77674fa77043782510113c330fbeb84dd5c23009e7c7241cf16b530802a5c76"
       },
       {
         "path": "lothlorien_bp/items/western_corn_seeds.json",
-        "sha256": "6ee1ab94280e3bf6b15ac3149e762a41b084011a908011cf6fe7639a420853d8"
+        "sha256": "93f5b9fdaadd501e9442f51eb7e4b8592208ba6cebef07a970215ed1415f1d27"
       }
     ]
   },
@@ -542,7 +542,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_planks.json",
-        "sha256": "743d84c1fb71768fbfea44aa044baac33e71dc75e6785f8594649db95d3df57a"
+        "sha256": "3e971e1d44f4a21e32bfe3c8209cf9ab6a0045cd396ea1438a717bf6bb0bbfb1"
       }
     ]
   },
@@ -557,7 +557,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_planks.json",
-        "sha256": "1953254fae199157b6e20627fa6ba275f9c1b30a24ca408b01e6609739cd1bbe"
+        "sha256": "b3c34faf5066760438c6fbe4862e6220e47f64ce63dc5f3f3a2212ce78aa16b5"
       }
     ]
   },
@@ -568,15 +568,15 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "717af75ff39f4c6ceb984b223e3efc31e239c4ef72400022a783288e2c2d8ac7"
+        "sha256": "f78a2b93906fa0cd66ed6f844c976319561d80067afde5bb7bc12c5fa3de2b2e"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_door.json",
-        "sha256": "f224fb7373d8be9a8bd28b4864c63dce8f43b38570ac6719782c24942e71cd60"
+        "sha256": "fa23335158625d1a0552e6c9f6e0e64c8c51c74643a4323100233f6a66f4b63b"
       },
       {
         "path": "lothlorien_bp/entities/elf.json",
-        "sha256": "8d2964c7e31effaf8791f01179908e3baf9f157eae4f1d8f2dc9c6079d2eb5e3"
+        "sha256": "2d388d00cb3e926611796f50eef03fa789e91f20dfba62ae16a588e586ee28ab"
       }
     ]
   },
@@ -587,15 +587,15 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "717af75ff39f4c6ceb984b223e3efc31e239c4ef72400022a783288e2c2d8ac7"
+        "sha256": "f78a2b93906fa0cd66ed6f844c976319561d80067afde5bb7bc12c5fa3de2b2e"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",
-        "sha256": "0679d5dab7de626bff831c4af22262324199a7b6e1d94c5188d7e270b852b3dc"
+        "sha256": "9d4fe8f57d35530f40dc16358bc82dfff2d276372523e9a967e22ff87d07f151"
       },
       {
         "path": "lothlorien_bp/entities/elf.json",
-        "sha256": "8d2964c7e31effaf8791f01179908e3baf9f157eae4f1d8f2dc9c6079d2eb5e3"
+        "sha256": "2d388d00cb3e926611796f50eef03fa789e91f20dfba62ae16a588e586ee28ab"
       }
     ]
   }

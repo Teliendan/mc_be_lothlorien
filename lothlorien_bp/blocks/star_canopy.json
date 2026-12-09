@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "lothlorien:star_canopy"
@@ -9,7 +9,7 @@
       "minecraft:tags": ["minecraft:is_pickaxe_item_destructible"],
       "minecraft:flammable": false,
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 3.5
+        "base_time_to_destroy": 3.5
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 6

@@ -10,8 +10,12 @@ The bloom hangs under a full block face (vanilla spore blossom analogue): three 
 top of a crossed-plane model. State `lothlorien:nectar` 0-3 = dry, budding, open, full; at 3 a golden drop hangs below.
 """
 import json
+import sys
 from pathlib import Path
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # also when run through runpy
+from block_fmt import FMT, mining  # noqa: E402
 
 MOD = Path(__file__).resolve().parents[1]
 BP, RP = MOD / "lothlorien_bp", MOD / "lothlorien_rp"
@@ -76,14 +80,14 @@ def material(stage):
 
 
 def block():
-    return {"format_version": "1.26.50", "minecraft:block": {
+    return {"format_version": FMT, "minecraft:block": {
         "description": {"identifier": f"{NS}:nectar_bloom", "menu_category": {"category": "none"},
                         "states": {f"{NS}:nectar": list(range(STAGES))}},
         "components": {
             "minecraft:collision_box": False,
             "minecraft:light_dampening": 0,
             "minecraft:selection_box": {"origin": [-5, 2, -5], "size": [10, 14, 10]},
-            "minecraft:destructible_by_mining": {"seconds_to_destroy": 0},
+            "minecraft:destructible_by_mining": mining(0, FMT),
             "minecraft:destructible_by_explosion": {"explosion_resistance": 0},
             "minecraft:flammable": {"catch_chance_modifier": 60, "destroy_chance_modifier": 100,
                                    "lava_flammable": "never"},
@@ -105,7 +109,7 @@ def block():
 
 
 def item():
-    return {"format_version": "1.26.50", "minecraft:item": {
+    return {"format_version": FMT, "minecraft:item": {
         "description": {"identifier": f"{NS}:nectar_bloom", "menu_category": {"category": "nature", "group": "minecraft:itemGroup.name.flower"}},
         "components": {"minecraft:block_placer": {"block": f"{NS}:nectar_bloom", "replace_block_item": True},
                        "minecraft:icon": f"{NS}:nectar_bloom",

@@ -8,19 +8,25 @@
       "property_checks": {
         "minecraft:redstone_conductivity": {
           "counterpart": "minecraft:light_block",
-          "expected": { "redstone_conductor": false },
+          "expected": {
+            "redstone_conductor": false
+          },
           "reason": "Temporary light deliberately cannot conduct redstone.",
           "source": "M5 utility-block design, docs/GIFTS.md; source/mock reviewed 2026-10-11, target1.26.52, game acceptance pending."
         },
         "minecraft:connection_rule": {
           "counterpart": "minecraft:light_block",
-          "expected": { "accepts_connections_from": "none" },
+          "expected": {
+            "accepts_connections_from": "none"
+          },
           "reason": "Invisible temporary light must not offer visible fence, wall or pane connections; this does not remove supplied support faces.",
           "source": "Owner-approved Group11, docs/parity/BLOCKS_ITEMS.md; current stable component docs/source checked2026-10-19 on1.26.52; native geometry acceptance pending."
         },
         "minecraft:precipitation_interactions": {
           "counterpart": "minecraft:light_block",
-          "expected": { "precipitation_behavior": "none" },
+          "expected": {
+            "precipitation_behavior": "none"
+          },
           "reason": "Temporary invisible light ignores precipitation; no snowlogging or inferred default behavior.",
           "source": "Owner-approved Group11, docs/parity/BLOCKS_ITEMS.md; current stable component docs/source checked2026-10-19 on1.26.52; native rain/snow acceptance pending."
         }
@@ -36,7 +42,7 @@
       "reason": "Owner 2026-10-13: instantly pick up mounted antlers with any tool or by hand; bone blast/fire/sound policy retained.",
       "overrides": {
         "minecraft:destructible_by_mining": {
-          "seconds_to_destroy": 0
+          "base_time_to_destroy": 0
         }
       }
     },
@@ -290,7 +296,9 @@
         },
         "minecraft:redstone_conductivity": {
           "counterpart": "minecraft:oak_slab",
-          "expected": { "redstone_conductor": false },
+          "expected": {
+            "redstone_conductor": false
+          },
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_redstone_conductivity?view=minecraft-bedrock-stable"
         },
         "minecraft:destruction_particles": {
@@ -313,7 +321,9 @@
         },
         "minecraft:redstone_conductivity": {
           "counterpart": "minecraft:oak_stairs",
-          "expected": { "redstone_conductor": false },
+          "expected": {
+            "redstone_conductor": false
+          },
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_redstone_conductivity?view=minecraft-bedrock-stable"
         },
         "minecraft:destruction_particles": {
@@ -453,7 +463,9 @@
         },
         "minecraft:redstone_conductivity": {
           "counterpart": "minecraft:oak_slab",
-          "expected": { "redstone_conductor": false },
+          "expected": {
+            "redstone_conductor": false
+          },
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_redstone_conductivity?view=minecraft-bedrock-stable"
         },
         "minecraft:destruction_particles": {
@@ -476,7 +488,9 @@
         },
         "minecraft:redstone_conductivity": {
           "counterpart": "minecraft:oak_stairs",
-          "expected": { "redstone_conductor": false },
+          "expected": {
+            "redstone_conductor": false
+          },
           "source": "https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_redstone_conductivity?view=minecraft-bedrock-stable"
         },
         "minecraft:destruction_particles": {

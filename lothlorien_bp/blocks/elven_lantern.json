@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "lothlorien:elven_lantern",
@@ -17,7 +17,7 @@
       ],
       "minecraft:flammable": false,
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 3.5
+        "base_time_to_destroy": 3.5
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 3.5
@@ -54,18 +54,20 @@
           }
         ]
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -5,
-          0,
-          -5
-        ],
-        "size": [
-          10,
-          16,
-          10
-        ]
-      },
+      "minecraft:collision_box": [
+        {
+          "min": [
+            3,
+            0,
+            3
+          ],
+          "max": [
+            13,
+            16,
+            13
+          ]
+        }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -5,

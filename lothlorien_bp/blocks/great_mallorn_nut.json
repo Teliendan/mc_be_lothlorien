@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.50",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "lothlorien:great_mallorn_nut",
@@ -17,7 +17,7 @@
       "minecraft:flammable": false,
       "minecraft:tags": [],
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 0
+        "base_time_to_destroy": 0
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 1200

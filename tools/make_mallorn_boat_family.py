@@ -28,6 +28,7 @@ import make_mallorn_boat as stepped  # noqa: E402
 import make_mallorn_boat_planks as planks  # noqa: E402
 from make_mallorn_wood import recolour  # noqa: E402
 from json_io import write_text  # noqa: E402
+from block_fmt import FMT  # noqa: E402
 
 MOD = os.path.dirname(HERE)
 BP, RP = os.path.join(MOD, "lothlorien_bp"), os.path.join(MOD, "lothlorien_rp")
@@ -155,12 +156,12 @@ def entity(kind, ident):
             rideable["seats"][0]["position"][0] = CHEST_SEAT_X
         for seat in rideable["seats"]:  # riders rise with the lifted model
             seat["position"][1] = round(seat["position"][1] + MODEL_LIFT_PX / 16, 4)
-    return {"format_version": "1.26.50", "minecraft:entity": e}
+    return {"format_version": FMT, "minecraft:entity": e}
 
 
 def item(ident):
     group = "chestboat" if ident.endswith("_chest_boat") else "boat"
-    return {"format_version": "1.26.50", "minecraft:item": {
+    return {"format_version": FMT, "minecraft:item": {
         "description": {"identifier": ident,
                         "menu_category": {"category": "items", "group": f"minecraft:itemGroup.name.{group}"}},
         "components": {"minecraft:icon": ident, "minecraft:max_stack_size": 1, "minecraft:liquid_clipped": True,
