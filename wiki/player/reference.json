@@ -151,7 +151,7 @@
       },
       {
         "path": "lothlorien_bp/entities/elf.json",
-        "sha256": "2d388d00cb3e926611796f50eef03fa789e91f20dfba62ae16a588e586ee28ab"
+        "sha256": "9a8429e734f46b04bc8f75173f61abc76dbd0ad74163a2ec037717b6083d8bc2"
       },
       {
         "path": "lothlorien_bp/scripts/elven_warden.js",
@@ -163,7 +163,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/elf_rules.js",
-        "sha256": "436e59605f5677c9ff464e00c4295fc0850aafc08d996c82cd15c76ef97b19d5"
+        "sha256": "5003dc5b794e3634d1974d0c60f2e433b6bc0b5a8e9c098194a5db521bfe5f69"
       },
       {
         "path": "lothlorien_bp/scripts/elf_village.js",
@@ -207,7 +207,7 @@
       },
       {
         "path": "lothlorien_bp/entities/elven_warden.json",
-        "sha256": "8e89883863611063f0b86c9d1064fe0b9422312e30cba77316e60b93103567de"
+        "sha256": "a6364aba09dd2fe27fee5139e0233b9376443535fb0494a274713bd00153d6eb"
       },
       {
         "path": "lothlorien_bp/scripts/elven_warden.js",

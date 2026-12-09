@@ -225,6 +225,21 @@
             "name": "minecraft:sulfur_brick_wall"
           },
           {
+            "name": "minecraft:calcite_wall"
+          },
+          {
+            "name": "minecraft:polished_calcite_wall"
+          },
+          {
+            "name": "minecraft:polished_calcite_brick_wall"
+          },
+          {
+            "name": "minecraft:packed_ice_brick_wall"
+          },
+          {
+            "name": "minecraft:snow_brick_wall"
+          },
+          {
             "name": "lothlorien:elven_lantern"
           },
           {

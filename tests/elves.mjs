@@ -49,6 +49,10 @@ test("elf: entity values come from elf_rules STATS / HOME_RADIUS; persistent, no
   assert.equal(new Set(EL.AVOID_BLOCKS).size, EL.AVOID_BLOCKS.length, "no duplicates");
   for (const n of EL.AVOID_BLOCKS) assert.ok(/^lothlorien:elven_rope(_hanging)?$|_(fence|wall)$|(^|:)(elven_|soul_|copper_|waxed_|exposed_|weathered_|oxidized_)*lantern(_heartwood)?$|^lothlorien:firefly_jar$|^minecraft:(decorated|flower)_pot$/.test(n), `${n}: only the rope, fences, walls, lanterns, the jar and the pots`);
   assert.ok(!EL.AVOID_BLOCKS.some((n) => /gate|door|trapdoor/.test(n)), "never gates, doors or trapdoors");
+  // Guards the next release: every vanilla fence and wall (no block tag covers them) must be listed.
+  const vanillaIds = readFileSync(new URL("../../../.claude/skills/bedrock-lookup/reference/vanilla_item_ids.txt", import.meta.url), "utf8").split(/\r?\n/);
+  const unlisted = vanillaIds.filter((n) => /^minecraft:[a-z_]+_(fence|wall)$/.test(n) && !EL.AVOID_BLOCKS.includes(n));
+  assert.deepEqual(unlisted, [], "every vanilla fence and wall is in AVOID_BLOCKS");
   assert.deepEqual(c["minecraft:damage_sensor"].triggers, [{ cause: "fall", deals_damage: "no" }], "no fall damage");
 });
 

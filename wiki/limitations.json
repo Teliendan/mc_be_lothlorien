@@ -576,7 +576,7 @@
       },
       {
         "path": "lothlorien_bp/entities/elf.json",
-        "sha256": "2d388d00cb3e926611796f50eef03fa789e91f20dfba62ae16a588e586ee28ab"
+        "sha256": "9a8429e734f46b04bc8f75173f61abc76dbd0ad74163a2ec037717b6083d8bc2"
       }
     ]
   },
@@ -595,7 +595,7 @@
       },
       {
         "path": "lothlorien_bp/entities/elf.json",
-        "sha256": "2d388d00cb3e926611796f50eef03fa789e91f20dfba62ae16a588e586ee28ab"
+        "sha256": "9a8429e734f46b04bc8f75173f61abc76dbd0ad74163a2ec037717b6083d8bc2"
       }
     ]
   }
