@@ -56,6 +56,7 @@ Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral
 - The **music**, the **shrine and memorial sounds** and the **Sindarin voice lines**, including the reference voice, are AI-generated with locally run models and then edited: music with ACE-Step 1.5, sounds with MOSS-SoundEffect, voices with Chatterbox multilingual and MOSS-TTS / MOSS-VoiceGenerator. No real person's voice was recorded or cloned. The voice lines speak phrases checked against published Sindarin sources.
 - Sindarin words and phrases rest on Tolkien's published works as compiled in [Eldamo: An Elvish Lexicon](https://eldamo.org) by Paul Strack. Some phrases are Neo-Sindarin constructions, not Tolkien's own.
 - The forest rustles in the biome are Minecraft's own vanilla sounds.
+- **Translations** into Czech, German, French, Spanish, Portuguese and Polish are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language, and new names follow vanilla patterns: Mallorn Log becomes *Mallornové poleno* in Czech, like vanilla *Třešňové poleno* (Cherry Log). The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=lothlorien&type=translation&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
 
 ## Disclaimer
 
