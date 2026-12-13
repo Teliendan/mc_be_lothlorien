@@ -5,7 +5,7 @@
 Truth = the engine's own answer (beta Block.canPlace) for minecraft:leaf_litter on the Up face of every block permutation
 (oracle bit 3 of a `[Sweep] R` line). Writes tools/data/vanilla_cover_support.json, read by cover_surfaces.py and written
 to scripts/cover_support_data.js by configure_support.py. The raw log stays out of the mod. Re-run after a game update
-with a fresh sweep (the sweep pack lives in the workspace temp/ while it is needed).
+with a fresh sweep (the sweep pack: workspace .claude/skills/bedrock-blocks/scripts/support_sweep/).
 
 Per minecraft: type:
   - every swept permutation allows -> `allow` (plain id list)
