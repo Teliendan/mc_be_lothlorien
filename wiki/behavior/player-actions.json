@@ -505,7 +505,7 @@
       },
       {
         "path": "lothlorien_rp/manifest.json",
-        "sha256": "75c424b8595bab7cf24abec71acd6042d2817475ab551cecbc0c091d485886db"
+        "sha256": "29859ef707f67376e79a2f01940cbca578d73d1eecc6b927d93d8294f885b6af"
       },
       {
         "path": "lothlorien_rp/render_controllers/mallorn_boat.render_controllers.json",

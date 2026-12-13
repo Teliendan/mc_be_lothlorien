@@ -2,6 +2,18 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.9.3 (2026-12-14)
+
+### Changed
+
+- **Mallorn Leaf Litter**: Together with Mallorn Blossom, it now rests wherever vanilla leaf litter can: full solid blocks, the top half of slabs and upside-down stairs, but not farmland. Both also rest on solid blocks from other add-ons (any block you can stand on), and are refused on bottom slabs, fences and blocks you can walk through.
+- **Mallorn Leaves**: Torches, lanterns, buttons and rails can no longer be placed against Mallorn Leaves and Golden Mallorn Leaves, just like vanilla leaves. Elven lanterns, chandeliers and the other Mallorn hangings still hang from them.
+- **Elven Warden**: Its arrows now deal more damage on Hard and less on Easy, like a skeleton's.
+- Elves and Elven Wardens now also walk around the walls added in Minecraft 1.26.70 (Calcite Wall, Polished Calcite Wall, Polished Calcite Brick Wall, Packed Ice Brick Wall and Snow Brick Wall) instead of trying to step over them, as they do with every other wall and fence.
+- The pack icon now shows golden Mallorn leaf litter on the forest floor.
+- Now needs Minecraft Bedrock 1.26.70 or newer.
+- Elven lanterns, antlers, ropes, plants, doors, buttons and the other things that hang on or stand on a block now pop at once when that block is removed, replaced or pushed away by a piston, instead of a moment later. It uses the new block-change detection from Minecraft 1.26.70, so the add-on also does less work in the background.
+
 ## 0.9.2 (2026-11-29)
 
 ### New
