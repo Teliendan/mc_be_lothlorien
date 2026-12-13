@@ -459,7 +459,7 @@
       },
       {
         "path": "lothlorien_bp/entities/mallorn_boat.json",
-        "sha256": "1c14d13b922d29e18ff83a0aa3e492e44b09401390b3c1c25f68a47377800ee7"
+        "sha256": "21458b215bc0466d6f30157749ae52d001bdeda703c4e2a8088fd069e242adc4"
       },
       {
         "path": "lothlorien_bp/items/mallorn_boat.json",
@@ -532,7 +532,7 @@
       },
       {
         "path": "lothlorien_bp/entities/mallorn_chest_boat.json",
-        "sha256": "5644f1a07be910ab399d9054def60aa0087a424406cd11a5abfe11f7bf014b47"
+        "sha256": "824325574d1107022101c0517e17ab70b9564855a750cd58c3bbe192312bf597"
       },
       {
         "path": "lothlorien_bp/items/mallorn_chest_boat.json",
@@ -643,7 +643,7 @@
       },
       {
         "path": "lothlorien_bp/entities/mallorn_heartwood_boat.json",
-        "sha256": "1d019d8b1276383787210ee3db7623f66bb575ead860c88386451acb42055706"
+        "sha256": "c5fe803da6ec0f7f9f826485210745bdb8c7274b85d219955e9986d8372f15c9"
       },
       {
         "path": "lothlorien_bp/items/mallorn_heartwood_boat.json",
@@ -693,7 +693,7 @@
       },
       {
         "path": "lothlorien_bp/entities/mallorn_heartwood_chest_boat.json",
-        "sha256": "96081c89d51ebf2a6d4b35e468c3caefc39d1b0b0366c943e001b6705ed8b66d"
+        "sha256": "ebc9ce0c72f986cd062e325879878806121321e749078e51fa305f11a220bffb"
       },
       {
         "path": "lothlorien_bp/items/mallorn_heartwood_chest_boat.json",
@@ -1451,7 +1451,7 @@
       },
       {
         "path": "lothlorien_bp/entities/deer.json",
-        "sha256": "d2ababf993d059cb23709c3af8103de56802b66cb63f254d7f4707c27bec0d62"
+        "sha256": "bfc6b043f062b66bb9c4b017e2062672f2e14969d9c67c82df919c9417343c23"
       },
       {
         "path": "lothlorien_bp/scripts/deer.js",
@@ -1570,7 +1570,7 @@
       },
       {
         "path": "lothlorien_bp/entities/squirrel.json",
-        "sha256": "4af425bc560269247a5b52a6f990d31ca1c5660e9d3da218141c6bf646b48343"
+        "sha256": "666df8c101df0d381e7306f57769c22eab8201674c999d388fdf4574b407a9c2"
       },
       {
         "path": "lothlorien_bp/scripts/squirrel.js",
@@ -1593,7 +1593,7 @@
       },
       {
         "path": "lothlorien_bp/entities/swan.json",
-        "sha256": "3d8f3773d5db4799561e3c88b69db6815c17e932afbf3f59e7659751e489f717"
+        "sha256": "cddf8a68389adb43e0996f686143c9015c8281a86d992f78f902c14cfb610d30"
       },
       {
         "path": "lothlorien_bp/scripts/swan.js",
@@ -1616,7 +1616,7 @@
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
-        "sha256": "8f1e18132fbedf73edba2e4cf96d393fba1610d0737695182afbb6f90de8ae12"
+        "sha256": "da0961d875d2864ebbdc4847c49f0e0b589f82a44bccf59ad040d75af0a3846e"
       },
       {
         "path": "lothlorien_bp/scripts/unicorn.js",
@@ -1639,7 +1639,7 @@
       },
       {
         "path": "lothlorien_bp/entities/white_deer.json",
-        "sha256": "abf7badb094522599cb38c412a45f3075a8475375acea43ebf2795483183946d"
+        "sha256": "24fb2c41c65ca4787f8baf4f329012feb1d4f35ac26c3f761d475122d714df2f"
       },
       {
         "path": "lothlorien_bp/scripts/white_deer.js",

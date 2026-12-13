@@ -41,6 +41,7 @@ Requirements: needs Minecraft Bedrock 1.26.70 or newer (tested on 1.26.70). No e
 ## Known issues
 
 - Where two generated builds overlap, one of them can be cut off. The game offers no better option.
+- On blocks from other add-ons, leaf litter and Mallorn blossoms lie on anything solid, even where vanilla leaf litter would not (such as a slab). Elven lanterns, antlers and other wall decorations attach to any block. The game gives add-ons no way to ask yet whether a block can hold them.
 - Some vanilla features are left out because Bedrock does not allow them for custom content: see [docs/NOT_IMPLEMENTED.md](docs/NOT_IMPLEMENTED.md) and the vanilla-parity limits in [docs/parity/BLOCKS_ITEMS.md](docs/parity/BLOCKS_ITEMS.md).
 
 ## Feedback

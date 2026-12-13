@@ -19,7 +19,7 @@
    "hanging",
    "pillar_axis"
   ],
-  "types_swept": 1498,
+  "types_swept": 1501,
   "generator": "tools/derive_cover_support.py"
  },
  "allow": [
@@ -88,6 +88,7 @@
   "minecraft:calcite",
   "minecraft:calcite_double_slab",
   "minecraft:calcite_pillar",
+  "minecraft:cartography_table",
   "minecraft:carved_pumpkin",
   "minecraft:chain_command_block",
   "minecraft:chemical_heat",
@@ -564,6 +565,7 @@
   "minecraft:raw_gold_block",
   "minecraft:raw_iron_block",
   "minecraft:red_concrete",
+  "minecraft:red_concrete_double_slab",
   "minecraft:red_concrete_powder",
   "minecraft:red_glazed_terracotta",
   "minecraft:red_mushroom_block",
