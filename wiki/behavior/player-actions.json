@@ -432,7 +432,26 @@
   {
     "featureId": "lothlorien:mallorn_blossom",
     "id": "lothlorien:mallorn_blossom/use",
-    "text": "Place up to four pieces in one block by using more blossoms on it. Placing any other block there replaces it, as with vanilla leaf litter. It rests wherever vanilla leaf litter can (full solid blocks, the top half of slabs, upside-down stairs) and on solid blocks from other add-ons, and drops at once when that block is removed or pushed away. Bone meal does nothing to it. Under Mallorn Leaves it can gather morning dew for a glass bottle. Blossoms also lure and feed butterflies.",
+    "text": "Place up to four pieces in one block by using more blossoms on it. Placing any other block there replaces it, as with vanilla leaf litter. Bone meal does nothing to it. Under Mallorn Leaves it can gather morning dew for a glass bottle. Blossoms also lure and feed butterflies.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+      },
+      {
+        "path": "lothlorien_bp/blocks/mallorn_blossom.json",
+        "sha256": "b252e4824934f6e103ac41abe030992eba661a5ecc73ed16361a2843e8650ce2"
+      },
+      {
+        "path": "lothlorien_bp/items/mallorn_blossom.json",
+        "sha256": "48e48ba12b3c5075e880e192fcbd990762ba9f9d7a3f09bb2199fa7bc2f4be42"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:mallorn_blossom",
+    "id": "lothlorien:mallorn_blossom/support",
+    "text": "It rests wherever vanilla leaf litter can (full solid blocks, the top half of slabs, upside-down stairs) and on solid blocks from other add-ons, and drops at once when that block is removed or pushed away.",
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
@@ -880,7 +899,26 @@
   {
     "featureId": "lothlorien:mallorn_leaf_carpet",
     "id": "lothlorien:mallorn_leaf_carpet/use",
-    "text": "Place up to four pieces in one block by using more Mallorn Leaf Litter on it. Placing any other block there replaces it, as with vanilla leaf litter. It rests wherever vanilla leaf litter can (full solid blocks, the top half of slabs, upside-down stairs) and on solid blocks from other add-ons, and drops at once when that block is removed or pushed away. Bone meal does nothing to it. Under Mallorn Leaves it can gather morning dew for a glass bottle.",
+    "text": "Place up to four pieces in one block by using more Mallorn Leaf Litter on it. Placing any other block there replaces it, as with vanilla leaf litter. Bone meal does nothing to it. Under Mallorn Leaves it can gather morning dew for a glass bottle.",
+    "evidence": [
+      {
+        "path": "docs/parity/BLOCKS_ITEMS.md",
+        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+      },
+      {
+        "path": "lothlorien_bp/blocks/mallorn_leaf_carpet.json",
+        "sha256": "35ba5ca2bfac92c8f5a11633bf62c4ebddff4d06cc1c073a541e853ac715dd74"
+      },
+      {
+        "path": "lothlorien_bp/items/mallorn_leaf_carpet.json",
+        "sha256": "c6aa01a99fbb43f2af1b3f81ae1839fb7927590c76550823f7a6ee18bfc2d432"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:mallorn_leaf_carpet",
+    "id": "lothlorien:mallorn_leaf_carpet/support",
+    "text": "It rests wherever vanilla leaf litter can (full solid blocks, the top half of slabs, upside-down stairs) and on solid blocks from other add-ons, and drops at once when that block is removed or pushed away.",
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
