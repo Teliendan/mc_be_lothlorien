@@ -78,7 +78,8 @@ torch parity). Other construction blocks keep their native movement policy.
 4. Elven rope down a wall: push one wall block with a piston -> the whole rope drops once.
 5. A lantern, a flower and a rope beside a TNT blast that removes their support -> one drop each.
 6. Content log clean on load (`minecraft:neighbor_change` accepted on all 24 blocks).
-7. Vanilla torch and lantern are refused on every face of Mallorn leaves and Golden Mallorn leaves (also a lantern hanging below); an elven
-   lantern, chandelier and firefly jar still hang under them.
-8. Leaf litter / blossom: yes on a top slab, an upside-down stair, a double slab, crimson/warped nylium; no on a bottom slab, a normal stair,
-   farmland, an open trapdoor.
+
+Verified in game by the owner (1.26.70, 2026-12-13, commits 4ceac30 and 45ca91a): Mallorn and Golden Mallorn leaves
+refuse vanilla torches and lanterns on every face while elven lanterns, chandeliers and firefly jars still hang under them;
+leaf litter and blossoms follow the swept vanilla cover data (top slab, upside-down stair, double slab, nylium yes; bottom
+slab, normal stair, farmland, open trapdoor no).
