@@ -76,6 +76,9 @@
       },
       "minecraft:chest_obstruction": {
         "obstruction_rule": "never"
+      },
+      "minecraft:support": {
+        "shape": "stair"
       }
     }
   }

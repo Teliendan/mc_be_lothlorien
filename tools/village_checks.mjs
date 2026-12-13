@@ -11,6 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isPlanterPanel } from "../lothlorien_bp/scripts/planter_panels.js";
 import { SUPPORT_POLICIES } from "../lothlorien_bp/scripts/support_policies.js";
+import { VANILLA_COVER_ALLOW } from "../lothlorien_bp/scripts/cover_support_data.js";
 
 const key = (x, y, z) => `${x},${y},${z}`;
 const AIR_RE = /(^|:)(air|cave_air|void_air|structure_void)$/;
@@ -117,9 +118,9 @@ function filters() {
       faces: new Set(c.allowed_faces ?? ["up", "down", "north", "south", "east", "west"]),
       blocks: Array.isArray(c.block_filter) && c.block_filter.every((e) => typeof e === "string") ? new Set(c.block_filter) : null,
     }));
-    // The two covers carry a face-only native filter; their surfaces are the generated script list (a village holds no other add-on's blocks).
+    // The two covers carry a face-only native filter; their surfaces are the generated lists: own full blocks + the vanilla allow list (a village holds no other add-on's blocks).
     const listed = SUPPORT_POLICIES[j.description.identifier];
-    if (listed?.foreign) for (const c of conds) c.blocks = new Set(listed.allowed);
+    if (listed?.foreign) for (const c of conds) c.blocks = new Set([...listed.allowed, ...VANILLA_COVER_ALLOW]); // names only: state-ruled types (top slab, upside-down stair) count as refused here
     filterTable.set(j.description.identifier, conds);
   }
   return filterTable;

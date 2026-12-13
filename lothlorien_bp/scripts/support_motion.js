@@ -11,7 +11,7 @@ import { coverSurface, hasCollisionBelow } from "./cover_rules.js";
 // docs/PISTON_SUPPORT.md). Every definition in support_policies.js carries `lothlorien:motion_support` and declares the
 // directions it listens to (tools/configure_support.py). The shared support_neighbor.js decides: the support cell
 // became a moving block or piston head (even when a valid block replaces it) or is no longer valid -> remove.
-// Named support lists as sets: blossom and leaf carpet allow ~350 block ids, checked on each support read.
+// Named support lists as sets (covers: only Lothlorien's own full blocks; the vanilla list is one shared module, cover_rules.js).
 const ALLOWED = new Map(Object.entries(SUPPORT_POLICIES).filter(([, p]) => p.allowed).map(([id, p]) => [id, new Set(p.allowed)]));
 const isRope = typeId => typeId.startsWith("lothlorien:elven_rope");
 export function describeSupport(block) {
@@ -29,7 +29,7 @@ export function describeSupport(block) {
   return { identity: `${block.typeId}|${face || policy.mount}|${part}${cropOrigin === undefined ? "" : `|wild=${cropOrigin}`}`,
     supports: [{ position: { x: x + offset.x, y: y + offset.y, z: z + offset.z },
       valid: support => cropOrigin !== undefined ? cornSoilAllowed(cropOrigin, support.typeId) :
-        covers ? coverSurface(ALLOWED.get(block.typeId), support.typeId, () => hasCollisionBelow(support.dimension, block.location, support.location)) :
+        covers ? coverSurface(ALLOWED.get(block.typeId), support.typeId, () => hasCollisionBelow(support.dimension, block.location, support.location), () => support.permutation) :
         policy.allowed ? ALLOWED.get(block.typeId).has(support.typeId) : !support.isAir && !support.isLiquid }] };
 }
 function remove(block) {
@@ -68,7 +68,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
       if (policy?.foreign === "collision") { // covers: the block below must be a listed surface or another add-on's solid block
         const { x, y, z } = event.block.location, below = readBlock(event.dimension, { x, y: y - 1, z });
         const allowed = below && coverSurface(ALLOWED.get(event.permutationToPlace.type.id), below.typeId,
-          () => hasCollisionBelow(event.dimension, event.block.location, below.location));
+          () => hasCollisionBelow(event.dimension, event.block.location, below.location), () => below.permutation);
         if (allowed !== true) event.cancel = true;
         return;
       }

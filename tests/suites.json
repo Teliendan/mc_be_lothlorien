@@ -101,7 +101,8 @@
     ],
     "support": [
       "support_neighbor.mjs",
-      "support_motion.mjs"
+      "support_motion.mjs",
+      "cover_support_derive.py"
     ],
     "performance": [
       "script_performance.mjs"
@@ -257,7 +258,8 @@
       "flora.mjs"
     ],
     "covers": [
-      "cover_interactions.mjs"
+      "cover_interactions.mjs",
+      "cover_support_derive.py"
     ],
     "permutation-components": [
       "permutation_components.mjs"

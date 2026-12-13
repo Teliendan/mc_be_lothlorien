@@ -38,10 +38,17 @@ torch parity). Other construction blocks keep their native movement policy.
 - Placing: `beforeOnPlayerPlace` reads the block below and cancels unless it is a listed surface or another add-on's block
   with collision. Surviving: `onNeighborChanged` ["down"] pops the cover with its native loot when that stops holding.
   The block JSON filter is face-only (`allowed_faces: ["up"]`).
-- Surfaces (`tools/cover_surfaces.py`, written to `support_policies.js` by `configure_support.py`): `minecraft:` blocks only
-  from the exact full-top list (vanilla leaf litter rule, plus the 16 full blocks new in 26.70: polished calcite, polished
-  calcite bricks, calcite pillar, packed ice bricks, snow bricks, chiseled packed ice, chiseled soulshale, brittle ice, and
-  sulfur/cinnabar with their polished, brick and chiseled forms; `stone_bricks` replaces the legacy `stonebrick`);
+- Surfaces: `minecraft:` blocks follow the engine's own answer for vanilla leaf litter on the top face, measured in game by
+  a sweep of every block permutation (game 1.26.70, 2026-12-13; beta `Block.canPlace`). `tools/derive_cover_support.py` turns the
+  sweep log into `tools/data/vanilla_cover_support.json` (provenance inside; the raw log is not kept in the mod): a plain allow
+  list for types where every swept permutation allows, and state rules where only some do (top slabs, upside-down stairs,
+  closed upside-down trapdoors; the sweep varied one state at a time, stairs direction x upside-down). `configure_support.py`
+  writes both into `scripts/cover_support_data.js`; `scripts/cover_rules.js` checks `ALLOW.has(typeId) || stateRule` once for
+  both covers, O(1), only on placement and neighbour change. After a game update: rerun the sweep, rerun the derive script,
+  `python -B tools/configure_support.py`. Differences to the old hand list: farmland is now refused (the game refuses it; the
+  worldgen feature list still names it, unchanged), all double slabs and top slabs / upside-down stairs are allowed, and
+  `minecraft:cartography_table` has no row in the sweep log (real id checked in the vanilla reference; cause not found), so it is refused until a
+  sweep lists it; `stone_bricks` replaces the legacy `stonebrick`.
   `lothlorien:` blocks only its own full blocks (logs, wood, planks, heartwood planks, double slabs; no slab, stair, fence,
   wall or thin block); every other namespace, all alike, when the block below has collision and refused when passable.
 - Collision test: `Dimension.getBlockBelow(cover, { includePassableBlocks: false, includeLiquidBlocks: false, maxDistance: 2 })`
@@ -53,13 +60,25 @@ torch parity). Other construction blocks keep their native movement policy.
 - World generation keeps its exact native surface list (`features/mallorn_leaf_carpet_feature.json` and the blossom twin:
   grass, dirt, coarse dirt, podzol, dirt with roots, moss, mud, farmland); both feature files are unchanged, so generated covers
   do not change.
-- Later: `Block.canPlace("minecraft:leaf_litter", Direction.Up)` (beta in 2.12.0) would give the vanilla rule for every block.
+
+## Mallorn leaves: no support for vanilla items (owner decision 2026-12-13)
+- `lothlorien:mallorn_leaves` and `lothlorien:mallorn_golden_leaves` carry `"minecraft:support": {"shape": "stair"}` (`NO_SUPPORT` in
+  `configure_support.py`), so the engine gives vanilla items and other add-ons' blocks no support, like vanilla leaves (sweep: vanilla
+  oak leaves refuse torch, lantern, button, leaf litter and rail on every face, a hanging lantern included). The trick holds with no
+  traits and with `minecraft:placement_position`; it leaks with `placement_direction` facing_direction, and leaves have neither trait.
+- Our own mounts do not ask the engine: lanterns, chandeliers, firefly jars, ropes, buttons and covers decide through
+  `support_policies.js` / `support_motion.js` / `cover_rules.js`, which read only the neighbour's id and air/liquid state (covers: their own
+  list). They keep working on and under Mallorn leaves. `star_canopy` is a full solid block (stone sound, pickaxe), not foliage: unchanged.
 
 ## Owner checks (open)
-1. A cover on another add-on's solid block stays; on its passable block (a flower-like block) it is refused; on a slab it is
+1. A cover on another add-on's solid block stays; on its passable block (a flower-like block) it is refused; on a bottom slab it is
    refused; leaf litter on glass/stone bricks works.
 2. Elven lantern on a stone wall: a piston pushes that stone and another stone takes its place -> the lantern drops once.
 3. Lantern under a block, `/setblock` that block to air -> drops at once (was: after a random tick).
 4. Elven rope down a wall: push one wall block with a piston -> the whole rope drops once.
 5. A lantern, a flower and a rope beside a TNT blast that removes their support -> one drop each.
 6. Content log clean on load (`minecraft:neighbor_change` accepted on all 24 blocks).
+7. Vanilla torch and lantern are refused on every face of Mallorn leaves and Golden Mallorn leaves (also a lantern hanging below); an elven
+   lantern, chandelier and firefly jar still hang under them.
+8. Leaf litter / blossom: yes on a top slab, an upside-down stair, a double slab, crimson/warped nylium; no on a bottom slab, a normal stair,
+   farmland, an open trapdoor.

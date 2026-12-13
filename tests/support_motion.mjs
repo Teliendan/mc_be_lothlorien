@@ -9,7 +9,7 @@ import { SUPPORT_POLICIES } from "../lothlorien_bp/scripts/support_policies.js";
 import { createNeighborSupport } from "../lothlorien_bp/scripts/support_neighbor.js";
 import { supportOffset } from "../lothlorien_bp/scripts/antler_rules.js";
 import { cornSoilAllowed, CORN_ORIGIN } from "../lothlorien_bp/scripts/crop_rules.js";
-import { COLLISION_SEARCH, coverSurface, hasCollisionBelow } from "../lothlorien_bp/scripts/cover_rules.js";
+import { COLLISION_SEARCH, coverSurface, hasCollisionBelow, vanillaCoverSurface } from "../lothlorien_bp/scripts/cover_rules.js";
 
 const here = (path) => new URL(path, import.meta.url);
 const blockJson = (id) => JSON.parse(readFileSync(here(`../lothlorien_bp/blocks/${id.split(":")[1]}.json`)))["minecraft:block"];
@@ -106,11 +106,7 @@ test("covers: face-only native filter, exact script lists, foreign namespaces by
       "lothlorien:mallorn_stripped_wood", "lothlorien:mallorn_wood"], "own full blocks only");
     assert.equal(new Set(policy.allowed).size, policy.allowed.length);
     assert.ok(!policy.allowed.includes(id), "a cover never rests on a cover");
-    assert.ok(policy.allowed.includes("minecraft:stone_bricks")); assert.ok(!policy.allowed.includes("minecraft:stonebrick"));
-    for (const added of ["polished_calcite", "polished_calcite_bricks", "calcite_pillar", "packed_ice_bricks", "snow_bricks", "chiseled_packed_ice",
-      "chiseled_soulshale", "brittle_ice", "sulfur", "cinnabar", "polished_sulfur", "polished_cinnabar", "sulfur_bricks", "cinnabar_bricks",
-      "chiseled_sulfur", "chiseled_cinnabar"]) assert.ok(policy.allowed.includes(`minecraft:${added}`), added);
-    for (const shape of ["slab", "stairs", "fence", "wall", "trapdoor", "carpet"]) assert.ok(!policy.allowed.some((a) => a.replace("double_slab", "").includes(`_${shape}`)), shape);
+    assert.deepEqual(policy.allowed.filter((a) => a.startsWith("minecraft:")), [], "the vanilla list is one shared module (cover_rules.js), not repeated per cover");
   }
   assert.deepEqual(Object.entries(SUPPORT_POLICIES).filter(([, p]) => p.foreign).map(([id]) => id).sort(),
     ["lothlorien:mallorn_blossom", "lothlorien:mallorn_leaf_carpet"]);
@@ -121,7 +117,9 @@ test("world generation keeps its exact native surface list: the cover features' 
     const list = surfaces(feature);
     assert.deepEqual(list, ["minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:podzol", "minecraft:dirt_with_roots",
       "minecraft:moss_block", "minecraft:mud", "minecraft:farmland"], `${feature}: surfaces unchanged`);
-    for (const surface of list) assert.ok(SUPPORT_POLICIES[id].allowed.includes(surface), `${surface} also holds in survival`);
+    // Farmland: the game refuses leaf litter on it (sweep 2026-12-13), the worldgen list is unchanged by owner decision.
+    for (const surface of list.filter((s) => s !== "minecraft:farmland")) assert.ok(vanillaCoverSurface(surface, () => ({ getState: () => undefined })), `${surface} also holds in survival`);
+    assert.equal(vanillaCoverSurface("minecraft:farmland"), false);
   }
 });
 test("the collision call: stable getBlockBelow options, no liquids or passable blocks", () => {
@@ -210,9 +208,37 @@ function place(w, cover, at = { x: 1, y: 1, z: 0 }) {
 }
 const LISTED = ["minecraft:grass_block", "minecraft:stone", "minecraft:stone_bricks", "minecraft:oak_planks", "minecraft:polished_calcite", "minecraft:brittle_ice",
   "minecraft:sulfur", "minecraft:chiseled_cinnabar", "minecraft:snow", "minecraft:glass", "lothlorien:mallorn_planks", "lothlorien:mallorn_double_slab"];
-const REFUSED = ["minecraft:stonebrick", "minecraft:oak_slab", "minecraft:stone_brick_stairs", "minecraft:oak_fence", "minecraft:cobblestone_wall", "minecraft:snow_layer",
+const REFUSED = ["minecraft:farmland", "minecraft:stonebrick", "minecraft:oak_slab", "minecraft:stone_brick_stairs", "minecraft:oak_fence", "minecraft:cobblestone_wall", "minecraft:snow_layer",
   "minecraft:water", "minecraft:short_grass", "lothlorien:mallorn_slab", "lothlorien:mallorn_stairs", "lothlorien:mallorn_fence", "lothlorien:mallorn_leaves",
   "lothlorien:mallorn_leaf_carpet", "lothlorien:elven_rope", "minecraft:air"];
+test("mallorn leaves give the engine no support (stair trick); no trait leaks it; our own mounts do not ask the engine", () => {
+  for (const id of ["lothlorien:mallorn_leaves", "lothlorien:mallorn_golden_leaves"]) {
+    const b = blockJson(id);
+    assert.deepEqual(b.components["minecraft:support"], { shape: "stair" }, id);
+    assert.equal(b.description.traits, undefined, `${id}: placement_direction/position traits would leak support`);
+    assert.ok(!(b.permutations ?? []).some((p) => p.components?.["minecraft:support"]), `${id}: a permutation override would replace the base`);
+  }
+  assert.equal(blockJson("lothlorien:star_canopy").components["minecraft:support"], undefined, "star canopy is a full solid block, not foliage");
+  // Our mounts hang by their own face policy: the support check reads the block's id / isAir / isLiquid, never the engine's support.
+  for (const id of ["lothlorien:elven_lantern", "lothlorien:elven_chandelier", "lothlorien:firefly_jar", "lothlorien:elven_rope_hanging"]) assert.ok(SUPPORT_POLICIES[id], id);
+});
+test("covers: vanilla state rules from the sweep (top slab, double slab, upside-down stair, closed upside-down trapdoor, farmland)", async () => {
+  const at = async (id, states) => { const w = await build(); w.put({ x: 1, y: 0, z: 0 }, id, states); return w; };
+  for (const cover of ["lothlorien:mallorn_leaf_carpet", "lothlorien:mallorn_blossom"]) {
+    const verdict = async (id, states) => { const w = await at(id, states); const e = { block: w.put({ x: 1, y: 1, z: 0 }, "minecraft:air"), dimension: w.dimension, face: "Up", permutationToPlace: { type: { id: cover } }, cancel: false }; w.component.beforeOnPlayerPlace(e); assert.equal(w.stats.belowCalls, 0, `${id}: no collision search`); return !e.cancel; };
+    assert.equal(await verdict("minecraft:oak_slab", { "minecraft:vertical_half": "top", top_slot_bit: true, wood_type: "oak" }), true, "top slab");
+    assert.equal(await verdict("minecraft:oak_slab", { "minecraft:vertical_half": "bottom", top_slot_bit: false, wood_type: "oak" }), false, "bottom slab");
+    assert.equal(await verdict("minecraft:oak_double_slab", { "minecraft:vertical_half": "bottom", top_slot_bit: false, wood_type: "oak" }), true, "double slab");
+    assert.equal(await verdict("minecraft:oak_stairs", { upside_down_bit: true, weirdo_direction: 2, "minecraft:corner": "none" }), true, "upside-down stair, any direction");
+    assert.equal(await verdict("minecraft:oak_stairs", { upside_down_bit: false, weirdo_direction: 0, "minecraft:corner": "none" }), false, "normal stair");
+    assert.equal(await verdict("minecraft:trapdoor", { direction: 1, open_bit: false, upside_down_bit: true }), true, "oak trapdoor (id minecraft:trapdoor)");
+    assert.equal(await verdict("minecraft:acacia_trapdoor", { direction: 3, open_bit: false, upside_down_bit: true }), true, "closed upside-down trapdoor");
+    assert.equal(await verdict("minecraft:acacia_trapdoor", { direction: 3, open_bit: true, upside_down_bit: true }), false, "open trapdoor");
+    assert.equal(await verdict("minecraft:acacia_trapdoor", { direction: 0, open_bit: false, upside_down_bit: false }), false, "closed bottom trapdoor");
+    assert.equal(await verdict("minecraft:farmland", { moisturized_amount: 7 }), false, "farmland");
+    assert.equal(await verdict("minecraft:crimson_nylium", {}), true, "nylium");
+  }
+});
 const SOLID_ADDON = ["addon:solid_block", "other:bricks", "third:odd_slab"], PASSABLE_ADDON = ["addon:vine", "other:flower"];
 for (const cover of COVERS) {
   test(`${cover}: placement on listed surfaces, refused elsewhere in the own namespaces, no collision call for them`, async () => {

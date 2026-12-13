@@ -2,4 +2,4 @@
 type: changed
 feature: lothlorien:mallorn_leaf_carpet
 ---
-Mallorn Leaf Litter and Mallorn Blossom can now also rest on solid blocks from other add-ons (any block you can stand on), not only on the vanilla full blocks and Mallorn's own full blocks; they are still refused on slabs, stairs, fences and blocks you can walk through.
+Mallorn Leaf Litter and Mallorn Blossom now rest wherever vanilla leaf litter can: full solid blocks, the top half of slabs and upside-down stairs, but not farmland. They also rest on solid blocks from other add-ons (any block you can stand on), and are refused on bottom slabs, fences and blocks you can walk through.

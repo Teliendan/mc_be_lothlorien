@@ -5,6 +5,7 @@ import * as dewRules from '../lothlorien_bp/scripts/dew_rules.js';
 import * as worldUtil from '../lothlorien_bp/scripts/world_util.js';
 import { MALLORN_LEAVES } from '../lothlorien_bp/scripts/nectar_rules.js';
 import { SUPPORT_POLICIES } from '../lothlorien_bp/scripts/support_policies.js';
+import { vanillaCoverSurface } from '../lothlorien_bp/scripts/cover_rules.js';
 const LITTER = 'lothlorien:mallorn_leaf_carpet', BLOSSOM = 'lothlorien:mallorn_blossom';
 const DEW = 'lothlorien:dew_bottle', GLASS = 'minecraft:glass_bottle', FULL = 'lothlorien:morning_dew';
 const AMOUNT = 'lothlorien:amount', WET = 'lothlorien:dew';
@@ -162,11 +163,13 @@ for (const id of [LITTER,BLOSSOM]) {
   for (const cover of [LITTER, BLOSSOM]) assert.ok(!SUPPORT_POLICIES[id].allowed.includes(cover), cover);
   // D3: the native filter is face-only; the surfaces are checked by script (support_motion.js, tests/support_motion.mjs)
   assert.deepEqual(body.components['minecraft:placement_filter'], { conditions: [{ allowed_faces: ['up'] }] });
+  const plain = () => ({ getState: () => undefined });
   for (const support of ['minecraft:glass', 'minecraft:white_wool', 'minecraft:slime', 'minecraft:honey_block',
-    'minecraft:oak_planks', 'minecraft:stone_bricks', 'lothlorien:mallorn_double_slab', 'lothlorien:mallorn_heartwood_planks'])
-    assert.ok(SUPPORT_POLICIES[id].allowed.includes(support), support);
-  for (const support of ['minecraft:furnace', 'minecraft:lit_furnace', 'minecraft:redstone_ore', 'minecraft:lit_redstone_ore',
-    'minecraft:redstone_lamp', 'minecraft:lit_redstone_lamp']) assert.ok(SUPPORT_POLICIES[id].allowed.includes(support), support);
+    'minecraft:oak_planks', 'minecraft:stone_bricks', 'minecraft:furnace', 'minecraft:lit_furnace', 'minecraft:redstone_ore',
+    'minecraft:lit_redstone_ore', 'minecraft:redstone_lamp', 'minecraft:lit_redstone_lamp', 'minecraft:crimson_nylium'])
+    assert.ok(vanillaCoverSurface(support, plain), support);
+  for (const support of ['lothlorien:mallorn_double_slab', 'lothlorien:mallorn_heartwood_planks']) assert.ok(SUPPORT_POLICIES[id].allowed.includes(support), support);
+  for (const support of ['minecraft:farmland', 'minecraft:oak_slab', 'minecraft:oak_stairs', 'minecraft:snow_layer']) assert.ok(!vanillaCoverSurface(support, plain), support);
   for (const count of [1,2,3,4]) {
     const loot = read(`loot_tables/blocks/${name}${count === 1 ? '' : '_' + count}.json`);
     assert.deepEqual(loot.pools[0].entries[0], { type: 'item', name: id, functions: [{ function: 'set_count', count }] });

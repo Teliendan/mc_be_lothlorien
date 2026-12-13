@@ -85,10 +85,12 @@ Creature groups: [CREATURES.md](CREATURES.md).
   block replaces the cover without a drop, as in vanilla; `grass_overlay.js` restores the grass the engine took under it. A
   cover never rests on a cover (own id is not a surface). Accepted in game (owner, 2026-11-08, commit 7422e5c).
 - Dew forms by random tick under Mallorn leaves in the morning window (40-block leaf scan, roofs ignored by owner decision),
-  stays collectible; glass bottle -> Dew bottle (8 drops) -> Bottle of morning dew. Supports (D3, 2026-12-10):
-  the exact full-top list and Lothlorien's own full blocks (`tools/cover_surfaces.py`, written to `support_policies.js`), plus any
-  other add-on's block with collision; the block JSON filter is face-only, `support_motion.js` checks the block below.
-- Known limit: for `minecraft:` and `lothlorien:` blocks the cover list is a full-cube list, not a geometry test; other add-ons' blocks need only collision (`docs/PISTON_SUPPORT.md`).
+  stays collectible; glass bottle -> Dew bottle (8 drops) -> Bottle of morning dew. Supports (D3, 2026-12-10; vanilla part 2026-12-13): the
+  engine's own answer for vanilla leaf litter on the top face (game sweep, `tools/data/vanilla_cover_support.json`: allow list plus state rules for top
+  slabs, upside-down stairs and closed upside-down trapdoors), Lothlorien's own full blocks (`tools/cover_surfaces.py`), plus any other add-on's
+  block with collision; the block JSON filter is face-only, `support_motion.js` checks the block below. Farmland is refused (worldgen list unchanged).
+- Mallorn leaves (both kinds) give no support to vanilla items, like vanilla leaves (owner 2026-12-13, `minecraft:support` stair shape); our own mounts are unaffected (`docs/PISTON_SUPPORT.md`).
+- Known limit: other add-ons' blocks need only collision, not a geometry test (`docs/PISTON_SUPPORT.md`).
 
 ## Lights, decor, ropes
 - Lanterns/chandelier: chandelier = 4 lanterns (tag `lothlorien:elven_lantern`, either metal) + antler, stack 64.
