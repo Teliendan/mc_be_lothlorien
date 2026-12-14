@@ -116,6 +116,13 @@ Design: sections 2-3 above. Commits 88dbbe2 (Renown + dialog), 6019c88, f854117,
 - Verified in game 2026-10-11 (owner): dialog redesign, trader hand-over, directions, the missing-trader fallback, firefly catch, Harmony nudge, the acorn request, time-shaped morning dew, Niphredil round 5. Status unverified: the outside-sapling
   line, the Uneasy/Shunned/Hated dialog bands, a v1 save migrating, two players on one firefly, the forms in the AI-drafted locales, completing all 12 requests (testers, `TODO.md` section 2).
 
+### First-join welcome (owner 2026-12-14, commit 8604ccf)
+
+The mod has no guide book, so new players are pointed to the Loremaster: `welcome.js` sends two chat lines
+(`lothlorien.message.welcome.title`, `.body`; wording chosen by the owner: plain directions, not a riddle) once per player
+per world, 100 ticks after the first spawn, and sets the player dynamic property `lothlorien:welcomed`. Players of
+existing worlds get it once too (accepted). Tests `tests/welcome.mjs` (suite `welcome`). Not yet seen in game.
+
 ## 4. Shops
 
 **Rule (owner):** elves sell what is rare, not renewable, or would otherwise be taken from the forest, **not what a crafting table makes**.
