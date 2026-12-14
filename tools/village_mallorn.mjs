@@ -424,10 +424,11 @@ function addCrownStars(blocks, { h, H, seed, central, lamps = 0, fruit = 0, spor
     const isGold = goldLeft > 0 && (want <= goldLeft || rnd() < 0.5); if (isGold) goldLeft--;
     blocks.set(key(x, ly, z), dressLantern(true, isGold)); placed.push([x, ly, z]); want--; out.lamps++;
   }
-  // spore blossoms under the lowest leaves
+  // spore blossoms under the lowest crown wood (a spore blossom needs a full bottom face: Mallorn leaves give none, like vanilla leaves, 0.9.3)
   if (spores) {
-    const low = Math.min(...leaves.map((l) => l[1]));
-    for (const [x, y, z] of shuffled(leaves.filter((l) => l[1] <= low + 2))) {
+    const wood = [...blocks].filter(([, v]) => v.name === B.log || v.name === B.wood).map(([k]) => k.split(",").map(Number));
+    const low = Math.min(...wood.map((l) => l[1]));
+    for (const [x, y, z] of shuffled(wood.filter((l) => l[1] <= low + 4))) {
       if (!spores) break;
       if (free(x, y - 1, z) && inside(x, y - 1, z) && apart(x, y - 1, z, 4)) { blocks.set(key(x, y - 1, z), { name: "minecraft:spore_blossom", states: {} }); placed.push([x, y - 1, z]); spores--; out.spores++; }
     }

@@ -188,6 +188,15 @@ test("supportCheck: lanterns - standing on a rail post or the deck is fine, floa
   c.set(key(2, 4, 0), blk("minecraft:air")); // the leaf is gone
   assert.deepEqual(why(c), [`lothlorien:elven_chandelier@2,3,0`]);
 });
+test("supportCheck: glow berries and spore blossoms need a full bottom face above (Mallorn leaves give none since 0.9.3); moss still hangs from leaves", () => {
+  const b = flatDeck(3), LEAF = "lothlorien:mallorn_leaves", vine = (head) => blk(`minecraft:cave_vines_${head ? "head" : "body"}_with_berries`, { growing_plant_age: 25 });
+  b.set(key(0, 5, 0), blk(LEAF)); b.set(key(0, 4, 0), vine(false)); b.set(key(0, 3, 0), vine(true)); // berries from a leaf
+  b.set(key(1, 5, 0), blk(LEAF)); b.set(key(1, 4, 0), blk("minecraft:spore_blossom")); // spore blossom from a leaf
+  b.set(key(2, 5, 0), blk(LEAF)); b.set(key(2, 4, 0), blk("minecraft:pale_hanging_moss", { tip: false })); b.set(key(2, 3, 0), blk("minecraft:pale_hanging_moss", { tip: true })); // moss from a leaf
+  assert.deepEqual(why(b).sort(), ["minecraft:cave_vines_body_with_berries@0,4,0", "minecraft:cave_vines_head_with_berries@0,3,0", "minecraft:spore_blossom@1,4,0"].sort());
+  b.set(key(0, 5, 0), blk("lothlorien:mallorn_stripped_log", { "minecraft:block_face": "east" })); b.set(key(1, 5, 0), blk(LOG)); // a rafter tail, crown wood
+  assert.deepEqual(why(b), []);
+});
 test("supportCheck: wall things (banner, rope, open trapdoor, lichen), hanging plants, soil plants and the placement_filter of mod blocks", () => {
   const b = flatDeck(3);
   for (let y = 1; y <= 4; y++) b.set(key(3, y, 3), blk(LOG)); // a trunk column
