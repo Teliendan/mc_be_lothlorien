@@ -14939,6 +14939,120 @@
             }
           }
         },
+        "lothlorien.message.lore.lesson.butterflies.name": {
+          "source": "Butterflies",
+          "context": {
+            "meaning": "Name of the Loremaster lesson \"butterflies\". Chapter III, lore lesson (read and confirm, no task); it opens only after the \"Gifts of the forest\" lesson (squirrel errand) is finished. Butterflies are small flying critters of the forest; one hatches from a Chrysalis block.",
+            "location": "lothlorien_rp: lesson button label and lesson list in the Loremaster dialog",
+            "trigger": "Player talks to the Loremaster elf.",
+            "tone": "Formal, elven, short",
+            "grammar": "Standalone noun phrase, no final punctuation; also used after the prefix \"Lesson:\".",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Keep % tokens in order. No assumed player gender.",
+            "source_paths": [
+              "lothlorien_bp/scripts/loremaster.js"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Motýli",
+              "based_on": "5a5efba0caaa3282efcb83612a512f33529f14a27999067b72240f632cec0dd8",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Mariposas",
+              "based_on": "5a5efba0caaa3282efcb83612a512f33529f14a27999067b72240f632cec0dd8",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Mariposas",
+              "based_on": "5a5efba0caaa3282efcb83612a512f33529f14a27999067b72240f632cec0dd8",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "As borboletas",
+              "based_on": "5a5efba0caaa3282efcb83612a512f33529f14a27999067b72240f632cec0dd8",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Borboletas",
+              "based_on": "5a5efba0caaa3282efcb83612a512f33529f14a27999067b72240f632cec0dd8",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Die Schmetterlinge",
+              "based_on": "5a5efba0caaa3282efcb83612a512f33529f14a27999067b72240f632cec0dd8",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Les papillons",
+              "based_on": "5a5efba0caaa3282efcb83612a512f33529f14a27999067b72240f632cec0dd8",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Motyle",
+              "based_on": "5a5efba0caaa3282efcb83612a512f33529f14a27999067b72240f632cec0dd8",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "lothlorien.message.lore.lesson.butterflies.text": {
+          "source": "A squirrel may bring you a chrysalis. Hang it where you dwell: a butterfly wakes from it by day and stays near its birthplace. A Golden Dandelion keeps it sleeping; a second one sets it growing anew.",
+          "context": {
+            "meaning": "Lesson Butterflies (chapter III, lore, opens after the squirrel gifts lesson). A Ground Squirrel errand gift may be a Chrysalis (item/block \"Chrysalis\"). Placed at the player's home (on, beside or under a block), it develops and a Butterfly hatches from it in daylight; the butterfly then stays within about 12 blocks of where it hatched (its home). Using a Golden Dandelion (vanilla item) on the chrysalis pauses its growth (\"keeps it sleeping\") so it can stay as a decoration; a second Golden Dandelion restarts growth from the very beginning. \"Hang it where you dwell\" is the hint to place it at the player's base. Poetic \"wakes\" = hatches.",
+            "location": "lothlorien_rp: body of a lesson screen in the Loremaster dialog",
+            "trigger": "Player opens a lesson in the Loremaster dialog.",
+            "tone": "Formal, elven, Tolkien-flavoured but factual about the mod mechanics",
+            "grammar": "2 to 5 short sentences; the concrete goal is a separate message (lore.lesson.<id>.goal), not part of this text; no player gender.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Keep % tokens in order. No assumed player gender.",
+            "source_paths": [
+              "lothlorien_bp/scripts/loremaster.js"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Veverka vám může přinést motýlí kuklu. Zavěste ji tam, kde bydlíte: za dne se z ní probudí motýl a zůstane poblíž místa, kde se zrodil. Zlatá pampeliška ji udrží ve spánku; druhá ji nechá růst znovu od začátku.",
+              "based_on": "0171cd3992dbeeb4163508ea6d365865f6df2033b38d7e7ffd8b84cd3f1aba9f",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Una ardilla puede traerte una crisálida. Cuélgala donde vivas: de ella despertará una mariposa a la luz del día, y se quedará cerca de donde nació. Un diente de león dorado la mantiene dormida; un segundo hace que vuelva a crecer desde el principio.",
+              "based_on": "0171cd3992dbeeb4163508ea6d365865f6df2033b38d7e7ffd8b84cd3f1aba9f",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Una ardilla te puede traer una crisálida. Cuélgala donde vivas: de ella despertará una mariposa a la luz del día, y se quedará cerca de donde nació. Un diente de león dorado la mantiene dormida; un segundo hace que vuelva a crecer desde el principio.",
+              "based_on": "0171cd3992dbeeb4163508ea6d365865f6df2033b38d7e7ffd8b84cd3f1aba9f",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Um esquilo pode trazer-te uma crisálida. Pendura-a onde vives: de dia, dela desperta uma borboleta, que fica perto do sítio onde nasceu. Um Dente-de-Leão Dourado mantém-na adormecida; um segundo fá-la crescer de novo desde o início.",
+              "based_on": "0171cd3992dbeeb4163508ea6d365865f6df2033b38d7e7ffd8b84cd3f1aba9f",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Um esquilo pode trazer uma crisálida para você. Pendure-a onde você mora: de dia, uma borboleta desperta dela e fica perto do lugar onde nasceu. Um Dente-de-Leão Dourado a mantém adormecida; um segundo a faz crescer de novo desde o começo.",
+              "based_on": "0171cd3992dbeeb4163508ea6d365865f6df2033b38d7e7ffd8b84cd3f1aba9f",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ein Waldhörnchen bringt dir vielleicht eine Schmetterlingspuppe. Häng sie dort auf, wo du wohnst: Bei Tag erwacht daraus ein Schmetterling und bleibt in der Nähe seines Geburtsortes. Ein Goldener Löwenzahn lässt sie ruhen; ein zweiter lässt sie wieder von vorn wachsen.",
+              "based_on": "0171cd3992dbeeb4163508ea6d365865f6df2033b38d7e7ffd8b84cd3f1aba9f",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Un écureuil peut vous rapporter une chrysalide. Suspendez-la là où vous vivez : un papillon s’en éveillera en plein jour et restera près de son lieu de naissance. Un pissenlit doré la garde endormie ; un second la fait croître à nouveau depuis le début.",
+              "based_on": "0171cd3992dbeeb4163508ea6d365865f6df2033b38d7e7ffd8b84cd3f1aba9f",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Wiewiórka może przynieść ci poczwarkę. Zawieś ją tam, gdzie mieszkasz: za dnia wyjdzie z niej motyl i zostanie w pobliżu miejsca swoich narodzin. Złoty mlecz utrzymuje ją w uśpieniu; drugi sprawia, że znów rośnie od początku.",
+              "based_on": "0171cd3992dbeeb4163508ea6d365865f6df2033b38d7e7ffd8b84cd3f1aba9f",
+              "status": "ai-draft"
+            }
+          }
+        },
         "lothlorien.message.lore.req.g_acorns.text": {
           "source": "The gardener asks a kindness: five Mallorn acorns set in the earth beneath the eaves of the wood. Plant them inside the forest, and let them stand.",
           "context": {

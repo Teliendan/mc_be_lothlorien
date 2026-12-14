@@ -11,8 +11,8 @@ const seeded = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let 
 const OPEN = (s) => R.availableLessons(s).map((l) => l.id);
 // finishes every lesson of the open chapter the way the game does (lore: read; others: take, deed, turn in); returns the finish results
 function doChapter(s) {
-  const out = [];
-  for (const l of R.availableLessons(s)) {
+  const out = [], chapter = R.openChapter(s);
+  while (R.openChapter(s) === chapter) for (const l of R.availableLessons(s)) { // again for a lesson that opens after another one
     if (l.kind === "lore") { out.push(R.completeLore(s, l.id)); continue; }
     assert.equal(R.takeLesson(s, l.id, 1), true, `take ${l.id}`);
     if (l.kind === "deed") assert.deepEqual(R.noteDeed(s, l.deed), [{ lesson: l.id, ready: true }]);
@@ -45,6 +45,29 @@ test("chapters: only the open chapter is available; the next one opens when ever
   doChapter(s);
   assert.equal(R.openChapter(s), 2);
   assert.deepEqual(OPEN(s), ["depth", "lembas", "fireflies", "rope"]);
+});
+
+test("butterflies: a lore lesson of chapter III that opens only once the gifts lesson is finished", () => {
+  const s = R.newState();
+  doChapter(s); doChapter(s);
+  assert.deepEqual(OPEN(s), ["gifts", "white_animals", "trades"], "hidden while the gifts lesson is open");
+  assert.equal(R.completeLore(s, "butterflies"), undefined, "cannot be read early");
+  assert.equal(R.takeLesson(s, "gifts", 1), true);
+  assert.deepEqual(OPEN(s), ["gifts", "white_animals", "trades"], "still hidden while gifts is only the task");
+  R.noteDeed(s, "squirrel"); R.turnIn(s, 5);
+  assert.deepEqual(OPEN(s), ["white_animals", "trades", "butterflies"]);
+  assert.equal(R.completeLore(s, "white_animals").lesson, "white_animals");
+  assert.equal(R.completeLore(s, "trades").lesson, "trades");
+  assert.equal(R.openChapter(s), 3, "chapter III stays open until the butterflies are read");
+  assert.equal(R.completeLore(s, "butterflies").points, 0);
+  assert.equal(R.openChapter(s), 4);
+});
+
+test("butterflies reopen chapter III for a player who had finished the teaching before it existed", () => {
+  const s = R.newState();
+  for (const l of R.LESSONS) if (l.id !== "butterflies") s.done[l.id] = true;
+  assert.equal(R.openChapter(s), 3);
+  assert.deepEqual(OPEN(s), ["butterflies"]);
 });
 
 test("pacing: chapter I = 3 (Welcome), chapter II = 6 (Trusted needs 1 request), chapter III deeds = 7 (Elf-friend needs 4 requests)", () => {

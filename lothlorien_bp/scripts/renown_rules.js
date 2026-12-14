@@ -29,6 +29,7 @@ export function nextRank(points) {
 // ---- Lessons, in chapters ----
 // kind "lore": completes when read ("I understand"), needs no slot; "deed": becomes ready by a deed hook while it is the task
 // (deed = hook id) and is paid at turn-in; "harmony": ready is computed at talk time (Harmony >= HARMONY_NEEDED), paid at turn-in.
+// after: a lesson of the same chapter that must be finished first (owner 2026-12-14: butterflies after the squirrel's gifts).
 export const HARMONY_NEEDED = 3;
 export const LESSONS = [
   { id: "harmony", chapter: 1, kind: "harmony" },
@@ -43,6 +44,7 @@ export const LESSONS = [
   { id: "gifts", chapter: 3, kind: "deed", deed: "squirrel" },
   { id: "white_animals", chapter: 3, kind: "lore" },
   { id: "trades", chapter: 3, kind: "lore" },
+  { id: "butterflies", chapter: 3, kind: "lore", after: "gifts" },
 ];
 export const CHAPTERS = [1, 2, 3];
 export const lessonById = (id) => LESSONS.find((l) => l.id === id);
@@ -117,7 +119,8 @@ export function openChapter(state) {
   for (const n of CHAPTERS) if (lessonsOfChapter(n).some((l) => !lessonDone(state, l.id))) return n;
   return CHAPTERS.length + 1;
 }
-export const availableLessons = (state) => lessonsOfChapter(openChapter(state)).filter((l) => !lessonDone(state, l.id));
+export const availableLessons = (state) => lessonsOfChapter(openChapter(state))
+  .filter((l) => !lessonDone(state, l.id) && (!l.after || lessonDone(state, l.after)));
 export const doneLessons = (state) => LESSONS.filter((l) => lessonDone(state, l.id));
 export const requestsOpen = (state) => openChapter(state) >= 3;
 export const lessonTask = (state) => (state.task?.kind === "lesson" ? state.task : null);

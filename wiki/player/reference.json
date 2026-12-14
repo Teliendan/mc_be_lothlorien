@@ -119,7 +119,7 @@
         },
         {
           "title": "Lessons & requests",
-          "text": "Speak with the Loremaster for lessons and profession requests. Finish Chapters I and II to unlock requests. One task slot is shared by deed lessons and requests: accept first, then perform the deed and turn it in. Deliver requests to the matching profession; the Loremaster accepts them when none lives nearby."
+          "text": "Speak with the Loremaster for lessons and profession requests. Finish Chapters I and II to unlock requests. One task slot is shared by deed lessons and requests: accept first, then perform the deed and turn it in. Deliver requests to the matching profession; the Loremaster accepts them when none lives nearby. After the squirrel lesson of Chapter III he also teaches about butterflies and the Chrysalis."
         },
         {
           "title": "Trading & progression",
@@ -580,7 +580,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/athelas_salve.json",
@@ -596,7 +596,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/lembas_dough.json",
@@ -612,7 +612,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_blossom.json",
@@ -632,7 +632,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/western_corn_grain.json",
@@ -648,7 +648,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/blocks/western_corn.json",
@@ -693,7 +693,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/silver_belt.json",
@@ -709,7 +709,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/blocks/great_mallorn_nut.json",
@@ -729,7 +729,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/lembas_wrapped.json",
@@ -745,7 +745,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_acorn.json",
@@ -794,7 +794,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/elven_cloak.json",
@@ -835,7 +835,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/phial_of_galadriel.json",
@@ -851,7 +851,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/miruvor.json",
@@ -871,7 +871,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/dew_bottle.json",
@@ -908,7 +908,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/entities/galadhrim_arrow.json",
@@ -928,7 +928,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/blocks/nectar_bloom.json",
@@ -977,7 +977,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "e319729526747143eb20bfb805cf0a29d642360eeaee16b62e44e37d5cc62d44"
+        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
       },
       {
         "path": "lothlorien_bp/items/bow.json",
