@@ -82,7 +82,7 @@ Harmony lesson: ready when Harmony >= +3 at talk time (a chat nudge fires once w
 | II | fireflies | deed | catch a firefly (script-owned catch) |
 | III | gifts | deed | send a squirrel off with an acorn (needs Friend) |
 | III | white_animals, trades | lore | read |
-| III | butterflies | lore | read; shown only once gifts is finished (`after`, owner 2026-12-14). Players who had finished chapter III see it reopen with this one lesson |
+| III | butterflies | lore | read; shown only once gifts is finished (`after`, owner 2026-12-14; accepted, commits e0cc478 and c612ef8). Players who had finished chapter III see it reopen with this one lesson |
 
 Ranks at 3 / 8 / 15 points: chapter I gives 3 (Welcome), chapter II 6 in all (Trusted at 8 needs 1 request), chapter III deeds 7 (Elf-friend at 15 needs 4 requests). No deferred points for the white animals.
 
