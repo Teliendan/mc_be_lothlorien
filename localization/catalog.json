@@ -20805,6 +20805,120 @@
               "status": "ai-draft"
             }
           }
+        },
+        "lothlorien.message.welcome.title": {
+          "source": "§2Welcome, traveller. Somewhere in this world grows Lothlórien, a golden forest where elves live.",
+          "context": {
+            "meaning": "First line of a once-per-player welcome in chat: tells a player who just joined a world with this add-on that the world contains Lothlórien, a golden forest biome inhabited by elves. The second line (welcome.body) follows directly.",
+            "location": "lothlorien_rp: chat",
+            "trigger": "Sent once per player per world, about 5 seconds after the player's first join.",
+            "tone": "Warm, welcoming woodland narration; clear directions a young new player understands, not a riddle.",
+            "grammar": "Complete sentences; address the player without assuming gender (no gendered 'welcome, traveller' forms).",
+            "constraints": "Preserve the color code at the start and the proper name Lothlórien. Use the mod's existing translation of Loremaster (lothlorien.elf.profession.loremaster). Elven village is a generated village of elves inside the Lothlórien forest biome.",
+            "source_paths": [
+              "lothlorien_bp/scripts/welcome.js"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "§2Vítejte. Kdesi v tomto světě roste Lothlórien, zlatý les, kde žijí elfové.",
+              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "§2Saludos, caminante. En algún lugar de este mundo crece Lothlórien, un bosque dorado donde viven los elfos.",
+              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "§2Saludos, caminante. En algún lugar de este mundo crece Lothlórien, un bosque dorado donde viven los elfos.",
+              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "§2Saudações, viajante. Algures neste mundo cresce Lothlórien, uma floresta dourada onde vivem os elfos.",
+              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "§2Saudações, viajante. Em algum lugar deste mundo cresce Lothlórien, uma floresta dourada onde vivem os elfos.",
+              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "§2Willkommen! Irgendwo in dieser Welt wächst Lothlórien, ein goldener Wald, in dem Elben leben.",
+              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "§2Bienvenue. Quelque part dans ce monde pousse Lothlórien, une forêt dorée où vivent les elfes.",
+              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "§2Witaj. Gdzieś w tym świecie rośnie Lothlórien, złoty las, w którym żyją elfowie.",
+              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "lothlorien.message.welcome.body": {
+          "source": "§7Look for an elven village among its great trees (not every Lothlórien forest has one) and talk to the Loremaster. He will teach you everything about the forest and its people, if you treat them with respect.",
+          "context": {
+            "meaning": "Second line of the first-join welcome: where to go next. Villages generate only in some Lothlórien forests; the Loremaster is the elf who teaches the mod's mechanics through lessons, and how the player treats the forest (Harmony) decides whether the elves will talk.",
+            "location": "lothlorien_rp: chat",
+            "trigger": "Sent right after welcome.title, once per player per world, about 5 seconds after the first join.",
+            "tone": "Warm, welcoming woodland narration; clear directions a young new player understands, not a riddle.",
+            "grammar": "Complete sentences; address the player without assuming gender (no gendered 'welcome, traveller' forms).",
+            "constraints": "Preserve the color code at the start and the proper name Lothlórien. Use the mod's existing translation of Loremaster (lothlorien.elf.profession.loremaster). Elven village is a generated village of elves inside the Lothlórien forest biome.",
+            "source_paths": [
+              "lothlorien_bp/scripts/welcome.js"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "§7Hledejte mezi jeho obrovskými stromy elfí vesnici (ne každý les Lothlórienu nějakou má) a promluvte si s Mudrcem. Naučí vás vše o lese a jeho obyvatelích, pokud se k nim budete chovat s úctou.",
+              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "§7Busca una aldea élfica entre sus grandes árboles (no todos los bosques de Lothlórien tienen una) y habla con el Maestro del saber. Te enseñará todo sobre el bosque y su gente si los tratas con respeto.",
+              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "§7Busca una aldea élfica entre sus grandes árboles (no todos los bosques de Lothlórien tienen una) y habla con el Maestro del saber. Te enseñará todo sobre el bosque y su gente si los tratas con respeto.",
+              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "§7Procura uma aldeia élfica entre as suas grandes árvores (nem todas as florestas de Lothlórien têm uma) e fala com o Mestre do Saber. Ele ensina-te tudo sobre a floresta e o seu povo, se os tratares com respeito.",
+              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "§7Procure uma vila élfica entre suas grandes árvores (nem toda floresta de Lothlórien tem uma) e converse com o Mestre do Saber. Ele vai ensinar a você tudo sobre a floresta e seu povo, se você os tratar com respeito.",
+              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "§7Suche zwischen seinen großen Bäumen nach einem Elbendorf (nicht jeder Lothlórien-Wald hat eines) und sprich mit dem Lehrmeister. Er lehrt dich alles über den Wald und sein Volk, wenn du ihnen mit Respekt begegnest.",
+              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "§7Cherchez un village elfique parmi ses grands arbres (toutes les forêts de Lothlórien n’en ont pas) et parlez au Maître du savoir. Il vous apprendra tout sur la forêt et son peuple, si vous les traitez avec respect.",
+              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "§7Poszukaj elfiej wioski wśród jego wielkich drzew (nie każdy las Lothlórien ją ma) i porozmawiaj z Mistrzem wiedzy. Nauczy cię wszystkiego o lesie i jego mieszkańcach, jeśli będziesz traktować ich z szacunkiem.",
+              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     },

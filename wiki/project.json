@@ -389,6 +389,10 @@
       "pattern": "lothlorien_bp/scripts/warden_replace_rules.js"
     },
     {
+      "featureId": "lothlorien:quests",
+      "pattern": "lothlorien_bp/scripts/welcome.js"
+    },
+    {
       "featureId": "lothlorien:white_deer",
       "pattern": "lothlorien_bp/scripts/white_deer.js"
     },

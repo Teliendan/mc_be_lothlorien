@@ -364,3 +364,5 @@ lothlorien.message.deer.fed=§7Le cerf blanc mange le gland et ses blessures s�
 lothlorien.message.deer.outside=§7Le cerf blanc mange le gland. En dehors de Lothlórien, il ne guide personne.
 tile.lothlorien:chrysalis.name=Chrysalide
 item.lothlorien:chrysalis=Chrysalide
+lothlorien.message.welcome.title=§2Bienvenue. Quelque part dans ce monde pousse Lothlórien, une forêt dorée où vivent les elfes.
+lothlorien.message.welcome.body=§7Cherchez un village elfique parmi ses grands arbres (toutes les forêts de Lothlórien n’en ont pas) et parlez au Maître du savoir. Il vous apprendra tout sur la forêt et son peuple, si vous les traitez avec respect.

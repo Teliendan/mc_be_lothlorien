@@ -729,3 +729,7 @@ lothlorien.message.deer.outside=§7The white deer eats the acorn. Beyond Lothló
 tile.lothlorien:chrysalis.name=Chrysalis
 ## Context: A small twig with a butterfly chrysalis hanging from it; placed on a block, it hatches into a butterfly.
 item.lothlorien:chrysalis=Chrysalis
+## Context: First line of a once-per-player welcome in chat: tells a player who just joined a world with this add-on that the world contains Lothlórien, a golden forest biome inhabited by elves. The second line (welcome.body) follows directly.
+lothlorien.message.welcome.title=§2Welcome, traveller. Somewhere in this world grows Lothlórien, a golden forest where elves live.
+## Context: Second line of the first-join welcome: where to go next. Villages generate only in some Lothlórien forests; the Loremaster is the elf who teaches the mod's mechanics through lessons, and how the player treats the forest (Harmony) decides whether the elves will talk.
+lothlorien.message.welcome.body=§7Look for an elven village among its great trees (not every Lothlórien forest has one) and talk to the Loremaster. He will teach you everything about the forest and its people, if you treat them with respect.

@@ -364,3 +364,5 @@ lothlorien.message.deer.fed=§7Bílý jelen žalud snědl a rány se mu hojí.
 lothlorien.message.deer.outside=§7Bílý jelen žalud snědl. Mimo Lothlórien ale nikoho nevede.
 tile.lothlorien:chrysalis.name=Motýlí kukla
 item.lothlorien:chrysalis=Motýlí kukla
+lothlorien.message.welcome.title=§2Vítejte. Kdesi v tomto světě roste Lothlórien, zlatý les, kde žijí elfové.
+lothlorien.message.welcome.body=§7Hledejte mezi jeho obrovskými stromy elfí vesnici (ne každý les Lothlórienu nějakou má) a promluvte si s Mudrcem. Naučí vás vše o lese a jeho obyvatelích, pokud se k nim budete chovat s úctou.

@@ -364,3 +364,5 @@ lothlorien.message.deer.fed=§7O veado branco come a bolota e suas feridas melho
 lothlorien.message.deer.outside=§7O veado branco come a bolota. Fora de Lothlórien não guia ninguém.
 tile.lothlorien:chrysalis.name=Crisálida
 item.lothlorien:chrysalis=Crisálida
+lothlorien.message.welcome.title=§2Saudações, viajante. Em algum lugar deste mundo cresce Lothlórien, uma floresta dourada onde vivem os elfos.
+lothlorien.message.welcome.body=§7Procure uma vila élfica entre suas grandes árvores (nem toda floresta de Lothlórien tem uma) e converse com o Mestre do Saber. Ele vai ensinar a você tudo sobre a floresta e seu povo, se você os tratar com respeito.

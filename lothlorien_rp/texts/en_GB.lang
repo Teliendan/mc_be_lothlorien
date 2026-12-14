@@ -365,3 +365,5 @@ lothlorien.message.deer.fed=§7The white deer eats the acorn and its wounds ease
 lothlorien.message.deer.outside=§7The white deer eats the acorn. Beyond Lothlórien it leads no one.
 tile.lothlorien:chrysalis.name=Chrysalis
 item.lothlorien:chrysalis=Chrysalis
+lothlorien.message.welcome.title=§2Welcome, traveller. Somewhere in this world grows Lothlórien, a golden forest where elves live.
+lothlorien.message.welcome.body=§7Look for an elven village among its great trees (not every Lothlórien forest has one) and talk to the Loremaster. He will teach you everything about the forest and its people, if you treat them with respect.

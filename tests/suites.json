@@ -67,6 +67,9 @@
     "renown": [
       "renown.mjs"
     ],
+    "welcome": [
+      "welcome.mjs"
+    ],
     "deer": [
       "deer.mjs"
     ],

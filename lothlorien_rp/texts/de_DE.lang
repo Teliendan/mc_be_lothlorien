@@ -364,3 +364,5 @@ lothlorien.message.deer.fed=§7Der weiße Hirsch frisst die Eichel, und seine Wu
 lothlorien.message.deer.outside=§7Der weiße Hirsch frisst die Eichel. Außerhalb von Lothlórien führt er niemanden.
 tile.lothlorien:chrysalis.name=Schmetterlingspuppe
 item.lothlorien:chrysalis=Schmetterlingspuppe
+lothlorien.message.welcome.title=§2Willkommen! Irgendwo in dieser Welt wächst Lothlórien, ein goldener Wald, in dem Elben leben.
+lothlorien.message.welcome.body=§7Suche zwischen seinen großen Bäumen nach einem Elbendorf (nicht jeder Lothlórien-Wald hat eines) und sprich mit dem Lehrmeister. Er lehrt dich alles über den Wald und sein Volk, wenn du ihnen mit Respekt begegnest.

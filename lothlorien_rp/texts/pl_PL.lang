@@ -364,3 +364,5 @@ lothlorien.message.deer.fed=§7Biały jeleń zjada żołądź i jego rany się g
 lothlorien.message.deer.outside=§7Biały jeleń zjada żołądź. Poza Lothlórien nikogo nie prowadzi.
 tile.lothlorien:chrysalis.name=Poczwarka
 item.lothlorien:chrysalis=Poczwarka
+lothlorien.message.welcome.title=§2Witaj. Gdzieś w tym świecie rośnie Lothlórien, złoty las, w którym żyją elfowie.
+lothlorien.message.welcome.body=§7Poszukaj elfiej wioski wśród jego wielkich drzew (nie każdy las Lothlórien ją ma) i porozmawiaj z Mistrzem wiedzy. Nauczy cię wszystkiego o lesie i jego mieszkańcach, jeśli będziesz traktować ich z szacunkiem.

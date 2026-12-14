@@ -364,3 +364,5 @@ lothlorien.message.deer.fed=§7El venado blanco se come la bellota y sus heridas
 lothlorien.message.deer.outside=§7El venado blanco se come la bellota. Fuera de Lothlórien no guía a nadie.
 tile.lothlorien:chrysalis.name=Crisálida
 item.lothlorien:chrysalis=Crisálida
+lothlorien.message.welcome.title=§2Saludos, caminante. En algún lugar de este mundo crece Lothlórien, un bosque dorado donde viven los elfos.
+lothlorien.message.welcome.body=§7Busca una aldea élfica entre sus grandes árboles (no todos los bosques de Lothlórien tienen una) y habla con el Maestro del saber. Te enseñará todo sobre el bosque y su gente si los tratas con respeto.

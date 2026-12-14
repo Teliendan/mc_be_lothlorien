@@ -19,6 +19,7 @@ import "./great_mallorn.js";
 import "./rail_mender.js";
 import "./memorial_seed.js";
 import "./loop_marker.js";
+import "./welcome.js";
 import { setVillageDebug, syncVillageDebug } from "./village_debug.js";
 import { inVillageArea } from "./village_area.js";
 import { startVillageMusic } from "./village_music.js";
