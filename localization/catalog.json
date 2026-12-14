@@ -71,9 +71,9 @@
           }
         },
         "pack.description": {
-          "source": "Lothlórien behavior pack: woodland biome, Mallorn trees, wildlife and elven crafts.",
+          "source": "Updates & wiki: teliendan.com · Lothlórien behavior pack: woodland biome, Mallorn trees, wildlife and elven crafts.",
           "context": {
-            "meaning": "Pack title or description for lothlorien_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "meaning": "Pack title or description for lothlorien_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "lothlorien_bp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
@@ -83,43 +83,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček chování Lothlórien: lesní biom, mallorny, zvířata a elfí řemesla.",
-              "based_on": "d5a8262a37d72e87424d53f8870983516f7a4239e83a58c2c2fbba039dc333de",
+              "text": "Aktualizace a wiki: teliendan.com · Balíček chování Lothlórien: lesní biom, mallorny, zvířata a elfí řemesla.",
+              "based_on": "c5ac389fb4f765b173ce537fbc492b524509daf79e2eac3d51674affd7716f4e",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Pack de comportamientos de Lothlórien: un bioma de bosque, mallorns, fauna y artesanía élfica.",
-              "based_on": "d5a8262a37d72e87424d53f8870983516f7a4239e83a58c2c2fbba039dc333de",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamientos de Lothlórien: un bioma de bosque, mallorns, fauna y artesanía élfica.",
+              "based_on": "c5ac389fb4f765b173ce537fbc492b524509daf79e2eac3d51674affd7716f4e",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de comportamiento de Lothlórien: un bioma de bosque, mallorns, fauna y artesanía élfica.",
-              "based_on": "d5a8262a37d72e87424d53f8870983516f7a4239e83a58c2c2fbba039dc333de",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamiento de Lothlórien: un bioma de bosque, mallorns, fauna y artesanía élfica.",
+              "based_on": "c5ac389fb4f765b173ce537fbc492b524509daf79e2eac3d51674affd7716f4e",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de comportamento de Lothlórien: um bioma de floresta, mallorns, vida selvagem e artesanato élfico.",
-              "based_on": "d5a8262a37d72e87424d53f8870983516f7a4239e83a58c2c2fbba039dc333de",
+              "text": "Atualizações e wiki: teliendan.com · Pack de comportamento de Lothlórien: um bioma de floresta, mallorns, vida selvagem e artesanato élfico.",
+              "based_on": "c5ac389fb4f765b173ce537fbc492b524509daf79e2eac3d51674affd7716f4e",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de comportamento de Lothlórien: bioma da floresta, mallorns, fauna e artesanato élfico.",
-              "based_on": "d5a8262a37d72e87424d53f8870983516f7a4239e83a58c2c2fbba039dc333de",
+              "text": "Atualizações e wiki: teliendan.com · Pacote de comportamento de Lothlórien: bioma da floresta, mallorns, fauna e artesanato élfico.",
+              "based_on": "c5ac389fb4f765b173ce537fbc492b524509daf79e2eac3d51674affd7716f4e",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Verhaltenspaket für Lothlórien: Waldbiom, Mallornbäume, Tiere und elbisches Handwerk.",
-              "based_on": "d5a8262a37d72e87424d53f8870983516f7a4239e83a58c2c2fbba039dc333de",
+              "text": "Updates und Wiki: teliendan.com · Verhaltenspaket für Lothlórien: Waldbiom, Mallornbäume, Tiere und elbisches Handwerk.",
+              "based_on": "c5ac389fb4f765b173ce537fbc492b524509daf79e2eac3d51674affd7716f4e",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de comportement de Lothlórien : biome forestier, mallorns, faune et artisanat elfique.",
-              "based_on": "d5a8262a37d72e87424d53f8870983516f7a4239e83a58c2c2fbba039dc333de",
+              "text": "Mises à jour et wiki : teliendan.com · Pack de comportement de Lothlórien : biome forestier, mallorns, faune et artisanat elfique.",
+              "based_on": "c5ac389fb4f765b173ce537fbc492b524509daf79e2eac3d51674affd7716f4e",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zachowań Lothlórien: leśny biom, mallorny, zwierzęta i elfickie rzemiosło.",
-              "based_on": "d5a8262a37d72e87424d53f8870983516f7a4239e83a58c2c2fbba039dc333de",
+              "text": "Aktualizacje i wiki: teliendan.com · Paczka zachowań Lothlórien: leśny biom, mallorny, zwierzęta i elfickie rzemiosło.",
+              "based_on": "c5ac389fb4f765b173ce537fbc492b524509daf79e2eac3d51674affd7716f4e",
               "status": "ai-draft"
             }
           }
@@ -9805,9 +9805,9 @@
           }
         },
         "pack.description": {
-          "source": "Lothlórien resource pack: woodland textures, models, sounds and text.",
+          "source": "Updates & wiki: teliendan.com · Lothlórien resource pack: woodland textures, models, sounds and text.",
           "context": {
-            "meaning": "Pack title or description for lothlorien_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "meaning": "Pack title or description for lothlorien_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "lothlorien_rp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
@@ -9817,43 +9817,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček zdrojů Lothlórien: lesní textury, modely, zvuky a texty.",
-              "based_on": "388a2e491292809f84726c13eaa60f414454a4a9bcdb105d2452af361f23f998",
+              "text": "Aktualizace a wiki: teliendan.com · Balíček zdrojů Lothlórien: lesní textury, modely, zvuky a texty.",
+              "based_on": "e03277a7b4253064245244981ed52a502b1647662c010f545c3ac93c0928a1bc",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Paquete de recursos de Lothlórien: texturas del bosque, modelos, sonidos y textos.",
-              "based_on": "388a2e491292809f84726c13eaa60f414454a4a9bcdb105d2452af361f23f998",
+              "text": "Actualizaciones y wiki: teliendan.com · Paquete de recursos de Lothlórien: texturas del bosque, modelos, sonidos y textos.",
+              "based_on": "e03277a7b4253064245244981ed52a502b1647662c010f545c3ac93c0928a1bc",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de recursos de Lothlórien: texturas del bosque, modelos, sonidos y textos.",
-              "based_on": "388a2e491292809f84726c13eaa60f414454a4a9bcdb105d2452af361f23f998",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de recursos de Lothlórien: texturas del bosque, modelos, sonidos y textos.",
+              "based_on": "e03277a7b4253064245244981ed52a502b1647662c010f545c3ac93c0928a1bc",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de recursos de Lothlórien: texturas, modelos, sons e textos do bosque.",
-              "based_on": "388a2e491292809f84726c13eaa60f414454a4a9bcdb105d2452af361f23f998",
+              "text": "Atualizações e wiki: teliendan.com · Pack de recursos de Lothlórien: texturas, modelos, sons e textos do bosque.",
+              "based_on": "e03277a7b4253064245244981ed52a502b1647662c010f545c3ac93c0928a1bc",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de recursos de Lothlórien: texturas da floresta, modelos, sons e textos.",
-              "based_on": "388a2e491292809f84726c13eaa60f414454a4a9bcdb105d2452af361f23f998",
+              "text": "Atualizações e wiki: teliendan.com · Pacote de recursos de Lothlórien: texturas da floresta, modelos, sons e textos.",
+              "based_on": "e03277a7b4253064245244981ed52a502b1647662c010f545c3ac93c0928a1bc",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ressourcenpaket für Lothlórien: Waldtexturen, Modelle, Klänge und Texte.",
-              "based_on": "388a2e491292809f84726c13eaa60f414454a4a9bcdb105d2452af361f23f998",
+              "text": "Updates und Wiki: teliendan.com · Ressourcenpaket für Lothlórien: Waldtexturen, Modelle, Klänge und Texte.",
+              "based_on": "e03277a7b4253064245244981ed52a502b1647662c010f545c3ac93c0928a1bc",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de ressources de Lothlórien : textures forestières, modèles, sons et textes.",
-              "based_on": "388a2e491292809f84726c13eaa60f414454a4a9bcdb105d2452af361f23f998",
+              "text": "Mises à jour et wiki : teliendan.com · Pack de ressources de Lothlórien : textures forestières, modèles, sons et textes.",
+              "based_on": "e03277a7b4253064245244981ed52a502b1647662c010f545c3ac93c0928a1bc",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zasobów Lothlórien: leśne tekstury, modele, dźwięki i teksty.",
-              "based_on": "388a2e491292809f84726c13eaa60f414454a4a9bcdb105d2452af361f23f998",
+              "text": "Aktualizacje i wiki: teliendan.com · Paczka zasobów Lothlórien: leśne tekstury, modele, dźwięki i teksty.",
+              "based_on": "e03277a7b4253064245244981ed52a502b1647662c010f545c3ac93c0928a1bc",
               "status": "ai-draft"
             }
           }
@@ -20711,9 +20711,9 @@
           "translations": {}
         },
         "pack.description": {
-          "source": "Lothlórien skin pack: elven player skins from the Golden Wood.",
+          "source": "Updates & wiki: teliendan.com · Lothlórien skin pack: elven player skins from the Golden Wood.",
           "context": {
-            "meaning": "Description of lothlorien_skins, the mod's player skin pack: player skins showing elves of Lothlórien. English only: build writes it into the manifest as a literal, prefixed with the version.",
+            "meaning": "Description of lothlorien_skins, the mod's player skin pack: player skins showing elves of Lothlórien. English only: build writes it into the manifest as a literal, prefixed with the version. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "lothlorien_skins: pack details",
             "trigger": "Shown when the player views this pack.",
             "tone": "Concise Minecraft UI",
