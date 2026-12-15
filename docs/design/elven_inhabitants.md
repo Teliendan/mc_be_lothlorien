@@ -157,7 +157,7 @@ Exceptions agreed: the elven lanterns and the final items. Currency: **emeralds*
 | Elf | Buys (player earns emeralds) | Sells, by rank | Final (Elf-friend + Friend) |
 |---|---|---|---|
 | Gardener | bone meal, seeds, vanilla flowers | 0: acorns, Elanor, Niphredil, Athelas, golden fern; 1: blossoms, Western Corn seed; 2: **nectar blooms** (worldgen-only otherwise) | **Elven cloak** |
-| Woodwright | other woods, string, feathers, iron | 0: **Mallorn logs** 1 emerald = 6 (Friend 8; a stack about 10 emeralds); 2: **Galadhrim arrows** about 1 emerald = 8; 1: **Elven rope** 6 emeralds (Friend 5; expensive on purpose: crafting needs a bottle of dew) | **Bow of the Galadhrim** |
+| Woodwright | other woods, string, feathers, iron | 0: **Mallorn logs** 1 emerald = 4 (Uneasy 3); 2: **Galadhrim arrows** about 1 emerald = 8; 1: **Elven rope** 6 emeralds (Friend 5; expensive on purpose: crafting needs a bottle of dew) | **Bow of the Galadhrim** |
 | Healer | Athelas, Elanor, Niphredil, nectar, glistering melon | potions: Healing, Regeneration, Slow Falling (flets); 3: Miruvor | **Silver belt** |
 | Lamplighter | glass, amethyst, glowstone | 0: **both elven lanterns** (silver, heartwood); 1: morning dew; 2: **deer antlers** (no killing deer for the chandelier); no loose fireflies | **Phial of Galadriel** |
 
@@ -172,12 +172,15 @@ Prices are **Uneasy / Guest / Friend**, `a->b` = a emeralds for b items (a bare 
 | Elf | Sells (rank: item U / G / F) | Buys (U / G / F items -> 1 emerald) |
 |---|---|---|
 | Gardener | 0: acorn 1->1 / 1->2 / 2->5; Elanor, Niphredil 1->2 / 1->3 / 1->4; golden fern 1->3 / 1->4 / 1->5; Athelas 3->1 / 2->1 / 3->2. 1: blossom 1->4 / 1->5; Western Corn seeds 1->3 / 1->4. 2: nectar bloom 4 / 3 | bone meal, wheat seeds 48 / 32 / 24; lily of the valley, cornflower, oxeye daisy 12 / 8 / 6 |
-| Woodwright | 0: Mallorn log 1->4 / 1->6 / 1->8. 1: Elven rope 6 / 5. (M5, 2: Galadhrim arrows 1->8 / 1->10) | oak, spruce, dark oak logs, string, feathers 24 / 16 / 12; iron ingot 6 / 4 / 3 |
+| Woodwright | 0: Mallorn log 1->3 / 1->4 / 1->4. 1: Elven rope 6 / 5. (M5, 2: Galadhrim arrows 1->8 / 1->10) | oak, spruce, dark oak logs, string, feathers 24 / 16 / 12; iron ingot 6 / 5 / 4 |
 | Healer | 0: Potion of Healing 5 / 3 / 2. 1: Regeneration 5 / 4. 2: Slow Falling 4 / 3. 3: Miruvor 10 / 8 | Athelas 4 / 3 / 2; Elanor, Niphredil 12 / 8 / 6; nectar 2 / 1 / (2 -> 3 emeralds); glistering melon slice 4 / 3 / 2 |
 | Lamplighter | 0: elven lantern, heartwood lantern 4 / 3 / 2. 1: morning dew 2 / 3->2. 2: deer antler 6 / 5. **No loose bottles of fireflies** | glass 24 / 16 / 12; amethyst shard 12 / 8 / 6; glowstone dust 16 / 12 / 8 |
 
 Owner decisions 2026-10-11:
 - **Stock grows with every rank** (rope moved to 1; lamplighter spread over 0-2).
+- **Prices against vanilla villagers** (owner 2026-12-15): 4 Mallorn logs make 32 sticks, for which a vanilla fletcher pays 1 emerald, so
+  a log never sells cheaper than 1 emerald for 4 (was 6 for Guest, 8 for Friend: a profit loop). Iron is never bought better than a vanilla
+  smith does (4 for 1 emerald), because our uses are unlimited and theirs are not. `tests/trade.mjs` checks both.
 - **Unlimited uses** (`max_uses` very high): balance by price only; script cannot see trades and restock of a custom trader is unreliable.
 - **No elf asks for what it sells itself.** Buying from one elf to hand over to another is allowed (it costs emeralds and a walk). This is why the
   lamplighter sells no loose bottles of fireflies (his request asks for 3). The gardener's acorns are fine: his request is planting 5 saplings.

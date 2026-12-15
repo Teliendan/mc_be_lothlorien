@@ -56,7 +56,7 @@ All values are in `scripts/healer_rules.js`; `tests/healer.mjs` runs the product
 | Elves, wardens, the healer himself | Regeneration II, 8-block sphere |
 | Players | Harmony Friend (+10) only, Regeneration I, 6-block sphere; Renown irrelevant |
 | Patient | living, current health below effective maximum |
-| Sight | head-to-head block ray; solid blocks stop it, liquids and passable plants do not |
+| Sight | head-to-head block ray; solid blocks stop it, liquids and passable plants do not. The hit is judged by its exact distance (`sightBlocked`; since 2026-12-15, offline-tested): the engine's ray limit counts block steps, so the earlier ray missed a wall close to a diagonal patient |
 | Grant | 60 ticks, renewed on the next check; equal or stronger effects are left alone, weaker ones upgraded |
 | Blessing | 0.8 s arm raise with green happy-villager sparkles on the patients and the healer |
 

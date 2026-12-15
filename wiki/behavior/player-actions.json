@@ -1879,7 +1879,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/trade_rules.js",
-        "sha256": "d255f554181bf125073628c96e4d5f2a0e15cd10677073c14f32c74f2478906b"
+        "sha256": "128fbb4fae3bc4ec7638a35cd320513dd290fe7151682350c6c51d2316536904"
       }
     ]
   },
@@ -1970,7 +1970,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/gift_rules.js",
-        "sha256": "7ccc7c524cb28ab320e5a04b9428500091cd68abd1f69b0f97b1293f935b1e84"
+        "sha256": "62b1550beb2b7d07d6ccfaf8f981f5d759952c9c8c1a30c75fa32d4432e5e280"
       },
       {
         "path": "lothlorien_bp/scripts/grass_overlay.js",
@@ -1990,11 +1990,11 @@
       },
       {
         "path": "lothlorien_bp/scripts/healer.js",
-        "sha256": "abae1a2bfc5e2de07a3b1a5bbc1f03f03a8f9cc10552d4490ca0c63755be6b3d"
+        "sha256": "b3aa74badbbd88c66f356f558b088b4e862e428dd9a0303e0e21803ec8f472bc"
       },
       {
         "path": "lothlorien_bp/scripts/healer_rules.js",
-        "sha256": "5a069c2ba3471311b42c96c9c0ce7c5ab18351be4b25fe10ed4580de445c95a7"
+        "sha256": "bbfe22a943f7ab6c18379d0e62b304a94c5b6ae28c43f92c6b0ae9a689af921c"
       },
       {
         "path": "lothlorien_bp/scripts/home_furnish.js",
@@ -2038,7 +2038,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/phial.js",
-        "sha256": "9846bcabe4219429873b3ce731f093dfcb3367c8e38ad227cda640b7eaf5ef67"
+        "sha256": "06297e3408fe5f6145aa59cd2c098edc6b63dfc02c38645a784452023263aca4"
       },
       {
         "path": "lothlorien_bp/scripts/planter_panels.js",
@@ -2459,7 +2459,7 @@
       },
       {
         "path": "lothlorien_bp/structures/lothlorien/village/central_mallorn_01.mcstructure",
-        "sha256": "e2395f20ba416bfde07be7a1304d499c36846a5cdafa9852425798a04d91505a"
+        "sha256": "e41aed87b4095079b67254c8dc13e24429667b9e9c6a3f1a5dadbc794eb94706"
       },
       {
         "path": "lothlorien_bp/structures/lothlorien/village/combo_node_a_north_bridge_7.mcstructure",

@@ -6,7 +6,7 @@ import { ELF_ID, PROFESSIONS, spawnEventOf } from "./elf_rules.js";
 import { speak } from "./voice.js";
 import {
   HEALER_VARIANT, PATIENT_TYPES, CHECK_TICKS, EFFECT, EFFECT_TICKS, ELF_CARE, FRIEND_CARE,
-  BLESSING, injured, inRange, needsRegeneration,
+  BLESSING, injured, inRange, needsRegeneration, sightBlocked,
 } from "./healer_rules.js";
 
 const loaded = new Map();
@@ -43,12 +43,7 @@ function discover(entity) {
 
 function visible(healer, patient) {
   if (healer.id === patient.id) return true;
-  const from = healer.getHeadLocation(), to = patient.getHeadLocation();
-  const length = Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z);
-  if (!length) return true;
-  return !healer.dimension.getBlockFromRay(from, {
-    x: (to.x - from.x) / length, y: (to.y - from.y) / length, z: (to.z - from.z) / length,
-  }, { maxDistance: length, includeLiquidBlocks: false, includePassableBlocks: false });
+  return !sightBlocked(healer.dimension, healer.getHeadLocation(), patient.getHeadLocation());
 }
 
 function particles(entity) {

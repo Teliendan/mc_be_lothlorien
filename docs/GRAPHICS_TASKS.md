@@ -165,7 +165,7 @@ and remove runtime diagnostics`.
   (antler 0-3, burr 4-7; each four columns = shades down, south/west, north/east, up; rows are a length ramp from ivory tips to
   red-brown at the skull), columns 8-15 painted skull faces at 1 texel = 1 unit. Floor and ceiling models are the wall cubes turned
   over (mirrored and `uv_rotation`-ed UVs, format 1.21.0), checked by Blockbench renders. Keep identifiers and orientation (wall
-  back at +z, front at -z). Skull remodelled 2026-09-30; to check in game on wall, floor and ceiling.
+  back at +z, front at -z). Skull remodelled 2026-09-30; accepted in game (owner, 1.26.70, 2026-12-15).
 - **Swan and ground squirrel** (`make_swan_squirrel.py`): owner brief no gold or silver on the animals; seen in game, no art
   complaint (accepted 2026-10-02).
 - **Spawn eggs** (`make_spawn_eggs.py`, `--sheet` for a review sheet): drawn icons for the ten spawnable mobs in
@@ -192,9 +192,9 @@ and remove runtime diagnostics`.
   `make_galadhrim_archery.py`, `make_phial.py`. Engine fit and animation checks remain open: `GIFTS.md`.
 - Village, elf and warden art: `make_elves.py`, `make_elven_warden.py`, `design/village_style.md`, `mobs/elves.md`.
 
-## Chrysalis (2026-11-28, Bedrock 1.26.65): to check in game
+## Chrysalis (2026-11-28; accepted in game by the owner 2026-12-15, Bedrock 1.26.70)
 
-`tools/make_chrysalis.py` writes the three models (`chrysalis_floor|wall|ceiling.geo.json`: a silver-brown twig and a 7-unit-tall, at most 3-wide teardrop pod of stalk, neck, gold band, 3x2x3 body, lower part and tip; slimmed from a 4-wide pod 2026-11-28, owner-approved variant B, the first version is in git history at 231842a), the four stage textures `blocks/chrysalis_0..3.png` and the icon `items/chrysalis.png`. One 16x16 layout for all stages: twig strips in the left columns, the chrysalis faces painted 1 texel = 1 unit (cols 4-15, rows 0-8; wing veins on the body only); selection boxes sized to the pod and twig. Palette: fresh green, gold-green, bronze, dark ready stage with faint wing veins and no hint of the wing colour; a gold band and dots dim with age. Verdict: to check (render sheets only, not seen in game); the wall model's rotation reuses the antler mapping and is unverified for this model.
+`tools/make_chrysalis.py` writes the three models (`chrysalis_floor|wall|ceiling.geo.json`: a silver-brown twig and a 7-unit-tall, at most 3-wide teardrop pod of stalk, neck, gold band, 3x2x3 body, lower part and tip; slimmed from a 4-wide pod 2026-11-28, owner-approved variant B, the first version is in git history at 231842a), the four stage textures `blocks/chrysalis_0..3.png` and the icon `items/chrysalis.png`. One 16x16 layout for all stages: twig strips in the left columns, the chrysalis faces painted 1 texel = 1 unit (cols 4-15, rows 0-8; wing veins on the body only); selection boxes sized to the pod and twig. Palette: fresh green, gold-green, bronze, dark ready stage with faint wing veins and no hint of the wing colour; a gold band and dots dim with age. The wall model's rotation reuses the antler mapping for this model.
 
 ## Cutout flicker (Mallorn leaves): solved
 

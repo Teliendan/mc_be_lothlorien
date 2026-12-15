@@ -78,6 +78,16 @@ test("prices improve monotonically with Harmony and no cross-band arbitrage is p
   assert.deepEqual([...overlaps].sort(), ["lothlorien:athelas", "lothlorien:elanor", "lothlorien:niphredil"]);
 });
 
+test("no profit loop through vanilla villagers: Mallorn sticks at a fletcher, iron against a smith", () => {
+  // Uneasy pays more than Guest for everything on the starting shelves (owner, 2026-12-15)
+  for (const sell of Object.values(T.SELLS).flat()) if (sell.rank === 0) assert.ok(T.perItemCost(sell, "uneasy") > T.perItemCost(sell, "guest"), sell.id);
+  const log = T.SELLS.woodwright.find((s) => s.id === "lothlorien:mallorn_log"), iron = T.BUYS.woodwright.find((b) => b.id === "minecraft:iron_ingot");
+  for (const band of ["uneasy", "guest", "friend"]) {
+    assert.ok(log.price[band][1] * 8 / 32 <= log.price[band][0], `${band}: 1 log = 8 sticks, a fletcher pays 1 emerald for 32`);
+    assert.ok(T.perItemValue(iron, band) <= 1 / 4, `${band}: a vanilla smith pays 1 emerald for 4 iron, with limited uses`);
+  }
+});
+
 test("requests never ask for the same shop's stock; trade ids exist", () => {
   for (const request of REQUESTS) for (const item of request.items ?? []) for (const id of item.ids) {
     assert.ok(!T.SELLS[request.profession].some((sell) => sell.id === id), `${request.id} asks for its own ${id}`);

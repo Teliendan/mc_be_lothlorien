@@ -48,7 +48,7 @@ export const SELLS = {
     { id: "lothlorien:miruvor", rank: 3, price: { guest: [10, 1], friend: [8, 1] } },
   ],
   woodwright: [
-    { id: "lothlorien:mallorn_log", rank: 0, price: { uneasy: [1, 4], guest: [1, 6], friend: [1, 8] } },
+    { id: "lothlorien:mallorn_log", rank: 0, price: { uneasy: [1, 3], guest: [1, 4], friend: [1, 4] } }, // 4 logs = 32 sticks = 1 emerald at a vanilla fletcher: no profit loop
     { id: "lothlorien:elven_rope", rank: 1, price: { guest: [6, 1], friend: [5, 1] } },
     { id: ARROW_ID, rank: ARROW.rank, price: { guest: ARROW.guestPrice, friend: ARROW.friendPrice } },
   ],
@@ -82,7 +82,7 @@ export const BUYS = {
     { id: "minecraft:dark_oak_log", price: buyPrices(24, 16, 12) },
     { id: "minecraft:string", price: buyPrices(24, 16, 12) },
     { id: "minecraft:feather", price: buyPrices(24, 16, 12) },
-    { id: "minecraft:iron_ingot", price: buyPrices(6, 4, 3) },
+    { id: "minecraft:iron_ingot", price: buyPrices(6, 5, 4) }, // never better than a vanilla smith (4): our uses are unlimited
   ],
   lamplighter: [
     { id: "minecraft:glass", price: buyPrices(24, 16, 12) },

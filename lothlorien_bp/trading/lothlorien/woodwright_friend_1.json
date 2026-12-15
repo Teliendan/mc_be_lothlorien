@@ -17,7 +17,7 @@
               "gives": [
                 {
                   "item": "lothlorien:mallorn_log",
-                  "quantity": 8,
+                  "quantity": 4,
                   "price_multiplier": 0
                 }
               ],
@@ -178,7 +178,7 @@
               "wants": [
                 {
                   "item": "minecraft:iron_ingot",
-                  "quantity": 3,
+                  "quantity": 4,
                   "price_multiplier": 0
                 }
               ],

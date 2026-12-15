@@ -10,6 +10,18 @@ const { resetEntityEvents } = await import("../lothlorien_bp/scripts/entity_even
 const R = await import("../lothlorien_bp/scripts/healer_rules.js");
 let run = 0, calls, queries, rays, bands, sounds;
 
+// Like the engine, the ray spends one unit of floor(maxDistance) per block step, not per unit of length.
+function stepRay(solid, from, dir, maxDistance) {
+  const cell = { x: Math.floor(from.x), y: Math.floor(from.y), z: Math.floor(from.z) };
+  const far = { x: ["West", "East"], y: ["Down", "Up"], z: ["North", "South"] };
+  for (let step = 0; step < Math.floor(maxDistance); step++) {
+    const next = (a) => dir[a] ? (cell[a] + (dir[a] > 0 ? 1 : 0) - from[a]) / dir[a] : Infinity;
+    const axis = ["x", "y", "z"].reduce((best, a) => next(a) < next(best) ? a : best);
+    cell[axis] += Math.sign(dir[axis]);
+    if (solid(cell)) return { block: { ...cell }, face: far[axis][dir[axis] > 0 ? 0 : 1] };
+  }
+  return undefined;
+}
 function dimension(id = "overworld") {
   const d = mock.dimension(id);
   if (d.healerMock) return d;
@@ -21,7 +33,8 @@ function dimension(id = "overworld") {
   d.getBlockFromRay = (from, direction, options) => {
     rays.push({ from, direction, options });
     if (d.unreadable) throw Error("unloaded sight line");
-    return d.wall ? { block: {} } : undefined;
+    if (d.wall) return { block: { x: 1, y: Math.floor(from.y), z: 0 }, face: direction.x > 0 ? "West" : "East" };
+    return d.solid ? stepRay(d.solid, from, direction, options.maxDistance) : undefined;
   };
   return d;
 }
@@ -123,6 +136,18 @@ await scenario("walls and unreadable chunks block sight, while self-care needs n
   assert.equal(p.applications.length, 0); assert.equal(elf.applications.length, 0);
   dimension().unreadable = false; await mock.advance(R.CHECK_TICKS);
   assert.equal(p.applications.length, 1); assert.equal(elf.applications.length, 1);
+});
+
+await scenario("a wall close to a diagonal patient blocks sight; a wall behind the patient does not", async () => {
+  healer(0.5); const p = player(4.6); p.location.z = 4.1;
+  dimension().solid = (c) => c.x === 4 && c.z <= 3 || c.z === 3 && c.x >= 4; // one step before the patient's cell (4, 4)
+  await start(); await mock.advance(R.CHECK_TICKS);
+  assert.equal(p.applications.length, 0, "the wall is the last thing before the patient");
+  const { from, direction } = rays.at(-1), length = Math.hypot(4.1, 4.1);
+  assert.equal(stepRay(dimension().solid, from, direction, length), undefined, "a ray limited to the straight distance misses it");
+  dimension().solid = (c) => c.x >= 5 || c.z >= 5;
+  await mock.advance(R.CHECK_TICKS);
+  assert.equal(p.applications.length, 1, "the longer step budget does not count a wall behind the patient");
 });
 
 await scenario("effects finish before renewal; stronger/longer/infinite potions survive", async () => {

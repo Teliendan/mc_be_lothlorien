@@ -41,8 +41,7 @@ equipping needs a game check. Component evidence: skill `bedrock-items`, `refere
 ## Phial helper block
 
 `gift_rules.js` owns the item and helper ids, light level, candidate offsets, five-tick cadence, the 8-block radius, 0.8
-horizontal impulse, the 24-spider query cap, the named tick (`phial`, every 10 ticks) and the 64 entries per pass of the
-one-time drain of the old ownership list; `make_phial.py` syncs the helper's emission from it and gives the helper block the
+horizontal impulse, the 24-spider query cap and the named tick (`phial`, every 10 ticks); `make_phial.py` syncs the helper's emission from it and gives the helper block the
 component `lothlorien:phial_light`.
 
 - Named block tick (1.26.70, API 2.12.0; replaces the world-property ledger of 2026-10): every light carries a tick `phial`
@@ -52,11 +51,12 @@ component `lothlorien:phial_light`.
   block's ticks, so a block a player built over a light is never touched (the removal re-checks the type too). Movement,
   unequip, death, departure, Spectator and dimension changes remove the lights this session lit on the next pass (no wait for the
   tick). Several holders share a desired-cell set. A light that cannot get its tick is taken back out at once; a light without
-  one (placed by the old version) gets one on the next pass while wanted. Persistence of the tick across a save and reload is
-  documented, not yet seen in game (`docs/TODO.md`, "Phial light named tick").
-- Old worlds: the former ownership list (`lothlorien:phial_lights_v1`) is drained once: each loaded entry that still is a light
-  gets a tick due at once, handled entries are dropped, unloaded ones wait, and the property is deleted when empty (`startPhial`,
-  TODO: remove the drain one release after 1.26.70).
+  one gets one on the next pass while wanted. A light holds exactly one tick: `renew`
+  removes before it schedules. Without that the ticks piled up while the holder stood still, until the engine refused a fifth (Content Log
+  errors, owner, 1.26.70, 2026-12-15). Fixed and verified in game the same day (owner): no errors, and no light left behind after walking,
+  standing still, rejoining and teleporting away with the Phial.
+- The one-time drain of the pre-1.26.70 ownership list (`lothlorien:phial_lights_v1`) was removed 2026-12-15 (owner). A world that
+  skips from 0.9.2 or older straight to a later build can keep a light that the old version left behind.
 - The helper has no collision, selection or drops, can be built over, accepts no fence/wall/pane connections, never obstructs
   chests, ignores precipitation, is non-flammable and non-conducting, pops under pistons, and
   breaks without an item when water arrives. It is hidden from Creative menus (verifier exception in `VERIFIER_WARNINGS.md`).

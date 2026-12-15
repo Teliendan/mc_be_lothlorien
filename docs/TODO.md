@@ -29,7 +29,7 @@ Target: tester build on the weekend of 2026-10-24/25.
   elves and Elven Wardens use the player sounds; the deer, fawn, swan, songbird, unicorn and squirrel
   borrow vanilla sounds (`lothlorien_rp/sounds.json`).
 - [x] **Tester package.** Pre-release v0.8.0 published 2026-10-29 on GitHub Releases (Defender scans clean).
-- [ ] **Smoke test:** install the released `.mcaddon` on a clean device, create a new world and check that it loads.
+- [x] **Smoke test:** installing the released `.mcaddon` works (owner, 2026-12-15).
 - [x] **Tester brief.** Done 2026-10-29 (`TESTER_BRIEF.md`). Covers install steps, "new world, or back up before adding to an existing
   world", known issues (section 4), what to test (section 2), and how to report.
 
@@ -118,12 +118,17 @@ Completed source fixes and accepted checks, and where each open retest below is 
   the two-player Friend + Hated check goes to testers.
 - [x] **L8 / L9:** closed as untestable (owner, 2026-11-22); no failure is inferred.
 
-## Phial light named tick (2026-12-10, game 1.26.70)
+## Before 1.0.0 (owner, 2026-12-15, game 1.26.70)
 
-- [ ] Owner check: walk with the Phial, then quit with it equipped and rejoin without it: no light stays (proves the named tick
-  survives a save). If one stays, add an `onRandomTick` cleanup to `lothlorien:phial_light` (one line) and record the result.
-- [ ] Remove the drain of `lothlorien:phial_lights_v1` from `phial.js` (and `PHIAL_OWNERSHIP_PROPERTY`, `PHIAL_CLEANUP_PER_PASS`) one
-  release after 1.26.70.
+Done: the released file installs and loads; the Phial leaves no light after quitting and rejoining; the softer
+light, the cloak, the chrysalis and the antlers are accepted in game; the old Phial light list is gone from `phial.js`.
+
+- [x] Phial: no Content Log errors and no light left behind after the tick pile-up fix (owner, 2026-12-15).
+- Tablet freezes: closed. They also happen with a nearly empty script add-on (the "Hello world" probe); the mod is optimized as far as
+  it goes and is playable (`SCRIPT_PERFORMANCE.md`).
+- Not testable for the owner: two-player cases (Friend and Hated at one animal, two players on one firefly).
+- Translations: Czech partly checked by the owner; the other languages have no native review.
+- [ ] At the release: take "Test version" out of `README.md` and `release/intro.md`; remove this file and `TESTER_BRIEF.md`.
 
 ## Bedrock 26.60 impact (2026-10-27, documented only)
 

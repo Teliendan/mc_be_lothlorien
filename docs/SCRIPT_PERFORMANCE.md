@@ -1,5 +1,8 @@
 # Script performance
 
+**Tablet freezes closed (owner, 2026-12-15, game 1.26.70):** the tablet freezes also with a nearly empty script add-on (the "Hello world"
+probe), so they are not Lothlorien's; the mod is playable there. The diagnosis notes below stay as background; their open retests are dropped.
+
 ## Engine-load audit, 2026-11-10 (static analysis of commit `46ba960`; nothing changed, nothing measured in game)
 
 Tester: 0.8.3 DIAG loads and reports no freeze, but freezes continue (short and longer, every few minutes, also

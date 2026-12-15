@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
 register(new URL("../../../.claude/skills/bedrock-scripting/scripts/mock_loader.mjs", import.meta.url));
-const { __mock: mock, world } = await import("@minecraft/server");
+const { __mock: mock } = await import("@minecraft/server");
 const R = await import("../lothlorien_bp/scripts/gift_rules.js");
 let run = 0, queries, impulses, components;
 const at = (x, y = 71, z = 0) => ({ x, y, z });
@@ -130,37 +130,22 @@ await scenario("a light that cannot get its tick is taken back out at once", asy
     assert.equal(typeAt(0), "minecraft:air"); assert.deepEqual(lights(), []);
 });
 
-await scenario("a light from the old version (no tick) gets one while wanted", async () => {
+await scenario("a light that lost its tick gets one while wanted", async () => {
     player(); dim().getBlock(at(0)).setType(R.PHIAL_LIGHT_BLOCK);
     await start(); await advance(1);
     assert.ok(dim().getBlock(at(0)).hasScheduledNamedTick(R.PHIAL_TICK_NAME));
     assert.equal(lights().length, 1);
 });
 
-await scenario("legacy ownership list: lights get a tick and go out, foreign blocks stay, unloaded entries wait, then the property is gone", async () => {
-    const rows = [["minecraft:overworld", 0, 71, 0], ["minecraft:overworld", 32, 71, 0], ["minecraft:overworld", 48, 71, 0], ["minecraft:overworld", 64, 71, 0]];
-    world.setDynamicProperty(R.PHIAL_OWNERSHIP_PROPERTY, JSON.stringify(rows)); mock.propWrites.length = 0;
-    dim().getBlock(at(0)).setType(R.PHIAL_LIGHT_BLOCK);
-    dim().getBlock(at(32)).setType(R.PHIAL_LIGHT_BLOCK);
-    dim().getBlock(at(48)).setType("minecraft:stone");
-    dim().getBlock(at(64)).setType("minecraft:light_block");
-    mock.strictLoading = true; dim().alwaysLoaded.add("0,0");
-    await start(); await advance(R.PHIAL_POLL_TICKS);
-    assert.equal(typeAt(0), "minecraft:air", "a loaded legacy light goes out");
-    assert.equal(typeAt(32), R.PHIAL_LIGHT_BLOCK, "an unloaded one waits");
-    assert.equal(JSON.parse(world.getDynamicProperty(R.PHIAL_OWNERSHIP_PROPERTY)).length, 3);
-    for (const chunk of [2, 3, 4]) dim().alwaysLoaded.add(`${chunk},0`);
-    await advance(R.PHIAL_POLL_TICKS * 2);
-    assert.equal(typeAt(32), "minecraft:air"); assert.equal(typeAt(48), "minecraft:stone"); assert.equal(typeAt(64), "minecraft:light_block");
-    assert.equal(world.getDynamicProperty(R.PHIAL_OWNERSHIP_PROPERTY), undefined, "the drained list is deleted");
-});
-
-await scenario("a corrupt legacy list is dropped without removing anything", async () => {
-    world.setDynamicProperty(R.PHIAL_OWNERSHIP_PROPERTY, "{not json");
-    dim().getBlock(at(0)).setType(R.PHIAL_LIGHT_BLOCK); dim().getBlock(at(0)).scheduleNamedTick(R.PHIAL_TICK_NAME, 50);
-    await start(); await advance(R.PHIAL_POLL_TICKS);
-    assert.equal(world.getDynamicProperty(R.PHIAL_OWNERSHIP_PROPERTY), undefined);
-    assert.equal(typeAt(0), R.PHIAL_LIGHT_BLOCK, "its own tick decides later");
+await scenario("standing still keeps exactly one tick on the light, also when the save already holds several", async () => {
+    const p = player(); await start(); await advance(1);
+    p.location.x = 3; await advance(R.PHIAL_POLL_TICKS); // lit by a polling pass: its tick comes due together with a later pass
+    const light = () => dim().getBlock(at(3));
+    for (let i = 0; i < R.PHIAL_TICK_DELAY * 12; i++) { await advance(1); assert.equal(light().getScheduledNamedTickCount(), 1, `tick ${i}`); }
+    for (let i = 1; i <= 3; i++) light().scheduleNamedTick(R.PHIAL_TICK_NAME, i); // left by a version that let them pile up
+    await advance(R.PHIAL_TICK_DELAY * 2);
+    assert.equal(light().getScheduledNamedTickCount(), 1, "extra ticks merge into one");
+    assert.equal(typeAt(3), R.PHIAL_LIGHT_BLOCK);
 });
 
 await scenario("walking writes nothing persistent and reads a bounded number of blocks per pass", async () => {

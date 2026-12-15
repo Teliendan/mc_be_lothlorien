@@ -1,8 +1,7 @@
 import { world, system } from "@minecraft/server";
 import {
     PHIAL_ID, PHIAL_LIGHT_BLOCK, PHIAL_POLL_TICKS, PHIAL_SPIDER_RADIUS,
-    PHIAL_SPIDER_FORCE, PHIAL_MAX_SPIDERS, PHIAL_CLEANUP_PER_PASS,
-    PHIAL_OWNERSHIP_PROPERTY, PHIAL_SPIDER_TYPES, PHIAL_LIGHT_OFFSETS,
+    PHIAL_SPIDER_FORCE, PHIAL_MAX_SPIDERS, PHIAL_SPIDER_TYPES, PHIAL_LIGHT_OFFSETS,
     PHIAL_TICK_NAME, PHIAL_TICK_DELAY,
 } from "./gift_rules.js";
 
@@ -17,24 +16,32 @@ let started = false;
 let desired = new Set(); // cells that a holder wants lit, refreshed by every pass
 let ready = false;       // set by the first pass after load: before it, no light is judged (nobody has been looked at yet)
 
+// A light has exactly one pending tick: drop what is there, then schedule. A due tick leaves the queue before update() runs
+// and reaches onNamedTick after it, so in between arm() sees none and adds one; without the removal both would go on, one more
+// each round, until the engine refuses a fifth ("A block cannot have more than four scheduled events", owner's log, 2026-12-15).
+function renew(block) {
+    block.removeScheduledNamedTicks(PHIAL_TICK_NAME);
+    block.scheduleNamedTick(PHIAL_TICK_NAME, PHIAL_TICK_DELAY);
+}
+
 // The light's own tick: keep it while a holder wants the cell, else remove it. The block is read live; a light that was
 // replaced by another block never gets here (the change wiped its ticks), and the type is checked again anyway.
 function onNamedTick(event) {
     if (!event.isMine() || event.name !== PHIAL_TICK_NAME) return;
     const block = event.block;
     if (block.typeId !== PHIAL_LIGHT_BLOCK) return;
-    if (!ready || desired.has(cellKey(block))) { block.scheduleNamedTick(PHIAL_TICK_NAME, PHIAL_TICK_DELAY); return; }
+    if (!ready || desired.has(cellKey(block))) { renew(block); return; }
     block.setType("minecraft:air");
 }
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
     blockComponentRegistry.registerCustomComponent("lothlorien:phial_light", { onNamedTick });
 });
 
-// A light without its tick (placed by the pre-1.26.70 version, or the tick was lost) gets one; a failed schedule takes the
+// A light without its tick (the tick was lost) gets one; a failed schedule takes the
 // light back out at once, so no light can exist that nothing will ever remove.
 function arm(block) {
     try {
-        if (!block.hasScheduledNamedTick(PHIAL_TICK_NAME)) block.scheduleNamedTick(PHIAL_TICK_NAME, PHIAL_TICK_DELAY);
+        if (!block.hasScheduledNamedTick(PHIAL_TICK_NAME)) renew(block);
         return true;
     } catch {
         block.setType("minecraft:air");
@@ -53,40 +60,10 @@ export function startPhial() {
     if (started) return;
     started = true;
     desired = new Set(); ready = false;
-    // Worlds saved before 1.26.70 list their lights in a world property. Each light found there that still is one gets a
-    // tick (due at once: it goes out unless a holder wants it); entries in unloaded chunks wait for a later pass.
-    // TODO: remove this drain (and PHIAL_OWNERSHIP_PROPERTY) one release after 1.26.70 (docs/TODO.md).
-    let legacy = [];
-    try {
-        const raw = world.getDynamicProperty(PHIAL_OWNERSHIP_PROPERTY);
-        const entries = typeof raw === "string" ? JSON.parse(raw) : [];
-        if (Array.isArray(entries)) for (const row of entries) {
-            if (!Array.isArray(row) || row.length !== 4) continue;
-            const [d, x, y, z] = row;
-            if (typeof d !== "string" || d.length > 64 || ![x, y, z].every(Number.isSafeInteger)) continue;
-            legacy.push({ d, x, y, z });
-        }
-    } catch { /* A corrupt old list is dropped below; the lights it named, if any, are never guessed. */ }
     const blockAt = (loc) => {
         try { return world.getDimension(loc.d).getBlock({ x: loc.x, y: loc.y, z: loc.z }); }
         catch { return undefined; } // Unloaded/out of bounds.
     };
-    let legacyCursor = 0;
-    function drainLegacy() {
-        if (world.getDynamicProperty(PHIAL_OWNERSHIP_PROPERTY) === undefined) return;
-        const checks = Math.min(legacy.length, PHIAL_CLEANUP_PER_PASS), handled = new Set();
-        for (let i = 0; i < checks; i++) {
-            const loc = legacy[(legacyCursor + i) % legacy.length], block = blockAt(loc);
-            if (!block) continue; // unloaded: keep the entry for a later pass
-            if (block.typeId === PHIAL_LIGHT_BLOCK) { try { block.scheduleNamedTick(PHIAL_TICK_NAME, 1); } catch { block.setType("minecraft:air"); } }
-            handled.add(keyOf(loc));
-        }
-        if (handled.size) legacy = legacy.filter((loc) => !handled.has(keyOf(loc)));
-        legacyCursor = legacy.length ? (legacyCursor + checks) % legacy.length : 0;
-        if (handled.size || !legacy.length) {
-            world.setDynamicProperty(PHIAL_OWNERSHIP_PROPERTY, legacy.length ? JSON.stringify(legacy.map(({ d, x, y, z }) => [d, x, y, z])) : undefined);
-        }
-    }
     let spiderTypeCursor = 0;
 
     function update() {
@@ -130,7 +107,6 @@ export function startPhial() {
             if (arm(block)) previous.set(key, loc);
         }
         ready = true;
-        drainLegacy();
         for (const { spider, dx, dz } of spiders.values()) {
             const length = Math.hypot(dx, dz);
             spider.applyKnockback({
