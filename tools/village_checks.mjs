@@ -97,8 +97,9 @@ const LIGHT_BLOCK = /(^|:)light_block/;
 const NOT_CARRIER = /(^|:)(air|cave_air|void_air|structure_void)$|light_block|carpet|banner|torch|candle|lantern|chandelier|rope|(^|:|_)chain$|vine|pale_hanging_moss|moss_carpet|glow_lichen|spore_blossom|hanging_roots|leaf_litter|wildflowers|petals|firefly_bush|(^|:)bush$|fern|flower|elanor|niphredil|athelas|nectar_bloom|mallorn_blossom|sapling|lily_of_the_valley|lily_pad|sea_pickle|firefly_jar|sign|ladder|water$|lava$|pot$|button|pressure_plate|(^|:)azalea$/;
 const LEAVES = /leaves|(^|:)azalea_leaves/;
 // hanging vanilla blocks that need a full bottom face above them: leaves give none (vanilla leaves; Mallorn leaves carry the stair no-support shape since 0.9.3),
-// so a glow berry vine, a spore blossom or a vanilla lantern pops under them. Pale hanging moss keeps leaves (vanilla hangs it from pale oak leaves); chains need no carrier.
-const NEEDS_FACE = /cave_vines|(^|:)spore_blossom$|^minecraft:(soul_)?lantern$/;
+// so a glow berry vine, a spore blossom, pale hanging moss (owner in game 2026-12-15: breaks on a block update, cannot be placed) or a vanilla lantern
+// pops under them. Chains hold (owner, same check).
+const NEEDS_FACE = /cave_vines|(^|:)spore_blossom$|(^|:)pale_hanging_moss$|^minecraft:(soul_)?lantern$/;
 const SOIL = new Set(["minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:podzol", "minecraft:moss_block", "minecraft:dirt_with_roots", "minecraft:rooted_dirt", "minecraft:mud", "minecraft:farmland", "minecraft:mycelium"]);
 // vanilla plants that pop off anything but soil (Java BushBlock / Bedrock plant rules; documented, not tested here)
 const SOIL_PLANT = /^minecraft:(short_grass|tall_grass|fern|large_fern|dandelion|poppy|blue_orchid|allium|azure_bluet|.*_tulip|oxeye_daisy|cornflower|lily_of_the_valley|torchflower|pitcher_plant|rose_bush|peony|lilac|sunflower|bush|firefly_bush|wildflowers|pink_petals|flowering_azalea|azalea|short_dry_grass|tall_dry_grass|sweet_berry_bush)$/;

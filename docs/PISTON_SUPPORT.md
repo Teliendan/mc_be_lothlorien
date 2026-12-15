@@ -71,8 +71,9 @@ torch parity). Other construction blocks keep their native movement policy.
   list). They keep working on and under Mallorn leaves. `star_canopy` is a full solid block (stone sound, pickaxe), not foliage: unchanged.
 - Consequence found in game (owner, 1.26.70, 2026-12-14): vanilla glow berries hanging under Mallorn leaves in generated villages dropped. Fix: the Hall's
   eave berries hang only from stripped-log rafter tails over posts (8 strands; the other 10 eave draws keep a plain leaf), crown spore blossoms hang under
-  crown wood; `village_checks.mjs` refuses glow berries, spore blossoms and vanilla lanterns under leaves (NEEDS_FACE). Pale hanging moss and copper chains
-  still hang from leaves (moss: vanilla hangs it from pale oak leaves; not yet seen under Mallorn leaves since the change). Villages generated with 0.9.3
+  crown wood; `village_checks.mjs` refuses glow berries, spore blossoms, pale hanging moss and vanilla lanterns under leaves (NEEDS_FACE). Owner in game
+  (1.26.70, 2026-12-15, commit 00c6b44): berries on the rafters and crown spore blossoms hold, copper chains under leaves hold; pale hanging moss under
+  Mallorn leaves cannot be placed and breaks on a block update, so the Hall eaves carry no moss either (2026-12-15). Villages generated with 0.9.3
   keep their bare eaves; only new chunks get the rafters.
 
 ## Owner checks (open)
@@ -83,8 +84,6 @@ torch parity). Other construction blocks keep their native movement policy.
 4. Elven rope down a wall: push one wall block with a piston -> the whole rope drops once.
 5. A lantern, a flower and a rope beside a TNT blast that removes their support -> one drop each.
 6. Content log clean on load (`minecraft:neighbor_change` accepted on all 24 blocks).
-7. New world, central village tree: glow berries hang from the rafter tails round the Hall eaves; the crown spore blossoms, the pale hanging
-   moss under the eave leaves and the crown lamp chains are still there after a few minutes nearby (2026-12-14 fix).
 
 Verified in game by the owner (1.26.70, 2026-12-13, commits 4ceac30 and 45ca91a): Mallorn and Golden Mallorn leaves
 refuse vanilla torches and lanterns on every face while elven lanterns, chandeliers and firefly jars still hang under them;

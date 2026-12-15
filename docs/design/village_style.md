@@ -69,8 +69,8 @@ and light that seems to belong to the trees rather than to lamps**.
 8. **Each tree has a face.** From a bridge, a player should be able to say "this is the healer's tree" (signature, section 6).
 9. **The ground belongs to the forest.** Under the village: no structures, but a lit, flowering forest floor (section 7.8).
 10. **Nothing floats.** Every visible block is carried: it stands on a block, hangs from a block above (lanterns, moss, vines, rope, chains),
-   or is fixed to a wall or trunk beside it (wall banners, trapdoors, glow lichen). Leaves count as carriers only for hanging moss, chains and our own lamps and
-   ropes that hang from a leaf blob a branch holds; glow berries, spore blossoms and vanilla lanterns need wood or planks above (Mallorn leaves give vanilla
+   or is fixed to a wall or trunk beside it (wall banners, trapdoors, glow lichen). Leaves count as carriers only for chains and our own lamps and ropes that
+   hang from a leaf blob a branch holds; glow berries, spore blossoms, pale hanging moss and vanilla lanterns need wood or planks above (Mallorn leaves give vanilla
    blocks no support since 0.9.3; `village_checks.mjs` NEEDS_FACE). Water is held on all sides and below (7.3).
 
 ## 3. Palette (blocks allowed; anything else needs a reason in the review)

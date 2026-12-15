@@ -12,7 +12,7 @@ import { B } from "./flet_mallorn.mjs";
 import { key, SHAPES, RAIL, AIR } from "./village_mallorn.mjs";
 import { isAirName } from "./village_checks.mjs";
 import {
-  LEAF, GOLD, heartPlanks, lantern, berries, BANNERS, minorBanner, stairs, stripped, logAlong, wallBanner, slab, candle, trapOpen, jar, carpet, moss, flowerPot, mossBlock, decoratedPot, PLANTS,
+  LEAF, GOLD, heartPlanks, lantern, berries, BANNERS, minorBanner, stairs, stripped, logAlong, wallBanner, slab, candle, trapOpen, jar, carpet, flowerPot, mossBlock, decoratedPot, PLANTS,
 } from "./village_dress.mjs";
 import { makeRandom } from "../lothlorien_bp/scripts/mallorn_tree.js";
 
@@ -103,7 +103,7 @@ export function buildHall(ctx) {
     if (h <= 5.7 && !slot(x, z)) soft(x, Y(5), z, (x === 0 || z === 0 || Math.abs(x) === Math.abs(z)) && h >= 3 ? GOLD() : LEAF());
   }
   for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) soft(x, Y(5), z, LEAF()); // a leaf cap on each corner pillar
-  // eaves: a leaf fringe just outside the beam at +4, here and there moss hanging from it. Glow berries need a carrier the game accepts and Mallorn leaves give
+  // eaves: a leaf fringe just outside the beam at +4. Glow berries and pale hanging moss need a carrier the game accepts and Mallorn leaves give
   // none (like vanilla leaves, 0.9.3), so berries hang only from a rafter tail: a stripped log poking out of the beam straight over a post (post, beam, rafter
   // read as one frame). A berry draw elsewhere keeps the plain leaf (owner 2026-12-14: some rafters where they look right, drop the rest).
   const postSet = new Set(posts.map((p) => p.join(",")));
@@ -113,14 +113,13 @@ export function buildHall(ctx) {
       const ox = x + dx, oz = z + dz;
       if (isFloor(ox, oz) || (ox === SPRING.x && oz >= 7) || (Math.abs(ox - SPRING.x) <= 1 && oz >= 7)) continue;
       if (!soft(ox, Y(4), oz, LEAF())) continue;
-      const r = rnd(); // glow berries (warm light) and moss hang from the eaves
+      const r = rnd(); // glow berries (warm light) hang from the eaves; the draw stays so the rest of the Hall keeps its layout
       if (r < 0.4) {
         if (postSet.has(`${x},${z}`) && beam.has(`${x},${z}`) && can(ox, Y(3), oz) && can(ox, Y(2), oz)) {
           blocks.set(key(ox, Y(4), oz), strippedAlong([dx, dz])); put(ox, Y(3), oz, berries(false)); put(ox, Y(2), oz, berries(true));
           info.berries = (info.berries ?? 0) + 1; info.rafters = (info.rafters ?? 0) + 1;
         }
       }
-      else if (r < 0.55) soft(ox, Y(3), oz, moss(true));
     }
   }
   for (const r of ribs) { // tuft round each rib tip (no bare branch end) and a gold lantern hanging under it

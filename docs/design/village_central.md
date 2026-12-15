@@ -21,7 +21,7 @@ the unchanged crown pools `crowns_central` (crown box starts at Hall + 6).
 - **Hall** (`HALL_ROWS` 15 x 15, corners cut in 2 steps, + the lookout bay x 8..9, |z| <= 2 on the east): stair opening railed, walk ring at 5 (kept
   clear, 2 high), seats at 6 on a heartwood ring, 17 stripped-log posts on the rim rails (2 + 3 high), a stripped-log ring beam at +4, bark ribs from
   the trunk at +4 (N, W, E; the south rib is the trough), a leaf dome (+4 inside Chebyshev ~5.4, lattice to 6.4, +5 crest with golden spokes, windows in
-  the cut corners), a leaf fringe outside the beam with moss, glow berries only from stripped-log rafter tails over posts (Mallorn leaves carry no berries, 2026-12-14), a chandelier under the east rib at (5, 0), gold lanterns under the N and W
+  the cut corners), a leaf fringe outside the beam, glow berries only from stripped-log rafter tails over posts (Mallorn leaves carry no berries or moss, 2026-12-14/15), a chandelier under the east rib at (5, 0), gold lanterns under the N and W
   rib tips and the bay's gate beam, 3 froglights (verdant, pearlescent, verdant) on the ribs in the crest, 2 spore blossoms under ribs, 4 banners on posts,
   13 seats (mallorn stairs; cushions are native entities, so no cushions in the structure), 5 candle groups, jars on the rim rails. Bay: a bench of three
   stairs facing east, two gate posts with a beam, a lantern, a banner, a jar and a pot.
