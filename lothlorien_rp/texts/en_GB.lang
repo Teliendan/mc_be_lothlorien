@@ -341,6 +341,7 @@ lothlorien.message.trade.again=§7The elf is ready to trade. Use the elf again.
 lothlorien.message.lore.btn.trade=Trade
 lothlorien.message.lore.btn.trade_hint=Then click the elf again
 item.lothlorien:elven_cloak=Elven Cloak
+lothlorien:itemGroup.name.flasks=Elven Flasks
 item.lothlorien:bow=Bow of the Galadhrim
 item.lothlorien:silver_belt=Silver Belt
 item.lothlorien:phial_of_galadriel=Phial of Galadriel

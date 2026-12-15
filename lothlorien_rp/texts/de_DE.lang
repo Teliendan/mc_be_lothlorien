@@ -340,6 +340,7 @@ lothlorien.message.trade.again=§7Der Elb ist zum Handeln bereit. Interagiere no
 lothlorien.message.lore.btn.trade=Handeln
 lothlorien.message.lore.btn.trade_hint=Danach den Elben erneut anklicken
 item.lothlorien:elven_cloak=Elbenumhang
+lothlorien:itemGroup.name.flasks=Elbenflaschen
 item.lothlorien:bow=Bogen der Galadhrim
 item.lothlorien:silver_belt=Silbergürtel
 item.lothlorien:phial_of_galadriel=Galadriels Phiole

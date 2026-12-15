@@ -4,7 +4,8 @@
     "description": {
       "identifier": "lothlorien:bottle_of_fireflies",
       "menu_category": {
-        "category": "items"
+        "category": "equipment",
+        "group": "lothlorien:itemGroup.name.flasks"
       }
     },
     "components": {

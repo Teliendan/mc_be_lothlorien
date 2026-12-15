@@ -340,6 +340,7 @@ lothlorien.message.trade.again=§7El elfo está listo para comerciar. Interactú
 lothlorien.message.lore.btn.trade=Intercambiar
 lothlorien.message.lore.btn.trade_hint=Luego, interactúa otra vez con el elfo
 item.lothlorien:elven_cloak=Capa élfica
+lothlorien:itemGroup.name.flasks=Frascos élficos
 item.lothlorien:bow=Arco de los Galadhrim
 item.lothlorien:silver_belt=Cinturón de plata
 item.lothlorien:phial_of_galadriel=Redoma de Galadriel

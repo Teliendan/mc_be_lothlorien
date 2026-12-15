@@ -51,19 +51,27 @@ class Canvas:
 
 def salve():
     c = Canvas()
-    # Short round glass vial; transparent shoulders follow vanilla potion glass.
-    c.shape([(6,2),(9,2),(9,4),(6,4)], LEATHER)
-    c.line([(5,5),(6,4),(9,4),(10,5)], '#c1e5e6')
-    c.shape([(5,7),(10,7),(11,9),(11,12),(10,13),(5,13),(4,12),(4,9)], LEAF, .4)
-    c.line([(5,6),(4,8),(3,9),(3,12),(4,13)], '#b5d8e4')
-    c.line([(10,6),(11,8),(12,9),(12,12),(11,13),(9,14),(5,14),(4,13)], '#577fa9')
-    c.line([(5,8),(5,10)], '#e5f3d3')
-    c.line([(6,12),(8,13),(10,12)], '#375c46')
-    c.dot(7,8,'#b5ce8b')
-    c.line([(8,9),(9,10)], '#77965e')
-    c.line([(5,14),(7,14)], '#86adc8')
-    c.dot(10,6,'#86adc8')
-    c.line([(8,11),(9,10)], '#527952')
+    # Low glass jar with a wide mouth and a wide cork lid: a salve is taken with the fingers (owner's pick B, 2026-12-15).
+    # g glint, l light, m mid, k dark glass; p..t cork light to dark; 0..5 LEAF ramp.
+    colours = {'g': '#e5f7f5', 'l': '#b5d8e4', 'm': '#86adc8', 'k': '#577fa9',
+               'p': LEATHER[5], 'q': LEATHER[4], 'r': LEATHER[3], 's': LEATHER[2], 't': LEATHER[1],
+               **{str(i): colour for i, colour in enumerate(LEAF)}}
+    rows = [   # 10 x 10: about the size of the vanilla bottles beside it
+        "....pqqqrrss....",
+        "....rrrsssst....",
+        "...gllmmmmmkk...",
+        "....l433321k....",
+        "...l54433321k...",
+        "...l54343221k...",
+        "...l44332211k...",
+        "...m33222110k...",
+        "...m22111000k...",
+        "....mmkkkkkk....",
+    ]
+    for y, row in enumerate(rows, 5):
+        for x, key in enumerate(row):
+            if key != '.':
+                c.dot(x, y, colours[key])
     c.save('athelas_salve')
     return c.im
 
@@ -130,58 +138,86 @@ def venison(cooked=False):
     return c.im
 
 
-def dough():
+# Lembas set (owner's picks, 2026-12-15): a-f CREAM, A-F GOLD, 0-5 LEAF, x/y the pale crust. Light from the top left.
+LEMBAS_KEYS = {**dict(zip('abcdef', CREAM)), **dict(zip('ABCDEF', GOLD)), **dict(zip('012345', LEAF)),
+               'x': '#dfb878', 'y': '#caa05c'}
+
+
+def lembas(name, rows):
     c = Canvas()
-    c.shape([(5,5),(9,4),(12,6),(13,9),(12,12),(9,13),(4,12),(2,10),(3,7)], CREAM)
-    c.line([(4,7),(6,6),(9,6)], CREAM[5])
-    c.line([(6,9),(7,8),(9,8)], CREAM[2])
-    c.line([(7,10),(9,10),(10,9)], CREAM[4])
-    c.line([(4,11),(6,12),(9,12)], CREAM[1])
-    c.dot(11,7,CREAM[3]); c.dot(4,9,CREAM[4])
-    c.line([(6,7),(8,6)], CREAM[4])
-    c.line([(10,10),(11,9)], CREAM[2])
-    c.line([(3,10),(5,11)], CREAM[3])
-    c.dot(10,5,CREAM[4]); c.dot(12,8,CREAM[3])
-    c.line([(5,8),(6,8)], CREAM[4])
-    c.line([(5,10),(6,10)], CREAM[2])
-    c.line([(9,11),(11,10)], CREAM[1])
-    c.save('lembas_dough')
+    assert len(rows) == 16 and all(len(row) == 16 for row in rows), name
+    for y, row in enumerate(rows):
+        for x, key in enumerate(row):
+            if key != '.':
+                c.dot(x, y, LEMBAS_KEYS[key])
+    c.save(name)
     return c.im
+
+
+def dough():
+    # Kneaded ball with one crease.
+    return lembas('lembas_dough', [
+        '................',
+        '................',
+        '................',
+        '.....deeeed.....',
+        '...defffeeddc...',
+        '..deffeeeeeddc..',
+        '..effeeeeecddc..',
+        '.defeeeeecdeddb.',
+        '.deeeeeccdeeddb.',
+        '.deeecccdeeddcb.',
+        '.ddeeeeeeeeddcb.',
+        '..ddeeeeedddcb..',
+        '..cdddddddcccb..',
+        '...bccccccbbb...',
+        '.....bbbbaa.....',
+        '................',
+    ])
 
 
 def cake():
-    c = Canvas()
-    # Square thin waybread in perspective, with a pale scored top and browned edge.
-    c.shape([(2,8),(9,4),(13,7),(13,10),(6,14),(2,11)], GOLD, -.6)
-    c.shape([(2,7),(9,3),(13,6),(6,11),(2,9)], CREAM, .3)
-    c.line([(3,9),(6,11),(12,7)], GOLD[2])
-    c.line([(5,6),(9,9)], GOLD[2])
-    c.line([(5,9),(10,5)], GOLD[3])
-    c.dot(5,5,CREAM[5]); c.dot(10,6,CREAM[3])
-    c.dot(7,12,GOLD[4]); c.dot(11,10,GOLD[2])
-    c.line([(8,11),(10,10),(12,9)], GOLD[3])
-    c.line([(3,10),(5,11)], GOLD[1])
-    c.dot(8,4,CREAM[4]); c.dot(11,6,CREAM[2])
-    c.dot(7,7,CREAM[5]); c.dot(8,9,CREAM[2])
-    c.save('lembas_cake')
-    return c.im
+    # Square waybread with rounded corners and a stamped Mallorn leaf.
+    return lembas('lembas_cake', [
+        '................',
+        '....yxxxxyyy....',
+        '..yxffeeeeeeyC..',
+        '..xfeeeeeeDDeC..',
+        '.yffeeeeDCDDeyC.',
+        '.xfeeeeDDCCDedB.',
+        '.xfeeeDCCDDDedB.',
+        '.xeeeDDCDCDeedB.',
+        '.yeeeDCDDDeeedB.',
+        '.yeeeCDDDeeeddB.',
+        '.yeeCeeeeeeedCB.',
+        '.CeCeeeeeedddBA.',
+        '..CeddddddddCA..',
+        '...CCBBBBBBBA...',
+        '................',
+        '................',
+    ])
 
 
 def wrapped():
-    c = Canvas()
-    # Folded silver-backed Mallorn leaf packet; angular flaps, golden fibre tie.
-    c.shape([(2,5),(10,3),(13,6),(12,12),(5,14),(2,11)], LEAF)
-    c.shape([(2,5),(10,3),(8,8),(5,9)], LEAF, .6)
-    c.shape([(3,6),(6,9),(3,11)], ['#526565','#798c81','#a4b8a3','#c9d7bd','#e1e7ce','#f4f0dc'])
-    c.line([(10,4),(8,8),(12,11)], LEAF[0])
-    c.line([(5,13),(7,10),(11,12)], LEAF[1])
-    c.line([(4,5),(6,7),(8,9),(11,12)], GOLD[1])
-    c.line([(5,5),(7,7),(9,9),(12,12)], GOLD[4])
-    c.line([(3,10),(7,8),(12,6)], GOLD[3])
-    c.line([(3,9),(7,7),(12,5)], GOLD[5])
-    c.dot(7,8,GOLD[1]); c.dot(8,7,GOLD[5])
-    c.save('lembas_wrapped')
-    return c.im
+    # The same cake, half covered by one folded Mallorn leaf: dark fold edge, raised midrib.
+    return lembas('lembas_wrapped', [
+        '................',
+        '....yxxxxyyy....',
+        '..2xffeeeeeeyC..',
+        '..52eeeeeeDDeC..',
+        '.5552eeeDCDDeyC.',
+        '.54452eDDCCDedB.',
+        '.544452CCDDDedB.',
+        '.4444342DCDeedB.',
+        '.53433342DeeedB.',
+        '.4423333331eddB.',
+        '.43422332231dCB.',
+        '.4334311222220A.',
+        '..333233112112..',
+        '..222221221120..',
+        '...1111111010...',
+        '................',
+    ])
 
 
 def main():

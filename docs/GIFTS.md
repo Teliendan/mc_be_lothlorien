@@ -10,8 +10,9 @@ piston and multiplayer cases were not reported separately. Implementation commit
 No gift recipes; the gifts are renewable through the shops.
 
 Final art: bow C (slender longbow, nocked arrows in every pull frame), arrow 3 (broad silver point, green feathers), phial D/P4
-(faceted moon crystal), belt B4-v2 (broad clasp, stays off-hand), cloak C2-v2 (silver river worn model) with the C4 Golden
-Mallorn inventory icon. Generators: `tools/make_galadhrim_archery.py`, `tools/make_worn_gifts.py`, `tools/make_phial.py`,
+(faceted moon crystal), belt B4-v2 (broad clasp, stays off-hand), worn cloak in the icon's green and gold with shaded
+folds and a flat hood on the back, 1 unit thick, no modelled opening, and the hooded inventory icon D (owner 2026-12-15, accepted in game;
+before: blue-green C2-v2 "silver river", icon C4 Golden Mallorn). Generators: `tools/make_galadhrim_archery.py`, `tools/make_worn_gifts.py`, `tools/make_phial.py`,
 then `node tools/build_trades.mjs` and `node tools/build_gift_loot.mjs`.
 
 ## Mechanics

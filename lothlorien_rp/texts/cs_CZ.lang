@@ -340,6 +340,7 @@ lothlorien.message.trade.again=§7Elf je připraven k obchodu. Oslovte ho znovu.
 lothlorien.message.lore.btn.trade=Obchodovat
 lothlorien.message.lore.btn.trade_hint=Pak znovu klikněte na elfa
 item.lothlorien:elven_cloak=Elfí plášť
+lothlorien:itemGroup.name.flasks=Elfí lahve
 item.lothlorien:bow=Galadhrimský luk
 item.lothlorien:silver_belt=Stříbrný opasek
 item.lothlorien:phial_of_galadriel=Galadrielina lahvička

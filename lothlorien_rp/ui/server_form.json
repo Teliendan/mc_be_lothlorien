@@ -203,7 +203,7 @@
           "type": "panel",
           "size": [
             "100%",
-            30
+            29
           ],
           "bindings": [
             {
@@ -240,7 +240,7 @@
                 "anchor_to": "top_left",
                 "offset": [
                   29,
-                  13
+                  19
                 ],
                 "color": [
                   0.16,
@@ -272,7 +272,7 @@
                 "anchor_to": "top_left",
                 "offset": [
                   29,
-                  13
+                  19
                 ],
                 "color": [
                   0.16,
@@ -304,7 +304,7 @@
                 "anchor_to": "top_left",
                 "offset": [
                   29,
-                  13
+                  19
                 ],
                 "color": [
                   0.16,

@@ -4,7 +4,8 @@
     "description": {
       "identifier": "lothlorien:empty_miruvor_skin",
       "menu_category": {
-        "category": "items"
+        "category": "equipment",
+        "group": "lothlorien:itemGroup.name.flasks"
       }
     },
     "components": {

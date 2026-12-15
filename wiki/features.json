@@ -58,7 +58,7 @@
         },
         {
           "path": "lothlorien_bp/items/athelas_salve.json",
-          "sha256": "e28e34e89c59895b31dd6d79bc17736b84e3229eb9c57086217f5b4ccce24a9c"
+          "sha256": "9daa53e96fc26992ccbc10cb939c00ff77455d3bd9bc8a9f244fb953c2f18383"
         }
       ]
     },
@@ -92,7 +92,7 @@
         },
         {
           "path": "lothlorien_bp/items/bottle_of_fireflies.json",
-          "sha256": "5c0b0531b09016a4c4e53c3887c586a5f08ae324133e994fcc597040ea35cc80"
+          "sha256": "b141a3f5bf904dd853196780bd011cc4e5a711ff408a984537972f7c803449fa"
         }
       ]
     },
@@ -191,7 +191,7 @@
         },
         {
           "path": "lothlorien_bp/items/dew_bottle.json",
-          "sha256": "13c62533ec8f870c55c395915443be1ddd082e673c917cce854659f0c1bd63b7"
+          "sha256": "8aafa188194d3b249972ab1315269a9e1093983a8f179813d96101a84ca7bc29"
         }
       ]
     },
@@ -1417,7 +1417,7 @@
         },
         {
           "path": "lothlorien_bp/items/mallorn_nectar.json",
-          "sha256": "f8498365753eea525fa432b095ff8d32339cfb67e0cd008c04854afd1e4b3812"
+          "sha256": "81c21a65ca466be634ca235677f3c98a192a60dde0f72aa0da56e1c6ff866aa6"
         }
       ]
     },
@@ -1716,7 +1716,7 @@
         },
         {
           "path": "lothlorien_bp/items/miruvor.json",
-          "sha256": "6dbe8c410584a654693555cf65b94ee58ffbb69e878d24f52a15a0ebcb236237"
+          "sha256": "c8abc79fa686aa77f0c84d091d0e0df8330b87a61eb6d2499c71104e9d5ccdce"
         }
       ]
     },
@@ -1745,7 +1745,7 @@
         },
         {
           "path": "lothlorien_bp/items/morning_dew.json",
-          "sha256": "a3a67b5c30e32ae75cb70934a133eb51e6feacc11fec747db14a8ea1f9c11a7a"
+          "sha256": "5ea33e373c95b7e9457dbbdac7e25a7f09f755f3de6f39e3a04b83861e9f34d3"
         }
       ]
     },
@@ -2776,7 +2776,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/loremaster.js",
-          "sha256": "8bc31b0656662febba3d70cfde5ea3c9387a47c65eba997a5741152389c162fc"
+          "sha256": "b7797b54e92e52e747abcfd7d26f0c946da1ee32ece2a0780fcfb2a3575b760f"
         },
         {
           "path": "lothlorien_bp/scripts/main.js",
@@ -3375,7 +3375,7 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/empty_miruvor_skin.json",
-          "sha256": "3cdc0adbc5907c23010cf8d59fcef0a7b6e77388c3b87a0b6ca3c537b30968f7"
+          "sha256": "b9da3ad1940dd67d26c1d2781222d6762353b9b5ace60139f4dc67862960629d"
         },
         {
           "path": "lothlorien_bp/recipes/empty_miruvor_skin.json",

@@ -33,8 +33,8 @@ const MAX_SCREENS = 100;
 
 const ICON = {
   ready: "textures/ui/confirm", done: "textures/ui/check", offered: "textures/items/book_writable", lore: "textures/items/book_normal",
-  teaching: "textures/ui/lothlorien_book/icon_teaching", kin: "textures/ui/lothlorien_book/icon_kin", setAside: "textures/ui/trash_default", back: "textures/ui/lothlorien_book/icon_back",
-  farewell: "textures/ui/lothlorien_book/icon_farewell", next: "textures/ui/arrowRight",
+  teaching: "textures/items/book_enchanted", kin: "textures/items/bundle", setAside: "textures/ui/trash_default", back: "textures/ui/lothlorien_book/icon_back",
+  farewell: "textures/items/nether_star", next: "textures/ui/arrowRight",
 };
 // Icon of the task: its item in this pack (lessons) or the profession's typical item (requests).
 const LESSON_ICON = {

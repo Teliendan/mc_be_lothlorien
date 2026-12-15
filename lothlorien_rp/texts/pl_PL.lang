@@ -340,6 +340,7 @@ lothlorien.message.trade.again=§7Elf jest gotowy do handlu. Kliknij go jeszcze 
 lothlorien.message.lore.btn.trade=Handluj
 lothlorien.message.lore.btn.trade_hint=Potem kliknij elfa jeszcze raz
 item.lothlorien:elven_cloak=Elfi płaszcz
+lothlorien:itemGroup.name.flasks=Elfie butelki
 item.lothlorien:bow=Łuk Galadhrim
 item.lothlorien:silver_belt=Srebrny pas
 item.lothlorien:phial_of_galadriel=Flakonik Galadrieli

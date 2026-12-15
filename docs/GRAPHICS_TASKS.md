@@ -131,12 +131,14 @@ straw stalks, ears nodding under their weight, long silver awns over cool blue-g
 plumed millet and a maize cob). Stages 0-4 blades only, 5 stalks with a swelling bud, 6 upright pale green-gold ears, 7 ripe:
 the only gold stage, unmistakable from a distance (wild clearings hold only ripe plants). The crop uses
 `geometry.lothlorien.plant_cross` (not the built-in `minecraft:geometry.cross`, which flickered; result pending); the bottom edge
-sits on the soil line. Lembas dough, cake and wrapped Lembas: owner accepted 2026-10-04; the cake and the leaf-wrapped packet are
-distinct silhouettes.
+sits on the soil line. Lembas (`make_provisions.py`, owner's picks 2026-12-15 after several rounds; the 2026-10-04 set had ragged
+corners): dough = kneaded ball with a crease; cake = rounded square stamped with a Mallorn leaf; wrapped = the same cake, about half
+covered by one leaf folded from the left, dark fold edge, raised midrib, no string. The leaf is lit from the top left like the cake.
 
 ## Provisions, venison and swan meat
 
-`tools/make_provisions.py` draws salve (short glass vial, green contents, cork), Miruvor skin (asymmetric leather wineskin, narrow
+`tools/make_provisions.py` draws salve (low 10 x 10 glass jar with a wide mouth and cork lid,
+green contents; owner 2026-12-15: a narrow vial is no place for salve, and the first 12 x 11 jar was too big), Miruvor skin (asymmetric leather wineskin, narrow
 gold spout, gold leaf emblem), raw and cooked venison, Lembas dough, cake and wrapped Lembas (`make_deer.py` calls the same
 drawer so regenerating deer cannot restore placeholders). Crisp binary alpha, top-left light, hue-shifted ramps. Final, owner
 2026-10-04: "All graphics is good now." Venison: narrow rib chops with an ivory shank, raw with a pale fat rim, cooked browned.
@@ -185,8 +187,8 @@ and remove runtime diagnostics`.
 ## Memorial, gifts and village art
 
 - **Leaf memorial** (2026-10-16): accepted in game, no cross-shaped arms; `MEMORIAL.md`.
-- **Galadriel's gifts** (2026-10-12): bow C, arrow 3, phial D/P4, belt B4-v2 with its icon, cloak C2-v2 with the C4 Golden Mallorn
-  icon; whole-unit worn meshes with one texel per model unit and painted ornaments; generators `make_worn_gifts.py`,
+- **Galadriel's gifts** (2026-10-12): bow C, arrow 3, phial D/P4, belt B4-v2 with its icon, cloak green and gold with a flat
+  hood and the hooded icon D (owner 2026-12-15; before it the blue-green C2-v2 and the flat C4 icon; accepted in game 2026-12-15); whole-unit worn meshes with one texel per model unit and painted ornaments; generators `make_worn_gifts.py`,
   `make_galadhrim_archery.py`, `make_phial.py`. Engine fit and animation checks remain open: `GIFTS.md`.
 - Village, elf and warden art: `make_elves.py`, `make_elven_warden.py`, `design/village_style.md`, `mobs/elves.md`.
 

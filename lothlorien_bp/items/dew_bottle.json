@@ -4,7 +4,8 @@
     "description": {
       "identifier": "lothlorien:dew_bottle",
       "menu_category": {
-        "category": "items"
+        "category": "equipment",
+        "group": "lothlorien:itemGroup.name.flasks"
       }
     },
     "components": {

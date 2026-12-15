@@ -4,7 +4,8 @@
     "description": {
       "identifier": "lothlorien:mallorn_nectar",
       "menu_category": {
-        "category": "items"
+        "category": "equipment",
+        "group": "lothlorien:itemGroup.name.flasks"
       }
     },
     "components": {

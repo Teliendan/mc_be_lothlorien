@@ -341,6 +341,7 @@ lothlorien.message.trade.again=§7L’elfe est prêt à commercer. Interagissez 
 lothlorien.message.lore.btn.trade=Commercer
 lothlorien.message.lore.btn.trade_hint=Puis cliquez à nouveau sur l’elfe
 item.lothlorien:elven_cloak=Cape elfique
+lothlorien:itemGroup.name.flasks=Fioles elfiques
 item.lothlorien:bow=Arc des Galadhrim
 item.lothlorien:silver_belt=Ceinture d’argent
 item.lothlorien:phial_of_galadriel=Fiole de Galadriel

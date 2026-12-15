@@ -4,7 +4,8 @@
     "description": {
       "identifier": "lothlorien:morning_dew",
       "menu_category": {
-        "category": "items"
+        "category": "equipment",
+        "group": "lothlorien:itemGroup.name.flasks"
       }
     },
     "components": {

@@ -681,6 +681,8 @@ lothlorien.message.lore.btn.trade=Trade
 lothlorien.message.lore.btn.trade_hint=Then click the elf again
 ## Context: Chest armour with leather-level protection. Grants invisibility after sneaking without moving for one second.
 item.lothlorien:elven_cloak=Elven Cloak
+## Context: Name of the collapsible Creative inventory group with the mod's bottles and skins: Miruvor Skin (full and empty), Athelas Salve jar, Mallorn Nectar, Dew Bottle, Bottle of Morning Dew, Bottle of Fireflies.
+lothlorien:itemGroup.name.flasks=Elven Flasks
 ## Context: Elven bow with a faster draw, native bow enchantments and vanilla arrow flight. Galadhrim is a lore proper name.
 item.lothlorien:bow=Bow of the Galadhrim
 ## Context: Off-hand gift rendered at the waist; grants Regeneration I while health is strictly below half maximum.

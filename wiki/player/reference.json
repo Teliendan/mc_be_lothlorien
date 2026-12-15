@@ -584,7 +584,7 @@
       },
       {
         "path": "lothlorien_bp/items/athelas_salve.json",
-        "sha256": "e28e34e89c59895b31dd6d79bc17736b84e3229eb9c57086217f5b4ccce24a9c"
+        "sha256": "9daa53e96fc26992ccbc10cb939c00ff77455d3bd9bc8a9f244fb953c2f18383"
       }
     ]
   },
@@ -855,7 +855,7 @@
       },
       {
         "path": "lothlorien_bp/items/miruvor.json",
-        "sha256": "6dbe8c410584a654693555cf65b94ee58ffbb69e878d24f52a15a0ebcb236237"
+        "sha256": "c8abc79fa686aa77f0c84d091d0e0df8330b87a61eb6d2499c71104e9d5ccdce"
       },
       {
         "path": "lothlorien_bp/scripts/athelas.js",
@@ -875,7 +875,7 @@
       },
       {
         "path": "lothlorien_bp/items/dew_bottle.json",
-        "sha256": "13c62533ec8f870c55c395915443be1ddd082e673c917cce854659f0c1bd63b7"
+        "sha256": "8aafa188194d3b249972ab1315269a9e1093983a8f179813d96101a84ca7bc29"
       }
     ]
   },
@@ -993,7 +993,7 @@
     "evidence": [
       {
         "path": "lothlorien_bp/items/empty_miruvor_skin.json",
-        "sha256": "3cdc0adbc5907c23010cf8d59fcef0a7b6e77388c3b87a0b6ca3c537b30968f7"
+        "sha256": "b9da3ad1940dd67d26c1d2781222d6762353b9b5ace60139f4dc67862960629d"
       },
       {
         "path": "lothlorien_bp/recipes/miruvor.json",

@@ -1,0 +1,27 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:crafting_items_catalog": {
+    "categories": [
+      {
+        "category_name": "equipment",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "lothlorien:miruvor",
+              "name": "lothlorien:itemGroup.name.flasks"
+            },
+            "items": [
+              "lothlorien:miruvor",
+              "lothlorien:empty_miruvor_skin",
+              "lothlorien:athelas_salve",
+              "lothlorien:mallorn_nectar",
+              "lothlorien:dew_bottle",
+              "lothlorien:morning_dew",
+              "lothlorien:bottle_of_fireflies"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -19461,6 +19461,60 @@
             }
           }
         },
+        "lothlorien:itemGroup.name.flasks": {
+          "source": "Elven Flasks",
+          "context": {
+            "meaning": "Name of the collapsible Creative inventory group with the mod's bottles and skins: Miruvor Skin (full and empty), Athelas Salve jar, Mallorn Nectar, Dew Bottle, Bottle of Morning Dew, Bottle of Fireflies.",
+            "location": "lothlorien_rp: Creative inventory, Equipment tab, group header",
+            "trigger": "Viewed when opening the Creative inventory.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Plural noun phrase, title of a group.",
+            "constraints": "Short; like vanilla group names (Potions)."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Elfí lahve",
+              "based_on": "93aab2781cefdf7d544af9ebc520210c90e91fe1d9d5d71db8fae7026079cb1c",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Frascos élficos",
+              "based_on": "93aab2781cefdf7d544af9ebc520210c90e91fe1d9d5d71db8fae7026079cb1c",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Frascos élficos",
+              "based_on": "93aab2781cefdf7d544af9ebc520210c90e91fe1d9d5d71db8fae7026079cb1c",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Frascos Élficos",
+              "based_on": "93aab2781cefdf7d544af9ebc520210c90e91fe1d9d5d71db8fae7026079cb1c",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Frascos Élficos",
+              "based_on": "93aab2781cefdf7d544af9ebc520210c90e91fe1d9d5d71db8fae7026079cb1c",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Elbenflaschen",
+              "based_on": "93aab2781cefdf7d544af9ebc520210c90e91fe1d9d5d71db8fae7026079cb1c",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Fioles elfiques",
+              "based_on": "93aab2781cefdf7d544af9ebc520210c90e91fe1d9d5d71db8fae7026079cb1c",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Elfie butelki",
+              "based_on": "93aab2781cefdf7d544af9ebc520210c90e91fe1d9d5d71db8fae7026079cb1c",
+              "status": "ai-draft"
+            }
+          }
+        },
         "item.lothlorien:bow": {
           "source": "Bow of the Galadhrim",
           "context": {

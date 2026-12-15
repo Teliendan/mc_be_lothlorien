@@ -328,31 +328,12 @@ def scroll_parts(out):
 
 
 def icons(out):
-    book = sprite([
-        "................", "................", "..aaaaa..aaaaa..", ".abbbbba.abbbbba", ".abccccbabccccba",
-        ".abcggcbabcddcba", ".abccccbabccccba", ".abcggcbabcddcba", ".abccccbabccccba", ".abcgycbabcddcba",
-        ".abccccbabccccba", ".abbbbbbabbbbbba", ".aaaaaaaaaaaaaaa", "........r.......", "........r.......",
-        "................"], {"a": hexc("3b2a14"), "b": hexc("7a5a2e"), "c": hexc("efe3c0"), "g": hexc("5d8c3a"),
-                               "y": hexc("e8b923"), "d": hexc("a89a7a"), "r": hexc("b0302a")})
-    scroll = sprite([
-        "................", "..aaaaaaaaaaa...", ".abbbbbbbbbbba..", ".abaaaaaaaaaba..", "..acccccccccca..",
-        "..acddddddddca..", "..accccccccca...", "..acdddddddca...", "..accccccccca...", "..acddddcccca...",
-        "..accccccggca...", "..accccccgyga...", ".abaaaaaaaaaba..", ".abbbbbbbbbbba..", "..aaaaaaaaaaa...",
-        "................"], {"a": hexc("4a3519"), "b": hexc("9c7a44"), "c": hexc("efe3c0"), "d": hexc("8f826a"),
-                               "g": hexc("4f7f34"), "y": hexc("e8b923")})
-    leaf = sprite([
-        "................", "..........aa....", ".........abba...", "........abccba..", ".......abccyba..",
-        "......abccyyba..", ".....abccyyba...", "....abccyyba....", "...abccyyba.....", "...abcyyba......",
-        "..abcyba........", "..abyba.........", "..aaba..........", ".s.aa...........", "s...............",
-        "................"], {"a": hexc("6b4a10"), "b": hexc("c98d1c"), "c": hexc("f2c94c"), "y": hexc("ffe9a0"),
-                               "s": hexc("6b5a3a")})
     back = sprite([
         "................", "................", "................", "......a.........", ".....ab.........",
         "....abbaaaaaa...", "...abccccccccb..", "..abccccccccccb.", "...abccccccccb..", "....abbaaaaaa...",
         ".....ab.........", "......a.........", "................", "................", "................",
         "................"], {"a": hexc("3d5a26"), "b": hexc("5d8c3a"), "c": hexc("9cc46a")})
-    for name, img in (("icon_teaching", book), ("icon_kin", scroll), ("icon_farewell", leaf), ("icon_back", back)):
-        save(img, out, name)
+    save(back, out, "icon_back")
 
 
 def art(out):
@@ -438,7 +419,7 @@ def build(rp):
             cond = "({} and ((#form_text - '{}, ') = #form_text) and ((#form_text - '{}. ') = #form_text))".format(
                 has("#form_text", MAE), MAE, MAE)
         beside_controls.append({"beside_" + name: {
-            "type": "label", "size": [BODY[2] - INITIAL[2] - 8, 10], **TL, "offset": [INITIAL[2] + 3, 13],  # glyph rows 13..19 end on the letter's last row (5 + 4*3 + 2 = 19)
+            "type": "label", "size": [BODY[2] - INITIAL[2] - 8, 10], **TL, "offset": [INITIAL[2] + 3, INITIAL[2] - 7],  # glyph rows 19..25 end on the square's last row (owner, 2026-12-15)
             "color": INK, "shadow": False, "text": text, "bindings": visible_if("#form_text", cond)}})
     defs = {
         "namespace": "server_form",
@@ -466,7 +447,8 @@ def build(rp):
         "lothlorien_book_words": {
             "type": "stack_panel", "orientation": "vertical", "size": ["100%", "100%c"], **TL, "controls": [
                 {"pad_top": {"type": "panel", "size": ["100%", 1]}},
-                {"cap": {"type": "panel", "size": ["100%", INITIAL[2] + 4],
+                # The text below starts 10 (one line) under the greeting, so all rows are evenly spaced.
+                {"cap": {"type": "panel", "size": ["100%", INITIAL[2] + 3],
                          "bindings": visible_if("#form_text", has("#form_text", MAE)),
                          "controls": [{"initial": {"type": "image", "texture": TEX + "initial_m",
                                                    "size": [INITIAL[2], INITIAL[2]], **TL, "layer": 2}},

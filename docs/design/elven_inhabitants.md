@@ -137,14 +137,16 @@ layout the forms read as plain dialogs.
 - **Layout:** left page = body (scrolls), right page = buttons (scroll), the close button top right (touch screens).
   Label, header and divider form elements are not drawn: the book shows only body and buttons.
 - **Initial:** friend and guest greetings start with "Mae govannen" in every locale, followed by ", " or ". ".
-  `CAP` in front of it lets the layout cut that prefix: the gold M with "ae govannen," beside it on the M's bottom
-  line, the rest of the greeting below at full width. Owner decisions: one rule for all languages, no per-language
+  `CAP` in front of it lets the layout cut that prefix: the gold M with "ae govannen," beside it on the bottom
+  edge of the M's square (owner 2026-12-15: so all rows are 10 units apart), the rest of the greeting below at full width. Owner decisions: one rule for all languages, no per-language
   splits (an earlier wrap of three words beside the letter, measured per locale, was rejected); no emblem on other
   screens (the mallorn emblem looked like "a mushroom or a spoon"), they start at the top of the page.
 - **Colours:** text sits on cream, so the form colour codes are dark: info lines `§8`, ready/done/bring lines `§2`
   (catalog). `lore.saplings.counted` and `lore.chapter.opened` are chat lines and lost their codes in the catalog;
   `renown_game.js` adds `§7` / `§f` in chat.
-- **Icons:** teaching, kin task, back and farewell use the book's own icons; lesson and request icons are unchanged.
+- **Icons:** game items where one fits (owner 2026-12-15): teaching = vanilla enchanted book, kin task = vanilla bundle,
+  lessons = book / book and quill, farewell = vanilla Nether Star (the traders' note too). Back keeps the book's own arrow.
+  Rejected for farewell: Mallorn leaf litter, door, boat ("clever, but too much").
 - Verified in game 2026-12-15 (owner): book and note, buttons, Back, quest lines, scrolling, readability.
 
 ## 4. Shops
@@ -215,8 +217,8 @@ Generated original assets and all nine locale names ship together. Runtime/mock
 tests cover effect gates, native projectile parity, recovery, camera cleanup and
 persistent shared light cleanup. Final art decisions (2026-10-12): bow C slender
 mallorn longbow, arrow 3 broad silver point/green feathers, phial D/P4 faceted moon
-crystal, B4-v2 Broad clasp belt including its icon, and C2-v2 Silver river worn
-cloak retaining the separately selected C4 Golden Mallorn inventory icon.
+crystal, B4-v2 Broad clasp belt including its icon, and the worn
+cloak in green and gold with a flat hood, matching its hooded icon D (2026-12-15; before: blue-green C2-v2, icon C4).
 The owner accepted revised wearable previews ("Much better"). Belt stays offhand,
 raised two model units; whole-unit meshes use one texel per model unit.
 

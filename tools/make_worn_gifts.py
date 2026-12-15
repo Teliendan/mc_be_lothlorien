@@ -1,8 +1,9 @@
 """Deterministic worn gifts: integer cubes and exactly one face texel per model unit.
 
 Run python -B tools/make_worn_gifts.py. Balance comes from scripts/gift_rules.js.
-Final owner selection: B4-v2 broad-clasp belt, C2-v2 Silver River cloak mesh,
-with the separately accepted C4 Golden Mallorn inventory icon preserved.
+Final owner selection: B4-v2 broad-clasp belt, C2-v2 cloak mesh,
+green with a gold hem and a flat hood hanging on the back (2026-12-15),
+with the hooded inventory icon D.
 """
 import json
 import subprocess
@@ -33,17 +34,43 @@ def item(name, components):
     })
 
 
+# Hooded cloak, owner's pick D (2026-12-15): 0-6 green folds dark to light, w-z gold hem dark to light, P/Q silver brooch.
+CLOAK_ICON_COLOURS = {
+    '0': '#1f352e', '1': '#2d4a3c', '2': '#3d6049', '3': '#52735b', '4': '#6b8c6b', '5': '#8aa67f', '6': '#abc097',
+    'w': '#7d7148', 'x': '#a09363', 'y': '#c6ba86', 'z': '#e6dcae', 'P': '#f4fbf6', 'Q': '#a6bdc0',
+}
+CLOAK_ICON = [
+    '................',
+    '.....45543......',
+    '....5554432.....',
+    '....54100132....',
+    '....51000012....',
+    '...5541001321...',
+    '...6554PQ3221...',
+    '..65543Qx32211..',
+    '..655420013221..',
+    '..654420013211..',
+    '.65543200332110.',
+    '.65443200332110.',
+    '.65443200332110.',
+    '.zyyxx2002xxwww.',
+    '...yxx....xww...',
+    '................',
+]
+
+
+def cloak_icon():
+    im = Image.new('RGBA', (16, 16))
+    for y, row in enumerate(CLOAK_ICON):
+        assert len(row) == 16, row
+        for x, key in enumerate(row):
+            if key != '.':
+                im.putpixel((x, y), tuple(bytes.fromhex(CLOAK_ICON_COLOURS[key][1:])) + (255,))
+    return im
+
+
 def icons():
-    # Owner-selected C4 Golden Mallorn icon, reproduced pixel-for-pixel without
-    # reading any iteration scratch. C2 Silver River is the selected worn mesh.
-    cloak = Image.new('RGBA', (16, 16))
-    d = ImageDraw.Draw(cloak)
-    d.polygon([(5, 2), (10, 2), (13, 5), (14, 13), (10, 14), (8, 13), (5, 14), (1, 13), (2, 5)], fill='#52735b')
-    d.line([(2, 5), (1, 13), (5, 14), (8, 13), (10, 14), (14, 13), (13, 5)], fill='#b6aa76')
-    d.line([(5, 5), (4, 12)], fill='#789477')
-    d.line([(10, 5), (11, 12)], fill='#b6aa76')
-    d.polygon([(7, 4), (9, 4), (8, 7)], fill='#f1e5bd')
-    d.line([(5, 3), (7, 4), (9, 4), (10, 3)], fill='#b6aa76')
+    cloak = cloak_icon()
     belt = belt_icon()
     for name, image in [('elven_cloak', cloak), ('silver_belt', belt)]:
         target = RP / f'textures/items/{name}.png'
@@ -74,10 +101,87 @@ def belt_icon():
     return im
 
 
+# Worn cloak (owner 2026-12-15): the icon's green and gold, shaded folds, a hood hanging flat on the back.
+CLOAK_GREEN = ['#1a2e28', '#263e34', '#33523f', '#41664c', '#52735b', '#688a68', '#83a37d', '#a3bc98']
+CLOAK_GOLD = ['#7d7148', '#a09363', '#c6ba86', '#e6dcae']
+CAPE_FOLDS = [0, 1.0, .3, -1.0, .9, .1, -1.1, .5, 0]     # per column, deeper towards the hem
+SHOULDER_FOLDS = [.3, .5, 0, -.5, .2, 0, -.5, .2, -.3]
+# The hood seen from behind, 1 texel = 1 unit: digits CLOAK_GREEN, w-z CLOAK_GOLD (rim). One cube, 1 unit thick, per
+# run of equal rows; no opening is modelled (owner: one pixel thick, no black space inside).
+HOOD = [
+    'zzyyyyxxw',
+    '766545543',
+    '.7654543.',
+    '.6643453.',
+    '.5643442.',
+    '..64343..',
+    '..53332..',
+    '...432...',
+]
+HOOD_TOP = 22     # flush with the top of the cape
+
+
+def pick(ramp, value):
+    return tuple(bytes.fromhex(ramp[max(0, min(len(ramp)-1, round(value)))][1:])) + (255,)
+
+
+def hood_parts():
+    """(first row, rows, width) of each hood cube."""
+    parts = []
+    for y, row in enumerate(HOOD):
+        width = len(row.strip('.'))
+        if parts and parts[-1][2] == width:
+            parts[-1][1] += 1
+        else:
+            parts.append([y, 1, width])
+    return parts
+
+
+def cloak_face(w, h, role, face):
+    im = Image.new('RGBA', (w, h))
+    front_back = face in ('north', 'south')
+    for y in range(h):
+        for x in range(w):
+            t = y/max(1, h-1)
+            value = {'up': 6, 'down': 1}.get(face, 5.2-2.8*t if role == 'cape' else 5.6-1.4*t)
+            if face in ('east', 'west'): value -= 1
+            colour = None
+            if role == 'cape' and front_back:
+                value += CAPE_FOLDS[x]*(.45+t)
+                # The hood casts a short shadow on the cape right below it.
+                above = HOOD[y-1] if 0 < y <= len(HOOD) else '.'*w
+                here = HOOD[y] if y < len(HOOD) else '.'*w
+                if face == 'south' and here[x] == '.' and above[x] != '.':
+                    value -= 1.6
+                if x in (0, w-1) or y == h-1:
+                    colour = pick(CLOAK_GOLD, 2.6-1.3*t-(x == w-1)*.6)
+            elif role == 'lapel' and front_back:
+                if x in (0, w-1): colour = pick(CLOAK_GOLD, 2 if x == 0 else 1)
+                elif face == 'north': value -= .4+t
+            elif role == 'shoulder':
+                if front_back: value += SHOULDER_FOLDS[x]
+                elif face == 'up': value += -1 if y in (0, h-1) else .4 if x < 4 else -.2
+            elif role == 'clasp':
+                colour = pick(SILVER, 3 if y == 0 else 2 if y < h-1 else 0)
+                if face == 'north' and y == 1: colour = pick(CLOAK_GREEN, 3)
+            elif role.startswith('hood'):
+                first = int(role[4:])
+                if face == 'south':
+                    key = HOOD[first+y].strip('.')[x]
+                    colour = pick(CLOAK_GOLD, 'wxyz'.index(key)) if key in 'wxyz' else pick(CLOAK_GREEN, int(key))
+                elif first == 0 and (face == 'up' or y == 0):
+                    colour = pick(CLOAK_GOLD, 2 if face == 'up' else 1)
+                elif face != 'up':
+                    value = 4.4-.3*(first+y) if face != 'down' else 1
+            im.putpixel((x, y), colour or pick(CLOAK_GREEN, value))
+    return im
+
+
 def paint_face(w, h, role, face, kind):
     """Broad shade clusters and whole-texel ornament; no noise or swatch scaling."""
-    ramp = TEAL if kind == 'cloak' else SILVER
-    trim = SILVER
+    if kind == 'cloak':
+        return cloak_face(w, h, role, face)
+    ramp = trim = SILVER
     im = Image.new('RGBA', (w, h))
     for y in range(h):
         for x in range(w):
@@ -85,14 +189,8 @@ def paint_face(w, h, role, face, kind):
             if face == 'up': shade = 3
             elif face == 'down': shade = 0
             elif face in ('east', 'south'): shade = max(0, shade-1)
-            if role == 'cape' and x in (2, w-3): shade = min(3, shade+1)
-            if role == 'cape' and x == w//2 and y > 4: shade = max(0, shade-1)
             im.putpixel((x, y), tuple(bytes.fromhex(ramp[shade][1:]))+(255,))
     d = ImageDraw.Draw(im)
-    if role in ('cape', 'lapel') and face in ('north', 'south'):
-        d.line([(0, 0), (0, h-1)], fill=trim[2])
-        d.line([(w-1, 0), (w-1, h-1)], fill=trim[1])
-        if role == 'cape': d.line([(0, h-1), (w-1, h-1)], fill=trim[1])
     if role == 'clasp':
         d.rectangle((0, 0, w-1, h-1), fill=trim[2])
         d.line([(0, 0), (w-1, 0)], fill=trim[3])
@@ -156,6 +254,8 @@ def design(kind):
                  make([-4.5, 17, -3.5], [3, 5, 1], 'lapel'),
                  make([1.5, 17, -3.5], [3, 5, 1], 'lapel'),
                  make([-1, 19, -3.5], [2, 3, 1], 'clasp')]
+        cubes += [make([-width/2, HOOD_TOP-first-rows, 3.5], [width, rows, 1], f'hood{first}')
+                  for first, rows, width in hood_parts()]
     else:
         # Hollow band; center x=0, band/buckle center y=14.5. No inflated UVs.
         cubes = [make([-4.5, 13.5, -3], [9, 2, 1], 'band'),
@@ -222,7 +322,7 @@ def main():
         target = RP / f'textures/models/{name}.png'
         target.parent.mkdir(parents=True, exist_ok=True)
         texture.save(target)
-    print('Generated selected B4-v2 belt and C2-v2 cloak at 1 texel/unit; accepted C4 icon preserved.')
+    print('Generated selected B4-v2 belt and C2-v2 cloak at 1 texel/unit; hooded cloak icon D.')
 
 
 if __name__ == '__main__':
