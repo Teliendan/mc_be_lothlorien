@@ -172,7 +172,7 @@ export function statusText(state) {
 // reads as information, not as the elf's speech (owner 2026-11-25). The colour code comes after the icon, so it cannot tint the glyph.
 export function statusLine(state) {
   const band = bandOf(state.harmony);
-  return message("status.line", { rawtext: [{ text: BAND_ICONS[band] }, { text: "§7" }, message(`status.${band}`), { text: "§r" }] });
+  return message("status.line", { rawtext: [{ text: BAND_ICONS[band] }, { text: "§8" }, message(`status.${band}`), { text: "§r" }] });
 }
 
 export function serialize(state) {

@@ -147,7 +147,7 @@ test("harmony: the status is the band icon and name for every band; saved state 
   const entries = catalogEntries();
   for (const [h, band] of [[10, "friend"], [0, "guest"], [-5, "uneasy"], [-20, "shunned"], [-40, "hated"]]) {
     assert.deepEqual(H.statusText(hs(h)), { rawtext: [{ text: H.BAND_ICONS[band] }, { translate: `lothlorien.message.status.${band}` }] }, band);
-    assert.deepEqual(H.statusLine(hs(h)), { translate: "lothlorien.message.status.line", with: { rawtext: [{ rawtext: [{ text: H.BAND_ICONS[band] }, { text: "§7" }, { translate: `lothlorien.message.status.${band}` }, { text: "§r" }] }] } }, `${band}: dialog line, grey after the icon`);
+    assert.deepEqual(H.statusLine(hs(h)), { translate: "lothlorien.message.status.line", with: { rawtext: [{ rawtext: [{ text: H.BAND_ICONS[band] }, { text: "§8" }, { translate: `lothlorien.message.status.${band}` }, { text: "§r" }] }] } }, `${band}: dialog line, grey after the icon`);
     assert.ok(entries[`lothlorien.message.status.${band}`], band);
   }
   const glyphs = Object.values(H.BAND_ICONS).map((i) => i.trim());

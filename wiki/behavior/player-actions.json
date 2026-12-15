@@ -1704,7 +1704,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/harmony.js",
-        "sha256": "229d2dac0e1afed612cbeb44f4051ff3a14ffa73271b3fb2aa51ece3899384c7"
+        "sha256": "ddeb7dd3fc3cbe3a874bebb0b62de9e890e32bacca52f4b1d48106b839460e65"
       },
       {
         "path": "lothlorien_bp/scripts/harmony_game.js",
@@ -1719,7 +1719,7 @@
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/harmony.js",
-        "sha256": "229d2dac0e1afed612cbeb44f4051ff3a14ffa73271b3fb2aa51ece3899384c7"
+        "sha256": "ddeb7dd3fc3cbe3a874bebb0b62de9e890e32bacca52f4b1d48106b839460e65"
       },
       {
         "path": "lothlorien_bp/scripts/harmony_game.js",
@@ -1731,7 +1731,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/loremaster.js",
-        "sha256": "aa05607744317001d3f0a15ef1cbb01377a13207dca8d9e5ee9cb4655c61fba1"
+        "sha256": "8bc31b0656662febba3d70cfde5ea3c9387a47c65eba997a5741152389c162fc"
       },
       {
         "path": "lothlorien_bp/scripts/trade.js",
@@ -1746,7 +1746,7 @@
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/harmony.js",
-        "sha256": "229d2dac0e1afed612cbeb44f4051ff3a14ffa73271b3fb2aa51ece3899384c7"
+        "sha256": "ddeb7dd3fc3cbe3a874bebb0b62de9e890e32bacca52f4b1d48106b839460e65"
       },
       {
         "path": "lothlorien_bp/scripts/harmony_game.js",
@@ -1811,7 +1811,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/renown_game.js",
-        "sha256": "1561004ed39376f8e22f477e11b26e5d2f75a1f5b902eb7f4d637613402813a4"
+        "sha256": "d03a767ea6f52e892ce8321677f518f069b985ffa9c8c1565e6cd3f245cf42dd"
       },
       {
         "path": "lothlorien_bp/scripts/renown_rules.js",
@@ -1842,6 +1842,21 @@
       {
         "path": "lothlorien_bp/scripts/welcome.js",
         "sha256": "c308167c34d123d5f9f2d9fe3ca748d6273ec87f5e23094e479015e29a762f2d"
+      }
+    ]
+  },
+  {
+    "featureId": "lothlorien:quests",
+    "id": "lothlorien:quests/book",
+    "text": "The Loremaster speaks to you from an illuminated book: his words on the left page, your choices on the right. When you bring a request to a gardener, healer, woodwright or lamplighter, their choices appear on a parchment note.",
+    "evidence": [
+      {
+        "path": "lothlorien_bp/scripts/loremaster.js",
+        "sha256": "8bc31b0656662febba3d70cfde5ea3c9387a47c65eba997a5741152389c162fc"
+      },
+      {
+        "path": "lothlorien_rp/ui/server_form.json",
+        "sha256": "b3a01b32d352d422f4666ddbcac30e35b70d5455cadc6a434d7b6f71841203fa"
       }
     ]
   },
@@ -1999,7 +2014,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/loremaster.js",
-        "sha256": "aa05607744317001d3f0a15ef1cbb01377a13207dca8d9e5ee9cb4655c61fba1"
+        "sha256": "8bc31b0656662febba3d70cfde5ea3c9387a47c65eba997a5741152389c162fc"
       },
       {
         "path": "lothlorien_bp/scripts/main.js",
@@ -2444,7 +2459,7 @@
       },
       {
         "path": "lothlorien_bp/structures/lothlorien/village/central_mallorn_01.mcstructure",
-        "sha256": "a6c0ecc6b3dcfb64408e710605f5f57f636878931aa5d9990fcd67c896ed8971"
+        "sha256": "e2395f20ba416bfde07be7a1304d499c36846a5cdafa9852425798a04d91505a"
       },
       {
         "path": "lothlorien_bp/structures/lothlorien/village/combo_node_a_north_bridge_7.mcstructure",
@@ -2540,11 +2555,11 @@
       },
       {
         "path": "lothlorien_bp/structures/lothlorien/village/crown_central_a.mcstructure",
-        "sha256": "a6453986f0180a2ded82245019f056f58dccd6f55d86d718670ef7d3ddd4a572"
+        "sha256": "20b4520d7e394be044397d6321f8d7af18bb48f0da0763db4336dbd399b3d992"
       },
       {
         "path": "lothlorien_bp/structures/lothlorien/village/crown_central_b.mcstructure",
-        "sha256": "056dc0c217010cd0a16a32f48ed7014242db786eb5c8c309f24d676eedd480d3"
+        "sha256": "4f8de8e895f5ae50e40330cf7120f4956bc5bdbd69d59b7a49a10fecc647bd56"
       },
       {
         "path": "lothlorien_bp/structures/lothlorien/village/crown_large.mcstructure",

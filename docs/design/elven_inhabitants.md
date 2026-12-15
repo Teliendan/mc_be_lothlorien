@@ -123,6 +123,30 @@ The mod has no guide book, so new players are pointed to the Loremaster: `welcom
 per world, 100 ticks after the first spawn, and sets the player dynamic property `lothlorien:welcomed`. Players of
 existing worlds get it once too (accepted). Tests `tests/welcome.mjs` (suite `welcome`). Not yet seen in game.
 
+### Loremaster book (owner 2026-12-15, accepted in game)
+
+The Loremaster's forms open as an illuminated book and a trader's hand-over form as a one-page parchment note
+(proposal B of four, owner's pick 2026-12-14). Same `ActionFormData`; only the look changes, and without the RP
+layout the forms read as plain dialogs.
+
+- **Files:** `tools/make_loremaster_book.py` (generator `make_loremaster_book`) draws `textures/ui/lothlorien_book/*`
+  and writes `lothlorien_rp/ui/server_form.json`; `loremaster.js` adds the title markers (`BOOK_TITLE`,
+  `NOTE_TITLE`: formatting codes, invisible in a plain form) and `CAP`. The method (title marker picks the layout,
+  shared family marker hides the vanilla form, collection buttons): workspace `bedrock-scripting`
+  `references/guide-books.md`.
+- **Layout:** left page = body (scrolls), right page = buttons (scroll), the close button top right (touch screens).
+  Label, header and divider form elements are not drawn: the book shows only body and buttons.
+- **Initial:** friend and guest greetings start with "Mae govannen" in every locale, followed by ", " or ". ".
+  `CAP` in front of it lets the layout cut that prefix: the gold M with "ae govannen," beside it on the M's bottom
+  line, the rest of the greeting below at full width. Owner decisions: one rule for all languages, no per-language
+  splits (an earlier wrap of three words beside the letter, measured per locale, was rejected); no emblem on other
+  screens (the mallorn emblem looked like "a mushroom or a spoon"), they start at the top of the page.
+- **Colours:** text sits on cream, so the form colour codes are dark: info lines `§8`, ready/done/bring lines `§2`
+  (catalog). `lore.saplings.counted` and `lore.chapter.opened` are chat lines and lost their codes in the catalog;
+  `renown_game.js` adds `§7` / `§f` in chat.
+- **Icons:** teaching, kin task, back and farewell use the book's own icons; lesson and request icons are unchanged.
+- Verified in game 2026-12-15 (owner): book and note, buttons, Back, quest lines, scrolling, readability.
+
 ## 4. Shops
 
 **Rule (owner):** elves sell what is rare, not renewable, or would otherwise be taken from the forest, **not what a crafting table makes**.

@@ -370,7 +370,7 @@ lothlorien.message.status.shunned=Shunned by Lothlórien
 ## Context: Action-bar label while the player is in the Hated band (Harmony -30 to -60): the forest hates the player and its wardens attack on sight. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.
 lothlorien.message.status.hated=Hated by Lothlórien
 ## Context: Line on top of an elf dialog window (Loremaster, trader delivery window) showing the player's current Harmony band: a grey label, then the band icon and band name. It is information, not the elf's speech. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60).
-lothlorien.message.status.line=§7Harmony:§r %s
+lothlorien.message.status.line=§8Harmony:§r %s
 ## Context: Chat line when Harmony falls from Guest (or Friend) into the Uneasy band.. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.
 lothlorien.message.harmony.worse.uneasy=§6The forest frowns upon your deeds.
 ## Context: Chat line when Harmony falls into the Shunned band (-15 to -29), from a better band.. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.
@@ -464,7 +464,7 @@ lothlorien.message.lore.deliver.ok=§aThe task is done. The Galadhrim are gratef
 ## Context: Line in the Loremaster form when the player pressed Deliver but does not carry all the asked items. Grey.
 lothlorien.message.lore.deliver.missing=§7You do not carry what is asked.
 ## Context: Progress of the task 'plant five Mallorn acorns': how many saplings stand, of how many asked. Shown in chat after planting and in the task form. Both %s are plain numbers. Grey.
-lothlorien.message.lore.saplings.counted=§7Saplings set in the wood: %s of %s.
+lothlorien.message.lore.saplings.counted=Saplings set in the wood: %s of %s.
 ## Context: Line in the Loremaster form when the player pressed Deliver on the sapling task but fewer saplings still stand than were asked. Grey.
 lothlorien.message.lore.saplings.missing=§7Not all the saplings still stand.
 ## Context: Progress line of an item task: how many of the asked items the player carries. Both %s are plain numbers.
@@ -472,7 +472,7 @@ lothlorien.message.lore.req.have=In your pack: %s of %s items.
 ## Context: Chat line when a lesson of the Loremaster is completed. %s is the lesson name. Green.
 lothlorien.message.lore.done.lesson=§aLesson complete: %s
 ## Context: Chat line when all lessons of a chapter are complete and the next chapter of the Loremaster's teaching opens.
-lothlorien.message.lore.chapter.opened=§fThe Loremaster has more to teach you.
+lothlorien.message.lore.chapter.opened=The Loremaster has more to teach you.
 ## Context: Chat line when a player in the Shunned band (Harmony -15 to -29) uses the Loremaster: he refuses to speak, only this hint.
 lothlorien.message.lore.shunned=§7Learn to live in peace with the forest, then return.
 ## Context: Developer diagnostic shown to the player who runs /scriptevent lothlorien:renown. Translate labels; keep technical tokens and the command.
@@ -574,11 +574,11 @@ lothlorien.message.lore.task.header=Your task:
 ## Context: Line in a deed lesson screen naming the goal the player must reach. %s is the goal sentence.
 lothlorien.message.lore.lesson.task=Your task: %s
 ## Context: Second line of the current-task button (grey) and status line of the task screen while the task is still being done.
-lothlorien.message.lore.status.active=§7Not done yet
+lothlorien.message.lore.status.active=§8Not done yet
 ## Context: Second line of the current-task button (green) when the task is complete and only needs to be turned in to the Loremaster.
-lothlorien.message.lore.status.ready=§aReturn to me
+lothlorien.message.lore.status.ready=§2Return to me
 ## Context: Status line on the task screen when the task is complete.
-lothlorien.message.lore.status.done=§aDone
+lothlorien.message.lore.status.done=§2Done
 ## Context: Chat line when the player completes the deed of the current lesson in the field. %s is the lesson name.
 lothlorien.message.lore.ready.chat=§a%s: done. Return to the Loremaster.
 ## Context: Chat line when the player's Harmony reaches the level the Harmony lesson asks for while that lesson is the current task.
@@ -656,13 +656,13 @@ lothlorien.message.lore.where.none.woodwright=Our village has no woodwright any 
 ## Context: Fallback line under a request of the lamplighter: no lamplighter lives near the Loremaster, so he takes the request himself and says other villages may still have one. Address the player without assuming gender; "their" is neutral.
 lothlorien.message.lore.where.none.lamplighter=Our village has no lamplighter any more, so I ask in their place. Bring it to me; other villages may still have their lamplighters.
 ## Context: Second line of the current-task button (green) when a request of the gardener is ready: it is handed over to the gardener, not to the Loremaster.
-lothlorien.message.lore.status.bring.gardener=§aBring it to the gardener
+lothlorien.message.lore.status.bring.gardener=§2Bring it to the gardener
 ## Context: Second line of the current-task button (green) when a request of the healer is ready: it is handed over to the healer, not to the Loremaster.
-lothlorien.message.lore.status.bring.healer=§aBring it to the healer
+lothlorien.message.lore.status.bring.healer=§2Bring it to the healer
 ## Context: Second line of the current-task button (green) when a request of the woodwright is ready: it is handed over to the woodwright, not to the Loremaster.
-lothlorien.message.lore.status.bring.woodwright=§aBring it to the woodwright
+lothlorien.message.lore.status.bring.woodwright=§2Bring it to the woodwright
 ## Context: Second line of the current-task button (green) when a request of the lamplighter is ready: it is handed over to the lamplighter, not to the Loremaster.
-lothlorien.message.lore.status.bring.lamplighter=§aBring it to the lamplighter
+lothlorien.message.lore.status.bring.lamplighter=§2Bring it to the lamplighter
 ## Context: Button on the small form of a trader elf that hands the ready request over (items are taken from the pack, or the planted saplings are counted). Shown only when the request is ready.
 lothlorien.message.lore.btn.handover=Hand over
 ## Context: Interaction prompt for handing the current request over to the elf (opens the small form with the request). Shown only to a player who carries a request of this elf’s profession.

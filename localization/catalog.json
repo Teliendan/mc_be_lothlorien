@@ -10357,7 +10357,7 @@
           }
         },
         "lothlorien.message.status.line": {
-          "source": "§7Harmony:§r %s",
+          "source": "§8Harmony:§r %s",
           "context": {
             "meaning": "Line on top of an elf dialog window (Loremaster, trader delivery window) showing the player's current Harmony band: a grey label, then the band icon and band name. It is information, not the elf's speech. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60).",
             "location": "lothlorien_rp: first line of the body of a Loremaster or trader dialog form",
@@ -10379,43 +10379,43 @@
           ],
           "translations": {
             "cs_CZ": {
-              "text": "§7Soulad:§r %s",
-              "based_on": "0d6f8de47ec8b43277249a0c4b8122c457d16ea043b5e60cdb3fa010ba682283",
+              "text": "§8Soulad:§r %s",
+              "based_on": "d107328fe2c74da246750a9f2f4b7aefd92675687f31e3290716c98b419602bd",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§7Armonía:§r %s",
-              "based_on": "0d6f8de47ec8b43277249a0c4b8122c457d16ea043b5e60cdb3fa010ba682283",
+              "text": "§8Armonía:§r %s",
+              "based_on": "d107328fe2c74da246750a9f2f4b7aefd92675687f31e3290716c98b419602bd",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§7Armonía:§r %s",
-              "based_on": "0d6f8de47ec8b43277249a0c4b8122c457d16ea043b5e60cdb3fa010ba682283",
+              "text": "§8Armonía:§r %s",
+              "based_on": "d107328fe2c74da246750a9f2f4b7aefd92675687f31e3290716c98b419602bd",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§7Harmonia:§r %s",
-              "based_on": "0d6f8de47ec8b43277249a0c4b8122c457d16ea043b5e60cdb3fa010ba682283",
+              "text": "§8Harmonia:§r %s",
+              "based_on": "d107328fe2c74da246750a9f2f4b7aefd92675687f31e3290716c98b419602bd",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§7Harmonia:§r %s",
-              "based_on": "0d6f8de47ec8b43277249a0c4b8122c457d16ea043b5e60cdb3fa010ba682283",
+              "text": "§8Harmonia:§r %s",
+              "based_on": "d107328fe2c74da246750a9f2f4b7aefd92675687f31e3290716c98b419602bd",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§7Harmonie:§r %s",
-              "based_on": "0d6f8de47ec8b43277249a0c4b8122c457d16ea043b5e60cdb3fa010ba682283",
+              "text": "§8Harmonie:§r %s",
+              "based_on": "d107328fe2c74da246750a9f2f4b7aefd92675687f31e3290716c98b419602bd",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§7Harmonie :§r %s",
-              "based_on": "0d6f8de47ec8b43277249a0c4b8122c457d16ea043b5e60cdb3fa010ba682283",
+              "text": "§8Harmonie :§r %s",
+              "based_on": "d107328fe2c74da246750a9f2f4b7aefd92675687f31e3290716c98b419602bd",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§7Harmonia:§r %s",
-              "based_on": "0d6f8de47ec8b43277249a0c4b8122c457d16ea043b5e60cdb3fa010ba682283",
+              "text": "§8Harmonia:§r %s",
+              "based_on": "d107328fe2c74da246750a9f2f4b7aefd92675687f31e3290716c98b419602bd",
               "status": "ai-draft"
             }
           }
@@ -13107,7 +13107,7 @@
           }
         },
         "lothlorien.message.lore.saplings.counted": {
-          "source": "§7Saplings set in the wood: %s of %s.",
+          "source": "Saplings set in the wood: %s of %s.",
           "context": {
             "meaning": "Progress of the task 'plant five Mallorn acorns': how many saplings stand, of how many asked. Shown in chat after planting and in the task form. Both %s are plain numbers. Grey.",
             "location": "lothlorien_rp: chat message",
@@ -13134,43 +13134,43 @@
           ],
           "translations": {
             "cs_CZ": {
-              "text": "§7Zasazených sazenic v lese: %s z %s.",
-              "based_on": "804a897a146ef11560c1c49f5ef68ffe993e8d253d8d84d99678ca61a36ae89e",
+              "text": "Zasazených sazenic v lese: %s z %s.",
+              "based_on": "b86d4ba4f6b1c589b203d39ba2ca31a701c0fae527665c83fa89fa7e31cfed2a",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§7Brotes plantados en el bosque: %s de %s.",
-              "based_on": "804a897a146ef11560c1c49f5ef68ffe993e8d253d8d84d99678ca61a36ae89e",
+              "text": "Brotes plantados en el bosque: %s de %s.",
+              "based_on": "b86d4ba4f6b1c589b203d39ba2ca31a701c0fae527665c83fa89fa7e31cfed2a",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§7Retoños plantados en el bosque: %s de %s.",
-              "based_on": "804a897a146ef11560c1c49f5ef68ffe993e8d253d8d84d99678ca61a36ae89e",
+              "text": "Retoños plantados en el bosque: %s de %s.",
+              "based_on": "b86d4ba4f6b1c589b203d39ba2ca31a701c0fae527665c83fa89fa7e31cfed2a",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§7Rebentos plantados na floresta: %s de %s.",
-              "based_on": "804a897a146ef11560c1c49f5ef68ffe993e8d253d8d84d99678ca61a36ae89e",
+              "text": "Rebentos plantados na floresta: %s de %s.",
+              "based_on": "b86d4ba4f6b1c589b203d39ba2ca31a701c0fae527665c83fa89fa7e31cfed2a",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§7Mudas plantadas na floresta: %s de %s.",
-              "based_on": "804a897a146ef11560c1c49f5ef68ffe993e8d253d8d84d99678ca61a36ae89e",
+              "text": "Mudas plantadas na floresta: %s de %s.",
+              "based_on": "b86d4ba4f6b1c589b203d39ba2ca31a701c0fae527665c83fa89fa7e31cfed2a",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§7Im Wald gepflanzte Setzlinge: %s von %s.",
-              "based_on": "804a897a146ef11560c1c49f5ef68ffe993e8d253d8d84d99678ca61a36ae89e",
+              "text": "Im Wald gepflanzte Setzlinge: %s von %s.",
+              "based_on": "b86d4ba4f6b1c589b203d39ba2ca31a701c0fae527665c83fa89fa7e31cfed2a",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§7Pousses plantées dans la forêt : %s sur %s.",
-              "based_on": "804a897a146ef11560c1c49f5ef68ffe993e8d253d8d84d99678ca61a36ae89e",
+              "text": "Pousses plantées dans la forêt : %s sur %s.",
+              "based_on": "b86d4ba4f6b1c589b203d39ba2ca31a701c0fae527665c83fa89fa7e31cfed2a",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§7Posadzone w lesie sadzonki: %s z %s.",
-              "based_on": "804a897a146ef11560c1c49f5ef68ffe993e8d253d8d84d99678ca61a36ae89e",
+              "text": "Posadzone w lesie sadzonki: %s z %s.",
+              "based_on": "b86d4ba4f6b1c589b203d39ba2ca31a701c0fae527665c83fa89fa7e31cfed2a",
               "status": "ai-draft"
             }
           }
@@ -13367,7 +13367,7 @@
           }
         },
         "lothlorien.message.lore.chapter.opened": {
-          "source": "§fThe Loremaster has more to teach you.",
+          "source": "The Loremaster has more to teach you.",
           "context": {
             "meaning": "Chat line when all lessons of a chapter are complete and the next chapter of the Loremaster's teaching opens.",
             "location": "lothlorien_rp: chat message",
@@ -13383,43 +13383,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "§fMudrc vás může naučit ještě víc.",
-              "based_on": "05211644de2cd10e3fe193e4de09f2d594f13bc6c58bc37138f213e22210ed5d",
+              "text": "Mudrc vás může naučit ještě víc.",
+              "based_on": "5d07bd468cdf8e7c2d5a84a9e9565948c1ce20c38ce9fe8e198287a22eeb72d2",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§fEl Maestro del saber tiene más que enseñarte.",
-              "based_on": "05211644de2cd10e3fe193e4de09f2d594f13bc6c58bc37138f213e22210ed5d",
+              "text": "El Maestro del saber tiene más que enseñarte.",
+              "based_on": "5d07bd468cdf8e7c2d5a84a9e9565948c1ce20c38ce9fe8e198287a22eeb72d2",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§fEl Maestro del saber tiene más que enseñarte.",
-              "based_on": "05211644de2cd10e3fe193e4de09f2d594f13bc6c58bc37138f213e22210ed5d",
+              "text": "El Maestro del saber tiene más que enseñarte.",
+              "based_on": "5d07bd468cdf8e7c2d5a84a9e9565948c1ce20c38ce9fe8e198287a22eeb72d2",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§fO Mestre do Saber tem mais para te ensinar.",
-              "based_on": "05211644de2cd10e3fe193e4de09f2d594f13bc6c58bc37138f213e22210ed5d",
+              "text": "O Mestre do Saber tem mais para te ensinar.",
+              "based_on": "5d07bd468cdf8e7c2d5a84a9e9565948c1ce20c38ce9fe8e198287a22eeb72d2",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§fO Mestre do Saber tem mais a ensinar.",
-              "based_on": "05211644de2cd10e3fe193e4de09f2d594f13bc6c58bc37138f213e22210ed5d",
+              "text": "O Mestre do Saber tem mais a ensinar.",
+              "based_on": "5d07bd468cdf8e7c2d5a84a9e9565948c1ce20c38ce9fe8e198287a22eeb72d2",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§fDer Lehrmeister hat dir noch mehr beizubringen.",
-              "based_on": "05211644de2cd10e3fe193e4de09f2d594f13bc6c58bc37138f213e22210ed5d",
+              "text": "Der Lehrmeister hat dir noch mehr beizubringen.",
+              "based_on": "5d07bd468cdf8e7c2d5a84a9e9565948c1ce20c38ce9fe8e198287a22eeb72d2",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§fLe Maître du savoir a encore à vous apprendre.",
-              "based_on": "05211644de2cd10e3fe193e4de09f2d594f13bc6c58bc37138f213e22210ed5d",
+              "text": "Le Maître du savoir a encore à vous apprendre.",
+              "based_on": "5d07bd468cdf8e7c2d5a84a9e9565948c1ce20c38ce9fe8e198287a22eeb72d2",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§fMistrz wiedzy może cię nauczyć jeszcze więcej.",
-              "based_on": "05211644de2cd10e3fe193e4de09f2d594f13bc6c58bc37138f213e22210ed5d",
+              "text": "Mistrz wiedzy może cię nauczyć jeszcze więcej.",
+              "based_on": "5d07bd468cdf8e7c2d5a84a9e9565948c1ce20c38ce9fe8e198287a22eeb72d2",
               "status": "ai-draft"
             }
           }
@@ -16323,7 +16323,7 @@
           }
         },
         "lothlorien.message.lore.status.active": {
-          "source": "§7Not done yet",
+          "source": "§8Not done yet",
           "context": {
             "meaning": "Second line of the current-task button (grey) and status line of the task screen while the task is still being done.",
             "location": "lothlorien_rp: button of a Loremaster dialog form",
@@ -16339,49 +16339,49 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "§7Ještě nesplněno",
-              "based_on": "aab7f5c59effaa242a629023b3ad1e26c0a083df48d89f09b008e387cccf8d6f",
+              "text": "§8Ještě nesplněno",
+              "based_on": "faf3cb39dca347837d99559795c7afc28767a6a2a6db7f98abb667d1df6c34c1",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§7Aún sin cumplir",
-              "based_on": "aab7f5c59effaa242a629023b3ad1e26c0a083df48d89f09b008e387cccf8d6f",
+              "text": "§8Aún sin cumplir",
+              "based_on": "faf3cb39dca347837d99559795c7afc28767a6a2a6db7f98abb667d1df6c34c1",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§7Aún sin cumplir",
-              "based_on": "aab7f5c59effaa242a629023b3ad1e26c0a083df48d89f09b008e387cccf8d6f",
+              "text": "§8Aún sin cumplir",
+              "based_on": "faf3cb39dca347837d99559795c7afc28767a6a2a6db7f98abb667d1df6c34c1",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§7Ainda por cumprir",
-              "based_on": "aab7f5c59effaa242a629023b3ad1e26c0a083df48d89f09b008e387cccf8d6f",
+              "text": "§8Ainda por cumprir",
+              "based_on": "faf3cb39dca347837d99559795c7afc28767a6a2a6db7f98abb667d1df6c34c1",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§7Ainda não cumprida",
-              "based_on": "aab7f5c59effaa242a629023b3ad1e26c0a083df48d89f09b008e387cccf8d6f",
+              "text": "§8Ainda não cumprida",
+              "based_on": "faf3cb39dca347837d99559795c7afc28767a6a2a6db7f98abb667d1df6c34c1",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§7Noch nicht erledigt",
-              "based_on": "aab7f5c59effaa242a629023b3ad1e26c0a083df48d89f09b008e387cccf8d6f",
+              "text": "§8Noch nicht erledigt",
+              "based_on": "faf3cb39dca347837d99559795c7afc28767a6a2a6db7f98abb667d1df6c34c1",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§7Pas encore accomplie",
-              "based_on": "aab7f5c59effaa242a629023b3ad1e26c0a083df48d89f09b008e387cccf8d6f",
+              "text": "§8Pas encore accomplie",
+              "based_on": "faf3cb39dca347837d99559795c7afc28767a6a2a6db7f98abb667d1df6c34c1",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§7Jeszcze niewykonane",
-              "based_on": "aab7f5c59effaa242a629023b3ad1e26c0a083df48d89f09b008e387cccf8d6f",
+              "text": "§8Jeszcze niewykonane",
+              "based_on": "faf3cb39dca347837d99559795c7afc28767a6a2a6db7f98abb667d1df6c34c1",
               "status": "ai-draft"
             }
           }
         },
         "lothlorien.message.lore.status.ready": {
-          "source": "§aReturn to me",
+          "source": "§2Return to me",
           "context": {
             "meaning": "Second line of the current-task button (green) when the task is complete and only needs to be turned in to the Loremaster.",
             "location": "lothlorien_rp: button of a Loremaster dialog form",
@@ -16397,49 +16397,49 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "§aVraťte se ke mně",
-              "based_on": "8eea36ab80b65a27dfc86b04e9b263aa8fb7652369c82591527acaed127ec768",
+              "text": "§2Vraťte se ke mně",
+              "based_on": "ca212a67d544591336d14c6cd4ec73acda2efbfea11c00b8356851619bcfc658",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§aVuelve a verme",
-              "based_on": "8eea36ab80b65a27dfc86b04e9b263aa8fb7652369c82591527acaed127ec768",
+              "text": "§2Vuelve a verme",
+              "based_on": "ca212a67d544591336d14c6cd4ec73acda2efbfea11c00b8356851619bcfc658",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§aVuelve conmigo",
-              "based_on": "8eea36ab80b65a27dfc86b04e9b263aa8fb7652369c82591527acaed127ec768",
+              "text": "§2Vuelve conmigo",
+              "based_on": "ca212a67d544591336d14c6cd4ec73acda2efbfea11c00b8356851619bcfc658",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§aVolta a falar comigo",
-              "based_on": "8eea36ab80b65a27dfc86b04e9b263aa8fb7652369c82591527acaed127ec768",
+              "text": "§2Volta a falar comigo",
+              "based_on": "ca212a67d544591336d14c6cd4ec73acda2efbfea11c00b8356851619bcfc658",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§aVolte até mim",
-              "based_on": "8eea36ab80b65a27dfc86b04e9b263aa8fb7652369c82591527acaed127ec768",
+              "text": "§2Volte até mim",
+              "based_on": "ca212a67d544591336d14c6cd4ec73acda2efbfea11c00b8356851619bcfc658",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§aKehre zu mir zurück",
-              "based_on": "8eea36ab80b65a27dfc86b04e9b263aa8fb7652369c82591527acaed127ec768",
+              "text": "§2Kehre zu mir zurück",
+              "based_on": "ca212a67d544591336d14c6cd4ec73acda2efbfea11c00b8356851619bcfc658",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§aRevenez me voir",
-              "based_on": "8eea36ab80b65a27dfc86b04e9b263aa8fb7652369c82591527acaed127ec768",
+              "text": "§2Revenez me voir",
+              "based_on": "ca212a67d544591336d14c6cd4ec73acda2efbfea11c00b8356851619bcfc658",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§aWróć do mnie",
-              "based_on": "8eea36ab80b65a27dfc86b04e9b263aa8fb7652369c82591527acaed127ec768",
+              "text": "§2Wróć do mnie",
+              "based_on": "ca212a67d544591336d14c6cd4ec73acda2efbfea11c00b8356851619bcfc658",
               "status": "ai-draft"
             }
           }
         },
         "lothlorien.message.lore.status.done": {
-          "source": "§aDone",
+          "source": "§2Done",
           "context": {
             "meaning": "Status line on the task screen when the task is complete.",
             "location": "lothlorien_rp: body text of a Loremaster dialog form",
@@ -16455,43 +16455,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "§aSplněno",
-              "based_on": "2541508e671012b2bbed85684ad3b23c14b7dd3ef7dcf8833f3676e4a03535bc",
+              "text": "§2Splněno",
+              "based_on": "3c3dfe8110457a7b3625da55d5c5f88b79b7f78de11e63e5c47b38ba259ea7dc",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§aCumplida",
-              "based_on": "2541508e671012b2bbed85684ad3b23c14b7dd3ef7dcf8833f3676e4a03535bc",
+              "text": "§2Cumplida",
+              "based_on": "3c3dfe8110457a7b3625da55d5c5f88b79b7f78de11e63e5c47b38ba259ea7dc",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§aCumplida",
-              "based_on": "2541508e671012b2bbed85684ad3b23c14b7dd3ef7dcf8833f3676e4a03535bc",
+              "text": "§2Cumplida",
+              "based_on": "3c3dfe8110457a7b3625da55d5c5f88b79b7f78de11e63e5c47b38ba259ea7dc",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§aCumprida",
-              "based_on": "2541508e671012b2bbed85684ad3b23c14b7dd3ef7dcf8833f3676e4a03535bc",
+              "text": "§2Cumprida",
+              "based_on": "3c3dfe8110457a7b3625da55d5c5f88b79b7f78de11e63e5c47b38ba259ea7dc",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§aCumprida",
-              "based_on": "2541508e671012b2bbed85684ad3b23c14b7dd3ef7dcf8833f3676e4a03535bc",
+              "text": "§2Cumprida",
+              "based_on": "3c3dfe8110457a7b3625da55d5c5f88b79b7f78de11e63e5c47b38ba259ea7dc",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§aErledigt",
-              "based_on": "2541508e671012b2bbed85684ad3b23c14b7dd3ef7dcf8833f3676e4a03535bc",
+              "text": "§2Erledigt",
+              "based_on": "3c3dfe8110457a7b3625da55d5c5f88b79b7f78de11e63e5c47b38ba259ea7dc",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§aAccomplie",
-              "based_on": "2541508e671012b2bbed85684ad3b23c14b7dd3ef7dcf8833f3676e4a03535bc",
+              "text": "§2Accomplie",
+              "based_on": "3c3dfe8110457a7b3625da55d5c5f88b79b7f78de11e63e5c47b38ba259ea7dc",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§aWykonane",
-              "based_on": "2541508e671012b2bbed85684ad3b23c14b7dd3ef7dcf8833f3676e4a03535bc",
+              "text": "§2Wykonane",
+              "based_on": "3c3dfe8110457a7b3625da55d5c5f88b79b7f78de11e63e5c47b38ba259ea7dc",
               "status": "ai-draft"
             }
           }
@@ -18724,7 +18724,7 @@
           }
         },
         "lothlorien.message.lore.status.bring.gardener": {
-          "source": "§aBring it to the gardener",
+          "source": "§2Bring it to the gardener",
           "context": {
             "meaning": "Second line of the current-task button (green) when a request of the gardener is ready: it is handed over to the gardener, not to the Loremaster.",
             "location": "lothlorien_rp: button of a Loremaster dialog form (second line of the task button, green)",
@@ -18739,49 +18739,49 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "§aDoneste to zahradníkovi",
-              "based_on": "573f0765311603e72e857adae490f69252f63b3dc9e9a914963847d2340579d4",
+              "text": "§2Doneste to zahradníkovi",
+              "based_on": "921d59f8052df22c53d59ff7f08f8c15c19f56672f97d81d188825b0be1bde1b",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§aLlévaselo al jardinero",
-              "based_on": "573f0765311603e72e857adae490f69252f63b3dc9e9a914963847d2340579d4",
+              "text": "§2Llévaselo al jardinero",
+              "based_on": "921d59f8052df22c53d59ff7f08f8c15c19f56672f97d81d188825b0be1bde1b",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§aLlévalo al jardinero",
-              "based_on": "573f0765311603e72e857adae490f69252f63b3dc9e9a914963847d2340579d4",
+              "text": "§2Llévalo al jardinero",
+              "based_on": "921d59f8052df22c53d59ff7f08f8c15c19f56672f97d81d188825b0be1bde1b",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§aLeva-o ao jardineiro",
-              "based_on": "573f0765311603e72e857adae490f69252f63b3dc9e9a914963847d2340579d4",
+              "text": "§2Leva-o ao jardineiro",
+              "based_on": "921d59f8052df22c53d59ff7f08f8c15c19f56672f97d81d188825b0be1bde1b",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§aLeve ao jardineiro",
-              "based_on": "573f0765311603e72e857adae490f69252f63b3dc9e9a914963847d2340579d4",
+              "text": "§2Leve ao jardineiro",
+              "based_on": "921d59f8052df22c53d59ff7f08f8c15c19f56672f97d81d188825b0be1bde1b",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§aBring es zum Gärtner",
-              "based_on": "573f0765311603e72e857adae490f69252f63b3dc9e9a914963847d2340579d4",
+              "text": "§2Bring es zum Gärtner",
+              "based_on": "921d59f8052df22c53d59ff7f08f8c15c19f56672f97d81d188825b0be1bde1b",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§aApportez-le au jardinier",
-              "based_on": "573f0765311603e72e857adae490f69252f63b3dc9e9a914963847d2340579d4",
+              "text": "§2Apportez-le au jardinier",
+              "based_on": "921d59f8052df22c53d59ff7f08f8c15c19f56672f97d81d188825b0be1bde1b",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§aZanieś to ogrodnikowi",
-              "based_on": "573f0765311603e72e857adae490f69252f63b3dc9e9a914963847d2340579d4",
+              "text": "§2Zanieś to ogrodnikowi",
+              "based_on": "921d59f8052df22c53d59ff7f08f8c15c19f56672f97d81d188825b0be1bde1b",
               "status": "ai-draft"
             }
           }
         },
         "lothlorien.message.lore.status.bring.healer": {
-          "source": "§aBring it to the healer",
+          "source": "§2Bring it to the healer",
           "context": {
             "meaning": "Second line of the current-task button (green) when a request of the healer is ready: it is handed over to the healer, not to the Loremaster.",
             "location": "lothlorien_rp: button of a Loremaster dialog form (second line of the task button, green)",
@@ -18796,49 +18796,49 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "§aDoneste to léčiteli",
-              "based_on": "c07ba2eff19bc2d71968236c18314de7f3a7ab95d1790aa5c1256132d29f8d9b",
+              "text": "§2Doneste to léčiteli",
+              "based_on": "ebfe5e4273a490e77ac1422d4309dcc82981afa8dc0939b6ce74f7ab491c2f44",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§aLlévaselo al sanador",
-              "based_on": "c07ba2eff19bc2d71968236c18314de7f3a7ab95d1790aa5c1256132d29f8d9b",
+              "text": "§2Llévaselo al sanador",
+              "based_on": "ebfe5e4273a490e77ac1422d4309dcc82981afa8dc0939b6ce74f7ab491c2f44",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§aLlévalo al sanador",
-              "based_on": "c07ba2eff19bc2d71968236c18314de7f3a7ab95d1790aa5c1256132d29f8d9b",
+              "text": "§2Llévalo al sanador",
+              "based_on": "ebfe5e4273a490e77ac1422d4309dcc82981afa8dc0939b6ce74f7ab491c2f44",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§aLeva-o ao curandeiro",
-              "based_on": "c07ba2eff19bc2d71968236c18314de7f3a7ab95d1790aa5c1256132d29f8d9b",
+              "text": "§2Leva-o ao curandeiro",
+              "based_on": "ebfe5e4273a490e77ac1422d4309dcc82981afa8dc0939b6ce74f7ab491c2f44",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§aLeve ao curandeiro",
-              "based_on": "c07ba2eff19bc2d71968236c18314de7f3a7ab95d1790aa5c1256132d29f8d9b",
+              "text": "§2Leve ao curandeiro",
+              "based_on": "ebfe5e4273a490e77ac1422d4309dcc82981afa8dc0939b6ce74f7ab491c2f44",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§aBring es zum Heiler",
-              "based_on": "c07ba2eff19bc2d71968236c18314de7f3a7ab95d1790aa5c1256132d29f8d9b",
+              "text": "§2Bring es zum Heiler",
+              "based_on": "ebfe5e4273a490e77ac1422d4309dcc82981afa8dc0939b6ce74f7ab491c2f44",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§aApportez-le au guérisseur",
-              "based_on": "c07ba2eff19bc2d71968236c18314de7f3a7ab95d1790aa5c1256132d29f8d9b",
+              "text": "§2Apportez-le au guérisseur",
+              "based_on": "ebfe5e4273a490e77ac1422d4309dcc82981afa8dc0939b6ce74f7ab491c2f44",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§aZanieś to uzdrowicielowi",
-              "based_on": "c07ba2eff19bc2d71968236c18314de7f3a7ab95d1790aa5c1256132d29f8d9b",
+              "text": "§2Zanieś to uzdrowicielowi",
+              "based_on": "ebfe5e4273a490e77ac1422d4309dcc82981afa8dc0939b6ce74f7ab491c2f44",
               "status": "ai-draft"
             }
           }
         },
         "lothlorien.message.lore.status.bring.woodwright": {
-          "source": "§aBring it to the woodwright",
+          "source": "§2Bring it to the woodwright",
           "context": {
             "meaning": "Second line of the current-task button (green) when a request of the woodwright is ready: it is handed over to the woodwright, not to the Loremaster.",
             "location": "lothlorien_rp: button of a Loremaster dialog form (second line of the task button, green)",
@@ -18853,49 +18853,49 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "§aDoneste to tesaři",
-              "based_on": "dc7dab8e6288d2fc145713735b163a0736c0321564d44b9796392a22c95882fb",
+              "text": "§2Doneste to tesaři",
+              "based_on": "e05745d1229d942849c2c0beae90847e5aa9f412b5835890f928e60328c5fbea",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§aLlévaselo al carpintero",
-              "based_on": "dc7dab8e6288d2fc145713735b163a0736c0321564d44b9796392a22c95882fb",
+              "text": "§2Llévaselo al carpintero",
+              "based_on": "e05745d1229d942849c2c0beae90847e5aa9f412b5835890f928e60328c5fbea",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§aLlévalo al carpintero",
-              "based_on": "dc7dab8e6288d2fc145713735b163a0736c0321564d44b9796392a22c95882fb",
+              "text": "§2Llévalo al carpintero",
+              "based_on": "e05745d1229d942849c2c0beae90847e5aa9f412b5835890f928e60328c5fbea",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§aLeva-o ao carpinteiro",
-              "based_on": "dc7dab8e6288d2fc145713735b163a0736c0321564d44b9796392a22c95882fb",
+              "text": "§2Leva-o ao carpinteiro",
+              "based_on": "e05745d1229d942849c2c0beae90847e5aa9f412b5835890f928e60328c5fbea",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§aLeve ao carpinteiro",
-              "based_on": "dc7dab8e6288d2fc145713735b163a0736c0321564d44b9796392a22c95882fb",
+              "text": "§2Leve ao carpinteiro",
+              "based_on": "e05745d1229d942849c2c0beae90847e5aa9f412b5835890f928e60328c5fbea",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§aBring es zum Zimmermann",
-              "based_on": "dc7dab8e6288d2fc145713735b163a0736c0321564d44b9796392a22c95882fb",
+              "text": "§2Bring es zum Zimmermann",
+              "based_on": "e05745d1229d942849c2c0beae90847e5aa9f412b5835890f928e60328c5fbea",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§aApportez-le au charpentier",
-              "based_on": "dc7dab8e6288d2fc145713735b163a0736c0321564d44b9796392a22c95882fb",
+              "text": "§2Apportez-le au charpentier",
+              "based_on": "e05745d1229d942849c2c0beae90847e5aa9f412b5835890f928e60328c5fbea",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§aZanieś to cieśli",
-              "based_on": "dc7dab8e6288d2fc145713735b163a0736c0321564d44b9796392a22c95882fb",
+              "text": "§2Zanieś to cieśli",
+              "based_on": "e05745d1229d942849c2c0beae90847e5aa9f412b5835890f928e60328c5fbea",
               "status": "ai-draft"
             }
           }
         },
         "lothlorien.message.lore.status.bring.lamplighter": {
-          "source": "§aBring it to the lamplighter",
+          "source": "§2Bring it to the lamplighter",
           "context": {
             "meaning": "Second line of the current-task button (green) when a request of the lamplighter is ready: it is handed over to the lamplighter, not to the Loremaster.",
             "location": "lothlorien_rp: button of a Loremaster dialog form (second line of the task button, green)",
@@ -18910,43 +18910,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "§aDoneste to lampáři",
-              "based_on": "480eac058a20a8d91d27f25e3d37b99397110d205599cf96b23164e9816f9e2a",
+              "text": "§2Doneste to lampáři",
+              "based_on": "9cb12734e31d028b26217455f136be8e71ea2496ab54f501878ca2c9c29e29a1",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "§aLlévaselo al farolero",
-              "based_on": "480eac058a20a8d91d27f25e3d37b99397110d205599cf96b23164e9816f9e2a",
+              "text": "§2Llévaselo al farolero",
+              "based_on": "9cb12734e31d028b26217455f136be8e71ea2496ab54f501878ca2c9c29e29a1",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "§aLlévalo al farolero",
-              "based_on": "480eac058a20a8d91d27f25e3d37b99397110d205599cf96b23164e9816f9e2a",
+              "text": "§2Llévalo al farolero",
+              "based_on": "9cb12734e31d028b26217455f136be8e71ea2496ab54f501878ca2c9c29e29a1",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "§aLeva-o ao acendedor de lampiões",
-              "based_on": "480eac058a20a8d91d27f25e3d37b99397110d205599cf96b23164e9816f9e2a",
+              "text": "§2Leva-o ao acendedor de lampiões",
+              "based_on": "9cb12734e31d028b26217455f136be8e71ea2496ab54f501878ca2c9c29e29a1",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "§aLeve ao acendedor de lampiões",
-              "based_on": "480eac058a20a8d91d27f25e3d37b99397110d205599cf96b23164e9816f9e2a",
+              "text": "§2Leve ao acendedor de lampiões",
+              "based_on": "9cb12734e31d028b26217455f136be8e71ea2496ab54f501878ca2c9c29e29a1",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "§aBring es zum Laternenanzünder",
-              "based_on": "480eac058a20a8d91d27f25e3d37b99397110d205599cf96b23164e9816f9e2a",
+              "text": "§2Bring es zum Laternenanzünder",
+              "based_on": "9cb12734e31d028b26217455f136be8e71ea2496ab54f501878ca2c9c29e29a1",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "§aApportez-le à l’allumeur de lanternes",
-              "based_on": "480eac058a20a8d91d27f25e3d37b99397110d205599cf96b23164e9816f9e2a",
+              "text": "§2Apportez-le à l’allumeur de lanternes",
+              "based_on": "9cb12734e31d028b26217455f136be8e71ea2496ab54f501878ca2c9c29e29a1",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "§aZanieś to latarnikowi",
-              "based_on": "480eac058a20a8d91d27f25e3d37b99397110d205599cf96b23164e9816f9e2a",
+              "text": "§2Zanieś to latarnikowi",
+              "based_on": "9cb12734e31d028b26217455f136be8e71ea2496ab54f501878ca2c9c29e29a1",
               "status": "ai-draft"
             }
           }

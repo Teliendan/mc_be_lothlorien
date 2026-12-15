@@ -33,8 +33,8 @@ const MAX_SCREENS = 100;
 
 const ICON = {
   ready: "textures/ui/confirm", done: "textures/ui/check", offered: "textures/items/book_writable", lore: "textures/items/book_normal",
-  teaching: "textures/items/book_enchanted", kin: "textures/items/paper", setAside: "textures/ui/trash_default", back: "textures/ui/arrow_left",
-  farewell: "textures/ui/cancel", next: "textures/ui/arrowRight",
+  teaching: "textures/ui/lothlorien_book/icon_teaching", kin: "textures/ui/lothlorien_book/icon_kin", setAside: "textures/ui/trash_default", back: "textures/ui/lothlorien_book/icon_back",
+  farewell: "textures/ui/lothlorien_book/icon_farewell", next: "textures/ui/arrowRight",
 };
 // Icon of the task: its item in this pack (lessons) or the profession's typical item (requests).
 const LESSON_ICON = {
@@ -46,13 +46,21 @@ const itemIcon = (name) => `textures/items/${name}`;
 
 const open = new Map(); // player ids -> dialog token (an old answer cannot affect a rejoined player's dialog)
 const BUSY = Symbol("busy");
+// Styled forms (tools/make_loremaster_book.py writes the RP layout): the title markers are formatting codes, so a
+// plain form never shows them; they pick the Loremaster's book or a trader's note. CAP in front of "Mae govannen"
+// (the same in every language) lets the book draw the gold initial M. Text colours are dark for the cream page.
+// Markers only, never prose: spelled as code letters (FAMILY tnd + mbq book / mnq note, then r; CAP rcpr).
+const codes = (letters) => [...letters].map((c) => `§${c}`).join("");
+const BOOK_TITLE = codes("tndmbqr");
+const NOTE_TITLE = codes("tndmnqr");
+const CAP = codes("rcpr");
 
 const t = (key, ...values) => message(key, ...values);
 const join = (...parts) => ({ rawtext: parts.map((p) => (typeof p === "string" ? { text: p } : p)) });
 const lines = (list) => join(...list.flatMap((x, i) => (i ? ["\n\n", x] : [x])));
-// Information in a window (status, renown, progress, task lines, headings) is grey; the Loremaster's own words stay white
-// (owner 2026-11-25, after the grey Harmony line). §r ends it: a colour code would otherwise carry into the following text.
-const info = (x) => join("§7", x, "§r");
+// Information in a window (status, renown, progress, task lines, headings) is dark grey on the book's cream page; the
+// Loremaster's own words stay in the page's ink (owner 2026-11-25, dark since the book 2026-12-15). §r ends it: a colour code would otherwise carry into the following text.
+const info = (x) => join("§8", x, "§r");
 
 function isLoremaster(entity) {
   try {
@@ -130,7 +138,7 @@ function makeContext(player, elf, token) {
   return {
     player,
     elf,
-    title: nameTag ? { text: nameTag } : t("lore.title"),
+    title: join(BOOK_TITLE, nameTag ? { text: nameTag } : t("lore.title")),
     ok() {
       try {
         return open.get(player.id) === token && player.isValid && elf.isValid && elf.dimension.id === player.dimension.id
@@ -196,7 +204,7 @@ async function mainScreen(ctx) {
   const full = menu.mode === "full";
   // Layout (owner 2026-11-25): the Loremaster's words first, then a grey standing block (Harmony, Renown, progress) right above
   // the buttons it explains; "Your task:" last, as the label of the task button.
-  const parts = [t(band === "friend" ? "lore.greet.friend" : band === "guest" ? "lore.greet.guest" : "lore.greet.uneasy")];
+  const parts = [band === "friend" || band === "guest" ? join(CAP, t(`lore.greet.${band}`)) : t("lore.greet.uneasy")];
   const buttons = [];
   if (full) {
     if (!menu.requestsOpen) parts.push("\n\n", t("lore.requests.locked"));
@@ -374,9 +382,9 @@ async function traderDialog(ctx, profession) {
   const status = statusOf(ctx, state);
   const buttons = [];
   if (status === "ready") buttons.push({ text: t("lore.btn.handover"), icon: ICON.ready, next: step("handOver") });
-  buttons.push({ text: join(t("lore.btn.trade"), "\n§7", t("lore.btn.trade_hint")), icon: "textures/items/emerald", next: step("trade") });
+  buttons.push({ text: join(t("lore.btn.trade"), "\n§8", t("lore.btn.trade_hint")), icon: "textures/items/emerald", next: step("trade") });
   buttons.push({ text: t("lore.btn.farewell"), icon: ICON.farewell, next: undefined });
-  ctx.title = { translate: `lothlorien.elf.profession.${profession}` };
+  ctx.title = join(NOTE_TITLE, { translate: `lothlorien.elf.profession.${profession}` });
   // the request first, then the grey block: Harmony and what the player carries (same layout as the Loremaster's main window)
   const next = await choose(ctx, join(t(`lore.req.${request.id}.text`), "\n\n", statusLine(harmonyOf(player)), "\n", progressLine(player, request)), buttons);
   const current = renownOf(player);

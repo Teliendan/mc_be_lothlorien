@@ -42,7 +42,7 @@ Design and prices: `design/elven_inhabitants.md` section 4; regression checks: a
 - **Runtime** (`scripts/trade.js`): one bounded six-block query per player every ten ticks, lazy band/rank reads, swaps only when the property changes; a trading player's pin lasts at most 600 ticks while within range, another
   player's mismatch click overrides it. **Click flow:** Shunned/Hated refuse first; a matching request without a pass opens `openTraderForm` (`loremaster.js`); a stale table cancels, swaps and asks for another click; otherwise native
   trading. The Trade button grants that player's next use on that elf for 200 ticks; used passes cover repeat events for ten ticks; pass tokens protect replacements from stale timers; leave/join clear state and tags. Before-handlers only
-  read, cancel and touch JS maps; tags, swaps, chat and forms are deferred. The trade debug report was removed 2026-10-29. Hover guidance on the Trade button (grey second line) owner-confirmed (9cdd1a0 on 405d482).
+  read, cancel and touch JS maps; tags, swaps, chat and forms are deferred. The trade debug report was removed 2026-10-29. Hover guidance on the Trade button (second line, grey; dark grey on the note since 2026-12-15) owner-confirmed (9cdd1a0 on 405d482).
 - **Tests:** `tests/trade.mjs` (prices, stock, no cross-band arbitrage, request separation, ids, generation, bindings) and `tests/trade_glue.mjs` (callbacks, timers, form mapping, payment, stale-answer guards; awaited after
   static imports so the fake clock is not shared with the village glue tests).
 

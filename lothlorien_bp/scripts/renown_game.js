@@ -65,7 +65,7 @@ function turnInChat(player, first, result, state) {
   say(player, first);
   say(player, message("lore.result.renown"));
   say(player, rankProgress(state));
-  if (result.chapterOpened) say(player, message("lore.chapter.opened"));
+  if (result.chapterOpened) say(player, { rawtext: [{ text: "§f" }, message("lore.chapter.opened")] });
 }
 
 // "It is done" on the task lesson at the Loremaster (Harmony is re-checked). Returns true when it was paid; otherwise tells why in chat.
@@ -243,7 +243,7 @@ function watchSaplings() {
       if (!addSaplingSpot(state, cellOf(block))) return;
       saveRenown(player);
       const need = requestById(requestTask(state).id).deed.count;
-      say(player, message("lore.saplings.counted", Math.min(need, saplingsPlanted(player)), need));
+      say(player, { rawtext: [{ text: "§7" }, message("lore.saplings.counted", Math.min(need, saplingsPlanted(player)), need)] });
     } catch {
       // player or block gone
     }
