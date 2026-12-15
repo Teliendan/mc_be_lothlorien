@@ -2,6 +2,19 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.9.4 (2026-12-15)
+
+> Changes marked 🌱 appear only in newly generated chunks: explore new areas or start a new world.
+
+### New
+
+- **Lessons and requests**: Once you finish the squirrel lesson, the Loremaster has one more lesson for you, about butterflies: how to get a Chrysalis so a butterfly hatches at your home, and how a Golden Dandelion keeps it from hatching. The Loremaster now speaks to you from an illuminated book, and traders show their choices on a parchment note.
+- The first time you join a world, a short chat message welcomes you to Lothlórien and tells you where to begin: find an elven village and talk to the Loremaster, who teaches you the ways of the forest.
+
+### Fixed
+
+- Glow berries round the Hall of the central village tree and spore blossoms in the village crowns no longer fall off: they now hang from wooden rafters and branches instead of from Mallorn leaves. The Hall eaves no longer carry pale hanging moss, which broke off the leaves too. 🌱
+
 ## 0.9.3 (2026-12-14)
 
 ### Changed
