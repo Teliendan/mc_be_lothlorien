@@ -12121,9 +12121,9 @@
           }
         },
         "lothlorien.message.lore.requests.locked": {
-          "source": "Finish the first two chapters of my teaching, and my kin may ask for your help.",
+          "source": "My kin do not lightly turn to strangers. Walk the first two chapters of my teaching with me, and they will come to you for help.",
           "context": {
-            "meaning": "Line in the main Loremaster form while chapters I and II of his teaching are not complete: the other elves cannot yet ask the player for help.",
+            "meaning": "Line in the main Loremaster form while chapters I and II of his teaching are not complete: the other elves do not yet bring the player their requests. Say it in lore (the elves are wary of strangers until the player has learnt their ways), not as a rule or permission.",
             "location": "lothlorien_rp: body text of a Loremaster dialog form",
             "trigger": "Player talks to the Loremaster elf.",
             "tone": "Formal, elven, short; a little Sindarin only in greetings",
@@ -12137,43 +12137,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Až dokončíte první dvě kapitoly mého učení, bude vás můj lid moci prosit o pomoc.",
-              "based_on": "705722d3a642eff125d21e508e85a591bcb09c55bf43d6de4a8e86548bd6c8af",
+              "text": "Můj lid se na cizince jen tak neobrací. Až se mnou projdete první dvě kapitoly mého učení, sami za vámi přijdou s prosbou o pomoc.",
+              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Termina los dos primeros capítulos de mi enseñanza y los míos podrán pedirte ayuda.",
-              "based_on": "705722d3a642eff125d21e508e85a591bcb09c55bf43d6de4a8e86548bd6c8af",
+              "text": "Los míos no acuden a los extraños a la ligera. Cuando recorras conmigo los dos primeros capítulos de mi enseñanza, vendrán a pedirte ayuda.",
+              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Termina los dos primeros capítulos de mis enseñanzas y mi gente podrá pedirte ayuda.",
-              "based_on": "705722d3a642eff125d21e508e85a591bcb09c55bf43d6de4a8e86548bd6c8af",
+              "text": "Mi gente no acude a los extraños a la ligera. Cuando recorras conmigo los dos primeros capítulos de mis enseñanzas, vendrán a pedirte ayuda.",
+              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Termina os dois primeiros capítulos dos meus ensinamentos, e a minha gente poderá pedir-te ajuda.",
-              "based_on": "705722d3a642eff125d21e508e85a591bcb09c55bf43d6de4a8e86548bd6c8af",
+              "text": "A minha gente não se dirige a estranhos de ânimo leve. Quando percorreres comigo os dois primeiros capítulos dos meus ensinamentos, virão pedir-te ajuda.",
+              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Conclua os dois primeiros capítulos dos meus ensinamentos, e meu povo poderá pedir sua ajuda.",
-              "based_on": "705722d3a642eff125d21e508e85a591bcb09c55bf43d6de4a8e86548bd6c8af",
+              "text": "Meu povo não recorre a estranhos levianamente. Quando você percorrer comigo os dois primeiros capítulos dos meus ensinamentos, eles virão pedir sua ajuda.",
+              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Schließe die ersten beiden Kapitel meiner Lehre ab, dann kann mein Volk dich um Hilfe bitten.",
-              "based_on": "705722d3a642eff125d21e508e85a591bcb09c55bf43d6de4a8e86548bd6c8af",
+              "text": "Mein Volk wendet sich nicht leichtfertig an Fremde. Wenn du mit mir die ersten beiden Kapitel meiner Lehre gegangen bist, kommen sie mit ihren Bitten zu dir.",
+              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Achevez les deux premiers chapitres de mon enseignement, et les miens pourront vous demander de l’aide.",
-              "based_on": "705722d3a642eff125d21e508e85a591bcb09c55bf43d6de4a8e86548bd6c8af",
+              "text": "Les miens ne se tournent pas à la légère vers les étrangers. Quand vous aurez parcouru avec moi les deux premiers chapitres de mon enseignement, ils viendront vous demander de l’aide.",
+              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Ukończ dwa pierwsze rozdziały mojej nauki, a moi pobratymcy będą mogli prosić cię o pomoc.",
-              "based_on": "705722d3a642eff125d21e508e85a591bcb09c55bf43d6de4a8e86548bd6c8af",
+              "text": "Moi pobratymcy nie zwracają się pochopnie do obcych. Gdy przejdziesz ze mną dwa pierwsze rozdziały mojej nauki, sami przyjdą prosić cię o pomoc.",
+              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
               "status": "ai-draft"
             }
           }
