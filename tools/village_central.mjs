@@ -228,6 +228,9 @@ export function buildCourt(ctx) {
     info.books++;
   }
   { const [x, z] = W(3, 2); put(x, Y(1), z, { name: `${M}lectern`, states: { "minecraft:cardinal_direction": cardinal(n), powered_bit: false } }); }
+  // a firefly jar on the shelf behind the lectern: the Loremaster climbed lectern -> shelves (owner 2026-12-15); the jar's top is 1.4 over the lectern, more
+  // than a mob jumps, and the jar is in AVOID_BLOCKS. A jar, not a lantern: the visible lamps of the tree are at their maximum (12)
+  { const [x, z] = W(3, 1); put(x, Y(3), z, jar()); }
   const seat = (u, v) => { const [x, z] = W(u, v); if (can(x, Y(1), z)) cushion(x, D, z, info); }; // the half ring of the reading circle: native cushions
   seat(1, 2); seat(1, 3); seat(2, 4); seat(4, 4);
   for (const u of [2, 4]) { const [x, z] = W(u, 2); put(x, Y(1), z, { name: `${M}light_blue_carpet`, states: {} }); } // a rug beside the lectern

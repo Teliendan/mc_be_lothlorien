@@ -94,6 +94,7 @@ test("central tree: reading circle on the west rim of the Court (chiseled booksh
   assert.equal(count(/lectern$/), 1);
   assert.equal(nameAt(-9, D + 1, -1), "minecraft:lectern");
   assert.equal(get(-9, D + 1, -1).states["minecraft:cardinal_direction"], "east");
+  assert.equal(nameAt(-10, D + 3, -1), "lothlorien:firefly_jar", "a jar on the shelf behind the lectern keeps the Loremaster from climbing the shelves");
   assert.match(nameAt(-10, D + 1, -4), /stripped_log$/, "the banner pole at the north end of the shelves");
   assert.equal(nameAt(-9, D + 3, -4), "minecraft:wall_banner", "its cloth hangs on the inward face");
   const lore = piece.entities.find((e) => e.id === "lothlorien:elf_post" && e.defs.includes("+lothlorien:post_loremaster"));

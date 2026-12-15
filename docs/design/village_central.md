@@ -31,7 +31,7 @@ the unchanged crown pools `crowns_central` (crown box starts at Hall + 6).
   corners at Court + 1, floor = the deck, water at Court + 1), 3 lily pads, a waterlogged sea pickle, a firefly jar on each corner post. The basin replaces the Court's rim rail on the south side. Water cells: 15 sources + 11 falling cells (`flowing_water`,
   `liquid_depth` 8). `waterCheck` passes without declared extra cells (the fall lands on the basin source).
 - **Reading circle** (Court, west rim, x -10..-7, z -4..0; `READING` in `village_central.mjs`): chiseled and plain bookshelves against the west rim rail x = -11
-  (inside it, facing east), the lectern at (-9, -1) in front, 4 native cushions in a half ring (the u 5 pair would stand in the west connector lane), a light-blue
+  (inside it, facing east), the lectern at (-9, -1) in front, a firefly jar on the shelf behind it (-10, Court + 3, -1; it blocks the Loremaster's climb lectern -> shelves, owner 2026-12-15; not a lantern, the lamps are at 12), 4 native cushions in a half ring (the u 5 pair would stand in the west connector lane), a light-blue
   rug beside the lectern, a candle group, a decorated pot, a banner on a stripped-log pole at the north end (-10, -4). The Loremaster's elf post is
   `READING_POST` (-7, -1), two cells in front of the lectern between the two front seats: Chebyshev 7 (Euclid 7.28) from the rope hole (0, -3), outside his
   `home_lore` radius 6 (`ROPE_CLEARANCE` = radius + 1). Moved from the north rim 2026-11-11 (owner: "further away from the hole"); the north rim is open deck with a loop marker.
@@ -43,7 +43,7 @@ the unchanged crown pools `crowns_central` (crown box starts at Hall + 6).
 
 ## Lamps and light
 
-Visible lamps (lanterns + chandelier): 11 (Court: 6 posts + 1 arm; Hall: chandelier, N rib tip, W rib tip, the bay's gate beam), within the 8-12 of the style
+Visible lamps (lanterns + chandelier): 12 (Court: 6 posts + 2 arms; Hall: chandelier, N rib tip, W rib tip, the bay's gate beam), within the 8-12 of the style
 guide; plus 3 froglights in the crest, glow-berry strands from rafter tails round the Hall eaves (the warm halo that shows from the Court and at night), jars (basin corners,
 Hall rim rails, bay), lit candle groups. Hidden lights (safety) 18, none in the keep-clear columns. The lamp budget moved from the WP3 default (8 posts)
 to 6 posts so that the total stays <= 12.
