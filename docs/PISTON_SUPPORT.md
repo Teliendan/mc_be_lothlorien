@@ -62,6 +62,8 @@ torch parity). Other construction blocks keep their native movement policy.
   do not change.
 
 ## Mallorn leaves: no support for vanilla items (owner decision 2026-12-13)
+- Before changing any block's support here: run the workspace scan `bedrock-blocks/scripts/support_neighbours.py lothlorien` and the
+  village checks (owner rule 2026-12-15, after the glow berries below).
 - `lothlorien:mallorn_leaves` and `lothlorien:mallorn_golden_leaves` carry `"minecraft:support": {"shape": "stair"}` (`NO_SUPPORT` in
   `configure_support.py`), so the engine gives vanilla items and other add-ons' blocks no support, like vanilla leaves (sweep: vanilla
   oak leaves refuse torch, lantern, button, leaf litter and rail on every face, a hanging lantern included). The trick holds with no
