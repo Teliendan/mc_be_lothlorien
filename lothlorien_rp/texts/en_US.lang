@@ -429,8 +429,8 @@ lothlorien.message.lore.rankup.welcome=§aThe Galadhrim have heard your name. Yo
 lothlorien.message.lore.rankup.trusted=§aYour name is spoken now beneath the mallorns. You are trusted among the Galadhrim.
 ## Context: Chat line when the player's Renown reaches the highest rank, Elf-friend. The § code colours the line green.
 lothlorien.message.lore.rankup.elf_friend=§aYou are named Elf-friend. The Galadhrim will remember it for ever.
-## Context: Line in the main Loremaster form while chapters I and II of his teaching are not complete: the other elves do not yet bring the player their requests. Say it in lore (the elves are wary of strangers until the player has learnt their ways), not as a rule or permission.
-lothlorien.message.lore.requests.locked=My kin do not lightly turn to strangers. Walk the first two chapters of my teaching with me, and they will come to you for help.
+## Context: Line in the main Loremaster form while chapters I and II of his teaching are not complete: the other elves do not yet bring the player their requests. Owner's framing: the player earns the elves' trust by learning about the forest; then the elves ask favours. Not a rule, permission or reward.
+lothlorien.message.lore.requests.locked=To win our trust, first come to know the wood. Walk the first two chapters of my teaching with me, and then we will come to you with our requests.
 ## Context: Line in the main Loremaster form when every one of the twelve requests of the other elves has been completed.
 lothlorien.message.lore.requests.none=All the tasks of my kin are done. They thank you.
 ## Context: Line in the Loremaster form shown to a player in the Uneasy band who has an active task: the task is kept but waits.

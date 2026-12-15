@@ -12121,9 +12121,9 @@
           }
         },
         "lothlorien.message.lore.requests.locked": {
-          "source": "My kin do not lightly turn to strangers. Walk the first two chapters of my teaching with me, and they will come to you for help.",
+          "source": "To win our trust, first come to know the wood. Walk the first two chapters of my teaching with me, and then we will come to you with our requests.",
           "context": {
-            "meaning": "Line in the main Loremaster form while chapters I and II of his teaching are not complete: the other elves do not yet bring the player their requests. Say it in lore (the elves are wary of strangers until the player has learnt their ways), not as a rule or permission.",
+            "meaning": "Line in the main Loremaster form while chapters I and II of his teaching are not complete: the other elves do not yet bring the player their requests. Owner's framing: the player earns the elves' trust by learning about the forest; then the elves ask favours. Not a rule, permission or reward.",
             "location": "lothlorien_rp: body text of a Loremaster dialog form",
             "trigger": "Player talks to the Loremaster elf.",
             "tone": "Formal, elven, short; a little Sindarin only in greetings",
@@ -12137,43 +12137,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Můj lid se na cizince jen tak neobrací. Až se mnou projdete první dvě kapitoly mého učení, sami za vámi přijdou s prosbou o pomoc.",
-              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
+              "text": "Chcete-li získat naši důvěru, poznejte nejprve les. Projděte se mnou první dvě kapitoly mého učení a pak se na vás budeme obracet s prosbami.",
+              "based_on": "7f4e9dc6f8d85e467cf0516e1714aeb983a6edfb9f1ff399d1542a719d9a5467",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Los míos no acuden a los extraños a la ligera. Cuando recorras conmigo los dos primeros capítulos de mi enseñanza, vendrán a pedirte ayuda.",
-              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
+              "text": "Para ganarte nuestra confianza, conoce primero el bosque. Recorre conmigo los dos primeros capítulos de mi enseñanza y después acudiremos a ti con nuestras peticiones.",
+              "based_on": "7f4e9dc6f8d85e467cf0516e1714aeb983a6edfb9f1ff399d1542a719d9a5467",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Mi gente no acude a los extraños a la ligera. Cuando recorras conmigo los dos primeros capítulos de mis enseñanzas, vendrán a pedirte ayuda.",
-              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
+              "text": "Para ganarte nuestra confianza, conoce primero el bosque. Recorre conmigo los dos primeros capítulos de mis enseñanzas y después acudiremos a ti con nuestras peticiones.",
+              "based_on": "7f4e9dc6f8d85e467cf0516e1714aeb983a6edfb9f1ff399d1542a719d9a5467",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "A minha gente não se dirige a estranhos de ânimo leve. Quando percorreres comigo os dois primeiros capítulos dos meus ensinamentos, virão pedir-te ajuda.",
-              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
+              "text": "Para ganhares a nossa confiança, conhece primeiro a floresta. Percorre comigo os dois primeiros capítulos dos meus ensinamentos e depois viremos ter contigo com os nossos pedidos.",
+              "based_on": "7f4e9dc6f8d85e467cf0516e1714aeb983a6edfb9f1ff399d1542a719d9a5467",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Meu povo não recorre a estranhos levianamente. Quando você percorrer comigo os dois primeiros capítulos dos meus ensinamentos, eles virão pedir sua ajuda.",
-              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
+              "text": "Para ganhar nossa confiança, conheça primeiro a floresta. Percorra comigo os dois primeiros capítulos dos meus ensinamentos, e depois viremos até você com nossos pedidos.",
+              "based_on": "7f4e9dc6f8d85e467cf0516e1714aeb983a6edfb9f1ff399d1542a719d9a5467",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Mein Volk wendet sich nicht leichtfertig an Fremde. Wenn du mit mir die ersten beiden Kapitel meiner Lehre gegangen bist, kommen sie mit ihren Bitten zu dir.",
-              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
+              "text": "Willst du unser Vertrauen gewinnen, lerne zuerst den Wald kennen. Geh mit mir die ersten beiden Kapitel meiner Lehre, dann kommen wir mit unseren Bitten zu dir.",
+              "based_on": "7f4e9dc6f8d85e467cf0516e1714aeb983a6edfb9f1ff399d1542a719d9a5467",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Les miens ne se tournent pas à la légère vers les étrangers. Quand vous aurez parcouru avec moi les deux premiers chapitres de mon enseignement, ils viendront vous demander de l’aide.",
-              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
+              "text": "Pour gagner notre confiance, apprenez d’abord à connaître la forêt. Parcourez avec moi les deux premiers chapitres de mon enseignement, et nous viendrons ensuite vous confier nos requêtes.",
+              "based_on": "7f4e9dc6f8d85e467cf0516e1714aeb983a6edfb9f1ff399d1542a719d9a5467",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Moi pobratymcy nie zwracają się pochopnie do obcych. Gdy przejdziesz ze mną dwa pierwsze rozdziały mojej nauki, sami przyjdą prosić cię o pomoc.",
-              "based_on": "8b9accf54791450c4bf46cec7b553cc0327ac96decf29ad82e2b0375cc7dce1f",
+              "text": "Aby zdobyć nasze zaufanie, poznaj najpierw las. Przejdź ze mną dwa pierwsze rozdziały mojej nauki, a potem przyjdziemy do ciebie z naszymi prośbami.",
+              "based_on": "7f4e9dc6f8d85e467cf0516e1714aeb983a6edfb9f1ff399d1542a719d9a5467",
               "status": "ai-draft"
             }
           }
