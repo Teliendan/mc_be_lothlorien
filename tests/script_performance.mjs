@@ -106,7 +106,7 @@ const common = h => ({ system: h.system, world: h.world, onEntity: (h.onEntity ?
   GameMode: { Survival: "survival", Adventure: "adventure", Creative: "creative", Spectator: "spectator" }, EquipmentSlot: { Mainhand: "mainhand" },
   bandOf: b => b, repeatedUse: () => false, message: () => "", noteDeed() {},
   readBlock: (dimension, location) => dimension.getBlock(location),
-  ateAcorn() {}, healAnimal() {}, isInjured: () => false, eatHeldFood: () => true });
+  ateFromHand() {}, healAnimal() {}, isInjured: () => false, eatHeldFood: () => true });
 
 {
   const h = engine();

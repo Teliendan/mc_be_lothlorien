@@ -16,7 +16,7 @@ import { harmonyOf, showStatus } from "./harmony_game.js";
 import { bandOf } from "./harmony.js";
 import { consumeHeld } from "./deferred_use.js";
 import { judgeNatural, moveBeacon, playerById, removeBeacon, say } from "./entity_util.js";
-import { ateAcorn, eatHeldFood, isInjured } from "./animal_food.js";
+import { ateFromHand, eatHeldFood, isInjured } from "./animal_food.js";
 import { villageDebug } from "./village_debug.js";
 import {
   ACORN_ID, ARRIVE_DIST, BEACON_ID, GUIDE_TICKS, WHITE_DEER_ID, canBeGuided, hopStatus, horizontal, keepNaturalSpawn,
@@ -306,7 +306,7 @@ function lead(player, deer, spot) {
     deer.triggerEvent("lothlorien:become_tame"); // fed: persistent, and after guiding alarm_over brings it back as state_tame
     deer.triggerEvent("lothlorien:guide_start");
     consumeHeld(player, ACORN_ID); // only now: guidance really starts
-    ateAcorn(deer);
+    ateFromHand(deer);
     sessions.set(deer.id, {
       playerId: player.id,
       dimensionId: dimension.id,

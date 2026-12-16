@@ -14,6 +14,7 @@
         "replace_block_item": true
       },
       "minecraft:icon": "lothlorien:nectar_bloom",
+      "minecraft:use_animation": "eat",
       "minecraft:tags": {
         "tags": [
           "lothlorien:flower"

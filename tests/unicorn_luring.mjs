@@ -151,7 +151,7 @@ await test("Friend and the others share one flight goal that keeps its danger fl
 });
 await test("a bonded unicorn's death is reported to its owner only", async () => {
   const h = await setup(), mod = await load("unicorn", { ...h.base, ELANOR_ID, UNICORN_ID, mayRide: () => true, nextTrust: () => ({}),
-    offerRefusal: () => undefined, healAnimal() {} });
+    offerRefusal: () => undefined, ateFromHand() {} });
   const other = h.entity("minecraft:player"); h.world.players.push(other);
   const sent = []; h.player.sendMessage = m => sent.push(["owner", m]); other.sendMessage = m => sent.push(["other", m]);
   mod.startUnicorns();

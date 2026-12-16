@@ -55,7 +55,7 @@ function engine() {
     getTopmostBlock(p) { return this.getBlock({ ...p, y: this.tops?.get(`${Math.floor(p.x)},${Math.floor(p.z)}`) ?? this.top ?? 64 }); },
     getEntities({ type, location, maxDistance } = {}) { return [...entities.values()].filter(e => e.isValid && (!type || e.typeId === type) &&
       (!location || Math.hypot(e.location.x - location.x, e.location.y - location.y, e.location.z - location.z) <= maxDistance)); },
-    playSound(id, at) { if (id === "random.eat") this.meals.push(at); },
+    playSound(id, at) { if (id === "random.eat" || id === "mob.horse.eat") this.meals.push(at); },
     spawnParticle(id, at) { if (id === "lothlorien:acorn_crumbs") this.crumbs = at; this.particles++; if (this.particleError) throw Error("particle"); },
     spawnItem(item, at) { this.drops.push({ item, at }); return {}; },
     spawnEntity(typeId, at) { return entity(typeId, at); } };

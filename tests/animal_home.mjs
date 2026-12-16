@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as foods from "../lothlorien_bp/scripts/animal_food_rules.js";
+import * as ids from "../lothlorien_bp/scripts/ids.js";
 import { createEntityRouter } from "../lothlorien_bp/scripts/entity_events_rules.js";
 import { entityUtilFake } from "./fixtures/entity_util_fake.mjs";
 import * as worldUtil from "../lothlorien_bp/scripts/world_util.js";
@@ -24,7 +25,7 @@ class TestItem {
   setLore(lines) { this.lore = structuredClone(lines); }
 }
 async function load(name, bindings) {
-  bindings = { ...worldUtil, ...entityUtilFake(bindings), ...bindings };
+  bindings = { ...ids, ...worldUtil, ...entityUtilFake(bindings), ...bindings };
   if (name === "fireflies" && !bindings.captureUse) bindings = { ...bindings, ...await load("deferred_use", bindings) };
   if (name === "fireflies") bindings = { ...bindings, ...await load("firefly_bottle",{...bindings,message:localizedMessage}) };
   globalThis.__animalHome = bindings;
@@ -62,7 +63,7 @@ function engine() {
         permutation: { matches: id => id === typeId, getAllStates: () => ({}) } };
     },
     getEntities: ({ type }) => [...entities.values()].filter(e => e.typeId === type),
-    spawnParticle() {}, playSound() {},
+    particles: [], sounds: [], spawnParticle(id) { dimension.particles.push(id); }, playSound(id) { dimension.sounds.push(id); },
     spawnItem(item) { dimension.drops.push(item); },
     spawnEntity(typeId, location, options) {
       const e = entity(typeId); e.location = location; e.spawnEvent = options?.spawnEvent;
@@ -76,7 +77,7 @@ function engine() {
     const properties = new Map(), dynamic = new Map();
     const health = { currentValue: hp, effectiveMax: max, setCurrentValue: value => { health.currentValue = value; } };
     const e = { id: `e${++nextId}`, typeId, dimension, location: { x: 0, y: 64, z: 0 }, isValid: true,
-      events: [], health, leashed: false, baby: false, hasTag: () => false,
+      events: [], health, leashed: false, baby: false, hasTag: () => false, getViewDirection: () => ({ x: 0, y: 0, z: 1 }),
       getProperty: k => properties.get(k), setProperty: (k, v) => properties.set(k, v),
       getDynamicProperty: k => dynamic.get(k), setDynamicProperty: (k, v) => dynamic.set(k, v),
       getComponent: k => k === "minecraft:health" ? health : k === "minecraft:leashable" ? { isLeashed: e.leashed } :
@@ -279,6 +280,10 @@ for(const creative of [false,true]) {
     h.fire("after","playerInteractWithEntity",{player:p,target:u,itemStack:{typeId:unicornRules.ELANOR_ID}});
     assert.equal(u.health.currentValue,20+2*offer);assert.equal(u.getProperty("lothlorien:trust"),offer);
     assert.equal(p.slot.amount,creative?3:offer<3?3-offer:undefined);
+    assert.deepEqual(h.dimension.sounds,Array(offer).fill("mob.horse.eat"),"each offer munches");
+    const hearts=h.dimension.particles.filter(id=>id==="minecraft:heart_particle").length;
+    assert.equal(hearts,offer<3?0:7,"hearts only when it bonds (owner, 2026-12-16)");
+    assert.equal(h.dimension.particles.filter(id=>id==="lothlorien:elanor_crumbs").length,offer);
     h.advance(unicornRules.OFFER_GAP_TICKS);
   }
   assert.equal(u.getDynamicProperty("lothlorien:owner"),p.id);assert.ok(u.events.includes("lothlorien:become_tame"));

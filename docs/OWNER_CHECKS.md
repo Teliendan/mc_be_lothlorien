@@ -33,7 +33,8 @@ backlog"); the workspace checklist for the remaining focused checks is `docs/gam
   (owner decision, 1.26.63, 2026-11-23).
   **Click particles** make up for it (owner's choice, 2026-12-16): own one-shot effects `bark_chips` (strip, off the clicked face),
   `dew_drops`, `nectar_drops` in `rp/particles/`. None for slab merge, rope, firefly release, refusals, or where sparkles exist (bone meal).
-  Hearts stay for the unicorn's bonding offers and the squirrel's gift, never for ordinary feeding. Look accepted in game (owner, 1.26.70,
+  Hearts only for the unicorn's bond (7, like vanilla taming; was a totem sparkle, and hearts on each offer: owner, 2026-12-16) and the
+  squirrel's gift, never for feeding. Wild unicorn offers munch (`mob.horse.eat` + `elanor_crumbs`). Look accepted in game (owner, 1.26.70,
   2026-12-16); nectar cut from 5 drops to 3 on the owner's word.
   White deer and squirrel munch when they eat an acorn (`animal_food.js` `munch`: the engine's default `eat` sound plus `acorn_crumbs`, like the
   engine gives natively fed animals); accepted in game (owner, 1.26.70, 2026-12-16).

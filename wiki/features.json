@@ -224,7 +224,7 @@
         },
         {
           "path": "lothlorien_bp/items/elanor.json",
-          "sha256": "5221485b88921e99a9260b8e803be44612af0e7dc499fa4d5f3cf2e1eba06da7"
+          "sha256": "25cf4f6ffb563e9c0b313450bf84795b8f1fedc3d684b1e9d3db0c4d1d7fbac1"
         }
       ]
     },
@@ -689,7 +689,7 @@
         },
         {
           "path": "lothlorien_bp/items/mallorn_blossom.json",
-          "sha256": "48e48ba12b3c5075e880e192fcbd990762ba9f9d7a3f09bb2199fa7bc2f4be42"
+          "sha256": "b79b4511e90ab33747f97c5acb5b04d7b652f7bb29fcf3eb56c0d535e164d109"
         }
       ]
     },
@@ -1778,7 +1778,7 @@
         },
         {
           "path": "lothlorien_bp/items/nectar_bloom.json",
-          "sha256": "ed460209ed7d78ce757cae324a4b0e604777248d40f3803d69f079e4546f1f26"
+          "sha256": "47998a2ec57816431ffabe58753b6ca63f0aaf8188e4af309c89196c52837068"
         }
       ]
     },
@@ -1850,7 +1850,7 @@
         },
         {
           "path": "lothlorien_bp/items/niphredil.json",
-          "sha256": "93c0b71d1e0e9e2e514cc0efc80096034248c43bd583607e42f54cac09eb778b"
+          "sha256": "88b1a5b293db80274415e99677e52ebb3837e624509875bea8cd835ccb85b941"
         }
       ]
     },
@@ -2086,7 +2086,7 @@
         },
         {
           "path": "lothlorien_bp/items/western_corn_grain.json",
-          "sha256": "ca34362eb84199ab16db2248838009e267f1184439c3ebdb04c4ae15d744e490"
+          "sha256": "301f8e60ce8187264ad0a37f46231810a6bb5407c107863a60039f27d80d878d"
         }
       ]
     },
@@ -2377,7 +2377,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/squirrel.js",
-          "sha256": "68b51e8a83570d102898d2a8f456a3822612d7ad8f21c65f95ec1d87a071b4ca"
+          "sha256": "ac408472d6230e8a4df11f3acda25bca18de6534475b77122d992f8808d7134d"
         },
         {
           "path": "lothlorien_bp/scripts/squirrel_rules.js",
@@ -2451,7 +2451,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/unicorn.js",
-          "sha256": "f1d790ab36afd577d60a50b85af1491ee2da011500cd9e8087fadaebf10cab57"
+          "sha256": "78194de8bab4bd2c7e83c5f535ea6fc804537ba6ebe1230333f3ac03c33c4e27"
         },
         {
           "path": "lothlorien_bp/scripts/unicorn_rules.js",
@@ -2493,7 +2493,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/white_deer.js",
-          "sha256": "c13b651d74c8a0f8c2603f56c721f30a2ab17ca2b31b5112329ac9806e05584b"
+          "sha256": "3c3fe7e3e775b5106f96768c427aed82ca98cc32c68b156bd171f18ca38fca88"
         },
         {
           "path": "lothlorien_bp/scripts/white_deer_rules.js",
@@ -2660,7 +2660,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/animal_food.js",
-          "sha256": "f6499dfdde8dfe12b9170c702aa10fe4d5a162e550c6ee958ebb1bfcf04b69d6"
+          "sha256": "a80f41179056d8680e6696ade0000edff3470125f819336466686ebef74642d5"
         },
         {
           "path": "lothlorien_bp/scripts/animal_food_rules.js",

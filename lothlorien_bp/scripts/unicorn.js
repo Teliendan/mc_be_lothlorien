@@ -6,7 +6,7 @@ import { message } from "./messages.js";
 import { system, world } from "@minecraft/server";
 import { harmonyOf, showStatus } from "./harmony_game.js";
 import { bandOf } from "./harmony.js";
-import { healAnimal } from "./animal_food.js";
+import { ateFromHand } from "./animal_food.js";
 import { consumeHeld } from "./deferred_use.js";
 import { playerById, say } from "./entity_util.js";
 import { ELANOR_ID, UNICORN_ID, mayRide, nextTrust, offerRefusal } from "./unicorn_rules.js";
@@ -31,8 +31,13 @@ const MESSAGES = [
 function bond(unicorn, player) {
   unicorn.setDynamicProperty(OWNER, player.id);
   unicorn.triggerEvent("lothlorien:become_tame");
+  // Hearts only here, as when vanilla animals are tamed (7 around the body); the offers before it only munch (owner, 2026-12-16).
   try {
-    unicorn.dimension.spawnParticle("minecraft:totem_particle", { x: unicorn.location.x, y: unicorn.location.y + 1.2, z: unicorn.location.z });
+    const { x, y, z } = unicorn.location;
+    for (let i = 0; i < 7; i++) {
+      unicorn.dimension.spawnParticle("minecraft:heart_particle",
+        { x: x + Math.random() * 1.4 - 0.7, y: y + 0.5 + Math.random() * 1.6, z: z + Math.random() * 1.4 - 0.7 });
+    }
   } catch {
     // chunk unloaded
   }
@@ -50,18 +55,11 @@ function offer(player, unicorn) {
   if (refusal) return say(player, REFUSALS[refusal]);
   const { trust, bonded } = nextTrust(unicorn.getProperty("lothlorien:trust"));
   consumeHeld(player, ELANOR_ID);
-  healAnimal(unicorn);
+  ateFromHand(unicorn);
   unicorn.setProperty("lothlorien:trust", trust);
   say(player, MESSAGES[trust - 1]);
   if (bonded) bond(unicorn, player);
-  else {
-    unicorn.triggerEvent("lothlorien:offer_taken"); // starts the native pause (entities/unicorn.json), which also turns the lure off
-    try {
-      unicorn.dimension.spawnParticle("minecraft:heart_particle", { x: unicorn.location.x, y: unicorn.location.y + 1.8, z: unicorn.location.z });
-    } catch {
-      // chunk unloaded
-    }
-  }
+  else unicorn.triggerEvent("lothlorien:offer_taken"); // starts the native pause (entities/unicorn.json), which also turns the lure off
 }
 
 export function startUnicorns() {

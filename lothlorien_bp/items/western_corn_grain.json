@@ -10,6 +10,7 @@
     },
     "components": {
       "minecraft:icon": "lothlorien:western_corn_grain",
+      "minecraft:use_animation": "eat",
       "minecraft:compostable": {
         "composting_chance": 65
       }
