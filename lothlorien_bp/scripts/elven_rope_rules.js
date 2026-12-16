@@ -83,3 +83,15 @@ export const CLIMB = {
   downSpeed: 4, // slow falling alone keeps speeding up (7+ on a long rope); brakes() holds it here
   forwardThreshold: 0.3, // walking forward (movement vector y, -1..1) climbs like Jump
 };
+
+// Climbing sound: levitation climbs in silence, while the engine plays a step for every stretch climbed on its own
+// climbables (step.ladder, step.vines, both at volume 0.3). The vine's rustle is the nearest to a hithlain rope, and goes
+// with the grass sounds of hanging and breaking it; the ladder's is a wooden rung. `blocks`: one step of walking or
+// climbing is 1 / 0.6 blocks (Java's step length, the Bedrock one is not documented). At 4 blocks/s: 2.4 steps a second.
+export const CLIMB_STEP = { sound: "step.vines", volume: 0.3, blocks: 1 / 0.6 };
+// `climbed`: blocks climbed up or down since the last step, `dy`: height change of this tick. Returns the new distance
+// and whether a step sounds now. Hanging still adds nothing.
+export function climbStep(climbed, dy) {
+  const sum = climbed + Math.abs(dy);
+  return sum < CLIMB_STEP.blocks ? { climbed: sum, step: false } : { climbed: sum % CLIMB_STEP.blocks, step: true };
+}

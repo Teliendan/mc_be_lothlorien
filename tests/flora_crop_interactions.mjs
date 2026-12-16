@@ -11,6 +11,9 @@ import { coverSurface, hasCollisionBelow } from '../lothlorien_bp/scripts/cover_
 import { supportOffset } from '../lothlorien_bp/scripts/antler_rules.js';
 let serial = 0, tests = 0;
 const read = path => JSON.parse(readFileSync(new URL('../lothlorien_bp/' + path, import.meta.url), 'utf8'));
+const FLOWERS = ['elanor', 'niphredil', 'athelas', 'golden_fern'];
+const DEFAULTS = Object.fromEntries(FLOWERS.map(name => ['lothlorien:' + name, // a block set by id: the first value of each state
+  Object.fromEntries(Object.entries(read(`blocks/${name}.json`)['minecraft:block'].description.states).map(([k, v]) => [k, v[0]]))]));
 const perm = (id, states = {}) => ({ type: { id }, getState: key => states[key], getAllStates: () => ({ ...states }),
   matches: (other, values) => other === id && JSON.stringify(values) === JSON.stringify(states),
   withState: (key, value) => perm(id, { ...states, [key]: value }) });
@@ -38,8 +41,9 @@ async function scenario(name, test) {
     const b = { typeId: id, permutation: perm(id, states), location, ...location, dimension: dim,
       isAir: id === 'minecraft:air', isLiquid: false, light: 15, getLightLevel() { return this.light; },
       setPermutation(p) { this.permutation = p; this.typeId = p.type.id; this.writes = (this.writes ?? 0) + 1; },
-      setType(id) { this.setPermutation(perm(id)); }, center() { return this.location; },
-      above() { return dim.getBlock({ ...location, y: location.y + 1 }); } };
+      setType(id) { this.setPermutation(perm(id, DEFAULTS[id])); }, center() { return this.location; },
+      above() { return dim.getBlock({ ...location, y: location.y + 1 }); },
+      below() { return dim.getBlock({ ...location, y: location.y - 1 }); } };
     cells.set(key(location), b); return b;
   }
   const system = { currentTick: 0, run: fn => queue.push(fn), runTimeout: fn => queue.push(fn), runJob(job) { for (const _ of job); }, beforeEvents: { startup: {
@@ -48,11 +52,12 @@ async function scenario(name, test) {
     permFace: () => undefined, queueRopeRemoval() {}, world: { beforeEvents: { playerInteractWithBlock: { subscribe: fn => handlers.push(fn) } },
       afterEvents: new Proxy({}, { get: () => ({ subscribe() {} }) }) }, system,
     EquipmentSlot: { Mainhand: 'main' }, GameMode: { Creative: 'creative' }, ItemStack: function(id, amount) { return stack(id, amount); },
-    repeatedUse: () => false, markOnGrass() {}, swingArm: p => { p.swings = (p.swings ?? 0) + 1; }, noteDeed: (p, id) => deeds.push(id) };
+    repeatedUse: () => false, swingArm: p => { p.swings = (p.swings ?? 0) + 1; }, noteDeed: (p, id) => deeds.push(id) };
   Object.assign(context, await load('deferred_use.js', context));
   Object.assign(context, await load('bottles.js', context));
   Object.assign(context, await load('crop.js', context));
   const support = await load('support_motion.js', context);
+  Object.assign(context, await load('grass_overlay.js', context));
   await load('bonemeal.js', context); await load('nectar.js', context);
   function player(id = 'minecraft:bone_meal') {
     const p = { held: stack(id), selectedSlotIndex: 0, dimension: dim, location: { x: 0, y: 64, z: 0 }, mode: 'survival',
@@ -81,6 +86,22 @@ await scenario('bone meal preserves plant spreading and ignores both fallen cove
     assert.equal(event.cancel, undefined); assert.equal(b.writes, undefined);
     assert.equal(p.held.amount, 3); assert.equal(e.drops.length, before);
   }
+});
+await scenario('placed and spread plants stand off-centre by position, with the grass top only over grass', e => {
+  const SPOT = 'lothlorien:spot', GRASS_TOP = 'lothlorien:on_grass', place = e.components.get('lothlorien:grass_overlay').beforeOnPlayerPlace;
+  for (const name of FLOWERS) for (const soil of ['grass_block', 'podzol']) for (const [x, z] of [[0, 0], [1, 0], [-7, 12]]) {
+    const id = 'lothlorien:' + name, at = { x, y: 64, z };
+    e.block('minecraft:' + soil, {}, { x, y: 63, z });
+    const event = { block: e.block('minecraft:air', {}, at), permutationToPlace: perm(id, DEFAULTS[id]) }; place(event);
+    assert.deepEqual(event.permutationToPlace.getAllStates(), { [GRASS_TOP]: soil === 'grass_block', [SPOT]: flora.spotAt(x, z) });
+  }
+  const cover = perm('lothlorien:mallorn_blossom', { [GRASS_TOP]: false }), event = { block: e.block('minecraft:air'), permutationToPlace: cover };
+  e.block('minecraft:podzol', {}, { x: 0, y: 63, z: 0 }); place(event); assert.equal(event.permutationToPlace, cover, 'covers have no spot');
+  // Random 0 sends every try 3 blocks north-west of the plant.
+  const b = e.plant('lothlorien:niphredil', DEFAULTS['lothlorien:niphredil']), p = e.player();
+  e.block('minecraft:grass_block', {}, { x: -3, y: 63, z: -3 }); const grown = e.block('minecraft:air', {}, { x: -3, y: 64, z: -3 });
+  e.click(b, p); e.flush(); assert.equal(grown.typeId, 'lothlorien:niphredil'); assert.equal(grown.writes, 2);
+  assert.deepEqual(grown.permutation.getAllStates(), { [GRASS_TOP]: true, [SPOT]: flora.spotAt(-3, -3) });
 });
 await scenario('deferred bone meal rejects a changed held item type, target and soil', e => {
   for (const mutate of [(p) => { p.held.typeId = 'minecraft:diamond'; },
@@ -156,7 +177,7 @@ assert.equal(rules.cropLayout(() => soil(true), (x,z) => x && z ? corn : air), 5
 assert.equal(rules.cropLayout(() => soil(true), (x,z) => !x || !z ? corn : air), 5);
 assert.equal(rules.cropLayout(() => soil(true), (x,z) => !z ? corn : air), 10);
 assert.equal(rules.cropLayout(() => undefined, () => air), 0);
-for (const flower of ['elanor', 'niphredil', 'athelas', 'golden_fern']) {
+for (const flower of FLOWERS) {
   const body = read('blocks/' + flower + '.json')['minecraft:block'];
   for (const id of ['mycelium', 'pale_moss_block', 'muddy_mangrove_roots']) {
     assert.ok(body.components['minecraft:placement_filter'].conditions[0].block_filter.includes('minecraft:' + id));

@@ -39,7 +39,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/butterfly.json",
@@ -87,7 +87,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/deer.json",
@@ -128,6 +128,10 @@
         {
           "title": "Healing & friendship",
           "text": "A healer can grant regeneration to nearby injured elves and wardens. Injured Friends of Lothlórien can also receive regeneration when close and in clear sight."
+        },
+        {
+          "title": "Riding",
+          "text": "Elves sit in boats and minecarts, with robes and cloaks folded over their knees."
         }
       ],
       "spoilers": [],
@@ -147,7 +151,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/elf.json",
@@ -184,6 +188,10 @@
         {
           "title": "Approach",
           "text": "Attacking an elf or warden can turn the guards against you. Wardens also attack Hated players on sight; check the Harmony guide before approaching with a damaged reputation."
+        },
+        {
+          "title": "Riding",
+          "text": "Wardens sit in boats and minecarts, with coats and cloaks folded over their knees."
         }
       ],
       "spoilers": [],
@@ -203,7 +211,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/elven_warden.json",
@@ -257,7 +265,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/firefly.json",
@@ -305,7 +313,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/songbird.json",
@@ -344,7 +352,7 @@
         }
       ],
       "production": [
-        "Inside Lothlórien, a Friend can offer a Mallorn Acorn to an unalarmed, unleashed squirrel to start an errand; the same acorn heals a hurt squirrel. It runs away, digs and returns with one gift: most often a Chrysalis, otherwise a Nectar Bloom, Western Corn Seeds or Athelas. Stay close when it returns. After a successful gift, that squirrel has a cooldown of {{lothlorien:rule/errand-cooldown|duration}}.",
+        "Inside Lothlórien, a Friend can offer a Mallorn Acorn to an unalarmed, unleashed squirrel to start an errand; the same acorn heals a hurt squirrel. It runs away, digs (head down, paws scratching, with crumbs of earth and a quiet scraping) and returns with one gift: most often a Chrysalis, otherwise a Nectar Bloom, Western Corn Seeds or Athelas. Stay close when it returns. After a successful gift, that squirrel has a cooldown of {{lothlorien:rule/errand-cooldown|duration}}.",
         "A squirrel that is startled, already on an errand or resting after a gift says so and keeps the acorn (a hurt one resting after a gift still eats it to heal). Leashing, damage, moving more than 40 blocks away or losing Friend standing can end the errand, and the squirrel tells you why; running past the forest edge does not. An errand that cannot finish ends after {{lothlorien:rule/errand-timeout|duration}}."
       ],
       "dropNotes": []
@@ -352,11 +360,11 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/squirrel.json",
-        "sha256": "666df8c101df0d381e7306f57769c22eab8201674c999d388fdf4574b407a9c2"
+        "sha256": "50e8b24dd0886ef6d28d24f989279d2afab5c6294ba7bf37ad98f733a4c15489"
       },
       {
         "path": "lothlorien_bp/loot_tables/gifts/squirrel.json",
@@ -364,7 +372,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/squirrel.js",
-        "sha256": "1674e925eee6d6e920fc802342f23ed240aec25535bd1eba9902d23fa1a731f4"
+        "sha256": "68b51e8a83570d102898d2a8f456a3822612d7ad8f21c65f95ec1d87a071b4ca"
       },
       {
         "path": "lothlorien_bp/scripts/squirrel_rules.js",
@@ -412,7 +420,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/swan.json",
@@ -441,6 +449,10 @@
         {
           "title": "Approach",
           "text": "Wild unicorns are wary of strangers; each player's own Harmony decides how far one keeps from that player. Give them space and avoid frightening nearby animals."
+        },
+        {
+          "title": "Looks and sounds",
+          "text": "Unicorns graze now and then and swish their tails; under a rider they rear when they leap. Their hooves sound different on wood than on grass, and they snort at the gallop."
         }
       ],
       "spoilers": [
@@ -481,7 +493,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
@@ -548,7 +560,7 @@
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "a9c07ce6c6c1c3928ff1a4f0766d5dfc4ce5e0b85f5d9f4ac0cd8e4ee3f013bf"
+        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
         "path": "lothlorien_bp/entities/white_deer.json",
@@ -616,7 +628,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_blossom.json",
-        "sha256": "b252e4824934f6e103ac41abe030992eba661a5ecc73ed16361a2843e8650ce2"
+        "sha256": "a6da15f48926fce6c2561cdf147e36d37ab5d02506e7fd3adbd0162cb58e2b53"
       },
       {
         "path": "lothlorien_bp/items/mallorn_blossom.json",
@@ -652,7 +664,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/western_corn.json",
-        "sha256": "c608987b2c66f217315a4e2abe6d5d6088066b827f1ff544efe8b54da7404cde"
+        "sha256": "8f0bf98799d75e24441e0b6b384746df043c4522875f35f0b6872ab1e77a0bbe"
       },
       {
         "path": "lothlorien_bp/items/western_corn_seeds.json",
@@ -697,7 +709,7 @@
       },
       {
         "path": "lothlorien_bp/items/silver_belt.json",
-        "sha256": "55431156db332d061551b181f4e403e94be2b4aa542c480780f450bb0784bdef"
+        "sha256": "206ec317e6caa5ca4fd34bb9844333a7761c8a1ae794382752ad28c9478fdb8a"
       }
     ]
   },
@@ -713,7 +725,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/great_mallorn_nut.json",
-        "sha256": "b8c3915eacea342f88846e00c2149947ab65b3708a2770e3130184e426c22d4d"
+        "sha256": "582e28b2edbbdb3bca53bbcf8634826690746d5623de12063fd1ec0aa53a6ab3"
       },
       {
         "path": "lothlorien_bp/items/great_mallorn_nut.json",
@@ -749,7 +761,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_acorn.json",
-        "sha256": "033867e8f59f83140389cec92d01c0cc725ee5d4cbfec2763880dd3c892b672e"
+        "sha256": "196f79c510a20646ddf84a119706c8cecee8ef3f866e705cb77c43eda1b06cbe"
       },
       {
         "path": "lothlorien_bp/items/mallorn_acorn.json",
@@ -798,7 +810,7 @@
       },
       {
         "path": "lothlorien_bp/items/elven_cloak.json",
-        "sha256": "4384b8bfc7e732a4c5ce367ed1380ba42489535e6fb9ceb5eb70bcb9c5449410"
+        "sha256": "a58f943d5d8fae6420128694b1457cfce6b6d3b568a3a7fbb3ad970c20616a9a"
       }
     ]
   },
@@ -839,7 +851,7 @@
       },
       {
         "path": "lothlorien_bp/items/phial_of_galadriel.json",
-        "sha256": "0ab7d5b775e23ed037d5fcecf583cacc348df775e859d1e69eedccdb5a14bc23"
+        "sha256": "805007197734433ea2f35a6db86e0847302b73585d2c82b5f803191b239cf984"
       }
     ]
   },
@@ -932,7 +944,7 @@
       },
       {
         "path": "lothlorien_bp/blocks/nectar_bloom.json",
-        "sha256": "d432a1c07df29919181d24223cb9a0302d1d5348f80a04529167bed87159d61d"
+        "sha256": "2d7381c2a91810fa11c7fc42b073aab26616a82378d8c66fbc82fa69dbbe0094"
       },
       {
         "path": "lothlorien_bp/items/nectar_bloom.json",
@@ -981,7 +993,7 @@
       },
       {
         "path": "lothlorien_bp/items/bow.json",
-        "sha256": "d524895b4a6aacfaf8e1cc08b795615d77052aa92dbfeeb90ff9717557e7925d"
+        "sha256": "20c84a9668afc8312b17dfcc3b5cf9492b61d902265988ba6cac43a4d85c24de"
       }
     ]
   },

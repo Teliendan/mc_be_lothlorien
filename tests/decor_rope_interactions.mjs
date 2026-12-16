@@ -171,6 +171,20 @@ await scenario('the climb timer stays bounded and stops when nobody climbs', e =
   p.location.x=10; e.tick(1); assert.equal([...e.intervals.values()].filter(i=>i.ticks===1).length,0);
 });
 
+await scenario('climbing sounds like a vine while the player moves up or down, and is silent while holding on or away from a rope', e => {
+  const p=e.player(), steps=[]; e.dimension.playSound=(id,at,options)=>steps.push({id,y:at.y,...options});
+  for(let y=60;y<90;y++) e.block(ROPE,{'lothlorien:face':'north'},{x:0,y,z:0});
+  const move=(dy,ticks)=>{ for(let i=0;i<ticks;i++) { p.location={...p.location,y:p.location.y+dy}; e.tick(1); } };
+  p.jump=true; e.rope.startRopeClimbing(); e.tick(4); move(.2,41);
+  assert.equal(steps.length,4,'41 ticks at 4 blocks/s: 8.2 blocks, a step every 1.67'); assert.ok(steps.every(s=>s.id==='step.vines'&&s.volume===.3));
+  p.jump=false; steps.length=0; move(-.2,41); assert.ok(steps.length>=4,'sliding down sounds too');
+  steps.length=0; move(0,200); assert.equal(steps.length,0,'standing at the foot of the rope');
+  // gravity pulls the holding player down a little before every teleport back: not climbing
+  p.isSneaking=true; for(let i=0;i<200;i++) { p.location={...p.location,y:p.location.y-.08}; e.tick(1); }
+  assert.equal(steps.length,0,'crouch grip is silent');
+  p.isSneaking=false; p.location={x:10,y:64,z:0}; move(.2,60); assert.equal(steps.length,0,'off the rope');
+});
+
 // Recipe descriptor tests exercise every choice of the four independently
 // tagged ingredient slots. Actual crafting/unlock is still native acceptance.
 const recipe=read('recipes/elven_chandelier.json')['minecraft:recipe_shaped'];

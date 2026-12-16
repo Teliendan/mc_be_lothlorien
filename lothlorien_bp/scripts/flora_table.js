@@ -28,3 +28,17 @@ export function pickWeighted(table, r) {
   }
   return table[table.length - 1][0];
 }
+
+// Where a plant stands in its cell, like vanilla's per-position flower offset: 0 = centre, 1-8 = moved (the shifts are
+// in tools/make_flower_spots.py, the same count). From x and z only, so a plant broken and set again stands as before.
+export const SPOT = "lothlorien:spot";
+export const SPOTS = 9;
+export function spotAt(x, z) {
+  let h = Math.imul(x, 73856093) ^ Math.imul(z, 19349663);
+  h = Math.imul(h ^ (h >>> 13), 0x5bd1e995);
+  return ((h ^ (h >>> 15)) >>> 0) % SPOTS;
+}
+
+// The permutation with its position's spot; unchanged for a block without the state (the ground covers).
+export const withSpot = (permutation, { x, z }) =>
+  SPOT in permutation.getAllStates() ? permutation.withState(SPOT, spotAt(x, z)) : permutation;

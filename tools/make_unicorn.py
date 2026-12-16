@@ -1,10 +1,11 @@
-"""Generates the unicorn (mobs/unicorn.md): behaviour entity, client entity, geometry, animation, render controller and texture.
+"""Generates the unicorn (mobs/unicorn.md): behaviour entity, client entity, geometry, animations, animation controllers,
+render controller and texture.
 
     python -B mods/lothlorien/tools/make_unicorn.py
 
 Output (overwritten every run): lothlorien_bp/entities/unicorn.json, lothlorien_rp/entity/unicorn.entity.json,
 lothlorien_rp/models/entity/unicorn.geo.json, lothlorien_rp/animations/unicorn.animation.json,
-lothlorien_rp/render_controllers/unicorn.render_controllers.json, lothlorien_rp/textures/entity/unicorn/unicorn.png.
+lothlorien_rp/animation_controllers/unicorn.animation_controllers.json, lothlorien_rp/render_controllers/unicorn.render_controllers.json, lothlorien_rp/textures/entity/unicorn/unicorn.png.
 
 Body = the vanilla horse (geometry.horse.v3, white horse texture, walk/look animations) with the saddle, bridle, bags and
 mule ears left out and a three-step horn added on the head; the coat is tinted pearl, mane and tail lilac. Reads the
@@ -26,6 +27,7 @@ BP, RP = MOD / "lothlorien_bp", MOD / "lothlorien_rp"
 VANILLA_RP = MOD.parents[1] / "reference" / "vanilla" / "current" / "resource_packs" / "vanilla"
 ID = "lothlorien:unicorn"
 ELANOR = "lothlorien:elanor"
+SEAT = [0.0, 1.1, -0.2]  # blocks; +z is forward (the vanilla horse's seat)
 OFFER_WAIT_SECONDS = 10  # = OFFER_GAP_TICKS / 20 in scripts/unicorn_rules.js (tests/unicorn_luring.mjs checks they agree)
 
 
@@ -135,7 +137,7 @@ def behaviour_entity():
                 "seat_count": 1,
                 "family_types": ["player"],
                 "interact_text": "action.interact.mount",
-                "seats": [{"position": [0.0, 1.1, -0.2]}],
+                "seats": [{"position": SEAT}],
             },
             "minecraft:behavior.player_ride_tamed": {},
             "minecraft:can_power_jump": {},
@@ -217,16 +219,90 @@ def geometry():
     return {"format_version": "1.10.0", "geometry.lothlorien.unicorn": {k: v for k, v in geo.items()}}
 
 
+# The engine feeds stand_anim, eat_anim and shake_tail only to the vanilla horse family, so the unicorn works them out itself:
+# - leap: `stand_anim` runs up while it rises in the air under a rider (a power jump; a step up a block keeps it on the ground, and a
+#   wild one hops without rearing) and back down before it lands. query.is_jumping is not used: the docs do not say it covers a power jump.
+# - graze: standing idle with nobody on its back, it lowers its head for 9 of every 45 seconds, each unicorn at its own time. Animation
+#   only: it has no eat_block goal, so no grass turns to dirt (owner, 2026-12-16).
+GRAZE_EVERY, GRAZE_FOR = 45, 9
+GRAZE_DEGREES = 85.0
+GRAZING = ("!query.has_rider && query.is_alive && query.is_on_ground && !query.is_in_water && query.modified_move_speed < 0.05"
+           f" && math.mod(query.life_time + variable.graze_offset, {GRAZE_EVERY}.0) > {GRAZE_EVERY - GRAZE_FOR}.0")
+LEAPING = "query.has_rider && !query.is_on_ground && !query.is_in_water && query.vertical_speed > 1.0"
+
+
+def approach(name, condition, up, down):
+    """The vanilla horse's easing of eat_anim, for any 0..1 variable."""
+    v = f"variable.{name}"
+    return (f"{v} = math.clamp({v} + (({condition}) ? ((1.0 - {v}) * {up} + 0.05) : -{v} * {down} - 0.05) * query.delta_time * 20.0, 0.0, 1.0);")
+
+
+# The leap turns the body about the point under the rider instead of the hind legs (the vanilla rearing, 45 degrees about the hips, lifts
+# the back through the rider; the vanilla horse's engine code moves the rider, a custom mount's seat stays put). The hind legs drop
+# below their standing height, which only shows in the air. 25 degrees keep the withers below the rider's lap.
+LEAP_DEGREES = 25.0
+BACK_HEIGHT = 21  # top of the body box
+
+
+def leap(body_pivot):
+    angle = f"({LEAP_DEGREES} * variable.stand_anim)"
+    up, ahead = BACK_HEIGHT - body_pivot[1], round(body_pivot[2] + SEAT[2] * 16, 2)  # rider's point from the pivot: above, in front (-z)
+    return {"loop": True, "bones": {
+        "body": {
+            "rotation": [f"-{LEAP_DEGREES} * variable.stand_anim", 0.0, 0.0],
+            "position": [0.0, f"{up} - {up} * math.cos{angle} - {ahead} * math.sin{angle}",
+                         f"-{ahead} + {ahead} * math.cos{angle} - {up} * math.sin{angle}"],
+        },
+        "neck": {"rotation": ["15.0 * variable.stand_anim", 0.0, 0.0]},
+        "legfl": {"rotation": ["(-50.0 + math.cos(query.life_time * 690.0) * 20.0) * variable.stand_anim", 0.0, 0.0]},
+        "legfr": {"rotation": ["(-50.0 - math.cos(query.life_time * 690.0) * 20.0) * variable.stand_anim", 0.0, 0.0]},
+        "legbl": {"rotation": ["45.0 * variable.stand_anim", 0.0, 0.0]},
+        "legbr": {"rotation": ["45.0 * variable.stand_anim", 0.0, 0.0]},
+    }}
+
+
 def animation():
     src = json.loads((VANILLA_RP / "animations/horse_v3.animation.json").read_text(encoding="utf-8"))["animations"]
     out = {}
-    for key in ("walk", "look_at_player"):
+    for key in ("walk", "look_at_player", "eat"):
         anim = json.loads(json.dumps(src[f"animation.horse.v3.{key}"]))
         anim["bones"] = {b: v for b, v in anim["bones"].items() if not b.startswith("bag")}
         # query.head_y_rotation takes a clamp in degrees only for the vanilla horse family; any other entity must pass 0 (unclamped, so the head can swing right round while ridden: clamp it ourselves)
         anim["bones"] = json.loads(json.dumps(anim["bones"]).replace("query.head_y_rotation(20)", "math.clamp(query.head_y_rotation(0), -20.0, 20.0)"))
         out[f"animation.lothlorien.unicorn.{key}"] = anim
+    # the horse lowers its neck 110 degrees; with the horn on its brow that buries muzzle and horn in the grass, so less
+    eat = out["animation.lothlorien.unicorn.eat"]["bones"]["neck"]["rotation"]
+    assert "110.0" in eat[0]
+    eat[0] = eat[0].replace("110.0", f"{GRAZE_DEGREES}")
+    body = next(b for b in geometry()["geometry.lothlorien.unicorn"]["bones"] if b["name"] == "Body")
+    out["animation.lothlorien.unicorn.leap"] = leap(body["pivot"])
+    # A slow swish, now and then a quick flick (the vanilla shake is 57 degrees and only on a hurt or fed horse), streaming at speed and in a leap.
+    out["animation.lothlorien.unicorn.tail"] = {"loop": True, "bones": {"tail": {"rotation": [
+        "math.min(query.modified_move_speed, 1.0) * 25.0 + variable.stand_anim * 30.0 + math.sin(query.life_time * 60.0 + variable.graze_offset * 8.0) * 2.0",
+        "math.sin(query.life_time * 75.0 + variable.graze_offset * 8.0) * 5.0"
+        " + math.pow(math.max(0.0, math.sin(query.life_time * 41.0 + variable.graze_offset * 8.0)), 24.0) * math.sin(query.life_time * 700.0) * 25.0",
+        0.0]}}}
+    # a snort every few seconds at a gallop (controller gallop_breath)
+    out["animation.lothlorien.unicorn.gallop_breath"] = {"loop": True, "animation_length": 5.0, "sound_effects": {"3.0": {"effect": "breathe"}}}
     return {"format_version": "1.8.0", "animations": out}
+
+
+def controllers():
+    """Jump, landing and breathing sounds. The events `jump`, `land` and `breathe` of sounds.json come from the vanilla horse's own engine
+    code, so a custom mount plays them from its client entity, as the camel does with its dash. Only real falls (over about a block) thud."""
+    falling = "!query.is_on_ground && !query.is_in_water && query.vertical_speed < -6.0"
+    return {"format_version": "1.10.0", "animation_controllers": {
+        "controller.animation.lothlorien.unicorn.leap_sounds": {"initial_state": "default", "states": {
+            "default": {"transitions": [{"leaping": LEAPING}, {"falling": falling}]},
+            "leaping": {"sound_effects": [{"effect": "jump"}], "transitions": [{"falling": falling}, {"default": "query.is_on_ground || query.is_in_water"}]},
+            "falling": {"transitions": [{"default": "query.is_in_water"}, {"landed": "query.is_on_ground"}]},
+            "landed": {"sound_effects": [{"effect": "land"}], "transitions": [{"default": "1.0"}]},
+        }},
+        "controller.animation.lothlorien.unicorn.gallop_breath": {"initial_state": "default", "states": {
+            "default": {"transitions": [{"galloping": "query.has_rider && query.ground_speed > 8.0"}]},
+            "galloping": {"animations": ["gallop_breath"], "transitions": [{"default": "!query.has_rider || query.ground_speed < 6.0"}]},
+        }},
+    }}
 
 
 def client_entity():
@@ -238,16 +314,23 @@ def client_entity():
                 "materials": {"default": "entity_alphatest"},
                 "textures": {"default": "textures/entity/unicorn/unicorn"},
                 "geometry": {"default": "geometry.lothlorien.unicorn"},
-                "animations": {"walk": "animation.lothlorien.unicorn.walk", "look_at_player": "animation.lothlorien.unicorn.look_at_player"},
+                "animations": {
+                    **{n: f"animation.lothlorien.unicorn.{n}" for n in ("walk", "look_at_player", "eat", "leap", "tail", "gallop_breath")},
+                    "leap_sounds": "controller.animation.lothlorien.unicorn.leap_sounds",
+                    "gallop_breath_controller": "controller.animation.lothlorien.unicorn.gallop_breath",
+                },
+                "sound_effects": {"jump": "mob.lothlorien.unicorn.jump", "land": "mob.lothlorien.unicorn.land", "breathe": "mob.horse.breathe"},
                 "scripts": {
+                    "initialize": ["variable.stand_anim = 0.0;", "variable.eat_anim = 0.0;", f"variable.graze_offset = math.random(0, {GRAZE_EVERY});"],
                     "pre_animation": [
-                        "variable.head_x_rot = query.target_x_rotation + (query.modified_move_speed > 0.2 ? (math.cos(query.modified_distance_moved * 11.46) * 11.46 * query.modified_move_speed + query.modified_move_speed * 11.46) : 0.0);",
-                        "variable.stand_anim = 0.0;",
-                        "variable.inverse_max_stand_eat = 1.0;",
+                        approach("stand_anim", LEAPING, 0.5, 0.3),
+                        approach("eat_anim", GRAZING, 0.2, 0.2),
+                        "variable.head_x_rot = (1.0 - variable.eat_anim) * query.target_x_rotation + (query.modified_move_speed > 0.2 ? (math.cos(query.modified_distance_moved * 11.46) * 11.46 * query.modified_move_speed + query.modified_move_speed * 11.46) : 0.0);",
+                        "variable.inverse_max_stand_eat = 1.0 - math.max(variable.stand_anim, variable.eat_anim);",
                         "variable.leg_stand_factor = math.cos((query.modified_distance_moved * 38.38) + 180.0);",
                         "variable.leg_x_rot_anim = variable.leg_stand_factor * 45.8 * query.modified_move_speed;",
                     ],
-                    "animate": ["walk", "look_at_player"],
+                    "animate": ["walk", "look_at_player", {"leap": "variable.stand_anim > 0.0"}, {"eat": "variable.eat_anim > 0.0"}, "tail", "leap_sounds", "gallop_breath_controller"],
                 },
                 "render_controllers": ["controller.render.lothlorien.unicorn"],
                 "spawn_egg": {"texture": "lothlorien:spawn_egg_unicorn"},  # icon drawn by make_spawn_eggs.py
@@ -321,6 +404,7 @@ def main():
     write(RP / "entity/unicorn.entity.json", client_entity())
     write(RP / "models/entity/unicorn.geo.json", geometry())
     write(RP / "animations/unicorn.animation.json", animation())
+    write(RP / "animation_controllers/unicorn.animation_controllers.json", controllers())
     write(RP / "render_controllers/unicorn.render_controllers.json", render_controller())
     texture()
     print("unicorn written")

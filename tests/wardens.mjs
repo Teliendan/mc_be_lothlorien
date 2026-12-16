@@ -189,6 +189,20 @@ test("warden replace: only engine-default movement is replaced", () => {
   assert.ok(groups["lothlorien:village_warden"], "spawn event group exists");
 });
 
+
+test("elven warden riding: vanilla riding pose before the bow pose; the cloak edges below the waist fold, the cloak is lifted", () => {
+  const d = readJson("../lothlorien_rp/entity/elven_warden.entity.json")["minecraft:client_entity"].description;
+  assert.equal(d.animations.riding, "controller.animation.humanoid.riding");
+  const order = d.scripts.animate.map((a) => (typeof a === "string" ? a : Object.keys(a)[0]));
+  assert.ok(order.indexOf("riding") < order.indexOf("bow"), "the raised bow replaces the riding arms, as on the skeleton");
+  assert.ok(d.scripts.animate.some((a) => a.riding_cloak === "query.is_riding"));
+  const bones = readJson("../lothlorien_rp/models/entity/elven_warden.geo.json")["minecraft:geometry"][0].bones;
+  assert.equal(bones.find((b) => b.name === "edge_low").cubes.length, 2);
+  assert.ok(bones.find((b) => b.name === "body").cubes.every((c) => c.origin[1] >= 12), "nothing hangs below the waist on body");
+  const cloak = readJson("../lothlorien_rp/animations/elven_warden.animation.json").animations["animation.lothlorien.elven_warden.riding_cloak"].bones;
+  assert.ok(cloak.cloak.position[1] > 0 && cloak.edge_low.rotation[0] < -60);
+});
+
 finish();
 
 test("elven warden: thanks - quarry = the warden's target filter; nearest warden within its radius; not while fighting", () => {

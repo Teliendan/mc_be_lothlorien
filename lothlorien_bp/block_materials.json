@@ -34,12 +34,24 @@
           "counterpart": "minecraft:light_block",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:light_block",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       }
     },
     "lothlorien:athelas": {
       "profile": "flower",
-      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
+      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:poppy",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        }
+      }
     },
     "lothlorien:deer_antler": {
       "profile": "bone",
@@ -49,11 +61,27 @@
         "minecraft:destructible_by_mining": {
           "base_time_to_destroy": 0
         }
+      },
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:bone_block",
+          "expected": {
+            "up": "note.xylophone"
+          },
+          "source": "minecraft.wiki Note Block instrument table (read 2026-12-16); vanilla blocks set only \"up\" (vanilla 1.26.70 data-driven blocks)"
+        }
       }
     },
     "lothlorien:elanor": {
       "profile": "flower",
-      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
+      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:poppy",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        }
+      }
     },
     "lothlorien:elven_chandelier": {
       "profile": "lantern",
@@ -66,6 +94,11 @@
           },
           "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:lantern",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       }
     },
@@ -80,6 +113,11 @@
           },
           "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:lantern",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       }
     },
@@ -94,6 +132,11 @@
           },
           "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:lantern",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       }
     },
@@ -121,6 +164,11 @@
           "counterpart": "minecraft:ladder",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:ladder",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       }
     },
@@ -148,13 +196,27 @@
           "counterpart": "minecraft:ladder",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:ladder",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       }
     },
     "lothlorien:firefly_jar": {
       "profile": "glass",
       "harvest": "Owner 2026-10-10: reusable jar, collected with any tool or by hand through native default self-drop; not glass-shatter harvesting.",
-      "reason": "Owner approved any-tool collectible harvesting, 2026-10-10; material hardness/blast/fire and efficient tools remain separate."
+      "reason": "Owner approved any-tool collectible harvesting, 2026-10-10; material hardness/blast/fire and efficient tools remain separate.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:glass",
+          "expected": {
+            "up": "note.hat"
+          },
+          "source": "minecraft.wiki Note Block instrument table (read 2026-12-16); vanilla blocks set only \"up\" (vanilla 1.26.70 data-driven blocks)"
+        }
+      }
     },
     "lothlorien:golden_fern": {
       "profile": "fern",
@@ -165,6 +227,11 @@
           "absent": true,
           "reason": "Owner rejects replacement; fern must be broken first, 2026-10-10.",
           "source": "Owner decision docs/block-property-questions.md; omitted replaceable is nonreplaceable."
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:fern",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       },
       "loot_checks": {
@@ -184,7 +251,14 @@
           "explosion_resistance": 1200
         }
       },
-      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
+      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:oak_sapling",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        }
+      }
     },
     "lothlorien:mallorn_blossom": {
       "profile": "ground_cover",
@@ -202,6 +276,11 @@
           "counterpart": "minecraft:pink_petals",
           "absent": true,
           "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:pink_petals",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       }
     },
@@ -258,6 +337,11 @@
             "movement_type": "popped"
           },
           "source": "https://feedback.minecraft.net/hc/en-us/articles/36757734170125-Minecraft-Beta-Preview-1-21-90-26"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:oak_leaves",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       }
     },
@@ -419,7 +503,14 @@
           "lava_flammable": "never"
         }
       },
-      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
+      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:leaf_litter",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        }
+      }
     },
     "lothlorien:mallorn_leaves": {
       "profile": "leaves",
@@ -431,6 +522,11 @@
             "movement_type": "popped"
           },
           "source": "https://feedback.minecraft.net/hc/en-us/articles/36757734170125-Minecraft-Beta-Preview-1-21-90-26"
+        },
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:oak_leaves",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
         }
       },
       "loot_checks": {
@@ -486,7 +582,14 @@
     },
     "lothlorien:mallorn_acorn": {
       "profile": "sapling",
-      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
+      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:oak_sapling",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        }
+      }
     },
     "lothlorien:mallorn_slab": {
       "profile": "wood_planks",
@@ -617,23 +720,60 @@
     },
     "lothlorien:chrysalis": {
       "profile": "flower",
-      "harvest": "Instant, any tool or hand; native default self-drop at every stage, paused or not (owner 2026-11-28: players move it)."
+      "harvest": "Instant, any tool or hand; native default self-drop at every stage, paused or not (owner 2026-11-28: players move it).",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:poppy",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        }
+      }
     },
     "lothlorien:nectar_bloom": {
       "profile": "flower",
-      "harvest": "Owner exception 2026-10-11: shears or Silk Touch collect exactly one bloom at every nectar stage; hand/other unenchanted tools do not. Exclusive native pools with explosion_decay; nectar filling/bottle interaction and material settings unchanged."
+      "harvest": "Owner exception 2026-10-11: shears or Silk Touch collect exactly one bloom at every nectar stage; hand/other unenchanted tools do not. Exclusive native pools with explosion_decay; nectar filling/bottle interaction and material settings unchanged.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:spore_blossom",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        }
+      }
     },
     "lothlorien:niphredil": {
       "profile": "flower",
-      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
+      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:poppy",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        }
+      }
     },
     "lothlorien:star_canopy": {
       "profile": "stone_tiles",
-      "harvest": "Owner policy 2026-10-10: any tool or hand collects one tile; pickaxe is the efficient mining tool, not a collection requirement. Native self loot and explosion_decay remain authoritative; no scripted harvest gate. See docs/HARVEST.md."
+      "harvest": "Owner policy 2026-10-10: any tool or hand collects one tile; pickaxe is the efficient mining tool, not a collection requirement. Native self loot and explosion_decay remain authoritative; no scripted harvest gate. See docs/HARVEST.md.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:deepslate_tiles",
+          "expected": {
+            "up": "note.bd"
+          },
+          "source": "minecraft.wiki Note Block instrument table (read 2026-12-16); vanilla blocks set only \"up\" (vanilla 1.26.70 data-driven blocks)"
+        }
+      }
     },
     "lothlorien:western_corn": {
       "profile": "crop",
-      "harvest": "Wheat counterpart: young crop one custom seed; mature crop one custom grain and Binomial(3+Fortune, 8/15) custom seeds at standard Fortune I-III. Native explosion_decay follows each count. Custom identity and growth unchanged; Wiki-documented recipe, engine acceptance pending."
+      "harvest": "Wheat counterpart: young crop one custom seed; mature crop one custom grain and Binomial(3+Fortune, 8/15) custom seeds at standard Fortune I-III. Native explosion_decay follows each count. Custom identity and growth unchanged; Wiki-documented recipe, engine acceptance pending.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:wheat",
+          "absent": true,
+          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        }
+      }
     }
   }
 }

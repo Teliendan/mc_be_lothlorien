@@ -45,6 +45,91 @@
           ]
         }
       }
+    },
+    "animation.lothlorien.unicorn.eat": {
+      "loop": true,
+      "bones": {
+        "neck": {
+          "rotation": [
+            "variable.eat_anim * (85.0 + math.sin((query.life_time * 20.0) * 57.3) * 2.86)",
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.lothlorien.unicorn.leap": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "-25.0 * variable.stand_anim",
+            0.0,
+            0.0
+          ],
+          "position": [
+            0.0,
+            "8 - 8 * math.cos(25.0 * variable.stand_anim) - 5.8 * math.sin(25.0 * variable.stand_anim)",
+            "-5.8 + 5.8 * math.cos(25.0 * variable.stand_anim) - 8 * math.sin(25.0 * variable.stand_anim)"
+          ]
+        },
+        "neck": {
+          "rotation": [
+            "15.0 * variable.stand_anim",
+            0.0,
+            0.0
+          ]
+        },
+        "legfl": {
+          "rotation": [
+            "(-50.0 + math.cos(query.life_time * 690.0) * 20.0) * variable.stand_anim",
+            0.0,
+            0.0
+          ]
+        },
+        "legfr": {
+          "rotation": [
+            "(-50.0 - math.cos(query.life_time * 690.0) * 20.0) * variable.stand_anim",
+            0.0,
+            0.0
+          ]
+        },
+        "legbl": {
+          "rotation": [
+            "45.0 * variable.stand_anim",
+            0.0,
+            0.0
+          ]
+        },
+        "legbr": {
+          "rotation": [
+            "45.0 * variable.stand_anim",
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.lothlorien.unicorn.tail": {
+      "loop": true,
+      "bones": {
+        "tail": {
+          "rotation": [
+            "math.min(query.modified_move_speed, 1.0) * 25.0 + variable.stand_anim * 30.0 + math.sin(query.life_time * 60.0 + variable.graze_offset * 8.0) * 2.0",
+            "math.sin(query.life_time * 75.0 + variable.graze_offset * 8.0) * 5.0 + math.pow(math.max(0.0, math.sin(query.life_time * 41.0 + variable.graze_offset * 8.0)), 24.0) * math.sin(query.life_time * 700.0) * 25.0",
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.lothlorien.unicorn.gallop_breath": {
+      "loop": true,
+      "animation_length": 5.0,
+      "sound_effects": {
+        "3.0": {
+          "effect": "breathe"
+        }
+      }
     }
   }
 }

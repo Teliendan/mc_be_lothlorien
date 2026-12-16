@@ -11,6 +11,11 @@
           "ambient": { "sound": "ambient.lothlorien.memorial", "volume": 0.5, "pitch": 1.0 }
         }
       },
+      "lothlorien:butterfly": {
+        "events": {
+          "eat": ""
+        }
+      },
       "lothlorien:deer": {
         "volume": 1.0,
         "pitch": [
@@ -18,6 +23,7 @@
           1.1
         ],
         "events": {
+          "eat": "mob.horse.eat",
           "ambient": {
             "sound": "mob.lothlorien.deer.ambient",
             "volume": 0.6,
@@ -67,6 +73,7 @@
           1.1
         ],
         "events": {
+          "eat": "random.eat",
           "ambient": {
             "sound": "mob.lothlorien.deer.ambient",
             "volume": 0.6,
@@ -91,6 +98,7 @@
           1.7
         ],
         "events": {
+          "eat": "mob.parrot.eat",
           "ambient": {
             "sound": "mob.lothlorien.songbird.ambient",
             "volume": 0.45,
@@ -115,6 +123,7 @@
           0.9
         ],
         "events": {
+          "eat": "",
           "ambient": {
             "sound": "mob.lothlorien.swan.ambient",
             "volume": 0.5,
@@ -135,6 +144,7 @@
           1.9
         ],
         "events": {
+          "eat": "random.eat",
           "ambient": {
             "sound": "mob.rabbit.idle",
             "volume": 0.5
@@ -158,6 +168,13 @@
           "ambient": "mob.horse.idle",
           "hurt": "mob.horse.hit",
           "death": "mob.horse.death",
+          "eat": {
+            "sound": "mob.horse.eat",
+            "volume": [
+              0.5,
+              1.5
+            ]
+          },
           "step": {
             "sound": "mob.horse.soft",
             "volume": 0.5,
@@ -174,6 +191,31 @@
             "sound": "lothlorien.voice.trade_positive",
             "volume": 0.7,
             "pitch": 1.0
+          }
+        }
+      }
+    }
+  },
+  "interactive_sounds": {
+    "entity_sounds": {
+      "entities": {
+        "lothlorien:unicorn": {
+          "volume": 0.45,
+          "pitch": [
+            1.0,
+            1.2
+          ],
+          "events": {
+            "step": {
+              "wood": "mob.horse.wood",
+              "default": "mob.horse.soft"
+            },
+            "heavy.step": {
+              "default": "mob.horse.wood"
+            },
+            "gallop": {
+              "default": "mob.horse.gallop"
+            }
           }
         }
       }

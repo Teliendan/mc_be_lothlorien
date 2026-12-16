@@ -137,6 +137,13 @@ Owner 2026-10-10 reports that potted plants were tested and worked. Exact tested
 plants, pot contents and removal scenarios were not specified, so this records
 the owner's successful report without claiming every pot/state route was tested.
 
+## Note block instruments (owner 2026-12-16)
+
+`minecraft:instrument_sound` `up` is what a note block on top of the block plays. Every wood block: bass. Star canopy
+(deepslate tiles): bass drum `note.bd`; firefly jar (glass): `note.hat`; deer antler (bone block): `note.xylophone`. All
+others play the default harp, as their counterparts do (flowers, ferns, saplings, leaves, litter, crops, ladder, lantern);
+`block_materials.json` records each decision (`absent: true` for the harp) and the verifier enforces it. Not yet heard in game.
+
 Generators for lamps, nectar bloom and star canopy now keep these material
 numbers. Run the shared verifier after regeneration; it reports policy drift.
 

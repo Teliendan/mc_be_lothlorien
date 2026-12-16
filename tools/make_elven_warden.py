@@ -68,6 +68,7 @@ BONES = {
     "leftLeg": ("body", [2, 12, 0], None, {}),
     "cloak": ("body", [0, 25, 2], None, {}),
     "quiver": ("cloak", [3.5, 15, 5.5], [0, 0, -9], {}),
+    "edge_low": ("body", [0, 12, -2.5], None, {}),  # cloak edges below the waist: still while standing, lie on the thighs of a seated warden
 }
 
 CUBES = [
@@ -93,9 +94,24 @@ CUBES = [
 ]
 
 
+# The front cloak edges are cut at the waist, so the lower part can fold with the legs when the warden sits: {cube: (height, lower bone)}
+SPLIT = {"edge_r": (12, "edge_low"), "edge_l": (12, "edge_low")}
+
+
 def box_extent(size):
     w, h, d = (int(s) for s in size)
     return 2 * (w + d), h + d
+
+
+def split_box(origin, size, uv, bone, cut=None, lower=None):
+    """[(bone, origin, size, uv)]: the whole box, or its parts above and below height `cut`. With box UV the lower part's side
+    faces are the rows further down in the same rectangle, so a cut needs no new texture (its hidden top and bottom faces
+    repeat a side row)."""
+    (x, y, z), (w, h, d), (u, v) = origin, size, uv
+    if cut is None:
+        return [(bone, origin, size, [u, v])]
+    top = y + h - cut
+    return [(bone, [x, cut, z], [w, top, d], [u, v]), (lower, [x, y, z], [w, cut - y, d], [u, v + top])]
 
 
 MIRRORED = {"leftArm": "rightArm", "leftLeg": "rightLeg"}  # share the right limb's UV (cube "mirror": true); designs are symmetric
@@ -139,12 +155,13 @@ def geometry(uvs):
             b["rotation"] = rot
         b.update(extra)
         bones.append(b)
-    for name, bone, origin, size, _role in CUBES:
-        entry = next(b for b in bones if b["name"] == bone)
-        cube = {"origin": origin, "size": size, "uv": list(uvs[name])}
-        if name in MIRRORED:
-            cube["mirror"] = True
-        entry.setdefault("cubes", []).append(cube)
+    for name, main_bone, main_origin, main_size, _role in CUBES:
+        for bone, origin, size, uv in split_box(main_origin, main_size, uvs[name], main_bone, *SPLIT.get(name, ())):
+            entry = next(b for b in bones if b["name"] == bone)
+            cube = {"origin": origin, "size": size, "uv": uv}
+            if name in MIRRORED:
+                cube["mirror"] = True
+            entry.setdefault("cubes", []).append(cube)
     return {
         "format_version": "1.12.0",
         "minecraft:geometry": [{
@@ -464,8 +481,24 @@ def write(path, data):
     write_json(path, data)
 
 
+# ---- riding (boat, minecart), shared with make_elves.py. The vanilla humanoid pose as the skeleton has it (vanilla 1.21.90): thighs
+# forward, arms down, and the whole body 3 units lower in a vehicle one can stand in. Our own boats take mobs aboard like vanilla ones.
+RIDING_DEGREES = 81.0  # thighs in animation.humanoid.riding.legs: garments over them fold by the same angle
+SEAT_HEIGHT = 8.7  # model height of a boat's floor for a seated rider (floor 3 - seat -3.2 - body offset -2.5): nothing may hang lower
+RIDING = {
+    "riding.body": "animation.humanoid.riding.body",
+    "riding.arms": "animation.humanoid.riding.arms",
+    "riding.legs": "animation.humanoid.riding.legs",
+    "riding": "controller.animation.humanoid.riding",
+}
+BOATS = ["minecraft:minecart", "minecraft:boat", "minecraft:chest_boat", "lothlorien:mallorn_boat", "lothlorien:mallorn_chest_boat",
+         "lothlorien:mallorn_heartwood_boat", "lothlorien:mallorn_heartwood_chest_boat"]
+RIDING_PRE_ANIMATION = ["variable.riding_y_offset = 0.5 + (query.is_riding_any_entity_of_type(" + ", ".join(f"'{b}'" for b in BOATS) + ") ? -3.0 : 0.0);"]
+
+
 def animations():
     p = "animation.lothlorien.elven_warden"
+    cloak_bottom = min(o[1] for _n, bone, o, _s, _r in CUBES if bone == "cloak")
     return {
         "format_version": "1.8.0",
         "animations": {
@@ -481,6 +514,14 @@ def animations():
             f"{p}.idle_sway": {
                 "loop": True,
                 "bones": {"cloak": {"rotation": ["math.sin(query.life_time * 90.0) * 0.5", 0.0, 0.0]}},
+            },
+            # seated: the front edges lie along the thighs, the cloak (its top is hidden in the hood) is drawn up off the boat's floor
+            f"{p}.riding_cloak": {
+                "loop": True,
+                "bones": {
+                    "edge_low": {"rotation": [-RIDING_DEGREES, 0.0, 0.0], "position": [0.0, 1.5, 0.0]},
+                    "cloak": {"position": [0.0, round(SEAT_HEIGHT - cloak_bottom, 2), 0.0]},
+                },
             },
         },
     }
@@ -530,10 +571,13 @@ def client_entity():
                 "bow": "controller.animation.lothlorien.elven_warden.bow",
                 "walk_cloak": "animation.lothlorien.elven_warden.walk_cloak",
                 "idle_sway": "animation.lothlorien.elven_warden.idle_sway",
+                "riding_cloak": "animation.lothlorien.elven_warden.riding_cloak",
+                **RIDING,
             },
             "scripts": {
-                "pre_animation": ["variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;"],
-                "animate": ["look_at_target", "move", "holding", "bow", "walk_cloak", "idle_sway"],
+                "pre_animation": ["variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;", *RIDING_PRE_ANIMATION],
+                # riding before holding and bow, as on the skeleton: the bow pose replaces the riding arms
+                "animate": ["look_at_target", "move", "riding", "holding", "bow", "walk_cloak", "idle_sway", {"riding_cloak": "query.is_riding"}],
             },
             "render_controllers": ["controller.render.lothlorien.elven_warden"],
             "enable_attachables": True,

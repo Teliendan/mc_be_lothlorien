@@ -294,6 +294,41 @@
       "subject": "minecraft:sink -> minecraft:above_bubble_column_up / minecraft:buoyant",
       "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
+    },
+    {
+      "rule": "block.pick_block_item",
+      "path": "bp/blocks/western_corn.json",
+      "subject": "lothlorien:western_corn",
+      "reason": "The seeds have another id than the crop and released ids do not change. scripts/pick_block.js turns the raw block item of a Creative pick-block into seeds (tests/pick_block.mjs). 2026-12-16.",
+      "evidence": "docs/TECHNICAL_NOTES.md"
+    },
+    {
+      "rule": "entity.hurt_death_sound_missing",
+      "path": "bp/entities/butterfly.json",
+      "subject": "lothlorien:butterfly",
+      "reason": "No own hurt/death sound: the engine default is kept. The owner heard it in game and accepted the default thuds (2026-12-16, 1.26.70).",
+      "evidence": "docs/parity/CREATURES.md"
+    },
+    {
+      "rule": "entity.hurt_death_sound_missing",
+      "path": "bp/entities/firefly.json",
+      "subject": "lothlorien:firefly",
+      "reason": "No own hurt/death sound: the engine default is kept. The owner heard it in game and accepted the default thuds (2026-12-16, 1.26.70).",
+      "evidence": "docs/parity/CREATURES.md"
+    },
+    {
+      "rule": "entity.hurt_death_sound_missing",
+      "path": "bp/entities/elf.json",
+      "subject": "lothlorien:elf",
+      "reason": "Elves hurt and die with the player sounds: the owner checked them in game and kept them (2026-10-28).",
+      "evidence": "docs/TODO.md"
+    },
+    {
+      "rule": "entity.hurt_death_sound_missing",
+      "path": "bp/entities/elven_warden.json",
+      "subject": "lothlorien:elven_warden",
+      "reason": "Elven Wardens hurt and die with the player sounds: the owner checked them in game and kept them (2026-10-28).",
+      "evidence": "docs/TODO.md"
     }
   ]
 }

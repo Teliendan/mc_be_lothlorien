@@ -8,7 +8,7 @@
 //     piece does the same (support_motion.js: native neighbour change events, queueRopeRemoval below).
 //   - Climbing: see startRopeClimbing() and CLIMB in elven_rope_rules.js.
 import { BlockPermutation, EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
-import { brakes, CLIMB, dropStacks, isUnsupported, levitationStep, pieceOffset, wallOffset } from "./elven_rope_rules.js";
+import { brakes, CLIMB, CLIMB_STEP, climbStep, dropStacks, isUnsupported, levitationStep, pieceOffset, wallOffset } from "./elven_rope_rules.js";
 import { repeatedUse } from "./use_guard.js";
 import { noteDeed } from "./deeds.js";
 import { readBlock } from "./deferred_use.js";
@@ -286,7 +286,8 @@ export function inRope(player) {
 }
 
 // player id -> { player; v: modelled vertical speed while climbing (see levitationStep), else null;
-//                y: last height; holdY: height where crouching began, or undefined }
+//                y: last height; holdY: height where crouching began, or undefined;
+//                climbed: blocks moved along the rope since the last step sound (climbStep) }
 const climbing = new Map();
 const ENTRY_TICKS = 4; // no pass-through contact callback for a collision-free rope
 let climbingTimer;
@@ -361,9 +362,12 @@ function updateClimber(player) {
       if (!foreign(player, "slow_falling")) grant(player, "slow_falling", 0);
       if (last && brakes(y - last.y, CLIMB.downSpeed / 20)) level = 0;
     }
-    climbing.set(player.id, { player, v, y });
+    const { climbed, step } = climbStep(last?.climbed ?? 0, last ? y - last.y : 0);
+    climbing.set(player.id, { player, v, y, climbed });
     clearOurs(player, "levitation"); // a lower level would not replace a higher one still running
     if (level !== undefined) grant(player, "levitation", level);
+    // after the effects, so a sound can never cost the climber a tick of them
+    if (step) player.dimension.playSound(CLIMB_STEP.sound, player.location, { volume: CLIMB_STEP.volume });
   } catch {
     leaveRope(player.id); // player gone this tick
   }

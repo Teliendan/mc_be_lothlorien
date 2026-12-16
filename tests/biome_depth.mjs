@@ -1,5 +1,5 @@
 // biome depth regression tests; run independently or via tests/run.mjs.
-import { test, finish } from './test_helpers.mjs';
+import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { estimateDepth, isInside, probeCount, ringOffsets, DEPTH_RADII } from "../lothlorien_bp/scripts/depth.js";
 
@@ -130,6 +130,19 @@ test("isInside agrees with estimateDepth(...).level > 0 on every fixture above a
   probes = 0;
   assert.equal(isInside(() => { probes++; return FOREST; }, L, T), false);
   assert.equal(probes, 1, "a foreign non-transparent centre: one probe");
+});
+
+test("client biome: vanilla underwater sounds under the water, the leaf rustle above it as often as before 1.21.120", () => {
+  const biome = readJson("../lothlorien_rp/biomes/lothlorien.client_biome.json");
+  const [major, minor, patch] = biome.format_version.split(".").map(Number);
+  assert.ok(major > 1 || minor > 21 || (minor === 21 && patch >= 120), "older formats give the water the dry-land sounds");
+  assert.deepEqual(biome["minecraft:client_biome"].components["minecraft:ambient_sounds"], {
+    addition: { asset: "ambient.lothlorien.forest.additions", chance: 0.0111 }, // the engine's fixed chance in older formats
+    underwater_addition: { asset: "ambient.underwater.additions", chance: 0.01 },
+    underwater_loop: "ambient.underwater.loop",
+  });
+  // our own name needs a binding in sounds.json; the two underwater names are bound by vanilla's
+  assert.deepEqual(Object.keys(readJson("../lothlorien_rp/sounds.json").individual_named_sounds.sounds), ["ambient.lothlorien.forest.additions"]);
 });
 
 finish();

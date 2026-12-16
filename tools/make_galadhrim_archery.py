@@ -35,7 +35,7 @@ def item(identifier, components, group=None):
 
 
 write(BP, "items/bow.json", item(BOW_ID, {
-    "minecraft:icon": BOW_ID, "minecraft:max_stack_size": 1, "minecraft:hand_equipped": True,
+    "minecraft:icon": BOW_ID, "minecraft:rarity": "rare", "minecraft:max_stack_size": 1, "minecraft:hand_equipped": True,
     "minecraft:durability": {"max_durability": BOW["durability"]},
     # Same-item native repair only, as for vanilla bows; no material repair recipe.
     "minecraft:repairable": {"repair_items": [

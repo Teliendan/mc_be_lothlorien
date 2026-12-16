@@ -17,15 +17,26 @@
       "animations": {
         "idle": "animation.lothlorien.squirrel.idle",
         "walk": "animation.lothlorien.squirrel.walk",
-        "look_at_target": "animation.common.look_at_target"
+        "look_at_target": "animation.common.look_at_target",
+        "dig": "animation.lothlorien.squirrel.dig",
+        "dig_controller": "controller.animation.lothlorien.squirrel.dig"
+      },
+      "sound_effects": {
+        "dig": "mob.lothlorien.squirrel.dig"
+      },
+      "particle_effects": {
+        "crumbs": "lothlorien:dig_crumbs"
       },
       "scripts": {
         "animate": [
           "idle",
-          "look_at_target",
+          {
+            "look_at_target": "!query.property('lothlorien:digging')"
+          },
           {
             "walk": "query.modified_move_speed > 0.01"
-          }
+          },
+          "dig_controller"
         ]
       },
       "render_controllers": [

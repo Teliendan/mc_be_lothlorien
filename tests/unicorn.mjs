@@ -80,4 +80,29 @@ test("unicorn: spawn rule is uncommon and in Lothlorien; art, sounds and names a
   for (const k of ["entity.lothlorien:unicorn.name=", "item.spawn_egg.entity.lothlorien:unicorn.name=", "action.interact.lothlorien.offer_elanor="]) assert.ok(lang.includes(k), k);
 });
 
+
+// 2026-12-16: the horse's sound events and animations the unicorn lacked (mobs/unicorn.md, "Sounds", "Animations").
+test("unicorn sounds: horse eat, hooves by ground under the full id, jump and land from the client entity", () => {
+  const sounds = readJson("../lothlorien_rp/sounds.json"), defs = readJson("../lothlorien_rp/sounds/sound_definitions.json").sound_definitions;
+  assert.equal(sounds.entity_sounds.entities["lothlorien:unicorn"].events.eat.sound, "mob.horse.eat");
+  const hooves = sounds.interactive_sounds.entity_sounds.entities["lothlorien:unicorn"].events;
+  assert.deepEqual([hooves.step.wood, hooves.step.default, hooves.gallop.default], ["mob.horse.wood", "mob.horse.soft", "mob.horse.gallop"]);
+  const d = readJson("../lothlorien_rp/entity/unicorn.entity.json")["minecraft:client_entity"].description;
+  for (const [k, id] of Object.entries(d.sound_effects)) assert.ok(defs[id] || id.startsWith("mob.horse."), `${k}: ${id}`);
+  const c = readJson("../lothlorien_rp/animation_controllers/unicorn.animation_controllers.json").animation_controllers;
+  const effects = JSON.stringify(c);
+  for (const k of ["jump", "land"]) assert.ok(effects.includes(`"effect":"${k}"`), k);
+});
+
+test("unicorn animations: own rearing, grazing and tail; the engine-only horse variables are set by the client entity", () => {
+  const d = readJson("../lothlorien_rp/entity/unicorn.entity.json")["minecraft:client_entity"].description;
+  const anims = readJson("../lothlorien_rp/animations/unicorn.animation.json").animations;
+  for (const k of ["leap", "eat", "tail"]) assert.ok(anims[d.animations[k]], k);
+  const init = d.scripts.initialize.join(" "), pre = d.scripts.pre_animation.join(" ");
+  for (const v of ["stand_anim", "eat_anim"]) assert.ok(init.includes(`variable.${v} = 0.0`) && pre.includes(`variable.${v} = math.clamp(`), v);
+  assert.ok(!JSON.stringify({ d, anims }).includes("shake_tail") && !JSON.stringify(anims).includes("head_y_rotation(20)"));
+  assert.ok(pre.includes("query.has_rider && !query.is_on_ground"), "rears only in a ridden jump");
+  assert.ok(pre.includes("!query.has_rider") && !("minecraft:behavior.eat_block" in unicornEntity().components), "grazing is animation only: no grass to dirt");
+});
+
 finish();

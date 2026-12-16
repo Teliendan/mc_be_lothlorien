@@ -22,6 +22,9 @@ import {
 } from "./squirrel_rules.js";
 
 const READY_AT = "lothlorien:gift_ready_at"; // dynamic property on the squirrel: world time (ticks) of its next errand
+// Client-synced: the resource pack shows the digging (animation, crumbs, sound). Every other way an errand ends clears it in
+// entities/squirrel.json: guide_end (also on load after a reload, deer.js), guide_abort and alarm.
+const DIGGING = "lothlorien:digging";
 const sessions = new Map(); // squirrel id -> { playerId, beaconId, away, born, phase, phaseStart, digFor }
 let insideAt; // (dimension, location) -> boolean, from main.js
 let sessionTimer;
@@ -184,6 +187,7 @@ function tickSession(squirrelId, s) {
       s.digFor = digTicks(Math.random());
       moveBeacon(beacon, squirrel.location); // stand still and dig
     }
+    squirrel.setProperty(DIGGING, next === "dig");
   }
   if (s.phase === "return") moveBeacon(beacon, player.location);
 }

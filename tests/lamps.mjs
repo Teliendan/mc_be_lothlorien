@@ -75,4 +75,24 @@ test("elven lamps: flipbook entries exist for every animated tile, names are in 
   }
 });
 
+test("Vibrant Visuals: lanterns and the chandelier are point lights, the other light blocks only have a colour", () => {
+  const file = readJson("../lothlorien_rp/local_lighting/local_lighting.json");
+  assert.equal(file.format_version, "1.21.120", "first format with light_type");
+  const lights = file["minecraft:local_light_settings"], lit = new Set();
+  for (const name of readdirSync(new URL("../lothlorien_bp/blocks/", import.meta.url))) {
+    const block = readJson(`../lothlorien_bp/blocks/${name}`)["minecraft:block"];
+    if (block.components["minecraft:light_emission"] > 0) lit.add(block.description.identifier);
+  }
+  lit.delete("lothlorien:great_mallorn_nut"); // light 3: no decision by the owner yet, keeps the standard light
+  assert.deepEqual(Object.keys(lights).sort(), [...lit].sort(), "every other light block has an entry, and only those");
+  const points = Object.entries(lights).filter(([, light]) => light.light_type === "point_light");
+  assert.deepEqual(points.map(([id]) => id).sort(),
+    ["lothlorien:elven_chandelier", "lothlorien:elven_lantern", "lothlorien:elven_lantern_heartwood"], "point lights cost: owner's list (2026-12-16)");
+  for (const [id, light] of points) assert.equal(light.light_color, "#CE8133", `${id}: the vanilla lantern's colour`);
+  for (const [id, light] of Object.entries(lights)) {
+    assert.ok(["point_light", "static_light"].includes(light.light_type), id);
+    assert.match(light.light_color, /^#[0-9A-F]{6}$/, id);
+  }
+});
+
 finish();

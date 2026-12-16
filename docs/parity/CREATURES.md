@@ -84,6 +84,19 @@ selected slot's item type, native JSON before script).
 - Known limit: no dispenser capture/release (no dispenser hook for custom items).
 - Identical-looking captured bottles stack only when name and health lore match; native merge not simulated.
 
+- Owner 2026-12-16 (1.26.70): butterfly and firefly have no own hurt/death sound; the default thuds were heard in game and
+  are fine (verifier exception `entity.hurt_death_sound_missing`). A fed butterfly eats silently like the bee (`eat` `""`);
+  a songbird eats with the parrot's sound.
+
+## Sounds and looks decided 2026-12-16 (1.26.70)
+- `eat` for every fed animal, the vanilla way: deer and unicorn `mob.horse.eat`, songbird `mob.parrot.eat`, swan and butterfly
+  `""` (silent, like chicken and bee); white deer and squirrel `random.eat`, which records the acorn munch their scripts play
+  (the engine never feeds them, so it does not play twice).
+- Cygnets use the adult swan's sounds: owner accepted.
+- Elves and wardens sit in boats and minecarts (vanilla humanoid riding pose; garments fold). Unicorn: hoof sounds by ground,
+  eat, jump, land, gallop breath; leap, grazing and tail animations (no grass eaten). Squirrel: digging animation, crumbs and
+  sound during the errand's dig phase. Design sheets: `../mobs/`.
+
 ## Elves and wardens
 - Elves: five fixed professions (gardener, healer, woodwright, lamplighter, loremaster), nonrenewable village
   residents, native shops with custom prices and Renown, lead/rehome for civilians (any unleash records the new home).

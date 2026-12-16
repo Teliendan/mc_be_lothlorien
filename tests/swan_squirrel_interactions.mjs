@@ -259,4 +259,15 @@ await test("R8: debug lines only while the switch is on: none when off; offer, a
     assert.ok(on.some(l => re.test(l)), `${re}\n${on.join("\n")}`);
   assert.ok(on.every(l => l.startsWith("[lothlorien] squirrel: (debug) ")), on.join("\n"));
 });
+
+await test("the dig phase sets the synced digging property and the next phase clears it; every ending event clears it in JSON", async () => {
+  const h = await squirrel(); h.click(); const s = h.q.sessions.get(h.s.id);
+  h.s.location = { x: s.away.x, y: s.away.y, z: s.away.z }; h.q.tickSessions();
+  assert.equal(s.phase, "dig"); assert.equal(h.s.getProperty("lothlorien:digging"), true);
+  const set = []; const orig = h.s.setProperty; h.s.setProperty = (k, v) => { set.push(k); orig(k, v); };
+  h.q.tickSessions(); assert.deepEqual(set, [], "no property write while the phase stays");
+  s.phaseStart -= s.digFor; h.q.tickSessions();
+  assert.equal(s.phase, "return"); assert.equal(h.s.getProperty("lothlorien:digging"), false);
+});
+
 console.log(`Passed ${scenarios} production swan/squirrel interaction scenarios.`);

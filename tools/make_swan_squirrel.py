@@ -296,6 +296,8 @@ def squirrel_paint(pt, pal, name, f):
 
 def build_squirrel(coat):
     geo, uvs = geometry("geometry.lothlorien.squirrel", SQUIRREL_BONES, SQUIRREL_CUBES, QW, QH, (1.0, 1.0))
+    # where it digs: on the ground under its nose (crumbs of animation.lothlorien.squirrel.dig); an own bone, so it stays put while the body moves
+    geo["minecraft:geometry"][0]["bones"].append({"name": "ground", "pivot": [0, 0, 0], "locators": {"dig": [0, 0, -5]}})
     pt = Painter(QW, QH)
     for cname, _b, _o, size, _r in SQUIRREL_CUBES:
         squirrel_paint(pt, COATS[coat], cname, faces(*uvs[cname], size))

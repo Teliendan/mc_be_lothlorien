@@ -29,7 +29,7 @@ def item(name, components):
     write(BP / f'items/{name}.json', {
         'format_version': FMT, 'minecraft:item': {
             'description': {'identifier': f'lothlorien:{name}', 'menu_category': {'category': 'equipment'}},
-            'components': {'minecraft:icon': f'lothlorien:{name}', 'minecraft:max_stack_size': 1, **components},
+            'components': {'minecraft:icon': f'lothlorien:{name}', 'minecraft:rarity': 'rare', 'minecraft:max_stack_size': 1, **components},
         },
     })
 

@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:local_light_settings": {
+    "lothlorien:elven_lantern": {
+      "light_color": "#CE8133",
+      "light_type": "point_light"
+    },
+    "lothlorien:elven_lantern_heartwood": {
+      "light_color": "#CE8133",
+      "light_type": "point_light"
+    },
+    "lothlorien:elven_chandelier": {
+      "light_color": "#CE8133",
+      "light_type": "point_light"
+    },
+    "lothlorien:firefly_jar": {
+      "light_color": "#C8F03C",
+      "light_type": "static_light"
+    },
+    "lothlorien:star_canopy": {
+      "light_color": "#CED8EE",
+      "light_type": "static_light"
+    },
+    "lothlorien:phial_light": {
+      "light_color": "#F2FFFF",
+      "light_type": "static_light"
+    }
+  }
+}

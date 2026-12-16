@@ -18,6 +18,7 @@
 // (the one nearest the rope) gets the widest and densest disc. Pure and deterministic (hash of cell and village seed). Not verified in game.
 import { hullOf, growRect, drive, layerCells, pace } from "./village_geom.js";
 import { FENCE_IDS, LINKS, POST_IDS } from "./rail_mender_rules.js";
+import { SPOT, spotAt } from "./flora_table.js";
 
 export const ROPE_ID = "lothlorien:elven_rope_hanging";
 // rootReach / flareScan: the whole overworld height (-64..320), so a village on a hilltop still reaches the foot of the hill (owner 2026-10-28:
@@ -517,7 +518,7 @@ export function* planForestFloorGen(at, rect, trunks, ropeFoot, seed, o = {}) {
       case "wild": return { id: "minecraft:wildflowers", states: { growth: grow, "minecraft:cardinal_direction": dirOf(c, S + 8) } };
       case "carpet": return { id: "lothlorien:mallorn_leaf_carpet", states: { "lothlorien:amount": Math.min(4, 1 + Math.floor(U(c.x, c.z, S + 9) * 3 + (c.t < 0.4 ? 1 : 0))), "lothlorien:on_grass": onGrass(g), "minecraft:cardinal_direction": dirOf(c, S + 8) } };
       case "fern": return { id: "minecraft:fern", states: {} };
-      default: return { id: `lothlorien:${kind}`, states: { "lothlorien:on_grass": onGrass(g) } };
+      default: return { id: `lothlorien:${kind}`, states: { "lothlorien:on_grass": onGrass(g), [SPOT]: spotAt(c.x, c.z) } };
     }
   };
   // themes: a jittered grid of blobs; the nearest blob point of a cell gives its theme and its fill. Flowers round the trunk feet, litter and ferns outside.

@@ -3,6 +3,7 @@ import { test, finish } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import * as PL from "../lothlorien_bp/scripts/village_planner.js";
 import * as RP from "../lothlorien_bp/scripts/village_repair.js";
+import { spotAt } from "../lothlorien_bp/scripts/flora_table.js";
 
 const at = (t, x, y, z) => t.blocks.get(`${x},${y},${z}`)?.name;
 const PILLAR_LOG = "lothlorien:mallorn_log";
@@ -47,6 +48,8 @@ test("forest floor: only on real ground, one cell above it, never at the rope fo
     assert.ok(Math.hypot(p.x, p.z) <= RP.FLOOR.rCentral + 0.5 && Math.hypot(p.x, p.z) > 3, `${k} within the disc`);
     assert.ok(!(p.x === -6 && p.z === -6) && !(p.x === -7 && p.z === -6) && !(p.x === 5 && p.z === 5), `${k} on stone, unloaded or a root`);
     if (p.id.startsWith("lothlorien:")) assert.equal(typeof (p.states["lothlorien:on_grass"]), "boolean");
+    if (/elanor|niphredil|golden_fern/.test(p.id)) assert.equal(p.states["lothlorien:spot"], spotAt(p.x, p.z), "a wild plant stands off-centre by its position");
+    else assert.ok(!("lothlorien:spot" in p.states), `${p.id} has no spot state`);
   }
   const ids = new Set(a.blocks.map((p) => p.id));
   for (const id of ["lothlorien:mallorn_leaf_carpet", "minecraft:fern", "minecraft:firefly_bush"]) assert.ok(ids.has(id), `${id} placed`);

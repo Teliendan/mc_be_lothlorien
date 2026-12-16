@@ -265,6 +265,22 @@
       "pattern": "lothlorien_bp/scripts/phial.js"
     },
     {
+      "featureId": "lothlorien:elven_rope",
+      "pattern": "lothlorien_bp/scripts/pick_block.js"
+    },
+    {
+      "featureId": "lothlorien:growing",
+      "pattern": "lothlorien_bp/scripts/pick_block.js"
+    },
+    {
+      "featureId": "lothlorien:mallorn_heartwood_slab",
+      "pattern": "lothlorien_bp/scripts/pick_block.js"
+    },
+    {
+      "featureId": "lothlorien:mallorn_slab",
+      "pattern": "lothlorien_bp/scripts/pick_block.js"
+    },
+    {
       "featureId": "lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/planter_panels.js"
     },
@@ -1735,11 +1751,11 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/squirrel.json",
-          "sha256": "666df8c101df0d381e7306f57769c22eab8201674c999d388fdf4574b407a9c2"
+          "sha256": "50e8b24dd0886ef6d28d24f989279d2afab5c6294ba7bf37ad98f733a4c15489"
         },
         {
           "path": "lothlorien_bp/scripts/squirrel.js",
-          "sha256": "1674e925eee6d6e920fc802342f23ed240aec25535bd1eba9902d23fa1a731f4"
+          "sha256": "68b51e8a83570d102898d2a8f456a3822612d7ad8f21c65f95ec1d87a071b4ca"
         },
         {
           "path": "lothlorien_bp/scripts/squirrel_rules.js",

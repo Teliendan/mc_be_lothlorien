@@ -51,13 +51,16 @@ BONES = {
     "rightLeg": ("body", [-2, 12, 0], None, {}),
     "leftLeg": ("body", [2, 12, 0], None, {}),
     "strap": ("body", [0, 18, 0], [0, 0, -30], {}),   # satchel strap, diagonal across the chest
-    "robe": ("body", [0, 12, 0], None, {}),        # skirt / coat tails: sways with the stride
+    "robe": ("body", [0, 12, 0], None, {}),        # skirt / coat tails: sways with the stride, folds over the thighs of a seated elf
+    "lap": ("body", [0, 12, 0], None, {}),         # tunic hem and lower apron: still while standing, folds like the robe
+    "hip": ("body", [0, 12, 0], None, {}),         # tools and bags at the belt: still while standing, lifted off the seat
     "hair": ("body", [0, 24, 3], None, {}),        # long hair, braid: sways
     "lantern": ("body", [6.5, 11, 0], None, {}),   # swings from the belt
 }
 
 
 def K(name, bone, o, s, role, **kw):
+    """split=(y, lower bone): the box is cut at height y and the part below hangs on that bone (same texture, no seam)."""
     return dict(name=name, bone=bone, o=o, s=s, role=role, **kw)
 
 
@@ -117,13 +120,14 @@ def geometry_entry(p, cubes, uvs, height, extra_bones):
             bones[bname]["rotation"] = rot
         bones[bname].update(extra)
     for c in cubes:
-        cube = {"origin": c["o"], "size": c["s"], "uv": list(uvs[c["name"]])}
-        if "uv_from" in c:
-            cube["mirror"] = True
-        if "inflate" in c:
-            cube["inflate"] = c["inflate"]  # accessory cubes sharing a face plane with the body would z-fight
-        bones[c["bone"]].setdefault("cubes", []).append(cube)
-    used = {c["bone"] for c in cubes}
+        for bone, origin, size, uv in W.split_box(c["o"], c["s"], uvs[c["name"]], c["bone"], *c.get("split", ())):
+            cube = {"origin": origin, "size": size, "uv": uv}
+            if "uv_from" in c:
+                cube["mirror"] = True
+            if "inflate" in c:
+                cube["inflate"] = c["inflate"]  # accessory cubes sharing a face plane with the body would z-fight
+            bones[bone].setdefault("cubes", []).append(cube)
+    used = {n for n, b in bones.items() if b.get("cubes")}
     keep = [b for n, b in bones.items() if n in used or n in ("waist", "body", "head", "hat", "rightItem", "leftItem")
             or any(bones[u].get("parent") == n or _is_ancestor(n, u) for u in used)]
     return {
@@ -515,10 +519,10 @@ def build_gardener():
     def wreath_flower(*a):
         return None
     cubes = common_cubes() + [
-        K("tunic_hem", "body", [-4.5, 7, -2.5], [9, 5, 5], "solid", r="moss", detail="skirt"),
-        K("apron", "body", [-3, 6, -3], [6, 9, 1], "solid", r="leather", detail="apron"),
-        K("pouch", "body", [0.5, 7, -4], [2, 2, 1], "solid", r="leather", detail="pouch"),
-        K("trowel", "body", [4.5, 7, -0.5], [1, 4, 1], "solid", r="steel", detail="trowel"),
+        K("tunic_hem", "lap", [-4.5, 7, -2.5], [9, 5, 5], "solid", r="moss", detail="skirt"),
+        K("apron", "body", [-3, 6, -3], [6, 9, 1], "solid", r="leather", detail="apron", split=(12, "lap")),
+        K("pouch", "lap", [0.5, 7, -4], [2, 2, 1], "solid", r="leather", detail="pouch"),
+        K("trowel", "hip", [4.5, 7, -0.5], [1, 4, 1], "solid", r="steel", detail="trowel"),
         K("braid", "hair", [-1, 11, 2], [2, 13, 2], "hair_long", style="braid", tie="flower"),
         K("fl_a", "hat", [-0.5, 29, -5.5], [1, 1, 1], "flower", r="flower"),
         K("fl_b", "hat", [-3.5, 29, -5.5], [1, 1, 1], "flower", r="flower", uv_from="fl_a"),
@@ -638,9 +642,9 @@ def build_healer():
         K("sash", "robe", [-5, 10, -3], [10, 2, 6], "solid", r="sash", detail="sash", inflate=0.25),
         K("tail", "robe", [0, 3, -3.5], [2, 7, 1], "solid", r="sash", detail="tail"),
         K("strap", "strap", [-1, 12, -2.5], [2, 12, 5], "solid", r="leather", detail="strap"),
-        K("bag", "body", [5, 4, -2], [3, 5, 4], "solid", r="leather", detail="bag"),
-        K("leaf_a", "body", [5.5, 9, -1.5], [1, 3, 1], "solid", r="athelas", detail="leaf"),
-        K("leaf_b", "body", [6.5, 9, 0], [1, 3, 1], "solid", r="athelas", detail="leaf", uv_from="leaf_a"),
+        K("bag", "hip", [5, 4, -2], [3, 5, 4], "solid", r="leather", detail="bag"),
+        K("leaf_a", "hip", [5.5, 9, -1.5], [1, 3, 1], "solid", r="athelas", detail="leaf"),
+        K("leaf_b", "hip", [6.5, 9, 0], [1, 3, 1], "solid", r="athelas", detail="leaf", uv_from="leaf_a"),
         K("hair_long", "hair", [-4, 7, 2], [8, 17, 2], "hair_long"),
     ]
     return P, cubes
@@ -768,15 +772,15 @@ def build_woodwright():
         return ramp(HAIR, k)
     P["details"]["pony"] = pony
     cubes = common_cubes() + [
-        K("tunic_hem", "body", [-4.5, 7, -2.5], [9, 5, 5], "solid", r="brown", detail="skirt"),
-        K("apron_low", "body", [-3, 6, -3], [6, 10, 1], "solid", r="leather", detail="apron"),
+        K("tunic_hem", "lap", [-4.5, 7, -2.5], [9, 5, 5], "solid", r="brown", detail="skirt"),
+        K("apron_low", "body", [-3, 6, -3], [6, 10, 1], "solid", r="leather", detail="apron", split=(12, "lap")),
         K("apron_bib", "body", [-2, 16, -3], [4, 5, 1], "solid", r="leather", detail="apron"),
         K("strap_r", "body", [-3, 21, -2.5], [1, 3, 5], "solid", r="leather", detail="strapc"),
         K("strap_l", "body", [2, 21, -2.5], [1, 3, 5], "solid", r="leather", detail="strapc", uv_from="strap_r"),
         K("belt", "body", [-5, 10, -3], [10, 2, 6], "solid", r="leather", detail="belt", inflate=0.25),
-        K("mallet_h", "body", [-5.5, 5, -0.5], [1, 5, 1], "solid", r="wood", detail="handle"),
-        K("mallet_head", "body", [-6.5, 9, -1], [3, 2, 2], "solid", r="steel", detail="mhead"),
-        K("chisel", "body", [5, 6, -0.5], [1, 5, 1], "solid", r="steel", detail="chisel"),
+        K("mallet_h", "hip", [-5.5, 5, -0.5], [1, 5, 1], "solid", r="wood", detail="handle"),
+        K("mallet_head", "hip", [-6.5, 9, -1], [3, 2, 2], "solid", r="steel", detail="mhead"),
+        K("chisel", "hip", [5, 6, -0.5], [1, 5, 1], "solid", r="steel", detail="chisel"),
         K("pony", "head", [-1, 22, 4.5], [2, 7, 2], "solid", r="leather", detail="pony"),
     ]
     return P, cubes
@@ -1006,10 +1010,10 @@ def build_loremaster():
         K("cuff_r", "rightArm", [-7.5, 15, -2], [4, 4, 4], "solid", r="robe", detail="skirt_hem", inflate=0.25),
         K("cuff_l", "leftArm", [3.5, 15, -2], [4, 4, 4], "solid", r="robe", detail="skirt_hem", uv_from="cuff_r", inflate=0.25),
         K("mantle", "body", [-5, 18, -3], [10, 6, 6], "solid", r="mantle", detail="mantle", inflate=0.25),
-        K("stole_r", "robe", [-3.5, 2, -3.5], [2, 22, 1], "solid", r="mantle", detail="stole"),
-        K("stole_l", "robe", [1.5, 2, -3.5], [2, 22, 1], "solid", r="mantle", detail="stole", uv_from="stole_r"),
+        K("stole_r", "body", [-3.5, 2, -3.5], [2, 22, 1], "solid", r="mantle", detail="stole", split=(12, "robe")),
+        K("stole_l", "body", [1.5, 2, -3.5], [2, 22, 1], "solid", r="mantle", detail="stole", uv_from="stole_r", split=(12, "robe")),
         K("cord", "robe", [-5, 11, -3], [10, 1, 6], "solid", r="gold", detail="cord", inflate=0.25),
-        K("scroll", "body", [5, 4, -1], [2, 7, 2], "solid", r="leather", detail="scroll"),
+        K("scroll", "hip", [5, 4, -1], [2, 7, 2], "solid", r="leather", detail="scroll"),
         K("brooch", "hat", [-1.5, 29, -5], [3, 3, 1], "solid", r="silver", detail="brooch"),
         K("hair_long", "hair", [-4, 5, 2], [8, 19, 2], "hair_long", taper=3),
     ]
@@ -1021,7 +1025,22 @@ BUILDERS = {"gardener": build_gardener, "healer": build_healer, "woodwright": bu
 
 
 # ---------------------------------------------------------------- animations, render controller, client entity
-def animations():
+def lifts(bone, cubes_of):
+    """Molang: how far the parts of `bone` that hang lower than a boat's floor are drawn up on a seated elf, per profession."""
+    by = {}
+    for n, p in enumerate(PROFESSIONS):
+        low = [c["o"][1] for c in cubes_of[p] if c["bone"] == bone]
+        by[n] = round(max(0.0, W.SEAT_HEIGHT - min(low)), 2) if low else 0.0
+    expr = "0.0"
+    for n in reversed([n for n, up in by.items() if up]):
+        expr = f"query.variant == {n} ? {by[n]} : ({expr})" if expr != "0.0" else f"query.variant == {n} ? {by[n]} : 0.0"
+    return expr
+
+
+def animations(cubes_of):
+    robed = [n for n, p in enumerate(PROFESSIONS) if any(c["bone"] == "robe" for c in cubes_of[p])]
+    closer = "(" + " || ".join(f"query.variant == {n}" for n in robed) + ") ? {} : 0.0"  # knees together inside a robe
+    fold = [f"-{W.RIDING_DEGREES} - this", "-this", "-this"]  # -this: no sway while seated
     # Keep M4 pose values with the runtime healing rules; no duplicate tunables in this generator.
     blessing = json.loads(subprocess.check_output([
         "node", "--input-type=module", "-e",
@@ -1063,6 +1082,18 @@ def animations():
                     "lantern": {"rotation": [0.0, 0.0, "math.sin(query.life_time * 110.0) * 3.0"]},
                 },
             },
+            # seated in a boat or minecart: what covers the legs folds with the thighs, what hangs from the belt and the long hair (its
+            # top is hidden in the cap) is drawn up so that nothing reaches through the floor
+            f"{p}.riding_garments": {
+                "loop": True,
+                "bones": {
+                    "robe": {"rotation": fold},
+                    "lap": {"rotation": fold},
+                    "rightLeg": {"rotation": [0.0, closer.format("-12.0"), 0.0]},
+                    "leftLeg": {"rotation": [0.0, closer.format("12.0"), 0.0]},
+                    **{bone: {"position": [0.0, lifts(bone, cubes_of), 0.0]} for bone in ("hip", "lantern", "hair")},
+                },
+            },
         },
     }
 
@@ -1098,10 +1129,13 @@ def client_entity():
                 "walk_sway": "animation.lothlorien.elf.walk_sway",
                 "idle_sway": "animation.lothlorien.elf.idle_sway",
                 "bless": "animation.lothlorien.elf.bless",
+                "riding_garments": "animation.lothlorien.elf.riding_garments",
+                **W.RIDING,
             },
             "scripts": {
-                "pre_animation": ["variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;"],
-                "animate": ["look_at_target", "move", "walk_sway", "idle_sway"],
+                "pre_animation": ["variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;", *W.RIDING_PRE_ANIMATION],
+                # script plays `bless` on top of these, so the blessing raises the arms of a seated healer too
+                "animate": ["look_at_target", "move", "riding", "walk_sway", "idle_sway", {"riding_garments": "query.is_riding"}],
             },
             "render_controllers": ["controller.render.lothlorien.elf"],
             "enable_attachables": True,
@@ -1124,7 +1158,7 @@ def review_sheet(geos, out_dir):
 
 
 def main():
-    geos = {}
+    geos, cubes_of = {}, {}
     tex_dir = RP / "textures/entity/elf"
     tex_dir.mkdir(parents=True, exist_ok=True)
     for p in PROFESSIONS:
@@ -1132,13 +1166,14 @@ def main():
         names = [c["name"] for c in cubes]
         assert len(names) == len(set(names)), f"{p}: duplicate cube names"
         uvs, height = pack(cubes, p)
+        cubes_of[p] = cubes
         geos[p] = geometry_entry(p, cubes, uvs, height, None)
         img = paint_texture(P, cubes, uvs, height)
         img.save(tex_dir / f"{p}.png")
         used = sum(1 for v in img.getchannel("A").tobytes() if v)
         print(f"{p}: {len(cubes)} cubes, texture 64x{height}, opaque texels {used}")
     W.write(RP / "models/entity/elf.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [geos[p] for p in PROFESSIONS]})
-    W.write(RP / "animations/elf.animation.json", animations())
+    W.write(RP / "animations/elf.animation.json", animations(cubes_of))
     W.write(RP / "render_controllers/elf.render_controllers.json", render_controller())
     W.write(RP / "entity/elf.entity.json", client_entity())
     if "--sheet" in sys.argv:

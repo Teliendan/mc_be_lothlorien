@@ -2,7 +2,7 @@
  "flat-1": {
   "steps": 6653,
   "plans": {
-   "hash": "2cc08a60",
+   "hash": "ec468a01",
    "cells": 4642
   },
   "lights": {
@@ -14,7 +14,7 @@
  "flat-2": {
   "steps": 7662,
   "plans": {
-   "hash": "c969d837",
+   "hash": "90f3c2e6",
    "cells": 5076
   },
   "lights": {
@@ -26,7 +26,7 @@
  "flat-3": {
   "steps": 6590,
   "plans": {
-   "hash": "a4d1c631",
+   "hash": "5c67bbac",
    "cells": 3689
   },
   "lights": {
@@ -38,7 +38,7 @@
  "flat-4": {
   "steps": 2878,
   "plans": {
-   "hash": "b436a798",
+   "hash": "360356ef",
    "cells": 2220
   },
   "lights": {
@@ -50,7 +50,7 @@
  "flat-5": {
   "steps": 4878,
   "plans": {
-   "hash": "b3bf755f",
+   "hash": "16403caf",
    "cells": 3883
   },
   "lights": {
@@ -62,7 +62,7 @@
  "flat-6": {
   "steps": 6119,
   "plans": {
-   "hash": "55aa3615",
+   "hash": "c69214e9",
    "cells": 3615
   },
   "lights": {
@@ -74,7 +74,7 @@
  "flat-7": {
   "steps": 4596,
   "plans": {
-   "hash": "3d6138e9",
+   "hash": "9d9802cd",
    "cells": 3962
   },
   "lights": {
@@ -86,7 +86,7 @@
  "flat-8": {
   "steps": 3059,
   "plans": {
-   "hash": "afe7627c",
+   "hash": "ebedc326",
    "cells": 2077
   },
   "lights": {
@@ -98,7 +98,7 @@
  "flat-9": {
   "steps": 2699,
   "plans": {
-   "hash": "57bb370",
+   "hash": "43037a23",
    "cells": 2155
   },
   "lights": {
@@ -110,7 +110,7 @@
  "flat-10": {
   "steps": 3216,
   "plans": {
-   "hash": "7cce364e",
+   "hash": "d0ec0df8",
    "cells": 2609
   },
   "lights": {
@@ -122,7 +122,7 @@
  "flat-11": {
   "steps": 9963,
   "plans": {
-   "hash": "4c6f1d78",
+   "hash": "87bbbd",
    "cells": 4653
   },
   "lights": {
@@ -134,7 +134,7 @@
  "flat-12": {
   "steps": 4893,
   "plans": {
-   "hash": "d33e3c55",
+   "hash": "be2d7182",
    "cells": 4176
   },
   "lights": {
@@ -146,7 +146,7 @@
  "flat-13": {
   "steps": 6111,
   "plans": {
-   "hash": "dbf792eb",
+   "hash": "bb78b812",
    "cells": 3831
   },
   "lights": {
@@ -158,7 +158,7 @@
  "flat-14": {
   "steps": 6410,
   "plans": {
-   "hash": "8aed645d",
+   "hash": "6447b1b7",
    "cells": 4325
   },
   "lights": {
@@ -170,7 +170,7 @@
  "flat-15": {
   "steps": 6878,
   "plans": {
-   "hash": "39bf4a4b",
+   "hash": "5fea13b",
    "cells": 4234
   },
   "lights": {
@@ -182,7 +182,7 @@
  "flat-16": {
   "steps": 3398,
   "plans": {
-   "hash": "6612d24f",
+   "hash": "3fe31d3a",
    "cells": 2326
   },
   "lights": {
@@ -194,7 +194,7 @@
  "flat-17": {
   "steps": 5345,
   "plans": {
-   "hash": "9374d3d8",
+   "hash": "cfdc8154",
    "cells": 3276
   },
   "lights": {
@@ -206,7 +206,7 @@
  "flat-18": {
   "steps": 4416,
   "plans": {
-   "hash": "405ddf4b",
+   "hash": "fe85ccc5",
    "cells": 3637
   },
   "lights": {
@@ -218,7 +218,7 @@
  "flat-19": {
   "steps": 2651,
   "plans": {
-   "hash": "ad30d2a5",
+   "hash": "cf8c6a26",
    "cells": 2939
   },
   "lights": {
@@ -230,7 +230,7 @@
  "flat-20": {
   "steps": 6871,
   "plans": {
-   "hash": "a76c3128",
+   "hash": "902cbd7d",
    "cells": 4075
   },
   "lights": {
@@ -242,7 +242,7 @@
  "valley-3": {
   "steps": 7021,
   "plans": {
-   "hash": "aad2b593",
+   "hash": "cb6f27be",
    "cells": 4724
   },
   "lights": {
@@ -254,7 +254,7 @@
  "valley-12": {
   "steps": 5331,
   "plans": {
-   "hash": "eefb6d1a",
+   "hash": "306d8d7f",
    "cells": 5223
   },
   "lights": {
@@ -266,7 +266,7 @@
  "lake-7": {
   "steps": 5054,
   "plans": {
-   "hash": "b54eacee",
+   "hash": "3b767058",
    "cells": 4825
   },
   "lights": {
@@ -278,7 +278,7 @@
  "lake-15": {
   "steps": 7238,
   "plans": {
-   "hash": "8b7a6085",
+   "hash": "4bdd17bd",
    "cells": 4845
   },
   "lights": {

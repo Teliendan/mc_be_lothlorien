@@ -253,6 +253,9 @@ assert.deepEqual(beltItem["minecraft:wearable"], { slot: "slot.weapon.offhand" }
 for (const [name, item] of [["cloak", cloakItem], ["belt", beltItem]]) {
   assert.equal(item["minecraft:max_stack_size"], 1);
 }
+for (const name of ["bow", "elven_cloak", "silver_belt", "phial_of_galadriel"])
+  assert.equal(json(`../lothlorien_bp/items/${name}.json`)["minecraft:item"].components["minecraft:rarity"], "rare",
+    `${name}: Galadriel's gifts have the name colour of the Great Mallorn Nut (owner 2026-12-16)`);
 const wornBoneNames = new Set();
 for (const name of ["elven_cloak", "silver_belt"]) {
   const geometry = json(`../lothlorien_rp/models/entity/${name}.geo.json`)["minecraft:geometry"][0];

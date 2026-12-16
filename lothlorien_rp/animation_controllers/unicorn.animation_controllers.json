@@ -1,0 +1,79 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.lothlorien.unicorn.leap_sounds": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "leaping": "query.has_rider && !query.is_on_ground && !query.is_in_water && query.vertical_speed > 1.0"
+            },
+            {
+              "falling": "!query.is_on_ground && !query.is_in_water && query.vertical_speed < -6.0"
+            }
+          ]
+        },
+        "leaping": {
+          "sound_effects": [
+            {
+              "effect": "jump"
+            }
+          ],
+          "transitions": [
+            {
+              "falling": "!query.is_on_ground && !query.is_in_water && query.vertical_speed < -6.0"
+            },
+            {
+              "default": "query.is_on_ground || query.is_in_water"
+            }
+          ]
+        },
+        "falling": {
+          "transitions": [
+            {
+              "default": "query.is_in_water"
+            },
+            {
+              "landed": "query.is_on_ground"
+            }
+          ]
+        },
+        "landed": {
+          "sound_effects": [
+            {
+              "effect": "land"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.lothlorien.unicorn.gallop_breath": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "galloping": "query.has_rider && query.ground_speed > 8.0"
+            }
+          ]
+        },
+        "galloping": {
+          "animations": [
+            "gallop_breath"
+          ],
+          "transitions": [
+            {
+              "default": "!query.has_rider || query.ground_speed < 6.0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

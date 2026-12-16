@@ -45,6 +45,9 @@
       "western_corn_harvest.mjs",
       "planter_panels.mjs"
     ],
+    "pick-block": [
+      "pick_block.mjs"
+    ],
     "wood": [
       "wood_blocks.mjs",
       "stair_water.mjs",

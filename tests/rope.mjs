@@ -59,6 +59,19 @@ test("Elven rope: levitation controller reaches the ladder speed at once and hol
   assert.equal(ROPE.brakes(-0.15, ROPE.CLIMB.downSpeed / 20), false, "3 blocks/s down slides on");
 });
 
+test("Elven rope: a step sounds every 1.67 blocks climbed or slid, never while hanging still", () => {
+  const steps = (dy, ticks) => {
+    let climbed = 0, count = 0;
+    for (let tick = 0; tick < ticks; tick++) { const r = ROPE.climbStep(climbed, dy); climbed = r.climbed; if (r.step) count++; }
+    return count;
+  };
+  assert.equal(steps(ROPE.CLIMB.jumpSpeed / 20, 201), 24, "ten seconds up at 4 blocks/s");
+  assert.equal(steps(-ROPE.CLIMB.downSpeed / 20, 201), 24, "and down");
+  assert.equal(steps(0, 10000), 0, "hanging still is silent");
+  assert.deepEqual(ROPE.climbStep(0, 40).step, true, "a long jump in one tick is one step, not many");
+  assert.ok(ROPE.climbStep(0, 40).climbed < ROPE.CLIMB_STEP.blocks);
+});
+
 test("Elven rope: every rule the wiring calls is imported (a missing import throws inside try/catch, silently)", () => {
   const src = readFileSync(new URL("../lothlorien_bp/scripts/elven_rope.js", import.meta.url), "utf8");
   const imported = src.match(/import \{([^}]*)\} from "\.\/elven_rope_rules\.js"/)[1].split(",").map((n) => n.trim());

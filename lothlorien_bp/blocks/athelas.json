@@ -7,6 +7,17 @@
         "lothlorien:on_grass": [
           false,
           true
+        ],
+        "lothlorien:spot": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
         ]
       }
     },
@@ -111,6 +122,198 @@
         "condition": "q.block_state('lothlorien:on_grass')",
         "components": {
           "minecraft:geometry": "geometry.lothlorien.plant_cross_grass"
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot1",
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              10,
+              12,
+              11
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 1 && q.block_state('lothlorien:on_grass')",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot1_grass"
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot2",
+          "minecraft:selection_box": {
+            "origin": [
+              -5,
+              0,
+              -8
+            ],
+            "size": [
+              12,
+              12,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 2 && q.block_state('lothlorien:on_grass')",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot2_grass"
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot3",
+          "minecraft:selection_box": {
+            "origin": [
+              -3,
+              0,
+              -8
+            ],
+            "size": [
+              11,
+              12,
+              11
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 3 && q.block_state('lothlorien:on_grass')",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot3_grass"
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot4",
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -5
+            ],
+            "size": [
+              11,
+              12,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 4 && q.block_state('lothlorien:on_grass')",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot4_grass"
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot5",
+          "minecraft:selection_box": {
+            "origin": [
+              -2,
+              0,
+              -7
+            ],
+            "size": [
+              10,
+              12,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 5 && q.block_state('lothlorien:on_grass')",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot5_grass"
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot6",
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -2
+            ],
+            "size": [
+              11,
+              12,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 6 && q.block_state('lothlorien:on_grass')",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot6_grass"
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 7",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot7",
+          "minecraft:selection_box": {
+            "origin": [
+              -7,
+              0,
+              -3
+            ],
+            "size": [
+              12,
+              12,
+              11
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 7 && q.block_state('lothlorien:on_grass')",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot7_grass"
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 8",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot8",
+          "minecraft:selection_box": {
+            "origin": [
+              -3,
+              0,
+              -3
+            ],
+            "size": [
+              11,
+              12,
+              11
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lothlorien:spot') == 8 && q.block_state('lothlorien:on_grass')",
+        "components": {
+          "minecraft:geometry": "geometry.lothlorien.plant_cross_spot8_grass"
         }
       }
     ]

@@ -305,4 +305,24 @@ test("elf groupPosts: every post joins its nearest Loremaster post; no Loremaste
   assert.deepEqual(res.map((g) => g.others[0].x), [4, 116], "reserves stay with the Loremaster they stand beside");
 });
 
+
+// Riding pose (2026-12-16): vanilla humanoid riding animations on query.is_riding; whatever covers the legs folds with them and
+// whatever hangs lower than a boat's floor is lifted (tools/make_elves.py, make_elven_warden.py RIDING).
+test("elf riding: vanilla riding controller, garments fold, nothing below the hips hangs on the body bone", () => {
+  const d = readJson("../lothlorien_rp/entity/elf.entity.json")["minecraft:client_entity"].description;
+  assert.equal(d.animations.riding, "controller.animation.humanoid.riding");
+  for (const k of ["riding.body", "riding.arms", "riding.legs"]) assert.equal(d.animations[k], `animation.humanoid.${k}`);
+  assert.ok(d.scripts.animate.includes("riding"));
+  assert.ok(d.scripts.animate.some((a) => a.riding_garments === "query.is_riding"));
+  assert.ok(d.scripts.pre_animation.some((s) => s.startsWith("variable.riding_y_offset") && s.includes("lothlorien:mallorn_boat")));
+  const garments = readJson("../lothlorien_rp/animations/elf.animation.json").animations["animation.lothlorien.elf.riding_garments"].bones;
+  for (const b of ["robe", "lap"]) assert.match(garments[b].rotation[0], /^-81(\.0)? - this$/, `${b} folds with the thighs`);
+  for (const g of readJson("../lothlorien_rp/models/entity/elf.geo.json")["minecraft:geometry"]) {
+    const body = g.bones.find((b) => b.name === "body");
+    // a belt may sit at the hips (woodwright, 10-12): it stays upright on the seat
+    assert.deepEqual((body.cubes ?? []).filter((c) => c.origin[1] < 10).map((c) => c.origin), [],
+      `${g.description.identifier}: a cube below the waist on body would stick out of a seated elf; put it on robe, lap or hip`);
+  }
+});
+
 finish();

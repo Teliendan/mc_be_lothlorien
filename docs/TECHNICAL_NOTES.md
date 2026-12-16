@@ -94,8 +94,15 @@ Files: `scripts/mallorn_tree.js` (pure generator), `scripts/trees.js` (growth, b
 - **Grass under plants (owner-verified 2026-10-01).** Bedrock bug MCPE-184249 turns grass under custom plants into dirt in low light even with `light_dampening` 0. **Workaround (remove when Mojang fixes it):**
   Elanor, Niphredil, Athelas, golden fern, leaf carpet and blossoms have state `lothlorien:on_grass`; when true they draw a biome-tinted grass top (`*_grass` geometry twins, material `grass_overlay`).
   Applied by `.claude/skills/bedrock-block-families/scripts/add_grass_overlay.py` (re-run after `gen_ground_cover.py`); `scripts/grass_overlay.js` sets the state on placement over grass, worldgen places it true,
-  bone meal calls `markOnGrass`, breaking such a plant turns the dirt back into grass. Place/break events only, no timers (owner). Not covered: removal by explosion, water, piston or fire; slope edges.
+  bone meal calls `markOnGrass` (also sets the off-centre spot, below), breaking such a plant turns the dirt back into grass. Place/break events only, no timers (owner). Not covered: removal by explosion, water, piston or fire; slope edges.
   To switch off: revert `defae73`, remove the script and its skill notes. Background: `.claude/skills/bedrock-blocks/references/blocks.md`.
+- **Off-centre plants (owner 2026-12-16, 1.26.70; offline tests only, not yet seen in game).** Vanilla flowers stand up to +-4 px off-centre by position (native `minecraft:random_offset`). That component moves the
+  whole block, so the grass top above would leave its cell. Instead state `lothlorien:spot` (0 = centre, 1-8 = a jittered ring within +-4 px) picks one of `plant_cross_spot1..8` (+ `_grass`): only the two plant
+  planes move, the grass top stays, the selection box follows and is cut at the cell edge. `tools/make_flower_spots.py` writes the geometry, the four blocks (17 permutations, 18 states each) and the worldgen features
+  (one `places_block` list, nine equal weights; density and `on_grass` unchanged). Placing and bone meal set the spot from x and z (`spotAt` in `flora_table.js`, via `grass_overlay.js`), so a plant set again on the
+  same cell stands as before; the village forest floor uses the same function (`village_repair.js`).
+  Centred on purpose: flower pots, planters and beds in houses, the flower garden, the memorial and the root shrine. Their structures carry no `spot`, which means the default 0, as do plants in old worlds and `/setblock`.
+  When MCPE-184249 is fixed, `minecraft:random_offset` replaces the state together with the grass top.
 
 ### Mallorn leaf flicker (solved 2026-11-10 by three-direction culling)
 
@@ -117,9 +124,18 @@ Files: `blocks/western_corn.json`, `scripts/crop.js` (component and bone meal he
 - **Crop block:** state `lothlorien:growth` 0-7, `geometry.cross`, stage texture by 7 permutations, mature loot chosen by a permutation that overrides `minecraft:loot`. Seeds place only on farmland
   (`block_placer.use_on`); the block's `placement_filter` also allows grass, dirt and podzol so worldgen can stand wild corn on grass. Random-tick growth only on farmland: 1/3 per tick wet, 1/5 dry; x0.6 at light 6-8, x0.3 at
   4-5, none below 4; about 20-35 minutes to ripen; bone meal adds 2-5 stages. Corn keeps a saved wild/farmed state.
+- **Pick-block:** the crop and its seeds have different ids, so `pick_block.js` turns the crop's raw block item into seeds (section "Creative pick-block").
 - **Worldgen:** `western_corn_patch_feature_rules` (own noise field, threshold 0.4, 1 in 2 chunks in a zone, 7 tries +-2) plus a sparse baseline (1 chunk in 14) so it is always findable; both place growth 7.
 - Observed in game: wild corn, growth with bone meal, dough, baking, eating. Status unverified: natural growth speed and low-light behaviour, wet versus dry farmland, the Hunger lift, food balance.
   Not done on purpose: trampled farmland leaving the crop on dirt (it survives but stops growing), water-flow breaking, fortune.
+
+## Creative pick-block (2026-12-16, offline-tested)
+
+Pick-block gives a block's own id; a block without an item of that id gives a raw block item (wrong icon and name). The acorn solves it by sharing its sapling's id; released ids do not change, so `scripts/pick_block.js`
+(`playerInventoryItemChange`, one lookup per change) replaces the raw item in its slot: Western Corn -> its seeds, the village rope `elven_rope_hanging` -> Elven Rope, both double slabs -> their slab. The method is verified
+in game on Starstone's dyed letters (2026-12-03). Left out: `phial_light` (no selection box) and `memorial_seed` (a log before anybody reaches it). `tests/pick_block.mjs` fails for a new block without an item or a decision,
+and proves that no loot table, recipe, trade or script gives a raw item, so Survival items are never touched. Unlike vanilla, picking again while the item is in the hotbar fills another slot. The verifier's
+`block.pick_block_item` sees only blocks placed by an item's `block_placer`, so corn alone has an exception record.
 
 ## Athelas salve and Miruvor
 
@@ -155,14 +171,16 @@ explosion) drops it too.
 up (jump or forward) is levitation only (`levitationStep` picks the level from the levitation formula to hold `CLIMB.jumpSpeed`/`forwardSpeed` = 4); down is slow falling plus one tick of levitation I whenever the last
 tick fell faster than `CLIMB.downSpeed` = 4 (`brakes`; lands at about 3.3 blocks/s, the icon flickers). Targets come from measuring a vanilla ladder. Failed, do not retry: teleporting a step per tick, steering with
 `applyKnockback`, slow falling while climbing up, slow falling alone going down. Trap: a missing `brakes` import was hidden by the tick's try/catch (a test checks imports). Effect icons cannot be hidden per effect; replacing
-vanilla icon textures was rejected. One-tick effects expire naturally and never remove or replay external potions. The lookout giants and the village use the rope (existing worlds keep ladders).
+vanilla icon textures was rejected. **Climbing sound** (2026-12-16, offline-tested): levitation is silent, so the per-tick climber loop plays `step.vines` at volume 0.3 (vanilla's volume for
+vine and ladder steps) after every 1.67 blocks of real height change (`climbStep`; Java's step length, Bedrock's is not documented), up and down, never while crouch holds. Vines and not `step.ladder`: the rope is plant fibre with
+grass sounds, the ladder sounds of wood. One-tick effects expire naturally and never remove or replay external potions. The lookout giants and the village use the rope (existing worlds keep ladders).
 
 ## Elven lighting (generator `tools/make_elven_lamps.py`)
 
 Silver **Elven Lantern** `lothlorien:elven_lantern` (light 14; two Mallorn trapdoors + Bottle of Fireflies; stands or hangs by the finial; owner-accepted design and compact icon 2026-10-03) and golden
 `elven_lantern_heartwood` (same geometry with the silver-to-heartwood mapping `make_mallorn_wood.to_gold`, silver collar, heartwood trapdoors; in-game verdict unverified). **Elven chandelier** (light 15, ceiling only,
 antler arms, five hanging lights; four antlers + Elven rope + silver lantern; placed model owner-accepted 2026-10-02). **Firefly jar** (light 11, floor only, blend glass, moss, animated flies; owner-accepted placed model). All four
-use `itemGroup.name.lanterns`; glow and fly tiles use MERS maps. Face-only filters are in `VERIFIER_WARNINGS.md`.
+use `itemGroup.name.lanterns`; glow and fly tiles use MERS maps. Their light colour under Vibrant Visuals is in `ATMOSPHERE.md` "Coloured block light". Face-only filters are in `VERIFIER_WARNINGS.md`.
 
 ## Former phase numbers
 

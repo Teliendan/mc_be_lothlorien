@@ -25,17 +25,27 @@
         "move": "animation.humanoid.move",
         "walk_sway": "animation.lothlorien.elf.walk_sway",
         "idle_sway": "animation.lothlorien.elf.idle_sway",
-        "bless": "animation.lothlorien.elf.bless"
+        "bless": "animation.lothlorien.elf.bless",
+        "riding_garments": "animation.lothlorien.elf.riding_garments",
+        "riding.body": "animation.humanoid.riding.body",
+        "riding.arms": "animation.humanoid.riding.arms",
+        "riding.legs": "animation.humanoid.riding.legs",
+        "riding": "controller.animation.humanoid.riding"
       },
       "scripts": {
         "pre_animation": [
-          "variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;"
+          "variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+          "variable.riding_y_offset = 0.5 + (query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'lothlorien:mallorn_boat', 'lothlorien:mallorn_chest_boat', 'lothlorien:mallorn_heartwood_boat', 'lothlorien:mallorn_heartwood_chest_boat') ? -3.0 : 0.0);"
         ],
         "animate": [
           "look_at_target",
           "move",
+          "riding",
           "walk_sway",
-          "idle_sway"
+          "idle_sway",
+          {
+            "riding_garments": "query.is_riding"
+          }
         ]
       },
       "render_controllers": [

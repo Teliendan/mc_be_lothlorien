@@ -169,7 +169,8 @@ active climbers. A small player entry probe runs every four ticks: at most 10 bl
 reads/player/second away from rope, previously 40. Entry can take up to 0.2 s;
 brief contact between probes can be missed. Exit/unload/disconnect stops fast work
 and cleans effects when the player remains accessible. Test falling/jumping into
-rope and multiple climbers in game.
+rope and multiple climbers in game. The climbing sound (2026-12-16) adds no timer: one `playSound` per 1.67 blocks climbed,
+about 2.4 a second per climber.
 
 Pressure plates retain their four-tick local occupancy query. They have no
 collider and stable API has no reliable pass-through enter/leave event. A sleeping

@@ -44,6 +44,9 @@
       "minecraft:sound": {
         "sound": "bone_block"
       },
+      "minecraft:instrument_sound": {
+        "up": "note.xylophone"
+      },
       "minecraft:map_color": "#f7e9a3",
       "minecraft:geometry": "geometry.lothlorien.deer_antler_floor",
       "minecraft:material_instances": {

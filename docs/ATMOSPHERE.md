@@ -10,6 +10,26 @@ The owner's acceptance covers the overall look; the response did not specify gra
 
 Schema basis: installed vanilla 1.21.90 `lighting/global.json`; Microsoft Learn, [Biome Customization](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/biomecustomization) and [Light Sources](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/lightingcustomization). Those describe per-biome lighting identifiers and smooth biome transitions; the exact appearance is judged by the owner in game.
 
+## Coloured block light (Vibrant Visuals, owner 2026-12-16)
+
+`lothlorien_rp/local_lighting/local_lighting.json` (format 1.21.120). Documented format, **not yet seen in game**; without Vibrant Visuals nothing changes, and light levels and mob spawning stay the same.
+
+| Block | Type | Colour | From |
+| --- | --- | --- | --- |
+| Elven Lantern (both woods), Elven Chandelier | `point_light` (highlights, moving shadows; costs more) | `#CE8133` | the vanilla lantern's documented colour |
+| Firefly Jar | `static_light` (colour only) | `#C8F03C` | the brightest common firefly glow texel of `elven_jar_inner.png` |
+| Star Canopy | `static_light` | `#CED8EE` | its common bright star texel |
+| Phial light (`phial_light`) | `static_light` | `#F2FFFF` | the most common light texel of the Phial icon |
+
+Four colours in all (Microsoft advises few). The Great Mallorn sapling also gives light (3) and keeps the standard colour: not decided. A point light shines from the block's centre, 8 of 16 units up, which the models do not avoid:
+
+- Lantern: the centre lies inside the glowing pane column (2-9), one unit under the roof plates (9-12). Light leaves sideways and down, the roof should shade above it, and the four corner posts may draw bars. Standing and hanging use the same model; there is no wall version.
+- Chandelier: the centre lies on the lower face of the metal cap above the middle light (glow 2-8, cap 8-9), so the cap and the four antler arms may shadow it, and its five lights act as one.
+
+Villages hold many lanterns, so the frame rate on the weakest device (the tablet) with Vibrant Visuals on is the open question. If it suffers, change the three entries to `static_light`; the colour stays.
+
+Source: Microsoft Learn, [Light Sources](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/lightingcustomization) (read 2026-12-16).
+
 ## Falling leaves
 
 `rp/particles/falling_leaf.json` spawned by `fallLeaves` in `main.js` every 12 ticks per player inside the biome in a random column within 14 blocks (`leaf_fall.js` walks down to the

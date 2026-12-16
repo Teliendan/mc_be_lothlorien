@@ -223,7 +223,8 @@ Spec: tall slim humanoid ~1.95 blocks, hooded grey-green Lorien cloak (cloak bon
 with skeleton's bone names (`body, waist, head, hat, rightArm, rightItem, leftArm, leftItem, rightLeg, leftLeg`; `rightItem` pivot `[-6,15,1]`) **[V]**, one geometry only (no `head`-locator clash,
 `bedrock-mobs/references/client.md`), 64x64 texture `textures/entity/elven_warden/elven_warden.png`, `entity/elven_warden.entity.json` (`enable_attachables: true`, materials `entity_alphatest`
 for hood fringe, animations `animation.humanoid.move/look_at_target.default/holding/bow_and_arrow` plus a short own `walk_cloak` animation, `scripts.animate` list, skeleton's `pre_animation`),
-`render_controllers/elven_warden.render_controllers.json`, spawn egg (drawn icon since 2026-10-25, `tools/make_spawn_eggs.py`; first colours grey-green `#6f7f66` / silver `#c9d1d6`). Use `bedrock-art` skill, Blockbench, no hand-written geometry. Sounds: none in v1 (owner).
+`render_controllers/elven_warden.render_controllers.json`, spawn egg (drawn icon since 2026-10-25, `tools/make_spawn_eggs.py`; first colours grey-green `#6f7f66` / silver `#c9d1d6`). Use `bedrock-art` skill, Blockbench, no hand-written geometry. Sounds: none in v1 (owner); player hurt/death sounds kept by the owner 2026-10-28 (`docs/TODO.md`, verifier exception).
+Riding pose (2026-12-16, 1.26.70, offline preview only): vanilla `controller.animation.humanoid.riding` before `bow`, so a seated warden with a target still raises its bow; the front cloak edges are cut at the waist (bone `edge_low`, `SPLIT` in the generator) and lie along the thighs; the back cloak is drawn up off the boat floor (`riding_cloak`).
 Check: bow visible in hand and raised when `query.has_target`; arrow flies from the bow height.
 
 ### C. Verify, deploy, docs

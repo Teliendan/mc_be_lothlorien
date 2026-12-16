@@ -686,6 +686,7 @@ def lamp_block(ident, light, geometry, placement_faces, boxes, extra_perms=None,
         "minecraft:destructible_by_mining": mining(strength if seconds is None else seconds, FMT),
         "minecraft:destructible_by_explosion": {"explosion_resistance": strength},
         "minecraft:sound": {"sound": sound},
+        **({"minecraft:instrument_sound": {"up": "note.hat"}} if glass else {}),  # like glass; a lantern plays the default harp
         "minecraft:light_emission": light,
         "minecraft:light_dampening": 0,
         "minecraft:map_color": map_color,

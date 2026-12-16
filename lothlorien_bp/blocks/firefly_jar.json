@@ -22,6 +22,9 @@
       "minecraft:sound": {
         "sound": "glass"
       },
+      "minecraft:instrument_sound": {
+        "up": "note.hat"
+      },
       "minecraft:light_emission": 11,
       "minecraft:light_dampening": 0,
       "minecraft:map_color": "#a7a7a7",

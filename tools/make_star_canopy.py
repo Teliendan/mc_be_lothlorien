@@ -103,6 +103,7 @@ def main():
             "minecraft:destructible_by_mining": mining(3.5, FMT),
             "minecraft:destructible_by_explosion": {"explosion_resistance": 6},
             "minecraft:sound": {"sound": "stone"},
+            "minecraft:instrument_sound": {"up": "note.bd"},  # like deepslate tiles
             "minecraft:light_emission": 6,
             "minecraft:map_color": "#4c3e5c",
             "minecraft:geometry": "minecraft:geometry.full_block",

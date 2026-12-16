@@ -6,6 +6,7 @@ import "./ground_cover.js";
 import "./grass_overlay.js";
 import "./bonemeal.js";
 import "./crop.js";
+import "./pick_block.js";
 import "./nectar.js";
 import "./chrysalis.js";
 import "./fireflies.js";

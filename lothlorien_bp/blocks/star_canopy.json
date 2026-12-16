@@ -17,6 +17,9 @@
       "minecraft:sound": {
         "sound": "stone"
       },
+      "minecraft:instrument_sound": {
+        "up": "note.bd"
+      },
       "minecraft:light_emission": 6,
       "minecraft:map_color": "#4c3e5c",
       "minecraft:geometry": "minecraft:geometry.full_block",

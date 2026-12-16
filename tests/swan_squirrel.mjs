@@ -142,4 +142,22 @@ test("art, sounds and names are wired for both animals", () => {
   }
 });
 
+
+test("squirrel digging: synced bool property, cleared by every ending event, played by the client with sound and crumbs", () => {
+  const e = squirrelEntity();
+  assert.deepEqual(e.description.properties["lothlorien:digging"], { type: "bool", default: false, client_sync: true });
+  for (const ev of ["lothlorien:alarm", "lothlorien:guide_end", "lothlorien:guide_abort"]) assert.equal(e.events[ev].set_property["lothlorien:digging"], false, ev);
+  const d = readJson("../lothlorien_rp/entity/squirrel.entity.json")["minecraft:client_entity"].description;
+  const ctrl = readJson("../lothlorien_rp/animation_controllers/squirrel.animation_controllers.json").animation_controllers[d.animations.dig_controller];
+  assert.ok(ctrl.states.default.transitions.some((t) => t.digging.includes("query.property('lothlorien:digging')")));
+  assert.ok(ctrl.states.digging.transitions.some((t) => t.default.startsWith("!query.property('lothlorien:digging')")));
+  const dig = readJson("../lothlorien_rp/animations/squirrel.animation.json").animations[d.animations.dig];
+  assert.ok(Object.values(dig.sound_effects).every((s) => d.sound_effects[s.effect]));
+  assert.ok(Object.values(dig.particle_effects).every((p) => d.particle_effects[p.effect]));
+  assert.ok(readJson("../lothlorien_rp/sounds/sound_definitions.json").sound_definitions[d.sound_effects.dig]);
+  assert.ok(existsSync(new URL(`../lothlorien_rp/particles/dig_crumbs.json`, import.meta.url)));
+  const geo = readJson("../lothlorien_rp/models/entity/squirrel.geo.json")["minecraft:geometry"][0];
+  assert.ok(geo.bones.some((b) => b.locators?.dig), "the crumbs' locator");
+});
+
 finish();

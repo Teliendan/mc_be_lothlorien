@@ -8,6 +8,7 @@ piston and multiplayer cases were not reported separately. Implementation commit
 
 **Owner decision: all four final gifts cost 32 emeralds** and need both Harmony Friend (+10) and Renown Elf-friend (15 points).
 No gift recipes; the gifts are renewable through the shops.
+All four have `minecraft:rarity` `rare` (light blue name), like the Great Mallorn Nut (owner 2026-12-16; not yet seen in game).
 
 Final art: bow C (slender longbow, nocked arrows in every pull frame), arrow 3 (broad silver point, green feathers), phial D/P4
 (faceted moon crystal), belt B4-v2 (broad clasp, stays off-hand), worn cloak in the icon's green and gold with shaded
@@ -23,7 +24,7 @@ then `node tools/build_trades.mjs` and `node tools/build_gift_loot.mjs`.
 | Galadhrim arrows | Native vanilla trajectory; 100 % item recovery after a destroyed entity hit, native ground pickup; no trail, no crafting. Fired from the Galadhrim bow and a native dispenser; the vanilla bow and crossbow keep their custom-ammo restriction. Shops: unlock at Trusted, 8 per emerald for Guests and 10 for Friends; Great Mallorn chests add stacks of 4-8 at weight 2 |
 | Elven Cloak | Chest slot, armour 3, durability 80. Sneak without moving for 20 ticks grants Invisibility I; movement, unsneak or unequip stops renewal. The cloak mesh hides through `query.is_invisible`, other gear follows native invisibility |
 | Silver Belt | Off-hand, worn at the waist (raised two model units after owner feedback). Regeneration I while living health is strictly below half the effective maximum |
-| Phial of Galadriel | Off-hand. One hidden light-14 helper block in free head, feet or overhead air (never replaces plants, solids, liquids or a real light block). Repels spiders and cave spiders within 8 blocks with one native horizontal impulse per pass, at most 24 inspected per holder every 5 ticks; no damage, no upward force, contact attacks remain possible |
+| Phial of Galadriel | Off-hand. One hidden light-14 helper block (star-white `#F2FFFF` under Vibrant Visuals, `ATMOSPHERE.md`) in free head, feet or overhead air (never replaces plants, solids, liquids or a real light block). Repels spiders and cave spiders within 8 blocks with one native horizontal impulse per pass, at most 24 inspected per holder every 5 ticks; no damage, no upward force, contact attacks remain possible |
 
 Cloak and belt never call `removeEffect` and never clear a potion on exit: equal or stronger external effects finish untouched
 and weaker ones are upgraded. Grants of 60 ticks (belt) or 10 ticks (cloak) are renewed before expiry to avoid render and AI

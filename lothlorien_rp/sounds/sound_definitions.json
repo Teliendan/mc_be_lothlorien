@@ -270,6 +270,51 @@
         "sounds/mob/lothlorien/swan/ambient2"
       ]
     },
+    "mob.lothlorien.squirrel.dig": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/step/gravel1",
+          "volume": 0.2,
+          "pitch": 1.5
+        },
+        {
+          "name": "sounds/step/gravel2",
+          "volume": 0.2,
+          "pitch": 1.5
+        },
+        {
+          "name": "sounds/step/gravel3",
+          "volume": 0.2,
+          "pitch": 1.5
+        },
+        {
+          "name": "sounds/step/gravel4",
+          "volume": 0.2,
+          "pitch": 1.5
+        }
+      ]
+    },
+    "mob.lothlorien.unicorn.jump": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/mob/horse/jump",
+          "volume": 0.4,
+          "pitch": 1.1
+        }
+      ]
+    },
+    "mob.lothlorien.unicorn.land": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/mob/horse/land",
+          "volume": 0.4,
+          "pitch": 1.1
+        }
+      ]
+    },
     "lothlorien.voice.opening_neutral": {
       "category": "neutral",
       "sounds": [

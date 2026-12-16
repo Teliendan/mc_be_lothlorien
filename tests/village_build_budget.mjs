@@ -3,7 +3,7 @@
 // dimension (tools/village_budget_world.mjs) and compares the written blocks with the pre-change planner (fixtures/village_build_baseline.json).
 // Pure-JS time per step is NOT asserted here (V8 time is not deterministic); tools/village_steps.mjs --check times the steps in QuickJS.
 //   node tests/village_build_budget.mjs                  assert the budget (suite village / village-budget, part of `all`)
-//   node tests/village_build_budget.mjs --write-baseline rewrite the baseline fixture (it is the regression oracle: only for an intended change of the plans, after comparing the other plan kinds; last 2026-12-16, trunk flare to the ground)
+//   node tests/village_build_budget.mjs --write-baseline rewrite the baseline fixture (it is the regression oracle: only for an intended change of the plans, after comparing the other plan kinds; last 2026-12-16, off-centre spot of the forest floor flowers: without that state the plans hash as before)
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { test, finish } from "./test_helpers.mjs";
