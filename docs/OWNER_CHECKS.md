@@ -38,6 +38,10 @@ backlog"); the workspace checklist for the remaining focused checks is `docs/gam
   2026-12-16); nectar cut from 5 drops to 3 on the owner's word.
   White deer and squirrel munch when they eat an acorn (`animal_food.js` `munch`: the engine's default `eat` sound plus `acorn_crumbs`, like the
   engine gives natively fed animals); accepted in game (owner, 1.26.70, 2026-12-16).
+  White deer eat like the deer (`mob.horse.eat`, owner 2026-12-16).
+  **Food crumbs**: items animals eat natively (Western Corn Grain, Elanor, Niphredil, Mallorn Blossom, Nectar Bloom) carry
+  `minecraft:use_animation: "eat"` with no `use_modifiers`: then the engine's feeding crumbs take the item's icon, and players still
+  cannot eat them. Without it the crumbs were blue or white (owner probe, 1.26.70, 2026-12-16). Flowers still plant and Nectar Blooms hang with it (owner, 2026-12-16).
 
 - **Wall arm beside a gate** (accepted as a limit, owner 2026-11-22). The Mallorn fence gate lowers beside a cobblestone wall, but the wall draws no arm toward it.
   Native connection modes cannot narrowly advertise a custom gate as a vanilla gate to walls; broad connection changes would
