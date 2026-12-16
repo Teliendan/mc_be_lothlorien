@@ -478,7 +478,7 @@
       },
       {
         "path": "lothlorien_bp/entities/mallorn_boat.json",
-        "sha256": "21458b215bc0466d6f30157749ae52d001bdeda703c4e2a8088fd069e242adc4"
+        "sha256": "0edc866ab52760fa43f4b09d7ab0d7bec776b3b684a1607336fb916eade48f32"
       },
       {
         "path": "lothlorien_bp/items/mallorn_boat.json",
@@ -501,7 +501,7 @@
     "evidence": [
       {
         "path": "docs/mobs/mallorn_boat.md",
-        "sha256": "0e4cc27252c406136886685f6dbf483a0d616e764d25700d13ac4b450048304d"
+        "sha256": "93277f7cd5b7b3fbf57b794cb2425e86cb6ff43e6361b186b76aee98d2fc80c2"
       },
       {
         "path": "lothlorien_rp/manifest.json",
@@ -551,7 +551,7 @@
       },
       {
         "path": "lothlorien_bp/entities/mallorn_chest_boat.json",
-        "sha256": "824325574d1107022101c0517e17ab70b9564855a750cd58c3bbe192312bf597"
+        "sha256": "42d758d02643d8699c017fe48da8809a199989fb098269831949c8472fafb674"
       },
       {
         "path": "lothlorien_bp/items/mallorn_chest_boat.json",
@@ -662,7 +662,7 @@
       },
       {
         "path": "lothlorien_bp/entities/mallorn_heartwood_boat.json",
-        "sha256": "c5fe803da6ec0f7f9f826485210745bdb8c7274b85d219955e9986d8372f15c9"
+        "sha256": "e00e43314755e57a279e6ce45c60d3b13712d65e5c64cc24113bf9dd60048a2a"
       },
       {
         "path": "lothlorien_bp/items/mallorn_heartwood_boat.json",
@@ -712,7 +712,7 @@
       },
       {
         "path": "lothlorien_bp/entities/mallorn_heartwood_chest_boat.json",
-        "sha256": "ebc9ce0c72f986cd062e325879878806121321e749078e51fa305f11a220bffb"
+        "sha256": "d2ea55d49ecdcd16b884f4040b5f1e34d1a38fb0f59c9ed6dbb2f34ddceef647"
       },
       {
         "path": "lothlorien_bp/items/mallorn_heartwood_chest_boat.json",

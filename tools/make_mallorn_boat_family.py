@@ -156,11 +156,9 @@ def entity(kind, ident):
             rideable["seats"][0]["position"][0] = CHEST_SEAT_X
         for seat in rideable["seats"]:  # riders rise with the lifted model
             seat["position"][1] = round(seat["position"][1] + MODEL_LIFT_PX / 16, 4)
-    for comps in [e["components"], *groups.values()]:  # the 1.26.30 source has a bare number; format 1.26.70 needs {min, max}
-        timer = comps.get("minecraft:timer")
-        if timer and not isinstance(timer["time"], dict):
-            timer["time"] = {"min": timer["time"], "max": timer["time"]}
-    return {"format_version": FMT, "minecraft:entity": e}
+    # The vanilla file's own format (1.26.30), not FMT: from 1.26.60 the game ignores lock_rider_rotation and
+    # rotate_rider_by, so riders turned freely. Fixed by Mojang in preview 27.0.20 (bedrock-mobs references/boats.md).
+    return {"format_version": src["format_version"], "minecraft:entity": e}
 
 
 def item(ident):

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.70",
+  "format_version": "1.26.30",
   "minecraft:entity": {
     "description": {
       "identifier": "lothlorien:mallorn_chest_boat",
@@ -210,10 +210,7 @@
         "minecraft:out_of_control": {},
         "minecraft:timer": {
           "looping": false,
-          "time": {
-            "min": 3,
-            "max": 3
-          },
+          "time": 3,
           "time_down_event": {
             "event": "minecraft:sink",
             "target": "self"

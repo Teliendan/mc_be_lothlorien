@@ -32,6 +32,9 @@ test('boat entities retain the installed native physics, bubble state machine, p
   for (const { kind, id, file } of variants) {
     const expected = native(kind);
     const actual = bp(`entities/${file}.json`)['minecraft:entity'];
+    // From entity format 1.26.60 the game ignores the seats' lock_rider_rotation and rotate_rider_by (riders turn freely).
+    const [, minor, patch] = bp(`entities/${file}.json`).format_version.split('.').map(Number);
+    assert.ok(minor === 26 && patch < 60, `${file}: entity format stays below 1.26.60 until the stable game has the seat fix (preview 27.0.20)`);
     // The complete comparison catches an omitted native interaction even when it
     // is not one of the specifically named mechanics in the current review.
     expected.description = { identifier: id, runtime_identifier: `minecraft:${kind}`, is_summonable: true, is_spawnable: false,
@@ -47,11 +50,6 @@ test('boat entities retain the installed native physics, bubble state machine, p
       // contract both at spawn and when floating/boarding is restored.
       expected.components['minecraft:rideable'].seats[0].position[0] = 0.35;
       expected.component_groups['minecraft:can_ride_default']['minecraft:rideable'].seats[0].position[0] = 0.35;
-    }
-    // The 1.26.30 source writes a bare timer number; format 1.26.70 requires {min, max} (owner's Content Log, 2026-12-10).
-    for (const comps of [expected.components, ...Object.values(expected.component_groups)]) {
-      const timer = comps['minecraft:timer'];
-      if (timer && typeof timer.time === 'number') timer.time = { min: timer.time, max: timer.time };
     }
     assert.deepEqual(actual, expected, `${file}: only the documented Mallorn adaptations may differ from the native counterpart`);
   }
