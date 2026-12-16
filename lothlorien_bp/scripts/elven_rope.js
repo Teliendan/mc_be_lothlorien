@@ -12,6 +12,7 @@ import { brakes, CLIMB, dropStacks, isUnsupported, levitationStep, pieceOffset, 
 import { repeatedUse } from "./use_guard.js";
 import { noteDeed } from "./deeds.js";
 import { readBlock } from "./deferred_use.js";
+import { swingArm } from "./swing.js";
 
 const ROPE_ID = "lothlorien:elven_rope";
 const FACE_STATE = "lothlorien:face";
@@ -32,11 +33,11 @@ function hasWall(dimension, { x, y, z }, face) {
 const heightBounds = (dimension) => ({ minY: dimension.heightRange.min, maxY: dimension.heightRange.max });
 
 // A rope can be 384 pieces long, so every walk over it is counted (owner rule 2026-11-21): a step makes at most ROPE_READS
-// native reads and ROPE_WRITES writes (a piece placed or removed, an item spawn, the hand update, the sound) and then
+// native reads and ROPE_WRITES writes (a piece placed or removed, an item spawn, the hand update, the sound, the arm swing) and then
 // yields. The first step runs at once (a short rope is placed or gone before the call returns, as before); a long one
 // continues as a job. A `budget` ({ reads, writes }) is shared by everything one job does, so a batch of ropes never
 // adds up inside one step.
-const ROPE_READS = 128, ROPE_WRITES = 16, EXTEND_PIECES = 12; // 12 pieces + the hand update + sound and deed <= 16 writes
+const ROPE_READS = 128, ROPE_WRITES = 16, EXTEND_PIECES = 12; // 12 pieces + the hand update + swing, sound and deed <= 16 writes
 const newBudget = () => ({ reads: 0, writes: 0 });
 function runCounted(gen) {
   try {
@@ -80,14 +81,15 @@ function* hangRope({ player, dimension, x, y: y0, z, face, extend, count, creati
       b.reads++;
       avail = held?.typeId === ROPE_ID ? held.amount : 0;
     };
-    const settle = () => { // pay for this step's pieces; sound and deed once the first ones are down
+    const settle = () => { // pay for this step's pieces; swing, sound and deed once the first ones are down
       if (stepPlaced) {
         b.writes++;
         if (slot) { if (avail - stepPlaced > 0) slot.amount = avail - stepPlaced; else slot.setItem(undefined); }
         stepPlaced = 0;
       }
       if (!announced && firstRow !== undefined) {
-        announced = true; b.writes += 2;
+        announced = true; b.writes += 3;
+        swingArm(player); // a custom onUseOn has no native swing
         noteDeed(player, "rope");
         dimension.playSound("dig.grass", { x: x + 0.5, y: firstRow, z: z + 0.5 });
       }
@@ -96,7 +98,7 @@ function* hangRope({ player, dimension, x, y: y0, z, face, extend, count, creati
     let up = false, y = downFrom;
     while (placed < count) {
       if (up ? y > maxY : y < minY) { if (up) break; up = true; y = upFrom; continue; }
-      if (b.reads + 3 > ROPE_READS || b.writes >= ROPE_WRITES - 3 || stepPlaced >= EXTEND_PIECES) {
+      if (b.reads + 3 > ROPE_READS || b.writes >= ROPE_WRITES - 4 || stepPlaced >= EXTEND_PIECES) {
         settle(); yield; b.reads = b.writes = 0; refresh();
       }
       if (stepPlaced >= avail) break; // the hand is empty (or no longer holds rope)

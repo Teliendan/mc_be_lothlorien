@@ -282,6 +282,8 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
     swingArm(player);
     if (Math.random() < BONE_MEAL_CHANCE) advance(live.block);
     const { x, y, z } = live.block.location;
-    live.block.dimension.spawnParticle("minecraft:crop_growth_emitter", { x: x + 0.5, y: y + 0.5, z: z + 0.5 });
+    const at = { x: x + 0.5, y: y + 0.5, z: z + 0.5 };
+    live.block.dimension.playSound("item.bone_meal.use", at);
+    live.block.dimension.spawnParticle("minecraft:crop_growth_emitter", at);
   });
 });

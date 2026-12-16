@@ -50,12 +50,15 @@ await scenario('nectar/dew callers still accept glass, reject filled firefly sou
   e.block('lothlorien:mallorn_leaves', {}, { x: 0,y: 65,z: 0 });
   const bloom = e.block('lothlorien:nectar_bloom', { 'lothlorien:nectar': 3 }), p = e.player(GLASS);
   e.click(p,bloom); e.flush(); assert.equal(p.held.typeId, 'lothlorien:mallorn_nectar'); assert.equal(bloom.permutation.getState('lothlorien:nectar'),0);
+  assert.deepEqual(e.particles, [{ id: 'lothlorien:nectar_drops', at: bloom.center() }]);
   e.block('minecraft:stone', {}, { x: 1,y: 63,z: 0 });
   const cover = e.block('lothlorien:mallorn_leaf_carpet', { 'lothlorien:dew': true, 'lothlorien:amount': 1 }, { x: 1,y: 64,z: 0 });
   const dew = e.player(GLASS); e.click(dew,cover); e.flush(); assert.equal(dew.held.typeId, DEW); assert.equal(dew.held.getComponent('durability').damage,7);
+  assert.deepEqual(e.particles.slice(1), [{ id: 'lothlorien:dew_drops', at: { x: 1.5, y: 64.1, z: .5 } }]);
   cover.setPermutation(cover.permutation.withState('lothlorien:dew', true)); e.click(dew,cover); e.flush(); assert.equal(dew.held.getComponent('durability').damage,6);
   bloom.setPermutation(bloom.permutation.withState('lothlorien:nectar',3)); const filled = e.player(BOTTLE); e.click(filled,bloom); e.flush();
   assert.equal(bloom.permutation.getState('lothlorien:nectar'),3);
+  assert.deepEqual(e.particles.map(p => p.id), ['lothlorien:nectar_drops', 'lothlorien:dew_drops', 'lothlorien:dew_drops'], 'one burst per collection, none for a refused bottle');
 });
 await scenario('completing the eighth dew drop makes Morning Dew and runs no command (the JSON unlock grants the recipes)', e => {
   e.block('minecraft:stone', {}, { x: 1,y: 63,z: 0 });
@@ -69,9 +72,9 @@ await scenario('completing the eighth dew drop makes Morning Dew and runs no com
 await scenario('rope unroll/extension uses dimension bounds and charges once for the placed pieces', e => {
   e.dimension.heightRange = { min: 62, max: 66 }; const wall = e.block('minecraft:stone');
   for (const y of [62,63,65]) e.block('minecraft:stone', {}, { x: 0,y,z: 0 });
-  const p = e.player(ROPE, 8); e.useRope(p,wall); assert.equal(p.held.amount,4);
+  const p = e.player(ROPE, 8); e.useRope(p,wall); assert.equal(p.held.amount,4); assert.equal(p.swings,1);
   for (const y of [62,63,64,65]) assert.equal(e.dimension.getBlock({x:0,y,z:-1}).typeId,ROPE);
-  e.useRope(p,e.dimension.getBlock({x:0,y:64,z:-1})); assert.equal(p.held.amount,4,'bounded full column has no extension');
+  e.useRope(p,e.dimension.getBlock({x:0,y:64,z:-1})); assert.equal(p.held.amount,4,'bounded full column has no extension'); assert.equal(p.swings,1,'nothing hung: no swing');
 });
 await scenario('rope with unreadable cells places nothing; Creative keeps the count; last item is used up', e => {
   const b = e.block('minecraft:stone'), p = e.player(ROPE,3);

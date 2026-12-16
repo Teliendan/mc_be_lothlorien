@@ -37,7 +37,7 @@ async function load(name, context) {
   finally { delete globalThis.__decor; }
 }
 async function createWorld() {
-  const repeats = new Set(), cells = new Map(), queue = [], components = new Map(), intervals = new Map(), spawned = [], drops = [], deeds = [];
+  const repeats = new Set(), cells = new Map(), queue = [], components = new Map(), intervals = new Map(), spawned = [], drops = [], deeds = [], particles = [];
   const subscribers = { entity: [], afterEntity: [], block: [], breaks: [], explosions: [], leaves: [] };
   let unreadable = () => false, failWrite = () => false, afterWrite = () => {}, writeCount = 0, soundFails = false, deedFails = false;
   const key = p => `${p.x},${p.y},${p.z}`;
@@ -49,6 +49,7 @@ async function createWorld() {
     },
     spawnItem(item, at) { if (this.failDrop) throw Error('drop failed'); drops.push({ item: item.clone(), at }); },
     playSound() { if (soundFails) throw Error('sound'); },
+    spawnParticle(id, at) { particles.push({ id, at }); },
     spawnEntity(id, location, options) { const entity = fly(location, id); entity.options = options; spawned.push(entity); return entity; } };
   function block(typeId, states = {}, p = { x: 0, y: 64, z: 0 }) {
     const b = { typeId, ...p, location: { ...p }, dimension, permutation: permutation(typeId, states), isWaterlogged: false,
@@ -110,7 +111,7 @@ async function createWorld() {
   for (const file of ['deferred_use.js', 'bottles.js', 'firefly_bottle.js']) Object.assign(context, await load(file, context));
   const rope = await load('elven_rope.js', context);
   await load('fireflies.js', context); await load('nectar.js', context); await load('dew.js', context);
-  const e = { block, fly, player, dimension, context, components, rope, spawned, drops, deeds, subscribers, intervals,
+  const e = { block, fly, player, dimension, context, components, rope, spawned, drops, deeds, particles, subscribers, intervals,
     click(p, target, face = 'Up') { const event = { player: p, itemStack: p.held.clone(), block: target, blockFace: face, isFirstEvent: true };
       subscribers.block.forEach(fn => fn(event)); return event; },
     // The native interaction succeeded (glass bottle, use_item false): the after event sees the unchanged hand.

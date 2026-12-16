@@ -58,6 +58,8 @@ function collect(player, block, slot) {
   block.setPermutation(block.permutation.withState(DEW, false));
   if (completed) noteDeed(player, "dew"); // the recipes' JSON `unlock` fires on the new bottle by itself
   block.dimension.playSound("bucket.fill_water", block.center(), { pitch: 1.8 });
+  const { x, y, z } = block.location;
+  block.dimension.spawnParticle("lothlorien:dew_drops", { x: x + 0.5, y: y + 0.1, z: z + 0.5 });
 }
 
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {

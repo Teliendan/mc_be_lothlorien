@@ -46,5 +46,6 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
     swingArm(player);
     noteDeed(player, "nectar");
     b.dimension.playSound("bucket.fill_water", b.center(), { pitch: 1.5 });
+    b.dimension.spawnParticle("lothlorien:nectar_drops", b.center());
   });
 });

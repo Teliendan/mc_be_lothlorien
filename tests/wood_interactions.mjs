@@ -38,10 +38,10 @@ function item(id, options = {}) {
   return value;
 }
 async function scenario(name, body) {
-  const handlers = new Map(), blocks = new Map(), queue = [], sounds = [];
+  const handlers = new Map(), blocks = new Map(), queue = [], sounds = [], particles = [];
   const key = p => `${p.x},${p.y},${p.z}`;
   let entities = [];
-  const dimension = { id: 'overworld', getBlock: p => blocks.get(key(p)), playSound: (...a) => sounds.push(a),
+  const dimension = { id: 'overworld', getBlock: p => blocks.get(key(p)), playSound: (...a) => sounds.push(a), spawnParticle: (...a) => particles.push(a),
     getEntities(options) { dimension.lastQuery = options; return entities; } };
   const signal = phase => new Proxy({}, { get: (_, name) => ({ subscribe(fn) {
     const k = `${phase}:${name}`; if (!handlers.has(k)) handlers.set(k, []); handlers.get(k).push(fn);
@@ -51,6 +51,7 @@ async function scenario(name, body) {
   const deferred = await import(`data:text/javascript;base64,${Buffer.from(deferredSource).toString('base64')}#${++serial}`);
   globalThis.__wood = { ...controlRules, ...worldUtil, ...deferred, swingArm: p => { p.swings = (p.swings ?? 0) + 1; }, system, world: { beforeEvents: signal('before'), afterEvents: signal('after') },
     BlockPermutation: { resolve: perm }, EquipmentSlot: { Mainhand: 'main' },
+    MolangVariableMap: class { vars = {}; setVector3(name, v) { this.vars[name] = v; } },
     GameMode: { Creative: 'creative', Adventure: 'adventure', Spectator: 'spectator' } };
   await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}#${++serial}`);
   delete globalThis.__wood;
@@ -76,7 +77,7 @@ async function scenario(name, body) {
   };
   const flush = () => { while (queue.length) queue.shift()(); };
   const fire = (name, event) => { for (const fn of handlers.get(`after:${name}`) ?? []) fn(event); };
-  await body({ block, player, click, flush, queue, blocks, sounds, components, system, fire, dimension,
+  await body({ block, player, click, flush, queue, blocks, sounds, particles, components, system, fire, dimension,
     setEntities: list => { entities = list; } }); count++;
   console.log(`ok   wood interactions: ${name}`);
 }
@@ -142,6 +143,22 @@ await scenario('native and tagged axes strip logs/wood, preserve axis, debounce 
   }
   const b = e.block('lothlorien:mallorn_log'), p = e.player(axe('custom:fake_axe'));
   assert.equal(e.click(b, p).cancel, undefined); assert.equal(e.queue.length, 0);
+});
+await scenario('a strip sprays bark once, off the clicked face; refused strips and slab merges spray nothing', e => {
+  const normals = { Up: [0, 1, 0], Down: [0, -1, 0], North: [0, 0, -1], South: [0, 0, 1], East: [1, 0, 0], West: [-1, 0, 0] };
+  for (const [face, [x, y, z]] of Object.entries(normals)) {
+    const b = e.block('lothlorien:mallorn_log', { 'minecraft:block_face': 'up' }), p = e.player(axe()), before = e.particles.length;
+    e.click(b, p, face); e.click(b, p, face, .75, false); e.flush();
+    assert.equal(e.particles.length, before + 1);
+    const [id, at, molang] = e.particles.at(-1);
+    assert.equal(id, 'lothlorien:bark_chips'); assert.deepEqual(molang.vars, { 'variable.normal': { x, y, z } });
+    const out = (at.x - b.center().x) * x + (at.y - b.center().y) * y + (at.z - b.center().z) * z;
+    assert.ok(out > .5, 'outside the log, or the flakes start inside it');
+  }
+  const n = e.particles.length, p = e.player(axe()), b = e.block('lothlorien:mallorn_log');
+  e.click(b, p); p.held = item('minecraft:diamond'); e.flush();
+  const id = 'lothlorien:mallorn_slab'; e.click(e.block(id, { 'minecraft:vertical_half': 'bottom' }), e.player(item(id, { amount: 2 }))); e.flush();
+  assert.equal(e.particles.length, n);
 });
 await scenario('strip wear respects native Unbreaking chance, Creative, unbreakable and the final Bedrock use', e => {
   const original = Math.random;

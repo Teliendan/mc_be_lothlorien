@@ -150,7 +150,7 @@ const loadRopeFull = serial(async (system, hooks) => {
   globalThis.__ropeBudget = { ...rules, BlockPermutation: { resolve: (type, states) => ({ type: { id: type }, states, getState: (k) => states[k] }) },
     EquipmentSlot: { Mainhand: "main" }, GameMode: { Creative: "creative" },
     ItemStack: class { constructor(typeId, amount) { this.typeId = typeId; this.amount = amount; } }, repeatedUse: () => false,
-    readBlock: (dimension, location) => dimension.getBlock(location), noteDeed: hooks.noteDeed ?? (() => {}), system,
+    readBlock: (dimension, location) => dimension.getBlock(location), noteDeed: hooks.noteDeed ?? (() => {}), swingArm: hooks.swingArm ?? (() => {}), system,
     world: { gameRules: { doTileDrops: true }, afterEvents: { playerBreakBlock: { subscribe() {} }, blockExplode: { subscribe: (fn) => hooks.explode?.push(fn) } } } };
   const src = readFileSync(new URL("../lothlorien_bp/scripts/elven_rope.js", import.meta.url), "utf8")
     .replace(/^import \{([^}]+)\} from "[^"]+";/gm, "const {$1} = globalThis.__ropeBudget;");
@@ -163,7 +163,7 @@ const ropePerm = (id = ROPE) => ({ type: { id }, getState: () => "north" });
 await (async () => {
   const c = { reads: 0, writes: 0 }, jobs = [];
   let deeds = 0, use;
-  const hooks = { explode: [], noteDeed: () => { c.writes++; deeds++; } };
+  const hooks = { explode: [], noteDeed: () => { c.writes++; deeds++; }, swingArm: () => { c.writes++; } };
   await loadRopeFull({ beforeEvents: { startup: { subscribe: (fn) => fn({ itemComponentRegistry: { registerCustomComponent: (id, comp) => { use = comp.onUseOn; } } }) } },
     runJob: (g) => jobs.push(g) }, hooks);
   const MIN = -64, MAX = 320;

@@ -21,7 +21,7 @@ const meal = (amount = 3, name = '') => ({ typeId: 'minecraft:bone_meal', amount
   clone() { const copy = meal(this.amount, this.name); copy.typeId = this.typeId; return copy; },
   isStackableWith(o) { return o.typeId === this.typeId && o.name === this.name; } });
 async function scenario(name, body, file = 'trees.js') {
-  const blocks = new Map(), components = new Map(), handlers = [], queue = [], jobs = [], commands = [], particles = [];
+  const blocks = new Map(), components = new Map(), handlers = [], queue = [], jobs = [], commands = [], particles = [], sounds = [];
   const intervals = new Map(), events = {};
   let nextRun = 1;
   let reads = 0, nwrites = 0, unloaded, thrown, rejectJob = false;
@@ -30,7 +30,7 @@ async function scenario(name, body, file = 'trees.js') {
   const dim = { id: 'overworld', getBlock(p) {
     reads++; if (thrown?.(p)) throw Error('unloaded'); if (unloaded?.(p)) return undefined;
     return blocks.get(key(p)) ?? block('minecraft:air', {}, p);
-  }, runCommand(c) { commands.push(c); }, spawnParticle(...a) { particles.push(a); } };
+  }, runCommand(c) { commands.push(c); }, spawnParticle(...a) { particles.push(a); }, playSound(...a) { sounds.push(a); } };
   function block(id, states = {}, location = { x: 0, y: 64, z: 0 }, light = 15) {
     const b = { typeId: id, permutation: perm(id, states), location, ...location, dimension: dim, isAir: id === 'minecraft:air',
       getLightLevel: () => light, setPermutation(p) { this.permutation = p; this.typeId = p.type.id;
@@ -69,7 +69,7 @@ async function scenario(name, body, file = 'trees.js') {
   };
   const click = (b, p, first = true) => { const e = { block: b, player: p, itemStack: p.held.clone(), isFirstEvent: first }; handlers[0](e); return e; };
   const random = Math.random; Math.random = () => 0;
-  try { await body({ block, plant, player, click, dim, system, runtime, commands, particles, jobs, tree, placements,
+  try { await body({ block, plant, player, click, dim, system, runtime, commands, particles, sounds, jobs, tree, placements,
     tick: b => components.get('lothlorien:sapling').onRandomTick({ block: b }),
     greatTick: b => components.get('lothlorien:great_sprout').onRandomTick({ block: b }),
     place: p => components.get('lothlorien:leaves').beforeOnPlayerPlace(p),
@@ -103,12 +103,13 @@ await scenario('bone meal works in darkness and consumes once after a guarded co
   const b = e.plant(), p = e.player(); e.block('minecraft:air', {}, { x: 0, y: 65, z: 0 }, 0);
   assert.equal(e.click(b, p).cancel, true); e.click(b, p, false); e.flush();
   assert.equal(p.held.amount, 2); assert.equal(b.permutation.getState(STAGE), 1); assert.equal(e.particles.length, 1);
+  assert.deepEqual(e.sounds, [['item.bone_meal.use', { x: .5, y: 64.5, z: .5 }]]);
 });
 await scenario('a changed held item type or target cannot consume or grow', e => {
   for (const mutate of [p => { p.held.typeId = 'minecraft:diamond'; },
     () => { e.block('minecraft:stone'); }]) {
     const b = e.plant(), p = e.player(); e.click(b, p); mutate(p); e.flush();
-    assert.equal(p.held.amount, 3); assert.equal(e.particles.length, 0);
+    assert.equal(p.held.amount, 3); assert.equal(e.particles.length, 0); assert.equal(e.sounds.length, 0);
   }
 });
 await scenario('job scheduling failure releases ordinary growth reservations', e => {

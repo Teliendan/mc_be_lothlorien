@@ -41,7 +41,7 @@ async function scenario(name, test) {
   let failRead = () => false, badSound = false, badDeed = false;
   const key = p => `${p.x},${p.y},${p.z}`;
   const dim = { id: 'overworld', getBlock(p) { if (failRead(p)) throw Error('unloaded'); return cells.get(key(p)) ?? block('minecraft:air', {}, p); },
-    playSound(...args) { if (badSound) throw Error('sound'); sounds.push(args); }, spawnItem(item, at) { drops.push({ item, at }); } };
+    playSound(...args) { if (badSound) throw Error('sound'); sounds.push(args); }, spawnParticle() {}, spawnItem(item, at) { drops.push({ item, at }); } };
   function block(id, states = {}, location = { x: 0, y: 64, z: 0 }) {
     const b = { typeId: id, permutation: perm(id, states), location, ...location, dimension: dim, isWaterlogged: false,
       setPermutation(p) { this.permutation = p; this.typeId = p.type.id; this.writes = (this.writes ?? 0) + 1; },

@@ -1,4 +1,4 @@
-import { world, system, BlockPermutation, GameMode } from "@minecraft/server";
+import { world, system, BlockPermutation, GameMode, MolangVariableMap } from "@minecraft/server";
 import { gateFacingAway, overlapsPlate, pairedDoorHinge, PLATE_RELEASE_TICKS } from "./control_rules.js";
 import { captureUse, liveUse, consumeFromSlot } from "./deferred_use.js";
 import { FACE_OFFSET, cellKey, readBlock } from "./world_util.js";
@@ -281,6 +281,14 @@ function toolWear(player, item) {
   return { item, broken: false };
 }
 
+// Bark flakes off the clicked face: the stripping player's own first-person view shows no arm swing (swing.js).
+function barkChips(block, blockFace) {
+  const [x, y, z] = FACE_OFFSET[blockFace], at = block.center();
+  const variables = new MolangVariableMap();
+  variables.setVector3("variable.normal", { x, y, z });
+  block.dimension.spawnParticle("lothlorien:bark_chips", { x: at.x + x * 0.6, y: at.y + y * 0.6, z: at.z + z * 0.6 }, variables);
+}
+
 function mergeSlab(target, double, player, itemStack) {
   const use = captureUse(target, itemStack);
   system.run(() => {
@@ -314,6 +322,7 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
       swingArm(player);
       live.block.dimension.playSound("use.wood", live.block.center(), { pitch: 0.8 });
       if (wear?.broken) player.playSound("random.break");
+      barkChips(live.block, blockFace);
     });
     return;
   }
