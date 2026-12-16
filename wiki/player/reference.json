@@ -364,7 +364,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/squirrel.js",
-        "sha256": "036ca6264c01c11a0d90237cd51f078cc3a3d051f342dc25997debdb18482191"
+        "sha256": "1674e925eee6d6e920fc802342f23ed240aec25535bd1eba9902d23fa1a731f4"
       },
       {
         "path": "lothlorien_bp/scripts/squirrel_rules.js",
@@ -556,7 +556,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/white_deer.js",
-        "sha256": "f2d7d73dcbf66a5c67292c673ac3b179b6be44005d8e9a42b0df0bb293e9f7f0"
+        "sha256": "c13b651d74c8a0f8c2603f56c721f30a2ab17ca2b31b5112329ac9806e05584b"
       },
       {
         "path": "lothlorien_bp/scripts/white_deer_rules.js",

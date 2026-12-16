@@ -215,6 +215,7 @@ await test("R8: a hurt deer's first acorn after an aborted guidance leads, one a
     assert.equal(h.mod.isGuiding(h.deer.id), false); hurt(h, by); out.length = 0; const before = h.player.slot.amount;
     h.offer(); h.flush();
     assert.equal(h.mod.isGuiding(h.deer.id), true, `hurt by ${by}`); assert.deepEqual(out, ["deer.accept"]); assert.equal(before - h.player.slot.amount, 1);
+    assert.equal(h.dimension.meals.length, 2, "one per guidance that started");
     assert.equal(h.deer.health.currentValue, Math.min(h.deer.health.effectiveMax, h.deer.health.effectiveMax - by + 2));
   }
 });
@@ -223,6 +224,7 @@ await test("R8: an injured deer that already gave its gift eats, heals and says 
   h.offer(); h.flush(); assert.deepEqual(out, ["deer.fed"]); assert.equal(before - h.player.slot.amount, 1); assert.equal(h.deer.health.currentValue, h.deer.health.effectiveMax - 4);
   assert.equal(h.mod.isGuiding(h.deer.id), false);
   h.deer.health.currentValue = h.deer.health.effectiveMax; out.length = 0; h.offer(); assert.deepEqual(out, ["deer.gifted"]); assert.equal(before - h.player.slot.amount, 1);
+  assert.deepEqual(h.dimension.meals, [{ x: 0, y: 66.6, z: 0.95 }], "munches for the eaten acorn only"); assert.deepEqual(h.dimension.crumbs, h.dimension.meals[0]);
 });
 await test("R8: an alarmed deer answers startled and keeps the acorn", async () => {
   const h = await setup(), out = said(h); h.deer.setProperty("lothlorien:alarmed", true); const before = h.player.slot.amount;

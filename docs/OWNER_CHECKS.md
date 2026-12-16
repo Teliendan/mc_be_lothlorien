@@ -35,6 +35,8 @@ backlog"); the workspace checklist for the remaining focused checks is `docs/gam
   `dew_drops`, `nectar_drops` in `rp/particles/`. None for slab merge, rope, firefly release, refusals, or where sparkles exist (bone meal).
   Hearts stay for the unicorn's bonding offers and the squirrel's gift, never for ordinary feeding. Look accepted in game (owner, 1.26.70,
   2026-12-16); nectar cut from 5 drops to 3 on the owner's word.
+  White deer and squirrel munch when they eat an acorn (`animal_food.js` `munch`: the engine's default `eat` sound plus `acorn_crumbs`, like the
+  engine gives natively fed animals); accepted in game (owner, 1.26.70, 2026-12-16).
 
 - **Wall arm beside a gate** (accepted as a limit, owner 2026-11-22). The Mallorn fence gate lowers beside a cobblestone wall, but the wall draws no arm toward it.
   Native connection modes cannot narrowly advertise a custom gate as a vanilla gate to walls; broad connection changes would

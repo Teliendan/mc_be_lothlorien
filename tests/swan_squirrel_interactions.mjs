@@ -107,7 +107,7 @@ const changes = {
   trust: h => h.player.band = "guest", outside: h => h.depth = { level: 0, complete: true },
 };
 for (const [name, prepare] of Object.entries(changes)) await test(`ordinary offer input rejects ${name}`, async () => {
-  const h = await squirrel(); prepare(h); h.click();
+  const h = await squirrel(); prepare(h); h.click(); assert.equal(h.dimension.meals.length, name === "outside" ? 1 : 0, "munches only when eaten (outside: ordinary feeding)");
   assert.equal(h.q.isErrand(h.s.id), false); assert.equal(h.s.getProperty("lothlorien:guiding"), undefined);
   assert.equal(h.s.getDynamicProperty("lothlorien:gift_ready_at"), undefined); assert.equal(h.deeds, 0);
 });
@@ -133,6 +133,7 @@ await test("owner limits domestication to outside/leashed feeding; an injured sq
     if (kind === "leashed") { h.s.leashed = true; h.player.band = "hated"; }
     h.click(); assert.equal(h.s.health.currentValue, 4); assert.equal(h.player.slot.item.amount, 2);
     assert.equal(h.s.events.includes("lothlorien:fed"), kind !== "inside"); assert.equal(h.q.isErrand(h.s.id), kind === "inside");
+    assert.deepEqual(h.dimension.meals, [{ x: 0, y: 65.28, z: 0.45 }], "munches once, at the mouth, also on a lead"); assert.deepEqual(h.dimension.crumbs, h.dimension.meals[0]);
   }
 });
 await test("optional deed failure preserves the accepted session and only one charge", async () => {

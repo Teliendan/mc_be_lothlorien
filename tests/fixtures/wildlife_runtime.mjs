@@ -4,6 +4,7 @@ import { createEntityRouter } from "../../lothlorien_bp/scripts/entity_events_ru
 import * as deerRules from "../../lothlorien_bp/scripts/deer_rules.js";
 import * as rules from "../../lothlorien_bp/scripts/white_deer_rules.js";
 import * as giftRules from "../../lothlorien_bp/scripts/great_mallorn_rules.js";
+import { SQUIRREL_ID } from "../../lothlorien_bp/scripts/ids.js";
 import { entityUtilFake } from "./entity_util_fake.mjs";
 let serial = 0;
 async function load(name, bindings, expose = "") {
@@ -32,7 +33,7 @@ function engine() {
     runTimeout(fn, ticks) { const key = ++id; timers.set(key, { fn, at: tick + ticks }); return key; },
     runInterval(fn, period) { const key = ++id; timers.set(key, { fn, at: tick + period, period }); return key; },
     clearRun(key) { timers.delete(key); }, runJob(job) { jobs.push(job); } };
-  const dimension = { id: "overworld", drops: [], particles: 0, blocked: new Map(),
+  const dimension = { id: "overworld", drops: [], particles: 0, meals: [], blocked: new Map(),
     getBlock(p) { const y = Math.floor(p.y), typeId = this.blocked.get(`${Math.floor(p.x)},${y},${Math.floor(p.z)}`) || (y === 64 ? "minecraft:grass_block" : y < 64 ? "minecraft:dirt" : "minecraft:air");
       return { typeId, y, isAir: typeId === "minecraft:air", isLiquid: ["minecraft:water", "minecraft:lava"].includes(typeId),
         isWaterlogged: this.waterlogged === `${Math.floor(p.x)},${y},${Math.floor(p.z)}`,
@@ -54,7 +55,8 @@ function engine() {
     getTopmostBlock(p) { return this.getBlock({ ...p, y: this.tops?.get(`${Math.floor(p.x)},${Math.floor(p.z)}`) ?? this.top ?? 64 }); },
     getEntities({ type, location, maxDistance } = {}) { return [...entities.values()].filter(e => e.isValid && (!type || e.typeId === type) &&
       (!location || Math.hypot(e.location.x - location.x, e.location.y - location.y, e.location.z - location.z) <= maxDistance)); },
-    spawnParticle() { this.particles++; if (this.particleError) throw Error("particle"); },
+    playSound(id, at) { if (id === "random.eat") this.meals.push(at); },
+    spawnParticle(id, at) { if (id === "lothlorien:acorn_crumbs") this.crumbs = at; this.particles++; if (this.particleError) throw Error("particle"); },
     spawnItem(item, at) { this.drops.push({ item, at }); return {}; },
     spawnEntity(typeId, at) { return entity(typeId, at); } };
   const world = { afterEvents: events, beforeEvents: events, players: [], getPlayers() { return this.players; },
@@ -64,7 +66,7 @@ function engine() {
     const e = { id: `e${++id}`, typeId, location, dimension, isValid: true, events: [], health, band: "friend", mode: "survival", leashed: false,
       selectedSlotIndex: 0, slot: { item: new Item(rules.ACORN_ID, 3), getItem() { return this.item; }, hasItem() { return !!this.item; },
         get typeId() { return this.item?.typeId; }, get amount() { return this.item?.amount; }, set amount(n) { this.item.amount = n; }, setItem(item) { this.item = item; } },
-      getGameMode() { return this.mode; }, getHeadLocation() { return { ...this.location, y: this.location.y + 1.6 }; },
+      getGameMode() { return this.mode; }, getViewDirection() { return { x: 0, y: -0.6, z: 0.8 }; }, getHeadLocation() { return { ...this.location, y: this.location.y + 1.6 }; },
       getProperty: key => props.get(key), setProperty: (key, value) => props.set(key, value),
       getDynamicProperty: key => dyn.get(key), setDynamicProperty: (key, value) => dyn.set(key, value),
       getComponent(key) { return key === "minecraft:health" ? health : key === "minecraft:leashable" ? { isLeashed: e.leashed } :
@@ -89,7 +91,7 @@ async function setup({ realWalk = false } = {}) {
     message: s => s, repeatedUse: () => false, isGuiding: () => false, isErrand: () => false,
     villageDebug: () => h.debug,
     ...(realWalk ? {} : { pickWaypoint: () => ({ x: 14, y: 65, z: 0, final: false }), hopStatus: () => "go" }) };
-  const food = await load("animal_food", { ...base, FOOD_HEALTH: 2, FLOWER_ITEMS: [], GRAIN_ITEMS: [] });
+  const food = await load("animal_food", { ...base, SQUIRREL_ID, FOOD_HEALTH: 2, FLOWER_ITEMS: [], GRAIN_ITEMS: [] });
   h.base = { ...base, ...food }; h.depth = { level: 3, complete: true };
   h.biome = { id: "lothlorien", transparent: new Set(), at: () => "lothlorien" };
   h.mod = await load("white_deer", h.base, "\nexport { groundFeet, giveGift, sessions, tickSessions, judgeNaturalSpawn };\n");

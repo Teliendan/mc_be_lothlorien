@@ -10,7 +10,7 @@ import { message } from "./messages.js";
 import { GameMode, system, world } from "@minecraft/server";
 import { harmonyOf, showStatus } from "./harmony_game.js";
 import { bandOf } from "./harmony.js";
-import { eatHeldFood, healAnimal, isInjured } from "./animal_food.js";
+import { ateAcorn, eatHeldFood, isInjured } from "./animal_food.js";
 import { noteDeed } from "./deeds.js";
 import { moveBeacon, playerById, removeBeacon, say } from "./entity_util.js";
 import { consumeHeld } from "./deferred_use.js";
@@ -99,7 +99,7 @@ function offer(player, squirrel) {
     sessions.set(squirrel.id, { playerId: player.id, dimensionId: dimension.id, actor: squirrel, beaconId, away, born: system.currentTick, phase: "away", phaseStart: system.currentTick, digFor: 0 });
     syncSessionTimer();
     consumeHeld(player, ACORN_ID); // only now: the errand really starts (a failed start keeps the acorn)
-    healAnimal(squirrel); // a hurt squirrel is healed by the acorn that starts its errand
+    ateAcorn(squirrel); // a hurt squirrel is healed by the acorn that starts its errand
     dlog(() => `accept ${squirrel.id}: away ${fmt(away)} (squirrel ${fmt(squirrel.location)})`);
     say(player, message("squirrel.accept"));
     try { noteDeed(player, "squirrel"); } catch { /* optional lesson feedback */ }
