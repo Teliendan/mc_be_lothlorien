@@ -9,6 +9,7 @@ import { SUPPORT_POLICIES } from "../lothlorien_bp/scripts/support_policies.js";
 import { createNeighborSupport } from "../lothlorien_bp/scripts/support_neighbor.js";
 import { supportOffset } from "../lothlorien_bp/scripts/antler_rules.js";
 import { cornSoilAllowed, CORN_ORIGIN } from "../lothlorien_bp/scripts/crop_rules.js";
+import { planRopeFit, TERRAIN } from "../lothlorien_bp/scripts/village_repair.js";
 import { COLLISION_SEARCH, coverSurface, hasCollisionBelow, vanillaCoverSurface } from "../lothlorien_bp/scripts/cover_rules.js";
 
 const here = (path) => new URL(path, import.meta.url);
@@ -63,7 +64,7 @@ async function build() {
   };
   const rope = await load("elven_rope.js", ropeContext);
   const adapter = await load("support_motion.js", { ...worldUtil, SUPPORT_POLICIES, createNeighborSupport, supportOffset, cornSoilAllowed, CORN_ORIGIN,
-    coverSurface, hasCollisionBelow, permFace: rope.permFace, queueRopeRemoval: rope.queueRopeRemoval, system });
+    coverSurface, hasCollisionBelow, permFace: rope.permFace, queueRopeRemoval: rope.queueRopeRemoval, TERRAIN, system });
   const component = components.get("lothlorien:motion_support");
   const drain = () => { while (jobs.length) { const job = jobs.shift(); while (!job.next().done); } };
   // The engine's event: one change on one side; the live world already shows the new block.
@@ -345,6 +346,39 @@ test("rope: the hanging twin counts as the same rope", async () => {
   w.component.onNeighborChanged(w.event(pieces[2], "Down", "lothlorien:elven_rope_hanging", "minecraft:air"));
   w.component.onNeighborChanged(w.event(pieces[0], "Up", "lothlorien:elven_rope_hanging", "minecraft:air")); w.drain();
   assert.equal(w.items.reduce((a, b) => a + b, 0), 2, "each side of the gap goes once");
+});
+// A village whose central trunk stands 3 blocks deep in a slope: the planner's rope fit (village_repair.js) turns the buried pieces into terrain, and
+// each write is a neighbour change for the piece above (owner in game 2026-12-15: the whole rope was gone, 0.9.3 and 0.9.4).
+test("rope: the village rope fit turns the buried pieces into ground and the rope above stays, also when the job yields between the writes", async () => {
+  const HANGING = "lothlorien:elven_rope_hanging", states = { "minecraft:cardinal_direction": "north" };
+  for (const batched of [true, false]) {
+    const w = await build(), at = (x, y, z) => w.cells.get(key({ x, y, z }))?.typeId ?? "minecraft:air";
+    for (let y = -3; y <= 18; y++) w.put({ x: 0, y, z: 1 }, "lothlorien:mallorn_log"); // the trunk wall
+    for (let y = 0; y <= 16; y++) w.put({ x: 0, y, z: 0 }, HANGING, states);
+    for (let y = -3; y <= 2; y++) w.put({ x: 0, y, z: -1 }, y === 2 ? "minecraft:grass_block" : "minecraft:dirt"); // the slope in front of the rope
+    const fit = planRopeFit(at, { x: 0, y: 16, z: 0 }), events = [];
+    assert.equal(fit.buried, 3);
+    const deliver = () => { for (const [y, direction, after] of events.splice(0)) { // only a cell that still holds a listening block gets its event
+      const block = w.cells.get(key({ x: 0, y, z: 0 }));
+      if (block?.typeId === HANGING) w.component.onNeighborChanged(w.event(block, direction, HANGING, after));
+    } w.drain(); };
+    for (const b of fit.blocks) {
+      w.put(b, b.id, b.states); events.push([b.y + 1, "Down", b.id], [b.y - 1, "Up", b.id]);
+      if (!batched) deliver();
+    }
+    deliver();
+    assert.deepEqual([0, 1, 2].map((y) => at(0, y, 0)), ["minecraft:dirt", "minecraft:dirt", "minecraft:grass_block"]);
+    for (let y = 3; y <= 16; y++) assert.equal(at(0, y, 0), HANGING, `rope piece at ${y} (${batched ? "one tick" : "several ticks"})`);
+    assert.equal(w.items.length, 0, "no rope dropped");
+  }
+});
+test("rope: a piece below that becomes a moving block, water or air still takes the rope", async () => {
+  for (const after of ["minecraft:moving_block", "minecraft:water", "minecraft:air"]) {
+    const w = await ropeWorld(4);
+    w.put({ x: 0, y: 0, z: 0 }, after);
+    w.component.onNeighborChanged(w.event(w.column[1], "Down", ROPE, after)); w.drain();
+    assert.equal(w.items.reduce((a, b) => a + b, 0), 3, after);
+  }
 });
 
 for (const { name, run } of tests) { await run(); console.log(`PASS ${name}`); }

@@ -151,6 +151,13 @@ Shipped: two lookout trees (`mallorn_round_05`, `round_07`: flet, rope, loot che
 - Village supports reach the ground whatever the height: root down, root flare and loop piers search the whole overworld
   height (`WORLD_HEIGHT` 384 in `village_repair.js`, `LOOP.pierMaxDepth` in `village_loop.js`). Over water the prop roots leave
   the trunk two blocks above the surface and step out and down, with no leaves under water.
+- Village trunks on lower ground (owner, 2026-12-16): only the trunk section goes down, and the baked root flare moves from its
+  nominal height to the real ground (`planFlareDownGen`; from 2 blocks of drop on), column by column along a slope, onto the bed
+  in water (prop roots only where the water is deeper than 3). Before, the flare stayed as a thick ring halfway up the trunk,
+  its whole footprint was filled to the ground, and the braces under the lowest decks were taken for trunk and carried down as
+  log walls (seen in the owner's world, 0.9.4). The bare part of a stretched trunk (more than 8 blocks) gets short bent branches
+  with leaf tufts every 6-8 blocks on changing sides (`planBareTrunkGen`, `BARE`; owner chose this over ivy, which stays the look
+  of the small supports): never under water or within 5 blocks of water or ground, never on the rope side. Checked in the simulator and renders; not yet seen in game.
 - Village foliage that would fill a lookout: explicit air up to three blocks above anything solid is `minecraft:light_block_0`
   (`shieldHeadroom`, `tools/build_village.mjs`); tree-feature leaves may replace air, never a light block. The shield only
   protects during worldgen: the runtime village builder clears every `light_block_0` of the village after it has built and

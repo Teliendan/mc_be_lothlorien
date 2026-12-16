@@ -3,7 +3,7 @@
 // dimension (tools/village_budget_world.mjs) and compares the written blocks with the pre-change planner (fixtures/village_build_baseline.json).
 // Pure-JS time per step is NOT asserted here (V8 time is not deterministic); tools/village_steps.mjs --check times the steps in QuickJS.
 //   node tests/village_build_budget.mjs                  assert the budget (suite village / village-budget, part of `all`)
-//   node tests/village_build_budget.mjs --write-baseline rewrite the baseline fixture (only from the pre-change planner: it is the regression oracle)
+//   node tests/village_build_budget.mjs --write-baseline rewrite the baseline fixture (it is the regression oracle: only for an intended change of the plans, after comparing the other plan kinds; last 2026-12-16, trunk flare to the ground)
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { test, finish } from "./test_helpers.mjs";
@@ -57,7 +57,7 @@ test(`village build budget: no inner step over ${JSON.stringify(LIMIT)} on ${CAS
   console.log(`village build budget (worst per inner step): ${Object.entries(worst).map(([k, e]) => `${k} ${e.v} (${e.at})`).join("; ")}`);
 });
 
-test("village build: everything but the light cells stays identical to the pre-change planner on every simulated village; light counts vs the old greedy", () => {
+test("village build: everything but the light cells stays identical to the baseline planner on every simulated village; light counts vs the old greedy", () => {
   const base = JSON.parse(readFileSync(BASELINE, "utf8")), now = { bridge: 0, plaza: 0, merge: 0 }, was = { bridge: 0, plaza: 0, merge: 0 };
   for (const c of CASES) {
     const r = run(c), b = base[name(c)];

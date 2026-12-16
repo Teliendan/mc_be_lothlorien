@@ -32,7 +32,8 @@ const AIRS = new Set(["minecraft:air", "minecraft:cave_air", "minecraft:void_air
 const WET = (n) => n === "minecraft:water" || n === "minecraft:flowing_water" || n === "minecraft:lava" || n === "minecraft:flowing_lava" || /seagrass|kelp|bubble_column/.test(n ?? "");
 const SOFT = /short_grass|tall_grass|fern|flower|tulip|poppy|dandelion|daisy|orchid|allium|bluet|cornflower|lily|bush|sapling|snow_layer|leaf_litter|petals|vine|mushroom|dead_bush|sweet_berry|azalea/;
 const VILLAGE = /^lothlorien:(mallorn_((heartwood_)?(planks|slab|fence|stairs|trapdoor)|log|wood|stripped_log|stripped_wood|leaves|golden_leaves)|elven_)/;
-const TERRAIN = /^minecraft:(grass_block|dirt|coarse_dirt|podzol|rooted_dirt|mycelium|stone|sand|red_sand|gravel|moss_block|mud|clay|sandstone|red_sandstone|snow|dirt_path|deepslate|andesite|diorite|granite|terracotta|.*_terracotta)$/;
+// What the rope fit writes in place of a buried rope piece; support_motion.js (ropeRemainder) lets the rope above such a cell hang.
+export const TERRAIN = /^minecraft:(grass_block|dirt|coarse_dirt|podzol|rooted_dirt|mycelium|stone|sand|red_sand|gravel|moss_block|mud|clay|sandstone|red_sandstone|snow|dirt_path|deepslate|andesite|diorite|granite|terracotta|.*_terracotta)$/;
 const isAir = (n) => AIRS.has(n) || /^minecraft:light_block_\d+$/.test(n ?? ""); // a hidden light block (village generator: lights, headroom shield) is air
 const isPlant1 = (n) => n === "minecraft:short_grass" || n === "minecraft:fern" || n === "minecraft:tallgrass";
 
@@ -201,50 +202,31 @@ export function* planPillarClearGen(at, pillar, ground) {
 // ---- forest floor (style guide 7.8) -------------------------------------------------------------------------------------------------------
 // ---- root down ------------------------------------------------------------------------------------------------------------------------
 // Owner, Test G 2026-10-20: a village is one rigid build at one height, so on a cliff or over a lake its trees (and balcony / lookout pillars)
-// end in the air (trunks at -1360,-1234 stopped 7 blocks above a 20-deep lake). planRootDown carries every column of the trunk's lower section
-// (the trunk cells of layer y0 plus the wider collar under them) down to the real ground through air, plants, leaves and water, and plants it two
-// two blocks into the ground. Roots (o.roots !== false): on land 1-3 logs lying on the ground out from the foot, following the terrain within a step;
-// where the foot stands in water, prop roots leave the trunk just above the water and step out and down two blocks per step (every log touches
-// the next by a face, never a thin diagonal), then drop to the bed. No leaves (owner: none under water). A column that meets a village block
-// stays as it is; no ground down to the world floor (REPAIR.rootReach) leaves the whole tree as it is.
-// cells: [[x, z]] log cells of the trunk at layer y0. -> { blocks, columns, roots, drop, wet, x, z } | { error } | { skip: reason }
+// end in the air. planRootDown carries the trunk itself down to the real ground through air, plants, leaves and water and plants it two blocks in.
+// Only the trunk: the braces woven under a deck lie in the same layer y0 as the trunk cells the caller finds (1 high), they are sorted out first (until
+// 2026-12-16 every brace log was carried to the ground too, as a wall).
+// Root flare (owner 2026-12-16: "put the roots down, not in the original place, it looks like a big blob in the middle of the pillar"): the piece has its
+// flare baked in at the nominal ground (mallorn_wood, 4-5 high, its footprint as logs 8 further down, tools/flet_mallorn.mjs roundFoot). Where the real
+// ground is FLARE_MIN_DROP or more lower, planFlareDown takes it out and sets the same shape on the ground.
+// Water deeper than PROP_DEPTH (o.roots !== false): the flare stands on the bed, and prop roots leave the trunk just above the water, step out and down two
+// blocks per step (every log touches the next by a face, never a thin diagonal), then drop to the bed. No leaves (owner: none under water).
+// A column that meets a village block stays as it is; no ground down to the world floor (REPAIR.rootReach) leaves the whole tree as it is.
+// cells: [[x, z]] log cells of the layer y0. -> { blocks, columns, roots, drop, wet, flare (blocks it moved down, 0 = not moved), branches (planBareTrunkGen), x, z } | { error } | { skip: reason }
 const LOG_FACE = {};
+const WOOD_ID = "lothlorien:mallorn_wood", FLARE_MIN_DROP = 2, FLARE_REACH = 9, FLARE_HANG = 4, PROP_DEPTH = 3;
 const ROOT_FREE = (n) => isAir(n) || WET(n) || SOFT.test(n ?? "") || /leaves/.test(n ?? "");
 export const planRootDown = (at, cells, y0, o = {}) => drive(planRootDownGen(at, cells, y0, o));
 export function* planRootDownGen(at, cells, y0, o = {}) {
-  const due = pace(at); // a deep valley costs more steps, not a longer step
-  const cx = cells.reduce((a, c) => a + c[0], 0) / cells.length, cz = cells.reduce((a, c) => a + c[1], 0) / cells.length;
-  const half = Math.max(...cells.map(([x, z]) => Math.max(Math.abs(x - cx), Math.abs(z - cz)))) + 1; // the collar: one ring wider than the trunk
-  // the lowest log of the trunk itself
-  let bottom = y0;
-  for (const [x, z] of cells) {
-    let y = y0;
-    while (y > y0 - REPAIR.rootScan && isLog(at(x, y - 1, z))) y--;
-    if (due()) yield "rootDown";
-    if (at(x, y - 1, z) === undefined) return { error: `unloaded cell at ${x},${y - 1},${z}` };
-    bottom = Math.min(bottom, y);
-  }
-  // footprint: log columns connected to the trunk cells within the collar, in the layers from the bottom up to y0
-  const foot = new Map(), K = (x, z) => `${x},${z}`;
-  for (let y = bottom; y <= y0; y++) {
-    const todo = cells.filter(([x, z]) => isLog(at(x, y, z))), seen = new Set(todo.map(([x, z]) => K(x, z)));
-    while (todo.length) {
-      if (due()) yield "rootDown";
-      const [x, z] = todo.pop();
-      if (!foot.has(K(x, z))) foot.set(K(x, z), [x, z]);
-      for (const [a, b] of OFFSETS) {
-        const nx = x + a, nz = z + b;
-        if (seen.has(K(nx, nz)) || Math.max(Math.abs(nx - cx), Math.abs(nz - cz)) > half || !isLog(at(nx, y, nz))) continue;
-        seen.add(K(nx, nz)); todo.push([nx, nz]);
-      }
-    }
-  }
-  // every column: its lowest log (of the run reaching down from y0's section), the ground under it, the first water cell on the way
+  const due = pace(at), K = (x, z) => `${x},${z}`; // a deep valley costs more steps, not a longer step
+  const trunk = []; // a brace or a branch is one log high, the trunk goes on below
+  for (const [x, z] of cells) { if ([0, 1, 2, 3].every((d) => isLog(at(x, y0 - d, z)))) trunk.push([x, z]); if (due()) yield "rootDown"; }
+  if (!trunk.length) return { skip: "no trunk under the deck" };
+  const cx = trunk.reduce((a, c) => a + c[0], 0) / trunk.length, cz = trunk.reduce((a, c) => a + c[1], 0) / trunk.length;
+  // every column: its lowest log, the ground under it, the first water cell on the way
   const cols = [];
-  for (const [x, z] of foot.values()) {
-    let y = y0;
-    while (y > bottom - 1 && !isLog(at(x, y, z))) y--;
-    while (isLog(at(x, y - 1, z))) y--;
+  for (const [x, z] of trunk) {
+    let y = y0 - 3;
+    while (isLog(at(x, y - 1, z))) { y--; if (due()) yield "rootDown"; }
     let g = null, water = null, blocked = false;
     for (let q = y - 1; q >= y - 1 - REPAIR.rootReach; q--) {
       const n = at(x, q, z);
@@ -259,63 +241,176 @@ export function* planRootDownGen(at, cells, y0, o = {}) {
     cols.push({ x, z, low: y, g, water });
   }
   const hang = cols.filter((c) => c.low - 1 > c.g);
-  if (!hang.length) return { blocks: [], columns: 0, roots: 0, drop: 0, wet: false, x: cx, z: cz };
+  const flare = o.roots === false ? null : yield* planFlareDownGen(at, trunk, cx, cz, y0);
+  if (flare?.error) return flare;
+  if (!hang.length && !flare) return { blocks: [], columns: 0, roots: 0, drop: 0, wet: false, flare: 0, x: cx, z: cz };
   const blocks = [], put = (x, y, z, face = "up") => blocks.push({ x, y, z, id: "lothlorien:mallorn_log", states: LOG_FACE[face] ??= { "minecraft:block_face": face } }); // one states object per face, shared by all blocks (heap)
   let made = 0;
   for (const c of hang) for (let y = c.low - 1; y >= c.g - 1; y--) { put(c.x, y, c.z); if (++made % 128 === 0) yield "rootDown"; } // a 60-deep valley makes thousands of blocks: a step per 128; two blocks into the ground: planted, no seam (the pillar flare wants its log under the ground)
-  const drop = Math.max(...hang.map((c) => c.low - 1 - c.g)), wet = hang.some((c) => c.water !== null);
+  const drop = Math.max(0, ...hang.map((c) => c.low - 1 - c.g)), moved = new Map();
+  for (const b of flare?.blocks ?? []) { moved.set(`${b.x},${b.y},${b.z}`, b.id); blocks.push(b); if (++made % 128 === 0) yield "rootDown"; }
+  // prop roots: the water over the bed, beside the trunk (the flare's reading) or under its hanging columns
+  const waters = hang.filter((c) => c.water !== null), top = flare?.water ?? (waters.length ? Math.max(...waters.map((c) => c.water)) : null);
+  const bed = flare ? flare.ground : waters.length ? Math.min(...waters.map((c) => c.g)) : null;
   let roots = 0;
-  if (o.roots !== false) {
-    const inFoot = (x, z) => foot.has(K(x, z)), byCol = new Map(cols.map((c) => [K(c.x, c.z), c])), taken = new Set();
-    const groundOf = function* (x, z, from) { // -> { g, water } | null (unloaded, blocked or too deep)
-      let water = null;
-      for (let q = from; q >= from - REPAIR.rootReach; q--) {
-        const n = at(x, q, z);
-        if (due()) yield "rootDown";
-        if (n === undefined || (!isGround(n) && !ROOT_FREE(n))) return null;
-        if (isGround(n)) return { g: q, water };
-        if (water === null && WET(n)) water = q;
-      }
-      return null;
-    };
+  if (o.roots !== false && top !== null && top - bed > PROP_DEPTH) {
+    const now = (x, y, z) => { const n = moved.get(`${x},${y},${z}`); return n === undefined || n === WOOD_ID ? at(x, y, z) : n; }; // the old flare is gone, the new one is no obstacle
+    const inTrunk = new Set(trunk.map(([x, z]) => K(x, z))), taken = new Set();
     for (let i = 0; i < 4; i++) {
-      const [dx, dz] = OFFSETS[i], face = dx ? "east" : "south";
-      // the edge columns of this side that were extended, the middle ones first
-      const edge = hang.filter((c) => !inFoot(c.x + dx, c.z + dz)).sort((a, b) => (Math.abs(a.x - cx) + Math.abs(a.z - cz)) - (Math.abs(b.x - cx) + Math.abs(b.z - cz)));
+      const [dx, dz] = OFFSETS[i];
+      // the edge columns of this side, the middle ones first
+      const edge = cols.filter((c) => !inTrunk.has(K(c.x + dx, c.z + dz))).sort((a, b) => (Math.abs(a.x - cx) + Math.abs(a.z - cz)) - (Math.abs(b.x - cx) + Math.abs(b.z - cz)));
       const want = 1 + (hash(Math.round(cx), Math.round(cz), 20 + i) % 2);
-      for (const c of edge.slice(0, want)) {
+      for (const c of edge.slice(0, want)) { // out and down two blocks per step from 2 above the water, then down to the bed
         const len = 1 + (hash(c.x, c.z, 30 + i) % 3), plan = [];
-        if (c.water !== null) { // prop root: out and down two blocks per step from 2 above the water, then down to the bed
-          const top = c.water + 2;
-          let ok = true;
-          for (let k = 1; k <= len + 1 && ok; k++) {
-            const x = c.x + dx * k, z = c.z + dz * k, y = top - (k - 1);
-            for (const yy of [y, y - 1]) { const n = at(x, yy, z); if (n === undefined || !ROOT_FREE(n)) ok = false; else plan.push([x, yy, z, "up"]); }
-            if (k === len + 1 && ok) {
-              const gr = yield* groundOf(x, z, y - 2);
-              if (!gr || y - 2 - gr.g > REPAIR.rootReach) ok = false;
-              else for (let yy = y - 2; yy > gr.g; yy--) plan.push([x, yy, z, "up"]);
-            }
+        let ok = true;
+        for (let k = 1; k <= len + 1 && ok; k++) {
+          const x = c.x + dx * k, z = c.z + dz * k, y = top + 2 - (k - 1);
+          for (const yy of [y, y - 1]) { const n = now(x, yy, z); if (n === undefined || !ROOT_FREE(n)) ok = false; else plan.push([x, yy, z]); }
+          if (k !== len + 1) continue;
+          for (let yy = y - 2; ok; yy--) {
+            const n = now(x, yy, z);
+            if (due()) yield "rootDown";
+            if (n === undefined || y - yy > REPAIR.rootReach || (!isGround(n) && !ROOT_FREE(n))) ok = false;
+            else if (isGround(n)) break;
+            else plan.push([x, yy, z]);
           }
-          if (!ok) continue;
-        } else { // a lying root on the ground, following it within a step
-          let y = c.g + 1;
-          for (let k = 1; k <= len; k++) {
-            const x = c.x + dx * k, z = c.z + dz * k, gr = yield* groundOf(x, z, y + REPAIR.flareStep);
-            if (!gr || gr.water !== null || Math.abs(gr.g + 1 - y) > REPAIR.flareStep) break;
-            y = gr.g + 1;
-            plan.push([x, y, z, face]);
-          }
-          if (!plan.length) continue;
         }
-        if (plan.some(([x, y, z]) => taken.has(`${x},${y},${z}`) || byCol.has(K(x, z)))) continue;
-        for (const [x, y, z, f] of plan) { taken.add(`${x},${y},${z}`); put(x, y, z, f); }
+        if (!ok || plan.some(([x, y, z]) => taken.has(`${x},${y},${z}`))) continue;
+        for (const [x, y, z] of plan) { taken.add(`${x},${y},${z}`); put(x, y, z); }
         roots++;
       }
     }
   }
-  return { blocks, columns: hang.length, roots, drop, wet, x: cx, z: cz };
+  let branches = 0;
+  if (flare && o.branches !== false) {
+    const bare = yield* planBareTrunkGen(at, (x, y, z) => moved.get(`${x},${y},${z}`) ?? at(x, y, z), trunk, cx, cz, y0, flare);
+    for (const b of bare.blocks) { blocks.push(b); if (++made % 128 === 0) yield "rootDown"; }
+    branches = bare.branches;
+  }
+  return { blocks, columns: hang.length, roots, drop, wet: top !== null, flare: moved.size, branches, x: cx, z: cz };
 }
+
+// The baked root flare of a trunk, moved down to the real ground. The ground is read in the ring of cells round the flare (under the flare itself stand
+// its own logs); its median is the new foot, each flare column ends on the ground of its own ring cell: longer on the low side of a slope, buried on the
+// high side, left out where the ground falls away more than FLARE_HANG. -> { blocks, ground, water } | { error } | null (no flare, or the ground is where it stands)
+function* planFlareDownGen(at, trunk, cx, cz, y0) {
+  const due = pace(at), K = (x, z) => `${x},${z}`, inTrunk = new Set(trunk.map(([x, z]) => K(x, z)));
+  const [mx, mz] = [...trunk].sort((a, b) => Math.hypot(a[0] - cx, a[1] - cz) - Math.hypot(b[0] - cx, b[1] - cz))[0];
+  let base = y0;
+  while (at(mx, base, mz) === LOG_ID) { base--; if (due()) yield "flareDown"; }
+  if (at(mx, base, mz) !== WOOD_ID) return null;
+  while (at(mx, base - 1, mz) === WOOD_ID) base--;
+  // the flare's columns and their heights
+  const r = { x0: mx - FLARE_REACH, x1: mx + FLARE_REACH, z0: mz - FLARE_REACH, z1: mz + FLARE_REACH }, foot = [];
+  const woods = yield* layerCells(at, base, [WOOD_ID], r); // its own statement: QuickJS cannot compile `for (... of yield* ...)`
+  for (const [x, z] of woods) {
+    if (inTrunk.has(K(x, z))) continue;
+    let h = 1;
+    while (h < 8 && at(x, base + h, z) === WOOD_ID) h++;
+    foot.push({ x, z, h });
+    if (due()) yield "flareDown";
+  }
+  if (!foot.length) return null;
+  // the ring round it: ground and water surface
+  const own = new Set([...inTrunk, ...foot.map((c) => K(c.x, c.z))]), ring = new Map();
+  for (const c of foot) for (const [a, b] of OFFSETS) { const x = c.x + a, z = c.z + b; if (!own.has(K(x, z))) ring.set(K(x, z), { x, z, g: null, water: null }); }
+  for (const c of ring.values()) for (let y = base + 3; y >= base + 3 - REPAIR.rootReach; y--) {
+    const n = at(c.x, y, c.z);
+    if (due()) yield "flareDown";
+    if (n === undefined) return { error: `unloaded cell at ${c.x},${y},${c.z}` };
+    if (isGround(n) && !n.startsWith("lothlorien:")) { c.g = y; break; } // (our own plants and the rope are no ground)
+    if (c.water === null && WET(n)) c.water = y;
+  }
+  const read = [...ring.values()].filter((c) => c.g !== null), gs = read.map((c) => c.g).sort((a, b) => a - b);
+  if (!gs.length) return null;
+  const ground = gs[Math.floor(gs.length / 2)], foot0 = ground + 1;
+  if (base - foot0 < FLARE_MIN_DROP) return null;
+  const wets = read.filter((c) => c.water !== null).map((c) => c.water), water = wets.length * 2 > read.length ? Math.max(...wets) : null;
+  const blocks = [], put = (x, y, z, id) => blocks.push({ x, y, z, id, states: NO_STATES });
+  for (const c of foot) {
+    if (due()) yield "flareDown";
+    const near = read.reduce((m, q) => { const d = Math.abs(q.x - c.x) + Math.abs(q.z - c.z); return !m || d < m.d ? { q, d } : m; }, null).q;
+    const g = near.g, top = foot0 + c.h - 1, keep = ground - g > FLARE_HANG || top <= g ? g : top; // keep = the highest cell of this column that stays or becomes wood
+    for (let y = base + c.h - 1; y > keep; y--) { // the old flare and its logs above the new one
+      if (!isLog(at(c.x, y, c.z))) break;
+      put(c.x, y, c.z, near.water !== null && y <= near.water ? "minecraft:water" : "minecraft:air");
+    }
+    for (let y = keep; y >= g; y--) { // from its top into the ground block; a buried or left-out column only gets bark on the log that stays at the surface
+      const n = at(c.x, y, c.z);
+      if (n === undefined) return { error: `unloaded cell at ${c.x},${y},${c.z}` };
+      if (isLog(n) || (keep > g && (ROOT_FREE(n) || isGround(n)))) put(c.x, y, c.z, WOOD_ID);
+    }
+  }
+  return { blocks, ground, water, base };
+}
+
+// Low branches on the bare part of a stretched trunk (owner 2026-12-16, variant A: not the ivy of the small supports, the bark stays visible): like the
+// piece's own low branches (village_mallorn.mjs bentBranch), short, bent, with a leaf tuft, every 6-8 blocks from the lowest baked branch down, each on
+// another side than the one above. Only where more than BARE.min blocks are bare, never lower than BARE.ground above the ground or the water, never on the
+// rope side, and only where log, tuft and the BARE.under cells below the tip are free (no hillside, no water, no other build).
+// now: the world with the moved flare. -> { blocks, branches }
+export const BARE = { min: 8, ground: 6, under: 4, gap: [6, 8] };
+function* planBareTrunkGen(at, now, trunk, cx, cz, y0, flare) {
+  const due = pace(at), K = (x, z) => `${x},${z}`, inTrunk = new Set(trunk.map(([x, z]) => K(x, z))), out = { blocks: [], branches: 0 };
+  let draws = 0;
+  const rnd = () => hash(Math.round(cx), Math.round(cz), 200 + draws++) / 4294967296;
+  // the middle cell of every side, the rope's side left out
+  const sides = OFFSETS.map(([dx, dz]) => {
+    const [x, z] = trunk.filter(([a, b]) => !inTrunk.has(K(a + dx, b + dz))).sort((a, b) => (dx ? Math.abs(a[1] - cz) - Math.abs(b[1] - cz) : Math.abs(a[0] - cx) - Math.abs(b[0] - cx)))[0];
+    return { dx, dz, x, z, rope: at(x + dx, y0, z + dz) === ROPE_ID };
+  });
+  const rope = sides.find((q) => q.rope), big = trunk.length > 9;
+  const keep = (x, z) => rope && (rope.dx ? Math.abs(z - rope.z) <= 1 && (x - rope.x) * rope.dx > 0 : Math.abs(x - rope.x) <= 1 && (z - rope.z) * rope.dz > 0); // the rope and the way to it
+  // the lowest baked branch above the old foot
+  let low = flare.base + 5, last = -1;
+  for (; low < y0 && last < 0; low++) for (let i = 0; i < 4; i++) { if (isLog(now(sides[i].x + sides[i].dx, low, sides[i].z + sides[i].dz))) last = i; if (due()) yield "bareTrunk"; }
+  const floor = Math.max(flare.ground, flare.water ?? -Infinity) + BARE.ground;
+  if (low - floor + 2 <= BARE.min) return out;
+  const gap = () => BARE.gap[0] + Math.floor(rnd() * (BARE.gap[1] - BARE.gap[0] + 1)), free = (x, y, z) => { const n = now(x, y, z); return isAir(n) || /leaves/.test(n ?? ""); };
+  const taken = new Set();
+  for (let y = low - gap(); y >= floor; y -= gap()) {
+    const first = Math.floor(rnd() * 4), turn = rnd() < 0.5 ? 1 : 3;
+    for (let t = 0; t < 4; t++) {
+      const i = (first + t * turn) % 4, q = sides[i];
+      if (i === last || q.rope) continue;
+      const plan = yield* branchGen(q, y, big);
+      if (!plan) continue;
+      for (const b of plan) { taken.add(`${b.x},${b.y},${b.z}`); out.blocks.push(b); }
+      out.branches++; last = i;
+      break;
+    }
+  }
+  return out;
+
+  function* branchGen(q, y0b, long) { // one branch from the trunk face, or null where something is in the way
+    const len = (long ? 4 : 3) + Math.floor(rnd() * 3), bend = rnd() < 0.6 ? (rnd() < 0.5 ? 1 : -1) : 0, logs = [], leaves = new Map();
+    let x = q.x, y = y0b, z = q.z;
+    const tuft = (tx, ty, tz, r, h) => { for (let a = -3; a <= 3; a++) for (let b = -2; b <= 2; b++) for (let c = -3; c <= 3; c++) if ((a * a + c * c) / (r * r) + (b * b) / (h * h) <= 1.1 - rnd() * 0.7) leaves.set(`${tx + a},${ty + b},${tz + c}`, [tx + a, ty + b, tz + c]); };
+    for (let k = 1; k <= len; k++) {
+      const side = bend && k > 1 && k % 2 === 0; // a bent branch steps sideways every other cell: its logs stay face to face
+      if (side) { if (q.dx) z += bend; else x += bend; } else { x += q.dx; z += q.dz; }
+      logs.push([x, y, z, (side ? !q.dx : q.dx) ? "east" : "south"]);
+      if (k > 1 && rnd() < 0.7) leaves.set(`${x},${y + 1},${z}`, [x, y + 1, z]);
+      if (k > 1 && k < len && rnd() < 0.4) { y++; logs.push([x, y, z, "up"]); } // up a step, still face to face
+      if (due()) yield "bareTrunk";
+    }
+    tuft(x, y + 1, z, 2.4 + rnd() * 0.6, 1.8);
+    yield "bareTrunk";
+    for (const [a, b, c] of logs) if (!free(a, b, c) || keep(a, c) || taken.has(`${a},${b},${c}`)) return null;
+    for (let d = 1; d <= BARE.under; d++) if (!free(x, y - d, z)) return null;
+    for (const [a, b, c] of logs) leaves.delete(`${a},${b},${c}`);
+    yield "bareTrunk";
+    const plan = logs.map(([a, b, c, face]) => ({ x: a, y: b, z: c, id: LOG_ID, states: LOG_FACE[face] ??= { "minecraft:block_face": face } }));
+    for (const [a, b, c] of leaves.values()) {
+      if (due()) yield "bareTrunk";
+      if (b < y0b - 1 || inTrunk.has(K(a, c)) || keep(a, c) || taken.has(`${a},${b},${c}`) || !isAir(now(a, b, c))) continue;
+      plan.push({ x: a, y: b, z: c, id: LEAF_ID, states: NO_STATES });
+    }
+    return plan;
+  }
+}
+const LOG_ID = "lothlorien:mallorn_log", NO_STATES = {};
 
 // Tunables. rCentral / rTree: disc radius round the trunk axis; pCentral / pTree: density at the trunk edge (falls to pEdge at the disc edge);
 // blob: size of a theme patch; clear: Chebyshev radius round the rope foot that stays bare (the landing); maxBlocks: budget per village.
@@ -585,7 +680,7 @@ export function* repairGen(at, markers, o = {}) {
     const rd = yield* planRootDownGen(at, t.cells, y - 1);
     if (rd.error || rd.skip) { o.log?.push(`root down ${Math.round(t.x)},${Math.round(t.z)}: ${rd.error ?? `skipped, ${rd.skip}`}`); continue; }
     if (!rd.blocks.length) continue;
-    const plan = { kind: "rootdown", x: Math.round(rd.x), z: Math.round(rd.z), columns: rd.columns, roots: rd.roots, drop: rd.drop, wet: rd.wet, buried: 0, hung: 0, cells: [], rails: [], lanterns: [], blocks: rd.blocks };
+    const plan = { kind: "rootdown", x: Math.round(rd.x), z: Math.round(rd.z), columns: rd.columns, roots: rd.roots, drop: rd.drop, wet: rd.wet, flare: rd.flare, branches: rd.branches ?? 0, buried: 0, hung: 0, cells: [], rails: [], lanterns: [], blocks: rd.blocks };
     yield* at.applyGen(plan);
     out.push(plan);
   }
@@ -651,4 +746,4 @@ export function* repairGen(at, markers, o = {}) {
   return out;
 }
 
-export const describeRepair = (p) => p.kind === "rootdown" ? `${p.wet ? "trunk in water" : "trunk"} at ${p.x},${p.z}: ${p.columns} columns carried ${p.drop} down to the ground, ${p.roots} roots` : p.kind === "railcap" ? `unused exit at ${p.x},${p.z}: ${p.nRails ?? p.rails.length} missing rails closed` : p.kind === "floor" ? `forest floor: ${p.nBlocks ?? p.blocks.length} blocks round ${p.trunks} trunks (${Object.entries(p.counts).map(([k, v]) => `${k.replace(/^.*:/, "")} ${v}`).join(", ")})` : p.kind === "pillarclear" ? `pillar at ${p.x},${p.z}: ${p.leaves} leaves, ${p.twigs} twigs cleared at the foot` : p.kind === "flare" ? `pillar at ${p.x},${p.z}: ${p.roots} roots (${p.nBlocks ?? p.blocks.length} logs)` : `rope at ${p.x},${p.z}: -${p.buried} buried, +${p.hung} hung`;
+export const describeRepair = (p) => p.kind === "rootdown" ? `${p.wet ? "trunk in water" : "trunk"} at ${p.x},${p.z}: ${p.columns} columns carried ${p.drop} down to the ground, ${p.roots} prop roots${p.flare ? ", root flare moved to the ground" : ""}${p.branches ? `, ${p.branches} low branches` : ""}` : p.kind === "railcap" ? `unused exit at ${p.x},${p.z}: ${p.nRails ?? p.rails.length} missing rails closed` : p.kind === "floor" ? `forest floor: ${p.nBlocks ?? p.blocks.length} blocks round ${p.trunks} trunks (${Object.entries(p.counts).map(([k, v]) => `${k.replace(/^.*:/, "")} ${v}`).join(", ")})` : p.kind === "pillarclear" ? `pillar at ${p.x},${p.z}: ${p.leaves} leaves, ${p.twigs} twigs cleared at the foot` : p.kind === "flare" ? `pillar at ${p.x},${p.z}: ${p.roots} roots (${p.nBlocks ?? p.blocks.length} logs)` : `rope at ${p.x},${p.z}: -${p.buried} buried, +${p.hung} hung`;

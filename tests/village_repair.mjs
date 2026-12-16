@@ -154,13 +154,17 @@ test("pillar foot: unloaded cells error; a pillar without ground is left alone",
   assert.deepEqual(PL.drive(RP.repairGen(PL.overlay(PL.boundedReader(w.at, rect)), [w.marker], { rect })), []);
 });
 
-// root down (owner, Test G 2026-10-20): a 3x3 trunk from `bottom` up to y 30 with a 5x5 collar at bottom..bottom+3; terrain: ground(x, z) grass,
-// dirt below; water from the ground up to `water` (if given), air above
-const TRUNK3 = []; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) TRUNK3.push([a, b]);
-function trunkWorld({ bottom = 10, ground = () => 0, water = null, extra = {} } = {}) {
+// root down (owner, Test G 2026-10-20; flare 2026-12-16): a 3x3 trunk from `bottom` up to y 30 as the pieces have it: a brace cross in the top layer (woven
+// under the deck), and the baked root flare (mallorn_wood in a 5x5, 4 high, with spurs of 2 at distance 3) on `nominal`, its footprint as logs 8 down;
+// terrain: ground(x, z) grass, dirt below; water from the ground up to `water` (if given), air above
+const TRUNK3 = [], BARK = "lothlorien:mallorn_wood"; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) TRUNK3.push([a, b]);
+const BRACES = [2, 3, 4].flatMap((d) => [[d, 0], [-d, 0], [0, d], [0, -d]]), FOOT = [];
+for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const d = Math.max(Math.abs(a), Math.abs(b)); if (d === 2) FOOT.push([a, b, 4]); else if (d === 3 && !(a && b)) FOOT.push([a, b, 2]); }
+function trunkWorld({ bottom = 10, nominal = bottom + 10, flare = true, ground = () => 0, water = null, extra = {} } = {}) {
   const cells = new Map();
-  for (let y = bottom; y <= 30; y++) for (const [a, b] of TRUNK3) cells.set(`${a},${y},${b}`, PILLAR_LOG);
-  for (let y = bottom; y <= bottom + 3; y++) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) cells.set(`${a},${y},${b}`, PILLAR_LOG);
+  for (let y = bottom; y <= 30; y++) for (const [a, b] of TRUNK3) cells.set(`${a},${y},${b}`, flare && y >= nominal && y < nominal + 4 ? BARK : PILLAR_LOG);
+  for (const [a, b] of BRACES) cells.set(`${a},30,${b}`, PILLAR_LOG);
+  if (flare) for (const [a, b, h] of FOOT) { for (let y = nominal - 8; y < nominal; y++) cells.set(`${a},${y},${b}`, PILLAR_LOG); for (let y = nominal; y < nominal + h; y++) cells.set(`${a},${y},${b}`, BARK); }
   for (const [k, v] of Object.entries(extra)) cells.set(k, v);
   const at = (x, y, z) => {
     if (Math.abs(x) > 40 || Math.abs(z) > 40) return undefined;
@@ -168,58 +172,102 @@ function trunkWorld({ bottom = 10, ground = () => 0, water = null, extra = {} } 
     const g = ground(x, z);
     return y < g ? "minecraft:dirt" : y === g ? "minecraft:grass_block" : water !== null && y <= water ? "minecraft:water" : "minecraft:air";
   };
-  return { at, cells: TRUNK3.map(([a, b]) => [a, b]) };
+  return { at, cells: [...TRUNK3, ...BRACES], nominal }; // the caller finds the braces with the trunk: one connected layer
 }
+// the world after the plan, and the trunk cells every other wood cell must be face-linked to
+const after = (w, r) => { const m = new Map(r.blocks.map((b) => [`${b.x},${b.y},${b.z}`, b.id])); return (x, y, z) => m.get(`${x},${y},${z}`) ?? w.at(x, y, z); };
+const isAirCell = (n) => n === "minecraft:air";
+const isWoodId = (n) => n === PILLAR_LOG || n === BARK;
 const faceLinked = (blocks, base) => { // every new log reaches the trunk through face-adjacent logs
   const all = new Set([...blocks.map((b) => `${b.x},${b.y},${b.z}`), ...base]), seen = new Set(base), todo = [...base];
   while (todo.length) { const [x, y, z] = todo.pop().split(",").map(Number); for (const [a, b, c] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]) { const k = `${x+a},${y+b},${z+c}`; if (all.has(k) && !seen.has(k)) { seen.add(k); todo.push(k); } } }
   return blocks.every((b) => seen.has(`${b.x},${b.y},${b.z}`));
 };
-const trunkBase = (bottom) => { const out = []; for (let y = bottom; y <= 30; y++) for (const [a, b] of TRUNK3) out.push(`${a},${y},${b}`); for (let y = bottom; y <= bottom + 3; y++) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) out.push(`${a},${y},${b}`); return out; };
+const trunkBase = (bottom) => { const out = []; for (let y = bottom; y <= 30; y++) for (const [a, b] of TRUNK3) out.push(`${a},${y},${b}`); return out; };
+const offTrunk = (f, y) => { const out = []; for (let a = -8; a <= 8; a++) for (let b = -8; b <= 8; b++) if (Math.max(Math.abs(a), Math.abs(b)) > 1 && isWoodId(f(a, y, b))) out.push(`${a},${b}`); return out; };
 
-test("root down: a trunk planted in the ground is left alone", () => {
-  const w = trunkWorld({ bottom: -5 }), r = RP.planRootDown(w.at, w.cells, 30);
-  assert.equal(r.blocks.length, 0);
+const BAREBARK = { branches: false }; // the shape of trunk and flare alone
+
+test("root down: a trunk whose flare stands on its nominal ground (or one lower) is left alone", () => {
+  for (const g of [19, 18]) { const w = trunkWorld({ bottom: 2, nominal: 20, ground: () => g }); assert.deepEqual(RP.planRootDown(w.at, w.cells, 30, BAREBARK).blocks, [], `ground ${g}`); }
 });
 
-test("root down: a trunk ending 10 above the ground is carried down at collar width into the top ground block and gets lying roots", () => {
-  const w = trunkWorld({ bottom: 10 }), r = RP.planRootDown(w.at, w.cells, 30);
-  assert.equal(r.columns, 25); assert.equal(r.drop, 9); assert.equal(r.wet, false);
-  for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let y = 0; y <= 9; y++) assert.ok(r.blocks.some((q) => q.x === a && q.y === y && q.z === b && q.states["minecraft:block_face"] === "up"), `column ${a},${b} at ${y}`);
-  const roots = r.blocks.filter((q) => Math.max(Math.abs(q.x), Math.abs(q.z)) > 2);
-  assert.ok(r.roots >= 4 && roots.length >= 4, `roots ${r.roots}`);
-  assert.ok(roots.every((q) => q.y === 1 && q.states["minecraft:block_face"] !== "up"), "roots lie on the ground");
-  assert.ok(faceLinked(r.blocks, trunkBase(10)), "every log is face-linked to the trunk");
+test("root down: a trunk over lower ground goes down at its own width; the flare leaves its old place and stands on the ground in the same shape; braces stay braces", () => {
+  const w = trunkWorld({ bottom: 10 }), r = RP.planRootDown(w.at, w.cells, 30, BAREBARK), f = after(w, r);
+  assert.equal(r.columns, 9, "the trunk only, not the braces or the flare"); assert.equal(r.drop, 9); assert.equal(r.wet, false); assert.equal(r.roots, 0); assert.ok(r.flare > 0);
+  for (const [a, b] of TRUNK3) for (let y = 0; y <= 30; y++) assert.ok(isWoodId(f(a, y, b)), `trunk ${a},${b} at ${y}`);
+  for (let y = 5; y <= 29; y++) assert.deepEqual(offTrunk(f, y), [], `nothing but the trunk at ${y}`);
+  assert.equal(offTrunk(f, 30).length, BRACES.length);
+  for (const [a, b, h] of FOOT) for (let y = 1; y <= 4; y++) assert.equal(f(a, y, b) === BARK, y <= h, `flare ${a},${b} at ${y}`);
+  for (const [a, b] of FOOT) assert.equal(f(a, 0, b), BARK, "planted into the ground block");
   assert.ok(!r.blocks.some((q) => /leaves/.test(q.id)), "no leaves");
 });
 
-test("root down: on a cliff each column goes to its own ground, columns on the ground stay, roots follow the terrain within a step", () => {
-  const w = trunkWorld({ bottom: 10, ground: (x) => (x >= 1 ? 9 : x >= -1 ? 4 : 0) }), r = RP.planRootDown(w.at, w.cells, 30);
-  assert.ok(!r.blocks.some((q) => q.x >= 1 && q.x <= 2 && Math.abs(q.z) <= 2 && q.y < 10), "the x >= 1 columns stand on the ground already");
-  assert.ok(r.blocks.some((q) => q.x === -2 && q.y === 0) && r.blocks.some((q) => q.x === 0 && q.y === 4) && !r.blocks.some((q) => q.x === 0 && Math.abs(q.z) <= 2 && q.y < 3));
-  assert.ok(faceLinked(r.blocks, trunkBase(10)));
+test("root down: a trunk that still reaches the ground has its flare moved too", () => {
+  const w = trunkWorld({ bottom: 2, nominal: 20, ground: () => 8 }), r = RP.planRootDown(w.at, w.cells, 30, BAREBARK), f = after(w, r);
+  assert.equal(r.columns, 0); assert.ok(r.flare > 0);
+  for (let y = 13; y <= 29; y++) assert.deepEqual(offTrunk(f, y), [], `bare trunk at ${y}`);
+  assert.equal(offTrunk(f, 9).length, FOOT.length);
 });
 
-test("root down: through water to the bed; prop roots leave the trunk 2 above the water, two blocks per step, then drop to the bed", () => {
-  const w = trunkWorld({ bottom: 20, ground: () => 0, water: 12 }), r = RP.planRootDown(w.at, w.cells, 30);
-  assert.equal(r.wet, true); assert.equal(r.drop, 19);
-  for (const [a, b] of TRUNK3) for (let y = 0; y <= 19; y++) assert.ok(r.blocks.some((q) => q.x === a && q.y === y && q.z === b), `trunk column ${a},${b} at ${y}`);
-  const props = r.blocks.filter((q) => Math.max(Math.abs(q.x), Math.abs(q.z)) > 2);
-  assert.ok(r.roots >= 4 && props.length, `roots ${r.roots}`);
-  assert.ok(props.every((q) => q.y <= 14), "a prop root starts 2 above the water");
-  const feet = props.filter((p) => p.y === 1);
-  assert.ok(feet.length >= 4, "prop roots reach the bed");
-  for (const q of feet) { const col = props.filter((p) => p.x === q.x && p.z === q.z).map((p) => p.y).sort((a, b) => a - b); assert.equal(col[col.length - 1] - col[0] + 1, col.length, "a prop root drops in one piece to the bed"); }
-  assert.ok(faceLinked(r.blocks, trunkBase(20)), "no thin diagonal: every log is face-linked");
-  assert.ok(!r.blocks.some((q) => /leaves/.test(q.id)), "no leaves under water");
+test("root down: on a slope every flare column ends on its own ground; past a cliff edge it is left out, never a wall", () => {
+  const w = trunkWorld({ bottom: 2, nominal: 20, ground: (x) => 10 + x }), f = after(w, RP.planRootDown(w.at, w.cells, 30, BAREBARK));
+  for (const [a, b] of FOOT) { let y = 25; while (!isWoodId(f(a, y, b)) && y > 0) y--; while (isWoodId(f(a, y, b))) y--; assert.ok(y <= 10 + a, `${a},${b}: ends at ${y}, ground ${10 + a}`); }
+  const cliff = trunkWorld({ bottom: 2, nominal: 20, ground: (x) => (x >= 3 ? 0 : 10) }), c = after(cliff, RP.planRootDown(cliff.at, cliff.cells, 30, BAREBARK));
+  for (let y = 2; y <= 29; y++) assert.ok(!isWoodId(c(3, y, 0)), `no wood over the drop at ${y}`);
+  assert.ok(isWoodId(c(-3, 11, 0)));
+});
+
+test("root down: in deep water the flare stands on the bed and its old place is water or air; prop roots leave the trunk 2 above the water and drop to the bed", () => {
+  const w = trunkWorld({ bottom: 10, nominal: 20, ground: () => 0, water: 14 }), r = RP.planRootDown(w.at, w.cells, 30, BAREBARK), f = after(w, r);
+  assert.equal(r.wet, true); assert.equal(r.drop, 9); assert.ok(r.roots >= 4, `roots ${r.roots}`);
+  for (const [a, b] of TRUNK3) for (let y = 0; y <= 9; y++) assert.ok(isWoodId(f(a, y, b)), `trunk column ${a},${b} at ${y}`);
+  assert.equal(f(2, 20, 2), "minecraft:air"); assert.equal(f(2, 13, 2), "minecraft:water", "no air pocket where the old flare stood in the water"); assert.equal(f(2, 1, 2), BARK);
+  const props = r.blocks.filter((q) => q.id === PILLAR_LOG && Math.max(Math.abs(q.x), Math.abs(q.z)) > 1);
+  assert.ok(props.every((q) => q.y <= 16), "a prop root starts 2 above the water");
+  assert.ok(props.filter((p) => p.y === 1).length >= 4, "prop roots reach the bed");
+  assert.ok(faceLinked(r.blocks.filter((b) => isWoodId(b.id)), trunkBase(10)), "no thin diagonal: every log is face-linked");
+  const shallow = trunkWorld({ bottom: 2, nominal: 20, ground: () => 8, water: 10 }), s = RP.planRootDown(shallow.at, shallow.cells, 30, BAREBARK);
+  assert.equal(s.roots, 0, "in shallow water the flare itself shows"); assert.ok(s.flare > 0);
 });
 
 test("root down: too deep is skipped, unloaded is an error, a village block under a column keeps that column", () => {
   assert.ok(RP.planRootDown(trunkWorld({ bottom: 10, ground: () => 7 - RP.REPAIR.rootReach }).at, TRUNK3, 30).skip);
   assert.ok(RP.planRootDown(trunkWorld({ bottom: 10, extra: { "0,5,0": "UNLOADED" } }).at, TRUNK3, 30).error);
-  const r = RP.planRootDown(trunkWorld({ bottom: 10, extra: { "2,6,2": PLANKS } }).at, TRUNK3, 30);
-  assert.ok(!r.blocks.some((q) => q.x === 2 && q.z === 2 && q.y < 10));
-  assert.equal(r.columns, 24);
+  const r = RP.planRootDown(trunkWorld({ bottom: 10, extra: { "1,6,1": PLANKS } }).at, TRUNK3, 30);
+  assert.ok(!r.blocks.some((q) => q.x === 1 && q.z === 1 && q.y < 10));
+  assert.equal(r.columns, 8);
+});
+
+test("bare trunk: a stretched trunk gets low branches with leaf tufts on changing sides, clear of the ground and the rope side; a short drop gets none", () => {
+  const rope = Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`0,${20 + i},-2`, RP.ROPE_ID])); // from the nominal ground up, as in the piece
+  let total = 0;
+  for (const dx of [0, 7, 13, 21, 34]) { // other positions = other draws
+    const base = trunkWorld({ bottom: 2, nominal: 20, ground: () => -4, extra: rope }), at = (x, y, z) => base.at(x - dx, y, z), cells = base.cells.map(([x, z]) => [x + dx, z]);
+    const r = RP.planRootDown(at, cells, 30), plain = new Set(RP.planRootDown(at, cells, 30, BAREBARK).blocks.map((b) => `${b.x},${b.y},${b.z}`));
+    const extra = r.blocks.slice(plain.size), logs = extra.filter((b) => b.id === PILLAR_LOG), leaves = extra.filter((b) => b.id === LEAF);
+    assert.ok(r.branches >= 2 && r.branches <= 4, `${r.branches} branches`); total += r.branches;
+    assert.equal(logs.length + leaves.length, extra.length);
+    assert.ok(extra.every((b) => b.y >= -4 + RP.BARE.ground - 1), "clear of the ground");
+    assert.ok(extra.every((b) => !(Math.abs(b.x - dx) <= 1 && b.z < 0)), "the rope and the way to it stay free");
+    assert.ok(faceLinked(logs, trunkBase(2).map((k) => { const [x, y, z] = k.split(",").map(Number); return `${x + dx},${y},${z}`; }).concat(r.blocks.filter((b) => plain.has(`${b.x},${b.y},${b.z}`)).map((b) => `${b.x},${b.y},${b.z}`))), "every log is face-linked to the trunk");
+    for (const b of leaves) assert.ok(logs.some((l) => Math.max(Math.abs(l.x - b.x), Math.abs(l.y - b.y), Math.abs(l.z - b.z)) <= 3), "no leaf away from its branch");
+    assert.ok(leaves.length >= 12 * r.branches, `${leaves.length} leaves`);
+    assert.deepEqual(RP.planRootDown(at, cells, 30), r, "deterministic");
+  }
+  const near = trunkWorld({ bottom: 2, nominal: 20, ground: () => 16, extra: { "2,25,0": PILLAR_LOG, "3,25,0": PILLAR_LOG } }); // with a baked low branch, as every piece has
+  assert.equal(RP.planRootDown(near.at, near.cells, 30).branches, 0);
+});
+
+test("bare trunk: no branch, leaf or tip in or just over water, nor into a hillside", () => {
+  const w = trunkWorld({ bottom: 2, nominal: 20, ground: () => -4, water: 6 }), r = RP.planRootDown(w.at, w.cells, 30), n = RP.planRootDown(w.at, w.cells, 30, BAREBARK).blocks.length;
+  assert.ok(r.branches >= 1); assert.ok(r.blocks.slice(n).every((b) => b.y >= 6 + RP.BARE.ground - 1), "branches stay over the surface");
+  for (let water = 0; water <= 28; water++) { // whatever the depth: nothing under water or just over it
+    const deep = trunkWorld({ bottom: 2, nominal: 20, ground: () => -4, water }), k = RP.planRootDown(deep.at, deep.cells, 30, BAREBARK).blocks.length;
+    assert.ok(RP.planRootDown(deep.at, deep.cells, 30).blocks.slice(k).every((b) => b.y >= water + RP.BARE.ground - 1), `water at ${water}`);
+  }
+  const hill = trunkWorld({ bottom: 2, nominal: 20, ground: (x) => (x >= 5 ? 14 : 0) }), h = RP.planRootDown(hill.at, hill.cells, 30), m = RP.planRootDown(hill.at, hill.cells, 30, BAREBARK).blocks.length;
+  assert.ok(h.blocks.slice(m).every((b) => isAirCell(hill.at(b.x, b.y, b.z)) || isWoodId(hill.at(b.x, b.y, b.z))), "only into air (or where the old flare stood)");
 });
 
 test("root down in the repair pass: a balcony pillar over a drop is carried to the ground, then gets its root flare", () => {

@@ -31,6 +31,10 @@ torch parity). Other construction blocks keep their native movement policy.
   side of the rope (`queueRopeRemoval` in `elven_rope.js`: one queue, one job, one walk; pieces already removed are skipped;
   a column whose removal walk is running, for example after a player break, is skipped). Player break and explosion keep their
   own subscriptions in `elven_rope.js`.
+  Exception (2026-12-15, game 1.26.70): a LOWER piece that became terrain (`TERRAIN` in `village_repair.js`) leaves the rope above
+  hanging. The village rope fit replaces the buried foot of a rope on a slope with ground; without the exception every village
+  whose central trunk stands in a slope lost its whole rope (0.9.3 and 0.9.4; owner's world: trunk buried 3 blocks -> no rope,
+  trunk on level ground -> rope intact). Villages generated with those versions stay without a rope.
 - The upper half of a door never matches (its support is two cells down); the engine's multiblock handling covers it.
 - Doors, plates and buttons: unchanged otherwise; pressure plates keep their `[4,4]` occupancy tick.
 

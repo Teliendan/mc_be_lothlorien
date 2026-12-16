@@ -162,7 +162,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/support_motion.js",
-          "sha256": "f8b9dac9a96d34acae942881c41d4ecd8ca612cd449e13e330815d5c0e669d0f"
+          "sha256": "f566bfb46b07673177c149bb0a07fa1ff8083f7ff93a0935be8ffad82a60834b"
         }
       ]
     },
@@ -2820,7 +2820,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/support_motion.js",
-          "sha256": "f8b9dac9a96d34acae942881c41d4ecd8ca612cd449e13e330815d5c0e669d0f"
+          "sha256": "f566bfb46b07673177c149bb0a07fa1ff8083f7ff93a0935be8ffad82a60834b"
         },
         {
           "path": "lothlorien_bp/scripts/support_neighbor.js",
@@ -2860,7 +2860,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/village_repair.js",
-          "sha256": "27502efa46c65f197fc41419b8d9d6cc49befb288dc86749705d2c5f4e655ca1"
+          "sha256": "b5172d663d5fb6efdfe063440a2c3b0d5b71df64000e91e2ed9d8284ebfc545d"
         },
         {
           "path": "lothlorien_bp/scripts/warden_replace.js",
