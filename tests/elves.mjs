@@ -340,4 +340,75 @@ test("elf and warden riding: the body drops by a custom type's missing engine of
   }
 });
 
+// Owner in game (1.26.70, 2026-12-16): seated elves and wardens turned in boats and minecarts and their legs went through the hull
+// side. Vanilla boats let a rider's body turn 90 degrees from `rotate_rider_by` (which is 0, sideways, for families outside the
+// vanilla list, e.g. the warden's irongolem, in back seats and chest boats); a minecart has no limit. The client turns the whole
+// model (root bone waist) along the vehicle's length (make_elven_warden.py riding_turn); the head still looks at its target.
+const molang = (src) => src.replace(/\bquery\.is_riding_any_entity_of_type\(([^)]*)\)/g, "query.on([$1])")
+  .replace(/\bMath\./g, "math.");
+const MATH = { mod: (a, b) => a % b, abs: Math.abs, clamp: (x, a, b) => Math.min(b, Math.max(a, x)), cos: (a) => Math.cos(a * Math.PI / 180) };
+const angle = (a) => ((a % 360) + 540) % 360 - 180;
+const rider = (e) => {
+  const d = readJson(`../lothlorien_rp/entity/${e}.entity.json`)["minecraft:client_entity"].description;
+  const variable = { gliding_speed_value: 1 };
+  const run = (s, query) => Function("query", "variable", "math", molang(s))(query, variable, MATH);
+  for (const s of d.scripts.initialize ?? []) run(s, {});
+  // one client frame: vehicle id (or null), vehicle yaw, rider body yaw; returns the model's turn
+  // `bodyless`: the vehicle reports its yaw only as head yaw (a non-mob's body yaw may read 0)
+  const frame = (vehicle, rideYaw, bodyYaw, bodyless = false) => {
+    const query = { is_riding: vehicle ? 1 : 0, on: (ids) => +ids.includes(vehicle), ride_body_y_rotation: bodyless ? 0 : rideYaw,
+      ride_head_y_rotation: rideYaw, body_y_rotation: bodyYaw, modified_distance_moved: 0, modified_move_speed: 0 };
+    for (const s of d.scripts.pre_animation) run(s, query);
+    return variable.riding_turn;
+  };
+  return { d, frame, variable };
+};
+test("elf and warden riding: the seated body turns along the boat or minecart, the head keeps looking within the boat's lock", () => {
+  const boats = ["minecraft:boat", "minecraft:chest_boat", "lothlorien:mallorn_boat", "lothlorien:mallorn_chest_boat",
+    "lothlorien:mallorn_heartwood_boat", "lothlorien:mallorn_heartwood_chest_boat"];
+  for (const e of ["elf", "elven_warden"]) {
+    const { d, frame } = rider(e);
+    const animate = d.scripts.animate.map((a) => (typeof a === "string" ? [a, "1"] : Object.entries(a)[0]));
+    assert.deepEqual(animate.filter(([n]) => n === "look_at_target" || n === "riding_turn"),
+      [["look_at_target", "!query.is_riding"], ["riding_turn", "query.is_riding"]], `${e}: the riding head replaces look_at_target`);
+    // boats: the body faces the front (vehicle yaw - 90, where rotate_rider_by -90 points) from any engine yaw, sideways seats too
+    for (const b of boats) for (const V of [0, 37, 180, 271, -100]) for (const off of [-90, -45, 0, 30, 90, 150, 180]) for (const bodyless of [false, true]) {
+      const B = V - 90 + off;
+      assert.equal(angle(B + frame(b, V, B, bodyless) - (V - 90)), 0, `${e} in ${b}: yaw ${V}, body ${B}, bodyless ${bodyless}`);
+      assert.ok(Math.abs(frame(b, V, B, bodyless)) <= 180);
+    }
+    // minecart: along the track, to the nearer end; past the side by a margin before turning to the other end
+    for (const V of [0, 90, 213]) {
+      const seq = [0, 60, 100, 109, 100, 70, 115, 150, 100, 75, 69, 0];
+      const facing = seq.map((off) => { const B = V - 90 + off; return angle(B + frame("minecraft:minecart", V, B, V === 90) - (V - 90)); });
+      assert.deepEqual(facing.map(Math.abs), [0, 0, 0, 0, 0, 0, 180, 180, 180, 180, 0, 0], `${e} minecart yaw ${V}: ${facing}`);
+    }
+    frame(null, 0, 0);
+    assert.equal(frame(null, 40, 170), 0, `${e}: standing, no turn`);
+    assert.equal(frame("minecraft:horse", 40, 170), 0, `${e}: any other vehicle, no turn`);
+    // the head: same channel as look_at_target, entity-relative, at most the boats' lock (90) away from the turned body
+    const anim = readJson(`../lothlorien_rp/animations/${e}.animation.json`).animations[`animation.lothlorien.${e}.riding_turn`].bones;
+    assert.deepEqual(anim.waist.rotation, [0.0, "variable.riding_turn", 0.0]);
+    assert.deepEqual(anim.head.relative_to, { rotation: "entity" });
+    assert.equal(anim.head.rotation[0], "query.target_x_rotation");
+    const head = (turn, t) => Function("query", "variable", "math", `return ${anim.head.rotation[1]};`)({ target_y_rotation: t }, { riding_turn: turn }, MATH);
+    for (const turn of [-150, -60, 0, 45, 90]) for (const t of [-80, -30, 0, 50, 80]) {
+      const h = head(turn, t);
+      assert.ok(Math.abs(h - turn) <= 90 + 1e-9, `${e}: head ${h} more than 90 from the body ${turn}`);
+      if (Math.abs(t - turn) <= 90) assert.equal(h, t, `${e}: within reach the head looks exactly at the target`);
+    }
+  }
+  for (const g of [...readJson("../lothlorien_rp/models/entity/elf.geo.json")["minecraft:geometry"],
+    ...readJson("../lothlorien_rp/models/entity/elven_warden.geo.json")["minecraft:geometry"]]) {
+    const roots = g.bones.filter((b) => !b.parent);
+    assert.deepEqual(roots.map((b) => [b.name, b.pivot[0], b.pivot[2]]), [["waist", 0, 0]], `${g.description.identifier}: waist is the one root, on the seat axis`);
+  }
+  // the warden's raised bow aims by target_y_rotation from the body: the seated turn is taken back on both arms
+  const aiming = readJson("../lothlorien_rp/animation_controllers/elven_warden.animation_controllers.json")
+    .animation_controllers["controller.animation.lothlorien.elven_warden.bow"].states.aiming.animations;
+  assert.ok(aiming.some((a) => a.riding_aim === "query.is_riding"));
+  const aim = readJson("../lothlorien_rp/animations/elven_warden.animation.json").animations["animation.lothlorien.elven_warden.riding_aim"].bones;
+  for (const arm of ["rightArm", "leftArm"]) assert.equal(aim[arm].rotation[1], "-variable.riding_turn");
+});
+
 finish();

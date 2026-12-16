@@ -14,7 +14,7 @@
       "light_type": "point_light"
     },
     "lothlorien:firefly_jar": {
-      "light_color": "#C8F03C",
+      "light_color": "#F0E08A",
       "light_type": "static_light"
     },
     "lothlorien:star_canopy": {

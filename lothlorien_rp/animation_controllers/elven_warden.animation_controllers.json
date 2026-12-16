@@ -13,7 +13,10 @@
         },
         "aiming": {
           "animations": [
-            "bow_and_arrow"
+            "bow_and_arrow",
+            {
+              "riding_aim": "query.is_riding"
+            }
           ],
           "transitions": [
             {

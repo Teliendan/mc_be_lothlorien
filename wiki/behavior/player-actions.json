@@ -273,7 +273,7 @@
   {
     "featureId": "lothlorien:firefly_jar",
     "id": "lothlorien:firefly_jar/use",
-    "text": "A small light-level 11 jar. Stand it on top of a block; it drops if that block is removed. It can stand in water and keeps shining. With Vibrant Visuals on, it lights its surroundings yellow-green. A note block on top of it plays a hi-hat.",
+    "text": "A small light-level 11 jar. Stand it on top of a block; it drops if that block is removed. It can stand in water and keeps shining. With Vibrant Visuals on, it lights its surroundings warm yellow. A note block on top of it plays a hi-hat.",
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",

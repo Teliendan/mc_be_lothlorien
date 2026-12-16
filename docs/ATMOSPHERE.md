@@ -17,7 +17,7 @@ Schema basis: installed vanilla 1.21.90 `lighting/global.json`; Microsoft Learn,
 | Block | Type | Colour | From |
 | --- | --- | --- | --- |
 | Elven Lantern (both woods), Elven Chandelier | `point_light` (highlights, moving shadows; costs more) | `#CE8133` | the vanilla lantern's documented colour |
-| Firefly Jar | `static_light` (colour only) | `#C8F03C` | the brightest common firefly glow texel of `elven_jar_inner.png` |
+| Firefly Jar | `static_light` (colour only) | `#F0E08A` | warm firefly yellow (owner 2026-12-16, after seeing `#C8F03C`, the jar texture's glow, look too green in a village next to the yellow fireflies) |
 | Star Canopy | `static_light` | `#CED8EE` | its common bright star texel |
 | Phial light (`phial_light`) | `static_light` | `#F2FFFF` | the most common light texel of the Phial icon |
 

@@ -163,6 +163,34 @@ test("squirrel digging: synced bool property, cleared by every ending event, pla
   assert.ok(geo.bones.some((b) => b.locators?.dig), "the crumbs' locator");
 });
 
+// Owner 2026-12-16 (1.26.70): "She digs now. I don't see any crumbs." The first crumbs were 0.04-0.08 blocks wide (about one
+// texel; vanilla block crumbs are 0.075-0.15), started 0.03 above the floor with a 0.04 collision radius (inside the floor) right
+// under her lowered head, and hopped about 7 cm. Evaluates the Molang at the ends of its random ranges.
+const molang = (expr, pick) => {
+  if (typeof expr === "number") return expr;
+  const js = expr.replace(/variable\.particle_random_\d/g, String(pick)).replace(/math\.random\(/gi, "__r(").replace(/math\./gi, "Math.");
+  return Function("__r", `return (${js});`)((a, b) => a + (b - a) * pick);
+};
+test("dig crumbs are vanilla block-crumb size, start above the floor and fly up visibly", () => {
+  const c = readJson("../lothlorien_rp/particles/dig_crumbs.json").particle_effect.components;
+  const bb = c["minecraft:particle_appearance_billboard"];
+  for (const s of bb.size) assert.ok(molang(s, 0) >= 0.0375, `smallest crumb ${molang(s, 0)} is below vanilla block_destruct (0.0375)`);
+  const uv = bb.uv;
+  for (const i of [0, 1]) assert.ok(molang(uv.uv[i], 1) + molang(uv.uv_size[i], 1) <= (i ? uv.texture_height : uv.texture_width), "UV patch inside the texture");
+  const geo = readJson("../lothlorien_rp/models/entity/squirrel.geo.json")["minecraft:geometry"][0];
+  const loc = geo.bones.find((b) => b.locators?.dig).locators.dig;
+  const shape = c["minecraft:emitter_shape_point"];
+  const radius = c["minecraft:particle_motion_collision"].collision_radius;
+  assert.ok(loc[1] / 16 + molang(shape.offset[1], 0) > radius, "a crumb must not start inside the floor");
+  // a crumb thrown at the middle of every range: how high does it rise?
+  const dir = shape.direction.map((d) => molang(d, 0.5));
+  let v = molang(c["minecraft:particle_initial_speed"], 0.5) * dir[1] / Math.hypot(...dir);
+  const dyn = c["minecraft:particle_motion_dynamic"];
+  let y = 0;
+  for (let t = 0; t < 2 && v > 0; t += 1 / 240) { y += v / 240; v += (dyn.linear_acceleration[1] - dyn.linear_drag_coefficient * v) / 240; }
+  assert.ok(y >= 0.15, `a middle crumb rises only ${y.toFixed(3)} blocks`);
+});
+
 
 // Owner 2026-12-16 (1.26.70): "she just runs in circles, no particles". The client plays the dig only while the squirrel stands
 // (controller: modified_move_speed < 0.1), but the dig left the follow goal on (beacon at the feet: inside follow_distance it

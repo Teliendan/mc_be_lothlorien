@@ -1094,6 +1094,8 @@ def animations(cubes_of):
                     **{bone: {"position": [0.0, lifts(bone, cubes_of), 0.0]} for bone in ("hip", "lantern", "hair")},
                 },
             },
+            # seated: the whole elf turned along the boat or minecart, the head still looking about (make_elven_warden.py)
+            f"{p}.riding_turn": W.riding_turn_animation(),
         },
     }
 
@@ -1130,12 +1132,14 @@ def client_entity():
                 "idle_sway": "animation.lothlorien.elf.idle_sway",
                 "bless": "animation.lothlorien.elf.bless",
                 "riding_garments": "animation.lothlorien.elf.riding_garments",
+                "riding_turn": "animation.lothlorien.elf.riding_turn",
                 **W.RIDING,
             },
             "scripts": {
+                "initialize": W.RIDING_INITIALIZE,
                 "pre_animation": ["variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;", *W.RIDING_PRE_ANIMATION],
                 # script plays `bless` on top of these, so the blessing raises the arms of a seated healer too
-                "animate": ["look_at_target", "move", "riding", "walk_sway", "idle_sway", {"riding_garments": "query.is_riding"}],
+                "animate": [*W.RIDING_LOOK, "move", "riding", "walk_sway", "idle_sway", {"riding_garments": "query.is_riding"}],
             },
             "render_controllers": ["controller.render.lothlorien.elf"],
             "enable_attachables": True,
