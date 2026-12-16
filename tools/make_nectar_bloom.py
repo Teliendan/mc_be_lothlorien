@@ -113,6 +113,8 @@ def item():
         "description": {"identifier": f"{NS}:nectar_bloom", "menu_category": {"category": "nature", "group": "minecraft:itemGroup.name.flower"}},
         "components": {"minecraft:block_placer": {"block": f"{NS}:nectar_bloom", "replace_block_item": True},
                        "minecraft:icon": f"{NS}:nectar_bloom",
+                       # Animals eat it natively: "eat" gives the feeding crumbs the item's icon (commit c902d72, owner probe 2026-12-16).
+                       "minecraft:use_animation": "eat",
                        "minecraft:tags": {"tags": [f"{NS}:flower"]},
                        "minecraft:compostable": {"composting_chance": 65}}}}
 

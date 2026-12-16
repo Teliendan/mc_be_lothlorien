@@ -632,6 +632,14 @@
           }
         ]
       },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "fall",
+          "deals_damage": "yes",
+          "damage_multiplier": 0.5,
+          "damage_modifier": -3
+        }
+      },
       "minecraft:nameable": {},
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:despawn": {

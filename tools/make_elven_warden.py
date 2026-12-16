@@ -483,8 +483,13 @@ def write(path, data):
 
 # ---- riding (boat, minecart), shared with make_elves.py. The vanilla humanoid pose as the skeleton has it (vanilla 1.21.90): thighs
 # forward, arms down, and the whole body 3 units lower in a vehicle one can stand in. Our own boats take mobs aboard like vanilla ones.
+# The engine lowers each vanilla humanoid rider by a hard-coded amount of its type (its client offsets are only the last pixel or
+# two, `riding_y_offset_with_respect_to_player`); a custom type gets none, so its feet stay at about the boat's floor and the
+# seated elf sat on top of the boat at standing height (owner in game, 1.26.70, 2026-12-16). RIDER_DROP stands in for the zombie's
+# engine offset (Java table: zombie 0.45 block, player 0.35) whenever it rides.
 RIDING_DEGREES = 81.0  # thighs in animation.humanoid.riding.legs: garments over them fold by the same angle
-SEAT_HEIGHT = 8.7  # model height of a boat's floor for a seated rider (floor 3 - seat -3.2 - body offset -2.5): nothing may hang lower
+RIDER_DROP = -6.0  # model units, any vehicle; vehicles one can stand in add vanilla's -3
+SEAT_HEIGHT = 9.0  # model height of a boat's floor for a seated rider (floor 3 - feet 3 - body offset -9): nothing may hang lower
 RIDING = {
     "riding.body": "animation.humanoid.riding.body",
     "riding.arms": "animation.humanoid.riding.arms",
@@ -493,7 +498,7 @@ RIDING = {
 }
 BOATS = ["minecraft:minecart", "minecraft:boat", "minecraft:chest_boat", "lothlorien:mallorn_boat", "lothlorien:mallorn_chest_boat",
          "lothlorien:mallorn_heartwood_boat", "lothlorien:mallorn_heartwood_chest_boat"]
-RIDING_PRE_ANIMATION = ["variable.riding_y_offset = 0.5 + (query.is_riding_any_entity_of_type(" + ", ".join(f"'{b}'" for b in BOATS) + ") ? -3.0 : 0.0);"]
+RIDING_PRE_ANIMATION = [f"variable.riding_y_offset = {RIDER_DROP} + (query.is_riding_any_entity_of_type(" + ", ".join(f"'{b}'" for b in BOATS) + ") ? -3.0 : 0.0);"]
 
 
 def animations():

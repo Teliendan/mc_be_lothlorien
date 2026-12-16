@@ -325,4 +325,19 @@ test("elf riding: vanilla riding controller, garments fold, nothing below the hi
   }
 });
 
+// Owner in game (1.26.70, 2026-12-16): seated elves and wardens sat on top of the boat at standing height. The engine lowers a
+// vanilla humanoid rider by a hard-coded amount of its type and a custom type not at all, so the client lowers the body itself
+// (make_elven_warden.py RIDER_DROP): about the zombie's engine offset on any vehicle, plus vanilla's -3 in a boat or minecart.
+test("elf and warden riding: the body drops by a custom type's missing engine offset, deeper in a boat or minecart", () => {
+  for (const e of ["elf", "elven_warden"]) {
+    const pre = readJson(`../lothlorien_rp/entity/${e}.entity.json`)["minecraft:client_entity"].description.scripts.pre_animation;
+    const line = pre.find((s) => s.startsWith("variable.riding_y_offset = "));
+    const value = (inVehicle) => Function(`return ${line.slice("variable.riding_y_offset = ".length).replace(/;$/, "")
+      .replace(/query\.is_riding_any_entity_of_type\([^)]*\)/, String(inVehicle))};`)();
+    assert.ok(value(true) <= -8 && value(true) >= -11, `${e}: ${value(true)} in a boat, about -9 (vanilla zombie -2 plus ~-7)`);
+    assert.equal(value(true) - value(false), -3, `${e}: vanilla's -3 in a vehicle one can stand in`);
+    assert.ok(value(false) <= -5, `${e}: lowered on any vehicle, not only boats`);
+  }
+});
+
 finish();

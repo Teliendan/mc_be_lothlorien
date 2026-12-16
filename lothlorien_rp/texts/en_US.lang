@@ -31,8 +31,8 @@ item.lothlorien:mallorn_leaves=Mallorn Leaves
 tile.lothlorien:mallorn_slab.name=Mallorn Slab
 ## Context: Mallorn Slab.
 item.lothlorien:mallorn_slab=Mallorn Slab
-## Context: Mallorn Double Slab.
-tile.lothlorien:mallorn_double_slab.name=Mallorn Double Slab
+## Context: Mallorn Slab. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).
+tile.lothlorien:mallorn_double_slab.name=Mallorn Slab
 ## Context: Mallorn Double Slab.
 item.lothlorien:mallorn_double_slab=Mallorn Double Slab
 ## Context: Mallorn Stairs.
@@ -75,8 +75,8 @@ item.lothlorien:mallorn_heartwood_stairs=Golden Mallorn Stairs
 tile.lothlorien:mallorn_heartwood_slab.name=Golden Mallorn Slab
 ## Context: Golden Mallorn Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.
 item.lothlorien:mallorn_heartwood_slab=Golden Mallorn Slab
-## Context: Golden Mallorn Double Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.
-tile.lothlorien:mallorn_heartwood_double_slab.name=Golden Mallorn Double Slab
+## Context: Golden Mallorn Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).
+tile.lothlorien:mallorn_heartwood_double_slab.name=Golden Mallorn Slab
 ## Context: Golden Mallorn Double Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.
 item.lothlorien:mallorn_heartwood_double_slab=Golden Mallorn Double Slab
 ## Context: Golden Mallorn Fence. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.
@@ -135,8 +135,8 @@ item.lothlorien:mallorn_blossom=Mallorn Blossom
 tile.lothlorien:mallorn_leaf_carpet.name=Mallorn Leaf Litter
 ## Context: Decorative layer of fallen golden leaves on the forest floor; not garbage and not a woven carpet.
 item.lothlorien:mallorn_leaf_carpet=Mallorn Leaf Litter
-## Context: A cereal grain crop used for flour and feeding deer. Corn means grain here, not specifically maize.
-tile.lothlorien:western_corn.name=Western Corn
+## Context: The plantable kernels of the Western Corn cereal crop (the icon shows loose kernels). Must read clearly different from Western Corn Grain, the harvested ears that cannot be planted; in Czech keep Semínka, like vanilla Semínka pšenice (the harvest is the ear, Klas). Corn means grain, not maize. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).
+tile.lothlorien:western_corn.name=Western Corn Seeds
 ## Context: The plantable kernels of the Western Corn cereal crop (the icon shows loose kernels). Must read clearly different from Western Corn Grain, the harvested ears that cannot be planted; in Czech keep Semínka, like vanilla Semínka pšenice (the harvest is the ear, Klas). Corn means grain, not maize.
 item.lothlorien:western_corn_seeds=Western Corn Seeds
 ## Context: Harvested ears of the Western Corn cereal (the icon shows ears of grain on short stalks); used for food, Lembas Dough and feeding deer, swans and songbirds. It cannot be planted. Translate as ear(s) of grain (Czech klas, Polish kłos, French épi, Spanish/Portuguese espiga, German Ähre) so it reads clearly different from Western Corn Seeds, the plantable kernels. Not maize: no cob words.
@@ -735,3 +735,25 @@ item.lothlorien:chrysalis=Chrysalis
 lothlorien.message.welcome.title=§2Welcome, traveller. Somewhere in this world grows Lothlórien, a golden forest where elves live.
 ## Context: Second line of the first-join welcome: where to go next. Villages generate only in some Lothlórien forests; the Loremaster is the elf who teaches the mod's mechanics through lessons, and how the player treats the forest (Harmony) decides whether the elves will talk.
 lothlorien.message.welcome.body=§7Look for an elven village among its great trees (not every Lothlórien forest has one) and talk to the Loremaster. He will teach you everything about the forest and its people, if you treat them with respect.
+## Context: Hint that tells the player how to get off the unicorn they ride.
+action.hint.exit.lothlorien:unicorn=Tap sneak to dismount
+## Context: Hint that tells the player how to get off the unicorn they ride.
+action.hint.exit.scheme.lothlorien:unicorn=Tap dismount to dismount
+## Context: Hint that tells the player how to get off the unicorn they ride.
+action.hint.exit.console.lothlorien:unicorn=Press :_input_key.sneak: to dismount
+## Context: Hint that tells the player how to get out of the Mallorn Boat they sit in.
+action.hint.exit.lothlorien:mallorn_boat=Tap jump to exit the boat
+## Context: Hint that tells the player how to get out of the Mallorn Boat they sit in.
+action.hint.exit.console.lothlorien:mallorn_boat=Press :_input_key.jump: to exit the boat
+## Context: Hint that tells the player how to get out of the Golden Mallorn Boat they sit in.
+action.hint.exit.lothlorien:mallorn_heartwood_boat=Tap jump to exit the boat
+## Context: Hint that tells the player how to get out of the Golden Mallorn Boat they sit in.
+action.hint.exit.console.lothlorien:mallorn_heartwood_boat=Press :_input_key.jump: to exit the boat
+## Context: Hint that tells the player how to get out of the Mallorn Boat with Chest they sit in.
+action.hint.exit.lothlorien:mallorn_chest_boat=Tap jump to exit the boat
+## Context: Hint that tells the player how to get out of the Mallorn Boat with Chest they sit in.
+action.hint.exit.console.lothlorien:mallorn_chest_boat=Press :_input_key.jump: to exit the boat
+## Context: Hint that tells the player how to get out of the Golden Mallorn Boat with Chest they sit in.
+action.hint.exit.lothlorien:mallorn_heartwood_chest_boat=Tap jump to exit the boat
+## Context: Hint that tells the player how to get out of the Golden Mallorn Boat with Chest they sit in.
+action.hint.exit.console.lothlorien:mallorn_heartwood_chest_boat=Press :_input_key.jump: to exit the boat

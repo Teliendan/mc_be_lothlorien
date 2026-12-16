@@ -559,6 +559,49 @@
           "search_cooldown": 5
         }
       },
+      "lothlorien:state_digging": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 2,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "wolf"
+              },
+              "max_dist": 12,
+              "walk_speed_multiplier": 1.4,
+              "sprint_speed_multiplier": 1.8
+            },
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "monster"
+              },
+              "max_dist": 8,
+              "walk_speed_multiplier": 1.4,
+              "sprint_speed_multiplier": 1.8
+            }
+          ]
+        },
+        "minecraft:behavior.timer_flag_1": {
+          "priority": 3,
+          "duration_range": {
+            "min": 10,
+            "max": 10
+          },
+          "control_flags": [
+            "move",
+            "look"
+          ],
+          "trigger_on_end_when_interrupted": true,
+          "on_end": {
+            "event": "lothlorien:dig_stopped",
+            "target": "self"
+          }
+        }
+      },
       "lothlorien:kept": {
         "minecraft:persistent": {}
       }
@@ -685,7 +728,8 @@
           "component_groups": [
             "lothlorien:state_wild",
             "lothlorien:state_alarmed",
-            "lothlorien:state_guiding"
+            "lothlorien:state_guiding",
+            "lothlorien:state_digging"
           ]
         },
         "add": {
@@ -718,7 +762,8 @@
           "component_groups": [
             "lothlorien:state_wild",
             "lothlorien:state_alarmed",
-            "lothlorien:state_guiding"
+            "lothlorien:state_guiding",
+            "lothlorien:state_digging"
           ]
         },
         "add": {
@@ -734,7 +779,8 @@
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_guiding"
+            "lothlorien:state_guiding",
+            "lothlorien:state_digging"
           ]
         },
         "trigger": "lothlorien:alarm_over"
@@ -783,8 +829,44 @@
         },
         "remove": {
           "component_groups": [
+            "lothlorien:state_guiding",
+            "lothlorien:state_digging"
+          ]
+        }
+      },
+      "lothlorien:dig_start": {
+        "set_property": {
+          "lothlorien:digging": true
+        },
+        "remove": {
+          "component_groups": [
             "lothlorien:state_guiding"
           ]
+        },
+        "add": {
+          "component_groups": [
+            "lothlorien:state_digging"
+          ]
+        }
+      },
+      "lothlorien:dig_end": {
+        "set_property": {
+          "lothlorien:digging": false
+        },
+        "remove": {
+          "component_groups": [
+            "lothlorien:state_digging"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "lothlorien:state_guiding"
+          ]
+        }
+      },
+      "lothlorien:dig_stopped": {
+        "set_property": {
+          "lothlorien:digging": false
         }
       },
       "lothlorien:fed": {

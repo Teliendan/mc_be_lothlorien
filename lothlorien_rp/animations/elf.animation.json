@@ -107,21 +107,21 @@
         "hip": {
           "position": [
             0.0,
-            "query.variant == 0 ? 1.7 : (query.variant == 1 ? 4.7 : (query.variant == 2 ? 3.7 : (query.variant == 4 ? 4.7 : 0.0)))",
+            "query.variant == 0 ? 2.0 : (query.variant == 1 ? 5.0 : (query.variant == 2 ? 4.0 : (query.variant == 4 ? 5.0 : 0.0)))",
             0.0
           ]
         },
         "lantern": {
           "position": [
             0.0,
-            "query.variant == 3 ? 5.7 : 0.0",
+            "query.variant == 3 ? 6.0 : 0.0",
             0.0
           ]
         },
         "hair": {
           "position": [
             0.0,
-            "query.variant == 1 ? 1.7 : (query.variant == 4 ? 3.7 : 0.0)",
+            "query.variant == 1 ? 2.0 : (query.variant == 4 ? 4.0 : 0.0)",
             0.0
           ]
         }

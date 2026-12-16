@@ -61,3 +61,7 @@ Regressions cover seats, wood supports, fence targets and edits, unload safety, 
 healer and gardener in all four orientations and sizes k 4..7), cushion protection and bridge preservation. Production
 generators and tests remain for maintenance (`tools/build_village.mjs`, `tests/village_*.mjs`). Shared evidence for the
 technique: skill `bedrock-worldgen` reference 20 (`20-structure-polish.md`).
+
+- Vibrant Visuals light of the hidden lights (owner 2026-12-16, 1.26.70): none. The villages' `minecraft:light_block_1..15` keep the
+  standard light colour; a pack may colour vanilla blocks, but the colour would then apply to every light block in the world,
+  also other builds and add-ons, so the owner declined it.

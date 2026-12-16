@@ -146,7 +146,10 @@ test("art, sounds and names are wired for both animals", () => {
 test("squirrel digging: synced bool property, cleared by every ending event, played by the client with sound and crumbs", () => {
   const e = squirrelEntity();
   assert.deepEqual(e.description.properties["lothlorien:digging"], { type: "bool", default: false, client_sync: true });
-  for (const ev of ["lothlorien:alarm", "lothlorien:guide_end", "lothlorien:guide_abort"]) assert.equal(e.events[ev].set_property["lothlorien:digging"], false, ev);
+  for (const ev of ["lothlorien:alarm", "lothlorien:guide_end", "lothlorien:guide_abort", "lothlorien:dig_end", "lothlorien:dig_stopped"]) assert.equal(e.events[ev].set_property["lothlorien:digging"], false, ev);
+  assert.equal(e.events["lothlorien:dig_start"].set_property["lothlorien:digging"], true);
+  for (const ev of ["lothlorien:alarm", "lothlorien:guide_start", "lothlorien:guide_end", "lothlorien:guide_abort", "lothlorien:dig_end"])
+    assert.ok(e.events[ev].remove.component_groups.includes("lothlorien:state_digging"), `${ev} removes the digging state`);
   const d = readJson("../lothlorien_rp/entity/squirrel.entity.json")["minecraft:client_entity"].description;
   const ctrl = readJson("../lothlorien_rp/animation_controllers/squirrel.animation_controllers.json").animation_controllers[d.animations.dig_controller];
   assert.ok(ctrl.states.default.transitions.some((t) => t.digging.includes("query.property('lothlorien:digging')")));
@@ -158,6 +161,33 @@ test("squirrel digging: synced bool property, cleared by every ending event, pla
   assert.ok(existsSync(new URL(`../lothlorien_rp/particles/dig_crumbs.json`, import.meta.url)));
   const geo = readJson("../lothlorien_rp/models/entity/squirrel.geo.json")["minecraft:geometry"][0];
   assert.ok(geo.bones.some((b) => b.locators?.dig), "the crumbs' locator");
+});
+
+
+// Owner 2026-12-16 (1.26.70): "she just runs in circles, no particles". The client plays the dig only while the squirrel stands
+// (controller: modified_move_speed < 0.1), but the dig left the follow goal on (beacon at the feet: inside follow_distance it
+// hands over) and the base random_stroll free. The digging state must hold the move control above every walking goal.
+test("while it digs nothing walks the squirrel: no follow goal, a native hold on move and look above every walking goal", () => {
+  const e = squirrelEntity(), start = e.events["lothlorien:dig_start"];
+  assert.deepEqual(start.remove.component_groups, ["lothlorien:state_guiding"]);
+  assert.deepEqual(start.add.component_groups, ["lothlorien:state_digging"]);
+  assert.deepEqual(e.events["lothlorien:dig_end"].add.component_groups, ["lothlorien:state_guiding"]);
+  const active = { ...e.components, ...e.component_groups["lothlorien:state_digging"] };
+  const hold = active["minecraft:behavior.timer_flag_1"];
+  assert.ok(hold, "the digging hold");
+  assert.ok(hold.control_flags.includes("move") && hold.control_flags.includes("look"));
+  assert.equal(hold.cooldown_range, undefined, "a cooldown would delay the first hold");
+  const dig = QR.DIG_TICKS.max + QR.SQUIRREL_TICKS; // the script ends the dig by then
+  assert.ok(hold.duration_range.min * 20 > dig, "the hold outlasts the longest dig");
+  assert.equal(hold.trigger_on_end_when_interrupted, true); assert.equal(hold.on_end.event, "lothlorien:dig_stopped");
+  // Only these may move a digging squirrel: water, a hit, a wolf or monster. Everything else that walks sits below the hold.
+  const escapes = ["minecraft:behavior.float", "minecraft:behavior.panic", "minecraft:behavior.avoid_mob_type"];
+  for (const [name, goal] of Object.entries(active)) {
+    if (!name.startsWith("minecraft:behavior.") || name === "minecraft:behavior.timer_flag_1") continue;
+    assert.ok(!/follow|tempt|move_to|stroll/.test(name) || goal.priority > hold.priority, `${name} (priority ${goal.priority}) outranks the dig hold`);
+    if (goal.priority < hold.priority) assert.ok(escapes.includes(name), `${name} may interrupt the dig`);
+  }
+  assert.equal(active["minecraft:behavior.follow_target_leader"], undefined, "no beacon to follow while digging");
 });
 
 finish();

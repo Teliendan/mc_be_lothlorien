@@ -65,6 +65,10 @@ test("unicorn entity: bonded = rideable without a saddle or lead, persistent, th
   assert.equal(e.components["minecraft:health"].value, 30);
   assert.equal(e.components["minecraft:movement"].value, 0.3375);
   assert.equal(e.components["minecraft:horse.jump_strength"].value, 1.0);
+  // A full power jump (about 5.3-5.9 blocks, fall damage ceil(d - 3) = 3) must cost nothing, as for the horse (engine-coded, horse only).
+  const fall = e.components["minecraft:damage_sensor"].triggers;
+  assert.deepEqual([fall.cause, fall.deals_damage, fall.damage_multiplier, fall.damage_modifier], ["fall", "yes", 0.5, -3]);
+  for (const height of [5.3, 5.92]) assert.ok(Math.ceil(height - 3) * fall.damage_multiplier + fall.damage_modifier <= 0 && (Math.ceil(height - 3) + fall.damage_modifier) * fall.damage_multiplier <= 0, "power jump is free in either order");
   assert.ok(e.events["lothlorien:become_tame"].sequence[0].add.component_groups.includes("lothlorien:bonded"));
 });
 

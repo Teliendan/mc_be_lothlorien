@@ -260,14 +260,54 @@ await test("R8: debug lines only while the switch is on: none when off; offer, a
   assert.ok(on.every(l => l.startsWith("[lothlorien] squirrel: (debug) ")), on.join("\n"));
 });
 
-await test("the dig phase sets the synced digging property and the next phase clears it; every ending event clears it in JSON", async () => {
-  const h = await squirrel(); h.click(); const s = h.q.sessions.get(h.s.id);
-  h.s.location = { x: s.away.x, y: s.away.y, z: s.away.z }; h.q.tickSessions();
+// The squirrel's own JSON events, applied to the mock: properties and component groups as the engine would set them.
+function realEvents(h) {
+  const json = JSON.parse(readFileSync(new URL("../lothlorien_bp/entities/squirrel.json", import.meta.url)))["minecraft:entity"];
+  const groups = new Set(["lothlorien:state_guiding"]), fired = [], base = h.s.triggerEvent.bind(h.s);
+  h.s.triggerEvent = (name) => {
+    base(name); fired.push(name);
+    const ev = json.events[name]; assert.ok(ev, `event ${name} exists in entities/squirrel.json`);
+    for (const [k, v] of Object.entries(ev.set_property ?? {})) h.s.setProperty(k, v);
+    for (const g of ev.remove?.component_groups ?? []) groups.delete(g);
+    for (const g of ev.add?.component_groups ?? []) groups.add(g);
+  };
+  return { groups, fired, json };
+}
+const toDig = (h) => { const s = h.q.sessions.get(h.s.id); h.s.location = { x: s.away.x, y: s.away.y, z: s.away.z }; h.q.tickSessions(); return s; };
+
+await test("owner 2026-12-16 (squirrel ran in circles, no crumbs): the dig swaps the follow goal for the digging hold, then back", async () => {
+  const h = await squirrel(); h.click(); const ev = realEvents(h); const s = toDig(h);
   assert.equal(s.phase, "dig"); assert.equal(h.s.getProperty("lothlorien:digging"), true);
+  assert.deepEqual([...ev.groups], ["lothlorien:state_digging"], "no follow goal while digging");
+  const beacon = h.world.getEntity(s.beaconId), at = { ...beacon.location }, fired = ev.fired.length;
   const set = []; const orig = h.s.setProperty; h.s.setProperty = (k, v) => { set.push(k); orig(k, v); };
-  h.q.tickSessions(); assert.deepEqual(set, [], "no property write while the phase stays");
+  h.q.tickSessions(); assert.deepEqual(set, [], "no property write while the phase stays"); assert.equal(ev.fired.length, fired, "no event either");
+  assert.deepEqual(beacon.location, at, "the beacon is not moved while the squirrel digs");
   s.phaseStart -= s.digFor; h.q.tickSessions();
   assert.equal(s.phase, "return"); assert.equal(h.s.getProperty("lothlorien:digging"), false);
+  assert.deepEqual([...ev.groups], ["lothlorien:state_guiding"]); assert.equal(ev.fired.at(-1), "lothlorien:dig_end");
+  assert.deepEqual(beacon.location, h.player.location, "the beacon goes onto the player");
+});
+
+await test("a dig the engine interrupts (hit: panic, a wolf: flight; dig_stopped clears the property) ends early and the squirrel comes back", async () => {
+  const h = await squirrel(); h.click(); const ev = realEvents(h); const s = toDig(h);
+  h.q.tickSessions(); assert.equal(s.phase, "dig");
+  h.s.triggerEvent("lothlorien:dig_stopped"); // the hold's on_end, fired by the engine
+  h.q.tickSessions();
+  assert.equal(s.phase, "return"); assert.equal(ev.fired.at(-1), "lothlorien:dig_end"); assert.deepEqual([...ev.groups], ["lothlorien:state_guiding"]);
+});
+
+await test("an errand that ends mid-dig (lead, alarm, player gone) leaves no digging state behind", async () => {
+  for (const cause of ["leash", "alarm", "player"]) {
+    const h = await squirrel(); h.click(); const ev = realEvents(h); toDig(h);
+    if (cause === "leash") h.s.leashed = true;
+    if (cause === "alarm") h.s.triggerEvent("lothlorien:alarm");
+    if (cause === "player") h.player.isValid = false;
+    h.q.tickSessions();
+    assert.equal(h.q.isErrand(h.s.id), false, cause);
+    assert.equal(h.s.getProperty("lothlorien:digging"), false, cause);
+    assert.ok(!ev.groups.has("lothlorien:state_digging") && !ev.groups.has("lothlorien:state_guiding"), `${cause}: ${[...ev.groups]}`);
+  }
 });
 
 console.log(`Passed ${scenarios} production swan/squirrel interaction scenarios.`);

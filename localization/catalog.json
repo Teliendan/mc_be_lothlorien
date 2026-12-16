@@ -994,9 +994,9 @@
           }
         },
         "tile.lothlorien:mallorn_double_slab.name": {
-          "source": "Mallorn Double Slab",
+          "source": "Mallorn Slab",
           "context": {
-            "meaning": "Mallorn Double Slab.",
+            "meaning": "Mallorn Slab. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).",
             "location": "lothlorien_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -1006,43 +1006,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Mallornový dvojitý panel",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
+              "text": "Mallornový panel",
+              "based_on": "852c3a8c81f2647f529314fd255ad751236d219137e212710a7bb38189d39a21",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Losa doble de mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
+              "text": "Losa de mallorn",
+              "based_on": "852c3a8c81f2647f529314fd255ad751236d219137e212710a7bb38189d39a21",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Losa doble de mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
+              "text": "Losa de mallorn",
+              "based_on": "852c3a8c81f2647f529314fd255ad751236d219137e212710a7bb38189d39a21",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Laje Dupla de Mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
+              "text": "Laje de Mallorn",
+              "based_on": "852c3a8c81f2647f529314fd255ad751236d219137e212710a7bb38189d39a21",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Laje Dupla de Mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
+              "text": "Laje de Mallorn",
+              "based_on": "852c3a8c81f2647f529314fd255ad751236d219137e212710a7bb38189d39a21",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Mallorn-Doppelstufe",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
+              "text": "Mallornstufe",
+              "based_on": "852c3a8c81f2647f529314fd255ad751236d219137e212710a7bb38189d39a21",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Double dalle en mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
+              "text": "Dalle en mallorn",
+              "based_on": "852c3a8c81f2647f529314fd255ad751236d219137e212710a7bb38189d39a21",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Podwójny półblok z mallornu",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
+              "text": "Półblok z mallornu",
+              "based_on": "852c3a8c81f2647f529314fd255ad751236d219137e212710a7bb38189d39a21",
               "status": "ai-draft"
             }
           }
@@ -2182,9 +2182,9 @@
           }
         },
         "tile.lothlorien:mallorn_heartwood_double_slab.name": {
-          "source": "Golden Mallorn Double Slab",
+          "source": "Golden Mallorn Slab",
           "context": {
-            "meaning": "Golden Mallorn Double Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
+            "meaning": "Golden Mallorn Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).",
             "location": "lothlorien_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -2194,43 +2194,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Zlatavý mallornový dvojitý panel",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
+              "text": "Zlatavý mallornový panel",
+              "based_on": "93e95ebd7599bbf861af2f158a70bb9fed9f7b9a124c14de3a8600d7fb84a18b",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Losa doble de mallorn dorado",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
+              "text": "Losa de mallorn dorado",
+              "based_on": "93e95ebd7599bbf861af2f158a70bb9fed9f7b9a124c14de3a8600d7fb84a18b",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Losa doble de mallorn dorado",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
+              "text": "Losa de mallorn dorado",
+              "based_on": "93e95ebd7599bbf861af2f158a70bb9fed9f7b9a124c14de3a8600d7fb84a18b",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Laje Dupla de Mallorn Dourado",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
+              "text": "Laje de Mallorn Dourado",
+              "based_on": "93e95ebd7599bbf861af2f158a70bb9fed9f7b9a124c14de3a8600d7fb84a18b",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Laje Dupla de Mallorn Dourado",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
+              "text": "Laje de Mallorn Dourado",
+              "based_on": "93e95ebd7599bbf861af2f158a70bb9fed9f7b9a124c14de3a8600d7fb84a18b",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Goldene Mallorn-Doppelstufe",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
+              "text": "Goldene Mallornstufe",
+              "based_on": "93e95ebd7599bbf861af2f158a70bb9fed9f7b9a124c14de3a8600d7fb84a18b",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Double dalle en mallorn doré",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
+              "text": "Dalle en mallorn doré",
+              "based_on": "93e95ebd7599bbf861af2f158a70bb9fed9f7b9a124c14de3a8600d7fb84a18b",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Podwójny półblok ze złocistego mallornu",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
+              "text": "Półblok ze złocistego mallornu",
+              "based_on": "93e95ebd7599bbf861af2f158a70bb9fed9f7b9a124c14de3a8600d7fb84a18b",
               "status": "ai-draft"
             }
           }
@@ -3802,9 +3802,9 @@
           }
         },
         "tile.lothlorien:western_corn.name": {
-          "source": "Western Corn",
+          "source": "Western Corn Seeds",
           "context": {
-            "meaning": "A cereal grain crop used for flour and feeding deer. Corn means grain here, not specifically maize.",
+            "meaning": "The plantable kernels of the Western Corn cereal crop (the icon shows loose kernels). Must read clearly different from Western Corn Grain, the harvested ears that cannot be planted; in Czech keep Semínka, like vanilla Semínka pšenice (the harvest is the ear, Klas). Corn means grain, not maize. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).",
             "location": "lothlorien_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -3814,43 +3814,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Západní obilí",
-              "based_on": "02025d226628a4de0a748de25685a6849f13acb5576c55601485ccd6bbac9252",
+              "text": "Semínka západního obilí",
+              "based_on": "b088da9ebaf3447b3e9abf195d8dbdba1d6d769a5f9c2be2f571d39d1eb5fbae",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Cereal del Oeste",
-              "based_on": "02025d226628a4de0a748de25685a6849f13acb5576c55601485ccd6bbac9252",
+              "text": "Semillas de cereal del Oeste",
+              "based_on": "b088da9ebaf3447b3e9abf195d8dbdba1d6d769a5f9c2be2f571d39d1eb5fbae",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Cereal del Oeste",
-              "based_on": "02025d226628a4de0a748de25685a6849f13acb5576c55601485ccd6bbac9252",
+              "text": "Semillas de cereal del Oeste",
+              "based_on": "b088da9ebaf3447b3e9abf195d8dbdba1d6d769a5f9c2be2f571d39d1eb5fbae",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Cereal do Oeste",
-              "based_on": "02025d226628a4de0a748de25685a6849f13acb5576c55601485ccd6bbac9252",
+              "text": "Sementes de Cereal do Oeste",
+              "based_on": "b088da9ebaf3447b3e9abf195d8dbdba1d6d769a5f9c2be2f571d39d1eb5fbae",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Cereal do Oeste",
-              "based_on": "02025d226628a4de0a748de25685a6849f13acb5576c55601485ccd6bbac9252",
+              "text": "Sementes de Cereal do Oeste",
+              "based_on": "b088da9ebaf3447b3e9abf195d8dbdba1d6d769a5f9c2be2f571d39d1eb5fbae",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Westkorn",
-              "based_on": "02025d226628a4de0a748de25685a6849f13acb5576c55601485ccd6bbac9252",
+              "text": "Westkornsamen",
+              "based_on": "b088da9ebaf3447b3e9abf195d8dbdba1d6d769a5f9c2be2f571d39d1eb5fbae",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Céréale de l’Ouest",
-              "based_on": "02025d226628a4de0a748de25685a6849f13acb5576c55601485ccd6bbac9252",
+              "text": "Graines de céréale de l’Ouest",
+              "based_on": "b088da9ebaf3447b3e9abf195d8dbdba1d6d769a5f9c2be2f571d39d1eb5fbae",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Zboże Zachodu",
-              "based_on": "02025d226628a4de0a748de25685a6849f13acb5576c55601485ccd6bbac9252",
+              "text": "Nasiona zboża Zachodu",
+              "based_on": "b088da9ebaf3447b3e9abf195d8dbdba1d6d769a5f9c2be2f571d39d1eb5fbae",
               "status": "ai-draft"
             }
           }
@@ -20971,6 +20971,600 @@
               "text": "§7Poszukaj elfiej wioski wśród jego wielkich drzew (nie każdy las Lothlórien ją ma) i porozmawiaj z Mistrzem wiedzy. Nauczy cię wszystkiego o lesie i jego mieszkańcach, jeśli będziesz traktować ich z szacunkiem.",
               "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
               "status": "ai-draft"
+            }
+          }
+        },
+        "action.hint.exit.lothlorien:unicorn": {
+          "source": "Tap sneak to dismount",
+          "context": {
+            "meaning": "Hint that tells the player how to get off the unicorn they ride.",
+            "location": "lothlorien_rp: action bar above the hotbar when mounting the unicorn",
+            "trigger": "Shown above the hotbar for a player riding the unicorn on keyboard or touch; the game builds the key from the entity id. Vanilla horse wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla horse hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.sneak: token unchanged where present.",
+            "constraints": "Copy the official vanilla horse hint of each language. Keep tokens such as :_input_key.sneak: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Chcete-li sesednout, klepněte na plížení",
+              "status": "ai-draft",
+              "based_on": "fe86255de990b26efff811c8ca5df306dce77889be74f6869ad1905d0f649e73"
+            },
+            "de_DE": {
+              "text": "Tippe auf „Schleichen“, um abzusteigen",
+              "status": "ai-draft",
+              "based_on": "fe86255de990b26efff811c8ca5df306dce77889be74f6869ad1905d0f649e73"
+            },
+            "es_ES": {
+              "text": "Toca Agachar para desmontar.",
+              "status": "ai-draft",
+              "based_on": "fe86255de990b26efff811c8ca5df306dce77889be74f6869ad1905d0f649e73"
+            },
+            "es_MX": {
+              "text": "Toca Agachar para desmontar.",
+              "status": "ai-draft",
+              "based_on": "fe86255de990b26efff811c8ca5df306dce77889be74f6869ad1905d0f649e73"
+            },
+            "fr_FR": {
+              "text": "Touchez Se faufiler pour descendre",
+              "status": "ai-draft",
+              "based_on": "fe86255de990b26efff811c8ca5df306dce77889be74f6869ad1905d0f649e73"
+            },
+            "pl_PL": {
+              "text": "Stuknij skradanie się, żeby zsiąść",
+              "status": "ai-draft",
+              "based_on": "fe86255de990b26efff811c8ca5df306dce77889be74f6869ad1905d0f649e73"
+            },
+            "pt_BR": {
+              "text": "Toque em agachar para desmontar",
+              "status": "ai-draft",
+              "based_on": "fe86255de990b26efff811c8ca5df306dce77889be74f6869ad1905d0f649e73"
+            },
+            "pt_PT": {
+              "text": "Toca em andar furtivamente para desmontar",
+              "status": "ai-draft",
+              "based_on": "fe86255de990b26efff811c8ca5df306dce77889be74f6869ad1905d0f649e73"
+            }
+          }
+        },
+        "action.hint.exit.scheme.lothlorien:unicorn": {
+          "source": "Tap dismount to dismount",
+          "context": {
+            "meaning": "Hint that tells the player how to get off the unicorn they ride.",
+            "location": "lothlorien_rp: action bar above the hotbar when mounting the unicorn",
+            "trigger": "Same hint when the dismount button scheme is used (touch controls with a dismount button). Vanilla horse wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla horse hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.sneak: token unchanged where present.",
+            "constraints": "Copy the official vanilla horse hint of each language. Keep tokens such as :_input_key.sneak: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Chcete-li sesednout, klepněte na sesednutí",
+              "status": "ai-draft",
+              "based_on": "de7418510ed92ed428ec4821a384a5eb0f1399b043ea19f5fa26806e15aa0966"
+            },
+            "de_DE": {
+              "text": "Tippe auf Absteigen, um abzusteigen",
+              "status": "ai-draft",
+              "based_on": "de7418510ed92ed428ec4821a384a5eb0f1399b043ea19f5fa26806e15aa0966"
+            },
+            "es_ES": {
+              "text": "Toca desmontar para desmontarte",
+              "status": "ai-draft",
+              "based_on": "de7418510ed92ed428ec4821a384a5eb0f1399b043ea19f5fa26806e15aa0966"
+            },
+            "es_MX": {
+              "text": "Toca desmontar para desmontarte",
+              "status": "ai-draft",
+              "based_on": "de7418510ed92ed428ec4821a384a5eb0f1399b043ea19f5fa26806e15aa0966"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur descendre pour descendre",
+              "status": "ai-draft",
+              "based_on": "de7418510ed92ed428ec4821a384a5eb0f1399b043ea19f5fa26806e15aa0966"
+            },
+            "pl_PL": {
+              "text": "Stuknij zsiądź, aby zsiąść",
+              "status": "ai-draft",
+              "based_on": "de7418510ed92ed428ec4821a384a5eb0f1399b043ea19f5fa26806e15aa0966"
+            },
+            "pt_BR": {
+              "text": "Toque em desmonte para desmontar",
+              "status": "ai-draft",
+              "based_on": "de7418510ed92ed428ec4821a384a5eb0f1399b043ea19f5fa26806e15aa0966"
+            },
+            "pt_PT": {
+              "text": "Seleciona desmontar para desmontar",
+              "status": "ai-draft",
+              "based_on": "de7418510ed92ed428ec4821a384a5eb0f1399b043ea19f5fa26806e15aa0966"
+            }
+          }
+        },
+        "action.hint.exit.console.lothlorien:unicorn": {
+          "source": "Press :_input_key.sneak: to dismount",
+          "context": {
+            "meaning": "Hint that tells the player how to get off the unicorn they ride.",
+            "location": "lothlorien_rp: action bar above the hotbar when mounting the unicorn",
+            "trigger": "Same hint for controller players, with the key name drawn as an icon by the :_input_key.sneak: token. Vanilla horse wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla horse hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.sneak: token unchanged where present.",
+            "constraints": "Copy the official vanilla horse hint of each language. Keep tokens such as :_input_key.sneak: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Chcete-li sesednout, stiskněte :_input_key.sneak:",
+              "status": "ai-draft",
+              "based_on": "e5dabd9bed47e841d33ea36838505b8afcd63cf7ba23e0f8c7e6663e45dad9a9"
+            },
+            "de_DE": {
+              "text": "Drücke :_input_key.sneak:, um abzusteigen",
+              "status": "ai-draft",
+              "based_on": "e5dabd9bed47e841d33ea36838505b8afcd63cf7ba23e0f8c7e6663e45dad9a9"
+            },
+            "es_ES": {
+              "text": "Pulsa :_input_key.sneak: para desmontar",
+              "status": "ai-draft",
+              "based_on": "e5dabd9bed47e841d33ea36838505b8afcd63cf7ba23e0f8c7e6663e45dad9a9"
+            },
+            "es_MX": {
+              "text": "Presiona :_input_key.sneak: para desmontar",
+              "status": "ai-draft",
+              "based_on": "e5dabd9bed47e841d33ea36838505b8afcd63cf7ba23e0f8c7e6663e45dad9a9"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur :_input_key.sneak: pour descendre",
+              "status": "ai-draft",
+              "based_on": "e5dabd9bed47e841d33ea36838505b8afcd63cf7ba23e0f8c7e6663e45dad9a9"
+            },
+            "pl_PL": {
+              "text": "Naciśnij :_input_key.sneak:, aby zsiąść",
+              "status": "ai-draft",
+              "based_on": "e5dabd9bed47e841d33ea36838505b8afcd63cf7ba23e0f8c7e6663e45dad9a9"
+            },
+            "pt_BR": {
+              "text": "Pressione :_input_key.sneak: para descer.",
+              "status": "ai-draft",
+              "based_on": "e5dabd9bed47e841d33ea36838505b8afcd63cf7ba23e0f8c7e6663e45dad9a9"
+            },
+            "pt_PT": {
+              "text": "Prime :_input_key.sneak: para desmontares",
+              "status": "ai-draft",
+              "based_on": "e5dabd9bed47e841d33ea36838505b8afcd63cf7ba23e0f8c7e6663e45dad9a9"
+            }
+          }
+        },
+        "action.hint.exit.lothlorien:mallorn_boat": {
+          "source": "Tap jump to exit the boat",
+          "context": {
+            "meaning": "Hint that tells the player how to get out of the Mallorn Boat they sit in.",
+            "location": "lothlorien_rp: action bar above the hotbar when boarding the Mallorn Boat",
+            "trigger": "Shown above the hotbar for a player in the boat on keyboard or touch; the game builds the key from the entity id. Vanilla boat wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla boat hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.jump: token unchanged where present.",
+            "constraints": "Copy the official vanilla boat hint of each language. Keep tokens such as :_input_key.jump: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Klepněte na skok, chcete-li opustit člun",
+              "status": "ai-draft",
+              "based_on": "bff63537c058d36a108f1abfdb2ff1132b098e970420cb9e7f55ca7c2a9202f8"
+            },
+            "es_ES": {
+              "text": "Toca Saltar para salir del barco.",
+              "status": "ai-draft",
+              "based_on": "bff63537c058d36a108f1abfdb2ff1132b098e970420cb9e7f55ca7c2a9202f8"
+            },
+            "es_MX": {
+              "text": "Toca Saltar para salir del bote.",
+              "status": "ai-draft",
+              "based_on": "bff63537c058d36a108f1abfdb2ff1132b098e970420cb9e7f55ca7c2a9202f8"
+            },
+            "pt_PT": {
+              "text": "Toca em saltar para sair do barco",
+              "status": "ai-draft",
+              "based_on": "bff63537c058d36a108f1abfdb2ff1132b098e970420cb9e7f55ca7c2a9202f8"
+            },
+            "pt_BR": {
+              "text": "Toque em Pular para sair do barco",
+              "status": "ai-draft",
+              "based_on": "bff63537c058d36a108f1abfdb2ff1132b098e970420cb9e7f55ca7c2a9202f8"
+            },
+            "de_DE": {
+              "text": "Tippe auf Springen, um das Boot zu verlassen",
+              "status": "ai-draft",
+              "based_on": "bff63537c058d36a108f1abfdb2ff1132b098e970420cb9e7f55ca7c2a9202f8"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur sauter pour sortir du bateau",
+              "status": "ai-draft",
+              "based_on": "bff63537c058d36a108f1abfdb2ff1132b098e970420cb9e7f55ca7c2a9202f8"
+            },
+            "pl_PL": {
+              "text": "Stuknij skok, żeby wyjść z łódki",
+              "status": "ai-draft",
+              "based_on": "bff63537c058d36a108f1abfdb2ff1132b098e970420cb9e7f55ca7c2a9202f8"
+            }
+          }
+        },
+        "action.hint.exit.console.lothlorien:mallorn_boat": {
+          "source": "Press :_input_key.jump: to exit the boat",
+          "context": {
+            "meaning": "Hint that tells the player how to get out of the Mallorn Boat they sit in.",
+            "location": "lothlorien_rp: action bar above the hotbar when boarding the Mallorn Boat",
+            "trigger": "Same hint for controller players, with the jump key drawn as an icon by the :_input_key.jump: token. Vanilla boat wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla boat hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.jump: token unchanged where present.",
+            "constraints": "Copy the official vanilla boat hint of each language. Keep tokens such as :_input_key.jump: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Stiskněte :_input_key.jump: pro vystoupení z člunu",
+              "status": "ai-draft",
+              "based_on": "3366794cd1024b7d06e62ca2721473a3b2a23d46636d1332cf8d6d95f6076edb"
+            },
+            "es_ES": {
+              "text": "Pulsa :_input_key.jump: para salir del barco",
+              "status": "ai-draft",
+              "based_on": "3366794cd1024b7d06e62ca2721473a3b2a23d46636d1332cf8d6d95f6076edb"
+            },
+            "es_MX": {
+              "text": "Presiona :_input_key.jump: para salir del bote",
+              "status": "ai-draft",
+              "based_on": "3366794cd1024b7d06e62ca2721473a3b2a23d46636d1332cf8d6d95f6076edb"
+            },
+            "pt_PT": {
+              "text": "Toca em :_input_key.jump: para sair do barco",
+              "status": "ai-draft",
+              "based_on": "3366794cd1024b7d06e62ca2721473a3b2a23d46636d1332cf8d6d95f6076edb"
+            },
+            "pt_BR": {
+              "text": "Pressione :_input_key.jump: para sair do barco",
+              "status": "ai-draft",
+              "based_on": "3366794cd1024b7d06e62ca2721473a3b2a23d46636d1332cf8d6d95f6076edb"
+            },
+            "de_DE": {
+              "text": "Drücke :_input_key.jump:, um das Boot zu verlassen",
+              "status": "ai-draft",
+              "based_on": "3366794cd1024b7d06e62ca2721473a3b2a23d46636d1332cf8d6d95f6076edb"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur :_input_key.jump: pour sortir du bateau",
+              "status": "ai-draft",
+              "based_on": "3366794cd1024b7d06e62ca2721473a3b2a23d46636d1332cf8d6d95f6076edb"
+            },
+            "pl_PL": {
+              "text": "Naciśnij :_input_key.jump:, aby wyjść z łódki",
+              "status": "ai-draft",
+              "based_on": "3366794cd1024b7d06e62ca2721473a3b2a23d46636d1332cf8d6d95f6076edb"
+            }
+          }
+        },
+        "action.hint.exit.lothlorien:mallorn_heartwood_boat": {
+          "source": "Tap jump to exit the boat",
+          "context": {
+            "meaning": "Hint that tells the player how to get out of the Golden Mallorn Boat they sit in.",
+            "location": "lothlorien_rp: action bar above the hotbar when boarding the Golden Mallorn Boat",
+            "trigger": "Shown above the hotbar for a player in the boat on keyboard or touch; the game builds the key from the entity id. Vanilla boat wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla boat hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.jump: token unchanged where present.",
+            "constraints": "Copy the official vanilla boat hint of each language. Keep tokens such as :_input_key.jump: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Klepněte na skok, chcete-li opustit člun",
+              "status": "ai-draft",
+              "based_on": "307ac6a939b533a0b031e8d53c62e4051e44315ac911a419b1e579402c1140b8"
+            },
+            "es_ES": {
+              "text": "Toca Saltar para salir del barco.",
+              "status": "ai-draft",
+              "based_on": "307ac6a939b533a0b031e8d53c62e4051e44315ac911a419b1e579402c1140b8"
+            },
+            "es_MX": {
+              "text": "Toca Saltar para salir del bote.",
+              "status": "ai-draft",
+              "based_on": "307ac6a939b533a0b031e8d53c62e4051e44315ac911a419b1e579402c1140b8"
+            },
+            "pt_PT": {
+              "text": "Toca em saltar para sair do barco",
+              "status": "ai-draft",
+              "based_on": "307ac6a939b533a0b031e8d53c62e4051e44315ac911a419b1e579402c1140b8"
+            },
+            "pt_BR": {
+              "text": "Toque em Pular para sair do barco",
+              "status": "ai-draft",
+              "based_on": "307ac6a939b533a0b031e8d53c62e4051e44315ac911a419b1e579402c1140b8"
+            },
+            "de_DE": {
+              "text": "Tippe auf Springen, um das Boot zu verlassen",
+              "status": "ai-draft",
+              "based_on": "307ac6a939b533a0b031e8d53c62e4051e44315ac911a419b1e579402c1140b8"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur sauter pour sortir du bateau",
+              "status": "ai-draft",
+              "based_on": "307ac6a939b533a0b031e8d53c62e4051e44315ac911a419b1e579402c1140b8"
+            },
+            "pl_PL": {
+              "text": "Stuknij skok, żeby wyjść z łódki",
+              "status": "ai-draft",
+              "based_on": "307ac6a939b533a0b031e8d53c62e4051e44315ac911a419b1e579402c1140b8"
+            }
+          }
+        },
+        "action.hint.exit.console.lothlorien:mallorn_heartwood_boat": {
+          "source": "Press :_input_key.jump: to exit the boat",
+          "context": {
+            "meaning": "Hint that tells the player how to get out of the Golden Mallorn Boat they sit in.",
+            "location": "lothlorien_rp: action bar above the hotbar when boarding the Golden Mallorn Boat",
+            "trigger": "Same hint for controller players, with the jump key drawn as an icon by the :_input_key.jump: token. Vanilla boat wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla boat hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.jump: token unchanged where present.",
+            "constraints": "Copy the official vanilla boat hint of each language. Keep tokens such as :_input_key.jump: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Stiskněte :_input_key.jump: pro vystoupení z člunu",
+              "status": "ai-draft",
+              "based_on": "f65b37d086bda0643127b6573b6f75334f42d2283ba1b5dbfc7937f2e745dbab"
+            },
+            "es_ES": {
+              "text": "Pulsa :_input_key.jump: para salir del barco",
+              "status": "ai-draft",
+              "based_on": "f65b37d086bda0643127b6573b6f75334f42d2283ba1b5dbfc7937f2e745dbab"
+            },
+            "es_MX": {
+              "text": "Presiona :_input_key.jump: para salir del bote",
+              "status": "ai-draft",
+              "based_on": "f65b37d086bda0643127b6573b6f75334f42d2283ba1b5dbfc7937f2e745dbab"
+            },
+            "pt_PT": {
+              "text": "Toca em :_input_key.jump: para sair do barco",
+              "status": "ai-draft",
+              "based_on": "f65b37d086bda0643127b6573b6f75334f42d2283ba1b5dbfc7937f2e745dbab"
+            },
+            "pt_BR": {
+              "text": "Pressione :_input_key.jump: para sair do barco",
+              "status": "ai-draft",
+              "based_on": "f65b37d086bda0643127b6573b6f75334f42d2283ba1b5dbfc7937f2e745dbab"
+            },
+            "de_DE": {
+              "text": "Drücke :_input_key.jump:, um das Boot zu verlassen",
+              "status": "ai-draft",
+              "based_on": "f65b37d086bda0643127b6573b6f75334f42d2283ba1b5dbfc7937f2e745dbab"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur :_input_key.jump: pour sortir du bateau",
+              "status": "ai-draft",
+              "based_on": "f65b37d086bda0643127b6573b6f75334f42d2283ba1b5dbfc7937f2e745dbab"
+            },
+            "pl_PL": {
+              "text": "Naciśnij :_input_key.jump:, aby wyjść z łódki",
+              "status": "ai-draft",
+              "based_on": "f65b37d086bda0643127b6573b6f75334f42d2283ba1b5dbfc7937f2e745dbab"
+            }
+          }
+        },
+        "action.hint.exit.lothlorien:mallorn_chest_boat": {
+          "source": "Tap jump to exit the boat",
+          "context": {
+            "meaning": "Hint that tells the player how to get out of the Mallorn Boat with Chest they sit in.",
+            "location": "lothlorien_rp: action bar above the hotbar when boarding the Mallorn Boat with Chest",
+            "trigger": "Shown above the hotbar for a player in the boat on keyboard or touch; the game builds the key from the entity id. Vanilla boat wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla boat hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.jump: token unchanged where present.",
+            "constraints": "Copy the official vanilla boat hint of each language. Keep tokens such as :_input_key.jump: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Klepnutím na skok z člunu vystoupíte",
+              "status": "ai-draft",
+              "based_on": "be7a2e4afe1629e63223f9c716f23ca55145a02b5b0060a04ca3ca2ae991c5fd"
+            },
+            "es_ES": {
+              "text": "Toca Saltar para salir del barco.",
+              "status": "ai-draft",
+              "based_on": "be7a2e4afe1629e63223f9c716f23ca55145a02b5b0060a04ca3ca2ae991c5fd"
+            },
+            "es_MX": {
+              "text": "Toca Saltar para salir del bote.",
+              "status": "ai-draft",
+              "based_on": "be7a2e4afe1629e63223f9c716f23ca55145a02b5b0060a04ca3ca2ae991c5fd"
+            },
+            "pt_PT": {
+              "text": "Toca em saltar para sair do barco",
+              "status": "ai-draft",
+              "based_on": "be7a2e4afe1629e63223f9c716f23ca55145a02b5b0060a04ca3ca2ae991c5fd"
+            },
+            "pt_BR": {
+              "text": "Toque em Pular para sair do barco",
+              "status": "ai-draft",
+              "based_on": "be7a2e4afe1629e63223f9c716f23ca55145a02b5b0060a04ca3ca2ae991c5fd"
+            },
+            "de_DE": {
+              "text": "Tippe auf Springen, um das Boot zu verlassen",
+              "status": "ai-draft",
+              "based_on": "be7a2e4afe1629e63223f9c716f23ca55145a02b5b0060a04ca3ca2ae991c5fd"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur sauter pour sortir du bateau",
+              "status": "ai-draft",
+              "based_on": "be7a2e4afe1629e63223f9c716f23ca55145a02b5b0060a04ca3ca2ae991c5fd"
+            },
+            "pl_PL": {
+              "text": "Stuknij skok, żeby wyjść z łódki",
+              "status": "ai-draft",
+              "based_on": "be7a2e4afe1629e63223f9c716f23ca55145a02b5b0060a04ca3ca2ae991c5fd"
+            }
+          }
+        },
+        "action.hint.exit.console.lothlorien:mallorn_chest_boat": {
+          "source": "Press :_input_key.jump: to exit the boat",
+          "context": {
+            "meaning": "Hint that tells the player how to get out of the Mallorn Boat with Chest they sit in.",
+            "location": "lothlorien_rp: action bar above the hotbar when boarding the Mallorn Boat with Chest",
+            "trigger": "Same hint for controller players, with the jump key drawn as an icon by the :_input_key.jump: token. Vanilla boat wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla boat hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.jump: token unchanged where present.",
+            "constraints": "Copy the official vanilla boat hint of each language. Keep tokens such as :_input_key.jump: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Stiskněte :_input_key.jump: pro vystoupení z člunu",
+              "status": "ai-draft",
+              "based_on": "e04d99306fa181f3ede37f746ec776e17b46c2ef86aed6123df17bc9e52232c3"
+            },
+            "es_ES": {
+              "text": "Pulsa :_input_key.jump: para salir del barco",
+              "status": "ai-draft",
+              "based_on": "e04d99306fa181f3ede37f746ec776e17b46c2ef86aed6123df17bc9e52232c3"
+            },
+            "es_MX": {
+              "text": "Presiona :_input_key.jump: para salir del barco",
+              "status": "ai-draft",
+              "based_on": "e04d99306fa181f3ede37f746ec776e17b46c2ef86aed6123df17bc9e52232c3"
+            },
+            "pt_PT": {
+              "text": "Toca em :_input_key.jump: para sair do barco",
+              "status": "ai-draft",
+              "based_on": "e04d99306fa181f3ede37f746ec776e17b46c2ef86aed6123df17bc9e52232c3"
+            },
+            "pt_BR": {
+              "text": "Pressione :_input_key.jump: para sair do barco",
+              "status": "ai-draft",
+              "based_on": "e04d99306fa181f3ede37f746ec776e17b46c2ef86aed6123df17bc9e52232c3"
+            },
+            "de_DE": {
+              "text": "Drücke :_input_key.jump:, um das Boot zu verlassen",
+              "status": "ai-draft",
+              "based_on": "e04d99306fa181f3ede37f746ec776e17b46c2ef86aed6123df17bc9e52232c3"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur :_input_key.jump: pour sortir du bateau",
+              "status": "ai-draft",
+              "based_on": "e04d99306fa181f3ede37f746ec776e17b46c2ef86aed6123df17bc9e52232c3"
+            },
+            "pl_PL": {
+              "text": "Naciśnij :_input_key.jump:, aby wyjść z łódki",
+              "status": "ai-draft",
+              "based_on": "e04d99306fa181f3ede37f746ec776e17b46c2ef86aed6123df17bc9e52232c3"
+            }
+          }
+        },
+        "action.hint.exit.lothlorien:mallorn_heartwood_chest_boat": {
+          "source": "Tap jump to exit the boat",
+          "context": {
+            "meaning": "Hint that tells the player how to get out of the Golden Mallorn Boat with Chest they sit in.",
+            "location": "lothlorien_rp: action bar above the hotbar when boarding the Golden Mallorn Boat with Chest",
+            "trigger": "Shown above the hotbar for a player in the boat on keyboard or touch; the game builds the key from the entity id. Vanilla boat wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla boat hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.jump: token unchanged where present.",
+            "constraints": "Copy the official vanilla boat hint of each language. Keep tokens such as :_input_key.jump: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Klepnutím na skok z člunu vystoupíte",
+              "status": "ai-draft",
+              "based_on": "fc1c644fa9508d6168c898866b157ab7e3f67f7006b764e420b778276da12d27"
+            },
+            "es_ES": {
+              "text": "Toca Saltar para salir del barco.",
+              "status": "ai-draft",
+              "based_on": "fc1c644fa9508d6168c898866b157ab7e3f67f7006b764e420b778276da12d27"
+            },
+            "es_MX": {
+              "text": "Toca Saltar para salir del bote.",
+              "status": "ai-draft",
+              "based_on": "fc1c644fa9508d6168c898866b157ab7e3f67f7006b764e420b778276da12d27"
+            },
+            "pt_PT": {
+              "text": "Toca em saltar para sair do barco",
+              "status": "ai-draft",
+              "based_on": "fc1c644fa9508d6168c898866b157ab7e3f67f7006b764e420b778276da12d27"
+            },
+            "pt_BR": {
+              "text": "Toque em Pular para sair do barco",
+              "status": "ai-draft",
+              "based_on": "fc1c644fa9508d6168c898866b157ab7e3f67f7006b764e420b778276da12d27"
+            },
+            "de_DE": {
+              "text": "Tippe auf Springen, um das Boot zu verlassen",
+              "status": "ai-draft",
+              "based_on": "fc1c644fa9508d6168c898866b157ab7e3f67f7006b764e420b778276da12d27"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur sauter pour sortir du bateau",
+              "status": "ai-draft",
+              "based_on": "fc1c644fa9508d6168c898866b157ab7e3f67f7006b764e420b778276da12d27"
+            },
+            "pl_PL": {
+              "text": "Stuknij skok, żeby wyjść z łódki",
+              "status": "ai-draft",
+              "based_on": "fc1c644fa9508d6168c898866b157ab7e3f67f7006b764e420b778276da12d27"
+            }
+          }
+        },
+        "action.hint.exit.console.lothlorien:mallorn_heartwood_chest_boat": {
+          "source": "Press :_input_key.jump: to exit the boat",
+          "context": {
+            "meaning": "Hint that tells the player how to get out of the Golden Mallorn Boat with Chest they sit in.",
+            "location": "lothlorien_rp: action bar above the hotbar when boarding the Golden Mallorn Boat with Chest",
+            "trigger": "Same hint for controller players, with the jump key drawn as an icon by the :_input_key.jump: token. Vanilla boat wording.",
+            "tone": "Clear Minecraft UI, same wording as the vanilla boat hint",
+            "grammar": "Short imperative sentence; keep the :_input_key.jump: token unchanged where present.",
+            "constraints": "Copy the official vanilla boat hint of each language. Keep tokens such as :_input_key.jump: exactly."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Stiskněte :_input_key.jump: pro vystoupení z člunu",
+              "status": "ai-draft",
+              "based_on": "ba413a3c2faa7e69d2ad2cc6932758ff4b908aabc16216e23b05acd057741019"
+            },
+            "es_ES": {
+              "text": "Pulsa :_input_key.jump: para salir del barco",
+              "status": "ai-draft",
+              "based_on": "ba413a3c2faa7e69d2ad2cc6932758ff4b908aabc16216e23b05acd057741019"
+            },
+            "es_MX": {
+              "text": "Presiona :_input_key.jump: para salir del barco",
+              "status": "ai-draft",
+              "based_on": "ba413a3c2faa7e69d2ad2cc6932758ff4b908aabc16216e23b05acd057741019"
+            },
+            "pt_PT": {
+              "text": "Toca em :_input_key.jump: para sair do barco",
+              "status": "ai-draft",
+              "based_on": "ba413a3c2faa7e69d2ad2cc6932758ff4b908aabc16216e23b05acd057741019"
+            },
+            "pt_BR": {
+              "text": "Pressione :_input_key.jump: para sair do barco",
+              "status": "ai-draft",
+              "based_on": "ba413a3c2faa7e69d2ad2cc6932758ff4b908aabc16216e23b05acd057741019"
+            },
+            "de_DE": {
+              "text": "Drücke :_input_key.jump:, um das Boot zu verlassen",
+              "status": "ai-draft",
+              "based_on": "ba413a3c2faa7e69d2ad2cc6932758ff4b908aabc16216e23b05acd057741019"
+            },
+            "fr_FR": {
+              "text": "Appuyez sur :_input_key.jump: pour sortir du bateau",
+              "status": "ai-draft",
+              "based_on": "ba413a3c2faa7e69d2ad2cc6932758ff4b908aabc16216e23b05acd057741019"
+            },
+            "pl_PL": {
+              "text": "Naciśnij :_input_key.jump:, aby wyjść z łódki",
+              "status": "ai-draft",
+              "based_on": "ba413a3c2faa7e69d2ad2cc6932758ff4b908aabc16216e23b05acd057741019"
             }
           }
         }

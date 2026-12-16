@@ -364,7 +364,7 @@
       },
       {
         "path": "lothlorien_bp/entities/squirrel.json",
-        "sha256": "50e8b24dd0886ef6d28d24f989279d2afab5c6294ba7bf37ad98f733a4c15489"
+        "sha256": "762ecf3afa19df135c12197718347f03b841bf2eb2963536b798b3acbed65367"
       },
       {
         "path": "lothlorien_bp/loot_tables/gifts/squirrel.json",
@@ -372,11 +372,11 @@
       },
       {
         "path": "lothlorien_bp/scripts/squirrel.js",
-        "sha256": "ac408472d6230e8a4df11f3acda25bca18de6534475b77122d992f8808d7134d"
+        "sha256": "1da1b292e1bce4ca6164910e15f3bae4f67b477b569a3171af19cb68f7b3564b"
       },
       {
         "path": "lothlorien_bp/scripts/squirrel_rules.js",
-        "sha256": "0c45c15e19ed5899286fe14233ccdf53f6ffdb102eb4bf6aced03833960fe8e6"
+        "sha256": "bb39d320446ff77124b780a46ab2633ba7c2ff79131e248c692412c2b6240f82"
       }
     ]
   },
@@ -462,7 +462,7 @@
         },
         {
           "title": "Caring for a bonded unicorn",
-          "text": "The bonded owner can offer Elanor to heal an injured unicorn. That interaction heals instead of mounting; at full health the owner mounts normally. Bonded unicorns can swim, and you receive a message if yours dies. They take ordinary fall damage and do not regain health passively: use Elanor to care for them."
+          "text": "The bonded owner can offer Elanor to heal an injured unicorn. That interaction heals instead of mounting; at full health the owner mounts normally. Bonded unicorns can swim, and you receive a message if yours dies. A long fall hurts them, but a full power jump does not, and they do not regain health passively: use Elanor to care for them."
         }
       ],
       "care": [
@@ -497,7 +497,7 @@
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
-        "sha256": "da0961d875d2864ebbdc4847c49f0e0b589f82a44bccf59ad040d75af0a3846e"
+        "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
       },
       {
         "path": "lothlorien_bp/scripts/unicorn.js",

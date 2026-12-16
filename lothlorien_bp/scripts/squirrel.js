@@ -5,8 +5,12 @@ import { message } from "./messages.js";
 //
 // Like the white deer (white_deer.js) the squirrel is never moved by script. During the errand it sits in the component
 // group `lothlorien:state_guiding` (entities/squirrel.json), whose follow goal makes the engine's navigator walk it to the
-// nearest guide beacon; this script moves the beacon: to the away point, to the squirrel's feet while it digs, then onto
-// the player. The beacon is the white deer's invisible helper entity (`minecraft:transient`, so none survives a reload).
+// nearest guide beacon; this script moves the beacon: to the away point, then onto the player. While it digs the squirrel is
+// in `lothlorien:state_digging` instead (events dig_start / dig_end): no follow goal, and a native hold (timer_flag_1 with the
+// move and look controls, as the vanilla sniffer stands still) keeps random_stroll off, so it stands and the client plays the
+// dig. A beacon at its feet did not hold it: inside follow_distance the follow goal hands over and it ran in circles round
+// the spot (owner, 1.26.70, 2026-12-16). The beacon is the white deer's invisible helper entity (`minecraft:transient`, so
+// none survives a reload).
 import { GameMode, system, world } from "@minecraft/server";
 import { harmonyOf, showStatus } from "./harmony_game.js";
 import { bandOf } from "./harmony.js";
@@ -22,8 +26,10 @@ import {
 } from "./squirrel_rules.js";
 
 const READY_AT = "lothlorien:gift_ready_at"; // dynamic property on the squirrel: world time (ticks) of its next errand
-// Client-synced: the resource pack shows the digging (animation, crumbs, sound). Every other way an errand ends clears it in
-// entities/squirrel.json: guide_end (also on load after a reload, deer.js), guide_abort and alarm.
+// Client-synced: the resource pack shows the digging (animation, crumbs, sound). Set and cleared by the events dig_start and
+// dig_end; the engine clears it when the dig hold is interrupted (dig_stopped: a hit, a wolf), and every other way an errand
+// ends clears it with the digging state in entities/squirrel.json: guide_end (also on load after a reload, deer.js),
+// guide_abort and alarm.
 const DIGGING = "lothlorien:digging";
 const sessions = new Map(); // squirrel id -> { playerId, beaconId, away, born, phase, phaseStart, digFor }
 let insideAt; // (dimension, location) -> boolean, from main.js
@@ -174,20 +180,21 @@ function tickSession(squirrelId, s) {
     toBeacon: horizontal(squirrel.location, s.away),
     toPlayer: horizontal(squirrel.location, player.location),
     digFor: s.digFor,
+    interrupted: s.phase === "dig" && !squirrel.getProperty(DIGGING), // one read per check, only while digging
   });
   // Horizontally near but on another level (a platform the squirrel cannot climb to): keep trying until the time cap.
   if (next === "gift" && Math.abs(squirrel.location.y - player.location.y) > GIFT_HEIGHT) next = "return";
   if (next === "abort") return end(squirrelId, squirrel, player, "squirrel.abort", `abort (${horizontal(squirrel.location, player.location).toFixed(0)} blocks from the player, ${now - s.born} ticks)`);
   if (next === "gift") return giveGift(squirrelId, squirrel, player);
   if (next !== s.phase) {
-    dlog(() => `phase ${s.phase}->${next} (${horizontal(squirrel.location, s.away).toFixed(1)} blocks from away, ${now - s.phaseStart} ticks in ${s.phase})`);
+    dlog(() => `phase ${s.phase}->${next} (${horizontal(squirrel.location, s.away).toFixed(1)} blocks from away, ${now - s.phaseStart} ticks in ${s.phase}${s.phase === "dig" && now - s.phaseStart < s.digFor ? ", dig interrupted" : ""})`);
+    const was = s.phase;
     s.phase = next;
     s.phaseStart = now;
     if (next === "dig") {
       s.digFor = digTicks(Math.random());
-      moveBeacon(beacon, squirrel.location); // stand still and dig
-    }
-    squirrel.setProperty(DIGGING, next === "dig");
+      squirrel.triggerEvent("lothlorien:dig_start"); // stands still and digs; the beacon waits where it is
+    } else if (was === "dig") squirrel.triggerEvent("lothlorien:dig_end"); // follows the beacon again, now onto the player
   }
   if (s.phase === "return") moveBeacon(beacon, player.location);
 }

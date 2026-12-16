@@ -161,6 +161,9 @@ def behaviour_entity():
         "minecraft:pushable_by_block": {},
         "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0},
         "minecraft:hurt_on_condition": {"damage_conditions": [{"filters": {"test": "in_lava", "subject": "self"}, "cause": "lava", "damage_per_tick": 4}]},
+        # Fall damage like the horse, whose reduction the engine codes for horses only: max jump (about 5.3-5.9 blocks) costs nothing,
+        # a real fall still hurts, about half. Same mechanism as the vanilla camel (damage_modifier -4).
+        "minecraft:damage_sensor": {"triggers": {"cause": "fall", "deals_damage": "yes", "damage_multiplier": 0.5, "damage_modifier": -3}},
         "minecraft:nameable": {},
         "minecraft:is_hidden_when_invisible": {},
         "minecraft:despawn": {"despawn_from_distance": {}},

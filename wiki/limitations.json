@@ -37,7 +37,7 @@
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
-        "sha256": "da0961d875d2864ebbdc4847c49f0e0b589f82a44bccf59ad040d75af0a3846e"
+        "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
       }
     ]
   },
@@ -105,7 +105,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_fence_gate.json",
@@ -120,7 +120,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_fence_gate.json",
@@ -211,7 +211,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -230,7 +230,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -249,7 +249,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -268,7 +268,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -287,7 +287,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/scripts/nectar.js",
@@ -306,7 +306,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/scripts/dew.js",
@@ -325,7 +325,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/scripts/fireflies.js",
@@ -344,7 +344,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/scripts/bonemeal.js",
@@ -367,7 +367,7 @@
     "evidence": [
       {
         "path": "docs/OWNER_CHECKS.md",
-        "sha256": "5ec2f47c98c3d9bc0d9b4eedac91a7a54419c79e4d98f3189282ee7fa318c1ab"
+        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
       },
       {
         "path": "lothlorien_bp/scripts/elven_rope.js",
@@ -386,7 +386,7 @@
     "evidence": [
       {
         "path": "docs/VILLAGES.md",
-        "sha256": "c6efc4db3a29768ad8e6923aae69e8cc2e7eccaeb837f5de39c1193ca74e1a38"
+        "sha256": "54d83cc61e7ee195fb939a350f92f8f270d64d09fa1bb9264de9ac9f2cbedf3c"
       },
       {
         "path": "lothlorien_bp/scripts/village_clear.js",
@@ -413,11 +413,11 @@
       },
       {
         "path": "lothlorien_bp/entities/squirrel.json",
-        "sha256": "50e8b24dd0886ef6d28d24f989279d2afab5c6294ba7bf37ad98f733a4c15489"
+        "sha256": "762ecf3afa19df135c12197718347f03b841bf2eb2963536b798b3acbed65367"
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
-        "sha256": "da0961d875d2864ebbdc4847c49f0e0b589f82a44bccf59ad040d75af0a3846e"
+        "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
       }
     ]
   },
@@ -439,7 +439,7 @@
   {
     "featureId": "lothlorien:unicorn",
     "id": "lothlorien:unicorn/fall-damage",
-    "text": "A unicorn takes ordinary fall damage. Choose a safe route down.",
+    "text": "A unicorn is hurt by a long fall, though a full power jump onto level ground does not hurt it. Choose a safe route down from heights.",
     "evidence": [
       {
         "path": "docs/parity/CREATURES.md",
@@ -447,7 +447,7 @@
       },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
-        "sha256": "da0961d875d2864ebbdc4847c49f0e0b589f82a44bccf59ad040d75af0a3846e"
+        "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
       },
       {
         "path": "lothlorien_bp/scripts/unicorn.js",

@@ -4,6 +4,8 @@ import { ItemStack, world } from "@minecraft/server";
 // block item without a proper icon and name; it becomes the item that places the block, as vanilla wheat gives wheat seeds
 // and a double slab its slab. The blocks keep their own ids (released worlds hold them). No loot table, recipe, trade or
 // script gives a raw one (tests/pick_block.mjs), so nothing obtained in Survival is ever touched.
+// The name popup above the hotbar is shown for the picked block, and a swap afterwards does not refresh it: the blocks' own
+// name keys (tile.<id>.name) therefore read the name of the item they become (Mallorn Slab, Western Corn Seeds, Elven Rope).
 // Not listed: phial_light cannot be targeted, memorial_seed turns into a log before anybody reaches it (memorial_seed.js).
 const PICKED = new Map(Object.entries({
   "lothlorien:western_corn": "lothlorien:western_corn_seeds",
