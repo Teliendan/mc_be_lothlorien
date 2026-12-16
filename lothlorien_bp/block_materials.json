@@ -257,6 +257,11 @@
           "counterpart": "minecraft:oak_sapling",
           "absent": true,
           "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+        },
+        "RP:local_light": {
+          "counterpart": "minecraft:oak_sapling",
+          "absent": true,
+          "source": "Light level 3, a faint glow: Vibrant Visuals shows it as static light in the standard colour (owner 2026-12-16, 1.26.70)."
         }
       }
     },
