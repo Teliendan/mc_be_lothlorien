@@ -215,7 +215,7 @@
       },
       {
         "path": "lothlorien_bp/entities/elven_warden.json",
-        "sha256": "a6364aba09dd2fe27fee5139e0233b9376443535fb0494a274713bd00153d6eb"
+        "sha256": "6626e9d179161abf13241e59a5e5e2ffee139349793aa336a389b76b5eac4e82"
       },
       {
         "path": "lothlorien_bp/scripts/elven_warden.js",

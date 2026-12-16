@@ -26,6 +26,15 @@ test("elven warden: family has mob + irongolem (monsters hunt it, arrows get the
   assert.ok(!fam.includes("monster") && !fam.includes("player"));
 });
 
+test("elven warden: faces the bow in two-rider seats and chest boats, with no side effect of the borrowed family", () => {
+  const c = wardenEntity().components, fam = c["minecraft:type_family"].family;
+  const seat = JSON.parse(readFileSync(new URL("../lothlorien_bp/entities/mallorn_chest_boat.json", import.meta.url)))["minecraft:entity"].components["minecraft:rideable"].seats[0];
+  const listed = [...seat.rotate_rider_by.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]); // vanilla's list, copied into our boats
+  assert.deepEqual(fam.filter((f) => listed.includes(f)), ["magmacube"]);
+  // Only frogs look for this family, and only with variant 1 (small magma cubes).
+  assert.ok(!("minecraft:variant" in c), "a warden variant could make frogs hunt it");
+});
+
 test("elven warden: shoots monsters (spiders and creepers included), never players or other families; bow never drops, arrows do", () => {
   const c = wardenEntity().components;
   const filters = c["minecraft:behavior.nearest_attackable_target"].entity_types[0].filters.all_of;

@@ -73,6 +73,12 @@ Iron golem itself: `type_family ["irongolem","mob"]`, targets `monster` minus cr
 Nothing else in the vanilla behaviour packs reads `irongolem` (no villager or golem logic in JSON), so the family gives no side effect
 in data; hard-coded engine checks (village golem counts, raids) are **[U]**.
 
+**Family `magmacube`** (2026-12-16, 1.26.70, owner saw the warden sideways in a chest boat and two wardens sideways in one boat, one alone right;
+fix not yet seen in game): chest boats and
+two-rider boat seats turn only listed families to the bow (`rotate_rider_by`), and neither `irongolem` nor `mob` is listed. Of that list
+`magmacube` has the fewest readers: only the frog, and only with `is_variant` 1 (the warden has no variant; keep it so). Works in vanilla
+boats too. Rejected: `blaze` (snowballs hurt it), `wandering_trader`/`villager`/`player` (hunted), `happy_ghast` (boat and lead filters).
+
 ### Warden's own targeting
 
 ```json

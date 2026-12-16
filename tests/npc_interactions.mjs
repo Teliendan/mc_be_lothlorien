@@ -73,7 +73,7 @@ test("all profession prompt filters agree with native leash-cut eligibility", ()
 
 test("civilian target classification keeps custom identity and excludes golem hostility", () => {
   assert.deepEqual(elf.components["minecraft:type_family"].family, ["lothlorien_elf", "wandering_trader", "mob"]);
-  assert.deepEqual(warden.components["minecraft:type_family"].family, ["lothlorien_warden", "irongolem", "mob"]);
+  assert.deepEqual(warden.components["minecraft:type_family"].family, ["lothlorien_warden", "irongolem", "mob", "magmacube"]); // magmacube: boat seats (wardens.mjs)
   for (const key of ["minecraft:dweller", "minecraft:transformation", "minecraft:breedable", "minecraft:inventory"]) {
     assert.equal(elf.components[key], undefined);
     assert.ok(Object.values(elf.component_groups).every(group => !group[key]));

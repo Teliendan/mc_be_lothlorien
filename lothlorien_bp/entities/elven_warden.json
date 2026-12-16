@@ -46,7 +46,8 @@
         "family": [
           "lothlorien_warden",
           "irongolem",
-          "mob"
+          "mob",
+          "magmacube"
         ]
       },
       "minecraft:collision_box": {
