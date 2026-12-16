@@ -74,10 +74,10 @@ Nothing else in the vanilla behaviour packs reads `irongolem` (no villager or go
 in data; hard-coded engine checks (village golem counts, raids) are **[U]**.
 
 **Family `magmacube`** (2026-12-16, 1.26.70, owner saw the warden sideways in a chest boat and two wardens sideways in one boat, one alone right;
-fix not yet seen in game): chest boats and
+fix works in game, fighting unchanged): chest boats and
 two-rider boat seats turn only listed families to the bow (`rotate_rider_by`), and neither `irongolem` nor `mob` is listed. Of that list
 `magmacube` has the fewest readers: only the frog, and only with `is_variant` 1 (the warden has no variant; keep it so). Works in vanilla
-boats too. Rejected: `blaze` (snowballs hurt it), `wandering_trader`/`villager`/`player` (hunted), `happy_ghast` (boat and lead filters).
+boats too. `irongolem` stays: monsters hunt it. Rejected: `blaze` (snowballs hurt it), `wandering_trader`/`villager` (zombies notice them through walls), `player` (hunted), `happy_ghast` (boat and lead filters).
 
 ### Warden's own targeting
 
@@ -230,7 +230,7 @@ with skeleton's bone names (`body, waist, head, hat, rightArm, rightItem, leftAr
 `bedrock-mobs/references/client.md`), 64x64 texture `textures/entity/elven_warden/elven_warden.png`, `entity/elven_warden.entity.json` (`enable_attachables: true`, materials `entity_alphatest`
 for hood fringe, animations `animation.humanoid.move/look_at_target.default/holding/bow_and_arrow` plus a short own `walk_cloak` animation, `scripts.animate` list, skeleton's `pre_animation`),
 `render_controllers/elven_warden.render_controllers.json`, spawn egg (drawn icon since 2026-10-25, `tools/make_spawn_eggs.py`; first colours grey-green `#6f7f66` / silver `#c9d1d6`). Use `bedrock-art` skill, Blockbench, no hand-written geometry. Sounds: none in v1 (owner); player hurt/death sounds kept by the owner 2026-10-28 (`docs/TODO.md`, verifier exception).
-Riding pose (2026-12-16, 1.26.70): body lowered like the elves' (`riding_y_offset` -9 in a boat or minecart, -6 on other vehicles; the first build sat on top of the boat in game, the fix is not yet seen in game, see [elves](elves.md) G); vanilla `controller.animation.humanoid.riding` before `bow`, so a seated warden with a target still raises its bow; the front cloak edges are cut at the waist (bone `edge_low`, `SPLIT` in the generator) and lie along the thighs; the back cloak is drawn up off the boat floor (`riding_cloak`).
+Riding pose (2026-12-16, 1.26.70): body lowered like the elves' (`riding_y_offset` -9 in a boat or minecart, -6 on other vehicles; the first build sat on top of the boat in game, the fix works in game, see [elves](elves.md) G); vanilla `controller.animation.humanoid.riding` before `bow`, so a seated warden with a target still raises its bow; the front cloak edges are cut at the waist (bone `edge_low`, `SPLIT` in the generator) and lie along the thighs; the back cloak is drawn up off the boat floor (`riding_cloak`).
 Check: bow visible in hand and raised when `query.has_target`; arrow flies from the bow height.
 
 ### C. Verify, deploy, docs
