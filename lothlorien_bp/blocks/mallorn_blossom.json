@@ -59,7 +59,6 @@
       "minecraft:sound": {
         "sound": "pink_petals"
       },
-      "minecraft:map_color": "#808080",
       "minecraft:geometry": "geometry.lothlorien.ground_cover_1",
       "minecraft:material_instances": {
         "*": {

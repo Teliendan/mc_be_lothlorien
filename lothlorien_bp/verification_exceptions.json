@@ -294,6 +294,34 @@
       "subject": "minecraft:sink -> minecraft:above_bubble_column_up / minecraft:buoyant",
       "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
+    },
+    {
+      "rule": "block.map_color_missing",
+      "path": "bp/blocks/phial_light.json",
+      "subject": "",
+      "reason": "Invisible script-owned light, airlike; vanilla light_block is not drawn on maps either. Reviewed 2026-12-16.",
+      "evidence": "docs/VERIFIER_WARNINGS.md"
+    },
+    {
+      "rule": "block.map_color_missing",
+      "path": "bp/blocks/mallorn_blossom.json",
+      "subject": "",
+      "reason": "Counterpart pink_petals is not drawn on maps; the grass below shows through. Reviewed 2026-12-16.",
+      "evidence": "docs/VERIFIER_WARNINGS.md"
+    },
+    {
+      "rule": "block.map_color_missing",
+      "path": "bp/blocks/mallorn_button.json",
+      "subject": "",
+      "reason": "Vanilla buttons are not drawn on maps. Reviewed 2026-12-16.",
+      "evidence": "docs/VERIFIER_WARNINGS.md"
+    },
+    {
+      "rule": "block.map_color_missing",
+      "path": "bp/blocks/mallorn_heartwood_button.json",
+      "subject": "",
+      "reason": "Vanilla buttons are not drawn on maps. Reviewed 2026-12-16.",
+      "evidence": "docs/VERIFIER_WARNINGS.md"
     }
   ]
 }

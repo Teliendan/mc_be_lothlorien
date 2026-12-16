@@ -38,7 +38,6 @@
       "minecraft:destruction_particles": {
         "particle_count": 48
       },
-      "minecraft:map_color": "#cab890",
       "minecraft:geometry": "geometry.lothlorien.mallorn_button",
       "minecraft:material_instances": {
         "*": {

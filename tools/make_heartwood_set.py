@@ -65,7 +65,8 @@ def main():
     for part in FAMILY:
         src = os.path.join(BP, "blocks", f"mallorn_{part}.json")
         text = read(src)
-        assert f'"minecraft:map_color": "{silver_map}"' in text, f"{src}: map colour is not the silver planks average"
+        # a button has no map colour, as in vanilla (verification_exceptions.json, block.map_color_missing)
+        assert part == "button" or f'"minecraft:map_color": "{silver_map}"' in text, f"{src}: map colour is not the silver planks average"
         dst = os.path.join(BP, "blocks", f"mallorn_heartwood_{part}.json")
         write(dst, clone(text, silver_map, gold_map))
         written.append(dst)

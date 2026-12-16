@@ -18,7 +18,10 @@
         "color": "#6fd14a"
       },
       "minecraft:foliage_appearance": {
-        "color": "#e0b43a"
+        "color": "#6fd14a"
+      },
+      "minecraft:dry_foliage_color": {
+        "color": "#c99a3a"
       },
       "minecraft:ambient_sounds": {
         "addition": "ambient.lothlorien.forest.additions"

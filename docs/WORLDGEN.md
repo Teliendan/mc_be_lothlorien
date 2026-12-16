@@ -27,6 +27,9 @@ Engine facts and primary sources: workspace skill `bedrock-worldgen`, references
 - Stable server components: `climate`, `creature_spawn_probability`, `humidity`, `map_tints`, `mountain_parameters`, `partially_frozen`, `replace_biomes`,
   `surface_builder`, `surface_material_adjustments`, `tags`. Fog, sky and grass colour are **client** components (`minecraft:client_biome`). Client
   grass/foliage take a flat `"color": "#rrggbb"` or a `color_map`.
+- **Plant colours (owner, 2026-12-16):** grass and foliage `#6fd14a`, leaf litter (`dry_foliage_color`) `#c99a3a`; `map_tints` repeats the green for maps,
+  as vanilla does in the Cherry Grove. Foliage was gold `#e0b43a` before, which only turned vines and vanilla leaves brown-gold (Mallorn colours are baked in).
+  We place no vines: they come from jungle trees at the border.
 - General biome knowledge: `.claude/skills/bedrock-worldgen/references/06-biomes.md`. `/locate biome` returns the nearest point of the biome, often its edge
   (possibly shallow water, because replacement keeps the terrain); walk to the centre. The biome is 3D, so caves under a replaced forest are Lothlórien too.
 
