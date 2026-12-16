@@ -44,7 +44,7 @@
       "minecraft:sound": {
         "sound": "bone_block"
       },
-      "minecraft:map_color": "#c4ae80",
+      "minecraft:map_color": "#f7e9a3",
       "minecraft:geometry": "geometry.lothlorien.deer_antler_floor",
       "minecraft:material_instances": {
         "*": {

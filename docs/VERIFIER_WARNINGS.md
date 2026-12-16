@@ -39,6 +39,6 @@ Shared mechanism: [verification exceptions](../../../.claude/skills/bedrock-look
 
 Rule `entity.group_removal_strips_base`: removing a component group strips its components even when the base has the same one (inferred from the elf stroll A/B, `mobs/elves.md`). Intended cases, accepted: the four Mallorn boats copy the vanilla boat, whose `minecraft:sink` and bubble-column events remove `floating`, `above_bubble_column_*` and `can_ride_default` on purpose to drop the base `buoyant` / `rideable` and add the replacement group; the leashed warden removes `village_warden` so it has no home restriction (`kept_warden` is added). The elf had this as a real bug and was fixed (commit 612f044).
 
-## Blocks that maps do not draw (2026-12-16, 1.26.70)
+## Map colours (owner, 2026-12-16, 1.26.70)
 
-Rule `block.map_color_missing`. No map colour on purpose, as their vanilla counterparts: `phial_light` (light block), `mallorn_blossom` (pink petals; it had the generator's forgotten grey `#808080`), `mallorn_button` and `mallorn_heartwood_button` (buttons). Every other block has one. Flowers, ferns, corn and saplings are the vanilla plant green `#007c00`, not their petal colour (owner, 2026-12-16).
+Colours come from the vanilla map palette (`bedrock-blocks` remaining-block-properties.md), by counterpart: silver Mallorn `#c7c7c7`, heartwood, log ends and antlers `#f7e9a3` (birch, bone), leaves `#7fb238`, golden leaves and leaf carpet `#faee4d` (gold), hanging lamps and the firefly jar `#a7a7a7` (lantern), star canopy `#4c3e5c`, plants `#007c00`. Not drawn, recorded as `absent` in `block_materials.json`: `phial_light` (light block), `mallorn_blossom` (pink petals), both Mallorn buttons, both elven rope blocks (ladder).

@@ -38,7 +38,7 @@
       "minecraft:destruction_particles": {
         "particle_count": 48
       },
-      "minecraft:map_color": "#b5bac0",
+      "minecraft:map_color": "#c7c7c7",
       "minecraft:connection_rule": {
         "accepts_connections_from": "only_fences"
       },

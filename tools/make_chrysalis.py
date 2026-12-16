@@ -224,7 +224,7 @@ def block():
             "minecraft:flammable": {"catch_chance_modifier": 60, "destroy_chance_modifier": 100,
                                    "lava_flammable": "never"},
             "minecraft:sound": {"sound": "grass"},
-            "minecraft:map_color": "#6f9a4a",
+            "minecraft:map_color": "#667f33",
             "minecraft:geometry": f"geometry.{NS}.chrysalis_floor",
             "minecraft:material_instances": material(0),
             f"{NS}:chrysalis": {}},

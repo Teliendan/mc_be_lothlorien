@@ -38,7 +38,7 @@
       "minecraft:destruction_particles": {
         "particle_count": 100
       },
-      "minecraft:map_color": "#b7bcc0",
+      "minecraft:map_color": "#c7c7c7",
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
         "*": {

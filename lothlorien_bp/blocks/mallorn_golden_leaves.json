@@ -31,7 +31,7 @@
       "minecraft:redstone_conductivity": {
         "redstone_conductor": false
       },
-      "minecraft:map_color": "#e0a830",
+      "minecraft:map_color": "#faee4d",
       "minecraft:loot": "loot_tables/blocks/mallorn_golden_leaves.json",
       "minecraft:sound": {
         "sound": "grass"

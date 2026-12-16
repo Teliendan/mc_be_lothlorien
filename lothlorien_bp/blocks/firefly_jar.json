@@ -24,7 +24,7 @@
       },
       "minecraft:light_emission": 11,
       "minecraft:light_dampening": 0,
-      "minecraft:map_color": "#e0b048",
+      "minecraft:map_color": "#a7a7a7",
       "minecraft:geometry": "geometry.lothlorien.firefly_jar",
       "minecraft:material_instances": {
         "*": {

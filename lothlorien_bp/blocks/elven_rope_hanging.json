@@ -46,7 +46,6 @@
       "minecraft:sound": {
         "sound": "grass"
       },
-      "minecraft:map_color": "#52545c",
       "minecraft:geometry": "geometry.lothlorien.elven_rope",
       "minecraft:material_instances": {
         "*": {

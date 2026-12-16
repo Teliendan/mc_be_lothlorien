@@ -104,7 +104,7 @@ def main():
             "minecraft:destructible_by_explosion": {"explosion_resistance": 6},
             "minecraft:sound": {"sound": "stone"},
             "minecraft:light_emission": 6,
-            "minecraft:map_color": "#161e48",
+            "minecraft:map_color": "#4c3e5c",
             "minecraft:geometry": "minecraft:geometry.full_block",
             "minecraft:material_instances": {"*": {"texture": f"{NS}:star_canopy", "render_method": "opaque"}},
             "minecraft:redstone_conductivity": {"redstone_conductor": True}}}})

@@ -51,7 +51,7 @@
       "minecraft:destruction_particles": {
         "particle_count": 48
       },
-      "minecraft:map_color": "#cab890",
+      "minecraft:map_color": "#f7e9a3",
       "minecraft:collision_box": [
         {
           "min": [

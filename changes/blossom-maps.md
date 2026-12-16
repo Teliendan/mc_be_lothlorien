@@ -1,5 +1,5 @@
 ---
-type: fixed
+type: changed
 new_world: false
 ---
-Maps now draw the plants of Lothlórien in the same green as vanilla flowers. Mallorn blossoms no longer show as grey dots, and Mallorn buttons are no longer drawn.
+Maps now draw Lothlórien in the colours of vanilla maps: flowers and saplings are plant green, Mallorn wood is pale grey or birch yellow. Ropes, buttons and blossoms are no longer drawn, like ladders, buttons and pink petals.

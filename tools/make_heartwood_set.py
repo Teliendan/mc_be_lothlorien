@@ -58,15 +58,14 @@ def clone(text, silver_map, gold_map):
 
 
 def main():
-    silver_map = avg_hex(os.path.join(RP, "textures", "blocks", "mallorn_planks.png"))
-    gold_map = avg_hex(os.path.join(RP, "textures", "blocks", "mallorn_heartwood_planks.png"))
+    silver_map, gold_map = "#c7c7c7", "#f7e9a3"  # vanilla palette: white wool / cobweb grey, birch planks
     written = []
 
     for part in FAMILY:
         src = os.path.join(BP, "blocks", f"mallorn_{part}.json")
         text = read(src)
-        # a button has no map colour, as in vanilla (verification_exceptions.json, block.map_color_missing)
-        assert part == "button" or f'"minecraft:map_color": "{silver_map}"' in text, f"{src}: map colour is not the silver planks average"
+        # a button has no map colour, as in vanilla (block_materials.json)
+        assert part == "button" or f'"minecraft:map_color": "{silver_map}"' in text, f"{src}: map colour is not the silver palette colour"
         dst = os.path.join(BP, "blocks", f"mallorn_heartwood_{part}.json")
         write(dst, clone(text, silver_map, gold_map))
         written.append(dst)

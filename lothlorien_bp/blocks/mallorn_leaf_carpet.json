@@ -59,7 +59,7 @@
       "minecraft:sound": {
         "sound": "leaf_litter"
       },
-      "minecraft:map_color": "#d9a72e",
+      "minecraft:map_color": "#faee4d",
       "minecraft:geometry": "geometry.lothlorien.ground_cover_1",
       "minecraft:material_instances": {
         "*": {

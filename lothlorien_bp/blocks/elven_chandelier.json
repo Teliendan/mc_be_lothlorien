@@ -27,7 +27,7 @@
       },
       "minecraft:light_emission": 15,
       "minecraft:light_dampening": 0,
-      "minecraft:map_color": "#e8c050",
+      "minecraft:map_color": "#a7a7a7",
       "minecraft:geometry": "geometry.lothlorien.elven_chandelier",
       "minecraft:material_instances": {
         "*": {

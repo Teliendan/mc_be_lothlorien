@@ -29,6 +29,11 @@
           },
           "reason": "Temporary invisible light ignores precipitation; no snowlogging or inferred default behavior.",
           "source": "Owner-approved Group11, docs/parity/BLOCKS_ITEMS.md; current stable component docs/source checked2026-10-19 on1.26.52; native rain/snow acceptance pending."
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:light_block",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -111,6 +116,11 @@
           },
           "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:ladder",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -133,6 +143,11 @@
           },
           "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
+        },
+        "minecraft:map_color": {
+          "counterpart": "minecraft:ladder",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
         }
       }
     },
@@ -181,11 +196,25 @@
           "lava_flammable": "never"
         }
       },
-      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
+      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
+      "property_checks": {
+        "minecraft:map_color": {
+          "counterpart": "minecraft:pink_petals",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        }
+      }
     },
     "lothlorien:mallorn_button": {
       "profile": "wood_control",
-      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
+      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
+      "property_checks": {
+        "minecraft:map_color": {
+          "counterpart": "minecraft:wooden_button",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        }
+      }
     },
     "lothlorien:mallorn_door": {
       "profile": "wood_door",
@@ -234,7 +263,14 @@
     },
     "lothlorien:mallorn_heartwood_button": {
       "profile": "wood_control",
-      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
+      "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
+      "property_checks": {
+        "minecraft:map_color": {
+          "counterpart": "minecraft:wooden_button",
+          "absent": true,
+          "source": "AllayMC BedrockData 1.21.0.03 dump, bedrock-blocks remaining-block-properties.md"
+        }
+      }
     },
     "lothlorien:mallorn_heartwood_door": {
       "profile": "wood_door",

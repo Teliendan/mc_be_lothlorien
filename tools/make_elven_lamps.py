@@ -672,7 +672,7 @@ def save_set(tex, name, img, mers):
     img.save(tex / f"{name}.png")
 
 
-def lamp_block(ident, light, geometry, placement_faces, boxes, extra_perms=None, map_color="#e8c050",
+def lamp_block(ident, light, geometry, placement_faces, boxes, extra_perms=None, map_color="#a7a7a7",
                seconds=None, tile_glow=None, sound="wood"):
     mats = {"*": {"texture": f"{NS}:elven_lamp", "render_method": "opaque"}}
     if tile_glow:
@@ -809,7 +809,7 @@ def main():
     heartwood = lamp_block("elven_lantern_heartwood", 14, G + "elven_lantern", ["up", "down"], {
         "minecraft:collision_box": solid((-5, 0, -5), (10, 16, 10)),
         "minecraft:selection_box": box((-5, 0, -5), (10, 16, 10))},
-        tile_glow="elven_lantern_glow", map_color="#bd9a58")
+        tile_glow="elven_lantern_glow", map_color="#a7a7a7")
     heartwood["minecraft:block"]["components"]["minecraft:material_instances"].update({
         "*": {"texture": f"{NS}:elven_lamp_heartwood", "render_method": "opaque"},
         "wood": {"texture": f"{NS}:elven_lantern_wood_heartwood", "render_method": "opaque"}})
@@ -817,7 +817,7 @@ def main():
     (BP / "blocks/elven_lantern_arch.json").unlink(missing_ok=True)
     jar = lamp_block("firefly_jar", 11, G + "firefly_jar", ["up"], {
         "minecraft:collision_box": solid((-3, 0, -3), (6, 7, 6)), "minecraft:selection_box": box((-3, 0, -3), (6, 7, 6))},
-        map_color="#e0b048", tile_glow=None, sound="glass")
+        map_color="#a7a7a7", tile_glow=None, sound="glass")
     # One render_method per block: the game rejects opaque mixed with transparent ("MaterialInstances can't mix and
     # match opaque and transparent materials"), so lid, knob, moss and flies are blend too (full alpha = solid; a fly's
     # dark frames are alpha 0, so it still vanishes).
