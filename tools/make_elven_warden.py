@@ -501,55 +501,6 @@ BOATS = ["minecraft:minecart", "minecraft:boat", "minecraft:chest_boat", "lothlo
 RIDING_PRE_ANIMATION = [f"variable.riding_y_offset = {RIDER_DROP} + (query.is_riding_any_entity_of_type(" + ", ".join(f"'{b}'" for b in BOATS) + ") ? -3.0 : 0.0);"]
 
 
-# ---- seated body along the vehicle. The engine keeps a rider's body yaw only within the seat's `lock_rider_rotation` (90 in every
-# boat, none in a minecart) of `rotate_rider_by`, which vanilla boats give as -90 only to a list of families (player, villager,
-# illager, zombie, wandering_trader...) and 0 to anything else (in the back seat and in chest boats: the warden's irongolem family
-# sits sideways). Look and stroll goals keep turning the body within that range, so a seated elf's thighs went through the hull side
-# (owner in game, 1.26.70, 2026-12-16; also in a minecart). The client turns the whole model (root bone `waist`) back along the
-# vehicle: a boat's and a minecart's length is their local x axis, i.e. vehicle yaw - 90 (boat front, where rotate_rider_by -90
-# points) or + 90; in a minecart the nearer end, held with a margin so the body does not flip at 90 degrees. The head keeps looking
-# at its target, at most the boats' lock angle away from the vehicle's length (`relative_to` entity, as look_at_target).
-RIDING_HEAD_TURN = 90.0  # degrees the head may look away from the vehicle's length: the boats' lock_rider_rotation
-RIDING_FLIP_MARGIN = 20.0  # degrees past the side before a minecart rider turns to face the other end
-
-
-def _wrap(x):
-    """Molang: an angle in degrees wrapped to -180..180 (math.mod keeps the dividend's sign)."""
-    return f"(math.mod(math.mod({x} + 180.0, 360.0) + 360.0, 360.0) - 180.0)"
-
-
-# The vehicle's yaw: boats and minecarts are not mobs, and a custom boat's own query.body_y_rotation does not turn its model
-# (boats.md: the hull needs `body_y_rotation - target_y_rotation`), so the ride's body yaw may read 0 for them; then the ride's
-# head yaw stands in. Neither seen in game yet (2026-12-16).
-RIDING_PRE_ANIMATION += [
-    "variable.riding_yaw = query.is_riding ? (query.ride_body_y_rotation != 0.0 ? query.ride_body_y_rotation : query.ride_head_y_rotation) : 0.0;",
-    "variable.riding_turn = query.is_riding ? (query.is_riding_any_entity_of_type(" + ", ".join(f"'{b}'" for b in BOATS) + ") ? "
-    + _wrap("variable.riding_yaw - 90.0 - query.body_y_rotation") + " : 0.0) : 0.0;",
-    "variable.riding_backwards = query.is_riding ? (query.is_riding_any_entity_of_type('minecraft:minecart') ? "
-    f"math.abs(variable.riding_turn) > (variable.riding_backwards ? {90.0 - RIDING_FLIP_MARGIN} : {90.0 + RIDING_FLIP_MARGIN}) : 0.0) : 0.0;",
-    "variable.riding_turn = variable.riding_backwards ? " + _wrap("variable.riding_turn + 180.0") + " : variable.riding_turn;",
-]
-
-
-def riding_turn_animation():
-    """Turns the seated model along the vehicle; replaces look_at_target while riding (same head channel, clamped)."""
-    return {
-        "loop": True,
-        "bones": {
-            "waist": {"rotation": [0.0, "variable.riding_turn", 0.0]},
-            "head": {"relative_to": {"rotation": "entity"}, "rotation": [
-                "query.target_x_rotation",
-                f"variable.riding_turn + math.clamp(query.target_y_rotation - variable.riding_turn, -{RIDING_HEAD_TURN}, {RIDING_HEAD_TURN})",
-                0.0]},
-        },
-    }
-
-
-# look_at_target while standing, the turned head while seated
-RIDING_LOOK = [{"look_at_target": "!query.is_riding"}, {"riding_turn": "query.is_riding"}]
-RIDING_INITIALIZE = ["variable.riding_backwards = 0.0;"]
-
-
 def animations():
     p = "animation.lothlorien.elven_warden"
     cloak_bottom = min(o[1] for _n, bone, o, _s, _r in CUBES if bone == "cloak")
@@ -577,12 +528,6 @@ def animations():
                     "cloak": {"position": [0.0, round(SEAT_HEIGHT - cloak_bottom, 2), 0.0]},
                 },
             },
-            f"{p}.riding_turn": riding_turn_animation(),
-            # the bow arms aim by query.target_y_rotation from the body: take back the seated turn so they still point at the target
-            f"{p}.riding_aim": {
-                "loop": True,
-                "bones": {arm: {"rotation": [0.0, "-variable.riding_turn", 0.0]} for arm in ("rightArm", "leftArm")},
-            },
         },
     }
 
@@ -597,7 +542,7 @@ def controllers():
                 "initial_state": "default",
                 "states": {
                     "default": {"transitions": [{"aiming": "query.has_target"}]},
-                    "aiming": {"animations": ["bow_and_arrow", {"riding_aim": "query.is_riding"}], "transitions": [{"default": "!query.has_target"}]},
+                    "aiming": {"animations": ["bow_and_arrow"], "transitions": [{"default": "!query.has_target"}]},
                 },
             },
         },
@@ -632,15 +577,12 @@ def client_entity():
                 "walk_cloak": "animation.lothlorien.elven_warden.walk_cloak",
                 "idle_sway": "animation.lothlorien.elven_warden.idle_sway",
                 "riding_cloak": "animation.lothlorien.elven_warden.riding_cloak",
-                "riding_turn": "animation.lothlorien.elven_warden.riding_turn",
-                "riding_aim": "animation.lothlorien.elven_warden.riding_aim",
                 **RIDING,
             },
             "scripts": {
-                "initialize": RIDING_INITIALIZE,
                 "pre_animation": ["variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;", *RIDING_PRE_ANIMATION],
                 # riding before holding and bow, as on the skeleton: the bow pose replaces the riding arms
-                "animate": [*RIDING_LOOK, "move", "riding", "holding", "bow", "walk_cloak", "idle_sway", {"riding_cloak": "query.is_riding"}],
+                "animate": ["look_at_target", "move", "riding", "holding", "bow", "walk_cloak", "idle_sway", {"riding_cloak": "query.is_riding"}],
             },
             "render_controllers": ["controller.render.lothlorien.elven_warden"],
             "enable_attachables": True,

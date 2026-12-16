@@ -21,32 +21,18 @@
         "walk_cloak": "animation.lothlorien.elven_warden.walk_cloak",
         "idle_sway": "animation.lothlorien.elven_warden.idle_sway",
         "riding_cloak": "animation.lothlorien.elven_warden.riding_cloak",
-        "riding_turn": "animation.lothlorien.elven_warden.riding_turn",
-        "riding_aim": "animation.lothlorien.elven_warden.riding_aim",
         "riding.body": "animation.humanoid.riding.body",
         "riding.arms": "animation.humanoid.riding.arms",
         "riding.legs": "animation.humanoid.riding.legs",
         "riding": "controller.animation.humanoid.riding"
       },
       "scripts": {
-        "initialize": [
-          "variable.riding_backwards = 0.0;"
-        ],
         "pre_animation": [
           "variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
-          "variable.riding_y_offset = -6.0 + (query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'lothlorien:mallorn_boat', 'lothlorien:mallorn_chest_boat', 'lothlorien:mallorn_heartwood_boat', 'lothlorien:mallorn_heartwood_chest_boat') ? -3.0 : 0.0);",
-          "variable.riding_yaw = query.is_riding ? (query.ride_body_y_rotation != 0.0 ? query.ride_body_y_rotation : query.ride_head_y_rotation) : 0.0;",
-          "variable.riding_turn = query.is_riding ? (query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'lothlorien:mallorn_boat', 'lothlorien:mallorn_chest_boat', 'lothlorien:mallorn_heartwood_boat', 'lothlorien:mallorn_heartwood_chest_boat') ? (math.mod(math.mod(variable.riding_yaw - 90.0 - query.body_y_rotation + 180.0, 360.0) + 360.0, 360.0) - 180.0) : 0.0) : 0.0;",
-          "variable.riding_backwards = query.is_riding ? (query.is_riding_any_entity_of_type('minecraft:minecart') ? math.abs(variable.riding_turn) > (variable.riding_backwards ? 70.0 : 110.0) : 0.0) : 0.0;",
-          "variable.riding_turn = variable.riding_backwards ? (math.mod(math.mod(variable.riding_turn + 180.0 + 180.0, 360.0) + 360.0, 360.0) - 180.0) : variable.riding_turn;"
+          "variable.riding_y_offset = -6.0 + (query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'lothlorien:mallorn_boat', 'lothlorien:mallorn_chest_boat', 'lothlorien:mallorn_heartwood_boat', 'lothlorien:mallorn_heartwood_chest_boat') ? -3.0 : 0.0);"
         ],
         "animate": [
-          {
-            "look_at_target": "!query.is_riding"
-          },
-          {
-            "riding_turn": "query.is_riding"
-          },
+          "look_at_target",
           "move",
           "riding",
           "holding",

@@ -48,47 +48,6 @@
           ]
         }
       }
-    },
-    "animation.lothlorien.elven_warden.riding_turn": {
-      "loop": true,
-      "bones": {
-        "waist": {
-          "rotation": [
-            0.0,
-            "variable.riding_turn",
-            0.0
-          ]
-        },
-        "head": {
-          "relative_to": {
-            "rotation": "entity"
-          },
-          "rotation": [
-            "query.target_x_rotation",
-            "variable.riding_turn + math.clamp(query.target_y_rotation - variable.riding_turn, -90.0, 90.0)",
-            0.0
-          ]
-        }
-      }
-    },
-    "animation.lothlorien.elven_warden.riding_aim": {
-      "loop": true,
-      "bones": {
-        "rightArm": {
-          "rotation": [
-            0.0,
-            "-variable.riding_turn",
-            0.0
-          ]
-        },
-        "leftArm": {
-          "rotation": [
-            0.0,
-            "-variable.riding_turn",
-            0.0
-          ]
-        }
-      }
     }
   }
 }
