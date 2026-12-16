@@ -92,7 +92,7 @@ def block():
             "minecraft:flammable": {"catch_chance_modifier": 60, "destroy_chance_modifier": 100,
                                    "lava_flammable": "never"},
             "minecraft:sound": {"sound": "grass"},
-            "minecraft:map_color": "#e8a828",
+            "minecraft:map_color": "#007c00",  # every vanilla flower on maps
             "minecraft:geometry": {"identifier": f"geometry.{NS}.plant_cross"},
             "minecraft:material_instances": material(0),
             "minecraft:loot": "loot_tables/blocks/nectar_bloom.json",

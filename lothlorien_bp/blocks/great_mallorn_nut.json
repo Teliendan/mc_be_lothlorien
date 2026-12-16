@@ -25,7 +25,7 @@
       "minecraft:sound": {
         "sound": "grass"
       },
-      "minecraft:map_color": "#f0c850",
+      "minecraft:map_color": "#007c00",
       "minecraft:geometry": "geometry.lothlorien.mallorn_sapling",
       "minecraft:material_instances": {
         "*": {

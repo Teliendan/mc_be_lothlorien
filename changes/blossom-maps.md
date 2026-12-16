@@ -2,4 +2,4 @@
 type: fixed
 new_world: false
 ---
-Mallorn blossoms no longer show as grey dots on maps, and Mallorn buttons are no longer drawn on maps.
+Maps now draw the plants of Lothlórien in the same green as vanilla flowers. Mallorn blossoms no longer show as grey dots, and Mallorn buttons are no longer drawn.

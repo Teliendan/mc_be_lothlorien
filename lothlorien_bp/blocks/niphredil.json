@@ -39,7 +39,7 @@
       "minecraft:sound": {
         "sound": "grass"
       },
-      "minecraft:map_color": "#eef0e8",
+      "minecraft:map_color": "#007c00",
       "minecraft:geometry": "geometry.lothlorien.plant_cross",
       "minecraft:material_instances": {
         "*": {

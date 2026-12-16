@@ -41,4 +41,4 @@ Rule `entity.group_removal_strips_base`: removing a component group strips its c
 
 ## Blocks that maps do not draw (2026-12-16, 1.26.70)
 
-Rule `block.map_color_missing`. No map colour on purpose, as their vanilla counterparts: `phial_light` (light block), `mallorn_blossom` (pink petals; it had the generator's forgotten grey `#808080`), `mallorn_button` and `mallorn_heartwood_button` (buttons). Every other block has one. Flowers and saplings keep their own colours; vanilla draws all flowers `#007c00` (undecided by the owner).
+Rule `block.map_color_missing`. No map colour on purpose, as their vanilla counterparts: `phial_light` (light block), `mallorn_blossom` (pink petals; it had the generator's forgotten grey `#808080`), `mallorn_button` and `mallorn_heartwood_button` (buttons). Every other block has one. Flowers, ferns, corn and saplings are the vanilla plant green `#007c00`, not their petal colour (owner, 2026-12-16).
