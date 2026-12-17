@@ -137,20 +137,12 @@ function updateDepth() {
   }
 }
 
-// `/scriptevent lothlorien:depth` reports the estimate and times it, so the cost of the
-// probing can be judged: the same estimate is repeated BENCH_RUNS times.
-const BENCH_RUNS = 200;
-
+// `/scriptevent lothlorien:depth` reports the estimate: class, nearest border distance and worst-case probe count.
 function reportDepth(player) {
   const result = playerDepth(player);
   const probes = probeCount();
-  const t0 = Date.now();
-  for (let i = 0; i < BENCH_RUNS; i++) playerDepth(player);
-  const ms = (Date.now() - t0) / BENCH_RUNS;
   const dist = result.distance === Infinity ? `>${result.beyond}` : result.distance;
-  player.sendMessage(
-    message("depth.report", depthLabel(result), dist, probes, ms.toFixed(3), BENCH_RUNS)
-  );
+  player.sendMessage(message("depth.report", depthLabel(result), dist, probes));
 }
 
 function onScriptEvent(event) {

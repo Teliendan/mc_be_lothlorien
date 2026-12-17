@@ -341,8 +341,8 @@ lothlorien.message.depth.uncertain=%s?
 lothlorien.message.debug.actionbar=%s%s§r [%s] hostiles r%s: %s in Lórien / %s
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] depth: %s -> %s. Translate labels; retain technical tokens and commands.
 lothlorien.message.depth.changed=[lothlorien] depth: %s -> %s
-## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes, %s ms per estimate (average of %s). Translate labels; retain technical tokens and commands.
-lothlorien.message.depth.report=[lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes, %s ms per estimate (average of %s)
+## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes. Translate labels; retain technical tokens and commands.
+lothlorien.message.depth.report=[lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] debug readout on. Translate labels; retain technical tokens and commands.
 lothlorien.message.debug.on=[lothlorien] debug readout on
 ## Context: Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] debug readout off. Translate labels; retain technical tokens and commands.

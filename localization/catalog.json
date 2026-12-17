@@ -9554,9 +9554,9 @@
           }
         },
         "lothlorien.message.depth.report": {
-          "source": "[lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes, %s ms per estimate (average of %s)",
+          "source": "[lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes",
           "context": {
-            "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes, %s ms per estimate (average of %s). Translate labels; retain technical tokens and commands.",
+            "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes. Translate labels; retain technical tokens and commands.",
             "location": "lothlorien_rp: chat or action bar",
             "trigger": "Player runs the relevant diagnostic command or enables the debug readout.",
             "tone": "Technical and concise",
@@ -9581,57 +9581,47 @@
               "name": "probe_count",
               "type": "string",
               "meaning": "probe_count: worst-case number of biome probes"
-            },
-            {
-              "name": "milliseconds",
-              "type": "string",
-              "meaning": "milliseconds: diagnostic timing, three decimal digits"
-            },
-            {
-              "name": "benchmark_runs",
-              "type": "string",
-              "meaning": "benchmark_runs: number of repeated estimates"
             }
           ],
           "translations": {
             "cs_CZ": {
-              "text": "[lothlorien] hloubka %s (nejbližší okraj ~%s bloků); nejvýše %s sond, %s ms na odhad (průměr z %s)",
-              "based_on": "bc581b25dc2bb7a0b442a77e36ba3c111599c1a8ea987e065ffb726aeaad6dbd",
+              "text": "[lothlorien] hloubka %s (nejbližší okraj ~%s bloků); nejvýše %s sond",
+              "based_on": "0a6dd7e173dbdeb7a01d684a2825b66dfd7e2a7692a9efd88aa4102b698910e8",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "[lothlorien] profundidad %s (borde más cercano ~%s bloques); máximo %s sondeos, %s ms por estimación (media de %s)",
-              "based_on": "bc581b25dc2bb7a0b442a77e36ba3c111599c1a8ea987e065ffb726aeaad6dbd",
+              "text": "[lothlorien] profundidad %s (borde más cercano ~%s bloques); máximo %s sondeos",
+              "based_on": "0a6dd7e173dbdeb7a01d684a2825b66dfd7e2a7692a9efd88aa4102b698910e8",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "[lothlorien] profundidad %s (borde más cercano ~%s bloques); máximo %s sondeos, %s ms por estimación (promedio de %s)",
-              "based_on": "bc581b25dc2bb7a0b442a77e36ba3c111599c1a8ea987e065ffb726aeaad6dbd",
+              "text": "[lothlorien] profundidad %s (borde más cercano ~%s bloques); máximo %s sondeos",
+              "based_on": "0a6dd7e173dbdeb7a01d684a2825b66dfd7e2a7692a9efd88aa4102b698910e8",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "[lothlorien] profundidade %s (fronteira mais próxima ~%s blocos); máximo %s sondagens, %s ms por estimativa (média de %s)",
-              "based_on": "bc581b25dc2bb7a0b442a77e36ba3c111599c1a8ea987e065ffb726aeaad6dbd",
+              "text": "[lothlorien] profundidade %s (fronteira mais próxima ~%s blocos); máximo %s sondagens",
+              "based_on": "0a6dd7e173dbdeb7a01d684a2825b66dfd7e2a7692a9efd88aa4102b698910e8",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "[lothlorien] profundidade %s (limite mais próximo ~%s blocos); máximo %s sondagens, %s ms por estimativa (média de %s)",
-              "based_on": "bc581b25dc2bb7a0b442a77e36ba3c111599c1a8ea987e065ffb726aeaad6dbd",
+              "text": "[lothlorien] profundidade %s (limite mais próximo ~%s blocos); máximo %s sondagens",
+              "based_on": "0a6dd7e173dbdeb7a01d684a2825b66dfd7e2a7692a9efd88aa4102b698910e8",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "[lothlorien] Tiefe %s (nächster Rand ~%s Blöcke); höchstens %s Proben, %s ms pro Schätzung (Mittel aus %s)",
-              "based_on": "bc581b25dc2bb7a0b442a77e36ba3c111599c1a8ea987e065ffb726aeaad6dbd",
+              "text": "[lothlorien] Tiefe %s (nächster Rand ~%s Blöcke); höchstens %s Proben",
+              "based_on": "0a6dd7e173dbdeb7a01d684a2825b66dfd7e2a7692a9efd88aa4102b698910e8",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "[lothlorien] profondeur %s (lisière la plus proche ~%s blocs) ; au maximum %s sondages, %s ms par estimation (moyenne sur %s)",
-              "based_on": "bc581b25dc2bb7a0b442a77e36ba3c111599c1a8ea987e065ffb726aeaad6dbd",
+              "text": "[lothlorien] profondeur %s (lisière la plus proche ~%s blocs) ; au maximum %s sondages",
+              "based_on": "0a6dd7e173dbdeb7a01d684a2825b66dfd7e2a7692a9efd88aa4102b698910e8",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "[lothlorien] głębokość %s (najbliższy skraj ~%s bloków); maks. %s prób, %s ms na oszacowanie (średnia z %s)",
-              "based_on": "bc581b25dc2bb7a0b442a77e36ba3c111599c1a8ea987e065ffb726aeaad6dbd",
+              "text": "[lothlorien] głębokość %s (najbliższy skraj ~%s bloków); maks. %s prób",
+              "based_on": "0a6dd7e173dbdeb7a01d684a2825b66dfd7e2a7692a9efd88aa4102b698910e8",
               "status": "ai-draft"
             }
           }
