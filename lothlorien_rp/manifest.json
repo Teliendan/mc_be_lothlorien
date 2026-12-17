@@ -5,7 +5,7 @@
         "description": "pack.description",
         "uuid": "d535a52f-4844-41f8-a99f-343476d5c9dd",
         "pack_scope": "world",
-        "version": "0.9.4",
+        "version": "1.0.0",
         "min_engine_version": "1.26.70"
     },
     "modules": [
@@ -18,7 +18,7 @@
     "dependencies": [
         {
             "uuid": "f1017fe8-4525-4d1b-9e5d-8e1c13851057",
-            "version": "0.9.4"
+            "version": "1.0.0"
         }
     ],
     "capabilities": [

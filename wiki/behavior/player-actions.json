@@ -573,7 +573,7 @@
     "evidence": [
       {
         "path": "lothlorien_rp/manifest.json",
-        "sha256": "403d349f78b7800d31875a221cec98f3a5846d4cc4c15d20b29a04118380f108"
+        "sha256": "767aede77dd1a3c768f06c36e201eeff209823b68e5bb629b7c735bcaa7961b9"
       },
       {
         "path": "lothlorien_rp/render_controllers/mallorn_boat.render_controllers.json",

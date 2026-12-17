@@ -2,6 +2,56 @@
 
 Player-facing changes of each published release, newest first.
 
+## 1.0.0 (2026-12-17)
+
+> ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
+
+> Changes marked 🌱 appear only in newly generated chunks: explore new areas or start a new world.
+
+### New
+
+- **Ground Squirrel**: On its errand a squirrel now really digs: head down, paws scratching, crumbs of earth and a quiet scraping sound.
+- **Unicorn**: Unicorns now graze now and then, swish their tails and rear when they leap under a rider. You hear their hooves change on wood, their jumps and landings, a snort at the gallop and their eating. A wild unicorn munches each Elanor you offer it; hearts appear when it bonds with you. Riding shows a proper hint for getting off, and a full power jump no longer hurts it.
+- Stripping a Mallorn log or wood sends bark flakes flying, collecting morning dew flicks up a few droplets, and bottling nectar lets golden drops fall from the bloom, so you can see that your click worked.
+- With Vibrant Visuals on, Elven Lanterns and the Elven Chandelier cast warm light with shadows. A Firefly Jar lights its surroundings warm yellow, the Star Canopy pale blue and the Phial of Galadriel star-white.
+- When the central tree of an Elven village stands in a lake or a river, its rope now comes down to a small harbour: a landing with lanterns and cushions, a low jetty where swimmers can climb out, and a moored Mallorn Boat you may take. A small pond under the tree is filled with grass instead. 🌱
+
+### Changed
+
+- **Athelas Salve**: Its icon is now a small jar with a wide cork lid instead of a narrow bottle.
+- **Elven Cloak**: The worn cloak is now green with a gold hem, shaded folds and a hood hanging on the back. Its inventory icon shows the same hooded cloak.
+- **Elven Rope**: Climbing up or sliding down a rope now makes a soft rustling sound. Holding still on it stays silent.
+- **Elven Rope**: Your arm now swings when you hang or extend a rope, seen by other players and in third-person view.
+- **Lembas Dough**: In the Creative inventory it now sits next to the other Lembas, in the food group of the Equipment tab.
+- **Lembas**: The Lembas icons are redrawn: the dough is a kneaded ball, the cake carries a stamped Mallorn leaf, and wrapped Lembas shows the same cake half covered by a Mallorn leaf.
+- **Elf**: The Woodwright now sells 4 Mallorn Logs for an emerald, or 3 when the forest is uneasy about you, and pays an emerald for 5 iron ingots, or for 4 when you are a Friend, or 6 when the forest is uneasy about you.
+- **Lessons and requests**: The greeting in the Loremaster's book now lines up with the rest of the page, and the main menu uses game items as icons: an enchanted book for the teaching, a bundle for a task from the kin and a Nether Star for the farewell.
+- Fed animals now sound like their vanilla cousins: deer and white deer munch like horses, songbirds like parrots, and swans and butterflies eat quietly. White deer and squirrels also munch when they eat an acorn from your hand: you hear it and see the crumbs.
+- Maps now draw Lothlórien in the colours of vanilla maps: flowers and saplings are plant green, Mallorn wood is pale grey or birch yellow. Ropes, buttons and blossoms are no longer drawn, like ladders, buttons and pink petals.
+- The Miruvor skins, Athelas Salve, Mallorn Nectar, the dew bottles and the Bottle of Fireflies now share one group, Elven Flasks, in the Equipment tab of the Creative inventory.
+- The four gifts of Galadriel (the Bow of the Galadhrim, the Elven Cloak, the Silver Belt and the Phial) now have light blue names, like the Great Mallorn Nut.
+- Vines and vanilla leaves in Lothlórien are now fresh green like the grass instead of brownish gold, and leaf litter is golden. Maps show the same green.
+- A note block on top of a Star Canopy now plays the bass drum, on a Firefly Jar the hi-hat, and on a Deer Antler the xylophone.
+- Elanor, Niphredil, Athelas and Golden Fern now stand slightly off-centre, each in its own place, instead of lining up in neat rows. This applies to the ones you plant or grow with bone meal and to wild ones in newly generated areas. Flowers in pots and in Elven garden beds stay centred.
+- All internal names changed. Convert existing worlds with the world converter linked at the top before you update, or Lothlórien blocks, items and creatures in them disappear and the forest there becomes another biome. New worlds are not affected. ⚠
+- The golden light of Lothlórien is gentler: the midday sun and the haze in the distance are paler, so wood, stone and grass keep more of their own colours.
+- On slopes and over water, the trunks of Elven village trees now run straight down and spread their roots on the ground or the lake bed, and so do the balcony pillars. Under water they stand bare, and long trunks carry a few low leafy branches above. The thick ring of roots halfway up the trunk and the log walls beside it are gone. 🌱
+
+### Fixed
+
+- **Phial of Galadriel**: Standing still with its light on no longer fills the Content Log with errors.
+- **Elf**: Healers no longer heal through a wall that stands between them and you.
+- **Elf**: Elves and Elven Wardens now sit in boats and minecarts instead of standing in them; robes, coats and cloaks fold over their knees.
+- In a Mallorn boat, the hint above the hotbar now tells you how to get out instead of showing a raw text key.
+- Riders in a Mallorn boat no longer spin round with their legs through the hull: mobs and players are held facing as in a vanilla boat.
+- In Creative, picking a Western Corn plant, a Mallorn double slab or a rope hanging in a village now gives you the seeds, the slab or the Elven Rope, instead of an item without a proper icon and name, and the name that pops up above the hotbar is the item's, not the block's.
+- Animals eating Western Corn Grain, Elanor, Niphredil, Mallorn Blossom or Nectar Blooms now drop crumbs in the food's colours instead of blue or white specks.
+- The bench in Elven gardens has its armrests right beside the seat instead of one block away from it. 🌱
+- The Loremaster no longer climbs onto the bookshelves in Elven villages: a jar of fireflies now stands on the shelf behind the lectern. 🌱
+- Bone meal on a Mallorn sapling now makes its usual sound.
+- Under water in Lothlórien you now hear the muffled rumble and bubbles of other waters, instead of the rustling of leaves.
+- Elven villages built on a slope have their Elven rope again: it no longer disappears when the foot of the central Mallorn stands in the ground. 🌱
+
 ## 0.9.4 (2026-12-15)
 
 > Changes marked 🌱 appear only in newly generated chunks: explore new areas or start a new world.
