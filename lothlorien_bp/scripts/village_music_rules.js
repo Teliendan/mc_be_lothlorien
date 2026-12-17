@@ -4,7 +4,7 @@
 // Playback per player: play(piece) replaces whatever music runs (vanilla biome music included) and queues REST_ID, a short silent track looped,
 // so the music channel stays busy through the interval and the vanilla forest score cannot start in between. The next piece replaces the rest.
 // Leaving: only after LEAVE_TICKS outside, so briefly crossing the edge neither stops nor restarts a piece; the "stop" fades into one unlooped rest.
-// `fade` is the overlap with the track being replaced (/music semantics). Queue clearing and biome-music return need the game (AUDIO.md).
+// `fade` is the overlap with the track being replaced (/music semantics). Queue clearing and biome-music return need the game (AUDIO.md, open listening checks).
 
 export const CHECK_TICKS = 40;
 export const LEAVE_TICKS = 200;
