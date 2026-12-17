@@ -9,7 +9,8 @@ import { SUPPORT_POLICIES } from "../lothlorien_bp/scripts/support_policies.js";
 import { createNeighborSupport } from "../lothlorien_bp/scripts/support_neighbor.js";
 import { supportOffset } from "../lothlorien_bp/scripts/antler_rules.js";
 import { cornSoilAllowed, CORN_ORIGIN } from "../lothlorien_bp/scripts/crop_rules.js";
-import { planRopeFit, TERRAIN } from "../lothlorien_bp/scripts/village_repair.js";
+import { planRopeFit } from "../lothlorien_bp/scripts/village_repair.js";
+import { ropeRests } from "../lothlorien_bp/scripts/village_blocks.js";
 import { COLLISION_SEARCH, coverSurface, hasCollisionBelow, vanillaCoverSurface } from "../lothlorien_bp/scripts/cover_rules.js";
 
 const here = (path) => new URL(path, import.meta.url);
@@ -64,7 +65,7 @@ async function build() {
   };
   const rope = await load("elven_rope.js", ropeContext);
   const adapter = await load("support_motion.js", { ...worldUtil, SUPPORT_POLICIES, createNeighborSupport, supportOffset, cornSoilAllowed, CORN_ORIGIN,
-    coverSurface, hasCollisionBelow, permFace: rope.permFace, queueRopeRemoval: rope.queueRopeRemoval, TERRAIN, system });
+    coverSurface, hasCollisionBelow, permFace: rope.permFace, queueRopeRemoval: rope.queueRopeRemoval, ropeRests, system });
   const component = components.get("tel_lothlorien:motion_support");
   const drain = () => { while (jobs.length) { const job = jobs.shift(); while (!job.next().done); } };
   // The engine's event: one change on one side; the live world already shows the new block.
@@ -370,6 +371,15 @@ test("rope: the village rope fit turns the buried pieces into ground and the rop
     assert.deepEqual([0, 1, 2].map((y) => at(0, y, 0)), ["minecraft:dirt", "minecraft:dirt", "minecraft:grass_block"]);
     for (let y = 3; y <= 16; y++) assert.equal(at(0, y, 0), HANGING, `rope piece at ${y} (${batched ? "one tick" : "several ticks"})`);
     assert.equal(w.items.length, 0, "no rope dropped");
+  }
+});
+// The harbour (village_harbor.js) lays its landing over the lowest piece of a rope that hung down to the water (owner in game: the rope was gone).
+test("rope: a lowest piece that becomes a landing plank leaves the rope above hanging", async () => {
+  for (const after of ["tel_lothlorien:mallorn_planks", "tel_lothlorien:mallorn_heartwood_planks"]) {
+    const w = await ropeWorld(4);
+    w.put({ x: 0, y: 0, z: 0 }, after);
+    w.component.onNeighborChanged(w.event(w.column[1], "Down", ROPE, after)); w.drain();
+    assert.equal(w.items.length, 0, after);
   }
 });
 test("rope: a piece below that becomes a moving block, water or air still takes the rope", async () => {

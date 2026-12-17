@@ -42,6 +42,7 @@ Changes are one-shot: existing structures do not regenerate.
   The table constants are the picture the owner approved. One hidden `light_block_13` over the landing keeps every walk cell at light >= 8.
 - **Fit:** the jetty needs open water on its side, else it is mirrored, else there is only the landing. Roots standing up through the landing in shallow water make way; a log that goes on above the headroom (trunk, pillar) does not.
   No harbour if the way from the rope to the edge is blocked or the shore takes more than 12 of the 32 landing cells.
+- **Rope:** the landing plank replaces the rope's lowest piece; `ropeRests` (`village_blocks.js`) keeps the rope above hanging, else `ropeRemainder` (`support_motion.js`) drops all of it [in game].
 - **Things:** planted pots, cushions (`furnish/` structures) and the boat are placed by `placeThingsGen` (`village_populate.js`), one per step, once: a taken boat does not come back.
 - Boat yaw: the bow lies 90 degrees left of the entity's yaw (yaw 0 = bow east). Untested in game.
 

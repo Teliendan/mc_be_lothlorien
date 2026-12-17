@@ -186,7 +186,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/support_motion.js",
-          "sha256": "98060abefa3630e821865e5a67587da45b04b01e36a211a3f0086cea95a0d8dc"
+          "sha256": "0ed732c1b7ed7405ee216d988b9c622fdaf7e4aeab29151c7c319b89605af500"
         },
         {
           "path": "lothlorien_bp/feature_rules/deer_antler_drop_feature_rules.json",
@@ -3150,7 +3150,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/support_motion.js",
-          "sha256": "98060abefa3630e821865e5a67587da45b04b01e36a211a3f0086cea95a0d8dc"
+          "sha256": "0ed732c1b7ed7405ee216d988b9c622fdaf7e4aeab29151c7c319b89605af500"
         },
         {
           "path": "lothlorien_bp/scripts/support_neighbor.js",

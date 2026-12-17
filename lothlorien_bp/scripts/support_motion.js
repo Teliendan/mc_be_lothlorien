@@ -6,7 +6,7 @@ import { permFace, queueRopeRemoval } from "./elven_rope.js";
 import { readBlock } from "./world_util.js";
 import { cornSoilAllowed, CORN_ORIGIN } from "./crop_rules.js";
 import { coverSurface, hasCollisionBelow } from "./cover_rules.js";
-import { TERRAIN } from "./village_repair.js";
+import { ropeRests } from "./village_blocks.js";
 
 // Support survival by native neighbour change (Minecraft 1.26.70, minecraft:neighbor_change + onNeighborChanged;
 // docs/BLOCK_SUPPORT.md). Every definition in support_policies.js carries `tel_lothlorien:motion_support` and declares the
@@ -48,7 +48,7 @@ export const support = createNeighborSupport({ describe: describeSupport, read: 
 // Rope remainder: a piece pushed or popped natively (a piston moved its wall, a command, a player) leaves the rest
 // hanging. A rope piece that sees its up or down neighbour change from a piece of its own rope to anything else removes
 // its side of the rope (queued: a 64-piece rope is one walk, the other pieces' events find it gone). Except a lower
-// piece that became ground: the village rope fit buries the foot of a rope on a slope, the rope above hangs on.
+// piece that became ground or a landing plank: the village rope fit buries the foot of a rope on a slope, the harbour lays its landing over it; the rope above hangs on.
 function ropeRemainder(event) {
   const block = event.block;
   if (!isRope(block.typeId)) return;
@@ -56,7 +56,7 @@ function ropeRemainder(event) {
   for (const change of event.getChanges()) {
     const direction = String(change.direction).toLowerCase();
     if ((direction === "up" || direction === "down") && permFace(change.previousPermutation) === face &&
-        permFace(change.blockPermutation) !== face && !(direction === "down" && TERRAIN.test(change.blockPermutation?.type.id))) {
+        permFace(change.blockPermutation) !== face && !(direction === "down" && ropeRests(change.blockPermutation?.type.id))) {
       queueRopeRemoval(event.dimension ?? block.dimension, block.location, face);
       return;
     }
