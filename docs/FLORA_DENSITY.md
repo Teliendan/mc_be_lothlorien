@@ -1,65 +1,84 @@
-# Flora density comparison
+# Flora density against vanilla biomes
 
-Date: 2026-10-04. Sources: current Lothlorien pack JSON and installed vanilla reference (1.26.52, including definitions introduced in 1.26.50). Static configuration analysis; not measured in generated worlds. No pack changes.
+Static analysis of the pack JSON against the vanilla reference (`reference/vanilla/current`, definitions up to 1.26.50): expected
+placement **attempts per 16x16 chunk**, before rejection. Not successfully placed plants, not ground coverage; nothing was
+measured in generated worlds (no equal-area plot counts per biome exist). How the plants are built: `FLORA_BLOCKS.md`; world
+generation: `WORLDGEN.md`.
 
 ## Placement rules and owner decisions
 
-From the technical notes (2026-11-12). `single_block_feature` uses `enforce_placement_rules: true`, so the plants' `placement_filter` decides where they stand. Zone rules use `query.noise(origin/120)`;
-the lesson of the tuning: **noise thresholds are very steep** (0.3 gave "many", 0.5 gave none), so every flower has a sparse baseline everywhere plus noise zones; do not go above about 0.4 on a
-zone rule without a baseline. Elanor and Niphredil zones are independent noise fields. Current values live in `feature_rules/*_patch_*` and `*_sparse_*` (e.g. Elanor zone threshold 0.4, 2 iterations;
-golden fern: rule 1 iteration, 1 chunk in 2, patch feature 10 tries within +-4 blocks (current JSON, 2026-11-12), cut back after the owner found it too much on 2026-10-02; the table below counts 5 attempts per chunk); densities and their owner decisions: `FLORA_DENSITY.md`. Extra vanilla fern and
-`short_grass` rules add ground cover. The decorative two-block wild flowers (rose bush, peony, lilac) never worked natively and were removed (owner, 2026-10-02); "Elven roses" as our own plant is an idea only.
+- `single_block_feature` uses `enforce_placement_rules: true`, so each plant's `placement_filter` decides where it stands.
+- Each flower has a **sparse baseline everywhere** (`*_sparse_feature_rules`) plus a **noise zone** (`*_patch_feature_rules`, iterations
+  from `query.noise(...)`). Noise thresholds are very steep (general lesson: `bedrock-worldgen` `references/06-biomes.md`): do
+  not raise a zone rule above about 0.4 without a baseline. The four zones are independent noise fields:
 
-Since 2026-12-16 each `single_block_feature` of the four plants draws its off-centre spot from nine equally weighted
-entries of one `places_block` list (`tools/make_flower_spots.py`); the number of attempts below is unchanged.
+| Plant | Zone noise (divisor, threshold) | Zone rule | Patch scatter | Sparse baseline |
+| --- | --- | --- | --- | --- |
+| Elanor | 120, > 0.4 | 2 iterations | 4 tries, gaussian +-2 | 3 tries, chance 1/3 |
+| Niphredil | 100, > 0.35 | 2 iterations | 4 tries, +-2 | 3 tries, 1/5 |
+| Athelas | 90, > 0.3 | 1 iteration, chance 2/3 | 8 tries, +-3 | 4 tries, 1/7 |
+| Western corn | 110, > 0.4 | 1 iteration, chance 1/2 | 7 tries, +-2 | 3 tries, 1/14 |
+| Golden fern | none | 1 iteration, chance 1/2 | 10 tries, +-4 | none (always on) |
 
-## Meaning of density
+- Golden fern was cut back to this after the owner found it too much. Plain fern 22 tries and extra short grass 60 tries (gaussian
+  +-5 / +-6) are one iteration per chunk; vanilla fern and `short_grass` rules still add ground cover.
+- The decorative two-block wild flowers (rose bush, peony, lilac) never worked natively and were removed (owner); "Elven roses"
+  as our own plant is an idea only.
+- Each plant's `single_block_feature` picks its off-centre spot from nine equally weighted entries of one `places_block` list
+  (`tools/make_flower_spots.py`); the attempts below are unchanged.
 
-Numbers below are expected placement attempts per 16x16 chunk, before rejection, not successfully placed plants or percentage ground coverage. Multiply feature-rule iterations by scatter probability and nested scatter iterations. Noise zones are conditional; their area fractions are unknown. Features can spill across chunk borders. Vertical offsets, terrain, air-only replacement, survival rules and competing plants affect success. Tree aggregates also stop at their first failed child.
+## Lothlorien ground plants (attempts per chunk)
 
-## Lothlorien ground plants
-
-| Plant | Baseline attempts/chunk | Additional attempts when its noise zone is active |
+| Plant | Baseline | Extra where its zone is active |
 | --- | ---: | ---: |
 | Custom extra short grass | 60 | 0 |
-| Inherited vanilla grass scatter (modern/nonlegacy generation) | 32 | 0 |
+| Inherited vanilla grass scatter (nonlegacy generation) | 32 | 0 |
 | Plain fern | 22 | 0 |
 | Golden fern | 5 (10 x 1/2) | 0 |
 | Elanor | 1 (3 x 1/3) | 8 (2 x 4) |
 | Niphredil | 0.6 (3 x 1/5) | 8 (2 x 4) |
 | Athelas | 0.5714 (4 x 1/7) | 5.3333 (8 x 2/3) |
 | Western corn | 0.2143 (3 x 1/14) | 3.5 (7 x 1/2) |
-| Total | 121.3857 | Up to 24.8333 extra |
+| Total | 121.39 | up to 24.83 |
 
-Thus the expected ground-plant budget is 121.39 outside all zones, at most 146.22 where every zone is active. The biome-wide mean lies between these values; it cannot be computed from thresholds alone. Flower/herb/corn attempts specifically are 2.39 baseline, rising to 27.22 with all zones active. Golden fern is counted separately.
-
-Lothlorien also inherits the generic flower scatter: 64 attempts with probability 1/32, or 2 expected attempts/chunk. Including that gives ground-plant totals of 123.39 to 148.22. Rare mushrooms, pumpkins, reeds and waterside firefly bushes are excluded from these totals.
-
-Sources: `lothlorien_bp/feature_rules/*`, corresponding `lothlorien_bp/features/*`; vanilla `vanilla_1.21.60/feature_rules/overworld_after_surface_tall_grass_feature_rules.json`, `features/scatter_tall_grass_feature.json`; `vanilla_1.26.50/feature_rules/overworld_after_surface_flowers_feature_rules.json` and `vanilla_1.21.60/features/scatter_overworld_flower_feature.json`.
+- Outside all zones 121.39, at most 146.22 where every zone is active; the biome-wide mean lies between (area fractions of the
+  zones are unknown). Flower, herb and corn attempts alone: 2.39 baseline, 27.22 with every zone active.
+- The biome also inherits the vanilla generic flower scatter (64 tries x chance 1/32 = 2 per chunk): totals 123.39 to 148.22. Rare
+  mushrooms, pumpkins, reeds and waterside firefly bushes are not counted.
+- Sources: `lothlorien_bp/feature_rules/*` and `features/*`; vanilla `vanilla_1.21.60` `overworld_after_surface_tall_grass_feature_rules`
+  and `scatter_tall_grass_feature` (32 tries; the 1.18.0 file had 90), `overworld_after_surface_flowers_feature_rules`,
+  `scatter_overworld_flower_feature`.
 
 ## Comparable vanilla biomes
 
-| Biome | Exposed flower budget per chunk | Grass/other foliage |
+| Biome | Flower attempts per chunk | Grass and other foliage |
 | --- | ---: | --- |
-| Forest | 2 generic flower attempts | Engine-defined legacy forest foliage; bush scatter also eligible |
-| Birch forest | 96 wildflower attempts + 2 generic flower attempts | Engine-defined legacy forest foliage; bush scatter also eligible |
-| Old-growth birch forest (`birch_forest_mutated`) | 96 wildflower attempts + 2 generic flower attempts | Engine-defined legacy forest foliage; bush scatter also eligible |
-| Flower forest | 144 flower attempts | 32 generic grass attempts in nonlegacy generation, plus engine-defined flower-forest foliage |
+| Forest | 2 (generic) | engine-defined legacy forest foliage; bush scatter also eligible |
+| Birch forest, old-growth birch (`birch_forest_mutated`) | 96 wildflower + 2 generic | same |
+| Flower forest | 144 | 32 generic grass in nonlegacy generation plus engine-defined flower-forest foliage |
 
-Wildflowers: 3 x 1/2 x 64 = 96. Flower forest: 3 x 1/2 x 96 = 144. Generic flowers: 1/32 x 64 = 2. Birch wildflower filters require birch + forest and exclude hills, but do not exclude mutated. Old birch has `overworld_generation`, which the generic flower rule accepts.
-
-Forest and birch tags exclude the modern generic grass rule; they call `minecraft:legacy:forest_foliage_feature` instead. Flower forest calls `minecraft:legacy:flower_forest_foliage_feature`. These engine-defined routines do not expose internal counts in the installed JSON. A rule with one iteration invoking such a routine does not mean one plant or one tree. Consequently no exact total forest/birch density ratio is justified by these files.
-
-Sources: newest matching biome definitions in `vanilla_1.26.50/biomes`; `vanilla_1.21.70/feature_rules/birch_forest_before_surface_wildflowers_feature_rules.json` and `features/scatter_birch_forest_wildflowers_feature.json`; `vanilla_1.21.60/feature_rules/flower_forest_after_surface_flowers_feature_rules.json` and `features/scatter_flower_forest_flower_feature.json`; `vanilla_1.26.50/feature_rules/forest_first_foliage_feature.json`; `vanilla_1.18.0/feature_rules/flower_forest_first_foliage_feature.json`.
+- Wildflowers 3 x 1/2 x 64 = 96; flower forest 3 x 1/2 x 96 = 144; generic 1/32 x 64 = 2. The birch wildflower filter requires
+  birch + forest and excludes hills but not mutated; old birch has `overworld_generation`, which the generic flower rule accepts.
+- Forest and birch tags exclude the modern generic grass rule and call `minecraft:legacy:forest_foliage_feature` instead (flower
+  forest: `legacy:flower_forest_foliage_feature`). These engine routines expose no counts, and one rule iteration does not mean
+  one plant: **no exact forest/birch density ratio can be derived from the files.**
+- Sources: `vanilla_1.26.50/biomes`; `vanilla_1.21.70` `birch_forest_before_surface_wildflowers_feature_rules` and
+  `scatter_birch_forest_wildflowers_feature`; `vanilla_1.21.60` `flower_forest_after_surface_flowers_feature_rules` and
+  `scatter_flower_forest_flower_feature`; `vanilla_1.18.0` `forest_first_foliage_feature` and `flower_forest_first_foliage_feature`.
 
 ## Tree-associated ground cover
 
-Lothlorien schedules 5 tree attempts/chunk. Its aggregate orders tree, blossoms (5 tries), leaf carpet (90 tries), then nectar blooms (8 tries in elevated positions). If every preceding child succeeds, this allows 25 blossom, 450 leaf-carpet and 40 elevated nectar-bloom attempts per chunk. Actual dispatch can be much lower because of tree failure and aggregate early-out. Nectar blooms are not ground flora.
+- Lothlorien schedules 5 tree attempts per chunk (`select_mallorn_tree_with_litter_feature`, an aggregate with `early_out:
+  first_failure`): tree, then blossoms (5 tries), leaf carpet (90 tries), then nectar blooms (8 tries, elevated; not ground flora).
+  If every child succeeds that is 25 blossom, 450 leaf-carpet and 40 nectar-bloom attempts per chunk; the real number is far lower
+  because a failed tree stops its aggregate.
+- Vanilla `scatter_leaf_litter_feature` (`vanilla_1.21.70`) has 96 attempts per invocation against our 90 (about 94 %), footprint
+  gaussian +-4 against our +-5. A per-chunk ratio needs vanilla tree frequency and wrapper conditions. Segmented cover states make
+  occupied-block counts differ from visible coverage.
 
-Vanilla `vanilla_1.21.70/features/scatter_leaf_litter_feature.json` has 96 litter attempts per invocation, compared with our 90. Our footprint is gaussian +/-5 horizontally, vanilla +/-4. Our per-invocation litter budget is similar (94%), but vanilla tree frequency and wrapper conditions are needed before inferring a per-chunk ratio. Segmented cover states also make occupied-block counts differ from visible coverage.
+## Interpretation
 
-## Interpretation and a fair in-game measurement
-
-Lothlorien puts most of its ground-plant budget into grass and ferns (119 attempts/chunk including inherited grass). Its custom flowers/herbs are much less frequent than the explicit flower/wildflower scatters in flower forest and birch forests. Tree-associated carpet is a separate large budget and can dominate visual coverage. Attempts alone do not establish that the forest floor is denser or sparser overall.
-
-For actual placement density, sample multiple fresh interior areas in each biome, away from borders and water. Use equal areas (for example ten 64x64 plots per biome), and report plant-bearing ground columns per 256 columns separately for grass, ferns, flowers/herbs, and litter/blossoms. Count lower halves of tall plants once; exclude canopy nectar blooms. Report segmented cover area separately from occupied cover blocks. Compare both all ground and eligible soil, with canopy/open-ground breakdowns, and summarize plot variation. These measurements have not been performed.
+Most of the ground-plant budget is grass and ferns (119 attempts per chunk with the inherited grass). The custom flowers, herbs and
+corn are much rarer than the explicit wildflower scatters of flower and birch forests. The tree-associated carpet is a separate
+large budget and can dominate what the eye sees. Attempts alone do not show whether the forest floor is denser or sparser than
+vanilla's.
