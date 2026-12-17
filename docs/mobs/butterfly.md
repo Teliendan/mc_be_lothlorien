@@ -1,7 +1,7 @@
 # Butterfly (`lothlorien:butterfly`) - design sheet
 
 2026-10-11 care update (source/offline evidence; Bedrock 1.26.52; owner accepted as done; no new game test results supplied): Lead support added. Vanilla flowers and Lothlorien Elanor, Niphredil, Mallorn blossom and nectar bloom lure vertically and feed/heal by 2 HP. Feeding keeps it persistent; no breeding.
-See [Bringing wildlife home](BRINGING_HOME.md) for current policy and acceptance checks.
+Care policy: [parity/CREATURES.md](../parity/CREATURES.md).
 
 Archetype: tiny hovering day flyer (firefly's `random_hover`, see `firefly.md`). Built in `e4087a7`; owner accepted the care update as done (see above). Colour variety, wing flap and density have no separate in-game verdict in the docs.
 Files: BP `entities/butterfly.json`, `spawn_rules/butterfly.json`. RP `entity/butterfly.entity.json`, `models/entity/butterfly.geo.json`,

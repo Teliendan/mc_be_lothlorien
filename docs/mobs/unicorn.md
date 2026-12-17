@@ -6,7 +6,7 @@ healing is native `healable` (Elanor 2 HP, `force_use:false`), full-health Elano
 bonded unicorn dies. Native heal/mount precedence and swimming still need an in-game check.
 
 2026-10-11 care update (owner accepted as done): accepted Elanor trust offerings restore 2 HP; full-health mounting,
-Friend-only bonding, owner restriction, no lead and no breeding unchanged. See [Bringing wildlife home](BRINGING_HOME.md).
+Friend-only bonding, owner restriction, no lead and no breeding unchanged. Care policy: [parity/CREATURES.md](../parity/CREATURES.md).
 
 Archetype: rare, timid horse that only a Friend of Lothlorien can approach and bond with. Built 2026-10-02 from the
 vanilla horse (body, walk and look animations) and the deer's Harmony wariness. **Tried in game 2026-10-02 and accepted by the owner**: spawning, taming, riding without a saddle, one-block steps

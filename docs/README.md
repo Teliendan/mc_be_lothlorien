@@ -34,7 +34,7 @@ Start with `TODO.md` for what is left before release.
 | `design/harmony.md` | the Harmony model |
 | `ELF_SERVICES.md` | shops, healer, watch camps |
 | `GIFTS.md` | Galadriel's gifts, the phial, the Galadhrim bow and arrows |
-| `mobs/` | one sheet per creature: deer, white deer, swan, squirrel, songbird, butterfly, firefly, unicorn, elf, warden, boat; `BRINGING_HOME.md` for capture and leads |
+| `mobs/` | one sheet per creature: deer, white deer, swan, squirrel, songbird, butterfly, firefly, unicorn, elf, warden, boat |
 | `design/drops.md` | drops and ingredients per creature |
 
 ## Blocks and items

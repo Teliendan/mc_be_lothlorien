@@ -1,7 +1,7 @@
 # Songbird (`lothlorien:songbird`) - design sheet
 
 2026-10-11 care update (source/offline evidence; Bedrock 1.26.52; owner accepted as done; no new game test results supplied): Wheat and Western Corn grain lure vertically and feed/heal the bird by 2 HP. Feeding keeps it persistent. Existing lead support remains; no breeding.
-See [Bringing wildlife home](BRINGING_HOME.md) for current policy and acceptance checks.
+Care policy: [parity/CREATURES.md](../parity/CREATURES.md).
 
 Archetype: independent woodland flyer. Analogue: parrot flight and native care;
 pool `animal`. Ground landing is allowed; tree landing and following are off. Sound playback was accepted in game on 2026-10-16; other checks below remain pending.

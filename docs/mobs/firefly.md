@@ -1,7 +1,7 @@
 # Firefly (`lothlorien:firefly`) - design sheet
 
 2026-10-11 care update (source/offline evidence; Bedrock 1.26.52; owner accepted as done; no new game test results supplied): Bottle-only care: use a full Bottle of Fireflies against a block face with adjacent air to release one persistent firefly and receive an empty bottle. Wild fireflies retain normal despawn. Catch and release share a debounce and recheck the live hand. No lead, lure, feeding, healing or breeding. Catching and release are scripted; the former native transform was replaced.
-See [Bringing wildlife home](BRINGING_HOME.md) for current policy and acceptance checks.
+Care policy: [parity/CREATURES.md](../parity/CREATURES.md).
 
 Archetype: tiny hovering night flyer (analogue: bee `navigation.hover` / `random_hover`). Built in `715d705`.
 **In game (1.26.52, Vibrant Visuals): glow, bottle icon, night spawning and catching with a glass bottle all work (owner, 2026-10-02).**
