@@ -3,7 +3,7 @@ import { SILVER_WATCH } from "./watch_camp_rules.mjs";
 import { addSoilSkirt } from "./ground_skirt.mjs";
 import { siteFeature } from "./site_feature.mjs";
 
-// Natural `structure_template_feature` copy (docs/MEMORIAL.md). 11 x 15 centred box
+// Natural `structure_template_feature` copy (docs/PLACES.md). 11 x 15 centred box
 // (apron x +-5, z -6..7; row z -7 stays void), no shoulder, soil 3 deep. Local deck row 0 = encoded y 3 =
 // ground_level, so the deck replaces the terrain top (owner 2026-10-28: raised by 1 the slab edge read as steps; back flush).
 // The feature drops template entities, so the top pillar log is the look-alike `memorial_seed` (scripts/memorial_seed.js).

@@ -1,5 +1,5 @@
 // Shared builders for the natural `structure_template_feature` garden and memorial and the one lattice that places both
-// (docs/FLOWER_GARDEN.md, docs/MEMORIAL.md). Semantics follow Microsoft Learn and the vanilla sulfur springs.
+// (docs/PLACES.md). Semantics follow Microsoft Learn and the vanilla sulfur springs.
 
 // Terrain the clearance may carve or the soil may replace; nothing built, no water, logs or leaves.
 // Template cells (explicit air included) must all meet one of these, so lakes, shores, trees and builds refuse the site.

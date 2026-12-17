@@ -24,7 +24,7 @@ Owner taste from the listening rounds:
 | Village | `scripts/village_music.js` with `village_music_rules.js`: `playMusic` a piece, then a looped silent rest track (`music.lothlorien.village_rest`, 10-30 s); leaving fades after `LEAVE_TICKS` 200 (10 s) outside | six pieces: 1 harp_flute s411 (cut at 86 s), 2 harp_solo s402, 3 harp_flute s431, 4 s432, 5 s433, 6 harp_solo s451; 2-6 end with an 8 s fade-out |
 
 Only newly generated shrines and memorials carry the sound entities (new world). The memorial carries its entity through a
-look-alike seed log (`MEMORIAL.md`).
+look-alike seed log (`PLACES.md`).
 
 ### Rules and traps
 

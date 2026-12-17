@@ -60,8 +60,8 @@ border; a scripted post-generation pass keyed to `estimateDepth` is the fallback
 |---|---|---|
 | Lothlorien biome | custom biome, tags, features | "The biome" below, `FLORA_DENSITY.md` |
 | Ordinary Mallorn trees, flora | feature rules | "Ordinary Mallorn trees" below, `FLORA_DENSITY.md` |
-| Village, platform Mallorn, plain Great Mallorn, root shrine | **one jigsaw structure set, the tree grid** (below) | this page, `ROOT_SHRINE.md`, `design/lothlorien_jigsaw_settlement.md` |
-| Flower garden, leaf memorial | native constrained `structure_template_feature`s on one shared site lattice | `FLOWER_GARDEN.md`, `MEMORIAL.md` |
+| Village, platform Mallorn, plain Great Mallorn, root shrine | **one jigsaw structure set, the tree grid** (below) | this page, `PLACES.md`, `design/lothlorien_jigsaw_settlement.md` |
+| Flower garden, leaf memorial | native constrained `structure_template_feature`s on one shared site lattice | `PLACES.md` |
 
 ## Ordinary Mallorn trees
 

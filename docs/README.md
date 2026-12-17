@@ -21,7 +21,7 @@ Start with `TODO.md` for what is left before release.
 | File | Content |
 |---|---|
 | `WORLDGEN.md` | the natural tree grid (village, platform and plain Great Mallorn, root shrine), water and terrain decisions, the overlap limit |
-| `ROOT_SHRINE.md`, `FLOWER_GARDEN.md`, `MEMORIAL.md` | the three woodland places and how gardens and memorials are placed |
+| `PLACES.md` | root shrine, flower garden, leaf memorial, watch camps: design, placement, builders |
 | `VILLAGES.md` | finished elven villages, performance |
 | `design/lothlorien_jigsaw_settlement.md`, `village_style.md`, `village_central.md`, `village_crowns.md`, `home_furnishing.md` | village layout, style guide, central tree, crowns, home furnishing |
 | `FLORA_DENSITY.md`, `ATMOSPHERE.md` | flora density against vanilla biomes, biome sky and fog |
