@@ -63,7 +63,7 @@ lantern, the 8 copper lanterns, waxed or not), the firefly jar, the decorated po
 - **Stored home:** the elf section of `elven_warden.js` records the move as dynamic properties `lothlorien:home` (the floored feet
   cell) and `lothlorien:moved` (true). Population sets `lothlorien:home` to the post cell and appends a record to the world property
   `lothlorien:village_homes`, which is not rewritten when an elf is led away. **Nothing reads these yet** (home buildings were built
-  by another route, [../design/home_furnishing.md](../design/home_furnishing.md)); a future home step must treat an elf with
+  by another route, [../VILLAGE_HOMES.md](../VILLAGE_HOMES.md)); a future home step must treat an elf with
   `lothlorien:moved` as living at its own `lothlorien:home`. A fallen elf lives on the ground for good.
 
 ## Village placement

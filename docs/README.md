@@ -23,8 +23,9 @@ Start with `TODO.md` for what is left before release.
 | `WORLDGEN.md` | biome, depth estimate, ordinary trees, the tree grid (village, platform and plain Great Mallorn, root shrine), overlap limit, terrain and water decisions |
 | `GIANT_MALLORN.md` | the saved giant trees: shape, builders, trunk anchor |
 | `PLACES.md` | root shrine, flower garden, leaf memorial, watch camps: design, placement, builders |
-| `VILLAGES.md` | finished elven villages, performance |
-| `design/lothlorien_jigsaw_settlement.md`, `village_style.md`, `village_central.md`, `village_crowns.md`, `home_furnishing.md` | village layout, style guide, central tree, crowns, home furnishing |
+| `VILLAGES.md` | village runtime: planner, repairs, light, beds, population, performance |
+| `VILLAGE_HOMES.md` | home furnishing, moss-bed skirts, floor pots |
+| `design/lothlorien_jigsaw_settlement.md`, `village_style.md`, `village_central.md`, `village_crowns.md` | village layout, style guide, central tree, crowns |
 | `FLORA_DENSITY.md`, `ATMOSPHERE.md` | flora density against vanilla biomes, biome sky and fog |
 
 ## Gameplay

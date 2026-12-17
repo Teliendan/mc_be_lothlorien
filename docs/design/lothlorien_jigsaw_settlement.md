@@ -104,7 +104,7 @@ Constants: `village_planner.js` (`PLAN`, `AREA`), `village_loop.js` (`LOOP`, `PL
 Owner accepted the finished villages in game on 2026-10-16: "I love it, villages done."
 Final commit: **Finish accepted elven villages**. The final design is in
 `village_style.md`, the central Hall in `village_central.md`, profession furnishings
-in `home_furnishing.md`, and crown fallback geometry in `village_crowns.md`.
+in `../VILLAGE_HOMES.md`, and crown fallback geometry in `village_crowns.md`.
 Final polish, validation and accepted tick-cadence measurements:
 `../VILLAGES.md`.
 

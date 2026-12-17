@@ -115,7 +115,7 @@ requests). No deferred points for the white animals (owner). Players who had fin
   cannot) and furnishes each home with a profession decoration picked from a pool. Bare tree posts remain the fallback. Decks may change
   when buildings are added, so site and post selection derive from the actual pieces and the simulator re-checks after any deck change.
   `homeSite` recomputes the free k x k deck square from live blocks (deck cell y = post y - 1; open deck = planks, 3 air above); sites
-  are 3..7 wide (`HOME_MAX` 7). Furnishing: [home_furnishing.md](home_furnishing.md); village look: [village_style.md](village_style.md).
+  are 3..7 wide (`HOME_MAX` 7). Furnishing: [VILLAGE_HOMES.md](../VILLAGE_HOMES.md); village look: [village_style.md](village_style.md).
 - Elves and villages also store their post (`lothlorien:home`, `lothlorien:moved`, `lothlorien:village_homes`); **nothing reads it yet.**
 
 ## 6. Open
