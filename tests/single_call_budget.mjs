@@ -1,4 +1,4 @@
-// Per-step budget of the three world-growing single calls fixed 2026-11-21 (perf audit L2-L4): the white deer gift-spot
+// Per-step budget of the three world-growing single calls: the white deer gift-spot
 // job, the rail mender's explosion batch and breaking a long elven rope. A counting mock counts native calls per call
 // or job step: <= 128 reads, <= 16 writes (rope: item spawns count as writes). Pure-JS time is not asserted (see performance.md).
 //   node tests/single_call_budget.mjs
@@ -48,7 +48,7 @@ const gift = await (async () => {
   return { h, c };
 })();
 
-test("L2 white deer gift-spot search: a forest of 46-leaf canopy columns stays within the per-step native-call budget and still finds the spot", () => {
+test("white deer gift-spot search: a forest of 46-leaf canopy columns stays within the per-step native-call budget and still finds the spot", () => {
   const { h, c } = gift;
   h.offer();
   assert.equal(h.jobs.length, 1, "one search job");
@@ -57,7 +57,7 @@ test("L2 white deer gift-spot search: a forest of 46-leaf canopy columns stays w
   within("gift spot", steps);
 });
 
-test("L3 rail mender: a 1,000-cell explosion is mended in job steps of <= 16 cells, with the same repairs as mending every cell at once", async () => {
+test("rail mender: a 1,000-cell explosion is mended in job steps of <= 16 cells, with the same repairs as mending every cell at once", async () => {
   const world = new Map(), c = { reads: 0, writes: 0 }, handlers = [], timeouts = [], jobs = [];
   const key = (p) => `${p.x},${p.y},${p.z}`;
   const permOf = (states) => ({ states, getState: (s) => states[s] === true, withState: (s, v) => permOf({ ...states, [s]: v }) });
@@ -105,7 +105,7 @@ const loadRope = serial(async (system) => {
   delete globalThis.__ropeBudget; return mod;
 });
 
-test("L4 elven rope: removing a 384-piece rope runs in counted steps and drops one item per piece; overlapping removals never drop twice", async () => {
+test("elven rope: removing a 384-piece rope runs in counted steps and drops one item per piece; overlapping removals never drop twice", async () => {
   const jobs = [], c = { reads: 0, writes: 0 };
   const { dropWholeRope } = await loadRope({ beforeEvents: { startup: { subscribe() {} } }, runJob: (g) => jobs.push(g) });
   const perm = (id) => ({ type: { id }, getState: () => "north" });
@@ -144,7 +144,7 @@ test("L4 elven rope: removing a 384-piece rope runs in counted steps and drops o
   }
 });
 
-// ---- Owner decision 2026-11-22: rope extension and the per-exploded-block handlers -----------------------------------
+// ---- Owner decision: rope extension and the per-exploded-block handlers -----------------------------------
 
 const loadRopeFull = serial(async (system, hooks) => {
   globalThis.__ropeBudget = { ...rules, BlockPermutation: { resolve: (type, states) => ({ type: { id: type }, states, getState: (k) => states[k] }) },
@@ -204,7 +204,7 @@ await (async () => {
     while (jobs.length) steps.push(...drive(c, jobs.shift()));
     return { steps, inline };
   };
-  // what the code before 2026-11-22 placed: columnBounds + planRope over the same world
+  // what the per-call implementation placed: columnBounds + planRope over the same world
   const expected = (r, y, count, extend) => {
     const free = (row) => { const cell = r.cells.get(row); return !(cell && cell.typeId !== "minecraft:air") && !r.blocked.includes(row) && row >= MIN && row <= MAX; };
     const isPiece = (row) => r.cells.get(row)?.typeId === ROPE;

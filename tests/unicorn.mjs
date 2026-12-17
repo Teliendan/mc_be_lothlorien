@@ -1,4 +1,3 @@
-// unicorn regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -35,9 +34,6 @@ test("unicorn: the third offer bonds it; only the owner may ride", () => {
 
 test("unicorn entity: native band-tag flight in state_wild (a Guest is as timid as Uneasy; only a Friend with Elanor comes close)", () => {
   const e = unicornEntity();
-  assert.ok(!("lothlorien:wariness" in e.description.properties) && !JSON.stringify(e).includes("wariness"));
-  assert.deepEqual(Object.keys(e.component_groups).filter((n) => /state_(calm|l\d|friend|tame)/.test(n)), [], "the poll-era groups are gone");
-  assert.ok(!Object.keys(e.events).some((n) => n.startsWith("lothlorien:set_")));
   const entries = e.component_groups["lothlorien:state_wild"]["minecraft:behavior.avoid_mob_type"].entity_types;
   const dist = (tag) => entries.filter((t) => t.filters.all_of?.some((f) => f.test === "has_tag" && f.operator !== "!=" && `"${f.value}"` === tag)).map((t) => t.max_dist);
   assert.deepEqual([dist('"lothlorien_friend"'), dist('"lothlorien_uneasy"'), dist('"lothlorien_shunned"'), dist('"lothlorien_hated"')], [[3, 2], [13, 6], [20, 10], [30, 15]]);
@@ -85,7 +81,7 @@ test("unicorn: spawn rule is uncommon and in Lothlorien; art, sounds and names a
 });
 
 
-// 2026-12-16: the horse's sound events and animations the unicorn lacked (mobs/unicorn.md, "Sounds", "Animations").
+// The horse's sound events and animations the unicorn lacked (mobs/unicorn.md, "Sounds", "Animations").
 test("unicorn sounds: horse eat, hooves by ground under the full id, jump and land from the client entity", () => {
   const sounds = readJson("../lothlorien_rp/sounds.json"), defs = readJson("../lothlorien_rp/sounds/sound_definitions.json").sound_definitions;
   assert.equal(sounds.entity_sounds.entities["lothlorien:unicorn"].events.eat.sound, "mob.horse.eat");

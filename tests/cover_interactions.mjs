@@ -159,10 +159,10 @@ for (const id of [LITTER,BLOSSOM]) {
   assert.equal(item.components['minecraft:compostable'].composting_chance, 30);
   assert.equal(item.components['minecraft:fuel']?.duration, id === LITTER ? 5 : undefined);
   assert.equal(body.components['minecraft:sound'].sound, id === LITTER ? 'leaf_litter' : 'pink_petals');
-  // Native stacking (owner 2026-11-08): replaceable like vanilla litter, segments added in cover_stack, never cover on cover.
+  // Native stacking (owner): replaceable like vanilla litter, segments added in cover_stack, never cover on cover.
   assert.deepEqual(body.components['minecraft:replaceable'], {}); assert.deepEqual(body.components['lothlorien:cover_stack'], {});
   for (const cover of [LITTER, BLOSSOM]) assert.ok(!SUPPORT_POLICIES[id].allowed.includes(cover), cover);
-  // D3: the native filter is face-only; the surfaces are checked by script (support_motion.js, tests/support_motion.mjs)
+  // the native filter is face-only; the surfaces are checked by script (support_motion.js, tests/support_motion.mjs)
   assert.deepEqual(body.components['minecraft:placement_filter'], { conditions: [{ allowed_faces: ['up'] }] });
   const plain = () => ({ getState: () => undefined });
   for (const support of ['minecraft:glass', 'minecraft:white_wool', 'minecraft:slime', 'minecraft:honey_block',

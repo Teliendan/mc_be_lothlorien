@@ -1,4 +1,3 @@
-// harmony regression tests; run independently or via tests/run.mjs.
 import { test, finish, catalogEntries } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -119,7 +118,7 @@ test("harmony: chat lines per band change and direction; Friend gained / lost; t
   assert.equal(H.HINT_GAP_MS, 30000);
 });
 
-test("harmony: the status triggers sit where the band explains what happens (owner 2026-11-25)", () => {
+test("harmony: the status triggers sit where the band explains what happens (owner)", () => {
   const src = (f) => readFileSync(new URL(`../lothlorien_bp/scripts/${f}`, import.meta.url), "utf8");
   const count = (f) => (src(f).match(/showStatus\(player\)/g) ?? []).length;
   assert.equal(count("squirrel.js"), 2, "squirrel: restless and untrusted");
@@ -135,7 +134,7 @@ test("harmony: the status triggers sit where the band explains what happens (own
   assert.ok(!/setActionBar/.test(src("harmony_game.js").replace(/export function showStatus[\s\S]*?\n}\n/, "")), "showStatus is the only action bar write");
 });
 
-test("harmony: entering the forest shows the status after more than 10 s outside (owner 2026-11-25)", () => {
+test("harmony: entering the forest shows the status after more than 10 s outside (owner)", () => {
   assert.equal(H.ENTRY_GAP_TICKS, 200);
   assert.ok(H.entryDue(undefined, 0), "first time inside since joining or respawning");
   assert.ok(!H.entryDue(1000, 1020), "still inside: the one-second tick does not repeat it");

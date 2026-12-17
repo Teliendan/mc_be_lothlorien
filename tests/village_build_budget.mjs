@@ -3,7 +3,7 @@
 // dimension (tools/village_budget_world.mjs) and compares the written blocks with the pre-change planner (fixtures/village_build_baseline.json).
 // Pure-JS time per step is NOT asserted here (V8 time is not deterministic); tools/village_steps.mjs --check times the steps in QuickJS.
 //   node tests/village_build_budget.mjs                  assert the budget (suite village / village-budget, part of `all`)
-//   node tests/village_build_budget.mjs --write-baseline rewrite the baseline fixture (it is the regression oracle: only for an intended change of the plans, after comparing the other plan kinds; last 2026-12-16, off-centre spot of the forest floor flowers: without that state the plans hash as before)
+//   node tests/village_build_budget.mjs --write-baseline rewrite the baseline fixture (it is the regression oracle: only for an intended change of the plans, after comparing the other plan kinds)
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { test, finish } from "./test_helpers.mjs";
@@ -11,7 +11,7 @@ import { loadVillageData } from "../tools/village_sim.mjs";
 import { makeWorld, runVillageJob, SEEDS } from "../tools/village_budget_world.mjs";
 import { finalBlocks } from "../lothlorien_bp/scripts/village_loop.js";
 
-// Per inner step (plan of village_hitch, 2026-11-21): <= 128 native block reads (getBlock), <= 16 block writes, <= 1 structure placement / elf spawn / entity
+// Per inner step (village hitch budget): <= 128 native block reads (getBlock), <= 16 block writes, <= 1 structure placement / elf spawn / entity
 // query, <= 8 entity removes, getBlocks volumes <= 64 x 64 x 1, fillBlocks volumes <= 16 x 16 x 64.
 const TARGET = { getBlock: 128, set: 16, structure: 1, spawn: 1, entityQuery: 1, remove: 8, layer: 64 * 64, fill: 16 * 16 * 64 };
 const LIMIT = TARGET;
@@ -20,7 +20,7 @@ const BASELINE = new URL("./fixtures/village_build_baseline.json", import.meta.u
 const name = (c) => `${c.fixture}-${c.seed}`;
 const data = loadVillageData();
 
-// The hidden light blocks of the runtime light rule (owner decision 2026-11-21: the light cells and lanterns of bridges / plazas / merges may differ from the
+// The hidden light blocks of the runtime light rule (owner decision: the light cells and lanterns of bridges / plazas / merges may differ from the
 // old greedy; everything else must stay identical). lightCounts: how many lights the plans of each kind carry.
 // planHash: what the plans write (merges, picks, repairs; later wins, as in planAndBuild) WITHOUT their light cells, FNV-1a over the sorted cells.
 const planHash = (res) => {

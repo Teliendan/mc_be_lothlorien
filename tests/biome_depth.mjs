@@ -1,4 +1,3 @@
-// biome depth regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { estimateDepth, isInside, probeCount, ringOffsets, DEPTH_RADII } from "../lothlorien_bp/scripts/depth.js";

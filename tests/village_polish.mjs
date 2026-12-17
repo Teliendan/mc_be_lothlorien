@@ -34,7 +34,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith(".mcstructure"))) {
 }
 console.log("ok   village polish: shipped seats, wood feet, persistent leaves and all known fence targets");
 
-// Elves hop over an open panel and a hop fails without headroom (owner, 1.26.63, 2026-11-22): no moss bed in a shipped piece has a skirt at both ends of one of its rows
+// Elves hop over an open panel and a hop fails without headroom (owner): no moss bed in a shipped piece has a skirt at both ends of one of its rows
 // with a rail (or no deck) beyond one of them, i.e. a row of skirt, moss, skirt that shuts a narrow lane (the 3-wide trunk-rail lane of combo_node_e_*).
 let beds = 0;
 for (const f of readdirSync(dir).filter(f => /^(combo_node_e_|balcony_braced|lookout_01).*\.mcstructure$/.test(f))) { // the pieces with a 3-wide trunk-rail lane (owner-approved scope; the trunk-foot beds of other pieces are not part of this rule)
@@ -58,7 +58,7 @@ for (const f of readdirSync(dir).filter(f => /^(combo_node_e_|balcony_braced|loo
 assert.ok(beds >= 6, `${beds} moss beds scanned`);
 console.log("ok   village polish: no rim planter of combo_node_e_*, balcony_braced or lookout_01 shuts a narrow lane with a skirt at each end");
 
-// Where a bed is not placed (the rule above) the dressing sets flower pots on the bed's floor cells instead (owner 2026-11-22: one block each, no skirts, nothing on the rail posts
+// Where a bed is not placed (the rule above) the dressing sets flower pots on the bed's floor cells instead (owner: one block each, no skirts, nothing on the rail posts
 // for this purpose): the node_e pieces carry floor flower pots, and no floor pot or jar in any
 // shipped piece cuts a walkable cell off from its neighbours or stands in a 1-wide lane (elves treat every pot and jar as an obstacle).
 {

@@ -200,7 +200,5 @@ await test("an accepted offer asks the entity for the native pause; while offer_
 await test("the script keeps no pause state of its own: no timer, no last_offer property, no readiness hook", async () => {
   const h = await offerService(); const before = h.timers.size; h.feed();
   assert.equal(h.timers.size, before); assert.equal(h.unicorn.getDynamicProperty("lothlorien:last_offer"), undefined);
-  assert.ok(!/watchUnicornReadiness|unicornReadiness/.test(readFileSync(new URL("../lothlorien_bp/scripts/deer.js", import.meta.url), "utf8")));
-  assert.equal(UR.ticksSince, undefined); assert.equal(UR.offerWaitTicks, undefined);
 });
 console.log(`Passed ${cases} unicorn luring/Harmony production and filter scenarios.`);

@@ -1,4 +1,3 @@
-// forest floor regression tests; run independently or via tests/run.mjs.
 import { test, finish } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import * as PL from "../lothlorien_bp/scripts/village_planner.js";

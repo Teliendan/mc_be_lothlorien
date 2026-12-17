@@ -1,4 +1,3 @@
-// lamps regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -87,7 +86,7 @@ test("Vibrant Visuals: lanterns and the chandelier are point lights, the other l
   assert.deepEqual(Object.keys(lights).sort(), [...lit].sort(), "every other light block has an entry, and only those");
   const points = Object.entries(lights).filter(([, light]) => light.light_type === "point_light");
   assert.deepEqual(points.map(([id]) => id).sort(),
-    ["lothlorien:elven_chandelier", "lothlorien:elven_lantern", "lothlorien:elven_lantern_heartwood"], "point lights cost: owner's list (2026-12-16)");
+    ["lothlorien:elven_chandelier", "lothlorien:elven_lantern", "lothlorien:elven_lantern_heartwood"], "point lights cost: owner's list");
   for (const [id, light] of points) assert.equal(light.light_color, "#CE8133", `${id}: the vanilla lantern's colour`);
   for (const [id, light] of Object.entries(lights)) {
     assert.ok(["point_light", "static_light"].includes(light.light_type), id);

@@ -1,4 +1,4 @@
-"""Audio pipeline checks (LT-05): the three `--check` modes of the audio tools, run from the mod root.
+"""Audio pipeline checks: the three `--check` modes of the audio tools, run from the mod root.
 
 Skips with exit 0 when numpy, scipy or soundfile are missing. prepare_soundscape.py --check skips by itself
 the git-ignored music masters that are absent from a clone (it then takes their tick lengths from the shipped files).

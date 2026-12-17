@@ -1,4 +1,3 @@
-// village residents regression tests; run independently or via tests/run.mjs.
 import { test, finish } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -56,7 +55,7 @@ test("elf posts stand on deck: planks underneath, three cells of air, open deck 
       }
       if (q.kind === "home") { // inside the biggest free square of the lower deck
         const at = (x, y, z) => p.at(x, y, z) ?? "minecraft:air", mine = EL.homeSite(at, q.x, q.y - 1, q.z);
-        // a pavilion (village_dress.mjs, WP3) has a marker lantern: a gold elven lantern hanging at deck + 3; the post stands inside its square (its furnishing area is the free space,
+        // a pavilion (village_dress.mjs) has a marker lantern: a gold elven lantern hanging at deck + 3; the post stands inside its square (its furnishing area is the free space,
         // not a 3 x 3 square of homeSite). Without one (no pavilion fits) the post stands in the reserved biggest free square.
         const marker = p.blocks.find((b) => b.name === "lothlorien:elven_lantern_heartwood" && b.states["minecraft:block_face"] === "down" && b.y === q.y + 2 && cheb(b, q) <= 3);
         if (marker) { assert.ok(cheb(marker, q) <= 2, `${p.name}: the home post is within 2 cells of the pavilion lantern`); continue; }

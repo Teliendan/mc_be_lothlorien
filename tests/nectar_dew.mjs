@@ -1,4 +1,3 @@
-// nectar dew regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import * as NR from "../lothlorien_bp/scripts/nectar_rules.js";

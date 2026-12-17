@@ -1,4 +1,3 @@
-// antlers regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import * as AR from "../lothlorien_bp/scripts/antler_rules.js";
@@ -52,7 +51,7 @@ test("antler drop: one solo placement attempt per site; about 1 in 16 chunks", (
   assert.equal(scatter.iterations, 1, "one antler attempt per site, never a batch");
   assert.equal(scatter.places_feature, "lothlorien:deer_antler_feature");
   assert.ok(f("deer_antler_feature")["minecraft:single_block_feature"], "the scatter places the list feature");
-  // 1/64 was too rare to find (owner, 2026-10-02: none seen in several forests; the save had one site per ~50 chunks)
+  // 1/64 was too rare to find (owner: none seen in several forests)
   const perChunk = rule.distribution.scatter_chance.numerator / rule.distribution.scatter_chance.denominator;
   assert.ok(perChunk >= 1 / 20 && perChunk <= 1 / 12, `per chunk ${perChunk}`);
 });

@@ -1,4 +1,3 @@
-// village repair regression tests; run independently or via tests/run.mjs.
 import { test, finish } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { PLANKS } from "../tools/village_sim.mjs";
@@ -120,7 +119,7 @@ test("root flare: a pillar that ends above the ground, unloaded cells and missin
   assert.match(s.skip, /ends above the ground/);
   assert.match(RP.planFlare(pillarWorld({ extra: { "7,-1,5": "UNLOADED" } }).at, pillarWorld().pillar).error ?? "", /unloaded/);
   assert.match(RP.planFlare(pillarWorld({ ground: () => -500 }).at, pillarWorld().pillar).skip, /no ground/);
-  // the repair pass no longer skips it: root down carries the short pillar to the ground first (owner, Test G 2026-10-20), then it flares
+  // the repair pass no longer skips it: root down carries the short pillar to the ground first (owner), then it flares
   const log = [], out = PL.drive(RP.repairGen(PL.overlay(PL.boundedReader(short.at, { x0: -30, x1: 30, z0: -30, z1: 30 })), [short.marker], { rect: { x0: -30, x1: 30, z0: -30, z1: 30 }, log }));
   assert.ok(out.some((p) => p.kind === "rootdown") && out.some((p) => p.kind === "flare") && !log.some((l) => /^flare 5,5: skipped/.test(l)), log.join("|"));
 });
@@ -154,7 +153,7 @@ test("pillar foot: unloaded cells error; a pillar without ground is left alone",
   assert.deepEqual(PL.drive(RP.repairGen(PL.overlay(PL.boundedReader(w.at, rect)), [w.marker], { rect })), []);
 });
 
-// root down (owner, Test G 2026-10-20; flare 2026-12-16): a 3x3 trunk from `bottom` up to y 30 as the pieces have it: a brace cross in the top layer (woven
+// root down (owner): a 3x3 trunk from `bottom` up to y 30 as the pieces have it: a brace cross in the top layer (woven
 // under the deck), and the baked root flare (mallorn_wood in a 5x5, 4 high, with spurs of 2 at distance 3) on `nominal`, its footprint as logs 8 down;
 // terrain: ground(x, z) grass, dirt below; water from the ground up to `water` (if given), air above
 const TRUNK3 = [], BARK = "lothlorien:mallorn_wood"; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) TRUNK3.push([a, b]);

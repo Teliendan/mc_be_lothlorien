@@ -1,4 +1,4 @@
-// Owner 2026-10-13: flower-like collection replaces native fern seed harvesting.
+// Owner: flower-like collection replaces native fern seed harvesting.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";

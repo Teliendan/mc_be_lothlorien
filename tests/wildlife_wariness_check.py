@@ -1,9 +1,9 @@
-"""Wildlife wariness table checks (LM-01): tools/wildlife_wariness.py against the Harmony band tags and the entity files.
+"""Wildlife wariness table checks: tools/wildlife_wariness.py against the Harmony band tags and the entity files.
 
 A small evaluator for the flat entity filters the entries use (is_family, is_sneaking, has_equipment, has_tag, == and !=)
 runs every band x sneaking x held item case through the generated entries: exactly one player entry matches, except a Friend
 or Guest holding the animal's lure (the unicorn: Friend only), who matches none. Distances are read the way the engine
-works (owner R4/R5, 1.26.63, 2026-11-21; MCPE-182041): the goal's max_dist / max_flee apply to every entry and the entry's own are
+works (MCPE-182041): the goal's max_dist / max_flee apply to every entry and the entry's own are
 ignored, so each player entry carries a `distance_to_nearest_player` (subject self) <= gate, and a band flees at its gate distance
 (inside the goal radius). The gate is not yet verified in game. Run from anywhere: python -B tests/wildlife_wariness_check.py
 """

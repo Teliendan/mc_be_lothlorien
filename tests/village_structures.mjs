@@ -1,4 +1,3 @@
-// village structures regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -194,7 +193,7 @@ test("village: the one rail constant is the only rail block, bridges are symmetr
   }
   assert.deepEqual([...lengths].sort((a, b) => a - b), [7, 9, 11, 13, 15], "every straight bridge length is used by some combo"); // P9: no 5-long bridge, the bigger crowns need room
   const names = villagePieces().map((q) => q.name);
-  // owner 2026-10-08: no dog-legs in combos ("ugly and unnecessary, it could have been straight"); the loop closer keeps the diagonal
+  // owner: no dog-legs in combos ("ugly and unnecessary, it could have been straight"); the loop closer keeps the diagonal
   assert.ok(!names.some((q) => q.includes("_bridge_dog_")), "no dog-leg combo");
 });
 
@@ -235,7 +234,7 @@ test("village combos: a bridge only exists inside a combo piece with its destina
   const names = readdirSync(new URL(`${VILLAGE}/`, import.meta.url)).filter((f) => f.endsWith(".mcstructure")).map((f) => f.replace(".mcstructure", ""));
   assert.ok(!names.some((n) => /^(bridge_|node_|tower_|tree_platform)/.test(n)), "no bridge, node or tower piece is shipped alone");
   const combos = villagePieces().filter((p) => p.name.startsWith("combo_"));
-  assert.ok(combos.length >= 20, `${combos.length} combo pieces`); // straight bridges only since 2026-10-08
+  assert.ok(combos.length >= 20, `${combos.length} combo pieces`); // straight bridges only
   const pool = (id) => villageData.pools.get(`lothlorien:village/${id}`);
   const inCombos = new Set(pool("combos").elements.map((e) => e.element.location.split("/").pop()));
   for (const p of combos) {
@@ -259,8 +258,6 @@ test("village combos: a bridge only exists inside a combo piece with its destina
 });
 
 test("village exits: no free-floating balcony; the braced balcony and the lookout stand on a log pillar to the bottom of the box and are braced under the deck", () => {
-  assert.ok(!existsSync(new URL(`${VILLAGE}/balcony_small.mcstructure`, import.meta.url)), "balcony_small is gone");
-  for (const p of villageData.pools.values()) for (const e of p.elements) assert.ok(!/balcony_small/.test(e.element.location), "balcony_small is in no pool");
   const bal = villagePieces().find((p) => p.name === "balcony_braced");
   const con = bal.jigsaws.find((j) => j.dir);
   assert.deepEqual([con.name, con.target, con.pool, con.final], [DECK_NAME, DECK_NAME, "minecraft:empty", PLANKS]);

@@ -139,7 +139,7 @@ for (const tool of [undefined, {}, { item: "minecraft:iron_hoe", enchantments: {
 const goldenLeaf = "lothlorien:mallorn_golden_leaves";
 for (const tool of [undefined, {}, shears, silkHoe])
   assert.equal(dropExpectations(golden, tool)[goldenLeaf], 1, "golden leaves always drop themselves");
-// Owner 2026-11-02: golden leaves also drop sticks at the ordinary rate (same gates), no acorns.
+// Owner: golden leaves also drop sticks at the ordinary rate (same gates), no acorns.
 assert.deepEqual(golden.pools[0], { rolls: 1, entries: [{ type: "item", name: goldenLeaf }] },
   "self-drop pool stays unconditional with no decay");
 assert.deepEqual(golden.pools.slice(1), table.pools.filter((pool) => pool.entries[0].name === stick),
@@ -162,7 +162,7 @@ assert.deepEqual(generatedGolden, golden, "explicit generator mode preserves the
 broken = structuredClone(golden);
 broken.pools[1].conditions = broken.pools[1].conditions.filter((condition) => condition.item !== "minecraft:shears");
 assert.notDeepEqual(broken, generatedGolden);
-// Owner 2026-10-10: reusable jar and mounted antler collect with any tool.
+// Owner: reusable jar and mounted antler collect with any tool.
 // Native custom-block default self-drop has no loot-table tool predicate.
 for (const name of ["firefly_jar", "deer_antler"]) {
   const block = JSON.parse(readFileSync(new URL(`../lothlorien_bp/blocks/${name}.json`, import.meta.url)))["minecraft:block"];

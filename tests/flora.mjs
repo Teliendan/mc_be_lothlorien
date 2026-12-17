@@ -1,4 +1,3 @@
-// flora regression tests; run independently or via tests/run.mjs.
 import { test, finish } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { leafUndersideY } from "../lothlorien_bp/scripts/leaf_fall.js";

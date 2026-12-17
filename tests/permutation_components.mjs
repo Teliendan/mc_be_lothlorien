@@ -1,5 +1,5 @@
-// A permutation's custom components REPLACE the base list in its states (Microsoft Learn, custom components;
-// seen in game on the Starstone Spike Trap, Bedrock 1.26.65, 2026-11-29). Every permutation that lists custom
+// A permutation's custom components REPLACE the base list in its states (see bedrock-lookup verification-exceptions.md and the verifier
+// check_permutation_custom_components). Every permutation that lists custom
 // components must repeat the base ones (tools/configure_support.py keep_base_custom_components), or e.g. a
 // growing chrysalis ignores the Golden Dandelion and a decaying leaf skips its frontier re-search.
 import assert from 'node:assert/strict';

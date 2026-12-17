@@ -1,7 +1,7 @@
 // Owner policy: tool efficiency changes mining time; canopy collection is ungated.
 // Check actual native loot configuration; this does not emulate the game engine.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const body = read("../lothlorien_bp/blocks/star_canopy.json")["minecraft:block"];
@@ -26,13 +26,6 @@ assertCollection(body, table);
 const policy = read("../lothlorien_bp/block_materials.json").blocks[id];
 assert.equal(policy.profile, "stone_tiles");
 assert.match(policy.harvest, /any tool or hand/);
-for (const file of ["star_canopy_harvest.js", "star_canopy_harvest_service.js", "harvestWear.js"])
-  assert.equal(existsSync(new URL(`../lothlorien_bp/scripts/${file}`, import.meta.url)), false,
-    `${file}: obsolete canopy gate/tool-wear script must stay removed`);
-const scripts = new URL("../lothlorien_bp/scripts/", import.meta.url);
-for (const file of readdirSync(scripts).filter((name) => name.endsWith(".js")))
-  assert.doesNotMatch(readFileSync(new URL(file, scripts), "utf8"), /["']\.\/star_canopy_harvest(?:_service)?\.js["']|["']\.\/harvestWear\.js["']/,
-    `${file}: no obsolete gate import`);
 for (const file of ["configure_support.py", "make_star_canopy.py"])
   assert.ok(readFileSync(new URL(`../tools/${file}`, import.meta.url), "utf8").includes(`"${route}"`),
     `${file}: generator retains native collection route`);
@@ -49,4 +42,4 @@ assert.throws(() => assertCollection(body, broken), "environmental native decay 
 const brokenBlock = structuredClone(body);
 brokenBlock.components["minecraft:tags"] = [];
 assert.throws(() => assertCollection(brokenBlock, table), "any-tool collection preserves pickaxe mining efficiency");
-console.log("ok   star canopy harvest: any-tool native collection, pickaxe efficiency, blast decay, obsolete gate removal and generator routes");
+console.log("ok   star canopy harvest: any-tool native collection, pickaxe efficiency, blast decay and generator routes");

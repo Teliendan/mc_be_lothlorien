@@ -196,7 +196,7 @@ for (const wood of ["mallorn", "mallorn_heartwood"]) {
       }
     }
   }
-  // Open doors are collisionless so walking mobs path through them (custom doors are walls to the pathfinder, 2026-11-08).
+  // Open doors are collisionless so walking mobs path through them (custom doors are walls to the pathfinder).
   const door = read(`../lothlorien_bp/blocks/${wood}_door.json`)["minecraft:block"];
   for (const facing of ["north", "south", "east", "west"]) for (const part of [0, 1]) for (const hinge of [false, true])
     for (const open of [false, true]) {

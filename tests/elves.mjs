@@ -1,4 +1,3 @@
-// elves regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson, catalogEntries } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -35,7 +34,7 @@ test("elf: entity values come from elf_rules STATS / HOME_RADIUS; persistent, no
   assert.deepEqual([avoid.max_dist, avoid.walk_speed_multiplier, avoid.sprint_speed_multiplier], [EL.STATS.avoidDist, EL.STATS.avoidWalk, EL.STATS.avoidSprint]);
   assert.deepEqual(avoid.filters.all_of.map((f) => [f.test, f.value, f.operator ?? "="]), [["is_family", "monster", "="], ["is_family", "enderman", "!="]]);
   assert.equal(c["minecraft:behavior.move_towards_home_restriction"].speed_multiplier, EL.STATS.home);
-  assert.ok(!("minecraft:behavior.random_stroll" in c) && !("minecraft:follow_range" in c) && !("minecraft:home" in c), "stroll, follow_range and home live only in the radius groups: removing a group strips a same-named base component too (2026-11-22)");
+  assert.ok(!("minecraft:behavior.random_stroll" in c) && !("minecraft:follow_range" in c) && !("minecraft:home" in c), "stroll, follow_range and home live only in the radius groups: removing a group strips a same-named base component too");
   for (const g of [EL.HOME_NEAR_GROUP, EL.HOME_LORE_GROUP]) {
     const s = e.component_groups[g]["minecraft:behavior.random_stroll"];
     assert.deepEqual([s.xz_dist, s.y_dist, s.interval, s.speed_multiplier], [EL.STROLL.xz, EL.STROLL.y, EL.STROLL.interval, EL.STATS.stroll], `${g}: stroll from STROLL`);
@@ -115,7 +114,7 @@ test("elf healer: day group roams HOME_RADIUS.healerDay and flips to night at du
 });
 
 test("elf healer roam: by day a far stroll and a long path reach cross bridges; from dusk the base stroll, the reach stays for the walk home; radius markers", () => {
-  // owner 2026-10-10: "healers seem to stay on their platform" with radius 64 and the base 8 / 3 stroll (the radius is a fence, the stroll the drive)
+  // owner: "healers seem to stay on their platform" with radius 64 and the base 8 / 3 stroll (the radius is a fence, the stroll the drive)
   const e = elfEntity(), base = { priority: 6, speed_multiplier: EL.STATS.stroll }, day = e.component_groups[EL.HEALER_DAY_GROUP], night = e.component_groups[EL.HEALER_NIGHT_GROUP];
   const stroll = (xz, y, interval) => { const s = { ...base, xz_dist: xz, y_dist: y }; if (interval === undefined) delete s.interval; else s.interval = interval; return s; }; // the day stroll keeps the engine's default interval (120)
   assert.deepEqual(day["minecraft:behavior.random_stroll"], stroll(EL.HEALER_ROAM.xz, EL.HEALER_ROAM.y), "day: same priority and speed as the base stroll, far targets");
@@ -128,7 +127,7 @@ test("elf healer roam: by day a far stroll and a long path reach cross bridges; 
     if (EL.RADIUS_GROUPS.includes(name)) continue;
     assert.ok(!("minecraft:behavior.random_stroll" in g) && !("minecraft:follow_range" in g), `${name}: only radius groups carry a stroll or reach`);
   }
-  // 2026-11-22: removing a group strips its components even when the base has the same one, so no event may remove such a group; every radius group strolls
+  // [in game] 1.26.63: removing a group strips its components even when the base has the same one, so no event may remove such a group; every radius group strolls
   const baseKeys = new Set(Object.keys(e.components));
   const removed = new Set();
   const walk = (x) => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === "object") { for (const [k, v] of Object.entries(x)) { if (k === "remove" && v?.component_groups) v.component_groups.forEach((g) => removed.add(g)); walk(v); } } };
@@ -306,7 +305,7 @@ test("elf groupPosts: every post joins its nearest Loremaster post; no Loremaste
 });
 
 
-// Riding pose (2026-12-16): vanilla humanoid riding animations on query.is_riding; whatever covers the legs folds with them and
+// Riding pose: vanilla humanoid riding animations on query.is_riding; whatever covers the legs folds with them and
 // whatever hangs lower than a boat's floor is lifted (tools/make_elves.py, make_elven_warden.py RIDING).
 test("elf riding: vanilla riding controller, garments fold, nothing below the hips hangs on the body bone", () => {
   const d = readJson("../lothlorien_rp/entity/elf.entity.json")["minecraft:client_entity"].description;
@@ -325,7 +324,7 @@ test("elf riding: vanilla riding controller, garments fold, nothing below the hi
   }
 });
 
-// Owner in game (1.26.70, 2026-12-16): seated elves and wardens sat on top of the boat at standing height. The engine lowers a
+// Owner in game (1.26.70): seated elves and wardens sat on top of the boat at standing height. The engine lowers a
 // vanilla humanoid rider by a hard-coded amount of its type and a custom type not at all, so the client lowers the body itself
 // (make_elven_warden.py RIDER_DROP): about the zombie's engine offset on any vehicle, plus vanilla's -3 in a boat or minecart.
 test("elf and warden riding: the body drops by a custom type's missing engine offset, deeper in a boat or minecart", () => {

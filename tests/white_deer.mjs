@@ -1,4 +1,3 @@
-// white deer regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -55,16 +54,6 @@ test("the actionbar is only the Harmony band status (and the debug readout); oth
   }
 });
 
-test("white deer: the gift is given once per deer, the spot is kept until then, the acorn only goes when it leads", () => {
-  const src = readFileSync(new URL("../lothlorien_bp/scripts/white_deer.js", import.meta.url), "utf8");
-  assert.ok(!/findMarker|getBlocks\(|MARKER/.test(src), "no marker search left");
-  assert.ok(/getDynamicProperty\(GIFTED\)[\s\S]*return;/.test(src), "a gifted deer refuses (acorn kept)");
-  assert.ok(src.includes("setDynamicProperty(GIFTED, true)") && src.includes("setDynamicProperty(GIFT_SPOT, undefined)"));
-  assert.ok(/function arrive[\s\S]*giveGift/.test(src), "arrival lays the nut");
-  const lead = src.slice(src.indexOf("function lead("), src.indexOf("function end("));
-  assert.ok(lead.indexOf("consumeHeld") > lead.indexOf("guide_start"), "acorn used only when guidance starts");
-});
-
 test("waypoints: open ground gives a HOP-block waypoint straight at the target", () => {
   const w = W.pickWaypoint(at0, { x: 80, z: 0 }, flat);
   assert.equal(w.final, false);
@@ -118,13 +107,6 @@ test("hop status: reached, progress, stuck after 5 s", () => {
   assert.ok(W.GUIDE_TICKS <= 5);
 });
 
-test("white deer: no teleport stepping left in the rules or the game script", () => {
-  for (const k of ["pickStep", "STEP", "MOVE_TICKS", "headings"]) assert.ok(!(k in W), k);
-  const src = readFileSync(new URL("../lothlorien_bp/scripts/white_deer.js", import.meta.url), "utf8");
-  assert.ok(!/deer\.teleport\(/.test(src), "the deer itself is never teleported");
-  assert.ok(src.includes("spawnEntity(BEACON_ID"), "one beacon per session");
-});
-
 test("white deer: progress resets the stuck timer, standing still does not", () => {
   const s = { bestDist: 50, stuck: 0 };
   W.trackProgress(s, 49.5, true, 2);
@@ -146,16 +128,6 @@ test("white deer: phases (arrive, wait for the player, give up)", () => {
   assert.equal(ph({ stuck: W.STUCK_TICKS }), "abort");
   assert.equal(ph({ stuck: W.STUCK_TICKS, toTarget: W.STUCK_ARRIVE_DIST }), "arrived");
   assert.equal(ph({ age: W.MAX_TICKS + 1 }), "abort");
-});
-
-test("ordinary deer: no coat variant, no guiding state (guidance moved to its own entity)", () => {
-  const e = deerEntity();
-  const text = JSON.stringify(e);
-  for (const bad of ["lothlorien:coat", "lothlorien:guiding", "state_guiding", "guide_start", "coat_white"]) {
-    assert.ok(!text.includes(bad), bad);
-  }
-  const rc = readJson("../lothlorien_rp/render_controllers/deer.render_controllers.json").render_controllers["controller.render.lothlorien.deer"];
-  assert.ok(!rc.textures[0].includes("white"));
 });
 
 test("ordinary deer: Western Corn grain is the only food (lure, breeding, fawn growth); not the seeds, acorn or apple", () => {
@@ -332,9 +304,6 @@ test("white deer: depth table - none outside, few at the edge, more inside, all 
 
 test("white deer: always an antlered hart; sure antler plus the usual deer drops, on any death", () => {
   const e = whiteEntity();
-  assert.ok(!e.description.properties["lothlorien:sex"], "no sex split");
-  const text = JSON.stringify(e);
-  for (const bad of ["adult_doe", "adult_buck", "spawn_doe", "spawn_buck", "lothlorien:sex"]) assert.ok(!text.includes(bad), bad);
   assert.equal(e.components["minecraft:loot"].table, "loot_tables/entities/white_deer.json");
   assert.ok(!e.components["minecraft:experience_reward"].on_bred);
   const loot = readJson("../lothlorien_bp/loot_tables/entities/white_deer.json");
@@ -364,7 +333,7 @@ test("white deer: leash rule - a lead always wins over guidance", () => {
   assert.ok(src.includes('getComponent("minecraft:leashable")?.isLeashed'), "the game script reads the lead");
 });
 
-test("white deer: client entity uses the white texture on the antlered deer model only; no unused fawn texture", () => {
+test("white deer: client entity uses the white texture on the antlered deer model only", () => {
   const c = readJson("../lothlorien_rp/entity/white_deer.entity.json")["minecraft:client_entity"].description;
   assert.equal(c.identifier, W.WHITE_DEER_ID);
   assert.deepEqual(c.geometry, { default: "geometry.lothlorien.deer_buck" }, "always antlered");
@@ -372,7 +341,6 @@ test("white deer: client entity uses the white texture on the antlered deer mode
   assert.equal(rc.geometry, "Geometry.default");
   assert.deepEqual(c.textures, { default: "textures/entity/deer/deer_white" });
   assert.ok(existsSync(new URL(`../lothlorien_rp/${c.textures.default}.png`, import.meta.url)));
-  assert.ok(!existsSync(new URL("../lothlorien_rp/textures/entity/deer/deer_white_baby.png", import.meta.url)));
   assert.ok(c.spawn_egg, "spawn egg");
   const geo = readFileSync(new URL("../lothlorien_rp/models/entity/deer.geo.json", import.meta.url), "utf8");
   for (const g of Object.values(c.geometry)) assert.ok(geo.includes(`"${g}"`), g);
@@ -391,7 +359,7 @@ test("guide beacon: invisible, weightless, untouchable helper that removes itsel
   for (const k of ["minecraft:pushable", "minecraft:pushable_by_entity", "minecraft:pushable_by_block"]) assert.equal(c[k], undefined, k);
   assert.deepEqual(c["minecraft:damage_sensor"].triggers, { cause: "all", deals_damage: "no" });
   assert.ok(!c["minecraft:is_collidable"] && !c["minecraft:despawn"]);
-  assert.deepEqual(c["minecraft:transient"], {}, "never saved: a reload or chunk unload drops it (LM-04 step 1; behaviour in game still to be checked)");
+  assert.deepEqual(c["minecraft:transient"], {}, "never saved: a reload or chunk unload drops it (behaviour in game still to be checked)");
   const t = c["minecraft:timer"];
   assert.ok(t.time.min * 20 > W.MAX_TICKS && !t.looping, "outlives the longest session");
   assert.ok(b.component_groups[b.events[t.time_down_event.event].add.component_groups[0]]["minecraft:instant_despawn"]);

@@ -255,7 +255,7 @@ for (const [name, item] of [["cloak", cloakItem], ["belt", beltItem]]) {
 }
 for (const name of ["bow", "elven_cloak", "silver_belt", "phial_of_galadriel"])
   assert.equal(json(`../lothlorien_bp/items/${name}.json`)["minecraft:item"].components["minecraft:rarity"], "rare",
-    `${name}: Galadriel's gifts have the name colour of the Great Mallorn Nut (owner 2026-12-16)`);
+    `${name}: Galadriel's gifts have the name colour of the Great Mallorn Nut (owner)`);
 const wornBoneNames = new Set();
 for (const name of ["elven_cloak", "silver_belt"]) {
   const geometry = json(`../lothlorien_rp/models/entity/${name}.geo.json`)["minecraft:geometry"][0];
@@ -286,7 +286,7 @@ for (const name of ["elven_cloak", "silver_belt"]) {
   if (name === "elven_cloak") assert.match(attachable.scripts.animate[0].hide_first_person, /query\.is_invisible/);
   else {
     assert.equal(attachable.scripts.animate[0].hide_first_person, "c.is_first_person");
-    assert.equal(mesh.cubes[0].origin[1], 13.5, "band raised two model units above the accepted M5 baseline");
+    assert.equal(mesh.cubes[0].origin[1], 13.5, "band raised two model units above the vanilla belt position");
     const [band, buckle] = mesh.cubes;
     assert.equal(buckle.origin[0] + buckle.size[0] / 2, 0, "buckle is centered and symmetric");
     assert.equal(buckle.origin[1] + buckle.size[1] / 2, band.origin[1] + band.size[1] / 2, "buckle and band share a raised center");

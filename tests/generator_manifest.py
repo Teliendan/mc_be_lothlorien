@@ -1,4 +1,4 @@
-"""Generator manifest check (LT-06): tools/generators.json names every generator of the mod and what it writes.
+"""Generator manifest check: tools/generators.json names every generator of the mod and what it writes.
 
 Fails when a tools/make_*.py, tools/build_*.mjs or tools/key_art/make_key_art.py has no row, a command's script is missing,
 an `outputs` pattern matches no tracked file, an `after` names no row, or names repeat. About 0.1 s; the byte-for-byte

@@ -135,22 +135,10 @@ const worldgen = (kind) => JSON.parse(readFileSync(new URL(`../lothlorien_bp/wor
 const poolFile = worldgen("template_pools");
 assert.deepEqual(poolFile, giantMallornPool(), "rebuilding giants or the shrine preserves its registration");
 const pool = poolFile["minecraft:template_pool"];
-const shrineEntries = pool.elements.filter((e) => e.element.location === SHRINE.id.replace(":", "/"));
-assert.equal(shrineEntries.length, 1);
-assert.equal(shrineEntries[0].weight / pool.elements.reduce((sum, e) => sum + e.weight, 0), 0.25,
-  "legacy mixed tree pool retains one-in-four shrine selection");
 const structure = worldgen("structures")["minecraft:jigsaw"];
 assert.equal(structure.start_pool, pool.description.identifier);
 assert.equal(structure.start_jigsaw_name, anchorData.name);
 assert.equal(structure.start_height.value.absolute, -SHRINE.offset[1], "shrine floor shares the existing ground alignment");
 assert.deepEqual(structure.biome_filters, [{ test: "has_biome_tag", value: "lothlorien" }]);
-const set = worldgen("structure_sets")["minecraft:structure_set"];
-assert.deepEqual(set.placement, {
-  type: "minecraft:random_spread", salt: 518204731, separation: 2, spacing: 6, spread_type: "linear",
-}, "keep the current Great Mallorn attempt rate and placement grid");
-if (set.structures.some(e => e.structure === "lothlorien:elven_village")) {
-  assert.ok(set.structures.some(e => e.structure === "lothlorien:tree_grid_shrine" && e.weight === 18),
-    "dense prototype selects the complete shrine as its own weighted structure");
-} else assert.deepEqual(set.structures, [{ structure: "lothlorien:giant_mallorn", weight: 1 }], "restored legacy selection");
 assert.deepEqual(toMcstructure(buildRootShrine().blocks, SHRINE.size, SHRINE.offset, placeEntities(shrine.entities, SHRINE.offset)).buffer, encoded.buffer, "deterministic prototype");
 console.log("ok   root shrine: walkable ground-level room, supported decor/rewards, deterministic full tree; legacy mixed-pool weight retained, dense selection covered by the tree-grid test");

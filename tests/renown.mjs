@@ -1,5 +1,4 @@
-// Renown rules (M2): pure logic of lothlorien_bp/scripts/renown_rules.js plus data checks (request item ids, catalog keys, elf entity).
-// Imported by tests/run.mjs; assertions throw.
+// Renown rules: pure logic of lothlorien_bp/scripts/renown_rules.js plus data checks (request item ids, catalog keys, elf entity).
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import * as R from "../lothlorien_bp/scripts/renown_rules.js";

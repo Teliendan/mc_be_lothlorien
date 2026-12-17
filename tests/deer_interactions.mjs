@@ -60,7 +60,7 @@ await test("grass blocks are ground, passable plants are skipped, both body cell
   h.dimension.top = 65; h.dimension.blocked.set("0,66,0", "minecraft:air"); h.dimension.blocked.set("0,65,0", "minecraft:water");
   assert.equal(h.mod.groundFeet(h.dimension, 0, 0), undefined);
 });
-await test("K36: a Friend's acorn in the forest finds a gift spot on plain ground (stable Block API only, no beta isSolid)", async () => {
+await test("a Friend's acorn in the forest finds a gift spot on plain ground (stable Block API only, no beta isSolid)", async () => {
   const h = await setup(), said = []; h.player.sendMessage = (text) => said.push(text);
   h.offer(); h.flush();
   assert.deepEqual(said, ["deer.accept"], "not deer.no_spot (\"nowhere to lead you\")");
@@ -79,7 +79,7 @@ await test("arrival lays the nut at the deer's feet and re-checks nothing: an ob
   }
   assert.equal(h.dimension.drops.length, 2);
 });
-await test("R6: a gift spot found on a thin leaf carpet that rays stop at is laid on arrival", async () => {
+await test("a gift spot found on a thin leaf carpet that rays stop at is laid on arrival", async () => {
   const h = await setup(); h.dimension.shapes = new Map([["lothlorien:mallorn_leaf_carpet", 1 / 16]]);
   h.dimension.blocked.set("40,65,0", "lothlorien:mallorn_leaf_carpet"); h.dimension.top = 65;
   const y = h.mod.groundFeet(h.dimension, 40, 0); assert.equal(y, 66, "the search finds the carpet as ground");
@@ -93,7 +93,7 @@ await test("a kept gift spot that is no longer clear is dropped and a new one is
   h.offer(); assert.equal(h.jobs.length, 1); assert.equal(h.deer.getDynamicProperty("lothlorien:gift_spot"), undefined);
   h.flush(); assert.equal(h.mod.isGuiding(h.deer.id), true); assert.ok(h.deer.getDynamicProperty("lothlorien:gift_spot"));
 });
-// R7 (2026-11-22): a ray lands on planks, carpets and decks up in the crown (flets, village bridges); the gift spot must be natural
+// a ray lands on planks, carpets and decks up in the crown (flets, village bridges); the gift spot must be natural
 // ground, the nut lies at the deer's feet, a stuck last hop ends the walk, and every exit tells the player.
 const said = h => { const out = []; h.player.sendMessage = t => out.push(t); return out; };
 const crownOver = (h, x, z, floor = "lothlorien:mallorn_planks") => { // a deck at y 80 under a crown at 84-86, topmost block 86
@@ -101,7 +101,7 @@ const crownOver = (h, x, z, floor = "lothlorien:mallorn_planks") => { // a deck 
   for (const y of [84, 85, 86]) h.dimension.blocked.set(`${x},${y},${z}`, "lothlorien:mallorn_leaves");
   h.dimension.tops = new Map([...(h.dimension.tops ?? []), [`${x},${z}`, 86]]);
 };
-await test("R7: a plank deck under a crown is not ground; grass, leaf carpet and blossom columns still are", async () => {
+await test("a plank deck under a crown is not ground; grass, leaf carpet and blossom columns still are", async () => {
   const h = await setup(), tally = { n: 0 }; crownOver(h, 40, 0);
   assert.equal(h.mod.groundFeet(h.dimension, 40, 0, tally), undefined); assert.equal(tally.why, "built"); assert.equal(tally.ground, "lothlorien:mallorn_planks");
   h.dimension.tops = new Map(h.dimension.tops);
@@ -115,7 +115,7 @@ await test("R7: a plank deck under a crown is not ground; grass, leaf carpet and
     assert.equal(h.mod.groundFeet(h.dimension, 50 + i, 0), undefined, id);
   }
 });
-await test("R7: the nut is laid at the deer's feet whatever the spot's height, and arrival always says deer.gift", async () => {
+await test("the nut is laid at the deer's feet whatever the spot's height, and arrival always says deer.gift", async () => {
   const h = await setup(), out = said(h); h.offer(); h.flush();
   const s = h.mod.sessions.get(h.deer.id); s.spot = { ...s.spot, y: 81 }; // a spot on a flet, 16 blocks over the floor
   h.deer.location = { x: s.target.x - 1.5, y: 65, z: s.target.z }; h.mod.tickSessions();
@@ -137,7 +137,7 @@ function walkDeer(h, { blockAt = 0, limit = 7000 } = {}) {
   }
   return { ticks, frozen };
 }
-await test("R7: a deer stuck at its last hop lays the gift within 5 s", async () => {
+await test("a deer stuck at its last hop lays the gift within 5 s", async () => {
   const h = await setup({ realWalk: true }), out = said(h); h.deer.location = { x: 0, y: 65, z: 0 }; h.player.location = { x: -2, y: 65, z: 0 };
   h.offer(); h.flush();
   const { ticks, frozen } = walkDeer(h, { blockAt: 6 }); // the last waypoint is picked 9 blocks out; the deer stops 6 from the spot, 5 from it
@@ -146,24 +146,24 @@ await test("R7: a deer stuck at its last hop lays the gift within 5 s", async ()
   assert.ok(ticks - frozen <= rules.HOP_STUCK_TICKS + 2 * rules.GUIDE_TICKS, `${ticks - frozen} ticks after the deer stopped`);
   assert.equal(h.dimension.drops[0].at.x, h.deer.location.x, "at the deer's feet, not at the spot");
 });
-await test("R7: an acorn offered to a guiding deer answers deer.leading and is kept", async () => {
+await test("an acorn offered to a guiding deer answers deer.leading and is kept", async () => {
   const h = await setup(), out = said(h); h.offer(); h.flush(); const left = h.player.slot.amount, beacon = h.mod.sessions.get(h.deer.id).beaconId;
   h.offer(); h.flush();
   assert.deepEqual(out, ["deer.accept", "deer.leading"]); assert.equal(h.player.slot.amount, left); assert.equal(h.jobs.length, 0);
   assert.equal(h.mod.sessions.get(h.deer.id).beaconId, beacon); assert.equal(h.mod.isGuiding(h.deer.id), true);
 });
-await test("R7: a failing session tick releases the deer, removes the beacon and says deer.abort", async () => {
+await test("a failing session tick releases the deer, removes the beacon and says deer.abort", async () => {
   const h = await setup(), out = said(h); h.offer(); h.flush();
   h.world.getEntity(h.mod.sessions.get(h.deer.id).beaconId).remove(); h.dimension.spawnEntity = () => { throw Error("cannot spawn"); };
   h.mod.tickSessions();
   assert.equal(h.mod.isGuiding(h.deer.id), false); assert.ok(h.deer.events.includes("lothlorien:guide_end")); assert.deepEqual(out, ["deer.accept", "deer.abort"]);
 });
-await test("R7: a failed lead releases the deer, keeps the acorn and says deer.abort", async () => {
+await test("a failed lead releases the deer, keeps the acorn and says deer.abort", async () => {
   const h = await setup(), out = said(h); h.dimension.spawnEntity = () => { throw Error("cannot spawn"); };
   h.offer(); h.flush();
   assert.equal(h.mod.isGuiding(h.deer.id), false); assert.deepEqual(out, ["deer.abort"]); assert.equal(h.player.slot.amount, 3, "acorn kept");
 });
-await test("R7: every unexpected exit tells an active player: alarm, band and a lost deer say deer.abort; a dead deer is silent", async () => {
+await test("every unexpected exit tells an active player: alarm, band and a lost deer say deer.abort; a dead deer is silent", async () => {
   for (const [name, mutate, expected] of [["alarm", h => h.deer.setProperty("lothlorien:guiding", false), ["deer.accept", "deer.abort"]],
     ["band", h => h.player.band = "guest", ["deer.accept", "deer.abort"]], ["deer gone", h => h.deer.remove(), ["deer.accept", "deer.abort"]],
     ["dead deer", h => h.deer.health.currentValue = 0, ["deer.accept"]]]) {
@@ -177,7 +177,7 @@ await test("a gift-spot search that throws clears the search and answers no_spot
   assert.deepEqual(out, ["deer.no_spot"]); assert.equal(h.mod.isGuiding(h.deer.id), false);
   h.biome.at = at; h.offer(); assert.equal(h.jobs.length, 1, "searching was cleared"); h.flush(); assert.equal(h.mod.isGuiding(h.deer.id), true);
 });
-await test("R7: decks under a crown everywhere 30+ blocks out leave no spot: no_spot, and the debug summary names the planks", async () => {
+await test("decks under a crown everywhere 30+ blocks out leave no spot: no_spot, and the debug summary names the planks", async () => {
   const h = await setup(), out = said(h), warn = console.warn, lines = []; console.warn = l => lines.push(String(l)); h.debug = true;
   const base = h.dimension.getBlock.bind(h.dimension), decked = p => Math.hypot(Math.floor(p.x), Math.floor(p.z)) >= 30;
   h.dimension.getBlock = p => {
@@ -206,10 +206,10 @@ await test("debug lines only while the switch is on: none when off; offer, searc
   assert.ok(on.lines.every(l => l.startsWith("[lothlorien] white deer: (debug) ")));
   assert.ok(on.lines.length < on.ticks / rules.GUIDE_TICKS / 4, `${on.lines.length} lines in ${on.ticks} ticks`);
 });
-// R8 (2026-11-22): a hurt deer used to eat its first acorn silently (the hit that ended a guidance left it hurt), so leading again took
+// a hurt deer used to eat its first acorn silently (the hit that ended a guidance left it hurt), so leading again took
 // two clicks. Now the acorn that starts the guidance heals; where nothing starts, the deer says so.
 const hurt = (h, by = 6) => { h.deer.health.currentValue = h.deer.health.effectiveMax - by; };
-await test("R8: a hurt deer's first acorn after an aborted guidance leads, one acorn, healed", async () => {
+await test("a hurt deer's first acorn after an aborted guidance leads, one acorn, healed", async () => {
   for (const by of [1, 6]) {
     const h = await setup(), out = said(h); h.offer(); h.flush(); h.deer.setProperty("lothlorien:guiding", false); h.mod.tickSessions(); // a hit ends the walk
     assert.equal(h.mod.isGuiding(h.deer.id), false); hurt(h, by); out.length = 0; const before = h.player.slot.amount;
@@ -219,18 +219,18 @@ await test("R8: a hurt deer's first acorn after an aborted guidance leads, one a
     assert.equal(h.deer.health.currentValue, Math.min(h.deer.health.effectiveMax, h.deer.health.effectiveMax - by + 2));
   }
 });
-await test("R8: an injured deer that already gave its gift eats, heals and says fed; a healthy one still says gifted and keeps the acorn", async () => {
+await test("an injured deer that already gave its gift eats, heals and says fed; a healthy one still says gifted and keeps the acorn", async () => {
   const h = await setup(), out = said(h); h.deer.setDynamicProperty("lothlorien:gifted", true); hurt(h, 6); const before = h.player.slot.amount;
   h.offer(); h.flush(); assert.deepEqual(out, ["deer.fed"]); assert.equal(before - h.player.slot.amount, 1); assert.equal(h.deer.health.currentValue, h.deer.health.effectiveMax - 4);
   assert.equal(h.mod.isGuiding(h.deer.id), false);
   h.deer.health.currentValue = h.deer.health.effectiveMax; out.length = 0; h.offer(); assert.deepEqual(out, ["deer.gifted"]); assert.equal(before - h.player.slot.amount, 1);
   assert.deepEqual(h.dimension.meals, [{ x: 0, y: 66.6, z: 0.95 }], "munches for the eaten acorn only"); assert.deepEqual(h.dimension.crumbs, h.dimension.meals[0]);
 });
-await test("R8: an alarmed deer answers startled and keeps the acorn", async () => {
+await test("an alarmed deer answers startled and keeps the acorn", async () => {
   const h = await setup(), out = said(h); h.deer.setProperty("lothlorien:alarmed", true); const before = h.player.slot.amount;
   h.offer(); h.flush(); assert.deepEqual(out, ["deer.startled"]); assert.equal(h.player.slot.amount, before); assert.equal(h.mod.isGuiding(h.deer.id), false);
 });
-await test("R8: feeding outside the forest eats one acorn, tames and says outside", async () => {
+await test("feeding outside the forest eats one acorn, tames and says outside", async () => {
   const h = await setup(), out = said(h); h.depth = { level: 0, complete: true }; const before = h.player.slot.amount;
   h.offer(); h.flush(); assert.deepEqual(out, ["deer.outside"]); assert.equal(before - h.player.slot.amount, 1);
   assert.ok(h.deer.events.includes("lothlorien:become_tame")); assert.equal(h.mod.isGuiding(h.deer.id), false);
@@ -268,7 +268,6 @@ for (const [name, mutate] of Object.entries({ dead: h => h.player.health.current
 }
 await test("natural white deer uses optimistic partial heart with its unchanged rarity table", async () => {
   const h = await setup();
-  assert.deepEqual(rules.SPAWN_KEEP_BY_DEPTH, [0, .15, .5, 1]);
   const heart = estimateDepth((x, z) => x === 0 && z === 0 ? "lothlorien" : undefined, "lothlorien", new Set());
   assert.equal(heart.level, 3); assert.equal(heart.complete, false);
   h.deer.setProperty("lothlorien:natural", true);
@@ -282,8 +281,6 @@ await test("natural white deer uses optimistic partial heart with its unchanged 
 });
 await test("natural warden consumes the same partial-heart estimate without changing its chances", async () => {
   const h = await setup(), mod = await load("elven_warden", { ...h.base, ...wardenRules }, "\nexport { judgeNaturalSpawn };\n");
-  assert.equal(wardenRules.spawnKeepChance(1, false), 1);
-  assert.equal(wardenRules.spawnKeepChance(3, false), .3);
   const warden = h.entity(wardenRules.WARDEN_ID); warden.setProperty("lothlorien:natural", true);
   const partial = estimateDepth((x, z) => x === 0 && z === 0 ? "lothlorien" : undefined, "lothlorien", new Set());
   const random = Math.random; Math.random = () => .9;

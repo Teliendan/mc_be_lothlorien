@@ -282,7 +282,7 @@ for(const creative of [false,true]) {
     assert.equal(p.slot.amount,creative?3:offer<3?3-offer:undefined);
     assert.deepEqual(h.dimension.sounds,Array(offer).fill("mob.horse.eat"),"each offer munches");
     const hearts=h.dimension.particles.filter(id=>id==="minecraft:heart_particle").length;
-    assert.equal(hearts,offer<3?0:7,"hearts only when it bonds (owner, 2026-12-16)");
+    assert.equal(hearts,offer<3?0:7,"hearts only when it bonds (owner)");
     assert.equal(h.dimension.particles.filter(id=>id==="lothlorien:elanor_crumbs").length,offer);
     h.advance(unicornRules.OFFER_GAP_TICKS);
   }

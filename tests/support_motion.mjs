@@ -1,5 +1,5 @@
 // Support survival by native neighbour change: the generated policies and block JSON, the production adapter
-// (scripts/support_motion.js) in a fake world, the cover surface rule (owner decision D3) and the rope remainder.
+// (scripts/support_motion.js) in a fake world, the cover surface rule (owner decision) and the rope remainder.
 // The shared module's own rules are in support_neighbor.mjs.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -118,7 +118,7 @@ test("world generation keeps its exact native surface list: the cover features' 
     const list = surfaces(feature);
     assert.deepEqual(list, ["minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:podzol", "minecraft:dirt_with_roots",
       "minecraft:moss_block", "minecraft:mud", "minecraft:farmland"], `${feature}: surfaces unchanged`);
-    // Farmland: the game refuses leaf litter on it (sweep 2026-12-13), the worldgen list is unchanged by owner decision.
+    // Farmland: the game refuses leaf litter on it (sweep), the worldgen list is unchanged by owner decision.
     for (const surface of list.filter((s) => s !== "minecraft:farmland")) assert.ok(vanillaCoverSurface(surface, () => ({ getState: () => undefined })), `${surface} also holds in survival`);
     assert.equal(vanillaCoverSurface("minecraft:farmland"), false);
   }
@@ -198,7 +198,7 @@ test("an antler is placed only against a solid face, bound to the clicked face",
   const side = placing("North"); w.component.beforeOnPlayerPlace(side); assert.equal(side.cancel, true, "air behind a side face");
 });
 
-// ---- covers (D3) -----------------------------------------------------------------------------------------------------
+// ---- covers -----------------------------------------------------------------------------------------------------
 const COVERS = ["lothlorien:mallorn_leaf_carpet", "lothlorien:mallorn_blossom"];
 async function coverWorld(below) {
   const w = await build(); w.put({ x: 1, y: 0, z: 0 }, below); return w;
@@ -348,7 +348,7 @@ test("rope: the hanging twin counts as the same rope", async () => {
   assert.equal(w.items.reduce((a, b) => a + b, 0), 2, "each side of the gap goes once");
 });
 // A village whose central trunk stands 3 blocks deep in a slope: the planner's rope fit (village_repair.js) turns the buried pieces into terrain, and
-// each write is a neighbour change for the piece above (owner in game 2026-12-15: the whole rope was gone, 0.9.3 and 0.9.4).
+// each write is a neighbour change for the piece above (owner in game: the whole rope was gone, 0.9.3 and 0.9.4).
 test("rope: the village rope fit turns the buried pieces into ground and the rope above stays, also when the job yields between the writes", async () => {
   const HANGING = "lothlorien:elven_rope_hanging", states = { "minecraft:cardinal_direction": "north" };
   for (const batched of [true, false]) {

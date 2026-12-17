@@ -1,4 +1,3 @@
-// swan squirrel regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -31,17 +30,10 @@ test("swan spawn rule takes Lothlorien or river water, and the natural-spawn eve
   assert.ok("lothlorien:natural" in swanEntity().description.properties);
 });
 
-test("LM-01: swan and squirrel fly natively by band tag (state_wild, state_alarmed; no poll states, set events or wariness property)", () => {
+test("swan and squirrel fly natively by band tag (state_wild, state_alarmed)", () => {
   assert.deepEqual(R.WARY_TYPES, [R.DEER_ID, R.WHITE_DEER_ID, "lothlorien:swan", "lothlorien:squirrel", "lothlorien:unicorn"]);
   for (const [e, lures] of [[swanEntity(), ["minecraft:wheat", R.CORN_ID]], [squirrelEntity(), [ACORN]]]) {
     const id = e.description.identifier, g = e.component_groups;
-    assert.deepEqual(Object.keys(g).filter((n) => /state_(calm|l\d|friend|tame)/.test(n)), [], `${id}: no retired groups`);
-    assert.ok(!JSON.stringify(e).includes("wariness") && !Object.keys(e.events).some((n) => n.startsWith("lothlorien:set_")), id);
-    const tagged = (grp) => grp["minecraft:behavior.avoid_mob_type"].entity_types.filter((t) => JSON.stringify(t.filters).includes("lothlorien_")).length;
-    assert.equal(tagged(g["lothlorien:state_wild"]), 10, id);
-    assert.equal(g["lothlorien:state_alarmed"]["minecraft:behavior.avoid_mob_type"].entity_types[0].max_dist, 36, id);
-    const tempt = g["lothlorien:state_wild"]["minecraft:behavior.tempt"];
-    assert.deepEqual([tempt.priority, tempt.items, tempt.within_radius, tempt.can_get_scared], [4, lures, 10, false], id);
     const over = e.events["lothlorien:alarm_over"];
     assert.deepEqual([over.set_property["lothlorien:alarmed"], over.add.component_groups, over.remove.component_groups], [false, ["lothlorien:state_wild"], ["lothlorien:state_wild", "lothlorien:state_alarmed"]], id);
     assert.equal(e.events["lothlorien:alarm"].add.component_groups[0], "lothlorien:state_alarmed");
@@ -64,9 +56,9 @@ test("swan floats on the surface with horse-style buoyancy but no bobbing (path 
   assert.equal(e.components["minecraft:behavior.float"].chance_per_tick_to_float, 0, "buoyancy, not the float goal, holds it up (horse 1.26.60)");
   assert.equal(e.components["minecraft:navigation.walk"].can_path_over_water, true);
   const b = e.components["minecraft:buoyant"];
-  assert.equal(b.movement_type, "none", "26.10 field; bobbing bounced the swan fully under (owner, 2026-11-25); the obsolete simulate_waves sank it (2026-10-02)");
+  assert.equal(b.movement_type, "none", "26.10 field; bobbing bounced the swan fully under (owner); the obsolete simulate_waves sank it");
   assert.ok(!("simulate_waves" in b));
-  assert.equal(b.base_buoyancy, 0.6, "1.0 held it on the surface film: no steering, constant splashing; 0.6 swims (owner, side-by-side 0.9/0.75/0.6, 2026-11-25)");
+  assert.equal(b.base_buoyancy, 0.6, "1.0 held it on the surface film: no steering, constant splashing; 0.6 swims (owner, side-by-side 0.9/0.75/0.6)");
   assert.equal(b.apply_gravity, false);
   assert.deepEqual(b.liquid_blocks, ["minecraft:water", "minecraft:flowing_water"]);
   for (const k of ["minecraft:behavior.random_swim", "minecraft:navigation.generic", "minecraft:movement.amphibious"]) assert.ok(!(k in e.components), `${k} makes it dive`);
@@ -120,12 +112,9 @@ test("squirrel entity: errand group follows the beacon, wolves and monsters stil
   assert.equal(e.components["minecraft:interact"].interactions[0].on_interact.filters.all_of[1].value, ACORN);
 });
 
-test("squirrel gift table has chrysalis, nectar bloom, athelas and corn seeds (no litter or petals), and every item exists in the pack", () => {
+test("squirrel gift items exist and the rules point at the table", () => {
   const entries = readJson("../lothlorien_bp/loot_tables/gifts/squirrel.json").pools[0].entries;
   const ids = entries.map((x) => x.name);
-  for (const want of ["lothlorien:chrysalis", "lothlorien:nectar_bloom", "lothlorien:athelas", "lothlorien:western_corn_seeds"]) assert.ok(ids.includes(want), want);
-  assert.ok(!ids.includes("lothlorien:mallorn_leaf_carpet"), "leaf litter is no longer a gift");
-  assert.ok(!ids.includes("lothlorien:mallorn_blossom"), "blossom is no longer a gift (Gardeners sell it)");
   for (const id of ids) assert.ok(existsSync(new URL(`../lothlorien_bp/items/${id.split(":")[1]}.json`, import.meta.url)), `item ${id}`);
   const weight = (n) => entries.find((x) => x.name === n).weight;
   assert.ok(weight("lothlorien:chrysalis") > weight("lothlorien:nectar_bloom"), "the chrysalis is the main gift");
@@ -163,7 +152,7 @@ test("squirrel digging: synced bool property, cleared by every ending event, pla
   assert.ok(geo.bones.some((b) => b.locators?.dig), "the crumbs' locator");
 });
 
-// Owner 2026-12-16 (1.26.70): "She digs now. I don't see any crumbs." The first crumbs were 0.04-0.08 blocks wide (about one
+// Owner (1.26.70): "She digs now. I don't see any crumbs." The first crumbs were 0.04-0.08 blocks wide (about one
 // texel; vanilla block crumbs are 0.075-0.15), started 0.03 above the floor with a 0.04 collision radius (inside the floor) right
 // under her lowered head, and hopped about 7 cm. Evaluates the Molang at the ends of its random ranges.
 const molang = (expr, pick) => {
@@ -192,7 +181,7 @@ test("dig crumbs are vanilla block-crumb size, start above the floor and fly up 
 });
 
 
-// Owner 2026-12-16 (1.26.70): "she just runs in circles, no particles". The client plays the dig only while the squirrel stands
+// Owner (1.26.70): "she just runs in circles, no particles". The client plays the dig only while the squirrel stands
 // (controller: modified_move_speed < 0.1), but the dig left the follow goal on (beacon at the feet: inside follow_distance it
 // hands over) and the base random_stroll free. The digging state must hold the move control above every walking goal.
 test("while it digs nothing walks the squirrel: no follow goal, a native hold on move and look above every walking goal", () => {

@@ -1,4 +1,3 @@
-// village simulation regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -116,7 +115,7 @@ test("village towers: the upper floor covers the stair opening as far as headroo
     const k = (4 - ["north", "east", "south", "west"].indexOf(p.name.match(/^combo_tower_[a-z]_(north|east|south|west)_/)[1])) % 4; // the combo is the tower turned k quarter turns
     for (let i = 0; i < 14; i++) {
       const [rx, rz] = rotateCell(...RING[i], k), s = 3 + i, at = p.at(rx + hx, yU, rz + hz), blk = p.blocks.find((q) => q.x === rx + hx && q.y === yU && q.z === rz + hz);
-      // the ceiling over tread i must clear the NEXT tread (2.0 blocks = 4 half-blocks): a walker steps up with his head still over column i (owner 2026-10-08)
+      // the ceiling over tread i must clear the NEXT tread (2.0 blocks = 4 half-blocks): a walker steps up with his head still over column i (owner)
       if (2 * V_LEVEL - (s + 1) >= 4) assert.equal(at, PLANKS, `${p.name}: ring ${i} under full deck`);
       else if (2 * V_LEVEL + 1 - (s + 1) >= 4) assert.ok(at === SLAB_ID && blk.states["minecraft:vertical_half"] === "top", `${p.name}: ring ${i} top slab, got ${at}`);
       else assert.ok(at === null || at === "minecraft:air" || at === "minecraft:light_block_0", `${p.name}: ring ${i} stays open, got ${at}`); // light_block_0: headroom shield
@@ -204,7 +203,7 @@ test("furnishing in the simulator: 12 villages furnish and skirt homes without a
   assert.ok(objects > 100, `${objects} objects furnished`);
 });
 
-test("furnishing in the simulator: with skirts as obstacles no home skirt stands in the door lane and every home post still leads out (elves hop over open panels and a hop fails without headroom, owner 2026-11-22)", () => {
+test("furnishing in the simulator: with skirts as obstacles no home skirt stands in the door lane and every home post still leads out (elves hop over open panels and a hop fails without headroom, owner)", () => {
   const PASS = /^minecraft:(air|cave_air|void_air|wall_banner|pale_hanging_moss|moss_carpet|leaf_litter)$|^minecraft:light_block|carpet$|^lothlorien:elven_rope/;
   let homes = 0, lane = 0;
   for (const row of villages().slice(0, 30)) {

@@ -12,7 +12,7 @@ const native = (kind) => readJson(nativePath(kind))['minecraft:entity'];
 // The client lifts the model above the waterline (turn animation); the seats rise by the same amount.
 const liftPx = readJson('../lothlorien_rp/animations/mallorn_boat.animation.json').animations['animation.lothlorien.mallorn_boat.turn'].bones.hull.position[1];
 
-test('the model lift keeps the floor above the waterline seen in game (owner screenshot 2026-11-08)', () => {
+test('the model lift keeps the floor above the waterline seen in game (owner screenshot)', () => {
   assert.equal(liftPx, 4, 'water reached ~3 px up the hull and the wave bob dips ~1 px more; floor tops are 2 (plain) and 3 (prettier) px');
 });
 

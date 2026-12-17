@@ -1,4 +1,3 @@
-// village planner regression tests; run independently or via tests/run.mjs.
 import { test, finish } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -104,11 +103,11 @@ test("loop closer: partner search takes facing exits at the same height within r
   assert.equal(find(E(-3, 12, [0, -1])).offset, -3);
   assert.equal(find(E(0, 12, [0, -1]), E(1, 9, [0, -1])).B.z, 9, "nearest first");
   assert.equal(find(E(0, 1, [0, -1])), null, "too close (the rows would touch: minDist 2)");
-  assert.ok(find(E(0, 2, [0, -1])) && find(E(0, 5, [0, -1])) && find(E(0, 6, [0, -1])) && find(E(0, 17, [0, -1])), "2..5: a flat deck (F2)");
+  assert.ok(find(E(0, 2, [0, -1])) && find(E(0, 5, [0, -1])) && find(E(0, 6, [0, -1])) && find(E(0, 17, [0, -1])), "2..5: a flat deck");
   assert.ok(find(E(0, 18, [0, -1])) && find(E(0, 30, [0, -1])), "18..30: a span with a landing");
   assert.equal(find(E(0, 31, [0, -1])), null, "too far");
   assert.ok(find(E(8, 24, [0, -1])) && !find(E(9, 24, [0, -1])), "a span may shift 8 sideways, not 9");
-  assert.ok(find(E(8, 12, [0, -1])) && !find(E(9, 12, [0, -1])), "direct bridge: 8 sideways at most (F3, owner 2026-10-09), 9 is too far");
+  assert.ok(find(E(8, 12, [0, -1])) && !find(E(9, 12, [0, -1])), "direct bridge: 8 sideways at most (owner), 9 is too far");
   assert.equal(find(E(0, 12, [0, 1])), null, "same facing, not facing each other");
   assert.equal(find(E(0, 12, [0, -1], 41)), null, "other deck height");
   assert.equal(find(E(0, -12, [0, -1])), null, "behind");
@@ -237,7 +236,7 @@ test("loop closer: runtime bridges are lit to >= 8 on every walk cell (shared fl
         assert.equal(plan.lights.filter((l) => l.row === 0 || l.row === length - 1).length, 0, "no hidden light in the connector rows");
         assert.equal(plan.lamps.filter((l) => l.row === 0 || l.row === length - 1).length, 0, "no lamp in the connector rows");
         assert.ok(plan.lights.length <= 8, `${plan.lights.length} hidden lights`);
-        // M7 WP3: lamp posts at both bridge ends (rows 1 and length - 2, on both rails: the rail post, a second fence, the lantern on top); a gate arch on straight bridges >= 11
+        // Lamp posts at both bridge ends (rows 1 and length - 2, on both rails: the rail post, a second fence, the lantern on top); a gate arch on straight bridges >= 11
         const ends = plan.lamps.filter((l) => l.id === undefined);
         if (off === 0) { const rows = new Map(); for (const l of plan.lamps) rows.set(l.row, (rows.get(l.row) ?? 0) + 1); for (const [r, n] of rows) assert.equal(n, 2, `heading ${dir} length ${length}: lamp row ${r} has ${n} posts (every post has its twin on the other rail)`); }
         if (length >= 4) assert.ok(ends.length >= 2 && plan.lamps.every((l) => blocks.get(`${l.x},${l.y - 1},${l.z}`)?.id === FENCE && blocks.get(`${l.x},${l.y},${l.z}`)?.id.includes("elven_lantern")), `heading ${dir} length ${length} offset ${off}: lamp posts`);
@@ -360,7 +359,7 @@ test("loop closer (lantern on a rim post): a bridge into a platform side may rep
   assert.deepEqual(LOOP.blockedCells(f.at, d.plan), []);
 });
 
-test("loop closer (F1): a rim run of one platform starts a bridge to the facing rim of another; both rims open, rails continuous, lit; sideAt finds the run from a marker up to 4 cells off", () => {
+test("loop closer: a rim run of one platform starts a bridge to the facing rim of another; both rims open, rails continuous, lit; sideAt finds the run from a marker up to 4 cells off", () => {
   const g = mkWorld((w) => { addPlatform(w, -5, 5, 0, 8); addPlatform(w, -4, 6, 19, 27); });
   const S = LEG.sideAt(g.at, 0, 40, 8);
   assert.deepEqual([S.x, S.z, S.dir.join()], [0, 8, "0,1"]);
@@ -377,7 +376,7 @@ test("loop closer (F1): a rim run of one platform starts a bridge to the facing 
   assert.equal(LEG.sideAt(g.at, 1, 40, 19), null, "and none from the far rim either");
 });
 
-test("loop closer (F1): no side start from a stair opening; the clutter rule refuses a join within 2 cells of foreign deck (offset 1 and 4); never through another structure", () => {
+test("loop closer: no side start from a stair opening; the clutter rule refuses a join within 2 cells of foreign deck (offset 1 and 4); never through another structure", () => {
   for (const off of [1, 4]) {
     const mk = (extra) => mkWorld((w) => { addPlatform(w, -5, 5, 0, 8); addPlatform(w, -5 + off, 5 + off, 19, 27); extra?.(w); });
     const A = { x: 0, y: 40, z: 8, dir: [0, 1] };
@@ -395,7 +394,7 @@ test("loop closer (F1): no side start from a stair opening; the clutter rule ref
   assert.equal(LEG.sideAt(stairs.at, 0, 40, 8), null, "a hole behind the rim (stair opening) is no side");
 });
 
-test("loop closer (F2/F3): exits 2..5 apart get a FLAT deck (no arch, no slabs), 6.. the arch; sideways reach is 8 for a direct bridge; all lit and walkable", () => {
+test("loop closer: exits 2..5 apart get a FLAT deck (no arch, no slabs), 6.. the arch; sideways reach is 8 for a direct bridge; all lit and walkable", () => {
   for (const dist of [2, 3, 4, 5, 6]) { // length dist + 1 <= 5 (dist <= 4) is flat
     const f = mkWorld((w) => { exitPlatform(w, 0, 0, [0, 1]); exitPlatform(w, 0, dist, [0, -1]); });
     const d = LEG.decide(f.at, LOOP.exitAt(f.at, 0, 40, 0));
@@ -416,7 +415,7 @@ test("loop closer (F2/F3): exits 2..5 apart get a FLAT deck (no arch, no slabs),
   assert.notEqual(LEG.decide(f9.at, LOOP.exitAt(f9.at, 0, 40, 0)).kind, "exit", "9 sideways is too far for a direct bridge");
 });
 
-test("loop closer (F4): the plaza - two close balcony ends 6 sideways (the owner's gap5) get a filled railed deck, rails of the joined edges removed, on a pier; refused when blocked", () => {
+test("loop closer: the plaza - two close balcony ends 6 sideways (the owner's gap5) get a filled railed deck, rails of the joined edges removed, on a pier; refused when blocked", () => {
   const mk = (extra) => mkWorld((w) => { exitPlatform(w, 0, 0, [0, 1]); exitPlatform(w, 6, 2, [0, -1]); extra?.(w); });
   const f = mk(), A = LOOP.exitAt(f.at, 0, 40, 0);
   assert.ok(A && LOOP.exitAt(f.at, 6, 40, 2));
@@ -434,7 +433,7 @@ test("loop closer (F4): the plaza - two close balcony ends 6 sideways (the owner
   assert.notEqual(LEG.decide(cant.at, LOOP.exitAt(cant.at, 0, 40, 0)).kind, "plaza", "the patch would hang more than 4 cells out");
 });
 
-test("loop closer (F5): L-join - exits at right angles meet on a 5 x 5 railed, lit landing on a log pier; two straight legs (an 8 / 7 L: total 16, within PLAN.lMaxLen 16; a 12 / 12 L of 25 is refused, owner 2026-10-09), no diagonal; refused by clutter and by obstacles", () => {
+test("loop closer: L-join - exits at right angles meet on a 5 x 5 railed, lit landing on a log pier; two straight legs (an 8 / 7 L: total 16, within PLAN.lMaxLen 16; a 12 / 12 L of 25 is refused, owner), no diagonal; refused by clutter and by obstacles", () => {
   const mk = (extra) => mkWorld((w) => { exitPlatform(w, 0, 0, [0, 1]); exitPlatform(w, 7, 8, [-1, 0]); extra?.(w); });
   const f = mk(), A = LOOP.exitAt(f.at, 0, 40, 0);
   assert.deepEqual(LOOP.findLs(f.at, A).map((c) => [c.s, c.u]), [[8, 7]]);
@@ -455,7 +454,7 @@ test("loop closer (F5): L-join - exits at right angles meet on a 5 x 5 railed, l
   assert.ok(LOOP.planPier((x, y, z) => (y === 36 ? "minecraft:lava" : mk().at(x, y, z)), d.plan.landing).error, "the pier gives up over lava (existing error path)");
 });
 
-test("loop merge (F6, gap8 / gap9): decks 0 or 1 cell apart open into one - shared railings go, a 1-cell gap is planked and capped, walk + light pass, no budget used; other heights and short runs are left, openWalk is rail-aware", () => {
+test("loop merge (gap8 / gap9): decks 0 or 1 cell apart open into one - shared railings go, a 1-cell gap is planked and capped, walk + light pass, no budget used; other heights and short runs are left, openWalk is rail-aware", () => {
   const mk = (gap, edit) => mkWorld((w) => { addPlatform(w, -9, -1, 0, 8); addPlatform(w, -1 + gap + 1, 8 + gap, 0, 8); edit?.(w); });
   const marks = (gap) => [[-1, 40, 4], [gap, 40, 4]];
   for (const gap of [0, 1]) {
@@ -489,7 +488,7 @@ test("loop merge (F6, gap8 / gap9): decks 0 or 1 cell apart open into one - shar
   assert.deepEqual([o1.length, o1[0]?.len], [1, 2], "no post on one end: that end cell stays a post, 2 cells open (openMinTrim)");
   const open2 = mkWorld((w) => { addPlatform(w, -9, -1, 0, 3); addPlatform(w, 1, 9, 0, 3); w.delete("1,41,0"); w.set("1,40,0", "minecraft:air"); });
   assert.equal(PL.planVillage(open2.at, [[-1, 40, 2]], { budget: 0 }).merges.length, 0, "no post on one end and a 2-cell core: 1 cell left, too narrow");
-  // real world TT 2026-10-09 (gap8): two 5-wide end caps touching, staggered by 2 cells: A rim row z = 0 (x 0..4), B rim row z = 1 (x 2..6). They share ONE
+  // a real village (gap8): two 5-wide end caps touching, staggered by 2 cells: A rim row z = 0 (x 0..4), B rim row z = 1 (x 2..6). They share ONE
   // interior cell (x = 3), between two real posts on each row: a 1-cell door
   const stag = (edit) => mkWorld((w) => { addPlatform(w, 0, 4, -8, 0); addPlatform(w, 2, 6, 1, 9); edit?.(w); });
   const sf = stag(), sres = PL.planVillage(sf.at, [[2, 40, -4]], { budget: 0 });
@@ -512,7 +511,7 @@ test("loop planner: picks the best links of a village globally and respects the 
   const f = fixtureWorld(exits), marks = exits.map((e) => [e.x, e.y, e.z]);
   assert.equal(PL.enumerate(f.at, PL.startsFromMarkers(f.at, marks)).filter((c) => c.kind === "exit").length, 4);
   for (const [budget, want] of [[1, 1], [2, 2], [3, 3], [4, 4], [9, 4]]) assert.equal(PL.planVillage(f.at, marks, { budget }).picks.length, want, `budget ${budget}`);
-  assert.equal(PL.PLAN.budget, 3, "default: up to 3 extra links per village (owner 2026-10-09)");
+  assert.equal(PL.PLAN.budget, 3, "default: up to 3 extra links per village (owner)");
   assert.equal(PL.planVillage(f.at, marks).picks.length, 3);
   const blocked = (x, y, z) => (x === 0 && y > 40 && y < 48 && z === 6 ? "lothlorien:mallorn_log" : f.at(x, y, z));
   assert.ok(PL.planVillage(blocked, marks, { budget: 9 }).picks.every((p) => p.A.x !== 0 && p.B.x !== 0), "a trunk in the corridor: that pair is skipped, the others stay");
@@ -572,14 +571,14 @@ test("loop planner: a planned village is remembered (done-list), markers inside 
   // Runtime area cleanup (including timeout/late completion) is exercised by script_glue.mjs.
 });
 
-test("loop planner: the owner's real village V2 (dump of world TT) gets the plaza (gap6) and the side-to-side bridge (gap7) among the picks, from the live marker positions", () => {
+test("loop planner: a real village (a dump) gets the plaza (gap6) and the side-to-side bridge (gap7) among the picks, from the live marker positions", () => {
   const f = JSON.parse(gunzipSync(readFileSync(new URL("./fixtures/village_v2.json.gz", import.meta.url)))), [ox, oy, oz] = f.origin, [sx, sy, sz] = f.size, blocks = new Int16Array(sx * sy * sz);
   f.cols.forEach((runs, ci) => { const i = Math.floor(ci / sz), k = ci % sz; let j = 0; for (let r = 0; r < runs.length; r += 2) for (let n = 0; n < runs[r + 1]; n++) blocks[(i * sy + j++) * sz + k] = runs[r]; });
   const at = (x, y, z) => { const i = x - ox, j = y - oy, k = z - oz; return i < 0 || j < 0 || k < 0 || i >= sx || j >= sy || k >= sz ? undefined : f.palette[blocks[(i * sy + j) * sz + k]]; };
   const markers = f.markers.map((p) => [Math.floor(p[0]), Math.floor(p[1]) - 1, Math.floor(p[2])]);
   assert.equal(markers.length, 44);
   const r = PL.planVillage(at, markers);
-  assert.equal(r.picks.length, 2, "owner 2026-10-09: no big L joins (PLAN.lMaxLen 16); the former third pick of V2 was an L of 24-26");
+  assert.equal(r.picks.length, 2, "owner: no big L joins (PLAN.lMaxLen 16)");
   const plaza = r.picks.find((p) => p.kind === "plaza"), ss = r.picks.find((p) => p.kind === "sideside");
   assert.ok(plaza && [plaza.A, plaza.B].some((e) => e.x === 81 && e.z === 343) && [plaza.A, plaza.B].some((e) => e.x === 85 && e.z === 347), "gap6: plaza 81,343 / 85,347");
   assert.ok(ss && [ss.A, ss.B].some((e) => e.x === 49) && [ss.A, ss.B].some((e) => e.x === 61), "gap7: side-side from x 49 to x 61");

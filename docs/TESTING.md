@@ -28,7 +28,7 @@ there is no need to run both verify and deploy without an intervening reason.
 | Flower/herb/bloom use; corn state/layout | `flora-crop`; add `crops`, `nectar-dew`, `flora`, `support` for integration. See [parity/BLOCKS_ITEMS.md](parity/BLOCKS_ITEMS.md); new terrain/testing world for wild corn state. |
 | Mallorn controls/barriers | `controls`; add `wood` and `support` for family/support integration |
 | Wood use, slab merging/fuel, wood axes, stair chest access | `wood-interactions`; add `wood`, `controls`, `support` for shared-handler/family changes; see [parity/BLOCKS_ITEMS.md](parity/BLOCKS_ITEMS.md) |
-| Cloak/belt; bow/arrows; phial; Miruvor | `worn-gifts`, `archery`, `phial`, `miruvor`; aggregate `equipment` or `gifts` |
+| Cloak/belt; bow/arrows; phial; Miruvor | `worn-gifts`, `archery`, `phial`, `miruvor`; aggregate `gifts` |
 | Biome depth / plants / crops / wood | `biome`, `flora`, `crops`, `wood` |
 | Giant tree generation and nut growth | `giant-trees` |
 | Harmony, Renown, shops, healing | `harmony`, `renown`, `trade`, `healer` |

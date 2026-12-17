@@ -1,4 +1,3 @@
-// crops lembas regression tests; run independently or via tests/run.mjs.
 import { test, finish, bp } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { MAX_GROWTH, MAX_GROW_CHANCE, growChance, bonemealSteps, advanceGrowth } from "../lothlorien_bp/scripts/crop_rules.js";

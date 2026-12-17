@@ -1,5 +1,5 @@
-// The central tree of the Elven village (M7 WP2, tools/village_central.mjs; docs/design/village_central.md): Court, stair, Hall, stream, basin,
-// reading circle. Reads the shipped piece (run `node tools/build_village.mjs` first). Nothing here is verified in game (2026-10-15).
+// The central tree of the Elven village (tools/village_central.mjs; docs/design/village_central.md): Court, stair, Hall, stream, basin,
+// reading circle. Reads the shipped piece (run `node tools/build_village.mjs` first). Nothing here is verified in game.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { waterCheck, supportCheck, keepClearViolations } from "../tools/village_checks.mjs";
@@ -41,10 +41,10 @@ test("central tree: Hall inside the height limit (<= Hall + 5), open pavilion (1
   assert.deepEqual(above, [], "nothing above Hall + 5");
   assert.ok(count(/stripped_log$/) >= 17 + 17, "posts + beam");
   assert.equal(count(/elven_chandelier$/), 1);
-  assert.equal(count(/froglight$/), 0); // review 2026-10-15: bare white cubes on the dome
+  assert.equal(count(/froglight$/), 0); // bare white cubes on the dome
   assert.equal(count(/spore_blossom$/), 2);
   for (const z of [-1, 0, 1]) assert.ok(["minecraft:air", "minecraft:light_block_0"].includes(nameAt(8, H + 1, z)), "the bay's seats are native cushions (actors), the cells stay free");
-  assert.equal(count(/mallorn_stairs$/), 0, "no stair seats (the engine links fences to stairs); seats are cushion actors (review 2026-10-15)");
+  assert.equal(count(/mallorn_stairs$/), 0, "no stair seats (the engine links fences to stairs); seats are cushion actors");
   assert.ok(piece.entities.filter((e) => e.id === "minecraft:cushion").length >= 20, "the Hall seats, the bay bench and the reading circle are native cushions");
   assert.ok(count(/cushion/) === 0, "cushions are entities (no cushion blocks in a structure)");
 });

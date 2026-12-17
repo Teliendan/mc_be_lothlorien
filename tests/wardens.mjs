@@ -1,4 +1,3 @@
-// wardens regression tests; run independently or via tests/run.mjs.
 import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -57,7 +56,7 @@ test("elven warden: shoots monsters (spiders and creepers included), never playe
   assert.deepEqual(e.events["lothlorien:on_calm"].remove.component_groups, ["lothlorien:angry"]);
   assert.equal(c["minecraft:shooter"].def, "minecraft:arrow");
   const ra = c["minecraft:behavior.ranged_attack"];
-  assert.equal(ra.attack_range.max, 18); assert.ok(!("attack_radius" in ra) && !("attack_radius_min" in ra), "not in the schema at format 1.26.50: the entity fails to load"); assert.ok(ra.speed_multiplier <= 1, "closes in no faster than a skeleton"); const av = c["minecraft:behavior.avoid_mob_type"].entity_types[0]; assert.ok(av.walk_speed_multiplier > 1 && av.sprint_speed_multiplier > av.walk_speed_multiplier, "retreats faster than a chasing zombie (owner 2026-10-08)");
+  assert.equal(ra.attack_range.max, 18); assert.ok(!("attack_radius" in ra) && !("attack_radius_min" in ra), "not in the schema at format 1.26.50: the entity fails to load"); assert.ok(ra.speed_multiplier <= 1, "closes in no faster than a skeleton"); const av = c["minecraft:behavior.avoid_mob_type"].entity_types[0]; assert.ok(av.walk_speed_multiplier > 1 && av.sprint_speed_multiplier > av.walk_speed_multiplier, "retreats faster than a chasing zombie (owner)");
   assert.equal(c["minecraft:movement"].value, 0.25);
   assert.equal(c["minecraft:behavior.avoid_mob_type"].entity_types[0].max_dist, 5, "keeps monsters off (kiting)");
   assert.ok(!("set_persistent" in c["minecraft:behavior.ranged_attack"]) && !("set_persistent" in c["minecraft:behavior.nearest_attackable_target"]));
@@ -72,7 +71,7 @@ test("elven warden: shoots monsters (spiders and creepers included), never playe
 
 test("elven warden: untouched natural wardens use standard despawn; village and deliberately led guards persist", () => {
   const e = wardenEntity();
-  assert.deepEqual(e.components["minecraft:despawn"], { despawn_from_distance: {} }, "standard rules, no filters (mobs/deer.md, section B)");
+  assert.deepEqual(e.components["minecraft:despawn"], { despawn_from_distance: {} }, "standard rules, no filters");
   assert.ok(!e.components["minecraft:persistent"]);
   assert.deepEqual(e.components["minecraft:home"], {}, "an untouched natural guard has no home restriction");
   assert.deepEqual(e.component_groups["lothlorien:kept_warden"], { "minecraft:persistent": {} }, "leading retains the guard without a home tugging against the lead");

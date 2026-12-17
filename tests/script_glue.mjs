@@ -1,7 +1,6 @@
 // Runtime GLUE tests: the scripts run against a mocked @minecraft/server (shared mock in .claude/skills/bedrock-scripting/scripts/mock_server.mjs)
-// with a fake tick clock. Unit tests of the pure planner never exercised the event / timer / job / ticking-area wiring, which is where the
-// 2026-10-09 bug lived (`done?.(await planVillageAt(...))` never called the planner for automatic triggers).
-// Imported by tests/run.mjs; assertions throw. Every scenario re-imports the script with a fresh `?run=n` so its module state is new.
+// with a fake tick clock. Unit tests of the pure planner never exercised the event / timer / job / ticking-area wiring, e.g. `done?.(await f())` skips the call when `done` is nullish.
+// Assertions throw. Every scenario re-imports the script with a fresh `?run=n` so its module state is new.
 import assert from "node:assert/strict";
 import { register } from "node:module";
 import { readFileSync } from "node:fs";
@@ -288,7 +287,7 @@ await scenario("warden_replace: a template warden with engine movement is replac
   assert.equal(mock.spawned.length, 1, "exactly one replacement (idempotent for the second event, and the fresh one is not replaced again)");
   assert.equal(mock.spawned[0].entity.nameTag, "Haldir"); assert.equal(mock.spawned[0].opts.spawnEvent, "lothlorien:village_warden");
 });
-// ---- civilian elves (M1): elf_village.js inside the planner run, the elf hurt handling in elven_warden.js ----
+// ---- civilian elves elf_village.js inside the planner run, the elf hurt handling in elven_warden.js ----
 const EL = await import(`${SRC}elf_rules.js`);
 const POST = EL.POST_ID, ELF = EL.ELF_ID;
 const postsLeft = () => mock.dimension().getEntities({ type: POST }).length;

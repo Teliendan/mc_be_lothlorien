@@ -26,7 +26,7 @@ for (const [x, y, z] of memorial.seats) assert.equal(get(x, y - 1, z)?.name, "lo
 for (const k of memorial.leaf) {
   const [x, z] = k.split(",").map(Number);
   assert.equal(get(x, -1, z)?.name, "minecraft:grass_block", "every deck cell stands on ground");
-  assert.ok(!/slab/.test(get(x, 0, z)?.name), "no slab rim (owner 2026-10-28)");
+  assert.ok(!/slab/.test(get(x, 0, z)?.name), "no slab rim (owner)");
 }
 for (const k of memorial.ground) if (!memorial.leaf.has(k)) {
   const [x, z] = k.split(",").map(Number);
@@ -86,7 +86,7 @@ for (const [index, id] of shipped.structure.block_indices[0].entries()) {
   if (name === "minecraft:grass_block") assert.ok(surfaceY(index) <= 0, "soil pockets stay at or below terrain");
   if (name?.endsWith("_planks")) assert.equal(surfaceY(index), 0, "memorial planks replace the terrain top, even with a deep foundation");
 }
-// owner, Test G 2026-10-20: deep soil under the apron, 4 free cells above the deck, a ragged shoulder
+// owner: deep soil under the apron, 4 free cells above the deck, a ragged shoulder
 for (const k of memorial.ground) {
   const [x, z] = k.split(",").map(Number);
   for (let y = -6; y <= -2; y++) assert.ok(["minecraft:dirt", "minecraft:jigsaw"].includes(get(x, y, z)?.name), `soil under ${k} at ${y}`);
@@ -104,7 +104,7 @@ assert.deepEqual(toMcstructure(buildMemorial().blocks, MEMORIAL.size, MEMORIAL.o
 // Natural feature copy: no anchor, 11 x 15 centred box, same constraints as the garden, shared site lattice.
 const copy = buildMemorial({ feature: true });
 assert.ok(![...copy.blocks.values()].some((b) => b.name === "minecraft:jigsaw"), "feature copy has no jigsaw anchor");
-assert.deepEqual(copy.entities, [], "a feature drops template entities (owner, 2026-10-28)");
+assert.deepEqual(copy.entities, [], "a feature drops template entities (owner)");
 assert.equal(get2(copy, ...MEMORIAL_FEATURE.seedAt).name, MEMORIAL_FEATURE.seed, "top pillar log is the sound seed");
 assert.equal(get2(memorial, ...MEMORIAL_FEATURE.seedAt).name, "lothlorien:mallorn_log");
 const [jigSound] = memorial.entities;
@@ -137,7 +137,7 @@ assert.deepEqual(mf, mfSpec);
 const spec = mf["minecraft:structure_template_feature"], gspec = asset("features/flower_garden_feature.json")["minecraft:structure_template_feature"];
 assert.equal(spec.structure_name, MEMORIAL_FEATURE.id);
 assert.equal(spec.ground_level, MEMORIAL_FEATURE.groundLevel);
-assert.equal(MEMORIAL_FEATURE.groundLevel, MEMORIAL_FEATURE.offset[1], "ground_level is the deck row: deck flush with the terrain (owner 2026-10-28)");
+assert.equal(MEMORIAL_FEATURE.groundLevel, MEMORIAL_FEATURE.offset[1], "ground_level is the deck row: deck flush with the terrain (owner)");
 assert.equal(spec.adjustment_radius, 0);
 assert.deepEqual(spec.constraints, gspec.constraints, "same tuned constraints as the garden");
 assert.equal(spec.rotate_around_center, true);

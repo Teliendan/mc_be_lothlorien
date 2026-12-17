@@ -1,4 +1,4 @@
-// M3 rules and generated data. Assertions throw; imported by tests/run.mjs or run directly.
+// Trade rules and generated data.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import * as T from "../lothlorien_bp/scripts/trade_rules.js";
@@ -79,7 +79,7 @@ test("prices improve monotonically with Harmony and no cross-band arbitrage is p
 });
 
 test("no profit loop through vanilla villagers: Mallorn sticks at a fletcher, iron against a smith", () => {
-  // Uneasy pays more than Guest for everything on the starting shelves (owner, 2026-12-15)
+  // Uneasy pays more than Guest for everything on the starting shelves (owner)
   for (const sell of Object.values(T.SELLS).flat()) if (sell.rank === 0) assert.ok(T.perItemCost(sell, "uneasy") > T.perItemCost(sell, "guest"), sell.id);
   const log = T.SELLS.woodwright.find((s) => s.id === "lothlorien:mallorn_log"), iron = T.BUYS.woodwright.find((b) => b.id === "minecraft:iron_ingot");
   for (const band of ["uneasy", "guest", "friend"]) {
@@ -213,5 +213,4 @@ test("shop text and runtime startup hooks stay bound", () => {
   const main = text(`${bp}scripts/main.js`);
   assert.match(main, /startTrade\(\{/);
   assert.match(main, /openRequestForm:\s*openTraderForm/);
-  assert.doesNotMatch(main, /handleTradeEvent/, "the trade debug scriptevent is gone");
 });

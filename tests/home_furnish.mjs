@@ -1,4 +1,4 @@
-// Home furnishing (M7 WP4b): lothlorien_bp/scripts/home_furnish.js (pure) on synthetic pavilions of every size and orientation, and on the real village pieces.
+// Home furnishing: lothlorien_bp/scripts/home_furnish.js (pure) on synthetic pavilions of every size and orientation, and on the real village pieces.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { findHome, furnishLayout, planFurnish, frameArea, frameCell, framePost, frameLamp, frameCu, frameSquare, siteOf, hasLayout, MARKER_LANTERN, bannerStructure, BANNER_DESIGNS, POT_PLANTS, CUSHION_VARIANTS } from "../lothlorien_bp/scripts/home_furnish.js";

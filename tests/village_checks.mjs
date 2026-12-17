@@ -1,6 +1,6 @@
-// Village checks and the hidden light layer (WP1 of the M7 showcase; style guide docs/design/village_style.md sections 2 (principle 10), 5, 8):
+// Village checks and the hidden light layer (style guide docs/design/village_style.md sections 2 (principle 10), 5, 8):
 // keep-clear cells + deco(), supportCheck, waterCheck, hidden lights, light model, rotateStates of vanilla orientation states, sim check().
-// Everything here is generator / simulator logic; none of it is verified in game (2026-10-14).
+// Everything here is generator / simulator logic; none of it is verified in game.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { keepClearCells, keepClearViolations, deco, supportCheck, waterCheck, placementFilter } from "../tools/village_checks.mjs";
@@ -215,14 +215,14 @@ test("supportCheck: wall things (banner, rope, open trapdoor, lichen), hanging p
   f.set(key(0, 1, 0), blk("minecraft:moss_block")); f.set(key(0, 2, 0), blk("minecraft:fern")); f.set(key(0, 3, 0), blk("lothlorien:elanor")); // elanor on a fern: bad
   f.set(key(1, 1, 0), blk("minecraft:moss_block")); f.set(key(1, 2, 0), blk("lothlorien:elanor", { "lothlorien:on_grass": false }));
   f.set(key(2, 1, 0), blk("minecraft:fern")); // on planks
-  f.set(key(-1, 1, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // WP3: leaf drifts on planks are fine (the filter lists planks and heartwood planks)
+  f.set(key(-1, 1, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // leaf drifts on planks are fine (the filter lists planks and heartwood planks)
   f.set(key(-3, 1, -3), blk("minecraft:oak_slab")); f.set(key(-3, 2, -3), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // a slab: not a full top, not in the cover list
   f.set(key(-2, 1, 0), blk("minecraft:moss_block")); f.set(key(-2, 2, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // on moss: fine
   assert.deepEqual(why(f).sort(), [`lothlorien:elanor@0,3,0`, `lothlorien:mallorn_leaf_carpet@-3,2,-3`, `minecraft:fern@2,1,0`].sort());
   assert.deepEqual(supportCheck(f, { filters: false }).map((v) => v.name).sort(), ["lothlorien:elanor", "minecraft:fern"], "the leaf carpet on a slab is flagged by the filter only");
   assert.ok(placementFilter("lothlorien:mallorn_leaf_carpet") && !placementFilter("lothlorien:mallorn_planks"));
   const carpetOn = new Set(placementFilter("lothlorien:mallorn_leaf_carpet").flatMap((c) => [...(c.blocks ?? [])])); // the generated script list (the native filter of a cover is face-only)
-  assert.ok(carpetOn.has("lothlorien:mallorn_planks") && carpetOn.has("lothlorien:mallorn_heartwood_planks"), "WP3: leaf drifts stand on planks and heartwood planks");
+  assert.ok(carpetOn.has("lothlorien:mallorn_planks") && carpetOn.has("lothlorien:mallorn_heartwood_planks"), "leaf drifts stand on planks and heartwood planks");
   const hw = flatDeck(2); hw.set(key(0, 0, 0), blk("lothlorien:mallorn_heartwood_planks")); hw.set(key(0, 1, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 3 }));
   assert.deepEqual(why(hw), [], "a leaf drift on a heartwood ring cell");
   // an open trapdoor stands on edge on the block below it (a screen panel on a deck, a planter box) or on the block it is attached to; in the air it is flagged
@@ -326,7 +326,7 @@ test("rotateStates: facing_direction (2..5 turn N -> E -> S -> W, 0 and 1 stay),
 });
 
 
-// ---- WP3: dressing (village_dress.mjs) ------------------------------------------------------------------------------------------------
+// ---- dressing (village_dress.mjs) ------------------------------------------------------------------------------------------------
 import { homeFrame, frameCell, frameInterior, frameDoorLane, framePost, frameLamp, frameArea, rotateFrame, relinkFences } from "../tools/village_dress.mjs";
 import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 test("homeFrame: a pavilion square on open deck against a trunk face; frame helpers: interior, door lane, post, lamp, furnishing area, rotation", () => {
@@ -364,7 +364,7 @@ test("relinkFences: fences side by side link both ways without touching a shared
   assert.equal(shared.states["minecraft:connection_south"], false, "the original object is untouched");
 });
 
-test("supportCheck (WP3 revision): a wall banner needs a full block behind it (log, stripped log, planks), not a fence; upside-down eave stairs lean on the roof beside them", () => {
+test("supportCheck: a wall banner needs a full block behind it (log, stripped log, planks), not a fence; upside-down eave stairs lean on the roof beside them", () => {
   const b = flatDeck(3);
   b.set(key(0, 1, 0), blk("lothlorien:mallorn_stripped_log", { "minecraft:block_face": "up" })); b.set(key(1, 1, 0), blk("minecraft:wall_banner", { facing_direction: 5 })); // faces east, hangs on the log at x 0
   b.set(key(0, 1, 2), blk("lothlorien:mallorn_fence")); b.set(key(1, 1, 2), blk("minecraft:wall_banner", { facing_direction: 5 })); // on a fence
@@ -375,7 +375,7 @@ test("supportCheck (WP3 revision): a wall banner needs a full block behind it (l
   assert.deepEqual(why(e), [`lothlorien:mallorn_stairs@5,4,5`]);
 });
 
-test("shipped pieces (review 2026-10-15): no leaf drifts, every wall banner on a full block, standing banners on fences, no lantern hangs lower than deck + 3, stair seats are gone", () => {
+test("shipped pieces: no leaf drifts, every wall banner on a full block, standing banners on fences, no lantern hangs lower than deck + 3, stair seats are gone", () => {
   const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
   let standing = 0, cushions = 0;
   for (const f of readdirSync(dir).filter((q) => q.endsWith(".mcstructure"))) {
@@ -396,7 +396,7 @@ test("shipped pieces (review 2026-10-15): no leaf drifts, every wall banner on a
   assert.ok(standing >= 3 && cushions >= 30, `${standing} flags, ${cushions} cushions`);
 });
 
-test("spawn-proof (owner 2026-10-16): no spawnable surface (full solid top, two clear cells above) with block light 0 in any shipped piece (from deck - 6 up, crowns entirely: ground and root mobs are fine)", () => {
+test("spawn-proof (owner): no spawnable surface (full solid top, two clear cells above) with block light 0 in any shipped piece (from deck - 6 up, crowns entirely: ground and root mobs are fine)", () => {
   const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
   const { darkSpawnCells } = spawnApi;
   for (const f of readdirSync(dir).filter((q) => q.endsWith(".mcstructure") && !q.startsWith("railing_end"))) {

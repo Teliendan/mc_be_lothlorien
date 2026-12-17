@@ -1,5 +1,5 @@
 // Production boat_drop.js and boat_wobble.js against the API mock. The oak item the engine drops for a Mallorn boat becomes the
-// Mallorn item. Whether an axe break really drops oak (owner report 2026-11-08) and where it lands needs the game.
+// Mallorn item. Whether an axe break really drops oak (owner report) and where it lands needs the game.
 import assert from "node:assert/strict";
 import { register } from "node:module";
 register(new URL("../../../.claude/skills/bedrock-scripting/scripts/mock_loader.mjs", import.meta.url));

@@ -160,7 +160,7 @@ await scenario('growth accepts other species leaves, converts grass, protects la
   count++; console.log('ok   leaf/tree interactions: Mallorn generators report the trunk first and draw the crown in small steps');
 }
 const at = x => ({ x, y: 64, z: 0 });
-// Job step budget (owner rule 2026-11-21, tablet target: no script call longer than a few ms): between two yields a trees.js job makes at most
+// Job step budget (owner rule, tablet target: no script call longer than a few ms): between two yields a trees.js job makes at most
 // 128 native reads and 16 block writes. A counting dimension (reads = getBlock calls, writes = setPermutation calls) measures each step.
 const STEP = { reads: 128, writes: 16 };
 const budgeted = (e, job) => {
@@ -331,7 +331,7 @@ assert.deepEqual(read('blocks/mallorn_leaves.json')['minecraft:block'].component
   assert.deepEqual(leaves.description.states[DECAY], [0, 1, 2]);
   assert.equal(leaves.components['lothlorien:leaf_decaying'], undefined, 'ordinary leaves have no random tick');
   // A permutation's custom components replace the base list: the marked states repeat lothlorien:leaves, or its
-  // onBreak (frontier continuation) never runs for a decaying leaf (configure_support.py, 2026-11-29).
+  // onBreak (frontier continuation) never runs for a decaying leaf (configure_support.py).
   assert.deepEqual(leaves.permutations, [{ condition: "q.block_state('lothlorien:decay') > 0",
     components: { 'lothlorien:leaf_decaying': {}, 'lothlorien:leaves': {} } }]);
 }

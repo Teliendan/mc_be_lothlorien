@@ -26,7 +26,7 @@ async function squirrel() {
   return h;
 }
 
-await test("owner keeps exact five-entry gift table (2026-11-28) and native hazard/lead policies", async () => {
+await test("owner's exact four-entry gift table and native hazard/lead policies", async () => {
   const json = name => JSON.parse(readFileSync(new URL(`../lothlorien_bp/${name}`, import.meta.url)));
   const entries = json("loot_tables/gifts/squirrel.json").pools[0]; assert.equal(entries.rolls, 1);
   assert.deepEqual(entries.entries.map(e => [e.name, e.weight, e.functions[0].count]), [
@@ -126,7 +126,7 @@ await test("Survival last acorn, stacked acorns and Creative Friend have correct
     assert.ok(!h.s.events.includes("lothlorien:fed"), "wild inside errand is not domestication");
   }
 });
-await test("owner limits domestication to outside/leashed feeding; an injured squirrel inside runs its errand (R8, D1)", async () => {
+await test("owner limits domestication to outside/leashed feeding; an injured squirrel inside runs its errand ", async () => {
   for (const kind of ["inside", "outside", "leashed"]) {
     const h = await squirrel(); h.s.health.currentValue = 2;
     if (kind === "outside") { h.depth = { level: 0, complete: true }; h.player.band = "hated"; }
@@ -174,13 +174,12 @@ await test("every rolled stack is delivered unchanged once and the cooldown is k
     h.click(); assert.equal(h.q.isErrand(h.s.id), false); assert.ok(h.messages.includes("squirrel.full")); assert.equal(h.player.slot.item.amount, 2);
   }
 });
-// R8 (2026-11-22): the owner's third errand "lost its way" and later offers were met with silence. No state survives an abort,
-// and every refusal and exit now answers (squirrel.md, "R8").
+// No state survives an abort, and every refusal and exit answers.
 const fresh = h => { const q = h.entity(Q.SQUIRREL_ID); q.health.currentValue = q.health.effectiveMax = 4; return q; };
 const offerTo = (h, target) => { const before = h.messages.length, acorns = h.player.slot.item?.amount ?? 0;
   h.fire("playerInteractWithEntity", { player: h.player, target, itemStack: h.player.slot.item?.clone() });
   return { said: h.messages.slice(before), eaten: acorns - (h.player.slot.item?.amount ?? 0), errand: h.q.isErrand(target.id) }; };
-await test("R8: no lock after any abort: two gifts, a third errand that ends by cap, distance or band, and a fresh squirrel still answers accept", async () => {
+await test("no lock after any abort: two gifts, a third errand that ends by cap, distance or band, and a fresh squirrel still answers accept", async () => {
   const routes = {
     cap: h => { h.returning(); h.player.location.y += 8; h.advance(Q.MAX_TICKS + 2 * Q.SQUIRREL_TICKS); },
     distance: h => { h.player.location = { x: 60, y: 65, z: 0 }; h.advance(Q.SQUIRREL_TICKS); },
@@ -195,7 +194,7 @@ await test("R8: no lock after any abort: two gifts, a third errand that ends by 
     const r = offerTo(h, fresh(h)); assert.deepEqual(r.said, ["squirrel.accept"], route); assert.equal(r.eaten, 1);
   }
 });
-await test("R8: every exit says something: a lead says stop_leashed, a vanished squirrel says abort, a dead squirrel and a gone player are silent, a throwing tick aborts at once", async () => {
+await test("every exit says something: a lead says stop_leashed, a vanished squirrel says abort, a dead squirrel and a gone player are silent, a throwing tick aborts at once", async () => {
   const run = async (mutate) => { const h = await squirrel(); h.click(); const beacon = h.world.getEntity(h.returning().beaconId), before = h.messages.length;
     mutate(h, beacon); h.q.tickSessions(); return { h, beacon, said: h.messages.slice(before) }; };
   let r = await run(h => h.s.leashed = true); assert.deepEqual(r.said, ["squirrel.stop_leashed"]); assert.equal(r.h.q.isErrand(r.h.s.id), false);
@@ -209,26 +208,26 @@ await test("R8: every exit says something: a lead says stop_leashed, a vanished 
   assert.equal(h.q.isErrand(h.s.id), false, "the session is gone at once, no silent retry"); assert.deepEqual(h.messages.slice(before), ["squirrel.abort"]);
   assert.ok(h.s.events.includes("lothlorien:guide_end") && h.s.events.length > ev.length);
 });
-await test("R8: an offer to a squirrel on its errand answers busy and keeps the acorn; an alarmed squirrel answers startled and keeps it", async () => {
+await test("an offer to a squirrel on its errand answers busy and keeps the acorn; an alarmed squirrel answers startled and keeps it", async () => {
   const h = await squirrel(); h.click(); const r = offerTo(h, h.s);
   assert.deepEqual(r.said, ["squirrel.busy"]); assert.equal(r.eaten, 0);
   const calm = fresh(h); calm.setProperty("lothlorien:alarmed", true); const a = offerTo(h, calm);
   assert.deepEqual(a.said, ["squirrel.startled"]); assert.equal(a.eaten, 0); assert.equal(a.errand, false);
 });
-await test("R8: an injured Friend's acorn starts the errand and heals it, one acorn (D1); on cooldown a hurt squirrel eats, heals and says fed", async () => {
+await test("an injured Friend's acorn starts the errand and heals it, one acorn; on cooldown a hurt squirrel eats, heals and says fed", async () => {
   const h = await squirrel(); h.player.slot.item.amount = 64; h.s.health.currentValue = 2;
   const r = offerTo(h, h.s); assert.deepEqual(r.said, ["squirrel.accept"]); assert.equal(r.eaten, 1); assert.equal(h.s.health.currentValue, 4); assert.equal(r.errand, true);
   h.returning(); h.q.tickSessions(); assert.equal(h.q.isErrand(h.s.id), false); h.s.health.currentValue = 2;
   const f = offerTo(h, h.s); assert.deepEqual(f.said, ["squirrel.fed"]); assert.equal(f.eaten, 1); assert.equal(h.s.health.currentValue, 4); assert.equal(f.errand, false);
   const full = offerTo(h, h.s); assert.deepEqual(full.said, ["squirrel.full"]); assert.equal(full.eaten, 0, "a healthy squirrel on cooldown keeps the acorn");
 });
-await test("R8: feeding outside the forest eats one acorn and says outside; an errand squirrel clicked outside ends with abort first", async () => {
+await test("feeding outside the forest eats one acorn and says outside; an errand squirrel clicked outside ends with abort first", async () => {
   const h = await squirrel(); h.depth = { level: 0, complete: true };
   const r = offerTo(h, h.s); assert.deepEqual(r.said, ["squirrel.outside"]); assert.equal(r.eaten, 1); assert.ok(h.s.events.includes("lothlorien:fed")); assert.equal(r.errand, false);
   const g = await squirrel(); g.click(); g.depth = { level: 0, complete: true }; const beacon = g.world.getEntity(g.returning().beaconId);
   const e = offerTo(g, g.s); assert.deepEqual(e.said, ["squirrel.abort", "squirrel.outside"]); assert.equal(e.errand, false); assert.equal(beacon.isValid, false);
 });
-await test("R8: a failing start keeps the acorn, releases the squirrel and says no_path", async () => {
+await test("a failing start keeps the acorn, releases the squirrel and says no_path", async () => {
   for (const failAt of ["spawn", "event"]) {
     const h = await squirrel();
     if (failAt === "spawn") h.dimension.spawnEntity = () => { throw Error("spawn"); };
@@ -238,11 +237,11 @@ await test("R8: a failing start keeps the acorn, releases the squirrel and says 
     assert.equal([...h.timers.values()].filter(t => t.period === Q.SQUIRREL_TICKS).length, 0);
   }
 });
-await test("R8: an errand that runs out of the biome still delivers; leaving the forest is no ending", async () => {
+await test("an errand that runs out of the biome still delivers; leaving the forest is no ending", async () => {
   const h = await squirrel(); h.click(); h.returning(); h.depth = { level: 0, complete: true };
   h.q.tickSessions(); assert.equal(h.dimension.drops.length, 1); assert.ok(h.messages.includes("squirrel.gift")); assert.ok(!h.messages.includes("squirrel.abort"));
 });
-await test("R8: debug lines only while the switch is on: none when off; offer, accept, phases, gift and end lines when on, never per tick", async () => {
+await test("debug lines only while the switch is on: none when off; offer, accept, phases, gift and end lines when on, never per tick", async () => {
   const run = async debug => {
     const h = await squirrel(), warn = console.warn, lines = []; console.warn = l => lines.push(String(l)); h.debug = debug;
     try {
@@ -275,7 +274,7 @@ function realEvents(h) {
 }
 const toDig = (h) => { const s = h.q.sessions.get(h.s.id); h.s.location = { x: s.away.x, y: s.away.y, z: s.away.z }; h.q.tickSessions(); return s; };
 
-await test("owner 2026-12-16 (squirrel ran in circles, no crumbs): the dig swaps the follow goal for the digging hold, then back", async () => {
+await test("owner: the dig swaps the follow goal for the digging hold, then back", async () => {
   const h = await squirrel(); h.click(); const ev = realEvents(h); const s = toDig(h);
   assert.equal(s.phase, "dig"); assert.equal(h.s.getProperty("lothlorien:digging"), true);
   assert.deepEqual([...ev.groups], ["lothlorien:state_digging"], "no follow goal while digging");
