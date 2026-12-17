@@ -1,5 +1,5 @@
 // Times every inner step of the village build job (village_build.js planAndBuild + clearShield) inside QuickJS (quickjs-emscripten, the engine family
-// Bedrock scripts run on) on simulated villages, with a mock dimension that counts the native calls per step. The tool of docs/SCRIPT_PERFORMANCE.md.
+// Bedrock scripts run on) on simulated villages, with a mock dimension that counts the native calls per step. Budgets: docs/SCRIPT_PERFORMANCE.md; usage: docs/DEVELOPMENT.md.
 //   node tools/village_steps.mjs [--seeds N=10] [--first K=1] [--fixtures] [--check] [--json out.json]
 //   --fixtures  also run the deep-terrain fixtures (valley seed 3 and 12, lake seed 7 and 15)
 //   --heap      print the QuickJS memory-usage dump (objects, arrays, strings, ...) at the peak live allocation count
