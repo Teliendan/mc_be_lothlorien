@@ -1,202 +1,125 @@
-# Lothlórien: graphics status
+# Lothlorien graphics: generators, contracts and owner taste
 
-Status record of the art as shipped. Every texture and model is generated: edit the generator named in each entry, not the
-PNG/JSON, then re-run it (it overwrites its files; `tools/generators.json` lists every generator, its outputs and its check, and `.\mods regen lothlorien` proves a rerun changes no byte). Textures live in `lothlorien_rp/textures/`. General rules: PNG, 16x16 unless
-stated, block textures tile on all four sides, no baked lighting, colours baked in (no biome tint). Review tools:
-`.claude/skills/bedrock-art/scripts/` (`icon_sheet.py`, `block_sheet.py`, `bb_render.py`). Owner verdict 2026-10-04: all
-graphics then existing accepted ("All graphics is good now"); later art was accepted individually, as dated below. Wood-set taste, gold budget and traps: `MALLORN_WOOD_LESSONS.md`.
+Every texture and model is **generated**: edit the generator named below, never the PNG/JSON, then re-run it (it overwrites its
+files). `tools/generators.json` lists every generator and its outputs; `.\mods regen lothlorien` proves a rerun changes no byte. Textures live in `lothlorien_rp/textures/`. General rules: PNG, 16x16 unless stated, block textures tile on
+all four sides, no baked lighting, colours baked in (no biome tint). Art rules and review tools: `bedrock-art`. All shipped art is owner-accepted; open checks are marked *untested*.
 
-## Pack icon
+## Owner taste (applies to every new piece)
 
-Final 2026-10-28: owner chose the "night" scene; `lothlorien_bp/pack_icon.png` and `lothlorien_rp/pack_icon.png` share one
-256x256, 256-colour PNG (50 KB; owner 2026-11-12, was 512x512 RGB at 433 KB each). The 512 px master is `docs/media/logo_512.png`;
-`tools/key_art/make_key_art.py` writes both. Goal (owner): make players curious with an honest feature showcase, in-game graphics only. Night in a Mallorn
-forest; the white hart large at lower left among Elanor and Niphredil with fireflies; behind it a real village fragment (central
-Mallorn with crown, tower with the 11-block bridge, node with the 7-block bridge) lit by its own light sources; dense ordinary
-Mallorns, four giant Mallorns, stars. Made by a software renderer of the mod's real block/entity geometry and textures; the
-village is assembled from its `.mcstructure` files by their jigsaw connectors and sunk like worldgen (village -17, giants -5);
-block light uses the structures' real emitters. Ordinary forest trees approximate the tree features; grading, fog, glow halos,
-firefly dots and stars are post-processing. Owner decisions: no unicorn; warden only where he fits (left out of the icon,
-reserved for the banner); more forest; greener night over a day variant. Minecraft's pack-menu rendering of the icon is not
-separately confirmed.
+- **Quiet, decent beauty, not luxury.** Start from the vanilla shape and change one or two things. Rejected as "too posh":
+  gothic arches, hanging gold drops, collars, tall spires.
+- **Gold budget: one or two small gold touches per object**, never three (the fence has exactly two: painted leaves, nothing
+  else gold on rails or cap).
+- **Detail is painted into the texture, not added as boxes.** Leaves are pixels on the post, not planes sticking out.
+- **Surfaces need life**: grain streaks and a knot or two, not plain light/dark columns.
+- **Leaves** look like the falling-leaf particle: diagonal, tip top-left, 4x5 texels, one per side at different heights.
+- **Colours come from the planks' palette** (`PLANK` in `make_mallorn_wood.py`); small parts wear a mid-tone strip (the top board
+  row is almost white and made rails look white).
+- No gold or silver on animals. Elanor (golden) and Niphredil (white) must differ at a glance, in shade and at night; fern and
+  Athelas need different silhouettes; plant greens darker than the grass or stems vanish.
+- Working style: options side by side on one sheet (the owner picks from pictures); small rounds; Blockbench judges shape, the
+  game judges texture detail and cutouts.
 
-2026-12-03 (owner): Mallorn leaf litter added to the icon and the banner (`layout.py` `with_litter`): the worldgen scatter
-round every tree (`mallorn_leaf_carpet_scatter_feature`: amount 1-4, random facing, level ground only, never on a trunk or a
-flower), plus trees standing just outside the frame so a patch lands in the empty foreground (icon: lower right, opposite
-the hart; banner: along the bottom of the lawn, clear of the hart's hooves and the Warden). A litter cell replaces the tall
-grass or fern standing there. The re-render also brings the village as it is now (more lit windows than in October); the
-owner accepted that. The icon stays a scene exception to the workspace pack-icon house style
-(`.claude/skills/bedrock-art/references/pack-icons.md`).
+## Texture requirements the code relies on (contracts)
 
-## Promo banner
-
-Final 2026-10-28: owner chose the "moon" variant. `docs/media/promo_banner_1920.png` (1920x1080), `promo_banner_1280.png`, and
-`docs/media/logo_512.png` (square site logo, same image as the pack icon). Same night world, wider: white hart on the left, the
-Elven Warden on the meadow holding the Galadhrim bow, four village pieces across, seven elves on the decks, the vanilla full
-moon in open sky. Owner decisions: moon variant over plain and over a title in the vanilla font; no firefly on or touching a
-figure; elves only inside the railings, doing things ("alive, not a school photo"). Limits: the held bow approximates the
-engine's texture-mesh transform (not compared with the game); elves read as small figures.
-
-Key-art generator: `python -B mods/lothlorien/tools/key_art/make_key_art.py [icon] [banner]` rebuilds both images into
-`temp/key_art/` (or `--out DIR`; pixel-identical to the installed files, 2026-12-03); install by copying (see its docstring). Generic parts
-(perspective renderer, `.mcstructure` reader, vanilla font) are in `.claude/skills/bedrock-art/scripts/`. Commit: `Add night
-key art: pack icon, promo banner, logo and generator`. The in-game banner pattern is `design/banner.png`.
+- **Leaves** render `alpha_test_to_opaque` (with `alpha_test` they were invisible from far away). Texels under the holes carry a dark
+  neighbour colour (`shade_hidden` in `make_mallorn_leaves.py`), not black. Alpha is cutout only. Flicker is solved by culling
+  rules, not by art: `MALLORN_TREES.md` "Leaf flicker".
+- Log side and top share one wood tone; `mallorn_log_side` also skins the "wood" block on all six faces, so it must read on a top
+  face; logs rotate, so avoid one-direction grain.
+- Planks texture six other blocks (stairs, slabs, fence, gate, button, plate): no large feature centred on the tile.
+- Door halves: column 0 is the hinge side; the edge faces stretch the frame line (column 1), the top face row 1, the bottom face
+  row 14 of the bottom texture: keep those opaque. The trapdoor renders `alpha_test_single_sided`: keep row 1 and column 1 opaque.
+- **Heartwood is always a recolour of the silver art** (`SILVER_TO_GOLD` in `make_mallorn_wood.py`; gold accents map to silver):
+  draw only silver art, in the `PLANK`/`BARK`/`GOLD` palette. Owner: logs and wood silver, stripped logs and wood golden
+  (`mallorn_heartwood_*`). `make_heartwood_set.py` clones the silver block, item, recipe and loot files; a new texture key must be
+  added to its `ID_RE` and `TEXTURES`. Re-run after every silver change: the test "two plank sets" fails when clones drift.
+- **PBR** (Vibrant Visuals; channel rules: `bedrock-art` `references/pbr.md`): every visible texture has `<name>.texture_set.json`
+  and `<name>_mers.tga`, built from `tools/pbr_spec.json`. Each texture names a vanilla analogue (mallorn = birch, heartwood = oak,
+  plants = their vanilla plant, gold trim = `gold_block`, silver trim = iron armour). **Gold trim is selected only by the generators'
+  own palettes** (`LAMP_GOLD`, `ICON_GOLD`, `BOAT_GOLD`, `ELF_GOLD` ...), never by hue: golden wood, leaves and hair are not metal.
+  Rebuild after ANY colour-texture change: `python -I .claude/skills/bedrock-art/scripts/pbr_mers.py build mods/lothlorien/tools/pbr_spec.json`
+  (`make_pbr` is the last row of `generators.json`, so `regen` catches a forgotten rebuild).
 
 ## Mallorn wood set
 
-All final, generated by the `tools/make_mallorn_*.py` scripts. Two sets by the owner's decision (2026-09-30): logs and wood are
-silver (`mallorn_*`), stripped logs and wood are golden (`mallorn_heartwood_*`); **heartwood art is always a recolour of the
-silver art** through `SILVER_TO_GOLD` in `make_mallorn_wood.py` (exact map for our palette; keep silver art in the
-`PLANK`/`BARK`/`GOLD` palette). Geometry is shared. Map colours follow the texture averages.
+Generated by `tools/make_mallorn_*.py`. Non-cube icons use `minecraft:item_visual` with an explicit gui pose. Bump a geometry's
+format version with every new feature used (a `shelf` transform in a 1.21.0 file made the fence icons vanish).
 
-| Piece | Generator | Verdict |
-|---|---|---|
-| Log, wood, stripped log, stripped wood | `make_mallorn_wood.py` | accepted 2026-09-30. Bark: silver-grey calm vertical bands, beech lenticels, two gold glints per tile; cut end: silver rim, gold sap ring, pale golden rings; stripped: pale honey wood with long straight grain |
-| Planks, stairs, slab, double slab | `make_mallorn_wood.py` | final; four full-length silver boards (4/5/3/4 px), soft seams and pegs. Stair icon grain rotated, icon set accepted 2026-10-03 |
-| Menu icons of non-cube wood blocks | | final, accepted with the icon set 2026-10-03 |
-| Fence | `make_mallorn_fence.py` (geometry, icon), `make_mallorn_wood.py` | final, "owner loves it" 2026-10-01: vanilla 4x4 post, two 2x2 rails bent into an inverted V, one painted gold leaf per side, small diamond cap. Owner: quiet beauty, one or two gold touches (collars, tips, spires were "too posh") |
-| Fence gate | `make_mallorn_gate.py` | final, liked 2026-10-01: the fence line runs through (low 4-wide centre post with the leaf, peak at the block edge), plain 2x2 end posts, no caps; the leaf splits when it opens |
-| Door | `make_mallorn_door.py` | final, "owner loves it" 2026-10-01 (see Door final below) |
-| Trapdoor | `make_mallorn_trapdoor.py` | final, "owner loves it" 2026-10-01: gold eight-pointed star in a silver ring, sky between, inside the door's 2-texel frame; chosen over a star with gold corner leaves and a star-shaped opening |
-| Button, pressure plate | wear the planks | final. East/west wall buttons have their own 4x6 geometry (`mallorn_button_ew`, `_ew_pressed`) with `uv_rotation` 90 so they lie flat; plates need a block below. Wall-button in-game check pending |
-| Leaves (side/top/bottom) | `make_mallorn_leaves.py` | final 2026-10-01: spring look, green top, silver bottom 25 % with a 2 px blend, big overlapping leaves in 3 layers, 64 of 256 px see-through, untinted |
-| Golden leaves | `make_mallorn_leaves.py` | final 2026-10-01: same layout, all gold, crafted from litter and a stick, persistent |
-| Leaf litter | `make_mallorn_leaves.py`, sprites `make_falling_leaf.py`, geometry `make_leaf_litter_geo.py` | redrawn 2026-10-02 ("so much better"): one whole falling-leaf sprite per 8x8 segment on a flat plane; to check in game |
-| Blossoms | `make_mallorn_blossoms.py`, geometry `make_leaf_litter_geo.py` | final 2026-10-01: flat plane, small yellow flowers and petals |
-| Boats (4, default and "Prettier boats" models, icons) | `make_mallorn_boat_family.py` | final models 2026-10-01; chest-boat icons accepted 2026-10-03 (`mobs/mallorn_boat.md`) |
+| Piece | Generator | Design and owner decision |
+| --- | --- | --- |
+| Log, wood, stripped | `make_mallorn_wood.py` | bark: calm silver-grey vertical bands, two gold glints per tile; cut end: silver rim, gold sap ring; stripped: pale honey wood, long straight grain |
+| Planks, stairs, slabs | same | four full-length silver boards (4/5/3/4 px), soft seams and pegs; stair icon grain rotated |
+| Fence | `make_mallorn_fence.py` (geometry, icon), `make_mallorn_wood.py` | vanilla 4x4 post, two 2x2 rails bent into an inverted V, one painted gold leaf per side, small diamond cap. Slopes are built from end points (`seg()`); judge them on a level side view (from slightly above a ^ reads as a V). Bone names and icon transforms are contracts (docstring) |
+| Fence gate | `make_mallorn_gate.py` | the fence line runs through: low 4-wide centre post with the leaf, peak at the block edge, plain 2x2 end posts, no caps; the leaf splits when it opens |
+| Trapdoor | `make_mallorn_trapdoor.py` | gold eight-pointed star in a silver ring, sky between, inside the door's 2-texel frame; chosen over a star with gold corner leaves |
+| Button, pressure plate | wear the planks | east/west wall buttons have their own 4x6 geometry (`mallorn_button_ew`, `_ew_pressed`) with `uv_rotation` 90 so they lie flat; plates need a block below. Wall buttons in game: *untested* |
+| Leaves (side, top, bottom) | `make_mallorn_leaves.py` | spring look: green top, silver bottom 25 % with a 2 px blend, big overlapping leaves in 3 layers, 64 of 256 px see-through, untinted |
+| Golden leaves | same | same layout, all gold; crafted from litter and a stick, persistent |
+| Leaf litter | same, sprites `make_falling_leaf.py`, geometry `make_leaf_litter_geo.py` | one whole falling-leaf sprite per 8x8 segment on a flat plane; a block shows 1-4 quarter tiles (clockwise from top-left), each complete alone; opaque carpet seen from above. In game: *untested* |
+| Blossoms | `make_mallorn_blossoms.py` | flat cutout plane, small yellow flowers and petals |
+| Boats | `make_mallorn_boat_family.py` | `mobs/mallorn_boat.md` |
 
-### Door final
+### Door (`make_mallorn_door.py`)
 
-The tree door (2026-10-01). `make_mallorn_door.py` (no arguments) writes silver and heartwood textures, the hand-drawn icon and
-the four geometries. Half a mallorn per door, so a double door shows one whole tree: a loose arc of gold leaves over a fan of
-silver branches, cut out against the sky; below a painted mid rail, trunk and roots over vertical boards. Owner decisions over
-five rounds: vanilla geometry (one flat 16x16x3 cube per half, no real or painted depth); the frame is colour only (outline and
-frame line on hinge, top and bottom edges, none on the free edge); painted hinges and handle; more gold and cut-through than the
-fence, with the open wreath crown over a solid gold dome and a lace crown (carved-arch and lattice variants lost); the icon is a
-whole small tree in one narrow door, 10x14 like every vanilla door icon. Engine facts (hinge side, face directions, the ledge
-seen through cutouts): skill `bedrock-block-families`, `references/families.md` "Doors with cutouts". Design rounds are in git
-(commit `ade8e24`, `docs/art/door/`).
+Half a mallorn per door, so a double door shows one whole tree: a loose arc of gold leaves over a fan of silver branches cut out
+against the sky; below, a painted mid rail, trunk and roots over vertical boards. Owner decisions from five rounds:
+- **Vanilla geometry: one flat 16x16x3 cube per half; no real or painted depth. Do not propose door depth again.** Real depth
+  (frame cubes, recessed panel, knob) was rejected; a field one shade below its frame read as a 3-texel recess, so fields stay
+  level with the frame and only small carved details (roots, leaves) get relief.
+- The frame is colour only (outline and line on hinge, top and bottom edges, none on the free edge); painted hinges and handle
+  (plain silver on silver planks blended into the wall).
+- More gold and cut-through than the fence: open wreath crown over a solid gold dome plus a lace crown (carved-arch and lattice
+  variants lost). The icon is a whole small tree, 10x14 like every vanilla door icon.
+- Drawing: hand-drawn pixel rows shaded by rule (procedural branches came out as stair-step rays). A 16-texel tree reads as a
+  dome on a trunk; open branch-work reads as rays, a regular leaf grid as fish scales. The owner reports hinge side and mirroring
+  precisely: trust that over a derivation. Engine facts: `bedrock-block-families` `references/families.md` "Doors with cutouts".
 
-### Texture requirements the code relies on
+## Plants, food and items
 
-- Leaves render `alpha_test_to_opaque` (owner verified 2026-10-02: they were invisible from far away with `alpha_test`). Texels
-  under the holes carry a dark neighbour colour (`shade_hidden` in `make_mallorn_leaves.py`), not black. Alpha is cutout only.
-- Log side and top share one wood tone; `mallorn_log_side` also skins the "wood" block on all six faces, so it must read on a top
-  face; logs rotate, so avoid grain that only reads in one direction. Stripped variants read as the same log with bark removed.
-- Planks are the texture of six other blocks (stairs, slabs, fence, gate, button, plate): no large feature centred on the tile.
-- Door halves: column 0 is the hinge side; the edge faces stretch the frame line (column 1), the top face row 1, the bottom face
-  row 14 of the bottom texture: keep those opaque. Trapdoor renders `alpha_test_single_sided`; keep row 1 and column 1 opaque.
-- PBR (Vibrant Visuals, 2026-11-23, game 1.26.65): the pack declares `pbr`; every visible texture has a `<name>.texture_set.json` and a
-  per-pixel `<name>_mers.tga` (R metalness, G emissive, B roughness, A subsurface) generated by `tools/pbr_spec.json` through the
-  shared `.claude/skills/bedrock-art/scripts/pbr_mers.py`: each texture names a vanilla analogue (mallorn = birch, heartwood = oak,
-  leaves/flowers/ferns/corn/sapling = their vanilla plant, gold-trim details = `gold_block`, silver trim = iron armour) and takes its
-  MERS rules from it. Gold trim is selected only by the generators' own palettes (`LAMP_GOLD`, `ICON_GOLD`, `BOAT_GOLD`, `ELF_GOLD`
-  ...), never by hue: golden mallorn wood, leaves and hair are not metal. Rebuild after ANY colour-texture change (a generator that
-  repaints a PNG does not touch its MERS): `python -I .claude/skills/bedrock-art/scripts/pbr_mers.py build mods/lothlorien/tools/pbr_spec.json`
-  (`--check` writes nothing; `sheet` draws review sheets). `make_pbr` is the last row of `generators.json`, so `.\mods regen lothlorien`
-  catches a forgotten rebuild. Kept by hand: the glow flipbooks' emissive values (E per colour, copied into the spec) and the firefly
-  (`make_firefly.py`, glow verified in game 1.26.52). Without Vibrant Visuals nothing looks different. Higher resolution is possible if
-  every texture of a step uses the same size.
-
-## Seeds and saplings
-
-`tools/make_mallorn_seeds.py` (redrawn 2026-10-01): `items/mallorn_acorn.png` (slim honey-gold nut in a silver scaled cap, brown
-stem, tiny gold leaf), `items/great_mallorn_nut.png` (plump silver-shelled egg, small gold cap, colours inverted against the
-acorn), `blocks/mallorn_sapling.png` (silver trunk, long pointed leaves green above and silver beneath, one yellow blossom;
-geometry fixed 2026-10-02, see `bedrock-block-families`), `blocks/great_mallorn_sprout.png` (silver stem, big gold leaves; shell
-halves were tried and read as grey lumps). Plants are two crossed planes standing on the bottom row; the generator checks that
-no piece floats and pads transparent texels with neighbour colour.
-
-## Flora
-
-`tools/make_lothlorien_flora.py` (block texture = item icon). Owner picked A/A/B/A from three proposals each (2026-10-01). Greens
-must be darker than the grass or stems vanish. Elanor: golden star, amber eye. Niphredil: pale nodding snowdrop; redrawn
-symmetric (2026-10-02) and again 2026-10-11 (owner: head too big): one small 4x4 bell per side of the mirror-symmetric texture,
-so four bells show with the crossed planes; shared 2 px stem to row 9, then two thin arching stalks (`niphredil()`; rejected 3 or
-4 bells per side and a fork at row 7); to check in game. Athelas: long-leaf rosette, flower stalks removed (heads outweighed the
-leaves), bigger leaves. Golden fern: green root, gold fronds, arching silhouette. Owner in game 2026-10-02: Elanor, golden fern
-and corn good. Elanor (golden) and Niphredil (white) must be distinguishable at a glance, in shade and at night; fern and Athelas
-must have clearly different silhouettes. Litter and blossoms are flat, segmented like vanilla leaf litter: a block shows 1 to 4
-quarter tiles (1 top-left, 2 top-right, 3 bottom-right, 4 bottom-left), each complete on its own; blossoms are cutout; the leaf
-carpet is opaque and seen from above (the 1 px sides use row 15).
-
-Falling-leaf particle: `textures/particle/mallorn_leaf.png`, a 40x8 sheet of five 8x8 sprites (four gold leaves, one pale
-blossom) from `make_falling_leaf.py`; `particles/falling_leaf.json` picks one per particle (blossom about 1 in 7) at 0.10-0.14
-blocks wide, so each sprite must read by silhouette. Owner liked the single leaf.
-
-## Western Corn and Lembas
-
-`tools/make_western_corn.py` (8 stages plus seed and grain icons). Tolkien's "corn" is wheat-like grain; the look is ours: tall
-straw stalks, ears nodding under their weight, long silver awns over cool blue-green blades (owner picked "nodding ears" over a
-plumed millet and a maize cob). Stages 0-4 blades only, 5 stalks with a swelling bud, 6 upright pale green-gold ears, 7 ripe:
-the only gold stage, unmistakable from a distance (wild clearings hold only ripe plants). The crop uses
-`geometry.lothlorien.plant_cross` (not the built-in `minecraft:geometry.cross`, which flickered; result pending); the bottom edge
-sits on the soil line. Lembas (`make_provisions.py`, owner's picks 2026-12-15 after several rounds; the 2026-10-04 set had ragged
-corners): dough = kneaded ball with a crease; cake = rounded square stamped with a Mallorn leaf; wrapped = the same cake, about half
-covered by one leaf folded from the left, dark fold edge, raised midrib, no string. The leaf is lit from the top left like the cake.
-
-## Provisions, venison and swan meat
-
-`tools/make_provisions.py` draws salve (low 10 x 10 glass jar with a wide mouth and cork lid,
-green contents; owner 2026-12-15: a narrow vial is no place for salve, and the first 12 x 11 jar was too big), Miruvor skin (asymmetric leather wineskin, narrow
-gold spout, gold leaf emblem), raw and cooked venison, Lembas dough, cake and wrapped Lembas (`make_deer.py` calls the same
-drawer so regenerating deer cannot restore placeholders). Crisp binary alpha, top-left light, hue-shifted ramps. Final, owner
-2026-10-04: "All graphics is good now." Venison: narrow rib chops with an ivory shank, raw with a pale fat rim, cooked browned.
-
-Empty Miruvor skin (2026-10-25): a separate flat, slack icon (narrower belly, long leather folds, same gold neck, strap and leaf
-badge); `make_provisions.py --only empty-miruvor-skin`. Owner: "Looks good" (2026-10-26).
-
-Swan meat (2026-10-14, owner accepted and declared swans finished): angled poultry leg with full meaty end, tapered neck and ivory
-bone, raw pink with a pale fat edge, cooked golden-brown; `make_swan_meat.py`. Feather shedding: `make_swan_shedding.py`
-(Blockbench); natural shedding every 1-5 minutes with a 1.35 s shake, owner-confirmed. Commits `2810ce3` and `Finalize swan art
-and remove runtime diagnostics`.
+- **Seeds and saplings** (`make_mallorn_seeds.py`): acorn = honey-gold nut in a silver cap; great nut = silver egg with a gold cap
+  (colours inverted against the acorn); sprout = silver stem, big gold leaves (shell halves read as grey lumps). Plants are two
+  crossed planes on the bottom row; the generator checks no piece floats.
+- **Flora** (`make_lothlorien_flora.py`): Niphredil = one small 4x4 bell per side of a mirror-symmetric texture, thin arching
+  stalks (3-4 bells per side and a fork were rejected; in game *untested*); Athelas = long-leaf rosette without flower stalks.
+- **Falling-leaf particle** (`make_falling_leaf.py`): five 8x8 sprites drawn 0.10-0.14 blocks wide: each must read by silhouette.
+- **Western Corn** (`make_western_corn.py`, 8 stages): nodding ears with long silver awns (owner picked them over a plumed millet
+  and a maize cob); only stage 7 (ripe) is gold, unmistakable from afar. The crop
+  uses `geometry.lothlorien.plant_cross` (the built-in cross flickered; fix *untested*).
+- **Provisions** (`make_provisions.py`, also called by `make_deer.py`): salve = low 10 x 10 wide-mouth jar (a narrow vial is no
+  place for salve); the empty Miruvor skin is a separate slack icon (`--only empty-miruvor-skin`); wrapped Lembas = cake half
+  covered by one folded leaf, no string. Style: crisp binary alpha, top-left light.
+- **Chrysalis** (`make_chrysalis.py`): three models (pod at most 3 wide), stage textures `chrysalis_0..3.png` on one 16x16 layout
+  (twig strips left, pod at 1 texel = 1 unit); the ready stage shows no hint of the wing colour. The wall model reuses the antler
+  rotation mapping.
+- **Gifts** (`make_worn_gifts.py`, `make_galadhrim_archery.py`, `make_phial.py`): worn meshes are whole-unit, one texel per model
+  unit, ornaments painted (`GIFTS.md`). Lamps: `make_elven_lamps.py` (`TECHNICAL_NOTES.md` "Elven lighting"); elves:
+  `make_elves.py`, `make_elven_warden.py`; skins: `SKINS.md`.
 
 ## Creatures
 
-- **Deer** (`make_deer.py`, `make_antler_block.py`): geometries `deer`, `deer_buck`, `deer_baby` on 64x64 sheets, adult textures
-  shared by doe and buck, fawn separate; model, textures and antler icon accepted in game 2026-09-30. White deer: `deer_white.png`,
-  a generated palette swap on the buck geometry only (the white deer is always an antlered hart, no white fawn); judge and
-  hand-tune in game. `guide_beacon.png` is a deliberately empty 16x16 texture on a zero-size cube (the helper stays invisible).
-  Contracts: bone names `body neck_joint head_joint ear_l ear_r antler_l antler_r tail leg0..leg3` (leg0 hind right, leg1 hind
-  left, leg2 front right, leg3 front left) feed the animations; **no bone may be called `head`** (armour locator error); the baby
-  is authored at real size (BP scales it 0.5, client entity scales the model 2); box UV with whole-number sizes only; one sheet
-  size for adult and fawn. Sounds: see `AUDIO.md`.
-- **Antler block** (`deer_antler.png`, `models/blocks/deer_antler_{wall,floor,ceiling}.geo.json`): columns 0-7 are strip palettes
-  (antler 0-3, burr 4-7; each four columns = shades down, south/west, north/east, up; rows are a length ramp from ivory tips to
-  red-brown at the skull), columns 8-15 painted skull faces at 1 texel = 1 unit. Floor and ceiling models are the wall cubes turned
-  over (mirrored and `uv_rotation`-ed UVs, format 1.21.0), checked by Blockbench renders. Keep identifiers and orientation (wall
-  back at +z, front at -z). Skull remodelled 2026-09-30; accepted in game (owner, 1.26.70, 2026-12-15).
-- **Swan and ground squirrel** (`make_swan_squirrel.py`): owner brief no gold or silver on the animals; seen in game, no art
-  complaint (accepted 2026-10-02).
-- **Spawn eggs** (`make_spawn_eggs.py`, `--sheet` for a review sheet): drawn icons for the ten spawnable mobs in
-  `lothlorien_rp/textures/items/spawn_eggs/`; client entities use `"spawn_egg": {"texture": "lothlorien:spawn_egg_<mob>"}` (the
-  elf, warden and unicorn generators write the same line). Owner accepted the review sheet 2026-10-26 (commit "Draw spawn eggs in
-  the current vanilla style"); the unicorn follows the vanilla horse egg, butterfly and firefly are plain eggs with wings and
-  antennae (vanilla bee style), butterfly and songbird show the blue variant, the elf egg the gardener. Owner confirmed them final 2026-10-29.
+- **Deer** (`make_deer.py`, `make_antler_block.py`): geometries `deer`, `deer_buck`, `deer_baby` on 64x64 sheets. White deer = a
+  palette swap on the buck geometry only (always an antlered hart, no white fawn); hand-tuning in game *untested*. `guide_beacon.png`
+  is deliberately empty on a zero-size cube (an invisible helper). Contracts: bones `body neck_joint head_joint ear_l ear_r antler_l
+  antler_r tail leg0..leg3` (leg0 hind right, leg1 hind left, leg2 front right, leg3 front left) feed the animations; **no bone may
+  be called `head`** (armour locator error); the baby is authored at real size (BP scales it 0.5, client entity scales the model
+  2); box UV with whole-number sizes only; one sheet size for adult and fawn.
+- **Antler block** (`deer_antler.png`, `deer_antler_{wall,floor,ceiling}.geo.json`): columns 0-7 strip palettes, 8-15 skull faces;
+  floor and ceiling are the wall cubes turned over (mirrored UVs, `uv_rotation`, format 1.21.0); wall back at +z.
+- Swan and squirrel: `make_swan_squirrel.py`.
+- **Spawn eggs** (`make_spawn_eggs.py`, `--sheet`): ten icons in the vanilla style (unicorn follows the horse egg); client entities
+  point at `lothlorien:spawn_egg_<mob>`.
 
-## Lighting and rope
+## Key art: pack icon and promo banner
 
-- **Elven rope** (`make_elven_rope.py`): placed rope liked by the owner; single overhand knot icon accepted 2026-10-03 (a
-  one-pixel hole makes the knot readable; dark-grey edge pixels replace near-black outlines).
-- **Elven lamps** (`make_elven_lamps.py`, design in `TECHNICAL_NOTES.md` "Elven lighting"): chandelier final (owner, round 2); lantern
-  with silver arch canopy, open four-sided glow chamber and one-layer foot, final (lowest narrow foot removed 2026-10-03);
-  Golden Elven Lantern uses the stripped-heartwood palette through the shared silver-to-gold map; firefly jar (7 high, blend
-  glass, moss bed, wandering flies) accepted ("beautiful"); icons accepted with the set 2026-10-03. Commit: `Elven lighting and
-  inventory icons`.
+`python -B mods/lothlorien/tools/key_art/make_key_art.py [icon] [banner] [--out DIR]` (workspace root, about 2 minutes) renders the
+mod's real geometry and textures into `temp/key_art/`; pixel-identical to the shipped images, not byte-identical. Installing is a copy.
 
-## Memorial, gifts and village art
-
-- **Leaf memorial** (2026-10-16): accepted in game, no cross-shaped arms; `MEMORIAL.md`.
-- **Galadriel's gifts** (2026-10-12): bow C, arrow 3, phial D/P4, belt B4-v2 with its icon, cloak green and gold with a flat
-  hood and the hooded icon D (owner 2026-12-15; before it the blue-green C2-v2 and the flat C4 icon; accepted in game 2026-12-15); whole-unit worn meshes with one texel per model unit and painted ornaments; generators `make_worn_gifts.py`,
-  `make_galadhrim_archery.py`, `make_phial.py`. Engine fit and animation checks remain open: `GIFTS.md`.
-- Village, elf and warden art: `make_elves.py`, `make_elven_warden.py`, `design/village_style.md`, `mobs/elves.md`.
-
-## Chrysalis (2026-11-28; accepted in game by the owner 2026-12-15, Bedrock 1.26.70)
-
-`tools/make_chrysalis.py` writes the three models (`chrysalis_floor|wall|ceiling.geo.json`: a silver-brown twig and a 7-unit-tall, at most 3-wide teardrop pod of stalk, neck, gold band, 3x2x3 body, lower part and tip; slimmed from a 4-wide pod 2026-11-28, owner-approved variant B, the first version is in git history at 231842a), the four stage textures `blocks/chrysalis_0..3.png` and the icon `items/chrysalis.png`. One 16x16 layout for all stages: twig strips in the left columns, the chrysalis faces painted 1 texel = 1 unit (cols 4-15, rows 0-8; wing veins on the body only); selection boxes sized to the pod and twig. Palette: fresh green, gold-green, bronze, dark ready stage with faint wing veins and no hint of the wing colour; a gold band and dots dim with age. The wall model's rotation reuses the antler mapping for this model.
-
-## Cutout flicker (Mallorn leaves): solved
-
-**Solved 2026-11-10** by three-direction culling (owner accepted in game): `MALLORN_TREES.md` "Leaf flicker". The earlier
-notes (z-fighting analysis, the 2026-10-02 inset-cube attempt, the 2026-10-24 "known issue" decision) are in git history.
+- **Pack icon**: `lothlorien_bp/pack_icon.png` and `lothlorien_rp/pack_icon.png`, one identical 256x256 256-colour PNG. Goal (owner): curiosity through an honest showcase, in-game graphics only. The "night" scene won: white hart,
+  Elanor and Niphredil, a lit village fragment, Mallorns. A scene exception to the workspace icon house style
+  (`bedrock-art` `references/pack-icons.md`); its look in the game menu: *untested*.
+- **Promo banner**: `docs/media/promo_banner_1280.png` (the README links it); larger versions are not kept. The "moon" variant won
+  over a plain one and over a title in the vanilla font.
+- **Owner decisions**: no unicorn; the warden only in the banner; more forest; greener night over a day variant; no firefly on a
+  figure; elves only inside the railings, doing things ("alive, not a school photo").
+- **Limit**: the held bow approximates the engine's texture-mesh transform (not compared in game).

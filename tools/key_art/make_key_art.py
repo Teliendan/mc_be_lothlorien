@@ -7,7 +7,7 @@ buffers). Installing is a copy: pack_icon_256.png -> lothlorien_bp/ and lothlori
 docs/media/ (the README links it). The 512 px master and the 1920 px banner are not installed. Everything is the mod's real geometry and textures: the village is assembled from its
 .mcstructure pieces by their jigsaws and sunk like worldgen (start_height -17; giant Mallorns -5); the ordinary
 forest approximates the fancy/simple/mega tree features. Night grading, fog, glow, fireflies, stars and the moon
-are post-processing (grade.py). Design and owner decisions: docs/GRAPHICS_TASKS.md ("Pack icon", "Promo banner").
+are post-processing (grade.py). Design and owner decisions: docs/GRAPHICS_TASKS.md ("Key art").
 """
 import json
 import os

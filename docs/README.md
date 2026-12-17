@@ -14,7 +14,7 @@ Start with `TODO.md` for what is left before release.
 | `TESTER_BRIEF.md` | private tester brief for 0.8.0 |
 | `TESTING.md`, `VERIFIER_WARNINGS.md`, `LOCALIZATION.md` | test layout and the generator manifest (`tools/generators.json`), documented verifier exceptions, translation notes (wiki export: workspace `docs/wiki.md`) |
 | `SKINS.md` | the six player skins (skin pack `lothlorien_skins/`) |
-| `media/`, `design/banner.png`, `design/banners.txt` | logo, promo banners, the silver banner and its pattern string |
+| `media/` | the promo banner the README links |
 
 ## World generation
 
@@ -44,7 +44,7 @@ Start with `TODO.md` for what is left before release.
 | `MALLORN_TREES.md`, `FLORA_BLOCKS.md` | saplings, tree shapes, leaf decay, leaf flicker fix; plants, ground covers, grass overlay, off-centre spot |
 | `BLOCK_POLICIES.md`, `BLOCK_SUPPORT.md`, `TAGS.md` | water, snow and material policy; support and piston survival; tag decisions |
 | `HARVEST.md` | harvest and loot rules: one table (block, tool, drop, Fortune/Silk Touch, owner decision) plus leaf and corn details |
-| `MALLORN_WOOD_LESSONS.md`, `GRAPHICS_TASKS.md` | wood-set art lessons, art status and the leaf flicker issue |
+| `GRAPHICS_TASKS.md` | art: generators, texture contracts, owner taste and rejected directions |
 | `SCRIPT_PERFORMANCE.md` | script cost measures |
 
 ## Audio and voice

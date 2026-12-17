@@ -28,7 +28,7 @@ and [parity/CREATURES.md](parity/CREATURES.md); the owner's open retests: [OWNER
 - Special night behaviour for elves: none, they keep their normal behaviour.
 - A dew lantern: none, the existing lanterns suffice.
 - Replacing elves killed by zombies or illagers: not done (`design/elven_inhabitants.md`).
-- Leaf flicker: accepted as a known issue (`GRAPHICS_TASKS.md`).
+- Leaf flicker: solved by culling rules (`MALLORN_TREES.md` "Leaf flicker").
 
 ## Redstone
 

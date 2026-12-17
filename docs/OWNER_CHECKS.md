@@ -49,7 +49,7 @@ backlog"); the workspace checklist for the remaining focused checks is `docs/gam
 - **Boat dispensing** (closed 2026-11-22): matches vanilla. A dispenser places a Mallorn boat onto water and ejects
   the item on dry land, exactly like the oak boat beside it (verified in game (owner, 1.26.63, 2026-11-22, oak and Mallorn dispensers side by side); the items' `dispense_on` water list does
   this). The earlier "hull rises above the dispenser" report is no longer seen; its wiki limitation was removed.
-- **Leaf flicker** is z-fighting between leaf faces; see `TODO.md` section 4 and `GRAPHICS_TASKS.md`.
+- **Leaf flicker** is solved: `MALLORN_TREES.md` "Leaf flicker".
 - Other engine limits: `parity/BLOCKS_ITEMS.md`, `NOT_IMPLEMENTED.md`.
 
 ## Open retests (also listed in `TODO.md`)
