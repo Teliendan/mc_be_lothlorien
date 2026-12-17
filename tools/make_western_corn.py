@@ -80,9 +80,6 @@ STALKS = [(3, 1), (7, 3), (14, 5)]
 
 EAR_BUD = ["l", "H"]                                      # stage 5: the ear swelling inside the sheath
 EAR_UNRIPE = ["H.", "hH", "hh", "hl", "ll"]               # stage 6: upright, pale green-gold, short awns added below
-EAR_RIPE_LEFT = [          # stalk on the right edge (col 2), ear and awns hang left
-    "tt.",
-]
 
 
 def ear_ripe(i, side, x, top):

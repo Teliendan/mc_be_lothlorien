@@ -299,12 +299,6 @@ def paint_hood(cv, f):
          else cloth(CLOAK, "south", i, j, dabs["south"], base=2, top_rows=2))
 
 
-def paint_hood_tip(cv, f):
-    for k, rect in f.items():
-        d = mottle(seed_for("tip", k), rect[2], rect[3], 8, 99)
-        fill(cv, rect, lambda i, j, w, h, k=k, d=d: cloth(CLOAK, k, i, j, d, base=2 if j < h - 1 else 1))
-
-
 def paint_edge(cv, f):
     for k, rect in f.items():
         fill(cv, rect, lambda i, j, w, h, k=k: ramp(CLOAK, 0) if j == h - 1 else
@@ -408,19 +402,6 @@ def paint_cloak(cv, f):
         fill(cv, f[k], lambda i, j, w, h, k=k: panel(k, i, j, w, h))
     fill(cv, f["top"], lambda i, j, w, h: ramp(CLOAK, 3))
     fill(cv, f["bottom"], lambda i, j, w, h: ramp(CLOAK, 0))
-
-
-def paint_hair_back(cv, f):
-    def panel(k, i, j, w, h):
-        if j == h - 1:
-            return None if i % 2 == 0 else ramp(HAIR, 1)  # tapering tips
-        if k == "south":
-            return ramp(HAIR, 2 if (i * 2 + j // 4) % 4 == 0 else 1)
-        return ramp(HAIR, 1)
-    for k in ("north", "south", "east", "west"):
-        fill(cv, f[k], lambda i, j, w, h, k=k: panel(k, i, j, w, h))
-    fill(cv, f["top"], lambda i, j, w, h: ramp(HAIR, 2))
-    fill(cv, f["bottom"], lambda i, j, w, h: ramp(HAIR, 0))
 
 
 def paint_quiver(cv, f):

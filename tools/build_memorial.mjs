@@ -1,5 +1,5 @@
 // node tools/build_memorial.mjs [--preview]
-import { mkdirSync, writeFileSync, realpathSync, rmSync } from "node:fs";
+import { mkdirSync, writeFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MEMORIAL, MEMORIAL_FEATURE, MEMORIAL_FILES, buildMemorial, memorialFeature, memorialWorldgen } from "./memorial.mjs";
@@ -18,9 +18,7 @@ export function writeMemorial() {
     mkdirSync(worldgenDir, { recursive: true });
     writeFileSync(join(worldgenDir, "memorial.json"), JSON.stringify(data, null, 2) + "\n");
   }
-  // The jigsaw stays for /place structure; natural memorials come from the feature rule (retired sets removed).
-  for (const file of [...MEMORIAL_FILES.retired, "worldgen/structure_sets/garden_sites.json"])
-    rmSync(join(root, "lothlorien_bp", file), { force: true });
+  // The jigsaw stays for /place structure; natural memorials come from the feature rule.
   // Natural feature copy (placed by the shared site rule, build_flower_garden.mjs).
   const copy = buildMemorial({ feature: true });
   const encoded = toMcstructure(copy.blocks, MEMORIAL_FEATURE.size, MEMORIAL_FEATURE.offset, placeEntities(copy.entities, MEMORIAL_FEATURE.offset));

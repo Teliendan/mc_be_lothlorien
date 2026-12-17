@@ -15,7 +15,7 @@ const reg = { registerCustomComponent: (n, c) => { comps[n] = c; } };
 for (const cb of subs["system.before.startup"] ?? []) cb({ blockComponentRegistry: reg, itemComponentRegistry: reg, customCommandRegistry: { registerCommand() {}, registerEnum() {} } });
 const realNow = Date.now; let clock = 1e12; Date.now = () => clock;
 for (const cb of subs["after.worldLoad"] ?? []) cb({});
-// 0.8.4: mocked time of day, one player near 38 entities, spawn/remove events, real dew flips (dewy cover outside the dew window)
+// Mocked time of day, one player near 38 entities, spawn/remove events, real dew flips (dewy cover outside the dew window)
 let tod = 12000;
 world.getTimeOfDay = () => tod;
 const fakePlayers = () => [{ name: "T", location: { x: 1, y: 64, z: 2 }, dimension: { getBiome: () => ({ id: "minecraft:forest" }), getEntities: () => Array.from({ length: 38 }, () => ({ typeId: "x" })) } }];

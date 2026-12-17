@@ -1427,7 +1427,7 @@
         },
         {
           "path": "tools/flower_garden.mjs",
-          "sha256": "c4b9f53fcf4c2f701af5e1a8d18b86ae10ecf8c49af1714429f4fe7eba3f547a"
+          "sha256": "6ff3c951f1bc8c38c1c3471b2807d9ccedc492ece1864a19f715307a3595fd72"
         }
       ],
       "featureId": "lothlorien:flower_garden",

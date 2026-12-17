@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { MEMORIAL, MEMORIAL_FEATURE, MEMORIAL_FILES, buildMemorial, memorialFeature, memorialWorldgen } from "../tools/memorial.mjs";
 import { SITES } from "../tools/site_feature.mjs";
 import { SILVER_WATCH } from "../tools/watch_camp_rules.mjs";
@@ -70,7 +70,6 @@ for (const [kind, data] of Object.entries(generated))
   assert.deepEqual(data, asset(`worldgen/${kind}/memorial.json`));
 const giantSet = asset("worldgen/structure_sets/giant_mallorn.json")["minecraft:structure_set"];
 assert.equal(generated.structure_sets, undefined);
-for (const file of MEMORIAL_FILES.retired) assert.ok(!existsSync(new URL(`../lothlorien_bp/${file}`, import.meta.url)), `${file} retired`);
 assert.ok(giantSet.structures.every(e => e.structure !== "lothlorien:memorial"), "memorial stays off the village/tree grid");
 const definition = generated.structures["minecraft:jigsaw"];
 const giantDef = asset("worldgen/structures/giant_mallorn.json")["minecraft:jigsaw"];

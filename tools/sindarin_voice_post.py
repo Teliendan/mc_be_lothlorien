@@ -3,7 +3,7 @@
 Chatterbox often ends a short line with 0.3-0.7 s of silence and then a separate
 burst of noise or babble, sometimes louder than the word. Edge-silence trimming
 keeps that burst, so `cut_utterance` ends the clip at the first long pause after
-speech starts instead. Owner-accepted 2026-10-24/25; limits in docs/SINDARIN_VOICE.md.
+speech starts instead. Owner-accepted; limits in docs/SINDARIN_VOICE.md.
 No model needed: numpy and soundfile only.
 """
 import numpy as np

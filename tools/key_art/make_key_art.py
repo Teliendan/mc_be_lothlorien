@@ -25,7 +25,7 @@ NIGHT = {"blocklight": 1.0, "sky_top": "#0b1f2c", "sky_low": "#2a6370", "fog": "
          "glow_gain": 1.7, "halo1": 1.0, "halo2": 0.8, "halo3": 0.6, "halo3_r": 70, "ffh1": 2.0, "ffh2": 1.4, "ffh3": 0.6}
 
 ICON = {"eye": [960, 28, 64], "dir": [290, 7], "fov": 56, "deer_at": [0.3, 0.93], "size": 1024,
-        # Mallorn leaf litter (owner 2026-12-03): worldgen scatter round every tree, plus two trees just right of the frame
+        # Mallorn leaf litter: worldgen scatter round every tree, plus two trees just right of the frame
         # (screen x, distance) so a patch lies in the lower-right foreground, away from the hart
         "litter": {"seed": 3, "extra": [[1.1, 6], [1.08, 9]]}}
 ICON_GRADE = dict(NIGHT, ff_box=[34, 58, 0.5, 8, -18, 30], ff_n=24, ff_seed=8, stars=160)
@@ -38,7 +38,7 @@ BANNER = {"aspect": 1.7778, "size": 1080, "eye": [1260, 10, 330], "dir": [270, 1
           "giants": [["mallorn_roundplain_02.mcstructure", 0.04, 120], ["mallorn_roundplain_06.mcstructure", 0.4, 150],
                      ["mallorn_roundplain_03.mcstructure", 0.97, 110], ["mallorn_round_07.mcstructure", 0.75, 170]],
           "vtrunks": [[11, 11], [7, 42], [5, 63], [10, -15]], "edge": [["fancy", -0.06, 16], ["mega", 1.06, 20]],
-          # elves inside the railings (spots found once with the since-deleted elfspots.py: a deck cell with a fence between it and the camera on 4 village pieces; in git history), each doing something (owner: alive, not a school photo)
+          # elves inside the railings (spots: a deck cell with a fence between it and the camera on 4 village pieces), each doing something (owner: alive, not a school photo)
           "elves": [["healer", [21, 18, 9], 270, {"waist": [10, 0, 0], "rightArm": [-65, 0, 0], "leftArm": [-65, 0, 0], "head": [25, 35, 0]}],
                     ["gardener", [17, 18, -15], 330, {"rightArm": [-45, 0, 10], "head": [0, -15, 0]}],
                     ["loremaster", [17, 18, -17], 210, {"leftArm": [-15, 0, 0], "head": [-5, 10, 0]}],
@@ -50,7 +50,7 @@ BANNER = {"aspect": 1.7778, "size": 1080, "eye": [1260, 10, 330], "dir": [270, 1
           # trees just outside both frame edges (screen x, distance); seed picked for the most leaves on that lawn, none by the hart
           "litter": {"seed": 16, "extra": [[1.04, 5], [1.06, 7.5], [-0.04, 5.5]]}}
 BANNER_GRADE = dict(NIGHT, ff_box=[34, 64, 0.5, 8, -15, 45], ff_n=28, ff_seed=8, stars=600, ff_avoid=True,
-                    moon_at=[0.191, 0.086, 0.17])  # moon spot: the highest open-sky box in the upper 45 % that fits the moon (from the since-deleted skyspot.py; in git history)
+                    moon_at=[0.191, 0.086, 0.17])  # moon spot: the highest open-sky box in the upper 45 % that fits the moon
 
 
 def run(*args, out=None):

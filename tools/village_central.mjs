@@ -201,9 +201,6 @@ export function buildStream(ctx) {
   return { water: [[sx, Y(4), SPRING.z]] };
 }
 
-// every water cell of the central piece (the generator declares them to waterCheck: the check itself finds the vessel / flow violations)
-export const waterCells = (blocks) => [...blocks].filter(([, b]) => /water$/.test(b.name) || b.states?.__water).map(([k]) => k);
-
 // ---- the Court ---------------------------------------------------------------------------------------------------------------------------------------------------
 // banners on the trunk's north face either side of the rope (the visitor's first sight), the reading circle at the west rim (x -10..-7, z -4..0)
 // The reading circle's frame: base = u 0 v 0 (on the west rim rail, x = -11), t = the u step (south), n = the v step (into the Court, east).

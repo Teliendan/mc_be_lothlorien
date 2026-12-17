@@ -6,8 +6,7 @@ Output (overwritten every run): lothlorien_rp/models/entity/deer.geo.json,
 lothlorien_rp/textures/entity/deer/{deer,deer_baby,deer_white}.png, lothlorien_rp/textures/items/{venison_raw,
 venison_cooked,deer_antler}.png. Boxes are laid out by a shelf packer (Bedrock box UV); every face is
 painted by hand-placed rules (colour ramps with hue shift, no noise), following
-`.claude/skills/bedrock-art/references/style.md`. Seen only in this script's preview
-(`--preview`), not yet in game: treat the look as a placeholder until the graphics pass.
+`.claude/skills/bedrock-art/references/style.md`.
 """
 import os
 import sys
@@ -28,7 +27,6 @@ DARK = [hexc(c) for c in ("#1f1513", "#33231f", "#4a342b")]
 EAR_IN = [hexc(c) for c in ("#8a5a4c", "#b98870", "#d8b29a")]
 BONE = [hexc(c) for c in ("#6e5a3e", "#9a8459", "#c4ae80", "#e0cfa4")]
 EYE = hexc("#120b09")
-EYE_GLINT = hexc("#e8dcc0")
 CLEAR = (0, 0, 0, 0)
 
 # White deer (white deer, entity lothlorien:white_deer, adults only): same model and UV layout, its own palette. Cool blue-violet shadows on a white coat, faint silver
@@ -222,11 +220,6 @@ def fill(cv, rect, fn):
 
 def ramp(r, k):
     return r[max(0, min(len(r) - 1, k))]
-
-
-def spot_hash(i, j, seed):
-    """Deterministic hand-tuned scatter: a fixed lattice with per-row offsets (not random noise)."""
-    return ((i * 7 + j * 11 + seed) % 13) == 0
 
 
 class Paint:

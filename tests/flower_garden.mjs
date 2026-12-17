@@ -64,7 +64,6 @@ const feature = flowerGardenFeature(), rule = siteFeatureRule();
 assert.deepEqual(feature, JSON.parse(asset(GARDEN_FILES.feature)));
 assert.deepEqual(rule, JSON.parse(asset(SITES.files.rule)));
 assert.deepEqual(siteSelectFeature(), JSON.parse(asset(SITES.files.select)));
-for (const f of [...GARDEN_FILES.retired, ...SITES.retired]) assert.throws(() => asset(f), `${f} is retired`);
 // owner: gardens and memorials share one lattice, one site per cell, 1:1
 assert.deepEqual(siteSelectFeature()["minecraft:weighted_random_feature"].features,
   [[GARDEN.feature, 1], ["lothlorien:memorial_feature", 1]]);

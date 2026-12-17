@@ -21,7 +21,6 @@ export function furnishStructures() {
   for (const v of CUSHION_VARIANTS) add(cushionStructure(v), one({ name: "minecraft:structure_void", states: {} }, [{ id: "minecraft:cushion", x: 0.5, y: 0, z: 0.5, variant: v, invulnerable: false }]));
   return out;
 }
-export const bannerStructures = furnishStructures; // the earlier name
 if (process.argv[1] && process.argv[1].endsWith("build_furnish.mjs")) {
   const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "lothlorien_bp", "structures", "lothlorien", "furnish");
   mkdirSync(dir, { recursive: true });

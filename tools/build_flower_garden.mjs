@@ -1,5 +1,5 @@
 // node tools/build_flower_garden.mjs [--preview]
-import { writeFileSync, mkdirSync, realpathSync, rmSync } from "node:fs";
+import { writeFileSync, mkdirSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GARDEN, GARDEN_FILES, buildFlowerGarden, flowerGardenFeature, flowerGardenLoot } from "./flower_garden.mjs";
@@ -14,11 +14,10 @@ export function writeFlowerGarden() {
   const write = (path, data) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, data); };
   write(join(bp, "structures", "lothlorien", "flower_garden_01.mcstructure"), buffer);
   write(join(bp, GARDEN.loot), JSON.stringify(flowerGardenLoot(), null, 2) + "\n");
-  // Natural feature, plus the shared garden/memorial site pick and rule; jigsaw files and per-feature rules are retired.
+  // Natural feature, plus the shared garden/memorial site pick and rule.
   write(join(bp, GARDEN_FILES.feature), JSON.stringify(flowerGardenFeature(), null, 2) + "\n");
   write(join(bp, SITES.files.select), JSON.stringify(siteSelectFeature(), null, 2) + "\n");
   write(join(bp, SITES.files.rule), JSON.stringify(siteFeatureRule(), null, 2) + "\n");
-  for (const f of [...GARDEN_FILES.retired, ...SITES.retired]) rmSync(join(bp, f), { force: true });
   console.log(`${GARDEN.id}: ${buffer.length} bytes, four flower beds and one supply barrel; feature and shared site rule written`);
   return garden;
 }

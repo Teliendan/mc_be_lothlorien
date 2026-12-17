@@ -7,8 +7,8 @@
 //   node tools/village_render.mjs sim <seed> --iso x0 x1 z0 z1 [y0 y1]   + isometric / top view of a region (world coordinates of the sim; --links as above)
 //   node tools/village_render.mjs dump <dump.json[.gz]> [--markers m.json] [--region x0 x1 z0 z1] [--budget 3] [--iso]
 //        top view of a REAL village with the planner's picks (one colour per link, white = its two ends, red lines = leftover candidates, red squares = open exits).
-//        <dump> = tools/world_scan.py --dump output ({origin,size,palette,blocks}) or tests/fixtures/village_v2.json.gz ({..., cols, markers}).
-//        --markers = JSON from `world_scan.py "<world>" --actors lothlorien:loop_marker --json m.json` ([{pos:[x,y,z]}] or [[x,y,z]]); without markers no planner runs.
+//        <dump> = workspace tools/world_scan.py --dump output ({origin,size,palette,blocks}) or tests/fixtures/village_v2.json.gz ({..., cols, markers}).
+//        --markers = JSON from `workspace tools/world_scan.py "<world>" --actors lothlorien:loop_marker --json m.json` ([{pos:[x,y,z]}] or [[x,y,z]]); without markers no planner runs.
 //        --iso also writes an isometric picture of the --region (default: the planner's first pick, padded).
 //   node tools/village_render.mjs mcs <any.mcstructure> [rot=0]        isometric picture of any structure file (e.g. a mockup written to temp/); textured, add --flat for the flat colours
 //   Textured preview (real block textures, see tools/textured_render.mjs): add --tex to piece / sim --iso / dump --iso; --night (lamp light), --ppb N (pixels per block, 16), --rot R (view turned R quarter turns),

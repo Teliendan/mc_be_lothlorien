@@ -143,13 +143,6 @@ def roots(i):
 
 
 # ------------------------------------------------------------------------------ icons
-def rim_and_gloss(im, solid, ramp_edge, top_left_lighter=True):
-    px_ = im.load()
-    edge = [(x, y) for (x, y) in solid
-            if any((x + dx, y + dy) not in solid for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
-    for (x, y) in edge:
-        lit = (x - 1, y) not in solid or (x, y - 1) not in solid
-        px_[x, y] = ramp_edge(x, y, lit) + (255,)
 
 
 def acorn():

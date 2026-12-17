@@ -1,4 +1,4 @@
-// Soil under and round a small woodland build (flower garden, memorial). Owner, Test G 2026-10-20: two soil layers were not enough on
+// Soil under and round a small woodland build (flower garden, memorial). Owner: two soil layers were not enough on
 // slopes and a garden in a lake was flooded, and the build should not read as a perfect square when the ground is uneven. Native jigsaw
 // placement cannot reject a site, so the build carries its own ground: DEPTH layers under the footprint (grass on top), then a ragged
 // shoulder - most cells of the first ring one step lower, some cells of the second ring two steps lower. On flat ground the shoulder lies

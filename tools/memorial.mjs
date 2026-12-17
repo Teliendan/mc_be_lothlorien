@@ -26,9 +26,9 @@ export function memorialFeature() {
     groundLevel: MEMORIAL_FEATURE.groundLevel, adjustmentRadius: MEMORIAL_FEATURE.adjustmentRadius });
 }
 
-// Placed with the garden on the shared site lattice (site_feature.mjs SITES); the memorial jigsaw set is retired.
+// Placed with the garden on the shared site lattice (site_feature.mjs SITES).
 export const MEMORIAL_FILES = Object.freeze({
-  feature: "features/memorial_feature.json", retired: ["worldgen/structure_sets/memorial_sites.json"],
+  feature: "features/memorial_feature.json",
 });
 
 const L = "lothlorien:", M = "minecraft:";

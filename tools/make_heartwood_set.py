@@ -36,11 +36,6 @@ NAMES = {  # English names
 TEXTURES = ["planks", "door_bottom", "door_top", "trapdoor", "fence_post"]
 
 
-def avg_hex(path):
-    px = list(Image.open(path).convert("RGB").get_flattened_data())
-    return "#%02x%02x%02x" % tuple(sum(p[i] for p in px) // len(px) for i in range(3))
-
-
 def read(path):
     with open(path, encoding="utf8", newline="") as f:
         return f.read()

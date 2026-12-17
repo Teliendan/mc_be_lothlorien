@@ -459,7 +459,6 @@ export function entityCells(p, id) {
 // deck cells under the loop markers of a placed piece -> [[x, y, z]]
 export const markerCells = (p) => entityCells(p, MARKER_ID).map((c) => c.cell);
 export const markerCell = (p) => markerCells(p)[0] ?? null;
-const LOG_IDS = new Set(["lothlorien:mallorn_log", "lothlorien:mallorn_wood"]);
 export function applyPlan(world, states, plan, typeAt = (x, y, z) => world.get(wkey(x, y, z)) ?? AIR) {
   const blocks = finalBlocks(plan);
   const get=(x,y,z)=>{const k=wkey(x,y,z);return {name:world.get(k),states:states.get(k)};};

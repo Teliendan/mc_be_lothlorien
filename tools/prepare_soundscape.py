@@ -30,8 +30,8 @@ RP = MOD / "lothlorien_rp/sounds"
 RULES = MOD / "lothlorien_bp/scripts/village_music_rules.js"
 RATE = 48000
 
-# output (relative to RP), master, kind, options. Owner picks 2026-10-26 (audition 2); 8 s fade-outs on music 2, 4-6
-# (owner 2026-11-22: tester heard abrupt ends; a plain fade beat a cut at a quiet gap, no reverb tail).
+# output (relative to RP), master, kind, options. Owner picks; 8 s fade-outs on music 2, 4-6
+# (a tester heard abrupt ends; a plain fade beat a cut at a quiet gap, no reverb tail).
 TAKES = (
     ("ambient/lothlorien/shrine_tone_1", "shrine_tone_s321", "sfx", {}),
     # owner: the ends sound silent (a low drone a small speaker drops); cut seconds into the trimmed take
@@ -129,7 +129,7 @@ def music(x, cut=None, fade_out=0.0):
     if cut:  # seconds into the trimmed piece
         x, fade_out = x[: int(cut * RATE)], max(fade_out, 4.0)
     x = fades(x, 0.0, fade_out)
-    # equal perceived loudness (owner 2026-10-27: peak-capped RMS left pieces up to 3.5 dB apart); -21 fits every peak
+    # equal perceived loudness (peak-capped RMS left pieces up to 3.5 dB apart); -21 fits every peak
     x = x * 10 ** ((-21 - lufs(x)) / 20)
     if np.abs(x).max() > 10 ** (-1 / 20):
         raise ValueError("music peak above -1 dBFS at -21 LUFS; lower the target")

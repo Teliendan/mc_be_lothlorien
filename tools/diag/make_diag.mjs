@@ -2,7 +2,7 @@
 // Normally run through the workspace command `.\mods diag lothlorien <version> [--commit REV] [--deploy]`.
 // - every script imports system/world through diag_wrap.js (per-file callback timing, freeze reports that name the
 //   slowest single call, gap classes 150/300/700 ms, per-minute chat summary, dew flip / spawn / removal counters)
-// - the release code is otherwise unchanged (leaf decay ON; 0.8.1/0.8.2 DIAG switched the old random-tick decay off)
+// - the release code is otherwise unchanged (leaf decay ON)
 // - BP/RP version as given (same UUIDs: importing upgrades the tester's installed packs in place), name tagged DIAG
 // - lothlorien_skins is copied unchanged from the commit
 // Usage: node make_diag.mjs <version> <commit> <out dir>

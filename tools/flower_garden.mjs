@@ -79,9 +79,7 @@ export function flowerGardenFeature() {
     adjustmentRadius: GARDEN.adjustmentRadius });
 }
 
-// Files the garden builder writes (relative to the BP) and the retired jigsaw files it deletes.
+// Files the garden builder writes (relative to the BP).
 export const GARDEN_FILES = Object.freeze({
   feature: "features/flower_garden_feature.json",
-  retired: ["worldgen/structures/flower_garden.json", "worldgen/template_pools/flower_garden.json",
-    "worldgen/structure_sets/flower_garden.json", "worldgen/structure_sets/garden_sites.json"],
 });

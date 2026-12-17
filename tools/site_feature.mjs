@@ -70,7 +70,6 @@ export const SITES = Object.freeze({
   features: Object.freeze([["lothlorien:flower_garden_feature", 1], ["lothlorien:memorial_feature", 1]]),
   lattice: 4, chance: Object.freeze({ numerator: 2, denominator: 5 }), extent: Object.freeze([7, 8]),
   files: Object.freeze({ select: "features/site_select_feature.json", rule: "feature_rules/site_feature_rules.json" }),
-  retired: Object.freeze(["feature_rules/flower_garden_feature_rules.json", "feature_rules/memorial_feature_rules.json"]),
 });
 export function siteSelectFeature() {
   return { format_version: "1.26.30", "minecraft:weighted_random_feature": {

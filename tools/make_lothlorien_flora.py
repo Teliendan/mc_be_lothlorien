@@ -192,13 +192,6 @@ def fern(tip_ramp, base_ramp, fronds, step=3):
 
 GOLD_R = [PAL["a"], PAL["b"], PAL["c"], PAL["d"], PAL["d"]]
 GREEN_R = [PAL["G"], PAL["g"], PAL["g"], PAL["h"], PAL["H"]]
-FR = [(-6.0, 4, -1.4), (0.5, 1, -0.3), (6.5, 5, 1.3)]
-
-
-def fern_a():
-    """green at the root, gold fronds"""
-    return fern([PAL["a"], PAL["b"], PAL["b"], PAL["c"], PAL["d"]], GREEN_R, FR)
-
 
 
 GOLD_R = [PAL["a"], PAL["b"], PAL["b"], PAL["c"], PAL["d"]]
