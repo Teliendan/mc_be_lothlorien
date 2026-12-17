@@ -4,8 +4,8 @@
     "description": {
       "identifier": "lothlorien:lembas_dough",
       "menu_category": {
-        "category": "nature",
-        "group": "minecraft:itemGroup.name.crop"
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.miscFood"
       }
     },
     "components": {
