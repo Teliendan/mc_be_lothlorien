@@ -7,8 +7,7 @@ Final and owner-accepted ("Sindarin - Good"). 31 files cover all 22 texts. They 
 cooldowns: [`SINDARIN_VOICE_EVENTS.md`](SINDARIN_VOICE_EVENTS.md). Language provenance (what is attested Sindarin and what is
 modern): [`SINDARIN_VOICE_PHRASES.md`](SINDARIN_VOICE_PHRASES.md).
 
-The owner heard the voices in game once: they were too quiet, so the levels were raised (post-processing step 6). **The raised
-levels and the in-game checks SV1-SV9 are not yet confirmed** (list in the events doc).
+The first in-game listening found them too quiet, so the levels were raised (post-processing step 6); accepted [in game].
 
 Files are in `tools/audio/sindarin_voice/final/`:
 - `.wav` = the exact audio the owner approved (24 kHz mono PCM16); `.ogg` = its Vorbis encode for the pack.

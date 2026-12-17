@@ -78,26 +78,8 @@ Eleven pools (`POOLS` in `voice_rules.js`); each is one sound event `lothlorien.
 Volumes: menu pools 0.7, healing 0.8, combat and thanks 1.0. Native `haggle.yes` is outside script dispatch, so these cooldowns
 cannot throttle it (its clips are 0.35-0.6 s); rapid trade clicks may overlap it.
 
-## Open checks in game
+## Testing
 
-Set Harmony with `/scriptevent lothlorien:harmony <n>`: 10 Friend, 5 Guest, -5 Uneasy, -20 Shunned, -40 Hated.
-
-- **SV1 haggle.yes**: at a Guest trader, browse, select an offer, pay too little then enough, take one, shift-take many, close
-  without buying; note when "Ma!/Mae." plays. Expected: only on a completed trade. If it never plays, `trade_positive` stays
-  inactive (report; no synthetic transaction tracker). If it plays on selection or payment, the owner decides.
-- **SV2 trader opening**: Guest/Uneasy/Friend give one neutral (Friend: warm) line and the trade screen still opens; a re-click
-  within 30 s and a lead/name-tag click are silent.
-- **SV3 refusal**: Shunned gives "Avon/Avam" plus chat, repeats within 30 s silent; Hated chat only.
-- **SV4 delivery form**: one opening on form open; Trade then another click adds no greeting; Hand over gives one completion
-  line, also with a rank-up; missing items, no voice.
-- **SV5 Loremaster**: opening on use (none on Back); lesson "Lasto..."; Back / chapter list silent; Take this task "Caro
-  mae/Dandolo"; I understand = completion; kin offer = explain, I will = task_taken; not-ready hand-in silent; Shunned
-  refusal; Hated nothing. Note any "Lasto" without a visible screen.
-- **SV6 wardens**: a zombie at a camp of 3+ gives one shout, not three; the same warden again only after 15 s; hitting a warden
-  shouts; Hated: shout on sight. Never a shout: `dataDrivenEntityTrigger` is not dispatched for the warden (report).
-- **SV7 warden greeting**: click a warden as Guest/Friend for the neutral/warm opening; again within 30 s silent; Shunned
-  refusal; Hated or while fighting it silent. Never a greeting: the click is not dispatched for the warden (report).
-- **SV8 healer**: an injured Friend near a healer gives one "Cuio mae" with the blessing, then at most every 30 s; a healer
-  healing only itself stays silent.
-- **SV9 levels**: loudness against a villager; menu lines audible but quiet; shouts carry; no pitch wobble on haggle.yes; elf
-  hurt/death sounds unchanged; the 24 kHz files play cleanly.
+The voices are accepted [in game]. After a change set Harmony with `/scriptevent lothlorien:harmony <n>` (10 Friend, 5 Guest, -5 Uneasy,
+-20 Shunned, -40 Hated) and listen at a trader, the Loremaster, a healer and a warden camp. If `haggle.yes` ever plays on selecting
+an offer instead of a completed trade, that is an owner decision, not a reason for a synthetic trade tracker.
