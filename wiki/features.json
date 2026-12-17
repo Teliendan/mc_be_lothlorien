@@ -2872,7 +2872,7 @@
       "evidence": [
         {
           "path": "lothlorien_bp/scripts/harmony.js",
-          "sha256": "49764d76345d1436ea431b12913eb0351f8c22332692d9a465ffa4d5ed5d5668"
+          "sha256": "0c1b5cb2034323fb4bad92609cc623954cef99031ff417ab74ed9038aa57fdea"
         },
         {
           "path": "lothlorien_bp/scripts/harmony_game.js",
