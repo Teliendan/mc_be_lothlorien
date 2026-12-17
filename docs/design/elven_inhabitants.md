@@ -28,7 +28,7 @@ Design authority for the elves of the villages. Entity, leads, avoided blocks an
   Galadhrim"), per player, stored on the player, **never lost**. Controls **stock depth**. Ranks **Stranger (0) -> Welcome (1) ->
   Trusted (2) -> Elf-friend (3)** at **3 / 8 / 15 points** (`THRESHOLDS` in `scripts/renown_rules.js`, which holds all values). Points:
   a deed lesson 1, a lore lesson 0, a request 2. Uncapped; the rank stops at Elf-friend. Stored in the player dynamic property
-  `lothlorien:renown` (JSON `{ v: 2, points, done, task, offer, queue }`; v1 migrates on read; parse tolerates junk).
+  `lothlorien:renown` (JSON `{ v: 2, points, done, task, offer, queue }`; any other version or junk reads as a fresh state).
 - The **final trade of a shop** needs Elf-friend and the Friend band. The full Renown reward is the unlocked trades, nothing more
   (owner).
 - Script cannot see trades (no trade event in the API; `.claude/skills/bedrock-modding/references/08-trading.md`), so Renown comes
@@ -104,7 +104,7 @@ requests). No deferred points for the white animals (owner). Players who had fin
 - **Welcome** (`scripts/welcome.js`): the mod has no guide book, so each player gets two chat lines (`lothlorien.message.welcome.title`
   and `.body`; plain directions to the Loremaster, not a riddle; owner's wording) once per player per world, 100 ticks after the first
   spawn, then sets dynamic property `lothlorien:welcomed`. Players of existing worlds get it once too (accepted). Tests
-  `tests/welcome.mjs`. Untested in game.
+  `tests/welcome.mjs`. Seen [in game].
 
 ## 5. Homes and population
 - **Every new village gets all five professions** (owner); villages made before the elves existed get none. The Loremaster stands on
