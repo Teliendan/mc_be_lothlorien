@@ -1,6 +1,6 @@
 # Lothlórien for Minecraft Bedrock
 
-![Lothlórien promo banner](docs/media/promo_banner_1280.png)
+![An elven village at night in Lothlórien, seen from above: lantern-lit platforms and bridges between giant Mallorn trees](docs/media/village_night_1280.jpg)
 
 Towering Mallorn woodland, wildlife, elven villages and a forest that remembers how you treat it. Lothlórien is a peaceful biome: golden Mallorn trees reach into the sky, elves live in their crowns, and a skin pack with six elf skins comes with it.
 
