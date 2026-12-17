@@ -94,8 +94,9 @@ def main():
     path = os.path.join(RP, "texts", "en_US.lang")
     new = []
     for part in FAMILY:
-        new += [f"tile.lothlorien:mallorn_heartwood_{part}.name={NAMES[part]}",
-                f"item.lothlorien:mallorn_heartwood_{part}={NAMES[part]}"]
+        new.append(f"tile.lothlorien:mallorn_heartwood_{part}.name={NAMES[part]}")
+        if part != "double_slab":  # a double slab is placed as two slabs: it has no item
+            new.append(f"item.lothlorien:mallorn_heartwood_{part}={NAMES[part]}")
     from localization_support import merge_localized_names
     merge_localized_names(new)
     written.append(path)

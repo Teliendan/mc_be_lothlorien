@@ -1047,60 +1047,6 @@
             }
           }
         },
-        "item.lothlorien:mallorn_double_slab": {
-          "source": "Mallorn Double Slab",
-          "context": {
-            "meaning": "Mallorn Double Slab.",
-            "location": "lothlorien_rp: inventory/block tooltip, entity name or spawn egg",
-            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
-            "tone": "Clear Minecraft UI",
-            "grammar": "Standalone noun phrase, no sentence punctuation.",
-            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
-          },
-          "placeholders": [],
-          "translations": {
-            "cs_CZ": {
-              "text": "Mallornový dvojitý panel",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
-              "status": "ai-draft"
-            },
-            "es_ES": {
-              "text": "Losa doble de mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
-              "status": "ai-draft"
-            },
-            "es_MX": {
-              "text": "Losa doble de mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
-              "status": "ai-draft"
-            },
-            "pt_PT": {
-              "text": "Laje Dupla de Mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
-              "status": "ai-draft"
-            },
-            "pt_BR": {
-              "text": "Laje Dupla de Mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
-              "status": "ai-draft"
-            },
-            "de_DE": {
-              "text": "Mallorn-Doppelstufe",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
-              "status": "ai-draft"
-            },
-            "fr_FR": {
-              "text": "Double dalle en mallorn",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
-              "status": "ai-draft"
-            },
-            "pl_PL": {
-              "text": "Podwójny półblok z mallornu",
-              "based_on": "91d5973523b7d3b09e262140cc15025ce54949503d8ea4c7f6372260c4daba83",
-              "status": "ai-draft"
-            }
-          }
-        },
         "tile.lothlorien:mallorn_stairs.name": {
           "source": "Mallorn Stairs",
           "context": {
@@ -2231,60 +2177,6 @@
             "pl_PL": {
               "text": "Półblok ze złocistego mallornu",
               "based_on": "93e95ebd7599bbf861af2f158a70bb9fed9f7b9a124c14de3a8600d7fb84a18b",
-              "status": "ai-draft"
-            }
-          }
-        },
-        "item.lothlorien:mallorn_heartwood_double_slab": {
-          "source": "Golden Mallorn Double Slab",
-          "context": {
-            "meaning": "Golden Mallorn Double Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
-            "location": "lothlorien_rp: inventory/block tooltip, entity name or spawn egg",
-            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
-            "tone": "Clear Minecraft UI",
-            "grammar": "Standalone noun phrase, no sentence punctuation.",
-            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
-          },
-          "placeholders": [],
-          "translations": {
-            "cs_CZ": {
-              "text": "Zlatavý mallornový dvojitý panel",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
-              "status": "ai-draft"
-            },
-            "es_ES": {
-              "text": "Losa doble de mallorn dorado",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
-              "status": "ai-draft"
-            },
-            "es_MX": {
-              "text": "Losa doble de mallorn dorado",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
-              "status": "ai-draft"
-            },
-            "pt_PT": {
-              "text": "Laje Dupla de Mallorn Dourado",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
-              "status": "ai-draft"
-            },
-            "pt_BR": {
-              "text": "Laje Dupla de Mallorn Dourado",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
-              "status": "ai-draft"
-            },
-            "de_DE": {
-              "text": "Goldene Mallorn-Doppelstufe",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
-              "status": "ai-draft"
-            },
-            "fr_FR": {
-              "text": "Double dalle en mallorn doré",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
-              "status": "ai-draft"
-            },
-            "pl_PL": {
-              "text": "Podwójny półblok ze złocistego mallornu",
-              "based_on": "8cc5eb0ca1ee964284faec45ef4877e55ce0018f7a47bd0d3e26cfda646f4865",
               "status": "ai-draft"
             }
           }
@@ -11218,60 +11110,6 @@
             "pl_PL": {
               "text": "Latarnik",
               "based_on": "90a61c923883954272a63e329477020bdb5f15cbc00e1437209d29600b91e9f2",
-              "status": "ai-draft"
-            }
-          }
-        },
-        "lothlorien.elf.profession.loremaster": {
-          "source": "Loremaster",
-          "context": {
-            "meaning": "Profession title of the wise elf who keeps the lore and tales of the forest.",
-            "location": "lothlorien_rp: title of future trade and dialog screens of the elf (not shown in game yet)",
-            "trigger": "Shown as the title of the screen when the player talks to or trades with an elf of this profession.",
-            "tone": "Clear Minecraft UI",
-            "grammar": "Standalone noun phrase naming a role, no sentence punctuation.",
-            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
-          },
-          "placeholders": [],
-          "translations": {
-            "cs_CZ": {
-              "text": "Mudrc",
-              "based_on": "fb32d888f7d229640c82575443403097c84b496a40e56d271545465e9aea7787",
-              "status": "ai-draft"
-            },
-            "es_ES": {
-              "text": "Maestro del saber",
-              "based_on": "fb32d888f7d229640c82575443403097c84b496a40e56d271545465e9aea7787",
-              "status": "ai-draft"
-            },
-            "es_MX": {
-              "text": "Maestro del saber",
-              "based_on": "fb32d888f7d229640c82575443403097c84b496a40e56d271545465e9aea7787",
-              "status": "ai-draft"
-            },
-            "pt_PT": {
-              "text": "Mestre do Saber",
-              "based_on": "fb32d888f7d229640c82575443403097c84b496a40e56d271545465e9aea7787",
-              "status": "ai-draft"
-            },
-            "pt_BR": {
-              "text": "Mestre do Saber",
-              "based_on": "fb32d888f7d229640c82575443403097c84b496a40e56d271545465e9aea7787",
-              "status": "ai-draft"
-            },
-            "de_DE": {
-              "text": "Lehrmeister",
-              "based_on": "fb32d888f7d229640c82575443403097c84b496a40e56d271545465e9aea7787",
-              "status": "ai-draft"
-            },
-            "fr_FR": {
-              "text": "Maître du savoir",
-              "based_on": "fb32d888f7d229640c82575443403097c84b496a40e56d271545465e9aea7787",
-              "status": "ai-draft"
-            },
-            "pl_PL": {
-              "text": "Mistrz wiedzy",
-              "based_on": "fb32d888f7d229640c82575443403097c84b496a40e56d271545465e9aea7787",
               "status": "ai-draft"
             }
           }

@@ -33,8 +33,6 @@ tile.lothlorien:mallorn_slab.name=Mallorn Slab
 item.lothlorien:mallorn_slab=Mallorn Slab
 ## Context: Mallorn Slab. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).
 tile.lothlorien:mallorn_double_slab.name=Mallorn Slab
-## Context: Mallorn Double Slab.
-item.lothlorien:mallorn_double_slab=Mallorn Double Slab
 ## Context: Mallorn Stairs.
 tile.lothlorien:mallorn_stairs.name=Mallorn Stairs
 ## Context: Mallorn Stairs.
@@ -77,8 +75,6 @@ tile.lothlorien:mallorn_heartwood_slab.name=Golden Mallorn Slab
 item.lothlorien:mallorn_heartwood_slab=Golden Mallorn Slab
 ## Context: Golden Mallorn Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).
 tile.lothlorien:mallorn_heartwood_double_slab.name=Golden Mallorn Slab
-## Context: Golden Mallorn Double Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.
-item.lothlorien:mallorn_heartwood_double_slab=Golden Mallorn Double Slab
 ## Context: Golden Mallorn Fence. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.
 tile.lothlorien:mallorn_heartwood_fence.name=Golden Mallorn Fence
 ## Context: Golden Mallorn Fence. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.
@@ -399,8 +395,6 @@ lothlorien.elf.profession.healer=Healer
 lothlorien.elf.profession.woodwright=Woodwright
 ## Context: Profession title of a civilian elf who lights and tends the lanterns of the tree village.
 lothlorien.elf.profession.lamplighter=Lamplighter
-## Context: Profession title of the wise elf who keeps the lore and tales of the forest.
-lothlorien.elf.profession.loremaster=Loremaster
 ## Context: Title of the Loremaster dialog forms when the elf has no name tag. The Loremaster is the elf who teaches the player and passes on the requests of the other elves.
 lothlorien.message.lore.title=Loremaster
 ## Context: Greeting at the top of the main Loremaster form for a player in the Friend band (Harmony +10). Mae govannen is Sindarin for well met.

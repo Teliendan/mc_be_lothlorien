@@ -209,7 +209,7 @@ test("elf: client entity and render controller are in step with the professions 
 
 test("elf: names are lang-only (no name tag), entity and egg names exist in every locale", () => {
   const entries = catalogEntries();
-  for (const k of ["entity.lothlorien:elf.name", "item.spawn_egg.entity.lothlorien:elf.name", ...EL.PROFESSIONS.map((p) => `lothlorien.elf.profession.${p}`)]) {
+  for (const k of ["entity.lothlorien:elf.name", "item.spawn_egg.entity.lothlorien:elf.name", ...EL.TRADERS.map((p) => `lothlorien.elf.profession.${p}`)]) {
     assert.ok(entries[k], k); assert.equal(Object.keys(entries[k].translations).length, 8, `${k}: eight target locales`);
   }
   const lang = readFileSync(new URL("../lothlorien_rp/texts/en_US.lang", import.meta.url), "utf8");
