@@ -82,7 +82,7 @@ def cut_utterance(audio, rate, floor_db=40, gap=0.22, mumble_db=20,
 
 def tighten_pauses(audio, rate, max_pause=0.06, floor_db=30, xfade=0.01):
     """Shorten each internal pause to max_pause with a crossfade; return (clip, seconds removed).
-    Tried on two takes in 2026-10; the owner preferred a retake both times."""
+    Tried on two takes; the owner preferred a retake both times."""
     db = frames_db(audio, rate)
     speech = db > db.max() - floor_db
     f = int(FRAME * rate)
@@ -148,7 +148,7 @@ def level(audio, rms_db=-26, peak_db=-3):
 def louden(audio, rate, rms_db=-20, ceiling_db=-1, window=0.005):
     """Raise to rms_db RMS; peaks above ceiling_db are pulled down by a short limiter instead of capping the gain.
 
-    Used for lines that must carry over combat (warden thanks, owner 2026-10-28: -26 dBFS was too quiet).
+    Used for lines that must carry over combat (warden thanks, owner: -26 dBFS was too quiet).
     Gain = per-sample need, min-filtered over +-window, then averaged over +-window/2, so every peak stays under the ceiling.
     """
     from scipy.ndimage import minimum_filter1d, uniform_filter1d

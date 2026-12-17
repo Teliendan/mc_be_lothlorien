@@ -39,14 +39,14 @@ tick(); tick(); tick();
 clock += 2500; tick(); tick(); tick();
 tod = 23450;
 for (let i = 0; i < 1300; i++) tick();
-// native call timing (0.8.10): the FIRST getBiome of an interval "takes" 135 ms (the world-load warm-up the owner saw twice); a later structure placement 40 ms
+// native call timing: the FIRST getBiome of an interval "takes" 135 ms (the world-load warm-up the owner saw twice); a later structure placement 40 ms
 let biomeSlow = true; const natDim = new Dimension();
 globalThis.__nativeCost = (n) => { if (n === "Dimension.getBiome" && biomeSlow) { biomeSlow = false; clock += 135; } else if (n === "StructureManager.place") clock += 40; };
 const interval = intervals.length; intervals.push([() => natDim.getBiome(), 20]);
 for (let i = 0; i < 20; i++) tick();
 new StructureManager().place(); tick(); tick();
 intervals.length = interval;
-// 0.8.12 callback accounting + getters: a Harmony-like interval (registered through the wrapped system, as the pack files do) reads player.location / dimension /
+// callback accounting + getters: a Harmony-like interval (registered through the wrapped system, as the pack files do) reads player.location / dimension /
 // onScreenDisplay (wrapped getters). Its FIRST call takes 130 ms of plain script (no slow native); its 2nd call 60 ms inside the Entity.location getter.
 // Both are logged at once with their native counts, and the 130 ms gap names "41+ native calls inside".
 const { __diagSystem } = await import(pathToFileURL(path.join(outDir, "lothlorien_bp/scripts/diag_wrap.js")).href);

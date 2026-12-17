@@ -243,9 +243,6 @@
       "village_polish.mjs",
       "village_build_budget.mjs"
     ],
-    "worldgen-spacing": [
-      "worldgen_spacing.mjs"
-    ],
     "tree-grid": [
       "tree_grid.mjs"
     ],
