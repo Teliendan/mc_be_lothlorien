@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { makeRandom, makeBuilder } from "../lothlorien_bp/scripts/mallorn_tree.js";
 import { buildFletMallorn, LADDER, ROUND_LADDER, LEAF_KEEP, ROOT_DEPTH, B, bentBranch } from "../tools/flet_mallorn.mjs";
-import { SIZE, SIZE_Y, TRUNK_AT, CHOSEN, TRUNK_ANCHOR } from "../tools/build_structures.mjs";
+import { SIZE, SIZE_Y, TRUNK_AT, CHOSEN, TRUNK_ANCHOR, giantMallornPool } from "../tools/build_structures.mjs";
+import { GIANT_JIGSAW } from "../tools/build_tree_grid.mjs";
 import { existsSync } from "node:fs";
 import { CHEST_BLOCK, hasChest } from "../tools/build_structures.mjs";
 import * as N from "../lothlorien_bp/scripts/great_mallorn_rules.js";
@@ -118,17 +119,23 @@ test("round trunk: fits the box and keeps leaves in reach of a log", () => {
   for (const t of roundPlains) for (const v of t.blocks.values()) assert.ok(![B.ropeHanging, B.chest, B.fence, B.planks].includes(v.name), v.name);
 });
 
-test("giants: legacy jigsaw pool retains CHOSEN and the root shrine, every piece ships, tree grid preserves spacing", () => {
-  const pool = bp("worldgen/template_pools/giant_mallorn.json")["minecraft:template_pool"];
+test("giants: mixed pool retains CHOSEN and the root shrine, every piece ships, tree grid preserves spacing", () => {
+  const pool = giantMallornPool()["minecraft:template_pool"];
+  const giantJigsaw = GIANT_JIGSAW["minecraft:jigsaw"];
   const GIANT_TREES = pool.elements.map((e) => e.element.location.replace("lothlorien/", ""));
-  assert.equal(bp("worldgen/structures/giant_mallorn.json")["minecraft:jigsaw"].start_pool, pool.description.identifier);
-  assert.equal(bp("worldgen/structures/giant_mallorn.json")["minecraft:jigsaw"].start_height.value.absolute, -ROOT_DEPTH);
-  assert.ok(bp("worldgen/structures/giant_mallorn.json")["minecraft:jigsaw"].max_depth >= 1, "max_depth 0 never builds");
+  assert.equal(giantJigsaw.start_pool, pool.description.identifier);
+  assert.equal(giantJigsaw.start_height.value.absolute, -ROOT_DEPTH);
+  assert.ok(giantJigsaw.max_depth >= 1, "max_depth 0 never builds");
+  for (const name of ["tree_grid_platform", "tree_grid_plain", "tree_grid_shrine"]) {
+    const shipped = bp(`worldgen/structures/${name}.json`)["minecraft:jigsaw"];
+    assert.equal(shipped.start_height.value.absolute, -ROOT_DEPTH, name);
+    assert.ok(shipped.max_depth >= 1, name);
+  }
   const set = bp("worldgen/structure_sets/giant_mallorn.json")["minecraft:structure_set"];
   assert.ok(set.placement.separation * 2 < set.placement.spacing, "engine rule: separation < spacing / 2");
   // start chunks of neighbouring cells are at least separation + 1 chunks apart; the trunk anchor keeps each
   // trunk on its start however the piece is rotated (without it, trunks were seen 27 apart at separation 2)
-  assert.equal(bp("worldgen/structures/giant_mallorn.json")["minecraft:jigsaw"].start_jigsaw_name, TRUNK_ANCHOR);
+  assert.equal(giantJigsaw.start_jigsaw_name, TRUNK_ANCHOR);
   assert.ok((set.placement.separation + 1) * 16 >= SIZE, "tree-to-tree spacing fits; village exclusion is a separate unresolved requirement");
   assert.deepEqual(pool.elements.map((e) => e.weight), [...CHOSEN.map(([, , w]) => w * 3), 16]);
   assert.deepEqual(GIANT_TREES, [...CHOSEN.map(([v, n]) => `mallorn_${v}_${String(n).padStart(2, "0")}`), "root_shrine_01"]);

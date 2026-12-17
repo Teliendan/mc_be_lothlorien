@@ -2271,8 +2271,8 @@
         "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
       },
       {
-        "path": "lothlorien_bp/structures/lothlorien/memorial_leaf_01.mcstructure",
-        "sha256": "369d5d75914ea10dcc05c122dbcd7124f0649cfe66486e5724ea8e2e469db5bb"
+        "path": "lothlorien_bp/structures/lothlorien/memorial_leaf_feature_01.mcstructure",
+        "sha256": "8b14c6586b73a7bbe47505365026b7989b4e0396117d9b16ad37f3ed36097960"
       }
     ]
   },

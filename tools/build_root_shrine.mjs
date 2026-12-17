@@ -1,16 +1,14 @@
 // node tools/build_root_shrine.mjs [--preview] (from the Lothlorien repo).
-import { writeFileSync, mkdirSync, realpathSync } from "node:fs";
+import { mkdirSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { giantMallornPool, writeRootShrineFiles } from "./build_structures.mjs";
+import { writeRootShrineFiles } from "./build_structures.mjs";
 import { buildRootShrine } from "./root_shrine.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export function writeRootShrine() {
   const bp = join(root, "lothlorien_bp");
   const shrine = writeRootShrineFiles(bp);
-  mkdirSync(join(bp, "worldgen", "template_pools"), { recursive: true });
-  writeFileSync(join(bp, "worldgen", "template_pools", "giant_mallorn.json"), JSON.stringify(giantMallornPool(), null, 2) + "\n");
   return shrine;
 }
 

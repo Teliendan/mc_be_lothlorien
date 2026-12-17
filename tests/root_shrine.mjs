@@ -131,10 +131,9 @@ assert.deepEqual(books[0].entries[0].functions, [
 ], "exactly one Mending I book");
 assert.deepEqual(encoded.buffer, readFileSync(new URL("../lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure", import.meta.url)), "shipped file matches generator");
 assert.deepEqual(rootShrineLoot(), JSON.parse(readFileSync(new URL("../lothlorien_bp/loot_tables/chests/root_shrine.json", import.meta.url), "utf8")));
-const worldgen = (kind) => JSON.parse(readFileSync(new URL(`../lothlorien_bp/worldgen/${kind}/giant_mallorn.json`, import.meta.url), "utf8"));
-const poolFile = worldgen("template_pools");
-assert.deepEqual(poolFile, giantMallornPool(), "rebuilding giants or the shrine preserves its registration");
-const pool = poolFile["minecraft:template_pool"];
+const worldgen = (kind) => JSON.parse(readFileSync(new URL(`../lothlorien_bp/worldgen/${kind}/tree_grid_shrine.json`, import.meta.url), "utf8"));
+const pool = worldgen("template_pools")["minecraft:template_pool"];
+assert.deepEqual(pool.elements, giantMallornPool()["minecraft:template_pool"].elements.filter((e) => e.element.location === SHRINE.id.replace(":", "/")), "the shrine pool holds the shrine element of the mixed pool");
 const structure = worldgen("structures")["minecraft:jigsaw"];
 assert.equal(structure.start_pool, pool.description.identifier);
 assert.equal(structure.start_jigsaw_name, anchorData.name);

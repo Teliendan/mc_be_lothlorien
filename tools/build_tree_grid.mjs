@@ -1,10 +1,11 @@
 // Writes the natural tree grid (release design, docs/WORLDGEN.md): one structure set on the 6/2 grid that picks village / platform
 // Mallorn / plain Mallorn / root shrine 10/19/33/18, plus one structure definition and pool per tree category, split from the
-// legacy mixed pool (worldgen/template_pools/giant_mallorn.json). No structure/art edits.
+// mixed element list of giantMallornPool() (build_structures.mjs). No structure/art edits.
 //   node tools/build_tree_grid.mjs
-import { readFileSync, writeFileSync, mkdirSync, realpathSync } from "node:fs";
+import { writeFileSync, mkdirSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { giantMallornPool } from "./build_structures.mjs";
 
 const mod = join(dirname(fileURLToPath(import.meta.url)), "..");
 const bp = join(mod, "lothlorien_bp");
@@ -18,11 +19,23 @@ export const TREE_GRID_PLACEMENT = Object.freeze({
   type: "minecraft:random_spread", salt: 518204731, separation: 2, spacing: 6, spread_type: "linear",
 });
 export const TREE_GRID_SET = "worldgen/structure_sets/giant_mallorn.json";
-const json = path => JSON.parse(readFileSync(join(bp, path), "utf8"));
+// Jigsaw definition every tree category copies (start_height -ROOT_DEPTH, see build_structures.mjs).
+export const GIANT_JIGSAW = Object.freeze({
+  format_version: "1.21.100",
+  "minecraft:jigsaw": {
+    description: { identifier: "lothlorien:giant_mallorn" },
+    biome_filters: [{ test: "has_biome_tag", value: "lothlorien" }],
+    step: "surface_structures", terrain_adaptation: "none",
+    start_pool: "lothlorien:giant_mallorn", start_jigsaw_name: "lothlorien:giant_trunk", max_depth: 1,
+    start_height: { type: "constant", value: { absolute: -5 } },
+    heightmap_projection: "ocean_floor",
+    max_distance_from_center: { horizontal: 116, vertical: 116 },
+  },
+});
 
 export function treeGridDefinitions() {
-  const legacy = json("worldgen/template_pools/giant_mallorn.json")["minecraft:template_pool"];
-  const giant = json("worldgen/structures/giant_mallorn.json");
+  const legacy = giantMallornPool()["minecraft:template_pool"];
+  const giant = GIANT_JIGSAW;
   const categories = { platform: [], plain: [], shrine: [] };
   for (const entry of legacy.elements) {
     const location = entry.element.location;

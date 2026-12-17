@@ -610,10 +610,6 @@
     },
     {
       "featureId": "lothlorien:memorial",
-      "pattern": "lothlorien_bp/structures/lothlorien/memorial_leaf_01.mcstructure"
-    },
-    {
-      "featureId": "lothlorien:memorial",
       "pattern": "lothlorien_bp/structures/lothlorien/memorial_leaf_feature_01.mcstructure"
     },
     {

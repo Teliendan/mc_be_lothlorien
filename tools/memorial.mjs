@@ -1,17 +1,10 @@
-// Accepted leaf memorial. Existing assets, standalone woodland worldgen.
+// Accepted leaf memorial, placed as a natural feature on the shared site lattice. Existing assets.
 import { SILVER_WATCH } from "./watch_camp_rules.mjs";
-import { addSoilSkirt, SKIRT } from "./ground_skirt.mjs";
+import { addSoilSkirt } from "./ground_skirt.mjs";
 import { siteFeature } from "./site_feature.mjs";
 
-// start offsets the template bottom from world_surface. Deck planks are at encoded y SKIRT.depth:
-// bury all the soil beneath them so the deck replaces the terrain top (owner, 2026-10-24).
-// clear: the free cells above the deck and apron.
-export const MEMORIAL = Object.freeze({
-  id: "lothlorien:memorial_leaf_01", size: [15, 6 + SKIRT.depth, 18], offset: [7, SKIRT.depth, 8], start: -SKIRT.depth, clear: 4,
-  anchor: "lothlorien:memorial_ground",
-});
 // Natural `structure_template_feature` copy (docs/MEMORIAL.md). 11 x 15 centred box
-// (apron x +-5, z -6..7; row z -7 stays void), no shoulder, no anchor, soil 3 deep. Local deck row 0 = encoded y 3 =
+// (apron x +-5, z -6..7; row z -7 stays void), no shoulder, soil 3 deep. Local deck row 0 = encoded y 3 =
 // ground_level, so the deck replaces the terrain top (owner 2026-10-28: raised by 1 the slab edge read as steps; back flush).
 // The feature drops template entities, so the top pillar log is the look-alike `memorial_seed` (scripts/memorial_seed.js).
 // /place feature found no memorial_feature while nothing placed it (owner, 2026-10-28); the site rule makes it known.
@@ -34,8 +27,8 @@ export const MEMORIAL_FILES = Object.freeze({
 const L = "lothlorien:", M = "minecraft:";
 const key = (x, y, z) => `${x},${y},${z}`;
 
-export function buildMemorial({ feature = false } = {}) {
-  const clear = feature ? MEMORIAL_FEATURE.clear : MEMORIAL.clear;
+export function buildMemorial() {
+  const clear = MEMORIAL_FEATURE.clear;
   const blocks = new Map(), flowers = [], seats = [];
   const put = (x, y, z, name, states = {}, extra = {}) =>
     blocks.set(key(x, y, z), { name, states, ...extra });
@@ -100,34 +93,9 @@ export function buildMemorial({ feature = false } = {}) {
   // Clear above the small monument itself, without clearing a full-height box.
   for (let y = 4; y <= 5; y++) for (const x of [-1, 0, 1]) for (const z of [2, 3, 4])
     if (!blocks.has(key(x, y, z))) put(x, y, z, M + "air");
-  // Same centred ground alignment as the garden. Natural jigsaw placement
-  // consumes the buried anchor to dirt; no visible deck cell changes.
-  if (!feature) put(0, -2, 0, M + "jigsaw", { facing_direction: 0, rotation: 0 }, {
-    jigsaw: MEMORIAL.anchor, finalState: M + "dirt",
-  });
   // Deep soil under the apron and a ragged shoulder round it (tools/ground_skirt.mjs).
-  const skirt = addSoilSkirt(put, (x, y, z) => blocks.has(key(x, y, z)), ground, { top: -1, seed: 23, ...(feature ? MEMORIAL_FEATURE.soil : {}) });
-  // Invisible sound source just above the pillar's cap (docs/AUDIO.md): its native ambient timer plays the memorial tones.
-  // The jigsaw places it from the template; the feature copy gets it from the seed log (memorial_seed.js offset 0.5, 1.6, 0.5).
-  const entities = feature ? [] : [{ id: "lothlorien:memorial_sound", x: 0.5, y: 5.6, z: 3.5 }];
-  if (feature) put(...MEMORIAL_FEATURE.seedAt, MEMORIAL_FEATURE.seed);
-  return { blocks, flowers, seats, entities, leaf, ground, skirt };
-}
-
-export function memorialWorldgen() {
-  return {
-    template_pools: { format_version: "1.21.100", "minecraft:template_pool": {
-      description: { identifier: "lothlorien:memorial" },
-      elements: [{ element: { element_type: "minecraft:single_pool_element",
-        location: MEMORIAL.id.replace(":", "/") }, weight: 1 }],
-    } },
-    structures: { format_version: "1.21.100", "minecraft:jigsaw": {
-      description: { identifier: "lothlorien:memorial" },
-      biome_filters: [{ test: "has_biome_tag", value: "lothlorien" }],
-      step: "surface_structures", terrain_adaptation: "none",
-      start_pool: "lothlorien:memorial", start_jigsaw_name: MEMORIAL.anchor,
-      max_depth: 1, start_height: { type: "constant", value: { absolute: MEMORIAL.start } },
-      heightmap_projection: "world_surface", max_distance_from_center: { horizontal: 32, vertical: 32 },
-    } },
-  };
+  const skirt = addSoilSkirt(put, (x, y, z) => blocks.has(key(x, y, z)), ground, { top: -1, seed: 23, ...MEMORIAL_FEATURE.soil });
+  // The feature drops template entities: the seed log carries the invisible sound source (docs/AUDIO.md; memorial_seed.js offset 0.5, 1.6, 0.5).
+  put(...MEMORIAL_FEATURE.seedAt, MEMORIAL_FEATURE.seed);
+  return { blocks, flowers, seats, entities: [], leaf, ground, skirt };
 }

@@ -1,7 +1,8 @@
 // Distribution contracts, not a claim of native collision safety.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { TREE_GRID_KINDS, TREE_GRID_SET, TREE_GRID_PLACEMENT, treeGridDefinitions } from "../tools/build_tree_grid.mjs";
+import { TREE_GRID_KINDS, TREE_GRID_SET, TREE_GRID_PLACEMENT, GIANT_JIGSAW, treeGridDefinitions } from "../tools/build_tree_grid.mjs";
+import { giantMallornPool } from "../tools/build_structures.mjs";
 import { readNbt } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 
 const bp = new URL("../lothlorien_bp/", import.meta.url);
@@ -22,8 +23,8 @@ assert.equal(set.structures.reduce((s, e) => s + e.weight, 0), 80);
 assert.ok(Object.keys(definitions).every(path => !/garden|memorial|elven_village|\.mcstructure/.test(path)),
   "generator must not rewrite gardens/memorials, village rules or saved art");
 
-const original = json("worldgen/structures/giant_mallorn.json")["minecraft:jigsaw"];
-const legacyEntries = json("worldgen/template_pools/giant_mallorn.json")["minecraft:template_pool"].elements;
+const original = GIANT_JIGSAW["minecraft:jigsaw"];
+const legacyEntries = giantMallornPool()["minecraft:template_pool"].elements;
 const locations = [];
 const pools = new Map(readdirSync(new URL("worldgen/template_pools/", bp)).map(file => {
   const pool = json(`worldgen/template_pools/${file}`)["minecraft:template_pool"];

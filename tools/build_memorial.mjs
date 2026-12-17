@@ -2,31 +2,21 @@
 import { mkdirSync, writeFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MEMORIAL, MEMORIAL_FEATURE, MEMORIAL_FILES, buildMemorial, memorialFeature, memorialWorldgen } from "./memorial.mjs";
+import { MEMORIAL_FEATURE, MEMORIAL_FILES, buildMemorial, memorialFeature } from "./memorial.mjs";
 import { placeEntities, toMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export function writeMemorial() {
-  const memorial = buildMemorial();
-  const { buffer, clipped } = toMcstructure(memorial.blocks, MEMORIAL.size, MEMORIAL.offset, placeEntities(memorial.entities, MEMORIAL.offset));
-  if (clipped) throw new Error(`memorial clips ${clipped} blocks`);
   const dir = join(root, "lothlorien_bp", "structures", "lothlorien");
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "memorial_leaf_01.mcstructure"), buffer);
-  for (const [kind, data] of Object.entries(memorialWorldgen())) {
-    const worldgenDir = join(root, "lothlorien_bp", "worldgen", kind);
-    mkdirSync(worldgenDir, { recursive: true });
-    writeFileSync(join(worldgenDir, "memorial.json"), JSON.stringify(data, null, 2) + "\n");
-  }
-  // The jigsaw stays for /place structure; natural memorials come from the feature rule.
   // Natural feature copy (placed by the shared site rule, build_flower_garden.mjs).
-  const copy = buildMemorial({ feature: true });
-  const encoded = toMcstructure(copy.blocks, MEMORIAL_FEATURE.size, MEMORIAL_FEATURE.offset, placeEntities(copy.entities, MEMORIAL_FEATURE.offset));
+  const memorial = buildMemorial();
+  const encoded = toMcstructure(memorial.blocks, MEMORIAL_FEATURE.size, MEMORIAL_FEATURE.offset, placeEntities(memorial.entities, MEMORIAL_FEATURE.offset));
   if (encoded.clipped) throw new Error(`memorial feature clips ${encoded.clipped} blocks`);
   writeFileSync(join(dir, MEMORIAL_FEATURE.id.split(":")[1] + ".mcstructure"), encoded.buffer);
   mkdirSync(join(root, "lothlorien_bp", "features"), { recursive: true });
   writeFileSync(join(root, "lothlorien_bp", MEMORIAL_FILES.feature), JSON.stringify(memorialFeature(), null, 2) + "\n");
-  console.log(`${MEMORIAL.id}: ${buffer.length} bytes, leaf deck, banner pillar and two benches`);
+  console.log(`${MEMORIAL_FEATURE.id}: ${encoded.buffer.length} bytes, leaf deck, banner pillar and two benches`);
   return memorial;
 }
 

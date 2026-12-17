@@ -5,14 +5,13 @@
 //      curation candidates for the dev-only showcase (tools/dev_scripts/showcase.js); they replace that variant's files but never
 //      enter worldgen. Run the plain command again before committing, so the pack keeps only CHOSEN.
 // -> lothlorien_bp/structures/lothlorien/mallorn_<variant>_NN.mcstructure (id lothlorien:mallorn_<variant>_NN)
-//    and worldgen/template_pools/giant_mallorn.json (legacy pool: 75% trees, 25% shrine) for the jigsaw structure
-//    lothlorien:giant_mallorn. The natural set (village/platform/plain/shrine) is written by build_tree_grid.mjs from this pool. A plain structure
-//    feature was cut at chunk borders; jigsaw structures may span chunks.
+//    giantMallornPool() (75% trees, 25% shrine) is the element list build_tree_grid.mjs splits into the natural set
+//    (village/platform/plain/shrine). A plain structure feature was cut at chunk borders; jigsaw structures may span chunks.
 // Tree NN of every variant uses the same seed, so round_07 and roundplain_07 share their trunk and height.
 // Each file is SIZE x SIZE_Y x SIZE with the trunk centred horizontally (cells TRUNK_AT..TRUNK_AT+3) and the
 // first block above the ground at y ROOT_DEPTH; cells the tree does not fill are structure void, so the
 // terrain and plants around it survive. Keep TRUNK_AT / ROOT_DEPTH in step with tools/dev_scripts/showcase.js and
-// with start_height (-ROOT_DEPTH) in worldgen/structures/giant_mallorn.json.
+// with start_height (-ROOT_DEPTH) in GIANT_JIGSAW (build_tree_grid.mjs).
 import { writeFileSync, mkdirSync, readdirSync, unlinkSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,7 +68,7 @@ export function writeRootShrineFiles(bp) {
   mkdirSync(join(bp, "loot_tables", "chests"), { recursive: true });
   writeFileSync(join(bp, "structures", "lothlorien", "root_shrine_01.mcstructure"), buffer);
   writeFileSync(join(bp, SHRINE.loot), JSON.stringify(rootShrineLoot(), null, 2) + "\n");
-  console.log(`${SHRINE.id}: ${buffer.length} bytes, ground offset ${SHRINE.offset[1]}, 25% of legacy mixed-pool selections`);
+  console.log(`${SHRINE.id}: ${buffer.length} bytes, ground offset ${SHRINE.offset[1]}, 25% of the mixed-pool selections`);
   return shrine;
 }
 
@@ -113,8 +112,6 @@ if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpath
     console.log("candidates written; run `node tools/build_structures.mjs` before committing to keep only CHOSEN in the pack");
   }
   writeRootShrineFiles(bp);
-  mkdirSync(join(bp, "worldgen", "template_pools"), { recursive: true });
-  writeFileSync(join(bp, "worldgen", "template_pools", "giant_mallorn.json"), JSON.stringify(giantMallornPool(), null, 2) + "\n");
-  console.log(`legacy mixed pool: 75% trees (${CHOSEN.map(([v, n]) => treeName(v, n)).join(", ")}), 25% root shrine; natural test-set selection is managed separately`);
+  console.log(`mixed pool: 75% trees (${CHOSEN.map(([v, n]) => treeName(v, n)).join(", ")}), 25% root shrine; build_tree_grid.mjs writes the natural set`);
   writeFileSync(join(bp, "loot_tables/chests/mallorn_flet.json"), JSON.stringify(watchCampLoot(), null, 2) + "\n");
 }
