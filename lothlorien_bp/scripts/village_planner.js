@@ -278,7 +278,9 @@ export function* planGen(at0, markers, opts = {}) {
     cands = yield* enumerateGen(at, yield* startsOf()); // the network and the rims changed
   }
   // repairs last, on the finished network (village_repair.js: the rope fit); opts.repairs === false turns them off
-  const repairs = yield* repairGen(at, markers, { ...o, log });
+  const piers = new Set(); // our own landing piers look like pillars: they stay as they are
+  for (const p of [...merges, ...picks]) for (const b of p.plan.pier ?? []) piers.add(`${b.x},${b.z}`);
+  const repairs = yield* repairGen(at, markers, { ...o, log, piers });
   return { picks, merges, repairs, nRaw, log, at };
 }
 
@@ -303,29 +305,39 @@ export function villageAreaTest(read) {
 //   env.hasCapacity(rect)    the quota allows an area of this size (counting the areas that exist now)
 //   env.create(id, rect)     Promise (the sim: nothing): all chunks loaded and ticking (rejects on error / timeout)
 //   env.remove(id)           remove an area (never throws on a missing id)
+//   env.settle(rect)         optional Promise: the decoration of the new chunks finishes. Their last markers may appear only now (a marker missed here would be
+//                            removed unplanned: [in game] 43 found, 44 removed), so the area is asked again and grows on if there are new ones
 //   env.markersIn(rect)      [[x, y, z]] deck cells under all live markers in the rect
 // -> { rect, known, rounds, stable, ids: [the id still alive], sizes: [chunks per round] }; the caller removes env areas in finally.
 export function* discoverGen(env, first, baseId) { // yields the promise of env.create: the runtime awaits it (discoverVillage), the simulator does not (discoverSync)
   const known = new Map([[key(...first), first]]), sizes = [];
-  let alive = null, rect = null, stable = false, rounds = 0;
+  let alive = null, rect = null, stable = false, rounds = 0, made = 0;
   const hull = () => hullOf([...known.values()]);
   const fit = () => {
     for (const seed of rounds === 0 ? [AREA.seed, 0] : [0]) for (const m of AREA.margins) { const r = chunkAlign(growRect(hull(), m + seed)); if (env.hasCapacity(r)) return r; }
     return null;
   };
-  for (; rounds < AREA.maxRounds;) {
-    let next = fit();
-    if (!next && alive) { env.remove(alive); alive = null; next = fit(); } // the old area counts against the quota: drop it first
-    if (!next) { if (!rect) throw new Error("over chunk limit"); break; }
-    if (rect && next.x0 >= rect.x0 && next.x1 <= rect.x1 && next.z0 >= rect.z0 && next.z1 <= rect.z1) { stable = true; break; } // the loaded area already holds everything the next one would ask for
-    env.claim(next);
-    const id = `${baseId}_${++rounds}`;
-    yield env.create(id, next);
-    if (alive) env.remove(alive);
-    alive = id; rect = next; sizes.push(chunksIn(next));
-    let grew = 0;
-    for (const c of env.markersIn(next)) if (!known.has(key(...c))) { known.set(key(...c), c); grew++; }
-    if (!grew) { stable = true; break; }
+  const collect = () => { let grew = 0; for (const c of env.markersIn(rect)) if (!known.has(key(...c))) { known.set(key(...c), c); grew++; } return grew; };
+  const load = function* (r) { const id = `${baseId}_${++made}`; yield env.create(id, r); return id; };
+  for (;;) {
+    while (rounds < AREA.maxRounds) {
+      let next = fit();
+      if (!next && alive) { // the old area counts against the quota: drop it first; nothing bigger fits = load the old one again, the plan needs its chunks
+        env.remove(alive); alive = null; next = fit();
+        if (!next) { alive = yield* load(rect); break; }
+      }
+      if (!next) throw new Error("over chunk limit");
+      if (rect && next.x0 >= rect.x0 && next.x1 <= rect.x1 && next.z0 >= rect.z0 && next.z1 <= rect.z1) { stable = true; break; } // the loaded area already holds everything the next one would ask for
+      env.claim(next);
+      rounds++;
+      const id = yield* load(next);
+      if (alive) env.remove(alive);
+      alive = id; rect = next; sizes.push(chunksIn(next));
+      if (!collect()) { stable = true; break; }
+    }
+    yield env.settle?.(rect);
+    if (!collect()) break;
+    stable = false;
   }
   return { rect, known: [...known.values()], rounds, stable, ids: alive ? [alive] : [], sizes };
 }

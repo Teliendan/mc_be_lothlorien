@@ -79,7 +79,7 @@ export function planRopeFit(at, top) {
 }
 
 // ---- root flare -----------------------------------------------------------------------------------------------------------------------
-const isLog = (n) => LOGS.has(n);
+const isLog = (n) => LOGS.has(n), PLANK = /^tel_lothlorien:mallorn_(heartwood_)?planks$/;
 const LAVA = (n) => /lava$/.test(n ?? "");
 const freeForRoot = (n) => isAir(n) || SOFT.test(n ?? "") || (WET(n) && !LAVA(n));
 // The pillar a loop marker belongs to: a plus of mallorn logs (centre + 4 arms, no diagonals: the village trunks are 3x3 or round) just under the deck,
@@ -93,6 +93,22 @@ export function findPillar(at, m) {
     return { x, z, y: my };
   }
   return null;
+}
+// The pillars of the logs themselves, whatever the markers say (one lost marker left a pillar with its ivy in the water): a layer scan under the braces of the lowest
+// decks (y), where a pillar is a plus without diagonals, followed up to the deck that ends it. skip: "x,z" columns left out. -> [{ x, z, y }], sorted by x, z
+const PILLAR_RISE = 40;
+export function* findPillarsGen(at, rect, y, skip = new Set()) {
+  const out = [], logs = new Set(), cells = yield* layerCells(at, y, [...LOGS], rect), K = (x, z) => `${x},${z}`;
+  for (const [x, z] of cells) logs.add(K(x, z));
+  yield "pillarScan";
+  for (const [x, z] of cells) {
+    if (skip.has(K(x, z)) || !OFFSETS.every(([a, b]) => logs.has(K(x + a, z + b))) || [[1, 1], [1, -1], [-1, 1], [-1, -1]].some(([a, b]) => logs.has(K(x + a, z + b)))) continue;
+    let top = y;
+    while (top < y + PILLAR_RISE && isLog(at(x, top + 1, z))) top++;
+    if (PLANK.test(at(x, top + 1, z) ?? "") && OFFSETS.every(([a, b]) => isLog(at(x + a, top, z + b)))) out.push({ x, z, y: top + 1 });
+    yield "pillarScan";
+  }
+  return out;
 }
 // The first ground cell (isGround) of a column, scanning down from y0 through air, leaves and water: -> { y, water (the highest water cell on the way, or null) }
 // | { error } (unloaded) | { none: true } (no ground within reach). The ivy is baked down below the ground: a leaf or twig shut in by ground is ground.
@@ -678,11 +694,11 @@ export function* repairGen(at, markers, o = {}) {
     yield* at.applyGen(plan);
     out.push(plan);
   }
-  // root flares: every pillar of a balcony / lookout (found once from the markers), at the real ground
-  const seen = new Set();
-  for (const m of markers) {
-    yield "pillar";
-    const pillar = findPillar(at, m);
+  // root flares: every pillar of a balcony / lookout (from the markers, then from the logs), at the real ground
+  const seen = new Set(), pillars = [];
+  for (const m of markers) { yield "pillar"; pillars.push(findPillar(at, m)); }
+  pillars.push(...yield* findPillarsGen(at, rect, y - 4, o.piers));
+  for (const pillar of pillars) {
     if (!pillar || seen.has(`${pillar.x},${pillar.z}`)) continue;
     yield "pillar";
     seen.add(`${pillar.x},${pillar.z}`);

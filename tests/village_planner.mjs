@@ -549,6 +549,18 @@ test("loop planner: discovery grows the ticking area round by round until the ma
   const first = PL.chunksIn(PL.chunkAlign(PL.growRect(PL.hullOf([cell(0, 0)]), PL.AREA.margins[0])));
   const sm = PL.discoverSync(mkEnv(first + 2).env, all[0], "t");
   assert.ok(sm.known.length >= 1 && sm.rect, "a tight quota still returns what it found (the old area is dropped to make room)");
+  // outgrown quota: the last area that fitted is loaded again, the plan never runs on unloaded chunks
+  const tight = mkEnv(first + 2), tf = PL.discoverSync(tight.env, all[0], "t"), last = tight.log.filter(([k]) => k === "create").at(-1);
+  assert.deepEqual([...tight.alive], tf.ids); assert.equal(tf.ids.length, 1); assert.equal(last[2], PL.chunksIn(tf.rect), "the loaded area is the planned one");
+  // markers that appear only while the chunks settle are collected, and the area grows on from them
+  for (const late of [[all[1]], [all[3]], [all[2], all[3]]]) {
+    const l = mkEnv(), shown = new Set(all.filter((c) => !late.includes(c))); let waits = 0;
+    l.env.markersIn = (r) => [...shown].filter(([x, , z]) => PL.inRect(r, x, z));
+    l.env.settle = async () => { waits++; for (const c of late) shown.add(c); };
+    const lf = await PL.discoverVillage(l.env, all[0], "t"), reach = all.filter(([x, , z]) => PL.inRect(lf.rect, x, z));
+    assert.equal(lf.known.length, reach.length, "no marker of the area is left out"); assert.ok(lf.known.some((c) => late.includes(c)) && lf.stable && waits === 2);
+    assert.deepEqual([...l.alive], lf.ids);
+  }
   const bad = mkEnv(); bad.env.create = () => Promise.reject(new Error("timed out"));
   await assert.rejects(PL.discoverVillage(bad.env, all[0], "t"), /timed out/);
   const good = mkEnv(); assert.equal((await PL.discoverVillage(good.env, all[0], "t")).known.length, 4);

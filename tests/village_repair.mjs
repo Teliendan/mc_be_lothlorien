@@ -172,6 +172,17 @@ test("pillar in a lake: bare from the bed to 4 above the surface, roots on the b
   }
 });
 
+test("a pillar whose marker was lost is found by its logs; a landing pier of the planner, a trunk and a column without a deck are not pillars", () => {
+  const LEAF = "tel_lothlorien:mallorn_leaves", rect = { x0: -30, x1: 30, z0: -30, z1: 30 }, extra = { "5,16,5": PLANKS, "7,2,5": LEAF };
+  const w = pillarWorld({ extra }), elsewhere = [20, 16, 20]; // the only known marker stands on another deck
+  const run = (world, o = {}) => PL.drive(RP.repairGen(PL.overlay(PL.boundedReader(world.at, rect)), [elsewhere], { rect, ...o })).filter((p) => p.kind === "flare" || p.kind === "pillarclear").map((p) => p.kind);
+  assert.deepEqual(run(w), ["pillarclear", "flare"]);
+  assert.deepEqual(run(w, { piers: new Set(["5,5"]) }), []);
+  assert.deepEqual(run(pillarWorld({ extra: { "7,2,5": LEAF } })), [], "no deck on it");
+  const diag = {}; for (let y = -12; y < 16; y++) for (const [a, b] of [[4, 4], [4, 6], [6, 4], [6, 6]]) diag[`${a},${y},${b}`] = PILLAR_LOG;
+  assert.deepEqual(run(pillarWorld({ extra: { ...extra, ...diag } })), [], "a 3x3 trunk");
+});
+
 test("pillar foot: unloaded cells error; a pillar without ground is left alone", () => {
   assert.match(RP.planPillarClear(pillarWorld({ extra: { "7,2,5": "UNLOADED" } }).at, { x: 5, z: 5, y: 16 }, -1).error ?? "", /unloaded/);
   const w = pillarWorld({ ground: () => -500, extra: { "7,2,6": "tel_lothlorien:mallorn_leaves" } }), rect = { x0: -30, x1: 30, z0: -30, z1: 30 };

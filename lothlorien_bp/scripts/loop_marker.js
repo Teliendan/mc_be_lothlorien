@@ -69,6 +69,7 @@ async function planVillageAt(entity, trigger) {
     } catch (e) { log(`could not remove ticking area ${id}: ${e?.message ?? e}`); }
   };
   const opts = (r) => ({ dimension, from: { x: r.x0, y: first[1], z: r.z0 }, to: { x: r.x1, y: first[1], z: r.z1 } });
+  const remember = (r) => { if (dimension.id === "minecraft:overworld") rememberVillageArea(r); };
   const env = {
     claim: (r) => { claim = r; },
     hasCapacity: (r) => { try { return tam.hasCapacity(opts(r)); } catch { return false; } },
@@ -84,6 +85,7 @@ async function planVillageAt(entity, trigger) {
       dlog(`discovery ${id}: ${chunksIn(r)} chunks in ${ms(t)} ms`);
     },
     remove: removeArea,
+    settle: async (r) => { const t = Date.now(); remember(r); await sleep(SETTLE_TICKS); dlog(`settle ${ms(t)} ms`); }, // neighbouring chunks of a fresh village finish their decoration
     markersIn: (r) => dimension.getEntities(boxQuery(r)).map(cellOf),
   };
   const t0 = Date.now(), ms = (since) => Date.now() - since;
@@ -92,11 +94,8 @@ async function planVillageAt(entity, trigger) {
   let found = null;
   try {
     found = await discoverVillage(env, first, base);
-    if (dimension.id === "minecraft:overworld") rememberVillageArea(found.rect);
+    remember(found.rect);
     dlog(`discovery done: ${found.rounds} round(s) in ${ms(t0)} ms since the start`);
-    const tSettle = Date.now();
-    await sleep(SETTLE_TICKS); // neighbouring chunks of a fresh village finish their decoration
-    dlog(`settle ${ms(tSettle)} ms`);
     const tPlan = Date.now(), tick0 = system.currentTick, stats = { steps: 0, cpu: 0, native: 0, reads: () => 0, writeCells: 0 };
     const result = await runJobAsync(sliced(planAndBuild(dimension, found, PLAN.budget, stats, ENGINE), JOB_SLICE_MS, stats));
     dlog(`plan+build ${ms(tPlan)} ms wall, ${system.currentTick - tick0} ticks, ${stats.steps} inner steps, ${stats.cpu} ms inside them, ${stats.reads()} distinct reads, ${stats.writeCells} cells written (${result.blocks} changed), ${stepSummary(stats)}`);
