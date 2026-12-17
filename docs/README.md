@@ -25,7 +25,7 @@ Start with `TODO.md` for what is left before release.
 | `PLACES.md` | root shrine, flower garden, leaf memorial, watch camps: design, placement, builders |
 | `VILLAGES.md` | village runtime: planner, repairs, light, beds, population, performance |
 | `VILLAGE_HOMES.md` | home furnishing, moss-bed skirts, floor pots |
-| `design/lothlorien_jigsaw_settlement.md`, `village_style.md`, `village_central.md`, `village_crowns.md` | village layout, style guide, central tree, crowns |
+| `design/lothlorien_jigsaw_settlement.md`, `village_toolkit.md`, `village_style.md`, `village_central.md` | village pieces and pools, generator and preview tools, style guide, central tree |
 | `FLORA_DENSITY.md`, `ATMOSPHERE.md` | flora density against vanilla biomes, biome sky and fog |
 
 ## Gameplay
