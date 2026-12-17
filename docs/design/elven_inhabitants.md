@@ -85,7 +85,7 @@ requests). No deferred points for the white animals (owner). Players who had fin
   button order is a trap); `UserBusy` is retried 10 times every 10 ticks; answers apply only within `MAX_DISTANCE` 12 blocks.
   The sapling request listens to `afterEvents.playerPlaceBlock`. Firefly catch: [../mobs/firefly.md](../mobs/firefly.md).
 - **Debug** (`/scriptevent lothlorien:renown`): shows the state; `points N`, `reset`, `deed <id>`, `take <lesson id>`, `chapter N`,
-  `offer <request id>`; bands via `harmony <value>`. Others: `../TESTING.md`.
+  `offer <request id>`; bands via `harmony <value>`. Others: `../DEVELOPMENT.md`.
 - **Book look:** the Loremaster's forms open as an illuminated book and a trader's hand-over form as a parchment note (owner's pick
   of four proposals). `tools/make_loremaster_book.py` draws `textures/ui/lothlorien_book/*` and writes
   `lothlorien_rp/ui/server_form.json`; `loremaster.js` adds title markers (`BOOK_TITLE`, `NOTE_TITLE`, invisible formatting codes) and
