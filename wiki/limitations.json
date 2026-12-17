@@ -32,10 +32,6 @@
     "text": "A unicorn does not slowly heal on its own like a horse. Give your bonded unicorn Elanor to heal it.",
     "evidence": [
       {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/entities/unicorn.json",
         "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
       }
@@ -47,16 +43,20 @@
     "text": "Bone meal does not add pieces to blossoms. Use more Mallorn Blossom on the patch to fill it.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_blossom.json",
         "sha256": "a6da15f48926fce6c2561cdf147e36d37ab5d02506e7fd3adbd0162cb58e2b53"
       },
       {
         "path": "lothlorien_bp/items/mallorn_blossom.json",
         "sha256": "b79b4511e90ab33747f97c5acb5b04d7b652f7bb29fcf3eb56c0d535e164d109"
+      },
+      {
+        "path": "lothlorien_bp/scripts/bonemeal.js",
+        "sha256": "d3d5fa75682148ad46903475c4d512c59123e74cecb6c19c16d1cc7df347fb79"
+      },
+      {
+        "path": "lothlorien_bp/scripts/flora_table.js",
+        "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
       }
     ]
   },
@@ -66,16 +66,20 @@
     "text": "Bone meal does not add pieces to leaf litter. Use more Mallorn Leaf Litter on the patch to fill it.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_leaf_carpet.json",
         "sha256": "87398ea71bffa60b1c7e5cd6ff852585b5995e42bd17703cd31a5ea023018cca"
       },
       {
         "path": "lothlorien_bp/items/mallorn_leaf_carpet.json",
         "sha256": "c6aa01a99fbb43f2af1b3f81ae1839fb7927590c76550823f7a6ee18bfc2d432"
+      },
+      {
+        "path": "lothlorien_bp/scripts/bonemeal.js",
+        "sha256": "d3d5fa75682148ad46903475c4d512c59123e74cecb6c19c16d1cc7df347fb79"
+      },
+      {
+        "path": "lothlorien_bp/scripts/flora_table.js",
+        "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
       }
     ]
   },
@@ -84,10 +88,6 @@
     "id": "lothlorien:mallorn_leaves/decay-trigger",
     "text": "Leaves cut off from their tree by a piston moving a log, or by commands, stay until you break a log or leaf beside them.",
     "evidence": [
-      {
-        "path": "docs/TECHNICAL_NOTES.md",
-        "sha256": "b737b5c9a87bcf7dc78f692ca3b1bf615be00a03bff164238225fff791e3adde"
-      },
       {
         "path": "lothlorien_bp/scripts/leaf_decay.js",
         "sha256": "dcaf2e187e68f15a84bd5ba005b6cef9b831c302aaf1d071a92afb75bfa3740b"
@@ -104,8 +104,8 @@
     "text": "The gate lowers beside a cobblestone wall, but the wall does not draw its arm toward the gate.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_fence_gate.json",
@@ -119,8 +119,8 @@
     "text": "The gate lowers beside a cobblestone wall, but the wall does not draw its arm toward the gate.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_fence_gate.json",
@@ -164,10 +164,6 @@
     "text": "The hinge side does not follow where you click. Placed beside a matching door that faces the same way, the new door hinges on the far side and the two open together; on its own it always hinges on the same side. For double doors, place the second door right next to the first.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_door.json",
         "sha256": "30a7563f8883f218028bf83f34810420432644e26dc5fc4bac4a66d53474919b"
       },
@@ -186,10 +182,6 @@
     "id": "lothlorien:mallorn_heartwood_door/hinge-side",
     "text": "The hinge side does not follow where you click. Placed beside a matching door that faces the same way, the new door hinges on the far side and the two open together; on its own it always hinges on the same side. For double doors, place the second door right next to the first.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",
         "sha256": "334a1ead075236c59bc81cb1f086792f6090abe14053213930e09f88e47f2a33"
@@ -210,8 +202,8 @@
     "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, hanging an Elven Rope, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -229,8 +221,8 @@
     "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, hanging an Elven Rope, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -248,8 +240,8 @@
     "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, hanging an Elven Rope, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -267,8 +259,8 @@
     "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, hanging an Elven Rope, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -286,8 +278,8 @@
     "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, hanging an Elven Rope, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/scripts/nectar.js",
@@ -305,8 +297,8 @@
     "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, hanging an Elven Rope, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/scripts/dew.js",
@@ -324,8 +316,8 @@
     "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, hanging an Elven Rope, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/scripts/fireflies.js",
@@ -343,8 +335,8 @@
     "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, hanging an Elven Rope, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/scripts/bonemeal.js",
@@ -366,8 +358,8 @@
     "text": "A few actions work without your arm swinging in your own first-person view: stripping Mallorn logs and wood with an axe, placing a second slab to make a double slab, bottling nectar or dew, releasing a firefly, hanging an Elven Rope, and using bone meal on Lothlórien plants, Western Corn and Mallorn saplings. Other players, and you in third-person view, see the swing.",
     "evidence": [
       {
-        "path": "docs/OWNER_CHECKS.md",
-        "sha256": "11fd7f4675383d1067f5eeb38fae67f29fa21f5fa64a153e29377efb23ebb253"
+        "path": "docs/NOT_IMPLEMENTED.md",
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/scripts/elven_rope.js",
@@ -442,10 +434,6 @@
     "text": "A unicorn is hurt by a long fall, though a full power jump onto level ground does not hurt it. Choose a safe route down from heights.",
     "evidence": [
       {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/entities/unicorn.json",
         "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
       },
@@ -465,10 +453,6 @@
     "text": "Unlike leather armour, the cloak does not protect you from freezing in powder snow. Wear a leather helmet, leggings or boots with it.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/elven_cloak.json",
         "sha256": "a58f943d5d8fae6420128694b1457cfce6b6d3b568a3a7fbb3ad970c20616a9a"
       }
@@ -479,10 +463,6 @@
     "id": "lothlorien:galadhrim_arrow/bow-only",
     "text": "Only the Bow of the Galadhrim shoots these arrows; an ordinary bow or a crossbow cannot. They also cannot be made into tipped arrows.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/items/bow.json",
         "sha256": "20c84a9668afc8312b17dfcc3b5cf9492b61d902265988ba6cac43a4d85c24de"
@@ -587,7 +567,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "f78a2b93906fa0cd66ed6f844c976319561d80067afde5bb7bc12c5fa3de2b2e"
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_door.json",
@@ -606,7 +586,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "f78a2b93906fa0cd66ed6f844c976319561d80067afde5bb7bc12c5fa3de2b2e"
+        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",

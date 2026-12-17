@@ -1404,10 +1404,6 @@
         {
           "path": "lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure",
           "sha256": "899333fd5462971eecd809b6f0b999241f8d68c7dac4359ead5d044bf1a54d80"
-        },
-        {
-          "path": "tools/root_shrine.mjs",
-          "sha256": "28278cc457f041b57f5ae8c1c626089c20ad9fdfb283de6615d3beb9f299a0bd"
         }
       ],
       "featureId": "lothlorien:root_shrine",
@@ -1420,10 +1416,6 @@
         {
           "path": "lothlorien_bp/structures/lothlorien/flower_garden_01.mcstructure",
           "sha256": "23ba904472c55d54490fae37fa6134ec72309382318ceadb87599c1426a09f65"
-        },
-        {
-          "path": "tools/flower_garden.mjs",
-          "sha256": "6ff3c951f1bc8c38c1c3471b2807d9ccedc492ece1864a19f715307a3595fd72"
         }
       ],
       "featureId": "lothlorien:flower_garden",

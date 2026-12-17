@@ -5,16 +5,28 @@
     "text": "Plant it as decoration, spread it with bone meal, or craft Athelas Salve. Healers ask for it in their requests. Planted and wild ones stand a little off-centre in their block; in a flower pot or an elven garden bed they stay centred.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/athelas.json",
         "sha256": "3d19085bc528d0190494a1844f7925e199d41e32882d98f216c0f1c1315e9a6f"
       },
       {
         "path": "lothlorien_bp/items/athelas.json",
         "sha256": "88465382ab41bbc5aeb3d54e52a2909347576d7c207c15e57671d30edf883184"
+      },
+      {
+        "path": "lothlorien_bp/recipes/athelas_salve.json",
+        "sha256": "3c8201e563c439de62c832b11e5ed26f66e3f7a97549852b5e16cd8dfd192752"
+      },
+      {
+        "path": "lothlorien_bp/scripts/bonemeal.js",
+        "sha256": "d3d5fa75682148ad46903475c4d512c59123e74cecb6c19c16d1cc7df347fb79"
+      },
+      {
+        "path": "lothlorien_bp/scripts/flora_table.js",
+        "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
+      },
+      {
+        "path": "lothlorien_bp/scripts/renown_rules.js",
+        "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
       }
     ]
   },
@@ -23,10 +35,6 @@
     "id": "lothlorien:athelas_salve/use",
     "text": "Consume for Regeneration level {{lothlorien:rule/salve-level}} for {{lothlorien:rule/salve-regen}} seconds and removal of poison. Drinking leaves an empty glass bottle.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/items/athelas_salve.json",
         "sha256": "9daa53e96fc26992ccbc10cb939c00ff77455d3bd9bc8a9f244fb953c2f18383"
@@ -39,12 +47,20 @@
     "text": "Use against a block face with adjacent air to release a persistent Firefly and recover an empty glass bottle. Also used to craft a Firefly Jar and fulfil Lamplighter requests.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/bottle_of_fireflies.json",
         "sha256": "b141a3f5bf904dd853196780bd011cc4e5a711ff408a984537972f7c803449fa"
+      },
+      {
+        "path": "lothlorien_bp/recipes/firefly_jar.json",
+        "sha256": "0344f8517a1cc34ebf4cb9ec5f558668a6a657c0c72db3bc6270ddc4f47789eb"
+      },
+      {
+        "path": "lothlorien_bp/scripts/fireflies.js",
+        "sha256": "4e0731421bc77cd7ce1d7783c601d920008a0620a5c9d82aff78d99d1fc6d0d8"
+      },
+      {
+        "path": "lothlorien_bp/scripts/renown_rules.js",
+        "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
       }
     ]
   },
@@ -54,12 +70,12 @@
     "text": "Draw and release like a normal bow; it reaches full draw faster. It shoots ordinary arrows and Galadhrim Arrows. Its name shows in the light blue of rare items.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/bow.json",
         "sha256": "20c84a9668afc8312b17dfcc3b5cf9492b61d902265988ba6cac43a4d85c24de"
+      },
+      {
+        "path": "lothlorien_bp/scripts/archery.js",
+        "sha256": "ac06f6600bf8c6dce134bcbe51a8607f34e40f60215be2f5668d878cfe250fc8"
       }
     ]
   },
@@ -68,10 +84,6 @@
     "id": "lothlorien:deer_antler/use",
     "text": "Place it on a floor, wall or ceiling as decoration, or craft an Elven Chandelier. It drops if the block it hangs on is removed. A note block on top of it plays a xylophone.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/deer_antler.json",
         "sha256": "674650eef0b65032580fa76b34f764ff839952a3c43c1583871e7d5af5098c02"
@@ -87,6 +99,10 @@
       {
         "path": "lothlorien_bp/scripts/support_motion.js",
         "sha256": "f566bfb46b07673177c149bb0a07fa1ff8083f7ff93a0935be8ffad82a60834b"
+      },
+      {
+        "path": "lothlorien_bp/recipes/elven_chandelier.json",
+        "sha256": "54282f950fed2305ed98c1c183def18465f7e79b76b48529644708672317d5d8"
       }
     ]
   },
@@ -95,10 +111,6 @@
     "id": "lothlorien:dew_bottle/use",
     "text": "Keep collecting dew with it: after {{lothlorien:rule/dew-drops}} drops it becomes a Bottle of Morning Dew. It keeps its drops between mornings. Filling your first Bottle of Morning Dew unlocks the Star Canopy and Elven Rope recipes.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/items/dew_bottle.json",
         "sha256": "8aafa188194d3b249972ab1315269a9e1093983a8f179813d96101a84ca7bc29"
@@ -123,16 +135,36 @@
     "text": "Plant it as decoration or spread it with bone meal. It lures and feeds butterflies, unicorns are bonded and healed with it, and Healers ask for it. Planted and wild ones stand a little off-centre in their block; in a flower pot or an elven garden bed they stay centred.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/elanor.json",
         "sha256": "4c6565c2c49923b6631a7a630fb0872570863c8ac17dfd7b97a3beaf0530a0c6"
       },
       {
         "path": "lothlorien_bp/items/elanor.json",
         "sha256": "25cf4f6ffb563e9c0b313450bf84795b8f1fedc3d684b1e9d3db0c4d1d7fbac1"
+      },
+      {
+        "path": "lothlorien_bp/entities/butterfly.json",
+        "sha256": "c8cb8b0be73e87735ef72c3325028e22d9a0f4159805cf6c736027730d6dedd1"
+      },
+      {
+        "path": "lothlorien_bp/entities/unicorn.json",
+        "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
+      },
+      {
+        "path": "lothlorien_bp/recipes/miruvor.json",
+        "sha256": "8fee27617379ee54cef85cf4a8cf50d6ac1c700bbfa95fe5a2f52be0fa998b70"
+      },
+      {
+        "path": "lothlorien_bp/scripts/bonemeal.js",
+        "sha256": "d3d5fa75682148ad46903475c4d512c59123e74cecb6c19c16d1cc7df347fb79"
+      },
+      {
+        "path": "lothlorien_bp/scripts/flora_table.js",
+        "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
+      },
+      {
+        "path": "lothlorien_bp/scripts/renown_rules.js",
+        "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
       }
     ]
   },
@@ -141,10 +173,6 @@
     "id": "lothlorien:elven_chandelier/use",
     "text": "A light-level 15 chandelier. Hang it under a block; it drops if that block is removed. It can stand in water and keeps shining. With Vibrant Visuals on, it casts warm orange light with shadows.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/elven_chandelier.json",
         "sha256": "6ff2c6c66b0b400266172704d3c16b986142f0ad15bdd0c870d072e8b40409df"
@@ -161,12 +189,12 @@
     "text": "Wear in the chest slot. Sneak without moving for {{lothlorien:rule/cloak-still-seconds|duration}} to gain invisibility; movement stops its renewal. Its name shows in the light blue of rare items.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/elven_cloak.json",
         "sha256": "a58f943d5d8fae6420128694b1457cfce6b6d3b568a3a7fbb3ad970c20616a9a"
+      },
+      {
+        "path": "lothlorien_bp/scripts/worn_gifts.js",
+        "sha256": "c35b52f5c8a5c8d71fe19b5ada11872abfcc1fe6244e07e442e1b1dec9ad2b31"
       }
     ]
   },
@@ -175,10 +203,6 @@
     "id": "lothlorien:elven_lantern/use",
     "text": "A light-level 14 lantern. Stand it on a block or hang it under one; it drops if that block is removed. It can stand in water and keeps shining. With Vibrant Visuals on, it casts warm orange light with shadows.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/elven_lantern.json",
         "sha256": "63e2f0d16899ce59b90a6b764c062cd403e34fe2a1e8f96196c7bf1e10d5686e"
@@ -195,10 +219,6 @@
     "text": "A light-level 14 lantern in Golden Mallorn wood. Stand it on a block or hang it under one; it drops if that block is removed. It can stand in water and keeps shining. With Vibrant Visuals on, it casts warm orange light with shadows.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/elven_lantern_heartwood.json",
         "sha256": "ac7c64bf78b7392b01d1e6ccfb3e8376b6e89ef607f2588f4bae9390f251a19b"
       },
@@ -213,10 +233,6 @@
     "id": "lothlorien:elven_rope/use",
     "text": "Use it on a wall to hang a rope, then use more rope on it to make it longer. Jump or move forward to climb, let go to slide down, and sneak to stay at your height. A Slow Falling potion keeps working while you climb; a Levitation effect overrides the rope. Climbing or sliding makes a soft rustling sound.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/elven_rope.json",
         "sha256": "76a61ee706abf43fe889961c272739de3bdcaca1a537203f1fa447cf8344aa5f"
@@ -245,10 +261,6 @@
     "text": "Breaking any piece, or the wall behind it, drops the whole connected rope so you can pick it up. Nothing can hang from the rope, so lanterns and other blocks cannot be attached to it. In Creative, pick block on a rope that hangs in a village gives Elven Rope.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/elven_rope.json",
         "sha256": "76a61ee706abf43fe889961c272739de3bdcaca1a537203f1fa447cf8344aa5f"
       },
@@ -267,6 +279,10 @@
       {
         "path": "lothlorien_bp/scripts/elven_rope_rules.js",
         "sha256": "96379e00aa6fdc696549737bd1913c1b29e073dbe530b3e79b32ba919996dbf7"
+      },
+      {
+        "path": "lothlorien_bp/scripts/pick_block.js",
+        "sha256": "85e547c9184c314e94d0baffa5f1d5106e19691321ff93796c4b9cf00f481e15"
       }
     ]
   },
@@ -275,10 +291,6 @@
     "id": "lothlorien:firefly_jar/use",
     "text": "A small light-level 11 jar. Stand it on top of a block; it drops if that block is removed. It can stand in water and keeps shining. With Vibrant Visuals on, it lights its surroundings warm yellow. A note block on top of it plays a hi-hat.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/firefly_jar.json",
         "sha256": "07e8189a603703c8f183997315b8e14b5cd8a7ba0b05156dafdbe40187255c83"
@@ -295,16 +307,16 @@
     "text": "After hitting a creature, the arrow drops at the hit location for you to collect. Arrows stuck in blocks can also be picked up.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/entities/galadhrim_arrow.json",
         "sha256": "7ce3834070d6ebf3d59e7a549821f4a2a0dd313b4a96706b6aa39346fde336e8"
       },
       {
         "path": "lothlorien_bp/items/galadhrim_arrow.json",
         "sha256": "dcde064e8e00f8394b756155b452776051eebfa66d80014c6bea6993bf6aa82a"
+      },
+      {
+        "path": "lothlorien_bp/scripts/archery.js",
+        "sha256": "ac06f6600bf8c6dce134bcbe51a8607f34e40f60215be2f5668d878cfe250fc8"
       }
     ]
   },
@@ -314,16 +326,28 @@
     "text": "Plant it as decoration and spread it with bone meal. Breaking it by hand or with any tool drops the fern itself; it gives no seeds. Craft it with a Bottle of Morning Dew into Elven Rope. Planted and wild ones stand a little off-centre in their block; in a flower pot or an elven garden bed they stay centred.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/golden_fern.json",
         "sha256": "9cd180f694f457ad913c6496abca0f1deae5a3f8013362359045fcc625055505"
       },
       {
         "path": "lothlorien_bp/items/golden_fern.json",
         "sha256": "74e29bcfc960653110165062ee955c168f6af3317470d15b7351983c02466a0f"
+      },
+      {
+        "path": "lothlorien_bp/loot_tables/blocks/golden_fern.json",
+        "sha256": "c2c569f52591325b184de8d36f751d6cd4a342a4cefe8d5d0e9de72367ec2137"
+      },
+      {
+        "path": "lothlorien_bp/recipes/elven_rope.json",
+        "sha256": "08e4122b7ab20d9b2107b543a5f873f89f5acf66c7207f3605e3a5f7610ccac4"
+      },
+      {
+        "path": "lothlorien_bp/scripts/bonemeal.js",
+        "sha256": "d3d5fa75682148ad46903475c4d512c59123e74cecb6c19c16d1cc7df347fb79"
+      },
+      {
+        "path": "lothlorien_bp/scripts/flora_table.js",
+        "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
       }
     ]
   },
@@ -333,16 +357,20 @@
     "text": "Plant to grow a Great Mallorn {{lothlorien:rule/tree-width}} blocks wide and {{lothlorien:rule/tree-height}} blocks tall including roots reaching {{lothlorien:rule/tree-roots}} blocks below ground. The sprout needs light level {{lothlorien:rule/tree-growth-light}} or more. Bone meal does not speed growth. The nut also fits in a flower pot, where it stays a sprout and comes out again as the nut.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/great_mallorn_nut.json",
         "sha256": "582e28b2edbbdb3bca53bbcf8634826690746d5623de12063fd1ec0aa53a6ab3"
       },
       {
         "path": "lothlorien_bp/items/great_mallorn_nut.json",
         "sha256": "3f35672f9d1c698645b92bbd3ce516a602c4b00b060581769822c12a8bf90bd4"
+      },
+      {
+        "path": "lothlorien_bp/scripts/great_mallorn.js",
+        "sha256": "89f511f148693a663b843bc7784b25c1a2cf729dbdde9144e143515a83a274e3"
+      },
+      {
+        "path": "lothlorien_bp/scripts/great_mallorn_rules.js",
+        "sha256": "fa4bfe5a41eae349dcbb76d64f2b120f1417813d39b93d9d45b51007b81302b8"
       }
     ]
   },
@@ -352,16 +380,20 @@
     "text": "Before growing, it checks for built blocks in the tree's space. If it finds an obstruction, it stays a sprout and warns nearby players with the block name and coordinates. Break the sprout to recover the nut and replant farther from buildings. Natural terrain and unstripped logs may be replaced, so leave space around anything you want to preserve.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/great_mallorn_nut.json",
         "sha256": "582e28b2edbbdb3bca53bbcf8634826690746d5623de12063fd1ec0aa53a6ab3"
       },
       {
         "path": "lothlorien_bp/items/great_mallorn_nut.json",
         "sha256": "3f35672f9d1c698645b92bbd3ce516a602c4b00b060581769822c12a8bf90bd4"
+      },
+      {
+        "path": "lothlorien_bp/scripts/great_mallorn.js",
+        "sha256": "89f511f148693a663b843bc7784b25c1a2cf729dbdde9144e143515a83a274e3"
+      },
+      {
+        "path": "lothlorien_bp/scripts/great_mallorn_rules.js",
+        "sha256": "fa4bfe5a41eae349dcbb76d64f2b120f1417813d39b93d9d45b51007b81302b8"
       }
     ]
   },
@@ -371,12 +403,12 @@
     "text": "Eat it as it is, or wrap it in Mallorn Leaves at a crafting table to make Lembas, the better travel food.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/lembas_cake.json",
         "sha256": "abfbbbc103a435cfb8040aa4461fd3872dc32ee36ace31294ecf43f66b7a8ef1"
+      },
+      {
+        "path": "lothlorien_bp/recipes/lembas_wrapped.json",
+        "sha256": "e917164c59d6afb40c70daf775d475702721c7c9edfd3a18fd31468e2a62f847"
       }
     ]
   },
@@ -386,12 +418,20 @@
     "text": "Bake it into Lembas Cake in a furnace or smoker, then wrap the cake in Mallorn Leaves to make Lembas.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/lembas_dough.json",
         "sha256": "09ed0074f4024005b238081ff7d6bbe9c476835b7d79bec28f86780633d14de6"
+      },
+      {
+        "path": "lothlorien_bp/recipes/furnace_lembas_cake.json",
+        "sha256": "b190601533a6b689262643572276e82f85783f5d967ebe3b98215005da2f3749"
+      },
+      {
+        "path": "lothlorien_bp/recipes/lembas_wrapped.json",
+        "sha256": "e917164c59d6afb40c70daf775d475702721c7c9edfd3a18fd31468e2a62f847"
+      },
+      {
+        "path": "lothlorien_bp/recipes/smoker_lembas_cake.json",
+        "sha256": "71bcc2aa71793f615219b70dc38f682d717912eef491468e6dd473736478e155"
       }
     ]
   },
@@ -401,12 +441,12 @@
     "text": "Eat to restore {{lothlorien:rule/lembas-food}} food points and remove the Hunger effect.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/lembas_wrapped.json",
         "sha256": "60cd7e675644327710b802bb76423a6eaa81be1e4a443e249d17e6072bde00d5"
+      },
+      {
+        "path": "lothlorien_bp/scripts/lembas.js",
+        "sha256": "7d16fa4efa5dce0458deb668c526105a733f04c8a499403547d1475482e206e1"
       }
     ]
   },
@@ -416,16 +456,28 @@
     "text": "Plant it to grow a Mallorn sapling; four saplings in a 2 × 2 square grow a larger tree. It fits in a flower pot, and breaking the sapling or taking it out of the pot gives the acorn back. As a Friend, offer acorns to a White Deer to be led to its gift, or to a Ground Squirrel to send it on an errand.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_acorn.json",
         "sha256": "196f79c510a20646ddf84a119706c8cecee8ef3f866e705cb77c43eda1b06cbe"
       },
       {
         "path": "lothlorien_bp/items/mallorn_acorn.json",
         "sha256": "a115fc7e0b25f001ee943d59401097a0e874b843288b80ac1534b19baf2ef7c1"
+      },
+      {
+        "path": "lothlorien_bp/loot_tables/blocks/mallorn_sapling.json",
+        "sha256": "049a7509c54172af1434bfcdef2027e2fa8291491a2bb6bde31d0188f8f59b3e"
+      },
+      {
+        "path": "lothlorien_bp/scripts/squirrel.js",
+        "sha256": "07c061325f7fa35cca7786e98a95e03eb093a0c8af92172b272f68993da33812"
+      },
+      {
+        "path": "lothlorien_bp/scripts/trees.js",
+        "sha256": "e805bb75d1b93c1d8871d0e00c66293f22bce05e428ab675816216ff6a599cd2"
+      },
+      {
+        "path": "lothlorien_bp/scripts/white_deer.js",
+        "sha256": "55c5bf75c310ec3ed8b986268f28c7c411cdcf2cbc9cef30ec49c4043e57e226"
       }
     ]
   },
@@ -435,16 +487,28 @@
     "text": "Place up to four pieces in one block by using more blossoms on it. Placing any other block there replaces it, as with vanilla leaf litter. Bone meal does nothing to it. Under Mallorn Leaves it can gather morning dew for a glass bottle. Blossoms also lure and feed butterflies.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_blossom.json",
         "sha256": "a6da15f48926fce6c2561cdf147e36d37ab5d02506e7fd3adbd0162cb58e2b53"
       },
       {
         "path": "lothlorien_bp/items/mallorn_blossom.json",
         "sha256": "b79b4511e90ab33747f97c5acb5b04d7b652f7bb29fcf3eb56c0d535e164d109"
+      },
+      {
+        "path": "lothlorien_bp/entities/butterfly.json",
+        "sha256": "c8cb8b0be73e87735ef72c3325028e22d9a0f4159805cf6c736027730d6dedd1"
+      },
+      {
+        "path": "lothlorien_bp/scripts/animal_food_rules.js",
+        "sha256": "2de889a7e113837cbc9617f4d487da0cf5a2bbc20dcc3223e823bf03e2f0a05e"
+      },
+      {
+        "path": "lothlorien_bp/scripts/dew.js",
+        "sha256": "0e0b83d769c963fc7f60d4cec1d4aa23e885199f622cf25c05ddc02421222a9c"
+      },
+      {
+        "path": "lothlorien_bp/scripts/ground_cover.js",
+        "sha256": "a5cb4745a687e8003fe56da3e915baa8f7f419fe978895a9958ef34dbf9492ff"
       }
     ]
   },
@@ -454,16 +518,24 @@
     "text": "It rests wherever vanilla leaf litter can (full solid blocks, the top half of slabs, upside-down stairs) and on solid blocks from other add-ons, and drops at once when that block is removed or pushed away.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_blossom.json",
         "sha256": "a6da15f48926fce6c2561cdf147e36d37ab5d02506e7fd3adbd0162cb58e2b53"
       },
       {
         "path": "lothlorien_bp/items/mallorn_blossom.json",
         "sha256": "b79b4511e90ab33747f97c5acb5b04d7b652f7bb29fcf3eb56c0d535e164d109"
+      },
+      {
+        "path": "lothlorien_bp/scripts/cover_rules.js",
+        "sha256": "7939e31c5cfe9fd159e898efc4d0b0c418ee4a77423ac1379fb1fbf31598279d"
+      },
+      {
+        "path": "lothlorien_bp/scripts/cover_support_data.js",
+        "sha256": "e4ffd9069bf00d170564ca7d5c1094aa572e95762ca6d2ef8d94ef4919beab2b"
+      },
+      {
+        "path": "lothlorien_bp/scripts/support_motion.js",
+        "sha256": "f566bfb46b07673177c149bb0a07fa1ff8083f7ff93a0935be8ffad82a60834b"
       }
     ]
   },
@@ -472,10 +544,6 @@
     "id": "lothlorien:mallorn_boat/use",
     "text": "Place it on water and ride it; it carries two riders. Breaking it gives the boat back. For storage, craft it with a Chest into a Mallorn Boat with Chest.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/entities/mallorn_boat.json",
         "sha256": "0edc866ab52760fa43f4b09d7ab0d7bec776b3b684a1607336fb916eade48f32"
@@ -491,6 +559,10 @@
       {
         "path": "lothlorien_bp/scripts/boat_drop_rules.js",
         "sha256": "bfed5f2941ad9f932ff6d86bbfdd20e317338af1f8f846199efadb5456f8f14c"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_chest_boat.json",
+        "sha256": "41efd8de5dac5b1f970f00cc731b9177e403ac44910337f33a9e9e140c87137c"
       }
     ]
   },
@@ -499,10 +571,6 @@
     "id": "lothlorien:mallorn_boat/setting",
     "text": "Setting \"More detailed Mallorn boats\": find it in the Lothlórien resource pack's settings (the gear icon next to the pack). Off (the default) shows the simple plank boat; on shows a more detailed, finely stepped model of the same swan-necked boat. It applies to all four Mallorn boats, with or without a chest. Each player chooses it for themselves, and it only changes the look: riders, chests and speed stay the same.",
     "evidence": [
-      {
-        "path": "docs/mobs/mallorn_boat.md",
-        "sha256": "80109e82a4f94cc569ca8823e148d8f6e539f785283510b9c880a2317e1e4815"
-      },
       {
         "path": "lothlorien_rp/manifest.json",
         "sha256": "e13727c1e0db2aa4a84aeb3cb44a28d1ea61c56d73e63efb289777c2fe146fd4"
@@ -523,10 +591,6 @@
     "text": "Place it on any side of a block and press it for a short redstone signal. A nearby wind charge burst also presses it.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_button.json",
         "sha256": "9c4fa0fc143cf971d2df7a515e5b616af780f7995d7779a215624b10e1426147"
       },
@@ -545,10 +609,6 @@
     "id": "lothlorien:mallorn_chest_boat/use",
     "text": "Place it on water and ride it; it carries one rider and a 27-slot chest. Breaking it gives the boat back.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/entities/mallorn_chest_boat.json",
         "sha256": "42d758d02643d8699c017fe48da8809a199989fb098269831949c8472fafb674"
@@ -573,10 +633,6 @@
     "text": "Open and close it by hand or with redstone. Two matching doors side by side open together as a double door. A nearby wind charge burst also opens or closes it.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_door.json",
         "sha256": "30a7563f8883f218028bf83f34810420432644e26dc5fc4bac4a66d53474919b"
       },
@@ -596,16 +652,16 @@
     "text": "Part of the silver Mallorn wood set. Golden Mallorn Fence is the golden version, made the same way from Golden Mallorn Planks.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_fence.json",
         "sha256": "2da007a57433d3c0248bdd2c50171a5dc7ad8767b9cbfda6fb9bdcf23eedca0d"
       },
       {
         "path": "lothlorien_bp/items/mallorn_fence.json",
         "sha256": "347538c2b95555a4fb6b696e5eb201871e2f78f707605d866e766dbb1a652655"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_fence.json",
+        "sha256": "02268a67a9f45a51a677fa18a2b73a5d44a7591d89fe6ec0dc581d1149c3cb6c"
       }
     ]
   },
@@ -614,10 +670,6 @@
     "id": "lothlorien:mallorn_fence_gate/use",
     "text": "Open and close it by hand or with redstone. A nearby wind charge burst also opens or closes it.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/mallorn_fence_gate.json",
         "sha256": "b4d72ca21c317108dcef1eccabfe03c9ff6966ebd33cc869248472cca62d2d63"
@@ -638,16 +690,16 @@
     "text": "Place golden foliage as decoration. It drops itself when broken with any tool or by hand and does not decay. Broken without shears or Silk Touch, it can also drop a few sticks, as other leaves do.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_golden_leaves.json",
         "sha256": "895e703fd4a77533f8ba4d848d1cdfedc564903e515645ff323aca74e3465fc6"
       },
       {
         "path": "lothlorien_bp/items/mallorn_golden_leaves.json",
         "sha256": "74481939e6f73ac6feaac31840f0a7c27f2ba446034ead7d19840d52e11185e8"
+      },
+      {
+        "path": "lothlorien_bp/loot_tables/blocks/mallorn_golden_leaves.json",
+        "sha256": "d7a5b46896fca4cbddc45bb0b9fce73078232d9cbb62a94a1b8f58d1bf70ad1b"
       }
     ]
   },
@@ -656,10 +708,6 @@
     "id": "lothlorien:mallorn_heartwood_boat/use",
     "text": "Place it on water and ride it; it carries two riders. Breaking it gives the boat back. For storage, craft it with a Chest into a Golden Mallorn Boat with Chest.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/entities/mallorn_heartwood_boat.json",
         "sha256": "e00e43314755e57a279e6ce45c60d3b13712d65e5c64cc24113bf9dd60048a2a"
@@ -675,6 +723,10 @@
       {
         "path": "lothlorien_bp/scripts/boat_drop_rules.js",
         "sha256": "bfed5f2941ad9f932ff6d86bbfdd20e317338af1f8f846199efadb5456f8f14c"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_chest_boat.json",
+        "sha256": "3547c6f647e9b540488410bd08850dc401a4d6cbcc09011ff77ef84c5ea6a66d"
       }
     ]
   },
@@ -683,10 +735,6 @@
     "id": "lothlorien:mallorn_heartwood_button/use",
     "text": "Place it on any side of a block and press it for a short redstone signal. A nearby wind charge burst also presses it.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_button.json",
         "sha256": "7c33e18eaefee94683ed7afd5e2f6ac5d5097c15338b7f4eb42a566c3d3b3b73"
@@ -706,10 +754,6 @@
     "id": "lothlorien:mallorn_heartwood_chest_boat/use",
     "text": "Place it on water and ride it; it carries one rider and a 27-slot chest. Breaking it gives the boat back.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/entities/mallorn_heartwood_chest_boat.json",
         "sha256": "d2ea55d49ecdcd16b884f4040b5f1e34d1a38fb0f59c9ed6dbb2f34ddceef647"
@@ -734,10 +778,6 @@
     "text": "Open and close it by hand or with redstone. Two matching doors side by side open together as a double door. A nearby wind charge burst also opens or closes it.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",
         "sha256": "334a1ead075236c59bc81cb1f086792f6090abe14053213930e09f88e47f2a33"
       },
@@ -757,16 +797,16 @@
     "text": "Part of the Golden Mallorn wood set. Mallorn Fence is the silver version, made the same way from Mallorn Planks.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_fence.json",
         "sha256": "344733084461aafa066f4552f5abf79bbfd007f2dffa4416ee8bf8fdcf3e7a2f"
       },
       {
         "path": "lothlorien_bp/items/mallorn_heartwood_fence.json",
         "sha256": "f626452b032b3efb867a2827ad918a4165623aaa43b1a77de8a3d73abfb2f3bf"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_fence.json",
+        "sha256": "fae6756905850697860f4afac8ff389c99fa6d04eb3c0c6e708929e67c725a30"
       }
     ]
   },
@@ -775,10 +815,6 @@
     "id": "lothlorien:mallorn_heartwood_fence_gate/use",
     "text": "Open and close it by hand or with redstone. A nearby wind charge burst also opens or closes it.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_fence_gate.json",
         "sha256": "ad00eea8b0cbb37e8f1462413029fe3c1b13142831b182ff6f5da5353796358f"
@@ -799,16 +835,48 @@
     "text": "The golden Mallorn building block. It crafts into the golden wood set: stairs, slabs, fences, gates, doors, trapdoors, buttons, pressure plates and the Golden Mallorn Boat.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_planks.json",
         "sha256": "75126bfb72393cbc81a6e89efff15ebd032a80c0c30d39c16984eb24dce918f8"
       },
       {
         "path": "lothlorien_bp/items/mallorn_heartwood_planks.json",
         "sha256": "8e611d173ca9a6e6c7f6e18e9c6332c4628cc56023299955ed1e8d475269509f"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_boat.json",
+        "sha256": "6f13480b0c39a6cfe667d01b2a4d903c7a11bc1cdb9811428965c0234f4c60b3"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_button.json",
+        "sha256": "6a7588977d35b757e3b8ec21b598d8de0d1d168b2e1a3d6b6014b25e35885406"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_door.json",
+        "sha256": "1682fb908357f852d8248fc0c1fd5760c855b9192fcf1b149d83d8d43ef3bd2d"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_fence.json",
+        "sha256": "02268a67a9f45a51a677fa18a2b73a5d44a7591d89fe6ec0dc581d1149c3cb6c"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_fence_gate.json",
+        "sha256": "62e39163351626d2c85ce401bacb898d10ec7c1aee9a9c948a7b61ac796d6ba9"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_pressure_plate.json",
+        "sha256": "14d228bba940422c1be9e44c88c695ff656ecab684a49aee05ac500b73f98ad0"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_slab.json",
+        "sha256": "cd115173b6599e7dda9d8683ef0e308a2ff7cc35382f353fb4bf194e39b33d9f"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_stairs.json",
+        "sha256": "2e2e785ae33e574fdf4e3451ab1d12beefd172a6c309f04ced9d94cf65ad0669"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_trapdoor.json",
+        "sha256": "0470067c48cd7276ac473d0a5e7b8017c9d69edf18d6ae2a166f8f8a5d7f0f71"
       }
     ]
   },
@@ -818,16 +886,16 @@
     "text": "Place it on top of a block; it gives a redstone signal while something stands on it.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_pressure_plate.json",
         "sha256": "41e84cb02f0b39736f4376da7f5751d106676a39d1a73133b3f15ba426c44b3c"
       },
       {
         "path": "lothlorien_bp/items/mallorn_heartwood_pressure_plate.json",
         "sha256": "a57c512c1ef25797854e837b02005c5352918041cd3f7598940cf7f489203687"
+      },
+      {
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
       }
     ]
   },
@@ -836,10 +904,6 @@
     "id": "lothlorien:mallorn_heartwood_slab/use",
     "text": "A half-height block. Place a second Golden Mallorn Slab on it to make a double slab; breaking a double slab gives back both slabs. In Creative, pick block on a double slab gives the slab.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_double_slab.json",
         "sha256": "5590c4b02a18b30902908380e0720ab6dd6c86219de4e9ae6646f589969cee0e"
@@ -851,6 +915,14 @@
       {
         "path": "lothlorien_bp/items/mallorn_heartwood_slab.json",
         "sha256": "b04cbf3b6e43f2cbcb31b715750a7a78c83a9a1ed4e74a99caaaf737809ae975"
+      },
+      {
+        "path": "lothlorien_bp/loot_tables/blocks/mallorn_heartwood_double_slab.json",
+        "sha256": "15ae10f109acb1e97eabc9cc09ee29a00cde0d762e6c48a580861de3c995a738"
+      },
+      {
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
       }
     ]
   },
@@ -860,16 +932,16 @@
     "text": "Part of the Golden Mallorn wood set. Mallorn Stairs is the silver version, made the same way from Mallorn Planks.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_stairs.json",
         "sha256": "b05068bfb7306d971a00a4190db11da19418d386f38d97ce941c444e3c743729"
       },
       {
         "path": "lothlorien_bp/items/mallorn_heartwood_stairs.json",
         "sha256": "b620249d5a389e3eaa560c16e8b6d82a2d326e3fd76050cd3fe788ef810deeeb"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_stairs.json",
+        "sha256": "899f3f736e9c8aeef45f1b2aeb0e9f2d8812df672c950353fdeae4584c66e0df"
       }
     ]
   },
@@ -878,10 +950,6 @@
     "id": "lothlorien:mallorn_heartwood_trapdoor/use",
     "text": "Open and close it by hand or with redstone. A nearby wind charge burst also opens or closes it.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_trapdoor.json",
         "sha256": "989a9bcc3d1e3a09e46c2b81dd82cb4f6a5516fb06d2a8d44214168cf31ce333"
@@ -902,16 +970,20 @@
     "text": "Place up to four pieces in one block by using more Mallorn Leaf Litter on it. Placing any other block there replaces it, as with vanilla leaf litter. Bone meal does nothing to it. Under Mallorn Leaves it can gather morning dew for a glass bottle.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_leaf_carpet.json",
         "sha256": "87398ea71bffa60b1c7e5cd6ff852585b5995e42bd17703cd31a5ea023018cca"
       },
       {
         "path": "lothlorien_bp/items/mallorn_leaf_carpet.json",
         "sha256": "c6aa01a99fbb43f2af1b3f81ae1839fb7927590c76550823f7a6ee18bfc2d432"
+      },
+      {
+        "path": "lothlorien_bp/scripts/dew.js",
+        "sha256": "0e0b83d769c963fc7f60d4cec1d4aa23e885199f622cf25c05ddc02421222a9c"
+      },
+      {
+        "path": "lothlorien_bp/scripts/ground_cover.js",
+        "sha256": "a5cb4745a687e8003fe56da3e915baa8f7f419fe978895a9958ef34dbf9492ff"
       }
     ]
   },
@@ -921,16 +993,24 @@
     "text": "It rests wherever vanilla leaf litter can (full solid blocks, the top half of slabs, upside-down stairs) and on solid blocks from other add-ons, and drops at once when that block is removed or pushed away.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_leaf_carpet.json",
         "sha256": "87398ea71bffa60b1c7e5cd6ff852585b5995e42bd17703cd31a5ea023018cca"
       },
       {
         "path": "lothlorien_bp/items/mallorn_leaf_carpet.json",
         "sha256": "c6aa01a99fbb43f2af1b3f81ae1839fb7927590c76550823f7a6ee18bfc2d432"
+      },
+      {
+        "path": "lothlorien_bp/scripts/cover_rules.js",
+        "sha256": "7939e31c5cfe9fd159e898efc4d0b0c418ee4a77423ac1379fb1fbf31598279d"
+      },
+      {
+        "path": "lothlorien_bp/scripts/cover_support_data.js",
+        "sha256": "e4ffd9069bf00d170564ca7d5c1094aa572e95762ca6d2ef8d94ef4919beab2b"
+      },
+      {
+        "path": "lothlorien_bp/scripts/support_motion.js",
+        "sha256": "f566bfb46b07673177c149bb0a07fa1ff8083f7ff93a0935be8ffad82a60834b"
       }
     ]
   },
@@ -939,10 +1019,6 @@
     "id": "lothlorien:mallorn_leaves/use",
     "text": "Nectar Blooms refill only with Mallorn Leaves directly above them, and dew forms only under Mallorn Leaves. Naturally grown leaves decay like vanilla leaves: when a log, wood or leaf next to them breaks, leaves that are no longer within ten leaves of a tree's log or wood start to fade, as slowly as oak leaves. Placing a log or leaves that reconnects them stops it. Vanilla and Mallorn leaves connect to each other.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/mallorn_leaves.json",
         "sha256": "6f5dbd810bf85cfffae3e6a76f579cccd10fc9514bac523fa7bdbad71a53956d"
@@ -958,6 +1034,14 @@
       {
         "path": "lothlorien_bp/scripts/trees.js",
         "sha256": "e805bb75d1b93c1d8871d0e00c66293f22bce05e428ab675816216ff6a599cd2"
+      },
+      {
+        "path": "lothlorien_bp/scripts/dew_rules.js",
+        "sha256": "869d00bfe9bff61d358b74254d5d032301f35444593e48fe39a29a5138aba68c"
+      },
+      {
+        "path": "lothlorien_bp/scripts/nectar_rules.js",
+        "sha256": "b42376424523de46292379da7f9d798254ef73745d4afb9568eef74d37b8832a"
       }
     ]
   },
@@ -967,16 +1051,28 @@
     "text": "Strip it with an axe to get a Stripped Mallorn Log, which crafts into Golden Mallorn Planks. Unstripped, it crafts into silver Mallorn Planks or Mallorn Wood.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_log.json",
         "sha256": "602f71bd65c592d7fb81ac01c67c6ba0cd16d8c037be0070fb60bff1b1cf4556"
       },
       {
         "path": "lothlorien_bp/items/mallorn_log.json",
         "sha256": "55b57b07e2d02b004fbb50bf29748bda499934f73ff43801a08b6dce7ba37df7"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_planks_from_stripped_log.json",
+        "sha256": "feb6c97b9f0fe855f6385420afd9de7615e4a5d482c2ecf32b94ecebc48d76df"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_planks_from_log.json",
+        "sha256": "6f1a8053a12c3f40ede64918d9f4c8a4d6d2460e83e1ab451122a7dd3e0c70dc"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_wood_from_log.json",
+        "sha256": "3e5998bb93325776cd81f06255097cbd0205c1e2217e7ddce74708346eaa4067"
+      },
+      {
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
       }
     ]
   },
@@ -986,12 +1082,16 @@
     "text": "An ingredient of Miruvor Skin. Healers ask for it in their requests.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/mallorn_nectar.json",
         "sha256": "81c21a65ca466be634ca235677f3c98a192a60dde0f72aa0da56e1c6ff866aa6"
+      },
+      {
+        "path": "lothlorien_bp/recipes/miruvor.json",
+        "sha256": "8fee27617379ee54cef85cf4a8cf50d6ac1c700bbfa95fe5a2f52be0fa998b70"
+      },
+      {
+        "path": "lothlorien_bp/scripts/renown_rules.js",
+        "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
       }
     ]
   },
@@ -1001,16 +1101,48 @@
     "text": "The silver Mallorn building block. It crafts into the silver wood set: stairs, slabs, fences, gates, doors, trapdoors, buttons, pressure plates and the Mallorn Boat.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_planks.json",
         "sha256": "7b2c6265609e9f558bf1f49e16428f84bb2db6d0cb11db5fd1d656428b8eae17"
       },
       {
         "path": "lothlorien_bp/items/mallorn_planks.json",
         "sha256": "752e6cf9d9332b2cb879c3ac8c4f0c87a3698531bc1db661a901a49a9d2aaead"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_boat.json",
+        "sha256": "579a47ce97263b1861da006354ae4b0657a6a5f769b256c1d75e7692d66b1def"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_button.json",
+        "sha256": "79063df2232138b8f605452ab9391be5b636e211229c7c42c3a6241d5e0ac9db"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_door.json",
+        "sha256": "ee3723483a422c0610fefd8bb62094eef3e867096a1162f86f92be95f06f00eb"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_fence.json",
+        "sha256": "fae6756905850697860f4afac8ff389c99fa6d04eb3c0c6e708929e67c725a30"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_fence_gate.json",
+        "sha256": "209e92b4a4a89296c3b64b3d1d8310c31449c88212201f1e69a02aa254992d3a"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_pressure_plate.json",
+        "sha256": "c0c3c907744f6beaa757d31529b0a18dfe44608106386cc6ac1e5056a9643e8d"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_slab.json",
+        "sha256": "5692823bf70d0ee7f0fbb34361206ca048e7d573cc685d636f7dc278c6a5971f"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_stairs.json",
+        "sha256": "899f3f736e9c8aeef45f1b2aeb0e9f2d8812df672c950353fdeae4584c66e0df"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_trapdoor.json",
+        "sha256": "6a68678277aa90677ca8484af3b06cd831e2024f37be9c8e8fed9b38bb24b608"
       }
     ]
   },
@@ -1020,16 +1152,16 @@
     "text": "Place it on top of a block; it gives a redstone signal while something stands on it.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_pressure_plate.json",
         "sha256": "02ebc24bbffe2be97817e8a6e9098ac2d3a5f612b04dcc745bf1798b807e7998"
       },
       {
         "path": "lothlorien_bp/items/mallorn_pressure_plate.json",
         "sha256": "42d4a8a445171d46a5445583928ec2f9ba41a0e558c485aefe89bd5905cc582d"
+      },
+      {
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
       }
     ]
   },
@@ -1038,10 +1170,6 @@
     "id": "lothlorien:mallorn_slab/use",
     "text": "A half-height block. Place a second Mallorn Slab on it to make a double slab; breaking a double slab gives back both slabs. In Creative, pick block on a double slab gives the slab.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/mallorn_double_slab.json",
         "sha256": "a8952a1fd62046daab307b054b59201524fa8344581ffef4d48e7c8e84508abf"
@@ -1053,6 +1181,14 @@
       {
         "path": "lothlorien_bp/items/mallorn_slab.json",
         "sha256": "084f11a72d1cfeaad160765e47485aaa481a16cd209bc94a72a5eaeed063c620"
+      },
+      {
+        "path": "lothlorien_bp/loot_tables/blocks/mallorn_double_slab.json",
+        "sha256": "4856fb3ee0d9f057c9ecde2e370d57bb9329a78a891dadcb0fbdfec540a65b26"
+      },
+      {
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
       }
     ]
   },
@@ -1062,16 +1198,16 @@
     "text": "Part of the silver Mallorn wood set. Golden Mallorn Stairs is the golden version, made the same way from Golden Mallorn Planks.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_stairs.json",
         "sha256": "5e3cd7cacb36d4fb4fa63c354644a737a103d3235fafa3e996b5cc1193c5b064"
       },
       {
         "path": "lothlorien_bp/items/mallorn_stairs.json",
         "sha256": "7d2ca69e1595d33d0b691015c8d6951ba9f0f84603e84166e26481d07513d8dd"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_stairs.json",
+        "sha256": "2e2e785ae33e574fdf4e3451ab1d12beefd172a6c309f04ced9d94cf65ad0669"
       }
     ]
   },
@@ -1081,16 +1217,20 @@
     "text": "Craft it into 4 Golden Mallorn Planks, or 4 of them into 3 Stripped Mallorn Wood.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_stripped_log.json",
         "sha256": "88e3571308b0c1d5d15c29a60249af1287de5c2a01abffc57d089e389ccdbe72"
       },
       {
         "path": "lothlorien_bp/items/mallorn_stripped_log.json",
         "sha256": "c32b5f748c85d68ca2f802ef4d51b9f20c428b1a9ee8668d59df69f65c4e0c00"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_planks_from_stripped_log.json",
+        "sha256": "feb6c97b9f0fe855f6385420afd9de7615e4a5d482c2ecf32b94ecebc48d76df"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_stripped_wood_from_stripped_log.json",
+        "sha256": "a91b1d3f844ed0d31b95c2a169954441f6d2b0bbdc13d3706546cf8095e2c272"
       }
     ]
   },
@@ -1100,16 +1240,16 @@
     "text": "Craft it into 4 Golden Mallorn Planks.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_stripped_wood.json",
         "sha256": "29ebd2c3c737061f3ec78951feacdc7e7e6667d02d7a28329bace0c41281ee2d"
       },
       {
         "path": "lothlorien_bp/items/mallorn_stripped_wood.json",
         "sha256": "60d219a7604e226b543535edc8044e9a4ff825bb1b7debe0f9b852bc3ab8fc97"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_planks_from_stripped_wood.json",
+        "sha256": "6c66cc2b0a943bd8b1c87a426f8a2d8c0494acda43e526c05f49e5dc7e89eed7"
       }
     ]
   },
@@ -1118,10 +1258,6 @@
     "id": "lothlorien:mallorn_trapdoor/use",
     "text": "Open and close it by hand or with redstone. A nearby wind charge burst also opens or closes it.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/mallorn_trapdoor.json",
         "sha256": "01eb8b48e4b1f5e457fb05eefb1895f6c7be65b6fd7731cff1334f3e20c68411"
@@ -1142,16 +1278,24 @@
     "text": "Strip it with an axe to get Stripped Mallorn Wood, which crafts into Golden Mallorn Planks. Unstripped, it crafts into silver Mallorn Planks.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/mallorn_wood.json",
         "sha256": "a455de37a5978e123bfa4d75b074e314f035e1be87a55878826ca82d0ffe2345"
       },
       {
         "path": "lothlorien_bp/items/mallorn_wood.json",
         "sha256": "35cf806b17bc1a01038da37d3cf47d7172799b8ede8e243b256995d8c442a294"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_heartwood_planks_from_stripped_wood.json",
+        "sha256": "6c66cc2b0a943bd8b1c87a426f8a2d8c0494acda43e526c05f49e5dc7e89eed7"
+      },
+      {
+        "path": "lothlorien_bp/recipes/mallorn_planks_from_wood.json",
+        "sha256": "79e59ccca285043df026be3f49bc9481d2ca1e6e62513a433bb036ebd374102e"
+      },
+      {
+        "path": "lothlorien_bp/scripts/blocks.js",
+        "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
       }
     ]
   },
@@ -1161,16 +1305,16 @@
     "text": "Drink in {{lothlorien:rule/miruvor-sips}} sips. Each completed sip gives Instant Health I, Regeneration level {{lothlorien:rule/miruvor-regen-level}} for {{lothlorien:rule/miruvor-regen}} seconds and Speed level {{lothlorien:rule/miruvor-speed-level}} for {{lothlorien:rule/miruvor-speed}} seconds, removes poison, and starts a {{lothlorien:rule/miruvor-cooldown}}-second cooldown. The last sip leaves an Empty Miruvor Skin, which can be filled again with the crafting recipe.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/miruvor.json",
         "sha256": "c8abc79fa686aa77f0c84d091d0e0df8330b87a61eb6d2499c71104e9d5ccdce"
       },
       {
         "path": "lothlorien_bp/scripts/athelas.js",
         "sha256": "30d08cec3e0de3132567ce83edc0c16120dfdae6d2b51688054acd69a768028c"
+      },
+      {
+        "path": "lothlorien_bp/recipes/miruvor.json",
+        "sha256": "8fee27617379ee54cef85cf4a8cf50d6ac1c700bbfa95fe5a2f52be0fa998b70"
       }
     ]
   },
@@ -1180,12 +1324,20 @@
     "text": "Craft it into Elven Rope or Star Canopy, or deliver it for the Gardener's request. Filling your first bottle unlocks the Star Canopy and Elven Rope recipes.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/morning_dew.json",
         "sha256": "5ea33e373c95b7e9457dbbdac7e25a7f09f755f3de6f39e3a04b83861e9f34d3"
+      },
+      {
+        "path": "lothlorien_bp/recipes/elven_rope.json",
+        "sha256": "08e4122b7ab20d9b2107b543a5f873f89f5acf66c7207f3605e3a5f7610ccac4"
+      },
+      {
+        "path": "lothlorien_bp/recipes/star_canopy.json",
+        "sha256": "58a5b97d22011cce3a42a61aab0249fad0142b851095708e3c54e5406c391102"
+      },
+      {
+        "path": "lothlorien_bp/scripts/renown_rules.js",
+        "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
       }
     ]
   },
@@ -1195,16 +1347,20 @@
     "text": "Hang it directly under Mallorn Leaves; there it refills through three stages. Use an empty glass bottle on a full bloom to get Mallorn Nectar.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/nectar_bloom.json",
         "sha256": "2d7381c2a91810fa11c7fc42b073aab26616a82378d8c66fbc82fa69dbbe0094"
       },
       {
         "path": "lothlorien_bp/items/nectar_bloom.json",
         "sha256": "47998a2ec57816431ffabe58753b6ca63f0aaf8188e4af309c89196c52837068"
+      },
+      {
+        "path": "lothlorien_bp/scripts/nectar.js",
+        "sha256": "fd89899c0ff74e6269de8bc960df338342e72c3c5dbc23ee995648fec98b708a"
+      },
+      {
+        "path": "lothlorien_bp/scripts/nectar_rules.js",
+        "sha256": "b42376424523de46292379da7f9d798254ef73745d4afb9568eef74d37b8832a"
       }
     ]
   },
@@ -1213,10 +1369,6 @@
     "id": "lothlorien:chrysalis/use",
     "text": "Place it on top of a block, on the side of a block or under a block. It drops if the block it sits on is removed, and breaking it gives it back. Over about 20 minutes it darkens in four steps; then, in daylight, a Butterfly of a random colour hatches and the Chrysalis is gone. Bone meal does nothing to it.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/chrysalis.json",
         "sha256": "cd23dcb7ef2a6a4c34c79280a964a53880f7cdace6b6460e9705d79a9e0569a9"
@@ -1245,10 +1397,6 @@
     "text": "A Golden Dandelion pauses the Chrysalis and a second one restarts it from the beginning (both are used up).",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/chrysalis.json",
         "sha256": "cd23dcb7ef2a6a4c34c79280a964a53880f7cdace6b6460e9705d79a9e0569a9"
       },
@@ -1275,10 +1423,6 @@
     "id": "lothlorien:chrysalis/butterfly",
     "text": "The Butterfly never despawns and stays within {{lothlorien:rule/chrysalis-home}} blocks of where it hatched. A lead moves its home to where you release it, and a flower lures it away for a while.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/chrysalis.json",
         "sha256": "cd23dcb7ef2a6a4c34c79280a964a53880f7cdace6b6460e9705d79a9e0569a9"
@@ -1307,16 +1451,36 @@
     "text": "Plant it as decoration or spread it with bone meal. It lures and feeds butterflies, goes into Miruvor Skin, and Healers ask for it. Planted and wild ones stand a little off-centre in their block; in a flower pot or an elven garden bed they stay centred.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/niphredil.json",
         "sha256": "57f8b6d0a3522926149d57cb7dad0f60f4bf9c70cf9ce031a1a1336fa4b28c3d"
       },
       {
         "path": "lothlorien_bp/items/niphredil.json",
         "sha256": "88b1a5b293db80274415e99677e52ebb3837e624509875bea8cd835ccb85b941"
+      },
+      {
+        "path": "lothlorien_bp/entities/butterfly.json",
+        "sha256": "c8cb8b0be73e87735ef72c3325028e22d9a0f4159805cf6c736027730d6dedd1"
+      },
+      {
+        "path": "lothlorien_bp/recipes/miruvor.json",
+        "sha256": "8fee27617379ee54cef85cf4a8cf50d6ac1c700bbfa95fe5a2f52be0fa998b70"
+      },
+      {
+        "path": "lothlorien_bp/scripts/animal_food_rules.js",
+        "sha256": "2de889a7e113837cbc9617f4d487da0cf5a2bbc20dcc3223e823bf03e2f0a05e"
+      },
+      {
+        "path": "lothlorien_bp/scripts/bonemeal.js",
+        "sha256": "d3d5fa75682148ad46903475c4d512c59123e74cecb6c19c16d1cc7df347fb79"
+      },
+      {
+        "path": "lothlorien_bp/scripts/flora_table.js",
+        "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
+      },
+      {
+        "path": "lothlorien_bp/scripts/renown_rules.js",
+        "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
       }
     ]
   },
@@ -1326,12 +1490,16 @@
     "text": "Hold it in your offhand: the open air around you lights up to level {{lothlorien:rule/phial-light}}, and spiders and cave spiders within {{lothlorien:rule/phial-radius}} blocks are pushed away. It gives no light under water. Its name shows in the light blue of rare items. With Vibrant Visuals on, its light is star-white.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/phial_of_galadriel.json",
         "sha256": "805007197734433ea2f35a6db86e0847302b73585d2c82b5f803191b239cf984"
+      },
+      {
+        "path": "lothlorien_bp/scripts/gift_rules.js",
+        "sha256": "cdba138428ad7ee2619bfa278bb75924d595aca1a3cdce61cdb41ba3fadf3273"
+      },
+      {
+        "path": "lothlorien_bp/scripts/phial.js",
+        "sha256": "2b530f2673235ff37cd5f78577d4fbda960c1da447c61852babf9042dd3b178b"
       }
     ]
   },
@@ -1341,12 +1509,16 @@
     "text": "Hold it in your offhand: while your health is below half, it gives you Regeneration level {{lothlorien:rule/belt-level}}. Its name shows in the light blue of rare items.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/silver_belt.json",
         "sha256": "206ec317e6caa5ca4fd34bb9844333a7761c8a1ae794382752ad28c9478fdb8a"
+      },
+      {
+        "path": "lothlorien_bp/scripts/gift_rules.js",
+        "sha256": "cdba138428ad7ee2619bfa278bb75924d595aca1a3cdce61cdb41ba3fadf3273"
+      },
+      {
+        "path": "lothlorien_bp/scripts/worn_gifts.js",
+        "sha256": "c35b52f5c8a5c8d71fe19b5ada11872abfcc1fe6244e07e442e1b1dec9ad2b31"
       }
     ]
   },
@@ -1355,10 +1527,6 @@
     "id": "lothlorien:star_canopy/use",
     "text": "A solid building block that glows softly. It keeps water out. Break it by hand or, faster, with a pickaxe. With Vibrant Visuals on, it glows pale blue. A note block on top of it plays a bass drum.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/blocks/star_canopy.json",
         "sha256": "e926d804296d9e577a14ba881027bb20740f3b9e8c610722afe124a355d1133b"
@@ -1375,10 +1543,6 @@
     "text": "Eat it.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/swan_meat_cooked.json",
         "sha256": "04683afbee7ce12cde9a2a726eb97792fad590d5164be492b73b30265a667378"
       }
@@ -1390,12 +1554,12 @@
     "text": "Cook it into Cooked Swan Meat in a furnace, smoker or campfire; cooked, it fills you up much more.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/swan_meat_raw.json",
         "sha256": "cc6f778fced469a922568dad8b7b669888e68e110b1fe28879c8fcc9b0e09d8f"
+      },
+      {
+        "path": "lothlorien_bp/recipes/furnace_swan_meat.json",
+        "sha256": "a8c6175d3b4d8e36fc58d4d16da73c5591fb8749105df35954281ba2fe3c1376"
       }
     ]
   },
@@ -1404,10 +1568,6 @@
     "id": "lothlorien:venison_cooked/use",
     "text": "Eat it.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
       {
         "path": "lothlorien_bp/items/venison_cooked.json",
         "sha256": "67b51e748e14ce0180cb8187bcec8a0a5d19591b97418b5cfd425167d6ec14ea"
@@ -1420,12 +1580,12 @@
     "text": "Cook it into Cooked Venison in a furnace, smoker or campfire; cooked, it fills you up much more.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/venison_raw.json",
         "sha256": "52ef085c9e5bd81ea12c611edf91094de8c976f0f64876285e452c96e16fbfc6"
+      },
+      {
+        "path": "lothlorien_bp/recipes/furnace_venison.json",
+        "sha256": "b4f3a54f530fc29101aa75ab598b667d1b5398f880dcfdddd640298c48d04ea2"
       }
     ]
   },
@@ -1435,12 +1595,28 @@
     "text": "Feed it to woodland animals: it breeds Deer and makes fawns grow faster, feeds and breeds Swans, and lures and heals Songbirds. With Sugar it crafts into Lembas Dough. Plant the seeds, not the grain.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/items/western_corn_grain.json",
         "sha256": "301f8e60ce8187264ad0a37f46231810a6bb5407c107863a60039f27d80d878d"
+      },
+      {
+        "path": "lothlorien_bp/entities/deer.json",
+        "sha256": "bfc6b043f062b66bb9c4b017e2062672f2e14969d9c67c82df919c9417343c23"
+      },
+      {
+        "path": "lothlorien_bp/entities/songbird.json",
+        "sha256": "11d905e591ae120fb11a991c18fac8a3d3cbddb57247be5dc1bf803cc35fbe38"
+      },
+      {
+        "path": "lothlorien_bp/entities/swan.json",
+        "sha256": "cddf8a68389adb43e0996f686143c9015c8281a86d992f78f902c14cfb610d30"
+      },
+      {
+        "path": "lothlorien_bp/recipes/lembas_dough.json",
+        "sha256": "d3242e7bcf03ca5846bafc34de061f467b83e030980191c21f99ebe6eeebebbf"
+      },
+      {
+        "path": "lothlorien_bp/scripts/animal_food_rules.js",
+        "sha256": "2de889a7e113837cbc9617f4d487da0cf5a2bbc20dcc3223e823bf03e2f0a05e"
       }
     ]
   },
@@ -1450,16 +1626,20 @@
     "text": "Plant them on farmland. Western Corn grows through {{lothlorien:rule/corn-stages}} stages and needs light level {{lothlorien:rule/corn-min-light}} or more; moist farmland speeds it up, and bone meal advances it {{lothlorien:rule/corn-bonemeal-min}} to {{lothlorien:rule/corn-bonemeal-max}} stages. Wild corn does not grow further: collect its seeds and replant them on farmland. In Creative, pick block on a Western Corn plant gives the seeds.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
         "path": "lothlorien_bp/blocks/western_corn.json",
         "sha256": "8f0bf98799d75e24441e0b6b384746df043c4522875f35f0b6872ab1e77a0bbe"
       },
       {
         "path": "lothlorien_bp/items/western_corn_seeds.json",
         "sha256": "93f5b9fdaadd501e9442f51eb7e4b8592208ba6cebef07a970215ed1415f1d27"
+      },
+      {
+        "path": "lothlorien_bp/scripts/crop.js",
+        "sha256": "9442e4a9f1b68403ee062895f61608454d14177e4faaf2a4637f7e83fe3510e1"
+      },
+      {
+        "path": "lothlorien_bp/scripts/crop_rules.js",
+        "sha256": "b3fe9efee0f17f62788c7a83e0f3c76752bc1d8feb46469e96c231c8b18133c6"
       }
     ]
   },
@@ -1468,10 +1648,6 @@
     "id": "lothlorien:butterfly/care",
     "text": "Small daytime flyers with eight wing colours.",
     "evidence": [
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/entities/butterfly.json",
         "sha256": "c8cb8b0be73e87735ef72c3325028e22d9a0f4159805cf6c736027730d6dedd1"
@@ -1483,10 +1659,6 @@
     "id": "lothlorien:deer/care",
     "text": "Wary woodland herds, with antlered bucks and spotted fawns.",
     "evidence": [
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/entities/deer.json",
         "sha256": "bfc6b043f062b66bb9c4b017e2062672f2e14969d9c67c82df919c9417343c23"
@@ -1506,10 +1678,6 @@
     "id": "lothlorien:elf/care",
     "text": "Five professions bring the villages to life.",
     "evidence": [
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/entities/elf.json",
         "sha256": "9a8429e734f46b04bc8f75173f61abc76dbd0ad74163a2ec037717b6083d8bc2"
@@ -1538,10 +1706,6 @@
     "text": "Bow-carrying defenders of the forest and its villages.",
     "evidence": [
       {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/entities/elven_warden.json",
         "sha256": "6626e9d179161abf13241e59a5e5e2ffee139349793aa336a389b76b5eac4e82"
       },
@@ -1560,10 +1724,6 @@
     "id": "lothlorien:firefly/care",
     "text": "Tiny hovering insects that glow in the dark. Use a glass bottle to catch one. A named firefly keeps its name when released. If your inventory has no room for the filled bottle, the catch is refused: the firefly stays free and a message says to make room.",
     "evidence": [
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/entities/firefly.json",
         "sha256": "946dd624ae1393f1b4676ae77388c2c1dbd797f6132336b4f076d9cce794bed5"
@@ -1588,10 +1748,6 @@
     "text": "Blue, yellow and pink birds with woodland songs.",
     "evidence": [
       {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/entities/songbird.json",
         "sha256": "11d905e591ae120fb11a991c18fac8a3d3cbddb57247be5dc1bf803cc35fbe38"
       }
@@ -1602,10 +1758,6 @@
     "id": "lothlorien:squirrel/care",
     "text": "Small forest-floor residents drawn to Mallorn Acorns.",
     "evidence": [
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/entities/squirrel.json",
         "sha256": "762ecf3afa19df135c12197718347f03b841bf2eb2963536b798b3acbed65367"
@@ -1626,10 +1778,6 @@
     "text": "White water birds with cygnets and naturally shed feathers.",
     "evidence": [
       {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/entities/swan.json",
         "sha256": "cddf8a68389adb43e0996f686143c9015c8281a86d992f78f902c14cfb610d30"
       },
@@ -1648,10 +1796,6 @@
     "id": "lothlorien:unicorn/care",
     "text": "A rare, timid forest encounter. A wild unicorn accepts an Elanor offering from a Friend of Lothlórien at most once every {{lothlorien:rule/unicorn-gap}} seconds; a wild unicorn keeps about 3 blocks from a Friend without Elanor and lets a Friend holding Elanor come close; while it waits between offers it does not follow, and afterwards it follows Elanor again.",
     "evidence": [
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/entities/unicorn.json",
         "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
@@ -1672,10 +1816,6 @@
     "text": "A solitary white hart, always bearing antlers.",
     "evidence": [
       {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/entities/white_deer.json",
         "sha256": "24fb2c41c65ca4787f8baf4f329012feb1d4f35ac26c3f761d475122d714df2f"
       },
@@ -1694,14 +1834,6 @@
     "id": "lothlorien:harmony/overview",
     "text": "Your actions towards the forest and its inhabitants change how they respond to you.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/scripts/harmony.js",
         "sha256": "49764d76345d1436ea431b12913eb0351f8c22332692d9a465ffa4d5ed5d5668"
@@ -1802,14 +1934,6 @@
     "text": "Complete Loremaster lessons and requests to improve your Renown. It is separate from Harmony.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/scripts/renown_game.js",
         "sha256": "287248678f75a2f9e3f97901af41a5b28f5d4d1ede65cd0dca4f4b54189bf1b0"
       },
@@ -1825,12 +1949,12 @@
     "text": "Visit a Loremaster to receive lessons and profession requests. Complete the requested handover to earn progress.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
+        "path": "lothlorien_bp/scripts/loremaster.js",
+        "sha256": "1ffa9717426b85cc412782c5e404db1054c5f1269cb0a9b100a17acaad487537"
       },
       {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
+        "path": "lothlorien_bp/scripts/renown_rules.js",
+        "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
       }
     ]
   },
@@ -1866,14 +1990,6 @@
     "text": "Trade with gardeners, healers, woodwrights and lamplighters. Harmony changes prices and access; Renown unlocks stock.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/scripts/trade.js",
         "sha256": "22a0adc46b46cd0dceba27e8d423828271a5556babaea3257f531f9d898b4f8b"
       },
@@ -1888,14 +2004,6 @@
     "id": "lothlorien:growing/overview",
     "text": "Plant Mallorn Acorns for trees, grow Western Corn on farmland, and collect dew and nectar for supplies.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/scripts/animal_food.js",
         "sha256": "a80f41179056d8680e6696ade0000edff3470125f819336466686ebef74642d5"
@@ -2225,14 +2333,6 @@
     "text": "Find the shrine beneath a Great Mallorn. Its west-root chest and decorated pot supply treasure and provisions.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure",
         "sha256": "899333fd5462971eecd809b6f0b999241f8d68c7dac4359ead5d044bf1a54d80"
       }
@@ -2243,14 +2343,6 @@
     "id": "lothlorien:flower_garden/overview",
     "text": "Find woodland flowers, a supply barrel and a place to gather plants.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/structures/lothlorien/flower_garden_01.mcstructure",
         "sha256": "23ba904472c55d54490fae37fa6134ec72309382318ceadb87599c1426a09f65"
@@ -2263,14 +2355,6 @@
     "text": "Explore a forest memorial and its surroundings.",
     "evidence": [
       {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
-      {
         "path": "lothlorien_bp/structures/lothlorien/memorial_leaf_feature_01.mcstructure",
         "sha256": "8b14c6586b73a7bbe47505365026b7989b4e0396117d9b16ad37f3ed36097960"
       }
@@ -2281,14 +2365,6 @@
     "id": "lothlorien:great_mallorn/overview",
     "text": "Explore naturally generated Great Mallorns and their furnished flet platforms.",
     "evidence": [
-      {
-        "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
-      },
-      {
-        "path": "docs/parity/CREATURES.md",
-        "sha256": "910163005f83fdf7e942b88d26f384e5959b0bc40a1c848ede6da11a479f2368"
-      },
       {
         "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_east.mcstructure",
         "sha256": "ff22b55884c4e7e21eb2edff269440e6a90d4e393d98941936128cba2b9ad788"
@@ -2599,10 +2675,6 @@
       {
         "path": "lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure",
         "sha256": "899333fd5462971eecd809b6f0b999241f8d68c7dac4359ead5d044bf1a54d80"
-      },
-      {
-        "path": "tools/root_shrine.mjs",
-        "sha256": "28278cc457f041b57f5ae8c1c626089c20ad9fdfb283de6615d3beb9f299a0bd"
       }
     ]
   },
