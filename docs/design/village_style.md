@@ -2,7 +2,7 @@
 
 Status: **approved by the owner 2026-10-14** (with the changes of section 0); **showcase (phase 2) accepted in game 2026-10-16**
 ("Awesome, I love it"). M7 is complete: owner accepted the finished villages on 2026-10-16 ("I love it, villages done"). Written by Claude as the design authority for M7; implementers follow it,
-reviews judge against it. Structure and engine rules stay in `lothlorien_jigsaw_settlement.md`; roles and homes in `elven_inhabitants.md` section 10.
+reviews judge against it. Structure and engine rules stay in `lothlorien_jigsaw_settlement.md`; roles and homes in `elven_inhabitants.md` section 5.
 
 Owner's brief (2026-10-13): a village of magical, immortal Tolkien elves, "the gem of our mod, so people see it and wonder". Homes (walls and
 beds optional), decorations (fountains, sculptures...), furniture, small decorations, lighting that is aesthetic, balconies and lookouts.

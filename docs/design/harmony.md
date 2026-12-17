@@ -58,8 +58,8 @@ property `lothlorien:harmony` = `{harmony, timer}`; saved only when it changes.
   `.claude/skills/bedrock-mobs/references/skittish-prey.md`.
 - **Script consumers:** `offerRefusal` in `squirrel_rules.js`, `white_deer_rules.js`, `unicorn_rules.js` ("restless" when harmony is
   below 0, "untrusted" for Guest, go ahead for Friend); `canBeGuided` in `white_deer_rules.js` (Friend only; a guidance in progress
-  ends when the player loses Harmony); wardens; shops (`trade.js`); the Loremaster. Shops and Renown:
-  [elven_inhabitants.md](elven_inhabitants.md).
+  ends when the player loses Harmony); wardens; shops (`trade.js`); the Loremaster. Shops:
+  [elf_shops.md](elf_shops.md); Renown: [elven_inhabitants.md](elven_inhabitants.md).
 
 ## 3. Display
 - **Action bar, on triggers only** (owner: a permanent status covered the screen): `<icon> <band name>` for every band, Guest too, one
@@ -102,7 +102,7 @@ property `lothlorien:harmony` = `{harmony, timer}`; saved only when it changes.
 - Native trade screens with per-player tables: one `economy_trade_table` component group per profession, band and Renown rank
   (`persist_trades: false`); a script swaps the elf's table (property `lothlorien:trade`) to the nearest player's band and rank, so
   one click opens the right table. Script cannot open a trade screen itself. Bedrock cure discounts are global and Hero of the
-  Village leaks to vanilla villagers, so neither is used. Mechanics and prices: [elven_inhabitants.md](elven_inhabitants.md).
+  Village leaks to vanilla villagers, so neither is used. Mechanics and prices: [elf_shops.md](elf_shops.md).
 - Loremaster: dialogue by band; Shunned and Hated get only the refusal.
 
 ## 6. Checks

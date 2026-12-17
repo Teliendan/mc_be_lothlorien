@@ -30,12 +30,11 @@ Start with `TODO.md` for what is left before release.
 
 | File | Content |
 |---|---|
-| `design/elven_inhabitants.md` | elves, Renown, Loremaster, trades, gifts (the design authority) |
+| `design/elven_inhabitants.md` | roster, Renown, Loremaster, welcome, homes (the design authority) |
+| `design/elf_shops.md` | elf shops and the healer service |
 | `design/harmony.md` | the Harmony model |
-| `ELF_SERVICES.md` | shops, healer, watch camps |
 | `GIFTS.md` | Galadriel's gifts, the phial, the Galadhrim bow and arrows |
 | `mobs/` | one sheet per creature: deer, white deer, swan, squirrel, songbird, butterfly, firefly, unicorn, elf, warden, boat |
-| `design/drops.md` | drops and ingredients per creature |
 
 ## Blocks and items
 

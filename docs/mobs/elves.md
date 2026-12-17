@@ -1,8 +1,9 @@
 # Civilian elves (`lothlorien:elf`)
 
 The five professions that live in the Lothlorien villages. This sheet covers the entity, homes, leads, village placement and art;
-the roster, shops, healer service and Renown are in [../design/elven_inhabitants.md](../design/elven_inhabitants.md). Care and lead
-decisions: [../parity/CREATURES.md](../parity/CREATURES.md). Leads, healer roaming, lead release and rehoming work [in game].
+the roster, Renown and Loremaster are in [../design/elven_inhabitants.md](../design/elven_inhabitants.md), shops and the healer
+service in [../design/elf_shops.md](../design/elf_shops.md). Care and lead
+decisions: [../parity/CREATURES.md](../parity/CREATURES.md). Leads, healer roaming and rehoming work [in game].
 
 **Files:** BP `entities/elf.json`, `entities/elf_post.json`, `scripts/elf_rules.js` (pure: ids, `PROFESSIONS`, `STATS`,
 `HOME_RADIUS`, `AVOID_BLOCKS`, post and home tunables, `groupPosts`, `assignHomes`, `homeSite`), `scripts/elf_village.js` +
@@ -18,7 +19,7 @@ sheets to `temp/elves/`). Tests: `tests/elves.mjs`, "civilian elves" in `tests/s
 | Professions | `minecraft:variant` = `query.variant`: 0 gardener, 1 healer, 2 woodwright, 3 lamplighter, 4 loremaster (a test keeps `PROFESSIONS` equal to `make_elves.py`). Events `lothlorien:as_<profession>` are idempotent (each removes the other four groups); `minecraft:entity_spawned` picks one at random when none is set (the egg) |
 | Goals | float 0, panic 1 (x1.25), avoid monsters except endermen within 6 (x1.0 / x1.25) 2, trade 2, open door 4, move towards home 5 (x0.6), stroll 6, look at trading player 6, look at player 7, look around 8 |
 | Doors | Opens and closes vanilla wooden doors with the villager set (`annotation.open_door`, `can_open_doors`, `behavior.open_door` priority 4) [in game on the warden]. Mallorn doors are never opened ([../NOT_IMPLEMENTED.md](../NOT_IMPLEMENTED.md)); open ones are passable |
-| Interaction | Shops, dialogs and the healer service: [../design/elven_inhabitants.md](../design/elven_inhabitants.md). Native shears cutting wins over dialogs (`scripts/elf_native_use.js`). Lead and name tags work. No tempt, breeding, babies, taming or riding |
+| Interaction | Dialogs: [../design/elven_inhabitants.md](../design/elven_inhabitants.md); shops and healer: [../design/elf_shops.md](../design/elf_shops.md). Native shears cutting wins over dialogs (`scripts/elf_native_use.js`). Lead and name tags work. No tempt, breeding, babies, taming or riding |
 | Sounds | No own sounds: the engine defaults play (player hurt and death, silent ambient), kept by the owner (verifier exception `entity.hurt_death_sound_missing`) |
 | Names | Generated names are locale-only; the planner assigns no personal `nameTag` |
 
@@ -103,7 +104,7 @@ Planner speed and timeouts: [../design/lothlorien_jigsaw_settlement.md](../desig
   `variable.riding_y_offset` = -6 on any vehicle (`RIDER_DROP`, about the zombie's engine offset) plus vanilla's -3 in a boat or
   minecart = -9 (height right [in game]). `riding_garments` folds the robe, coat tails and tunic hem (bones `robe`, `lap`) with the
   thighs, lifts belt tools, bags (`hip`), the lamplighter's lantern and long hair off the floor, and draws robed knees together. The
-  healer's blessing still raises a seated healer's arms. Shared with `make_elven_warden.py`.
+  healer's blessing still raises a seated healer's arms.
 - **Rider turning:** elves and wardens turn in their seat like vanilla zombies (free in a minecart; legs sometimes through the
   side). A fix turning the whole model along the vehicle worked but was removed for parity (owner: "behaving like zombies do is
   better"). In Mallorn boats every rider turned freely because the game ignores the seat lock from entity format 1.26.60; the boats
