@@ -1,4 +1,4 @@
-> **Test build.** This is a pre-release for testing. Things may still change before the public release, so back up any world you care about. Feedback is welcome.
+> **Version 1.0: Lothlórien is complete.** I'll keep fixing bugs and updating it for new Minecraft versions. Feedback is welcome.
 
 Lothlórien adds a rare, peaceful forest biome: golden Mallorn trees reaching into the sky, elven villages in their crowns, gentle wildlife, and elves who remember how you treat their forest. A skin pack with six elf skins comes with it.
 
