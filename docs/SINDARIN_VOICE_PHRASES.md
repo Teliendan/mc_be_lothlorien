@@ -1,7 +1,7 @@
 # Sindarin voice phrases
 
-Language provenance for the elf voice lines. Researched 2026-10-16 against
-Eldamo's cited Tolkien material; not reviewed by a Sindarin specialist. Audio,
+Language provenance for the elf voice lines. Researched against Eldamo's cited
+Tolkien material; not reviewed by a Sindarin specialist. Audio,
 respelling and settings: [`SINDARIN_VOICE.md`](SINDARIN_VOICE.md). Pools and
 triggers: [`SINDARIN_VOICE_EVENTS.md`](SINDARIN_VOICE_EVENTS.md).
 
@@ -103,7 +103,7 @@ Candidates for later lines. Who / when is a suggestion.
 
 ## Sources
 
-Consulted 2026-10-16. Eldamo is Paul Strack's scholarly compilation, not Tolkien;
+Eldamo is Paul Strack's scholarly compilation, not Tolkien;
 T/E claims rest on the primary references it cites.
 
 - [Mae govannen](https://eldamo.org/content/words/word-2338511755.html): LotR/209, Letters/308, PE17/16-17, 157-158.
