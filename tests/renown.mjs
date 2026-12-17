@@ -286,7 +286,7 @@ test("a sapling set outside the wood is announced only during the sapling reques
 
 test("parse tolerates junk, other versions and unknown ids", () => {
   const fresh = R.newState();
-  for (const junk of [undefined, "", "not json", "null", "[]", "42", '{"v":3,"points":99}', '{"points":99}']) assert.deepEqual(R.parse(junk), fresh, String(junk));
+  for (const junk of [undefined, "", "not json", "null", "[]", "42", '{"v":3,"points":99}', '{"v":1,"points":7,"request":{"id":"g_acorns"}}', '{"points":99}']) assert.deepEqual(R.parse(junk), fresh, String(junk));
   const p = R.parse(JSON.stringify({ v: 2, points: "x", done: { dew: true, bogus: 1 }, task: { kind: "lesson", id: "elves" }, offer: "g_dew", queue: ["healer", "baker"] }));
   assert.equal(p.points, 0); assert.deepEqual(p.done, { dew: true }); assert.equal(p.task, null, "a lore lesson is no task");
   assert.equal(p.offer, "g_dew"); assert.deepEqual(p.queue, ["healer"]);
@@ -294,22 +294,6 @@ test("parse tolerates junk, other versions and unknown ids", () => {
   assert.equal(R.parse(JSON.stringify({ v: 2, done: { dew: true }, task: { kind: "lesson", id: "dew" } })).task, null, "a done lesson is no task");
   assert.equal(R.parse(JSON.stringify({ v: 2, task: { kind: "request", id: "nope" } })).task, null);
   assert.equal(JSON.parse(R.serialize(R.newState())).v, 2);
-});
-
-test("migration v1 -> v2: points, done, offer and queue kept, the active request becomes the task, active lessons are dropped", () => {
-  const v1 = { v: 1, points: 7, done: { harmony: true, elves: true, renown: true, dew: true, nectar: true, bogus: 1 }, active: { depth: 3 },
-    request: { id: "g_acorns", spots: ["o|1,2,3", 5] }, offer: "h_athelas", queue: ["healer", "baker", "gardener"] };
-  const p = R.parse(JSON.stringify(v1));
-  assert.equal(p.v, 2); assert.equal(p.points, 7);
-  assert.deepEqual(p.done, { harmony: true, elves: true, renown: true, dew: true, nectar: true });
-  assert.deepEqual(p.task, { kind: "request", id: "g_acorns", spots: ["o|1,2,3"] });
-  assert.equal(p.offer, null, "an offer is dropped when a request is the task");
-  assert.deepEqual(p.queue, ["healer", "gardener"]);
-  assert.equal("active" in p, false); assert.equal("request" in p, false);
-  assert.equal(R.taskStatus(p, { saplings: 5 }), "ready");
-  const q = R.parse(JSON.stringify({ v: 1, points: 2, done: {}, active: { dew: 1 }, request: null, offer: "g_dew", queue: [] }));
-  assert.equal(q.task, null); assert.equal(q.offer, "g_dew");
-  assert.deepEqual(R.parse(R.serialize(p)), p, "v2 round-trips");
 });
 
 test("every request item id exists (vanilla catalog or this mod's items/blocks)", () => {
@@ -438,8 +422,8 @@ test("delivery tag: exactly the tag of the current request's profession, set / c
   R.takeLesson(t, "harmony", 1);
   assert.equal(R.requestProfession(t), null);
   assert.equal(R.elfAccepts(t, "gardener"), false);
-  // abandon clears; a migrated v1 save with a request gets its tag
-  const u = R.parse(JSON.stringify({ v: 1, points: 3, done: {}, request: { id: "w_iron", spots: [] } }));
+  // abandon clears the tag of a request task
+  const u = R.parse(JSON.stringify({ v: 2, points: 3, done: {}, task: { kind: "request", id: "w_iron", spots: [] } }));
   assert.deepEqual(R.tagSync(u, []).add, ["lothlorien_deliver_woodwright"]);
   R.abandonTask(u);
   assert.deepEqual(R.tagSync(u, ["lothlorien_deliver_woodwright"]).remove, ["lothlorien_deliver_woodwright"]);

@@ -73,7 +73,7 @@ export const requestById = (id) => REQUESTS.find((r) => r.id === id);
 export const REQUEST_SPOT_CAP = 32; // most remembered sapling cells
 
 // ---- State: { v, points, done: {id: true}, task, offer: id | null, queue: [professions] } ----
-// task = null | { kind: "lesson", id, ready, since } | { kind: "request", id, spots: [] }   (v1 had `active` and `request`)
+// task = null | { kind: "lesson", id, ready, since } | { kind: "request", id, spots: [] }
 export const STATE_VERSION = 2;
 export const newState = () => ({ v: STATE_VERSION, points: 0, done: {}, task: null, offer: null, queue: [] });
 export const serialize = (state) => JSON.stringify(state);
@@ -81,15 +81,15 @@ export const serialize = (state) => JSON.stringify(state);
 const isObj = (x) => x && typeof x === "object" && !Array.isArray(x);
 const spotsOf = (r) => (Array.isArray(r?.spots) ? r.spots.filter((s) => typeof s === "string").slice(0, REQUEST_SPOT_CAP) : []);
 // Tolerates missing or damaged data: unreadable parts fall back to the fresh values; unknown ids are dropped.
-// v1 -> v2: points, done, offer and queue are kept; the v1 request becomes the task; v1 `active` lessons are dropped (players take them again).
+// Any other version (or unreadable text) gives the fresh state.
 export function parse(text) {
   const state = newState();
   try {
     const raw = JSON.parse(text);
-    if (!isObj(raw) || (raw.v !== 1 && raw.v !== 2)) return state;
+    if (!isObj(raw) || raw.v !== STATE_VERSION) return state;
     if (Number.isFinite(raw.points) && raw.points >= 0) state.points = Math.trunc(raw.points);
     if (isObj(raw.done)) for (const k of Object.keys(raw.done)) if (raw.done[k] === true) state.done[k] = true;
-    const t = raw.v === 1 ? (isObj(raw.request) ? { kind: "request", ...raw.request } : null) : raw.task;
+    const t = raw.task;
     if (isObj(t) && t.kind === "request" && requestById(t.id) && !state.done[t.id]) state.task = { kind: "request", id: t.id, spots: spotsOf(t) };
     else if (isObj(t) && t.kind === "lesson" && isTaskLesson(lessonById(t.id)) && !state.done[t.id]) {
       state.task = { kind: "lesson", id: t.id, ready: t.ready === true, since: Number.isFinite(t.since) ? t.since : 0 };

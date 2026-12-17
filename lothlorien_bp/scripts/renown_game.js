@@ -304,7 +304,7 @@ export function startRenown(inside) {
   onHarmonyChange(checkHarmonyNudge);
   world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
     if (!initialSpawn) return;
-    system.run(() => { // a tag left from an older state (or a v1 save) is put right on joining; the Harmony nudge gets its baseline
+    system.run(() => { // a tag left from an older state is put right on joining; the Harmony nudge gets its baseline
       syncDeliverTag(player);
       baselineHarmonyNudge(player);
     });

@@ -1811,11 +1811,11 @@
       },
       {
         "path": "lothlorien_bp/scripts/renown_game.js",
-        "sha256": "33b9645dfb0c359757b161f3dff38d1b281bcb2bc88ceff7dc22084d5c58d2ac"
+        "sha256": "287248678f75a2f9e3f97901af41a5b28f5d4d1ede65cd0dca4f4b54189bf1b0"
       },
       {
         "path": "lothlorien_bp/scripts/renown_rules.js",
-        "sha256": "47a68e13c50a9d75e481ce646d596c2ff700c1d46606f062701c10ff846398c0"
+        "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
       }
     ]
   },
