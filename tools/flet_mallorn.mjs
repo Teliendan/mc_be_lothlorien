@@ -1,4 +1,4 @@
-// Giant Mallorn with a flet (WORLDGEN.md "Giant Mallorn builds"): a 4x4 trunk 30-38 high, a plank platform with a fence rim on
+// Giant Mallorn with a flet (docs/GIANT_MALLORN.md): a 4x4 trunk 30-38 high, a plank platform with a fence rim on
 // level branches under the crown, a ladder up the north face of the trunk through a hole in the
 // platform, and a loot chest. Pure (no Minecraft imports): tools/build_structures.mjs turns the result
 // into a .mcstructure for world generation.
