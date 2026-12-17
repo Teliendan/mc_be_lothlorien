@@ -4,7 +4,7 @@
 
 Towering Mallorn woodland, wildlife, elven villages and a forest that remembers how you treat it. Lothlórien is a peaceful biome: golden Mallorn trees reach into the sky, elves live in their crowns, and a skin pack with six elf skins comes with it.
 
-> **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_lothlorien/releases).
+> **Status: Released.** Complete: I'll keep fixing bugs and updating it for new Minecraft versions. Download: [Releases page](https://github.com/Teliendan/mc_be_lothlorien/releases).
 
 **Project page:** [teliendan.com](https://teliendan.com/mods/lothlorien/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [blocks, items, creatures, recipes and how everything works](https://teliendan.com/wiki/lothlorien/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
 
@@ -29,6 +29,8 @@ Towering Mallorn woodland, wildlife, elven villages and a forest that remembers 
 1. Download the `.mcaddon` from the [Releases page](https://github.com/Teliendan/mc_be_lothlorien/releases).
 2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports all three packs. The skins then appear in the Dressing Room.
 3. Create a world and turn on the Lothlórien **behavior pack** (its resource pack comes with it).
+
+**Updating a world from before the December 2026 update?** The add-on's internal names changed then, so convert the world with the [world converter](https://teliendan.com/world-converter/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) before you update; otherwise what the add-on added to it disappears.
 
 The biome and its buildings appear only in **newly generated chunks**. Start a new world, or explore areas you have not visited yet. Back up an existing world before you add the pack to it.
 
