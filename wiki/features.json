@@ -1567,7 +1567,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/mallorn_tree.js",
-          "sha256": "0c378076f3f7a03ea8e5906c1ced224cfc9d9eb4cd745c92105c0f266905fb4e"
+          "sha256": "0fca8f426ccf4a3caa280330a9bfbd17bdaf1956374b6a1de83a50709575d160"
         },
         {
           "path": "lothlorien_bp/scripts/trees.js",
@@ -1608,7 +1608,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/mallorn_tree.js",
-          "sha256": "0c378076f3f7a03ea8e5906c1ced224cfc9d9eb4cd745c92105c0f266905fb4e"
+          "sha256": "0fca8f426ccf4a3caa280330a9bfbd17bdaf1956374b6a1de83a50709575d160"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
@@ -3104,7 +3104,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/mallorn_tree.js",
-          "sha256": "0c378076f3f7a03ea8e5906c1ced224cfc9d9eb4cd745c92105c0f266905fb4e"
+          "sha256": "0fca8f426ccf4a3caa280330a9bfbd17bdaf1956374b6a1de83a50709575d160"
         },
         {
           "path": "lothlorien_bp/scripts/messages.js",

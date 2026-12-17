@@ -85,7 +85,7 @@ Target: tester build on the weekend of 2026-10-24/25.
 
 ## 4. Known issues (go into the tester brief and README)
 
-- Mallorn leaf flicker: solved 2026-11-10 (three-direction culling, `TECHNICAL_NOTES.md` "Mallorn leaf flicker").
+- Mallorn leaf flicker: solved 2026-11-10 (three-direction culling, `MALLORN_TREES.md` "Leaf flicker").
 - Where independent worldgen starts overlap, a build can be cut. The engine allows no better.
 - Accepted engine limits: `parity/BLOCKS_ITEMS.md:97-106`, `NOT_IMPLEMENTED.md`.
 

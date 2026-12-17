@@ -49,7 +49,7 @@ Checked and fine: music is streamed; all block and item textures are 16 px (atla
 
 Owner decisions (2026-11-10): no thinning of the ambient creatures; dew waits for numbers (a plain radius would leave
 ground ahead of a walking player without dew, because dew builds up over minutes; the candidate fix is a fixed daily
-pattern revealed near players); try the leaf render method (`TECHNICAL_NOTES.md` "Mallorn leaf flicker", deployed,
+pattern revealed near players); try the leaf render method (`MALLORN_TREES.md` "Leaf flicker", deployed,
 owner's look pending). Action bar left as it is: vanilla `hud_screen.json` fades it with a 3 s `in_expo` alpha
 animation and no separate hold time, so a 2 s resend could show a dip; only an in-game measurement would justify it.
 

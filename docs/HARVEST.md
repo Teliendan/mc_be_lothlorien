@@ -39,7 +39,7 @@ Ordinary leaves use oak leaves as the counterpart. No apple or vanilla sapling i
 planting, food and white-deer loop. Positive Silk Touch uses `match_tool` with `range_min: 1`; negative gates negate it with
 `operator: "not"` (an absent enchantment is not tested as level zero). The self-drop pools are mutually exclusive, so enchanted
 shears never duplicate. Player persistence, the 10-step leaf reach, tree generation and decay scheduling are unchanged (decay is
-event-driven since 2026-11-08: `TECHNICAL_NOTES.md`). 2026-10-19: both leaf variants have same-ID block items (30% composting),
+event-driven since 2026-11-08: `MALLORN_TREES.md`). 2026-10-19: both leaf variants have same-ID block items (30% composting),
 furnace-to-litter recipes and chest access; ordinary decay bridges vanilla/golden leaves to supported wood while keeping reach 10
 and player persistence ([parity/BLOCKS_ITEMS.md](parity/BLOCKS_ITEMS.md)).
 

@@ -198,5 +198,5 @@ and remove runtime diagnostics`.
 
 ## Cutout flicker (Mallorn leaves): solved
 
-**Solved 2026-11-10** by three-direction culling (owner accepted in game): `TECHNICAL_NOTES.md` "Mallorn leaf flicker". The earlier
+**Solved 2026-11-10** by three-direction culling (owner accepted in game): `MALLORN_TREES.md` "Leaf flicker". The earlier
 notes (z-fighting analysis, the 2026-10-02 inset-cube attempt, the 2026-10-24 "known issue" decision) are in git history.

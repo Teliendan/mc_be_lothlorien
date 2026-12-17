@@ -7,7 +7,7 @@ one-block fern. Their native `minecraft:precipitation_interactions` component us
 `precipitation_behavior: snowlogging`. The block post-pass in
 `tools/configure_support.py` preserves this after regeneration. No script or timer.
 
-The plants' off-centre spot (`lothlorien:spot`, 2026-12-16, TECHNICAL_NOTES.md) is a plain block state
+The plants' off-centre spot (`lothlorien:spot`, `FLORA_BLOCKS.md`) is a plain block state
 beside `on_grass`; the component is in the base components, so it holds in every spot.
 
 Snowlogging means snow layers sharing the plant's cell, not snow resting on a
