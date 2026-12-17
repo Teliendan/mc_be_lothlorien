@@ -69,7 +69,7 @@ export const HEALER_DUSK_EVENT = "lothlorien:healer_dusk";
 export const HEALER_DAWN_EVENT = "lothlorien:healer_dawn";
 // Stroll (entities/elf.json `random_stroll`, target picked within xz / y of where the elf stands). The base stroll (8 / 3) moves an elf a few blocks a
 // time, so it stays round its own tree. The radius is only a fence, not a drive: with that stroll a 64 radius barely shows (healers seemed to stay on their platform), because a deck is left only through a 3-wide bridge mouth and a short random walk rarely crosses a 7..15
-// bridge (roam sim in docs/mobs/elves.md: 36-80 % of healers reach another tree in 40 strolls). So the healer's day group strolls far (HEALER_ROAM, 89-100 %),
+// bridge (docs/mobs/elves.md "Homes, radii and leads": 0-80 % of healers reach another tree in 40 strolls). So the healer's day group strolls far (HEALER_ROAM, 89-100 %),
 // and every radius group carries its own `random_stroll` and `follow_range` 64 (FOLLOW_RANGE), never the base: an event that removes a group strips its
 // components even when the base has the same one, which left non-healer elves without any stroll ([in game] A/B, 1.26.63; inferred, not
 // documented). follow_range was NOT the cause; it is kept for the far day stroll and the dusk walk home across bridges (vanilla iron golem 64, villager 128). y stays small: decks are 16+ above the ground, crowns 6 above the deck.
@@ -100,7 +100,7 @@ export const HOME_MIN_SQUARE = 3; // homeSite looks for squares down to this siz
 export const FOE_TAG = "lothlorien_elf_foe";
 export const FOE_MS = 60000;
 
-// ---- Record for the home milestone ----
+// ---- Record of each elf's post (nothing reads it yet) ----
 export const HOMES_PROPERTY = "lothlorien:village_homes"; // world property: JSON list of { rect, loremaster: [x,y,z] | null, homes: [{ p, x, y, z, site }] }
 export const HOME_OF_ELF = "lothlorien:home"; // dynamic property on the elf: "x,y,z" (the post cell)
 export const MAX_HOME_RECORDS = 64;

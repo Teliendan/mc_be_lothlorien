@@ -171,11 +171,11 @@
       },
       {
         "path": "lothlorien_bp/scripts/elf_rules.js",
-        "sha256": "92a53cb40e2d08914c9a1411f2caa95f2be402cdffb14af5642392a31b9a3dfd"
+        "sha256": "a277c18df955a51e93960724cfff8cee1958d106b431d7bd77e7e62ade3168a4"
       },
       {
         "path": "lothlorien_bp/scripts/elf_village.js",
-        "sha256": "562ba5b1a05a51ecdca256faa54d7455a98df0cf8d30d65b8459163dc741e4f0"
+        "sha256": "02ebce2fb46b2ed3e8040e9f3908d83a491be9f8933471ac82cb501eca1bccfb"
       },
       {
         "path": "lothlorien_bp/scripts/harmony_game.js",
