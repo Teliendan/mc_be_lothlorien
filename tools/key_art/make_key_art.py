@@ -3,8 +3,8 @@
     python -B mods/lothlorien/tools/key_art/make_key_art.py [icon] [banner] [--out DIR]     (run from the workspace root)
 
 Writes into temp/key_art/ (or --out DIR, passed to the steps as KEY_ART_DIR): pack_icon_512.png, pack_icon_256.png (256 px, 256-colour palette), promo_banner_1920.png, promo_banner_1280.png (plus the render
-buffers). Installing is a copy: pack_icon_256.png -> lothlorien_bp/ and lothlorien_rp/ pack_icon.png; the 512 px master
-(docs/media/logo_512.png), the banner and the logo live in docs/media/. Everything is the mod's real geometry and textures: the village is assembled from its
+buffers). Installing is a copy: pack_icon_256.png -> lothlorien_bp/ and lothlorien_rp/ pack_icon.png; promo_banner_1280.png ->
+docs/media/ (the README links it). The 512 px master and the 1920 px banner are not installed. Everything is the mod's real geometry and textures: the village is assembled from its
 .mcstructure pieces by their jigsaws and sunk like worldgen (start_height -17; giant Mallorns -5); the ordinary
 forest approximates the fancy/simple/mega tree features. Night grading, fog, glow, fireflies, stars and the moon
 are post-processing (grade.py). Design and owner decisions: docs/GRAPHICS_TASKS.md ("Pack icon", "Promo banner").

@@ -12,7 +12,7 @@ export const CAMP = {
   lightMinimum: 1, // conservative block-light model, including trunk shadows
 };
 
-// Owner's silver design in docs/design/banner.png and banners.txt, in its original layer order.
+// Owner's silver design, in its original layer order.
 // Bedrock calls light_gray "silver" and uses reversed dye numbers (green=2, lime=10).
 export const SILVER_WATCH = {
   base: "green", baseId: 2,
