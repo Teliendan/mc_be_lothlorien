@@ -3,12 +3,12 @@
 // ~128 native block reads, 16 writes and ONE structure placement / elf spawn / entity query (docs/SCRIPT_PERFORMANCE.md): the elves and the furnishing appear
 // over about 0.5-1 s instead of one 74 ms call.
 //   1 posts      the tree pieces' `lothlorien:elf_post` entities (one query), the site of each (home_furnish.js siteOfGen, cells read in paced prefetch steps)
-//   2 homes      elf_rules.js assignHomes decides who stands where; one elf per assignment (spawn + home note in one step), then its pavilion is furnished:
+//   2 homes      elf_rules.js assignHomes decides who stands where; one elf per assignment (one spawn per step), then its pavilion is furnished:
 //                the cells are read, planFurnish plans, <= 16 block writes per step, ONE structure placement per step (a cushion's entity check in the same step),
 //                the fence mend of the written cells (3 cells per step)
-//   3 record     the home record, then the posts go (<= 8 per step)
+//   3 posts go   (<= 8 per step)
 import { villageDebug } from "./village_debug.js";
-import { ELF_ID, HOMES_PROPERTY, HOME_OF_ELF, POST_ID, addHomes, assignHomes, groupPosts, parseHomes, spawnEventOf } from "./elf_rules.js";
+import { ELF_ID, POST_ID, assignHomes, groupPosts, spawnEventOf } from "./elf_rules.js";
 import { PANEL_AIR } from "./planter_panels.js";
 import { findHomeGen, hasLayout, planFurnishGen, siteOfGen } from "./home_furnish.js";
 import { cellsAround, mendFence } from "./rail_connections.js";
@@ -97,7 +97,6 @@ export function* furnishHomeGen(dimension, post, profession, engine, count) {
 
 // -> { spawned, own, reserve, failed }; never throws on a single bad post. at = [x, z] of the village (for the log line). count: optional, called once per native block read.
 export function* populateGen(dimension, rect, at, engine, count) {
-  const { world } = engine;
   const entities = dimension.getEntities(boxQuery(rect));
   yield "posts";
   if (!entities.length) return { spawned: 0, own: 0, reserve: 0, failed: 0 }; // a village that was populated before (or an old one): nothing to do
@@ -108,15 +107,14 @@ export function* populateGen(dimension, rect, at, engine, count) {
     posts.push({ entity, kind: kindOf(entity), x, y, z, site });
     yield "site";
   }
-  const failedPosts = new Set(), result = { spawned: 0, own: 0, reserve: 0, failed: 0 }, records = [], lines = [];
+  const failedPosts = new Set(), result = { spawned: 0, own: 0, reserve: 0, failed: 0 }, lines = [];
   const spawn = function* (post, p) {
     let ok = true;
     try {
-      const elf = dimension.spawnEntity(ELF_ID, post.entity.location, { spawnEvent: spawnEventOf(p) });
-      try { elf.setDynamicProperty(HOME_OF_ELF, `${post.x},${post.y},${post.z}`); } catch { /* the elf is there, only its home note is missing */ }
+      dimension.spawnEntity(ELF_ID, post.entity.location, { spawnEvent: spawnEventOf(p) });
       result.spawned++;
     } catch (e) {
-      failedPosts.add(post); // only for the log and the loremaster record: every post is removed below (a populated village is not planned again)
+      failedPosts.add(post); // only for the log: every post is removed below (a populated village is not planned again)
       result.failed++;
       console.warn(`[lothlorien] elves: could not spawn the ${p} at ${post.x},${post.y},${post.z}: ${e?.message ?? e}`);
       ok = false;
@@ -125,26 +123,16 @@ export function* populateGen(dimension, rect, at, engine, count) {
     return ok;
   };
   for (const { lore, others } of groupPosts(posts)) {
-    const assigned = assignHomes(others, lore ? [lore.x, lore.y, lore.z] : null), homes = [], own0 = result.own, reserve0 = result.reserve, failed0 = result.failed;
+    const assigned = assignHomes(others, lore ? [lore.x, lore.y, lore.z] : null), own0 = result.own, reserve0 = result.reserve, failed0 = result.failed;
     if (lore) yield* spawn(lore, "loremaster");
     for (const { post, p } of assigned) {
       if (!(yield* spawn(post, p))) continue;
       if (post.kind === "reserve") result.reserve++; else result.own++;
       try { yield* furnishHomeGen(dimension, post, p, engine, count); } catch (e) { console.warn(`[lothlorien] elves: could not furnish the ${p}'s home at ${post.x},${post.y},${post.z}: ${e?.message ?? e}`); }
-      homes.push({ p, x: post.x, y: post.y, z: post.z, site: post.kind === "reserve" ? null : post.site });
     }
-    records.push({ rect: { x0: rect.x0, x1: rect.x1, z0: rect.z0, z1: rect.z1 }, loremaster: lore && !failedPosts.has(lore) ? [lore.x, lore.y, lore.z] : null, homes });
     const failed = result.failed - failed0;
     lines.push(`${lore ? (failedPosts.has(lore) ? "loremaster FAILED" : "loremaster") : "no loremaster post"} + ${result.own - own0} on own trees (${result.reserve - reserve0} on reserves)${assigned.length < 4 ? `, only ${assigned.length} of 4 other professions found a post` : ""}${failed ? `, ${failed} failed` : ""}`);
   }
-  if (result.spawned > 0) {
-    try {
-      world.setDynamicProperty(HOMES_PROPERTY, JSON.stringify(records.reduce(addHomes, parseHomes(world.getDynamicProperty(HOMES_PROPERTY)))));
-    } catch (e) {
-      console.warn(`[lothlorien] elves: could not write the home record: ${e?.message ?? e}`);
-    }
-  }
-  yield "record";
   let removed = 0;
   for (const post of posts) {
     try { post.entity.remove(); } catch { /* unloaded meanwhile */ }

@@ -29,7 +29,7 @@ Changes are one-shot: existing structures do not regenerate.
    *bare pillar foot* (`planPillarClear`, `REPAIR.PILLAR_LEAF_CLEAR` 4; owner: "the leaves shouldn't start at the ground level, like trees"); then forest floor and rails.
    Pillar life and crown fit are generator work (`decoratePillar`, `buildCrown(..., fit)`, `bareBranchEnds`: `design/lothlorien_jigsaw_settlement.md`).
 6. **Population** (`village_populate.js`, `elf_village.js` `populateVillage`), still inside the ticking areas, as a job: the posts query, then one elf spawn per step with its pavilion furnished in steps (at most 128 reads, 16 writes, one structure placement or spawn per step),
-   so elves and furnishing appear over about a second after the bridges instead of in one frame. The posts go last. Professions: `elf_rules.js` `assignHomes`. Step 3 also writes a home record (`lothlorien:home`, `moved`, `village_homes`); nothing reads it yet.
+   so elves and furnishing appear over about a second after the bridges instead of in one frame. The posts go last. Professions: `elf_rules.js` `assignHomes`.
 7. **Shield clear** (`village_clear.js`, last step): see "Beds".
 
 ## Rules and owner decisions

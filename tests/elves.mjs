@@ -282,11 +282,6 @@ test("elf assignHomes: 6+ home posts give a second healer on a roomy tree farthe
   assert.equal(EL.HEALER2_MIN_TREES, 6);
 });
 
-test("elf homes record: parse tolerates damage and the list is capped", () => {
-  assert.deepEqual(EL.parseHomes(undefined), []); assert.deepEqual(EL.parseHomes("{"), []); assert.deepEqual(EL.parseHomes('{"a":1}'), []);
-  let list = []; for (let i = 0; i < EL.MAX_HOME_RECORDS + 5; i++) list = EL.addHomes(list, { n: i });
-  assert.equal(list.length, EL.MAX_HOME_RECORDS); assert.equal(list.at(-1).n, EL.MAX_HOME_RECORDS + 4);
-});
 
 test("elf groupPosts: every post joins its nearest Loremaster post; no Loremaster = one group; ties go to the first by place; reserves stay with their Loremaster", () => {
   const post = (kind, x, z = 0) => ({ kind, x, y: 70, z });

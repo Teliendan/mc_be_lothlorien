@@ -102,11 +102,11 @@ export function runVillageJob(w, { budget = PLAN.budget, engine = nodeEngine, ex
       prev = r.value;
     }
   };
-  const props = new Map(), world = { structureManager: { place() { c.structure++; } }, getDynamicProperty: (k) => props.get(k), setDynamicProperty: (k, v) => props.set(k, v) };
+  const world = { structureManager: { place() { c.structure++; } } };
   const result = run(planAndBuild(dim, w.found, budget, stats, engine));
   const popStats = run(populateGen(dim, w.found.rect, [0, 0], { ...engine, world }, () => {}));
   const range = { min: -64, max: 319 }, band = clearBand(w.found.known, range);
   if (band) run(clearShield(dim, w.found.rect, band, { slices: 0, cells: 0, failed: 0, steps: 0, cpu: 0 }, engine, () => {}));
   if (extra) extra(dim, run, c);
-  return { result, steps, counters: c, populated: popStats, homes: props.get("lothlorien:village_homes") };
+  return { result, steps, counters: c, populated: popStats };
 }

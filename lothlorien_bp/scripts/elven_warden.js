@@ -18,7 +18,7 @@ import { onEntity } from "./entity_events.js";
 import { familiesOf, judgeNatural, playerById } from "./entity_util.js";
 import { ANGRY_EVENT, BOW_ID, DECK_BLOCKS, WARDEN_ID, isFriendlyFire, isNewFight, keepNaturalSpawn, PLAYER_ID, THANKS_RADIUS, isWardenQuarry, WARDEN_DAMAGE_CAUSES } from "./elven_warden_rules.js";
 import { HATED_TAG, recordElfFight, recordWardenFight, showStatus } from "./harmony_game.js";
-import { ELF_ID, FOE_MS, FOE_TAG, HOME_OF_ELF, MOVED_PROPERTY, REHOME_EVENT, homeCell } from "./elf_rules.js";
+import { ELF_ID, FOE_MS, FOE_TAG } from "./elf_rules.js";
 import { nativeElfUse } from "./elf_native_use.js";
 import { greet, speak } from "./voice.js";
 import { thanksPool } from "./voice_rules.js";
@@ -73,15 +73,6 @@ function dropFoeTag(id) {
 }
 
 function watchElves() {
-  world.afterEvents.dataDrivenEntityTrigger.subscribe(({ entity, eventId }) => {
-    try {
-      if (eventId !== REHOME_EVENT || entity?.typeId !== ELF_ID) return;
-      entity.setDynamicProperty(HOME_OF_ELF, homeCell(entity.location));
-      entity.setDynamicProperty(MOVED_PROPERTY, true);
-    } catch {
-      // entity gone
-    }
-  }, { entityTypes: [ELF_ID], eventTypes: [REHOME_EVENT] });
   world.afterEvents.entityHurt.subscribe(({ hurtEntity, damageSource }) => {
     try {
       const hitter = damageSource.damagingEntity;

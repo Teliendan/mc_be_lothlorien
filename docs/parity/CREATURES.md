@@ -124,8 +124,6 @@ Every animal needs an explicit decision for transport, food, healing, persistenc
   gear loot). They accept leads: the first leash makes even a natural guard permanent, release sets home (radius 20), and they act
   as lead anchors. `scripts/warden_replace.js` replaces structure wardens that loaded with default attributes (it checks the
   entity type before scheduling its one-tick timeout). Sheet: [../mobs/elven_warden.md](../mobs/elven_warden.md).
-- Elves and villages also store their post (`lothlorien:home`, `lothlorien:moved`, world `lothlorien:village_homes`); nothing
-  reads it yet.
 - A failed village post is only logged; every post is removed after population, and the planner never runs again for that village.
 
 ## Helpers (invisible actors)

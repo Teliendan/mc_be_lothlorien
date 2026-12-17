@@ -84,8 +84,6 @@ export const RADIUS_MARK = { [HOME_NEAR_GROUP]: 1, [HOME_LORE_GROUP]: 2, [HEALER
 export const LEASH = { soft: 4, hard: 6, max: 10 };
 export const LEASHED_EVENT = "lothlorien:leashed";
 export const REHOME_EVENT = "lothlorien:rehome";
-export const MOVED_PROPERTY = "lothlorien:moved"; // dynamic property on the elf: true once an elf was re-homed (its HOME_OF_ELF is where it was released)
-export const homeCell = (location) => `${Math.floor(location.x)},${Math.floor(location.y)},${Math.floor(location.z)}`;
 
 // ---- Generator tunables (tools/build_village.mjs) ----
 export const POST_SPACING = 3; // Chebyshev cells between a post and every warden / other post of its piece
@@ -100,14 +98,7 @@ export const HOME_MIN_SQUARE = 3; // homeSite looks for squares down to this siz
 export const FOE_TAG = "lothlorien_elf_foe";
 export const FOE_MS = 60000;
 
-// ---- Record of each elf's post (nothing reads it yet) ----
-export const HOMES_PROPERTY = "lothlorien:village_homes"; // world property: JSON list of { rect, loremaster: [x,y,z] | null, homes: [{ p, x, y, z, site }] }
-export const HOME_OF_ELF = "lothlorien:home"; // dynamic property on the elf: "x,y,z" (the post cell)
-export const MAX_HOME_RECORDS = 64;
-// The record above documents the planner's tree assignment and is NOT rewritten when an elf is led away: a later home step must treat an
-// elf with MOVED_PROPERTY as living at its own HOME_OF_ELF.
-export const parseHomes = (s) => { try { const v = JSON.parse(s); return Array.isArray(v) ? v : []; } catch { return []; } };
-export const addHomes = (list, record) => [...list, record].slice(-MAX_HOME_RECORDS);
+// Retired keys, still in older worlds and never read: do not reuse `lothlorien:home`, `lothlorien:moved`, `lothlorien:village_homes` (docs/mobs/elves.md).
 
 // One planner run can cover two neighbouring villages (their markers lie within one discovery rectangle), so a run may find several Loremaster posts.
 // Every other post joins its nearest Loremaster post. -> [{ lore, others }]; lore is null when the run found none. Posts carry x, y, z and kind.
@@ -132,7 +123,7 @@ const PLANKS = "lothlorien:mallorn_planks", HEART_PLANKS = "lothlorien:mallorn_h
 // Open deck cell = planks at y, three cells of air above, no fence in those cells (trunks are logs, never planks). Returns the largest
 // { x0, z0, k } (k from HOME_MAX down to HOME_MIN_SQUARE, the square's corner is x0, z0); among squares of equal size the one whose middle is
 // nearest to the cell, then smaller x0, then smaller z0. null when no 3 x 3 square fits. Used by the generator (where a home post stands),
-// the runtime (the record) and the simulator, so a later home step recomputes it from live blocks.
+// the runtime (furnishing) and the simulator.
 export function homeSite(at, x, y, z) {
   const memo = new Map();
   const open = (cx, cz) => {

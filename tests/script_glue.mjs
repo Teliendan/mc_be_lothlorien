@@ -302,9 +302,8 @@ function addPosts(homes) {
   const home = Array.from({ length: homes }, (_, i) => post("home", at(i + 1)));
   return { lore, reserves, home };
 }
-const homeRecords = () => EL.parseHomes(world.getDynamicProperty(EL.HOMES_PROPERTY));
 
-await scenario("elves: the planner run turns the posts into the five professions, records the homes, removes the posts; a later re-plan spawns nothing", async () => {
+await scenario("elves: the planner run turns the posts into the five professions and removes the posts; a later re-plan spawns nothing", async () => {
   const markers = setupV2(), { lore, reserves, home } = addPosts(5);
   await loadScript("loop_marker.js");
   mock.fire("entityLoad", { entity: markers[0] });
@@ -317,11 +316,6 @@ await scenario("elves: the planner run turns the posts into the five professions
   const dist = (e) => Math.hypot(e.location.x - lore.location.x, e.location.z - lore.location.z);
   const want = home.map((e) => ({ e, room: site(e)?.k >= EL.HOME_MIN ? 0 : 1 })).sort((a, b) => a.room - b.room || dist(a.e) - dist(b.e) || a.e.location.x - b.e.location.x || a.e.location.z - b.e.location.z).slice(0, 4);
   want.forEach((w, i) => assert.equal(cellKey(elves[i + 1].entity.location), cellKey(w.e.location), `${EL.HOME_ORDER[i]} on the ${i + 1}. tree (room first, then nearest to the Loremaster)`));
-  for (const s of elves) assert.equal(s.entity.getDynamicProperty(EL.HOME_OF_ELF), cellKey(s.entity.location), "the home note is the post cell");
-  assert.equal(mock.propWrites.filter((k) => k === EL.HOMES_PROPERTY).length, 1, "the record is written once");
-  const rec = homeRecords();
-  assert.equal(rec.length, 1); assert.equal(rec[0].homes.length, 4); assert.deepEqual(rec[0].homes.map((h) => h.p), EL.HOME_ORDER);
-  assert.deepEqual(rec[0].loremaster, [Math.floor(lore.location.x), Math.floor(lore.location.y), Math.floor(lore.location.z)]);
   assert.equal(postsLeft(), 0, "every post is removed, the unused fifth home post too"); assert.ok(reserves.every((r) => !r.isValid));
   assert.equal(grep(/elves: village at/).length, 1, "one elves line"); assert.match(grep(/elves: village at/)[0], /loremaster \+ 4 on own trees \(0 on reserves\)/);
 });
@@ -336,22 +330,6 @@ await scenario("elves: two neighbouring villages in one planner run each get a L
   const elves = elvesSpawned(), side = (s) => (s.entity.location.x < 60 ? "west" : "east");
   for (const half of ["west", "east"]) assert.deepEqual(elves.filter((s) => side(s) === half).map((s) => s.opts.spawnEvent).sort(), [EL.spawnEventOf("loremaster"), ...EL.HOME_ORDER.map(EL.spawnEventOf)].sort(), `${half} village: all five professions`);
   assert.equal(postsLeft(), 0);
-  assert.equal(homeRecords().length, 2, "one record per village"); assert.equal(mock.propWrites.filter((k) => k === EL.HOMES_PROPERTY).length, 1, "written once");
-});
-
-await scenario("elven_warden.js (elves): a release (rehome event) records the new home and the moved flag; other events, other mobs and a missing entity change nothing", async () => {
-  const mod = await loadScript("elven_warden.js");
-  mod.startElvenWardens(() => ({ level: 0 }), () => "neutral");
-  assert.equal(mock.subscribers("after", "dataDrivenEntityTrigger"), 2, "the rehome handler and the warden shout");
-  const elf = mock.addEntity(ELF, { x: 10.5, y: 70, z: 10.5 }), deer = mock.addEntity("lothlorien:deer", { x: 11, y: 70, z: 11 });
-  elf.setDynamicProperty(EL.HOME_OF_ELF, "0,70,0");
-  mock.fire("dataDrivenEntityTrigger", { entity: elf, eventId: "lothlorien:leashed" });
-  mock.fire("dataDrivenEntityTrigger", { entity: deer, eventId: EL.REHOME_EVENT });
-  assert.equal(elf.getDynamicProperty(EL.HOME_OF_ELF), "0,70,0"); assert.equal(elf.getDynamicProperty(EL.MOVED_PROPERTY), undefined); assert.equal(deer.getDynamicProperty(EL.HOME_OF_ELF), undefined);
-  elf.location = { x: -3.2, y: 64, z: 40.9 };
-  mock.fire("dataDrivenEntityTrigger", { entity: elf, eventId: EL.REHOME_EVENT });
-  assert.equal(elf.getDynamicProperty(EL.HOME_OF_ELF), "-4,64,40", "floored feet cell"); assert.equal(elf.getDynamicProperty(EL.MOVED_PROPERTY), true);
-  mock.fire("dataDrivenEntityTrigger", { entity: { typeId: ELF, get location() { throw new Error("gone"); }, setDynamicProperty() {} }, eventId: EL.REHOME_EVENT }); // an unloaded entity throws: swallowed
 });
 
 await scenario("harmony: elf and warden deeds count outside the forest, a deer outside costs nothing", async () => {

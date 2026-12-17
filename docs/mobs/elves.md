@@ -60,11 +60,10 @@ lantern, the 8 copper lanterns, waxed or not), the firefly jar, the decorated po
 - **Leads:** every elf is leashable (presets soft 4 / hard 6 / max 10; not stealable, cuttable). `lothlorien:leashed` removes all
   radius groups, so a led elf has no radius; `on_unleash` (untie, cut, break by distance) fires `lothlorien:rehome`:
   `set_home_position` plus the profession's radius group.
-- **Stored home:** the elf section of `elven_warden.js` records the move as dynamic properties `lothlorien:home` (the floored feet
-  cell) and `lothlorien:moved` (true). Population sets `lothlorien:home` to the post cell and appends a record to the world property
-  `lothlorien:village_homes`, which is not rewritten when an elf is led away. **Nothing reads these yet** (home buildings were built
-  by another route, [../VILLAGE_HOMES.md](../VILLAGE_HOMES.md)); a future home step must treat an elf with
-  `lothlorien:moved` as living at its own `lothlorien:home`. A fallen elf lives on the ground for good.
+- A fallen elf lives on the ground for good.
+- **Retired keys:** older worlds still hold the dynamic properties `lothlorien:home`, `lothlorien:moved` (elves) and
+  `lothlorien:village_homes` (world), a record of each elf's post for a planned home step. Owner: dropped, because homes were built
+  another way ([../VILLAGE_HOMES.md](../VILLAGE_HOMES.md)). Nothing reads or writes them; do not reuse the keys.
 
 ## Village placement
 A jigsaw piece cannot know its profession, so tree pieces carry invisible `lothlorien:elf_post` entities (`entities/elf_post.json`;
@@ -80,11 +79,8 @@ markers go) calls `populateVillage`:
    Loremaster first. Warden trees are allowed (post at least `POST_SPACING` 3 cells from the warden). A village with at least
    `HEALER2_MIN_TREES` 6 outer trees gets a second healer on a leftover home post, never on a reserve.
 3. Spawn one elf per post with `spawnEntity(ELF_ID, ..., { spawnEvent: lothlorien:as_<p> })`: script-spawned, so the elves get their
-   JSON attributes, not the template-mob default trap ([elven_warden.md](elven_warden.md)). Set `lothlorien:home`.
-4. Write the record per group to `lothlorien:village_homes` (JSON, `MAX_HOME_RECORDS` 64; all records of a run carry the run's rect,
-   so a reader must not look a village up by rect alone): `{ rect, loremaster: [x,y,z] | null, homes: [{ p, x, y, z, site }] }` with
-   `site` = `{ x0, z0, k }` or `null` on a reserve.
-5. Remove all posts (also those whose elf could not be spawned) and log one summary line. A re-run finds no posts and spawns nothing.
+   JSON attributes, not the template-mob default trap ([elven_warden.md](elven_warden.md)).
+4. Remove all posts (also those whose elf could not be spawned) and log one summary line. A re-run finds no posts and spawns nothing.
 Every new village gets all five professions; existing villages get none (owner). A failed post is only logged. Simulation
 (`node tools/village_sim.mjs 300 1`): all five in 300/300 villages, almost always four on their own trees, reserves rare.
 Planner speed and timeouts: [../design/lothlorien_jigsaw_settlement.md](../design/lothlorien_jigsaw_settlement.md).

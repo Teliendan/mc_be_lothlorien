@@ -378,7 +378,7 @@
     "evidence": [
       {
         "path": "docs/VILLAGES.md",
-        "sha256": "be164eebfaee301b4ac61cbab0498ce73140dd37799002f2fbae43e3f574970a"
+        "sha256": "27658100240026e5c088f3523a1a76e5302fd56d94a7e3cdee97c9a9873b9c79"
       },
       {
         "path": "lothlorien_bp/scripts/village_clear.js",
@@ -484,7 +484,7 @@
       },
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "7f66b46c5f9464e0b2e4bd3ae2e921c393115eaee294bdda2957fcc95f79172b"
+        "sha256": "10cad9dfd928ceb4a9627d69e910df71f66d15be3dc34d16f1ef14345b3586a1"
       },
       {
         "path": "lothlorien_bp/entities/firefly.json",
@@ -503,7 +503,7 @@
       },
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "7f66b46c5f9464e0b2e4bd3ae2e921c393115eaee294bdda2957fcc95f79172b"
+        "sha256": "10cad9dfd928ceb4a9627d69e910df71f66d15be3dc34d16f1ef14345b3586a1"
       },
       {
         "path": "lothlorien_bp/items/bottle_of_fireflies.json",

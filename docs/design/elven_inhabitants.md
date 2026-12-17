@@ -109,14 +109,13 @@ requests). No deferred points for the white animals (owner). Players who had fin
 ## 5. Homes and population
 - **Every new village gets all five professions** (owner); villages made before the elves existed get none. The Loremaster stands on
   the central tree; healer, gardener, woodwright and lamplighter each on an outer tree of their own. Assignment is made once by the
-  village planner; posts, ordering, reserves and the stored records are in [../mobs/elves.md](../mobs/elves.md) "Village placement".
+  village planner; posts, ordering and reserves are in [../mobs/elves.md](../mobs/elves.md) "Village placement".
 - **Home buildings** (owner: "the hybrid homes approach, planner picking professions and decorations from a pool"): homes are
   prefabricated jigsaw pieces, each carrying one elf post; the planner assigns professions (it guarantees all five, which jigsaw alone
   cannot) and furnishes each home with a profession decoration picked from a pool. Bare tree posts remain the fallback. Decks may change
   when buildings are added, so site and post selection derive from the actual pieces and the simulator re-checks after any deck change.
   `homeSite` recomputes the free k x k deck square from live blocks (deck cell y = post y - 1; open deck = planks, 3 air above); sites
   are 3..7 wide (`HOME_MAX` 7). Furnishing: [VILLAGE_HOMES.md](../VILLAGE_HOMES.md); village look: [village_style.md](village_style.md).
-- Elves and villages also store their post (`lothlorien:home`, `lothlorien:moved`, `lothlorien:village_homes`); **nothing reads it yet.**
 
 ## 6. Open
 - A reward or purpose for requests after full Renown (all 12 requests done, Elf-friend reached).
