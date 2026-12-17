@@ -1,6 +1,6 @@
 import { message } from "./messages.js";
 
-// Stackable items cannot use ItemStack dynamic properties in API2.8. Visible,
+// Stackable items cannot use ItemStack dynamic properties in the Script API (still in 2.12.0: setDynamicProperty throws on a stackable item). Visible,
 // localized RawMessage lore carries just captured identity/current health.
 const NAME = "lothlorien.message.firefly.name";
 const MORE_NAME = "lothlorien.message.firefly.name_more";
@@ -11,7 +11,7 @@ export function bottleFirefly(item, entity) {
   const health = entity.getComponent("minecraft:health"), name = entity.nameTag ?? "";
   const lore = [];
   // Keep UTF-16 length <=24 per name part without splitting surrogate pairs;
-  // localized prefixes fit the documented50-character lore line limit.
+  // localized prefixes fit the documented 50-character lore line limit.
   let part = "";
   for (const char of name) {
     if (part.length + char.length > 24) { lore.push(message(lore.length ? "firefly.name_more" : "firefly.name", part)); part = ""; }

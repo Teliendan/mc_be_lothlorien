@@ -1,4 +1,4 @@
-// Food lists for wildlife interactions (Bedrock 1.26.52, owner decisions 2026-10-11).
+// Food lists for wildlife interactions.
 export const GRAIN_ITEMS = ["minecraft:wheat", "lothlorien:western_corn_grain"];
 export const FLOWER_ITEMS = [
   "minecraft:dandelion",

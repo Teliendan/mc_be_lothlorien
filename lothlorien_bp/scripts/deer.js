@@ -16,7 +16,7 @@ function tame(deer) {
 }
 
 // A white deer or squirrel saved while guiding has no session after a reload (sessions live in script memory): release it once, when it loads.
-// Animals saved by a build before LM-01 carry no flight group and stay fearless until the alarm (owner 2026-11-11: no migration).
+// Animals saved by a build before the native flight carry no flight group and stay fearless until the alarm (no migration).
 function settleOnLoad(entity) {
   try {
     if (entity.typeId !== WHITE_DEER_ID && entity.typeId !== SQUIRREL_ID) return;

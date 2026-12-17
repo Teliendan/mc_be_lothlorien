@@ -32,7 +32,7 @@ export const HATED_DEATH_HARMONY = SHUNNED_FROM;
 // Deed kinds -> penalty points. Single table: plundering costs or care rewards later are one more entry.
 export const DEED_COSTS = {
   animal: 3, // any non-monster mob (deer, swan, squirrel, vanilla animals, villagers...)
-  monster: 0, // free: players may help the wardens defend the forest (owner 2026-10-27; was 1)
+  monster: 0, // free: players may help the wardens defend the forest (was 1)
   white_deer: 6,
   unicorn: 10, // the forest's most sacred creature
   warden_fight: 1, // per fight (first hit after PROVOKE_MS without one), see elven_warden.js
@@ -156,7 +156,7 @@ export const ENTRY_GAP_TICKS = 200;
 export const entryDue = (lastInsideTick, nowTick) => lastInsideTick === undefined || nowTick - lastInsideTick > ENTRY_GAP_TICKS;
 
 // Per-band prefix of the status: a glyph from the custom font page lothlorien_rp/font/glyph_E5.png (U+E500 + cell, made
-// by tools/make_harmony_icons.py) and a space. Seen in the action bar (owner, 2026-10-24); in a form body seen too (owner, 2026-11-25).
+// by tools/make_harmony_icons.py) and a space. Seen in the action bar; in a form body seen too.
 export const BAND_ICONS = { friend: "\uE500 ", guest: "\uE501 ", uneasy: "\uE502 ", shunned: "\uE503 ", hated: "\uE504 " };
 
 // Status text: icon and band name, for every band. harmony_game.js showStatus puts it on the action bar when something happens
@@ -169,7 +169,7 @@ export function statusText(state) {
 }
 
 // The status as a line of an elf dialog window (the first of its grey information block, below the elf's words): a grey "Harmony:" label, then the icon and the band name in grey, so it
-// reads as information, not as the elf's speech (owner 2026-11-25). The colour code comes after the icon, so it cannot tint the glyph.
+// reads as information, not as the elf's speech. The colour code comes after the icon, so it cannot tint the glyph.
 export function statusLine(state) {
   const band = bandOf(state.harmony);
   return message("status.line", { rawtext: [{ text: BAND_ICONS[band] }, { text: "§8" }, message(`status.${band}`), { text: "§r" }] });

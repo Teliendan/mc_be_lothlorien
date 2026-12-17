@@ -18,7 +18,7 @@ let ready = false;       // set by the first pass after load: before it, no ligh
 
 // A light has exactly one pending tick: drop what is there, then schedule. A due tick leaves the queue before update() runs
 // and reaches onNamedTick after it, so in between arm() sees none and adds one; without the removal both would go on, one more
-// each round, until the engine refuses a fifth ("A block cannot have more than four scheduled events", owner's log, 2026-12-15).
+// each round, until the engine refuses a fifth ("A block cannot have more than four scheduled events", [in game, Content Log]).
 function renew(block) {
     block.removeScheduledNamedTicks(PHIAL_TICK_NAME);
     block.scheduleNamedTick(PHIAL_TICK_NAME, PHIAL_TICK_DELAY);

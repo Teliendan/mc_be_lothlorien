@@ -1,4 +1,4 @@
-// Furnishing of the village homes (M7 showcase WP4b; style guide docs/design/village_style.md sections 6 and 7.2).
+// Furnishing of the village homes (style guide docs/design/village_style.md sections 6 and 7.2).
 // Pure (no @minecraft/server): tools/village_sim.mjs, tests/ and tools/build_furnish.mjs import the very same functions as elf_village.js.
 //
 // A tree node carries a home pavilion (tools/village_dress.mjs homeFrame). Its frame is the contract:
@@ -8,7 +8,7 @@
 //   lane (cells (u, k-2) with |u - cu| <= 1), cu = (k - 1) >> 1. The pavilion hangs a gold lantern at +3 over (cu, k-2) (open variant: (cu, k-1)):
 //   findHome() finds a pavilion from live blocks by that lantern and the geometry round it.
 // The layout of a profession is written once, in frame coordinates, and turned in code: every orientation state (bed, banner) is derived from the
-// frame's own vectors, nothing relies on a structure rotation. Nothing here is verified in game (2026-10-14): block states are the documented
+// frame's own vectors, nothing relies on a structure rotation. Nothing here is verified in game: block states are the documented
 // ones (Mojang's block metadata: cauldron fill_level 0..6 + cauldron_liquid, white_candle candles 0..3 + lit, straw_bed head_piece_bit /
 // minecraft:cardinal_direction, wall_banner facing_direction).
 import { homeSite, HOME_MAX } from "./elf_rules.js";
@@ -291,7 +291,7 @@ export function* planFurnishGen(profession, frame, at, {occupied = new Set()} = 
     if(nameAt(x,frame.y+1,z)==="minecraft:moss_block"&&DECK.has(at(x,frame.y,z)))beds.push({x,y:frame.y+1,z});
   }
   const [px,pz]=frameCell(frame,...framePost(frame));
-  // Elves hop over an open panel and a hop fails without headroom (owner, 1.26.63, 2026-11-22): no skirt in the door lane (the marker lantern hangs over it), and
+  // Elves hop over an open panel and a hop fails without headroom ([in game] 1.26.63): no skirt in the door lane (the marker lantern hangs over it), and
   // none that is the only link (skirts counted as obstacles) to a cell that could be walked to from outside before: the elf's post and its aisle stay reachable.
   const doorLane=new Set(),cu=frameCu(frame);
   for(let u=cu-1;u<=cu+1;u++){const [x,z]=frameCell(frame,u,frame.k-2);doorLane.add(`${x},${z}`);}

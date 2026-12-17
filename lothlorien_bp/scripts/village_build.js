@@ -77,7 +77,7 @@ export function* planAndBuild(dimension, found, budget, stats, engine) {
   let at = boundedReader(get, found.rect, layer);
   if (stats) stats.reads = at.size;
   const res = yield* planGen(at, found.known, { budget, rect: found.rect });
-  res.at = null; // the overlay (its numeric maps hold every planned cell) is not needed any more: the write loop reads the base reader only (heap, F7)
+  res.at = null; // the overlay (its numeric maps hold every planned cell) is not needed any more: the write loop reads the base reader only (heap)
   // numeric cell keys (no string per written cell: heap); decoded again in the write loop
   const r0 = found.rect, mendKey = (x, y, z) => ((x - r0.x0 + 2048) * 8192 + (z - r0.z0 + 2048)) * 1024 + (y + 256);
   const writes = new Map(); // one plan per step (the floor plan alone has 1,500 blocks)
@@ -88,7 +88,7 @@ export function* planAndBuild(dimension, found, budget, stats, engine) {
     for (const [k, b] of fb) { const c = k.split(","); writes.set(mendKey(+c[0], +c[1], +c[2]), b); if (++i % 64 === 0) yield "writeMap"; }
   }
   if (stats) stats.writeCells = writes.size;
-  if (!engine.keepPlans) for (const p of [...res.merges, ...res.picks, ...res.repairs]) { // the plans' cell lists are in the write map now: keep only what the debug lines print (heap, F7; the tests keep them)
+  if (!engine.keepPlans) for (const p of [...res.merges, ...res.picks, ...res.repairs]) { // the plans' cell lists are in the write map now: keep only what the debug lines print (heap; the tests keep them)
     const plan = p.plan ?? p;
     plan.nBlocks = plan.blocks?.length ?? 0; plan.nRails = plan.rails?.length ?? 0;
     for (const f of ["cells", "rails", "lights", "lamps", "blocks", "pots", "pier", "shape", "parts", "core"]) plan[f] = null;
@@ -114,7 +114,7 @@ export function* planAndBuild(dimension, found, budget, stats, engine) {
   }
   yield "write";
   writes.clear();
-  at = null; res.at = null; // release the block memo and the overlay before the fence mend pass (watchdog memory, 2026-10-27)
+  at = null; res.at = null; // release the block memo and the overlay before the fence mend pass (watchdog memory)
   const counted = { getBlock: (l) => { nat(); return dimension.getBlock(l); } };
   let m = 0;
   for (const mk of mend) {

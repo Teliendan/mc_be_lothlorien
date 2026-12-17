@@ -18,7 +18,7 @@ const toldAt = new Map(); // same key -> tick of the last "blocked" message
 
 
 // The filled cells of a structure, collected in job steps (the box is 40 x 54 x 40).
-// One job step reads at most this many blocks (owner DIAG 2026-11-22: 400 / 2,160 per step gave a 15 ms step).
+// One job step reads at most this many blocks (400 / 2,160 reads per step measured 15 ms).
 const READS_PER_STEP = 128;
 
 function* readCells(id) {

@@ -1,6 +1,6 @@
 import { readBlock } from "./world_util.js";
 
-// Target 1.26.52: explicit vanilla tree families, not Java datapack tags or name suffix guesses.
+// Explicit vanilla tree families, not Java datapack tags or name suffix guesses.
 const SPECIES = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar"];
 export const TREE_WOOD = new Set(SPECIES.flatMap(name => ["log", "wood", "stripped_log", "stripped_wood"]
   .map(form => `minecraft:${form.startsWith("stripped_") ? "stripped_" : ""}${name}_${form.replace("stripped_", "")}`))

@@ -47,7 +47,7 @@ export function surfaceAction(locationY, typeAt) {
   return { action: "move", y: top };
 }
 
-// Swans live on lakes and rivers, not in small vessels (owner 2026-11-25: swans spawned in the village basins up in the
+// Swans live on lakes and rivers, not in small vessels (swans spawned in the village basins up in the
 // trees). A natural swan stays only where at least MIN_OPEN_WATER open surface cells (water with air above, 4-connected,
 // on the swan's surface layer) join its own. Village water is far smaller (Court basin 6 sources, Hall trough about 6,
 // stair basins 1); a player's pond smaller than 4x4 gets no natural swans either (eggs, summons, breeding still work).

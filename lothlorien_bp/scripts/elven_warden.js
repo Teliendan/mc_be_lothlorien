@@ -143,7 +143,7 @@ export function startElvenWardens(depthAt, bandOf) {
       if (target.typeId !== WARDEN_ID || nativeElfUse(target, itemStack) || fighting(player)) return;
       const band = bandOf(player);
       system.run(() => { greet(target, player, band); showStatus(player); }); // sound needs privilege; the click itself is left alone
-      // the status shown with the greeting: a cheap way to check one's Harmony (owner 2026-11-25)
+      // the status shown with the greeting: a cheap way to check one's Harmony
     } catch {
       // entity gone
     }

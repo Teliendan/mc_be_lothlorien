@@ -1,10 +1,10 @@
 import { message } from "./messages.js";
-// The Loremaster's dialog (M2, redesigned 2026-10-11): using the Loremaster elf opens a short chain of screens. Rules and values:
+// The Loremaster's dialog: using the Loremaster elf opens a short chain of screens. Rules and values:
 // renown_rules.js; state, inventory and feedback: renown_game.js. Screens: main, teaching (a chapter), lesson, task (the current task),
 // kinOffer (a request on offer), abandon (confirm), earlier (finished lessons), result (only the "set aside" confirmation). Turn-ins have no
-// result screen (round 2): the feedback is chat lines (renown_game.js) and the dialog goes back to main. Lore lessons: "I understand" returns
+// result screen: the feedback is chat lines (renown_game.js) and the dialog goes back to main. Lore lessons: "I understand" returns
 // to the teaching screen with a "You have learned" line on top.
-// Round 2: the Loremaster only GIVES requests. They are handed over to the trader of the profession (a small form on that elf, below), or to the
+// The Loremaster only GIVES requests. They are handed over to the trader of the profession (a small form on that elf, below), or to the
 // Loremaster himself when no elf of that profession lives within SEARCH_RADIUS (deliveryPlace in renown_rules.js). The offer and the task screen
 // say in which direction the trader lives.
 // The before event only decides and cancels (read-only mode); the forms open next tick, because show() is not allowed in read-only mode.
@@ -59,7 +59,7 @@ const t = (key, ...values) => message(key, ...values);
 const join = (...parts) => ({ rawtext: parts.map((p) => (typeof p === "string" ? { text: p } : p)) });
 const lines = (list) => join(...list.flatMap((x, i) => (i ? ["\n\n", x] : [x])));
 // Information in a window (status, renown, progress, task lines, headings) is dark grey on the book's cream page; the
-// Loremaster's own words stay in the page's ink (owner 2026-11-25, dark since the book 2026-12-15). §r ends it: a colour code would otherwise carry into the following text.
+// Loremaster's own words stay in the page's ink (dark since the book). §r ends it: a colour code would otherwise carry into the following text.
 const info = (x) => join("§8", x, "§r");
 
 function isLoremaster(entity) {
@@ -198,11 +198,11 @@ async function mainScreen(ctx) {
   const { state, band, menu } = view(ctx);
   if (menu.mode === "hated" || menu.mode === "shunned") {
     if (menu.mode === "shunned") player.sendMessage(t("lore.shunned"));
-    showStatus(player); // no window opens: the action bar tells why (owner 2026-11-25)
+    showStatus(player); // no window opens: the action bar tells why
     return undefined;
   }
   const full = menu.mode === "full";
-  // Layout (owner 2026-11-25): the Loremaster's words first, then a grey standing block (Harmony, Renown, progress) right above
+  // Layout: the Loremaster's words first, then a grey standing block (Harmony, Renown, progress) right above
   // the buttons it explains; "Your task:" last, as the label of the task button.
   const parts = [band === "friend" || band === "guest" ? join(CAP, t(`lore.greet.${band}`)) : t("lore.greet.uneasy")];
   const buttons = [];

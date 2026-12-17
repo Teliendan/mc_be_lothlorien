@@ -95,11 +95,11 @@
       },
       {
         "path": "lothlorien_bp/scripts/deer.js",
-        "sha256": "adbdf593caabac2ae067ab7641e19ca8a4a25d74662e76b3dbd50b97854a8dd1"
+        "sha256": "29829cacfce2988a0d5e64b9d14615d01da120ddb8cf8754d0bc2654ad203212"
       },
       {
         "path": "lothlorien_bp/scripts/deer_rules.js",
-        "sha256": "30d6a6951d0fbda24a1eef6ab44011a92b577bc23c081901695218d3de6b1b72"
+        "sha256": "df18f8739efd464efe1e5bf128bda8dfb9f06e99968447bf32586b3a71688ddb"
       }
     ]
   },
@@ -159,7 +159,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/elven_warden.js",
-        "sha256": "161c1e9a55147058593ce4858524020c0c4bd91226fdc92d3981021c0f2ffe0e"
+        "sha256": "f43af57ea8769d82f1059b750183c1a7f0b7f81b4685a6ccffb37d1d95a4f7c9"
       },
       {
         "path": "lothlorien_bp/scripts/elf_native_use.js",
@@ -167,7 +167,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/elf_rules.js",
-        "sha256": "5003dc5b794e3634d1974d0c60f2e433b6bc0b5a8e9c098194a5db521bfe5f69"
+        "sha256": "92a53cb40e2d08914c9a1411f2caa95f2be402cdffb14af5642392a31b9a3dfd"
       },
       {
         "path": "lothlorien_bp/scripts/elf_village.js",
@@ -219,7 +219,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/elven_warden.js",
-        "sha256": "161c1e9a55147058593ce4858524020c0c4bd91226fdc92d3981021c0f2ffe0e"
+        "sha256": "f43af57ea8769d82f1059b750183c1a7f0b7f81b4685a6ccffb37d1d95a4f7c9"
       },
       {
         "path": "lothlorien_bp/scripts/elven_warden_rules.js",
@@ -273,7 +273,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/firefly_bottle.js",
-        "sha256": "60f1eadf80a92a0391e0a1e35bca4b52c3d1a9f8c8054faee6422cf692ffb50c"
+        "sha256": "3b911fde046d3773f52a9e8eca499f9ae210f9cc986377bbfd6731f017ecf696"
       }
     ]
   },
@@ -372,11 +372,11 @@
       },
       {
         "path": "lothlorien_bp/scripts/squirrel.js",
-        "sha256": "1da1b292e1bce4ca6164910e15f3bae4f67b477b569a3171af19cb68f7b3564b"
+        "sha256": "07c061325f7fa35cca7786e98a95e03eb093a0c8af92172b272f68993da33812"
       },
       {
         "path": "lothlorien_bp/scripts/squirrel_rules.js",
-        "sha256": "bb39d320446ff77124b780a46ab2633ba7c2ff79131e248c692412c2b6240f82"
+        "sha256": "37f9c52465942869f3d2df4e9bfc76419c4f8d717fbd185d0d0731ed1ee0fb24"
       }
     ]
   },
@@ -432,7 +432,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/swan_rules.js",
-        "sha256": "b05bc3ef08e963cf48eb0a1126f652ae33b7cc7e9ba856ebfeb2a4b4d29d6abe"
+        "sha256": "045e1a11ea61e38c1cd4cb14fcc86f1f138b7f02e032c621fd2374bdbe90f300"
       }
     ]
   },
@@ -501,7 +501,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/unicorn.js",
-        "sha256": "78194de8bab4bd2c7e83c5f535ea6fc804537ba6ebe1230333f3ac03c33c4e27"
+        "sha256": "253fc07ff2ee71e433bf74ad9f1b5494374188c5f846f3830c6d769cc2d485d7"
       },
       {
         "path": "lothlorien_bp/scripts/unicorn_rules.js",
@@ -568,11 +568,11 @@
       },
       {
         "path": "lothlorien_bp/scripts/white_deer.js",
-        "sha256": "3c3fe7e3e775b5106f96768c427aed82ca98cc32c68b156bd171f18ca38fca88"
+        "sha256": "55c5bf75c310ec3ed8b986268f28c7c411cdcf2cbc9cef30ec49c4043e57e226"
       },
       {
         "path": "lothlorien_bp/scripts/white_deer_rules.js",
-        "sha256": "2952e95871be2c3747a255d6b4ea055106da2b677aa889f0dddae925e9826ae4"
+        "sha256": "577bec06d5791d2dff614ef5f159aaa543b356189dcf187b00c9c6f800e43034"
       },
       {
         "path": "lothlorien_bp/spawn_rules/white_deer.json",
@@ -580,7 +580,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/depth.js",
-        "sha256": "c240a9140a5f7342def30cce5efeff3a064645a24155598ac1eca7cb8710eba4"
+        "sha256": "6ab60c6fa10809dab2e3e5414f20e87a642846008d51db53d3fc2f02ef204a34"
       }
     ]
   },

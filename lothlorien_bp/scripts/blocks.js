@@ -19,7 +19,7 @@ function setState(block, name, value) {
   block.setPermutation(block.permutation.withState(name, value));
 }
 
-// Same-facing neighboring doors form a pair. Vanilla's solid-neighbour hinge choice is not expressible (owner: cosmetic limit).
+// Same-facing neighboring doors form a pair. Vanilla's solid-neighbour hinge choice is not expressible (cosmetic limit).
 const LEFT_OF_FACING = { north: [-1, 0], south: [1, 0], east: [0, -1], west: [0, 1] };
 
 // Two plank sets share these blocks: silver (from logs) and heartwood (from stripped logs).
@@ -51,7 +51,7 @@ function setDoorOpen(block, openState, value) {
 }
 
 // The other half of a double door: the neighbouring door with the same facing and opposite hinge,
-// on the side the hinge is not. Opening one opens both: owner-approved custom convenience.
+// on the side the hinge is not. Opening one opens both: custom convenience.
 function doublePartner(block) {
   const perm = block.permutation;
   const left = LEFT_OF_FACING[perm.getState("minecraft:cardinal_direction")];

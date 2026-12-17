@@ -10,7 +10,7 @@ import { markOnGrass } from "./grass_overlay.js";
 // Bone meal in Lothlorien (the vanilla action is cancelled and replaced):
 //  - on a grass block inside the biome: a scatter of ~12 tries within 3 blocks (grass, our flora), not vanilla flowers;
 //  - on one of our plants (anywhere): more of the same nearby, like vanilla flowers; Athelas grows fewer;
-// Fallen litter/blossoms deliberately do not grow or duplicate with bone meal (owner2026-10-19).
+// Fallen litter/blossoms deliberately do not grow or duplicate with bone meal.
 const GRASS_TRIES = 12;
 const RADIUS = 3;
 

@@ -2,7 +2,7 @@
 // The structure pieces fill their explicit air up to 3 cells above solids with light_block_0 (`shieldHeadroom`, tools/build_village.mjs) so that the
 // leaves of natural tree features (generated after structures) cannot fill decks and houses. After the build the shield has done its job; left in
 // place it makes every bed in the village "obstructed" (the wake-up check does not accept a light block as a free cell), also beds players place
-// (owner decision 2026-11-21). light_block_1..15 (hidden lights that stop spawns) are never touched: the fill filter names only light_block_0.
+// light_block_1..15 (hidden lights that stop spawns) are never touched: the fill filter names only light_block_0.
 // Pure helpers, no engine imports (tests/village_clear.mjs).
 
 export const SHIELD_ID = "minecraft:light_block_0";

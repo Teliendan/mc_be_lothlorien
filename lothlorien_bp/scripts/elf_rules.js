@@ -24,7 +24,7 @@ export const POST_GROUP_PREFIX = "lothlorien:post_";
 
 // Blocks the elves and the Elven Wardens never step on or over (`minecraft:navigation.walk.blocks_to_avoid` by `name` in entities/elf.json and
 // entities/elven_warden.json; tests/elves.mjs checks both files carry exactly this list, in this order). A block beside a fence or wall is a
-// 1-high step over it; lanterns, the firefly jar and the pots are the same kind of step (owner 2026-11-22: they get at the railing block that way). No documented block tag covers fences or walls, so each id is listed. Not gates, doors or trapdoors (owner 2026-11-22).
+// 1-high step over it; lanterns, the firefly jar and the pots are the same kind of step (they get at the railing block that way). No documented block tag covers fences or walls, so each id is listed. Not gates, doors or trapdoors.
 export const AVOID_BLOCKS = [
   "lothlorien:elven_rope", "lothlorien:elven_rope_hanging", "lothlorien:mallorn_fence", "lothlorien:mallorn_heartwood_fence",
   "minecraft:oak_fence", "minecraft:spruce_fence", "minecraft:birch_fence",
@@ -51,7 +51,7 @@ export const AVOID_BLOCKS = [
 ];
 
 // ---- Entity values (entities/elf.json): THE place to tune how the elves behave. ----
-// movement stays below warden_replace_rules.js WRONG_MOVEMENT_ABOVE (0.5); a first guess, measure it with /scriptevent lothlorien:speed.
+// movement stays below warden_replace_rules.js WRONG_MOVEMENT_ABOVE (0.5); a first guess, not measured in game.
 export const STATS = { health: 20, movement: 0.3, stroll: 0.6, panic: 1.25, avoidDist: 6, avoidWalk: 1.0, avoidSprint: 1.25, home: 0.6, lookDistance: 8 };
 // Home restriction (blocks). The radius lives in RADIUS groups (entities/elf.json), not in the profession groups, so a lead can take it away
 // (`leashed`) and a release can give it back around the new home (`rehome`): the elf keeps `minecraft:home {}` in its base components.
@@ -68,13 +68,12 @@ export const radiusGroupOf = (profession) => (profession === "loremaster" ? HOME
 export const HEALER_DUSK_EVENT = "lothlorien:healer_dusk";
 export const HEALER_DAWN_EVENT = "lothlorien:healer_dawn";
 // Stroll (entities/elf.json `random_stroll`, target picked within xz / y of where the elf stands). The base stroll (8 / 3) moves an elf a few blocks a
-// time, so it stays round its own tree. The radius is only a fence, not a drive: with that stroll a 64 radius barely shows (owner 2026-10-10:
-// "healers seem to stay on their platform"), because a deck is left only through a 3-wide bridge mouth and a short random walk rarely crosses a 7..15
+// time, so it stays round its own tree. The radius is only a fence, not a drive: with that stroll a 64 radius barely shows (healers seemed to stay on their platform), because a deck is left only through a 3-wide bridge mouth and a short random walk rarely crosses a 7..15
 // bridge (roam sim in docs/mobs/elves.md: 36-80 % of healers reach another tree in 40 strolls). So the healer's day group strolls far (HEALER_ROAM, 89-100 %),
 // and every radius group carries its own `random_stroll` and `follow_range` 64 (FOLLOW_RANGE), never the base: an event that removes a group strips its
-// components even when the base has the same one, which left non-healer elves without any stroll (A/B in game 2026-11-22, 1.26.63; strongly inferred, not
+// components even when the base has the same one, which left non-healer elves without any stroll ([in game] A/B, 1.26.63; inferred, not
 // documented). follow_range was NOT the cause; it is kept for the far day stroll and the dusk walk home across bridges (vanilla iron golem 64, villager 128). y stays small: decks are 16+ above the ground, crowns 6 above the deck.
-export const STROLL = { xz: 8, y: 1, interval: 60 }; // interval 60 ticks (default 120) and y 1: owner R7 2026-11-21, elves strolled too rarely; decks are flat
+export const STROLL = { xz: 8, y: 1, interval: 60 }; // interval 60 ticks (default 120) and y 1: elves strolled too rarely; decks are flat
 export const FOLLOW_RANGE = 64; // in every radius group; not a fix for the standing elves (that was the stripped base stroll), kept for far targets and the dusk walk home
 export const HEALER_ROAM = { xz: 32, y: 4, followRange: FOLLOW_RANGE };
 // Debug marker: every radius group carries `minecraft:mark_variant` with this value (no client use; it only tells which radius group the engine has on the elf,
@@ -85,7 +84,7 @@ export const RADIUS_MARK = { [HOME_NEAR_GROUP]: 1, [HOME_LORE_GROUP]: 2, [HEALER
 export const LEASH = { soft: 4, hard: 6, max: 10 };
 export const LEASHED_EVENT = "lothlorien:leashed";
 export const REHOME_EVENT = "lothlorien:rehome";
-export const MOVED_PROPERTY = "lothlorien:moved"; // entity property: true once an elf was re-homed (its HOME_OF_ELF is where it was released)
+export const MOVED_PROPERTY = "lothlorien:moved"; // dynamic property on the elf: true once an elf was re-homed (its HOME_OF_ELF is where it was released)
 export const homeCell = (location) => `${Math.floor(location.x)},${Math.floor(location.y)},${Math.floor(location.z)}`;
 
 // ---- Generator tunables (tools/build_village.mjs) ----
@@ -103,9 +102,9 @@ export const FOE_MS = 60000;
 
 // ---- Record for the home milestone ----
 export const HOMES_PROPERTY = "lothlorien:village_homes"; // world property: JSON list of { rect, loremaster: [x,y,z] | null, homes: [{ p, x, y, z, site }] }
-export const HOME_OF_ELF = "lothlorien:home"; // entity property: "x,y,z" (the post cell)
+export const HOME_OF_ELF = "lothlorien:home"; // dynamic property on the elf: "x,y,z" (the post cell)
 export const MAX_HOME_RECORDS = 64;
-// The record above documents the planner's tree assignment and is NOT rewritten when an elf is led away: a later home step (M7) must treat an
+// The record above documents the planner's tree assignment and is NOT rewritten when an elf is led away: a later home step must treat an
 // elf with MOVED_PROPERTY as living at its own HOME_OF_ELF.
 export const parseHomes = (s) => { try { const v = JSON.parse(s); return Array.isArray(v) ? v : []; } catch { return []; } };
 export const addHomes = (list, record) => [...list, record].slice(-MAX_HOME_RECORDS);
@@ -158,7 +157,7 @@ export function homeSite(at, x, y, z) {
 // ---- Assignment (pure; the result depends only on block positions) ----
 // posts: [{ kind: "home" | "reserve", x, y, z, site }] (site = homeSite result or null); loremaster: [x, y, z] | null.
 // Home posts are ordered by: tree with room (site.k >= HOME_MIN) first, then nearest to the Loremaster, then x, then z; they get HOME_ORDER in turn.
-// Professions without a home post (fewer than four outer trees) stand on reserve posts, in the same order, nearest reserve first (fallback F1).
+// Professions without a home post (fewer than four outer trees) stand on reserve posts, in the same order, nearest reserve first.
 // With HEALER2_MIN_TREES or more home posts the healer exists twice: the second one takes, among the home posts left over (never a reserve), the one
 // with room first, then the farthest from the first healer (care spreads over the village), then x, z.
 // Returns [{ post, p }] in HOME_ORDER order (the second healer last); posts that are not used are ignored; no other profession is assigned twice.

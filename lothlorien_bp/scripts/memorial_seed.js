@@ -1,4 +1,4 @@
-// Memorial sound seed (docs/MEMORIAL.md): a `structure_template_feature` does not place template entities (owner, 2026-10-28),
+// Memorial sound seed (docs/MEMORIAL.md): a `structure_template_feature` does not place template entities,
 // so the natural memorial's top pillar log is this look-alike block. Its one-shot tick, which runs once a player is within
 // simulation distance, adds the invisible sound source above the cap and turns the seed into the plain upright log.
 import { BlockPermutation, system } from "@minecraft/server";

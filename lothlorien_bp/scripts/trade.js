@@ -1,4 +1,4 @@
-// M3 shops: native offers belong to the nearest player's band/rank, with a short pin while trading.
+// Shops: native offers belong to the nearest player's band/rank, with a short pin while trading.
 // A request form grants one use of the native screen; read-only interaction callbacks only decide and cancel.
 import { system, world } from "@minecraft/server";
 import { ELF_ID } from "./elf_rules.js";

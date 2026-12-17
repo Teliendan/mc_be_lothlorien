@@ -8,7 +8,7 @@ import { FACE_OFFSET } from "./world_util.js";
 import { swingArm } from "./swing.js";
 import { bottleFirefly, fireflyInBottle, restoreFirefly } from "./firefly_bottle.js";
 
-// Catching a firefly (M2 redesign, owner 2026-10-11; native swing 2026-11-08): the firefly's `minecraft:interact` entry in
+// Catching a firefly (native swing): the firefly's `minecraft:interact` entry in
 // entities/firefly.json (glass bottle, use_item false, no event, swing true) makes the click a native interaction, so the
 // engine swings the arm, also in first person. The script owns the outcome in the after event: it removes the firefly and
 // hands over a Bottle of fireflies. The deed hook "fireflies" makes the lesson ready.
@@ -24,7 +24,7 @@ world.afterEvents.playerInteractWithEntity.subscribe(({ player, target, beforeIt
     const result = bottleFirefly(newItem(FIREFLY_BOTTLE), target);
     // Deliver before removing the animal: a native inventory/drop error must
     // leave it catchable instead of silently deleting a named firefly.
-    // A full inventory refuses the catch (owner 2026-11-22): the firefly stays, the bottles stay, the player hears
+    // A full inventory refuses the catch: the firefly stays, the bottles stay, the player hears
     // vanilla's "bundle is full" sound and reads why.
     const swapped = swapHeldBottle(player, result, GLASS_BOTTLE, true);
     if (swapped === FULL) {

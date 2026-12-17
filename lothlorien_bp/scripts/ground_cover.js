@@ -1,6 +1,6 @@
 import { system } from "@minecraft/server";
 
-// Leaf litter and blossoms stack up to AMOUNT 4 in one cell, through native placement (owner 2026-11-08: the engine's own
+// Leaf litter and blossoms stack up to AMOUNT 4 in one cell, through native placement (the engine's own
 // arm swing, also in first person; native item use and place sound):
 //  - both covers are `minecraft:replaceable`, like vanilla leaf litter, so the engine puts a placement aimed at a cover
 //    (any face, or a neighbour face pointing into its cell) into the cover's own cell;

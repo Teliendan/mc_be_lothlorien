@@ -1,4 +1,4 @@
-// Village loop PLANNER (owner decision 2026-10-09): ONE planner run per village replaces the per-marker loop closer. Pure JS (no fs, no Node or
+// Village loop PLANNER: ONE planner run per village replaces the per-marker loop closer. Pure JS (no fs, no Node or
 // Bedrock imports): scripts/loop_marker.js runs it in game, tools/village_sim.mjs runs the very same functions on the simulated village,
 // tests/run.mjs checks them. The plan builders (planSpanGen / planPlazaGen / planLGen / planPierGen / lanterns / clutterGen / blockedCellsGen) stay in village_loop.js.
 //
@@ -14,16 +14,16 @@ import { SLAB, FENCE, isPlank, LOOP, exitAt, sideTarget, scanAhead, findPlazaPar
 
 export { hullOf, chunkAlign, growRect, inRect, chunksIn, drive }; // their home is village_geom.js; existing importers keep working
 
-// budget: extra links per village (owner 2026-10-09: up to 3). minNet/minRatio: a link must save at least 30 cells of walking and be 2.5 times shorter
+// budget: extra links per village (up to 3). minNet/minRatio: a link must save at least 30 cells of walking and be 2.5 times shorter
 // than the way round. value = min(dnet, maxNet) - 2 len - kindCost - landingCost - 0.5 |offset|; spread: a candidate within 12 blocks of a chosen end loses 15.
 // mergeCap: merges (touching / nearly touching decks opened into one, village_loop.js MERGE) per village; they are NOT part of `budget` (they add no bridge,
-// they repair a jigsaw artefact: owner screenshots gap8 / gap9 2026-10-09).
-// L-joins (owner 2026-10-09 after the in-game run built L joins of total length 26 and 24: "I think we may exclude big L shapes"): total length
+// they repair a jigsaw artefact: screenshots gap8 / gap9).
+// L-joins (big L shapes are excluded): total length
 // (both legs and the landing, = c.len) <= lMaxLen, each leg (bridge blocks between the exit and the landing edge, s - 2) <= lMaxLeg.
 export const PLAN = { mergeCap: 6, lMaxLen: 16, lMaxLeg: 10, budget: 3, minNet: 30, minRatio: 2.5, minValue: 10, spread: 12, kindCost: { exit: 0, plaza: 3, side: 3, sideside: 6, L: 8 }, landingCost: 6, maxNet: 140 };
 // Ticking area: margin = blocks added round the known markers each round (a village piece is at most ~40 blocks from the next marker), maxRounds,
 // and the smaller margins tried when the pack's chunk quota (TickingAreaManager.maxChunkCount) does not fit the first one.
-// seed = blocks added round the FIRST marker only, in round 1 (owner 2026-10-09: the 4-round run took ~13 s; villages are ~100 x 100 blocks, at most ~155), so a typical village is
+// seed = blocks added round the FIRST marker only, in round 1 (the 4-round run took ~13 s; villages are ~100 x 100 blocks, at most ~155), so a typical village is
 // found in 1-2 rounds instead of 4; later rounds grow from the known markers as before. Dropped when the quota does not fit it.
 export const AREA = { seed: 48, margins: [32, 28, 24], maxRounds: 8, minPad: 12, maxDone: 256, maxTries: 3 };
 
@@ -34,7 +34,7 @@ const WX = [], WY = [], WZ = []; // the 12 walk steps (4 sides x dy 0, +1, -1) a
 for (const [a, b] of N4) for (const dy of DY) { WX.push(a); WY.push(dy); WZ.push(b); }
 
 // shortest walking distance (cells) from A over deck cells (4-neighbours, |dy| <= 1: arched slab bridges, stairs) to every cell, up to `limit`.
-// Allocation-free per pop (QuickJS GC pauses of 20+ ms landed in these steps, owner DIAG 0.8.9): numeric cell keys (walkKey), the queue is three plain number
+// Allocation-free per pop (QuickJS GC pauses of 20+ ms landed in these steps): numeric cell keys (walkKey), the queue is three plain number
 // arrays, the neighbour loops are unrolled over constants. `goals` (optional Set of walkKeys): the search stops once every goal has a distance (a BFS
 // distance never changes after its first visit), so a candidate pair does not flood the whole deck network. `work` (optional { dist, qx, qy, qz }) is reused.
 export const walkKey = (x, y, z) => ((x + 32768) * 65536 + (z + 32768)) * 1024 + (y + 256);
@@ -199,7 +199,7 @@ export function overlay(at) {
     const v = nkey && inRect(rect, x, z) ? byY.get(y)?.get((x - rect.x0) * 65536 + (z - rect.z0)) : over.get(key(x, y, z)); // one entry per cell: the per-level map (heap)
     return v !== undefined ? v : at(x, y, z);
   };
-  // Heap (F7): over a boundedReader every cell inside the rect lives only in the per-level numeric map `byY` (no string key, no [x, z, id] array per cell);
+  // Heap: over a boundedReader every cell inside the rect lives only in the per-level numeric map `byY` (no string key, no [x, z, id] array per cell);
   // `over` keeps the string keys of the cells outside the rect and of every cell when the reader has no nkey (the tools).
   const lk = (x, z) => (nkey && inRect(rect, x, z) ? (x - rect.x0) * 65536 + (z - rect.z0) : `${x},${z}`);
   const put = (k, b) => {
@@ -289,7 +289,7 @@ export const parseDone = (s) => { try { const v = JSON.parse(s); return Array.is
 export const addDone = (list, r) => [...list, { x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1 }].slice(-AREA.maxDone);
 export const isDone = (list, x, z) => list.some((r) => inRect(r, x, z));
 export const VILLAGE_PLANS = "lothlorien:village_plans"; // the world property that holds the done-list (loop_marker.js writes it)
-// Owner 2026-10-20: a village on the biome edge counts as Lothlorien for gameplay. read() -> the done-list JSON; -> (x, z) => inside a planned
+// A village on the biome edge counts as Lothlorien for gameplay. read() -> the done-list JSON; -> (x, z) => inside a planned
 // village area. Parses again only when the property changed.
 export function villageAreaTest(read) {
   let raw, list = [];
@@ -340,7 +340,7 @@ export const discoverSync = (env, first, baseId) => drive(discoverGen(env, first
 
 // a block reader that sees only what the ticking area holds: `get(x, y, z)` for cells inside the rect, undefined outside (and memoised)
 // Memo: a palette of the names read (a few dozen per village) and one Uint16Array per 16 x 16 column slice and height (0 = not read yet,
-// 1 = unloaded). A Map entry per cell was ~150-180 B in QuickJS, 30-65 MB per village (watchdog warning, owner 2026-10-27); this is ~1 MB.
+// 1 = unloaded). A Map entry per cell was ~150-180 B in QuickJS, 30-65 MB per village (watchdog warning); this is ~1 MB.
 // `.size()` = distinct reads so far (the planner's timing log), `.rect` / `.nkey` are used by overlay().
 export function boundedReader(get, rect, layer) {
   const nkey = (x, y, z) => ((x - rect.x0) * 4096 + (z - rect.z0)) * 1024 + (y + 256);

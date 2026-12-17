@@ -58,7 +58,7 @@ export function rankProgress(state) {
   return next ? message("lore.rank.next", message(`lore.rank.${next.next}`), state.points, next.threshold) : message("lore.rank.max");
 }
 
-// Chat feedback of a turn-in (round 2: no result screen): the done line, the renown line, the progress line, a chapter line.
+// Chat feedback of a turn-in (no result screen): the done line, the renown line, the progress line, a chapter line.
 // The rank-up line follows from celebrate().
 function turnInChat(player, first, result, state) {
   say(player, first);

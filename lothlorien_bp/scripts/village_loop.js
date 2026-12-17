@@ -1,4 +1,4 @@
-// Loop plan builders for the Elven village (round 4, P7; the per-marker closer was replaced by the village planner on 2026-10-09). Pure JS (no fs,
+// Loop plan builders for the Elven village (the per-marker closer was replaced by the village planner). Pure JS (no fs,
 // no Node or Bedrock imports): scripts/village_planner.js chooses the links, scripts/loop_marker.js loads the village and writes them, tools/village_sim.mjs
 // runs the very same functions on the simulated village, tests/run.mjs checks them with fixtures.
 //
@@ -6,7 +6,7 @@
 // `lothlorien:loop_marker`). The planner joins two such exits that face each other on the same deck height with an arched slab bridge
 // (scripts/village_bridge.js), and also uses the plaza, L-join and side joins below.
 //
-// P7b: an exit may also join the SIDE of any platform (node / tower deck at either level, central deck, braced balcony, lookout): a straight
+// An exit may also join the SIDE of any platform (node / tower deck at either level, central deck, braced balcony, lookout): a straight
 // run of 5 rail cells perpendicular to the bridge, deck under them, and two rows of open deck behind (see sideTarget).
 //
 // World reader: at(x, y, z) -> block type id; undefined = not loaded. An "exit" is { x, y, z, dir: [dx, dz] }: x, z, y = the centre
@@ -20,7 +20,7 @@ export const PLANKS = "lothlorien:mallorn_planks", SLAB = "lothlorien:mallorn_sl
 export const isPlank = (n) => n === PLANKS || n === HEART;
 // a rim cell is a fence, or a stripped-log post standing on the deck (pavilion / flag posts replace the rim fence under them, tools/village_dress.mjs)
 export const isRailPost = (n) => n === FENCE || n === "lothlorien:mallorn_stripped_log";
-// Light of runtime-built links (M7 style guide section 5, WP3): the safety light is HIDDEN (`minecraft:light_block_14`, plan.lights, invisible; the sim and
+// Light of runtime-built links (style guide docs/design/village_style.md section 5): the safety light is HIDDEN (`minecraft:light_block_14`, plan.lights, invisible; the sim and
 // the tests count it like a lantern of 14), the visible lamps are art (plan.lamps: a lamp post = a second fence on a rail post + an elven lantern on top, at
 // both bridge ends and beside a gate arch). A visible lamp is never counted for the safety: it may be broken or taken.
 export const HIDDEN_LIGHT = "minecraft:light_block_14", LANTERN_GOLD = "lothlorien:elven_lantern_heartwood", LOG_STRIPPED = "lothlorien:mallorn_stripped_log";
@@ -31,13 +31,13 @@ export const lightLevel = (n) => (n === LANTERN || n === LANTERN_GOLD ? 14 : LIG
 // maxOffset: sideways shift (also <= length - 3, the most bridgeShape supports: one block sideways per block forward).
 // Longer spans (maxDist < dist <= maxSpan) are two bridges with a supported 5 x 5 landing in the middle (planSpan): the landing stands on a
 // log pier down to the ground (planPier, at most pierMaxDepth blocks, through water to the bottom); maxSpanOffset = sideways shift of the whole span.
-// Round 2 (owner 2026-10-09): minDist 6 -> 2 with a flat deck for length <= flatMax (F2), maxOffset 5 -> 8 (F3), sideSearch = how far along a rim a
-// side marker looks for its 5-run (F1), clutterMargin = no foreign deck within that many cells of a NEW kind of join. legacyMinDist / legacyMaxOffset
-// are the old limits: a join inside them is the old kind (no clutter test). LOOP.corner = F5 L-join limits (legs of `minLeg`..maxDist blocks).
-// pierMaxDepth: the whole overworld height (-64..320), as the repair's root down (owner 2026-10-28: hilltop villages).
+// minDist 6 -> 2 with a flat deck for length <= flatMax, maxOffset 5 -> 8, sideSearch = how far along a rim a
+// side marker looks for its 5-run, clutterMargin = no foreign deck within that many cells of a NEW kind of join. legacyMinDist / legacyMaxOffset
+// are the old limits: a join inside them is the old kind (no clutter test). LOOP.corner = L-join limits (legs of `minLeg`..maxDist blocks).
+// pierMaxDepth: the whole overworld height (-64..320), as the repair's root down (hilltop villages).
 export const LOOP = { minDist: 2, maxDist: 17, maxSpan: 30, maxOffset: 8, maxSpanOffset: 8, landing: 5, pierMaxDepth: 384, lightTarget: 8, lanternLight: 14,
   flatMax: 5, sideSearch: 6, sideStarts: 8, clutterMargin: 2, legacyMinDist: 6, legacyMaxOffset: 5, minLeg: 3 };
-// F4 plaza: filled deck over the bounding rectangle of two facing exits that no bridge can join (dist 1..maxDist, |lat| <= maxLat), fill cells at most
+// Plaza: filled deck over the bounding rectangle of two facing exits that no bridge can join (dist 1..maxDist, |lat| <= maxLat), fill cells at most
 // `cantilever` (Chebyshev) from an existing deck cell, a log pier under the patch when a fill cell is more than `needPier` from the old deck.
 export const PLAZA = { maxDist: 6, maxLat: 8, cantilever: 4, needPier: 2 };
 export const LOG = "lothlorien:mallorn_log";
@@ -269,7 +269,7 @@ export function sideTarget(at, x, y, z, d) {
   }
   return true;
 }
-// ---- F1: a side as the START of a bridge ---------------------------------------------------------------------------------------------
+// ---- a side as the START of a bridge ---------------------------------------------------------------------------------------------
 // A side marker sits on a rim deck cell of a platform. -> the rim cell (within LOOP.sideSearch cells along the rim, nearest first) where
 // sideTarget holds for a bridge heading INTO the platform, as an exit-like start { x, y, z, dir (outward), side: true }, or null.
 export const sideStarts = (at, x, y, z) => drive(sideStartsGen(at, x, y, z));
@@ -286,7 +286,7 @@ export function* sideStartsGen(at, x, y, z) {
   }
   return found.sort((p, q) => p.score - q.score).slice(0, LOOP.sideStarts).map(({ score, ...A }) => A);
 }
-// ---- clutter rule (owner 2026-10-09): a NEW kind of join is refused when a foreign deck / rail lies within clutterMargin cells of its footprint ----
+// ---- clutter rule: a NEW kind of join is refused when a foreign deck / rail lies within clutterMargin cells of its footprint ----
 // Footprint = the plan's cells on rows 1..length-2; the three rows at each end are skipped (they belong to the platforms being joined).
 export const clutter = (at, plan, margin = LOOP.clutterMargin) => drive(clutterGen(at, plan, margin));
 export function* clutterGen(at, plan, margin = LOOP.clutterMargin) {
@@ -307,7 +307,7 @@ export function* clutterGen(at, plan, margin = LOOP.clutterMargin) {
 }
 export const isNewKind = (sideStart, dist, offset) => sideStart || dist < LOOP.legacyMinDist || Math.abs(offset) > LOOP.legacyMaxOffset;
 
-// ---- F4 plaza ------------------------------------------------------------------------------------------------------------------------------
+// ---- plaza ------------------------------------------------------------------------------------------------------------------------------
 const isDeck = (n) => isPlank(n) || n === SLAB;
 const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 // Exits facing A at dist 1..PLAZA.maxDist ahead, |lat| <= PLAZA.maxLat, same height: nearest first. -> [{ B, dist, lat, score }]
@@ -450,12 +450,12 @@ export function* planPlazaGen(at, A, B) {
   return { A, B, length: dist + 1, offset: lat, shape: null, cells, rails, lights: lamps.map(([x, yy, z]) => ({ x, y: yy, z, row: 1 })), side: false, plaza: true, pier };
 }
 // ---- the light rule: one model for bridges, plazas and merges --------------------------------------------------------------------------------------
-// Owner decision 2026-11-21 (replaces the old "light that helps most" greedy, which took 80-460 ms in one step): START from the existing emitters, find the FIRST
+// (replaces the old "light that helps most" greedy, which took 80-460 ms in one step): START from the existing emitters, find the FIRST
 // walk cell below LOOP.lightTarget in a fixed scan order, place a light on the allowed candidate NEAREST to it (fewest open steps; ties: the candidate list's
 // order), update the light field AROUND that one light, repeat. One round per job step; no candidate within reach of the dark cell = no plan (the callers'
 // errors). A light passes through open cells and loses 1 per step (6-neighbours); it never reaches a walk cell farther than lanternLight - lightTarget steps,
 // so the box needs only LIGHT_MARGIN cells round the walk cells. Levels, open flags and the queue are numeric box indexes (string keys per cell took up to ~1 s
-// per long bridge in QuickJS, owner 2026-10-27). The open flags are read in prefetch steps of LIGHT_STEP.reads new cells, so no step reads more than that.
+// per long bridge in QuickJS). The open flags are read in prefetch steps of LIGHT_STEP.reads new cells, so no step reads more than that.
 const LIGHT_IDS = [LANTERN, LANTERN_GOLD, ...Array.from({ length: 15 }, (_, i) => `minecraft:light_block_${i + 1}`)];
 const LIGHT_MARGIN = 7, LIGHT_STEP = { pops: 500, reads: 64 }; // 15 (strongest emitter) - lightTarget; queue pops and fresh native reads per job step
 // b = { x0, x1, y0, y1, z0, z1 }; opens(x, y, z) must not change during the fill (a placed light stands in an open cell, so it does not); at: the reader the
@@ -561,7 +561,7 @@ function* plazaLanterns(at, ov, walkXZ, posts, y) {
   return r.lights ?? { error: r.dark ? `plaza: cannot light ${r.dark} walk cells` : "plaza: lighting did not converge" };
 }
 
-// ---- F5 L-join (owner 2026-10-09): two exits at right angles whose heading lines cross -----------------------------------------------------
+// ---- L-join: two exits at right angles whose heading lines cross -----------------------------------------------------
 // Leave A, straight bridge, a square 5 x 5 railed landing on a log pier at the crossing C = A + d*s = B + e*u, turn 90 degrees, straight bridge
 // into B. Both legs are ordinary bridges (minLeg..maxDist blocks); the landing stands on a pier like the one of the long spans (planPier).
 export function planLanding(C, opens) { // C = centre deck cell {x, y, z}; opens = unit vectors of the faces that carry a bridge
@@ -673,13 +673,13 @@ export function* planLightsGen(shape, offset = 0) {
   return { lights: r.lights, lamps, gate, pots };
 }
 
-// ---- F6 merge (owner 2026-10-09, screenshots gap8 / gap9): two decks that touch (0 cells apart: a double railing) or nearly touch (1 cell apart) ----
+// ---- merge (screenshots gap8 / gap9): two decks that touch (0 cells apart: a double railing) or nearly touch (1 cell apart) ----
 // Jigsaw puts two pieces side by side and each keeps its own rim. A merge opens ONE shared stretch of the two rims: both railings go along the stretch,
 // a 1-cell gap is filled with planks, and the stretch is closed at both ends by posts. It adds no bridge, so it does not count toward the link budget
 // (village_planner.js: PLAN.mergeCap). Same deck height only (a half slab or one block of height difference is skipped: the rims would need a step).
 // The CORE of a stretch = rim pairs with standing deck behind both (cells the walker can enter from both sides). A pair just beyond the core whose two
 // rim cells both exist (the corner posts of the pieces) is a real END POST: the whole core opens (a 1-cell door fits between two posts; real world TT
-// 2026-10-09: two 5-wide end caps staggered by 2 cells share ONE such cell, 3 rim cells). Without a real post on an end, that end's last core cell stays as
+// Two 5-wide end caps staggered by 2 cells share ONE such cell, 3 rim cells). Without a real post on an end, that end's last core cell stays as
 // the post (the opening is one cell shorter there). openMin / openMinTrim: opening width needed with posts on both ends / otherwise (2).
 // minNet (planner): the two decks must not already be joined by a walk of fewer than this many steps (a 2-thick fence wall inside one deck is not a merge).
 export const MERGE = { openMin: 1, openMinTrim: 2, maxGap: 1, minNet: 10 };

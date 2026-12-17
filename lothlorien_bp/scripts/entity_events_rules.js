@@ -1,4 +1,4 @@
-// One entityLoad and one entitySpawn subscription for the whole pack; those events take no filter in 2.8.0.
+// One entityLoad and one entitySpawn subscription for the whole pack; those events take no filter in the Script API.
 // Routes are keyed by entity type id; a handler only sees entities of the types it registered for. Handlers of one event
 // run in registration order and are isolated: a throwing handler never stops the next one.
 export function createEntityRouter(world, warn = message => console.warn(message)) {

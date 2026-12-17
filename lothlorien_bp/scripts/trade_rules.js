@@ -1,4 +1,4 @@
-// Shops (M3/M5): generator and runtime share the stock; gift balance lives in gift_rules.js.
+// Shops: generator and runtime share the stock; gift balance lives in gift_rules.js.
 import { ARROW_ID, ARROW, FINAL_GIFTS } from "./gift_rules.js";
 import { TRADERS } from "./elf_rules.js";
 export { TRADERS }; // minecraft:variant order

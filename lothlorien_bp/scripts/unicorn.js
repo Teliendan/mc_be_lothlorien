@@ -31,7 +31,7 @@ const MESSAGES = [
 function bond(unicorn, player) {
   unicorn.setDynamicProperty(OWNER, player.id);
   unicorn.triggerEvent("lothlorien:become_tame");
-  // Hearts only here, as when vanilla animals are tamed (7 around the body); the offers before it only munch (owner, 2026-12-16).
+  // Hearts only here, as when vanilla animals are tamed (7 around the body); the offers before it only munch.
   try {
     const { x, y, z } = unicorn.location;
     for (let i = 0; i < 7; i++) {

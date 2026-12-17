@@ -48,7 +48,7 @@ function syncBandTags(player, state) {
 }
 
 // Shows the player's Harmony status (icon and band name) on the action bar once; vanilla fades it after about 3 s. Called when
-// something happens that the status explains (owner 2026-11-25): band change, entering the forest, a costly deed (with the chat
+// something happens that the status explains: band change, entering the forest, a costly deed (with the chat
 // hint), an animal or elf refusing because of the band, a warden greeting, wardens starting to shoot a Hated player.
 export function showStatus(player) {
   try {

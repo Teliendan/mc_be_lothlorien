@@ -1,6 +1,6 @@
 // Wildlife ids and alarm constants. Pure (no @minecraft/server) so tests/run.mjs can check them offline; deer.js wires them to the game.
 //
-// Flight is native (LM-01): every animal's avoid_mob_type reads the player's Harmony band tag (harmony.js BAND_TAGS) and the numbers
+// Flight is native: every animal's avoid_mob_type reads the player's Harmony band tag (harmony.js BAND_TAGS) and the numbers
 // live in tools/wildlife_wariness.py, which writes entities/{deer,white_deer,swan,squirrel,unicorn}.json.
 
 import { SQUIRREL_ID, SWAN_ID, UNICORN_ID, WHITE_DEER_ID } from "./ids.js";

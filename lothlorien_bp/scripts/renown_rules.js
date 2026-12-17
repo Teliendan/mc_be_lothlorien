@@ -1,10 +1,10 @@
-// Renown and the Loremaster's teaching (M2): every tunable value and the pure logic. No @minecraft/server import, so
+// Renown and the Loremaster's teaching: every tunable value and the pure logic. No @minecraft/server import, so
 // tests/renown.mjs can run it offline. The game side is renown_game.js (state, inventory, feedback) and loremaster.js (forms).
-// Design: docs/design/elven_inhabitants.md sections 2-3. Owner decisions 2026-10-10: lessons are chapters, requests open after
+// Design: docs/design/elven_inhabitants.md sections 2-3. Decisions: lessons are chapters, requests open after
 // chapters I and II, no cooldown, a random permutation of the professions per round, every request can be completed once.
-// Owner decisions 2026-10-11 round 2: requests are handed over to the trader of the profession (the Loremaster only when none lives near),
+// Decisions: requests are handed over to the trader of the profession (the Loremaster only when none lives near),
 // the request offer says in which direction the trader lives, a player tag marks "has a request of profession X" (hover prompt at the traders).
-// Owner decisions 2026-10-11 (dialog redesign): ONE current-task slot shared by deed lessons (Harmony included) and requests;
+// Decisions: ONE current-task slot shared by deed lessons (Harmony included) and requests;
 // a deed only makes the task ready, Renown is paid at turn-in; deeds done while their lesson is not the task are lost.
 
 import { TRADERS } from "./elf_rules.js";
@@ -29,7 +29,7 @@ export function nextRank(points) {
 // ---- Lessons, in chapters ----
 // kind "lore": completes when read ("I understand"), needs no slot; "deed": becomes ready by a deed hook while it is the task
 // (deed = hook id) and is paid at turn-in; "harmony": ready is computed at talk time (Harmony >= HARMONY_NEEDED), paid at turn-in.
-// after: a lesson of the same chapter that must be finished first (owner 2026-12-14: butterflies after the squirrel's gifts).
+// after: a lesson of the same chapter that must be finished first (butterflies after the squirrel's gifts).
 export const HARMONY_NEEDED = 3;
 export const LESSONS = [
   { id: "harmony", chapter: 1, kind: "harmony" },
@@ -182,7 +182,7 @@ export function turnIn(state, harmony) {
   return finish(state, lessonById(task.id));
 }
 
-// ---- What the Loremaster offers per band (A6) ----
+// ---- What the Loremaster offers per band ----
 // mode: full (friend, guest) | uneasy | shunned | hated. teaching = { chapter, offered: deed/Harmony lessons to take, lore: lore lessons to read,
 // done: finished lessons to re-read }; canOfferRequest = "A task from my kin" is shown (requests open, slot free, something left).
 export function menuFor(band, state) {
@@ -316,7 +316,7 @@ export function deliver(state) {
   return { request: r.id, points: POINTS.request, rank: award(state, POINTS.request) };
 }
 
-// ---- Round 2: delivery to the traders ----
+// ---- Delivery to the traders ----
 // Tag on the player while the current task is a request of that profession (the elf's hover prompt tests it; the script keeps it in step).
 // Underscores only, like FOE_TAG: a colon in a tag name is not known to work in filters.
 export const DELIVER_TAG_PREFIX = "lothlorien_deliver_";

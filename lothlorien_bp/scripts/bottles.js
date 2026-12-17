@@ -9,7 +9,7 @@ export function mainhandSlot(player) {
 
 // Hands over `item`: it replaces a single held bottle, otherwise it goes into the inventory (dropped at the player's
 // feet when full) and one bottle is used up. Creative players keep their bottle. With `refuseWhenFull` a full inventory
-// hands nothing over, keeps the source and returns FULL (the firefly catch, owner 2026-11-22).
+// hands nothing over, keeps the source and returns FULL (the firefly catch).
 export const FULL = "full";
 export function canSwapHeldBottle(player, expectedSource = GLASS_BOTTLE) {
   return mainhandSlot(player)?.getItem()?.typeId === expectedSource;

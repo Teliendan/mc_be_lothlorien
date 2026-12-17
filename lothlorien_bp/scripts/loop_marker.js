@@ -1,4 +1,4 @@
-// Village loop planner, runtime side (owner decision 2026-10-09: "build the planner", replaces the per-marker loop closer).
+// Village loop planner, runtime side.
 //
 // Jigsaw only grows a tree. Every platform piece of an Elven village (central tree, node trees, towers, railing / balcony / lookout ends) carries
 // invisible `lothlorien:loop_marker` entities. The FIRST marker that loads (the first tree that comes into simulation range, or the first one
@@ -11,7 +11,7 @@
 //   4 build      all picks are written in the same job (2 ms slices, a time check every WRITES_PER_CHECK writes), then every marker in the area is removed.
 //   5 populate   civilian elves: the tree pieces' `lothlorien:elf_post` entities are read, assigned and replaced by elves, their homes furnished, as a job in steps (village_populate.js).
 //   6 clear      every minecraft:light_block_0 of the village (the worldgen headroom shield) becomes air, so beds work (village_clear.js); still inside the
-//                ticking areas, which are released afterwards. Existing, already built villages keep their shield (owner decision).
+//                ticking areas, which are released afterwards. Existing, already built villages keep their shield.
 // The planner is one-shot: no polling, no retry loop. A failed run (quota, timeout, error) keeps the markers; they retry after world re-entry, at
 // most AREA.maxTries times per marker.
 import { BlockPermutation, BlockVolume, system, world } from "@minecraft/server";
@@ -27,7 +27,7 @@ import { sliced, stepSummary, planAndBuild, clearShield } from "./village_build.
 
 export { sliced, stepSummary }; // tests drive them with a mock clock
 
-// START_DELAY_TICKS 5 (was 20, owner 2026-10-10: the village looked empty for a long time). JOB_SLICE_MS: one engine job step runs the planner's inner steps
+// START_DELAY_TICKS 5 (the village must not look empty for long). JOB_SLICE_MS: one engine job step runs the planner's inner steps
 // until this many ms are used, then yields once; without it the job may advance only ONE inner step per tick (about 200 steps = 10 s).
 const START_DELAY_TICKS = 5, SETTLE_TICKS = 40, AREA_TIMEOUT_TICKS = 600, JOB_SLICE_MS = 2;
 const ENGINE = { BlockPermutation, BlockVolume }; // the pure build module (village_build.js) imports nothing from @minecraft/server

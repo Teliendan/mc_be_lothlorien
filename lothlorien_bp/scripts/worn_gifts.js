@@ -1,4 +1,4 @@
-// M5 worn gifts. Poll equipment only for online players; no entity scans or persistent tags.
+// Worn gifts. Poll equipment only for online players; no entity scans or persistent tags.
 import { system, world } from "@minecraft/server";
 import { WORN_CHECK_TICKS, CLOAK, BELT } from "./gift_rules.js";
 

@@ -1755,11 +1755,11 @@
         },
         {
           "path": "lothlorien_bp/scripts/squirrel.js",
-          "sha256": "1da1b292e1bce4ca6164910e15f3bae4f67b477b569a3171af19cb68f7b3564b"
+          "sha256": "07c061325f7fa35cca7786e98a95e03eb093a0c8af92172b272f68993da33812"
         },
         {
           "path": "lothlorien_bp/scripts/squirrel_rules.js",
-          "sha256": "bb39d320446ff77124b780a46ab2633ba7c2ff79131e248c692412c2b6240f82"
+          "sha256": "37f9c52465942869f3d2df4e9bfc76419c4f8d717fbd185d0d0731ed1ee0fb24"
         }
       ],
       "featureId": "lothlorien:squirrel",

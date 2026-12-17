@@ -2,7 +2,7 @@
 // white_deer.js wires them to the game.
 //
 // Offer a Mallorn acorn to a white deer (entity lothlorien:white_deer) as a Friend of Lothlorien (harmony +10; a mere Guest is
-// refused, 2026-10-02): once in its life it leads the player to its gift, a Great Mallorn nut (great_mallorn_rules.js) at a spot inside
+// refused): once in its life it leads the player to its gift, a Great Mallorn nut (great_mallorn_rules.js) at a spot inside
 // Lothlorien 36-56 blocks away (giftCandidates), and lays it there on arrival. The walking is the engine's own pathfinding: the deer follows an invisible
 // helper entity (lothlorien:guide_beacon, goal in the `state_guiding` group of entities/white_deer.json) that the script
 // moves ahead in hops of HOP..MIN_HOP blocks (pickWaypoint), checking each hop with hopStatus.

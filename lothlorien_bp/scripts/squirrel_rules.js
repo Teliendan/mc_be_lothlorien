@@ -22,7 +22,7 @@ export const MAX_TICKS = 2400; // an errand lasts 2 minutes at most (the beacon'
 export const COOLDOWN_TICKS = 12000; // 10 minutes of world time before the same squirrel runs another errand
 
 // Why an offer is refused: "restless" (harmony below 0) | "untrusted" (Guest, not yet Friend) | "full" (errand done lately)
-// | undefined (go ahead). Gifts are for Friends of Lothlorien only (owner rule, 2026-10-02).
+// | undefined (go ahead). Gifts are for Friends of Lothlorien only.
 export function offerRefusal({ band, cooldownLeft }) {
   if (band !== "friend" && band !== "guest") return "restless"; // Uneasy, Shunned, Hated: harmony below 0
   if (band !== "friend") return "untrusted";

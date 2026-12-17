@@ -3,7 +3,7 @@
 // Structure placement may overwrite stored links. Both builders and the one-shot
 // runtime repair share this explicit village target policy. Runtime also repairs
 // local edits and furnishing, clears known empty/thin targets, and preserves unknown
-// native behavior. Half-slab links are an intentional owner-requested extension.
+// native behavior. Half-slab links are an intentional extension.
 export const MENDER_ID = "lothlorien:rail_mender";
 export const FENCE_IDS = ["lothlorien:mallorn_fence", "lothlorien:mallorn_heartwood_fence"];
 export const LINKS = [
@@ -20,7 +20,7 @@ export const START_DELAY_TICKS = 40;
 
 export const POST_IDS = ["lothlorien:mallorn_stripped_log", "lothlorien:mallorn_log", "lothlorien:mallorn_wood", "lothlorien:mallorn_stripped_wood"];
 export const isFence = (typeId) => FENCE_IDS.includes(typeId);
-// Shared village policy. Half slabs intentionally join too (owner 2026-10-16).
+// Shared village policy. Half slabs intentionally join too.
 // Thin decoration and leaves are excluded. Unknown targets retain the native result.
 export const SOLID_TARGETS = ["minecraft:moss_block", "minecraft:grass_block", "minecraft:dirt", "minecraft:stone", "minecraft:bookshelf", "minecraft:chiseled_bookshelf", "minecraft:barrel"];
 export const isLinkTarget = (typeId) => FENCE_IDS.includes(typeId) || POST_IDS.includes(typeId)

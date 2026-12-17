@@ -9,7 +9,7 @@ import { message } from "./messages.js";
 // in `lothlorien:state_digging` instead (events dig_start / dig_end): no follow goal, and a native hold (timer_flag_1 with the
 // move and look controls, as the vanilla sniffer stands still) keeps random_stroll off, so it stands and the client plays the
 // dig. A beacon at its feet did not hold it: inside follow_distance the follow goal hands over and it ran in circles round
-// the spot (owner, 1.26.70, 2026-12-16). The beacon is the white deer's invisible helper entity (`minecraft:transient`, so
+// the spot ([in game] 1.26.70). The beacon is the white deer's invisible helper entity (`minecraft:transient`, so
 // none survives a reload).
 import { GameMode, system, world } from "@minecraft/server";
 import { harmonyOf, showStatus } from "./harmony_game.js";
@@ -138,7 +138,7 @@ function end(squirrelId, squirrel, player, key, reason = "ended") {
 }
 
 // undefined while the errand may go on, else why it ends. Leaving the forest is not a reason: an errand that started inside
-// finishes wherever it runs (R8, 2026-11-22).
+// finishes wherever it runs.
 function ineligible(squirrel, player, s) {
   if (!living(squirrel)) return "squirrel dead";
   if (!eligiblePlayer(player)) return "player dead or Spectator";

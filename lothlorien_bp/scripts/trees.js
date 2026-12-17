@@ -62,8 +62,8 @@ export function growTree(base, seed, big = false) {
   const leaf = BlockPermutation.resolve(LEAVES, { [PERSISTENT]: false });
   for (const b of saplings) growing.add(cellKey(dim, b.location));
   const job = (function* () {
-    // Step budget (owner rule 2026-11-21, tablet target): at most JOB_READS native reads and JOB_WRITES block writes between two yields
-    // (a 1,700-leaf crown used to place 200 leaves per step, up to 14 ms on the owner's PC). Every write re-reads its cell first, so a
+    // Step budget (tablet target): at most JOB_READS native reads and JOB_WRITES block writes between two yields
+    //. Every write re-reads its cell first, so a
     // yield between the room check and the write only skips cells that changed meanwhile.
     let reads = 0, writes = 0;
     const read = (c) => { reads++; return at(c); };
@@ -143,7 +143,7 @@ function advance(block) {
 
 // --- leaf decay -----------------------------------------------------------------------------
 
-// Event-driven (owner 2026-11-08, rules in leaf_decay.js): natural leaves re-check only when a log, wood or leaf next to
+// Event-driven (rules in leaf_decay.js): natural leaves re-check only when a log, wood or leaf next to
 // them is destroyed or placed. Mallorn wood and leaves report destruction through onBreak (any cause the engine calls a
 // destruction: players, explosions, fire, popping); vanilla wood and leaves through the player-break and explosion
 // events; placement of any tree wood or leaves through the player-place event. Ordinary leaves have no random tick, so a

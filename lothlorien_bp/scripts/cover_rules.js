@@ -1,4 +1,4 @@
-// Which blocks a leaf litter or blossom cover may rest on (owner decision D3, 2026-12-10; vanilla part from the sweep, 2026-12-13).
+// Which blocks a leaf litter or blossom cover may rest on.
 // No @minecraft/server import: the caller passes the block id, a thunk for its permutation and a thunk for the collision test.
 //   - `minecraft:` ids: the engine's own answer for vanilla leaf litter on the top face (cover_support_data.js, generated):
 //     a plain allow list, or state rules for types where only some permutations allow (top slab, upside-down stair, closed

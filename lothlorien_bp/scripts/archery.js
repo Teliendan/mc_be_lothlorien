@@ -1,5 +1,5 @@
 // Native shooter handles aim, damage, ammunition, durability and enchantments.
-// M5 adds only drawing FOV and recovery after a custom arrow is destroyed on a mob,
+// This adds only drawing FOV and recovery after a custom arrow is destroyed on a mob,
 // plus a hint when a vanilla bow refuses to draw while the player carries Galadhrim arrows.
 import { EasingType, ItemStack, system, world } from "@minecraft/server";
 import { BOW_ID, ARROW_ID, BOW, ARROW } from "./gift_rules.js";

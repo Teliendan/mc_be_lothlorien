@@ -1,7 +1,7 @@
 // Population of a new Elven village as a JOB (generators, no @minecraft/server import: elf_village.js passes `engine` = { BlockPermutation, world }, the budget
 // test and tools/village_steps.mjs pass fakes). It runs in loop_marker.js inside the village's ticking areas right after the build, as steps of at most
 // ~128 native block reads, 16 writes and ONE structure placement / elf spawn / entity query (docs/SCRIPT_PERFORMANCE.md): the elves and the furnishing appear
-// over about 0.5-1 s instead of one 74 ms call (owner 2026-11-21, plan village-hitch).
+// over about 0.5-1 s instead of one 74 ms call.
 //   1 posts      the tree pieces' `lothlorien:elf_post` entities (one query), the site of each (home_furnish.js siteOfGen, cells read in paced prefetch steps)
 //   2 homes      elf_rules.js assignHomes decides who stands where; one elf per assignment (spawn + home note in one step), then its pavilion is furnished:
 //                the cells are read, planFurnish plans, <= 16 block writes per step, ONE structure placement per step (a cushion's entity check in the same step),

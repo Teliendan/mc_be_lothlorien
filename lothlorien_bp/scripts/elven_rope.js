@@ -32,7 +32,7 @@ function hasWall(dimension, { x, y, z }, face) {
 
 const heightBounds = (dimension) => ({ minY: dimension.heightRange.min, maxY: dimension.heightRange.max });
 
-// A rope can be 384 pieces long, so every walk over it is counted (owner rule 2026-11-21): a step makes at most ROPE_READS
+// A rope can be 384 pieces long, so every walk over it is counted: a step makes at most ROPE_READS
 // native reads and ROPE_WRITES writes (a piece placed or removed, an item spawn, the hand update, the sound, the arm swing) and then
 // yields. The first step runs at once (a short rope is placed or gone before the call returns, as before); a long one
 // continues as a job. A `budget` ({ reads, writes }) is shared by everything one job does, so a batch of ropes never
@@ -191,7 +191,7 @@ export function dropWholeRope(dimension, location, face, { creative = false, gon
 
 // A rope piece whose rope must go (its wall left, or the neighbouring piece vanished, see support_motion.js): one queue,
 // one job, one read per queued piece. The job walks the rope once; the pieces it removed are air by the time their own
-// entries come up and are skipped, so a 64-piece rope costs one walk, not 64 (owner rule 2026-11-21: counted work).
+// entries come up and are skipped, so a 64-piece rope costs one walk, not 64 (counted work).
 const queuedRopes = new Map(); // "dimension|x,y,z" -> { dimension, location, face }
 let queuedRopeJob = false;
 function* removeQueuedRopes() {
@@ -263,7 +263,7 @@ world.afterEvents.blockExplode.subscribe(({ block, dimension, explodedBlockPermu
 });
 
 // WORKAROUND (docs/workarounds.md in the workspace; re-check after every game update): no component makes a custom block
-// climbable (1.26.52). Remove this when one exists.
+// climbable. Remove this when one exists.
 // Climbing, by script (a custom block cannot be climbable): in a rope cell Jump or forward climbs (levitation), crouch
 // holds your height, and otherwise you sink slowly (slow falling).
 // Jump or walking forward climbs (the movement vector's y is positive forward). Returns the climb speed in blocks per

@@ -1,4 +1,4 @@
-// M4: loaded healers bless injured elves (including themselves), wardens and Harmony Friends.
+// Loaded healers bless injured elves (including themselves), wardens and Harmony Friends.
 // Two local patient queries per healer per second; no per-tick work or recurring world-wide discovery.
 import { system, world } from "@minecraft/server";
 import { onEntity } from "./entity_events.js";
@@ -95,7 +95,7 @@ function blessNearby() {
       if (blessed) {
         try { healer.playAnimation(BLESSING.animation, { blendOutTime: BLESSING.blendOutSeconds }); } catch { /* cosmetic */ }
         if (!renewed.has(healer.id)) particles(healer);
-        if (blessedOther) speak(healer, "healing"); // once per batch, others only (owner), 30 s per healer
+        if (blessedOther) speak(healer, "healing"); // once per batch, others only, 30 s per healer
       }
     } catch { if (!healer.isValid) loaded.delete(id); }
   }

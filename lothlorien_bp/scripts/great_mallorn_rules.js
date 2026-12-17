@@ -8,7 +8,7 @@
 export const NUT_ID = "lothlorien:great_mallorn_nut";
 export const SPROUT_ID = "lothlorien:great_mallorn_nut";
 // The plain giants (tools/build_structures.mjs, CHOSEN roundplain trees; no platform, furnishings or elves).
-// Owner decision 2026-10-16. Structure ids follow the file path
+// Structure ids follow the file path
 // structures/lothlorien/<name>.mcstructure.
 export const PLAIN_TREES = [
   "lothlorien:mallorn_roundplain_02", "lothlorien:mallorn_roundplain_03",
@@ -59,7 +59,7 @@ export const isNatural = (typeId) => NATURAL.test(typeId) && !typeId.includes("s
 // Candidates sit on rings GIFT_MIN..GIFT_MAX blocks from the deer (GIFT_RINGS x GIFT_HEADINGS), all loaded at the default
 // simulation distance (4 chunks) whatever the player's own setting, so every player gets the same walk.
 // Towards the heart: the biome is sampled on a grid (BORDER_STEP) over everything loaded within BORDER_SCAN of the deer; samples
-// of another biome are the known border. The spot farthest from any known border wins (owner, 2026-09-30: the first rule,
+// of another biome are the known border. The spot farthest from any known border wins (the first rule,
 // "farthest ring first, then depth", led to the edge, because a far spot at the edge beat a nearer one deeper in, and the depth
 // probe of a far spot ran into unloaded chunks). Spots within SCORE_SLACK of the best score count as equal; among them the
 // longest walk wins. With no border in sight at all (deep in the heart) every spot ties and the longest walk wins.

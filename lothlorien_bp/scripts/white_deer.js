@@ -9,7 +9,7 @@ import { message } from "./messages.js";
 // The deer is never moved by script. While it guides, it sits in the component group `lothlorien:state_guiding`
 // (entities/white_deer.json), whose follow goal makes the engine's navigator walk it to the nearest guide beacon: an
 // invisible helper entity (entities/guide_beacon.json), one per session, that this script spawns and moves ahead in
-// hops of 8-14 blocks. Several guiding deer close together may follow each other's beacon (accepted by the owner).
+// hops of 8-14 blocks. Several guiding deer close together may follow each other's beacon (accepted).
 import { EntityInitializationCause, EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
 import { onEntity } from "./entity_events.js";
 import { harmonyOf, showStatus } from "./harmony_game.js";
@@ -49,9 +49,9 @@ const isLeashed = (deer) => deer.getComponent("minecraft:leashable")?.isLeashed 
 // Feet height at column (x, z) found from the top: the first ground under air, plants, leaves and logs (a crown over
 // the forest floor is not ground), with two blocks of headroom; undefined for water, an unloaded chunk, no ground, or built
 // ground (planks, carpets, slabs, lanterns, chests: a ray lands on a flet or village deck up in the crown; only isNatural
-// blocks count, R7 2026-11-22).
+// blocks count.
 // Collision is read with block raycasts, which pass through air and passable plants (as in stand() below), not with the Block
-// property isSolid: beta-only, absent from @minecraft/server 2.8.0, it reads undefined and no column had ground (K36, 2026-11-17).
+// property isSolid: beta-only, absent from @minecraft/server 2.8.0, it reads undefined and no column had ground.
 // `tally.n` counts the native calls made (the gift-spot job budgets its steps by it); `tally.why` ("ground", "built", "water",
 // "headroom", "none") and `tally.ground` (the block hit) say how the column ended, for the debug summary.
 function groundFeet(dimension, x, z, tally = { n: 0 }) {
@@ -168,7 +168,7 @@ function storedSpot(deer) {
 }
 
 // Lay one nut at the deer's feet (as the squirrel does), then record lifetime completion. The deer is where the player
-// is told it "bows its head"; the guidance spot's own height is never trusted for the nut (R7: a spot on a flet laid the
+// is told it "bows its head"; the guidance spot's own height is never trusted for the nut (a spot on a flet laid the
 // nut 16 blocks overhead).
 function giveGift(deer, s) {
   const at = { x: deer.location.x, y: deer.location.y + 0.3, z: deer.location.z };
@@ -378,7 +378,7 @@ function walk(s, deer, beacon) {
     if (s.hop.wp.final) return "last hop"; // stood at the last waypoint at the spot
     s.skip.clear();
   } else {
-    if (s.hop.wp.final) return "last hop stuck"; // 5 s without getting closer to the last waypoint: arrived here (R7)
+    if (s.hop.wp.final) return "last hop stuck"; // 5 s without getting closer to the last waypoint: arrived here
     s.skip.add(s.hop.wp.deg);
   }
   let wp = pickWaypoint(deer.location, s.target, standIn(deer.dimension), { bias: s.bias, skip: s.skip });

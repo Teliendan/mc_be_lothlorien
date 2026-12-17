@@ -1,4 +1,4 @@
-// M4 healing and blessing tunables. Rules are pure; make_elves.py also reads BLESSING for the pose.
+// Healing and blessing tunables. Rules are pure; make_elves.py also reads BLESSING for the pose.
 import { ELF_ID, PROFESSIONS } from "./elf_rules.js";
 import { WARDEN_ID } from "./elven_warden_rules.js";
 

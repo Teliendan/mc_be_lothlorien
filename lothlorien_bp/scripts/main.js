@@ -69,7 +69,7 @@ function hostilesInBiome(player) {
   return { inside, total };
 }
 
-// Gameplay "in Lothlorien" (Harmony, Renown): the biome, or a village area recognized as its markers load (owner 2026-10-20: a village on the biome edge counts too;
+// Gameplay "in Lothlorien" (Harmony, Renown): the biome, or a village area recognized as its markers load (a village on the biome edge counts too;
 // the biome itself and its colours stay as generated, the Script API has no biome setter).
 const inBiome = (dimension, location) => biomeAt(dimension, location) === BIOME_ID || (dimension.id === "minecraft:overworld" && inVillageArea(dimension, location));
 
@@ -157,7 +157,7 @@ function onScriptEvent(event) {
   const player = event.sourceEntity;
   if (!player || player.typeId !== PLAYER_ID) return;
   if (handleHarmonyEvent(event, player)) return;
-  if (handleRenownEvent(event, player)) return; // debug: /scriptevent lothlorien:renown [points N | reset | deed <id> | chapter N | offer <request id>]
+  if (handleRenownEvent(event, player)) return; // debug, subcommands: renown_game.js handleRenownEvent
   if (event.id === "lothlorien:depth") {
     reportDepth(player);
     return;
@@ -231,6 +231,6 @@ world.afterEvents.worldLoad.subscribe(() => {
     showStatus,
   });
   startRopeClimbing();
-  // music also while a village is still being planned and built (owner 2026-10-27): village_area.js remembers a village as its first marker loads
+  // music also while a village is still being planned and built: village_area.js remembers a village as its first marker loads
   startVillageMusic(inVillageArea);
 });

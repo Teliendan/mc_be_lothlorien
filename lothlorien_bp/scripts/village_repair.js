@@ -1,13 +1,13 @@
 // Village REPAIRS, run by the loop planner (village_planner.js planGen) on the loaded village, after the links. Pure JS (no Bedrock imports):
 // loop_marker.js writes the result in game, tools/village_sim.mjs and tests/run.mjs run the very same functions.
 //
-// Rope fit (owner screenshot 2026-10-10, flat world "ET"): the central tree hangs `elven_rope_hanging` from tree y 0 to its lower deck. Bedrock's
+// Rope fit (flat world): the central tree hangs `elven_rope_hanging` from tree y 0 to its lower deck. Bedrock's
 // `world_surface` start height counts from the TOP SOLID block, so with the old start height the lowest rope piece replaced the top block of the
 // ground (a hole in the grass), and on uneven ground the rope is buried or ends in the air: the rope is 3 blocks from the trunk axis where the
 // height was sampled. The fit reads the real ground and (a) turns buried rope pieces back into the terrain block in front of them, (b) hangs
 // more pieces down to the ground. The face of the rope is derived from the wall it hangs on, never hard-coded (a piece can be rotated).
 //
-// Root flare (owner 2026-10-10): the balcony and lookout pillars are plus-shaped log columns that run down into the terrain. Where a pillar meets the
+// Root flare: the balcony and lookout pillars are plus-shaped log columns that run down into the terrain. Where a pillar meets the
 // REAL ground it gets 2-4 thin roots: from the first cell beside an arm of the pillar, 1-2 cells out, each a single mallorn log lying on the ground
 // (block_face sideways), only into air or plants. No wood mass: no root cell has more than 2 wood neighbours (the pillar not counted). The pillars are
 // found from the loop markers (a balcony / lookout marker stands 3 / 4 cells from its pillar axis), no layer scan. Not verified in game.
@@ -21,8 +21,7 @@ import { FENCE_IDS, LINKS, POST_IDS } from "./rail_mender_rules.js";
 import { SPOT, spotAt } from "./flora_table.js";
 
 export const ROPE_ID = "lothlorien:elven_rope_hanging";
-// rootReach / flareScan: the whole overworld height (-64..320), so a village on a hilltop still reaches the foot of the hill (owner 2026-10-28:
-// a 48-block reach left a pillar hanging at the far edge of a hilltop village).
+// rootReach / flareScan: the whole overworld height (-64..320), so a village on a hilltop still reaches the foot of the hill (a 48-block reach left a pillar hanging at the far edge of a hilltop village).
 export const WORLD_HEIGHT = 384;
 export const REPAIR = { maxHang: 24, minAbove: 2, scanChunk: 512, flareScan: WORLD_HEIGHT, flareStep: 1, PILLAR_LEAF_CLEAR: 4, rootReach: WORLD_HEIGHT, rootScan: 40 };
 const LEAF_ID = "lothlorien:mallorn_leaves";
@@ -152,7 +151,7 @@ export function* planFlareGen(at, pillar) {
   return { blocks, roots, x: cx, z: cz, ground: med };
 }
 
-// Bare pillar foot (owner 2026-10-10: "the leaves shouldn't start at the ground level, like trees, 4 blocks or such"): the ivy is baked into the piece, which does
+// Bare pillar foot ("the leaves shouldn't start at the ground level, like trees, 4 blocks or such"): the ivy is baked into the piece, which does
 // not know the real ground, so the leaves of the pillar's own ring (cells within 3 of the pillar axis, i.e. 2 of its outer faces) from ground + 1 to ground +
 // REPAIR.PILLAR_LEAF_CLEAR become air. A twig (a log component of the ring with more than one level, no root: roots lie on one level) whose top is within one
 // block above the band loses its tuft, so it is removed whole, with the leaves within 2 of it (in the band). -> { blocks, leaves, twigs } | { error }
@@ -202,15 +201,14 @@ export function* planPillarClearGen(at, pillar, ground) {
 
 // ---- forest floor (style guide 7.8) -------------------------------------------------------------------------------------------------------
 // ---- root down ------------------------------------------------------------------------------------------------------------------------
-// Owner, Test G 2026-10-20: a village is one rigid build at one height, so on a cliff or over a lake its trees (and balcony / lookout pillars)
+// A village is one rigid build at one height, so on a cliff or over a lake its trees (and balcony / lookout pillars)
 // end in the air. planRootDown carries the trunk itself down to the real ground through air, plants, leaves and water and plants it two blocks in.
-// Only the trunk: the braces woven under a deck lie in the same layer y0 as the trunk cells the caller finds (1 high), they are sorted out first (until
-// 2026-12-16 every brace log was carried to the ground too, as a wall).
-// Root flare (owner 2026-12-16: "put the roots down, not in the original place, it looks like a big blob in the middle of the pillar"): the piece has its
+// Only the trunk: the braces woven under a deck lie in the same layer y0 as the trunk cells the caller finds (1 high), they are sorted out first (a brace log is not carried to the ground).
+// Root flare ("put the roots down, not in the original place, it looks like a big blob in the middle of the pillar"): the piece has its
 // flare baked in at the nominal ground (mallorn_wood, 4-5 high, its footprint as logs 8 further down, tools/flet_mallorn.mjs roundFoot). Where the real
 // ground is FLARE_MIN_DROP or more lower, planFlareDown takes it out and sets the same shape on the ground.
 // Water deeper than PROP_DEPTH (o.roots !== false): the flare stands on the bed, and prop roots leave the trunk just above the water, step out and down two
-// blocks per step (every log touches the next by a face, never a thin diagonal), then drop to the bed. No leaves (owner: none under water).
+// blocks per step (every log touches the next by a face, never a thin diagonal), then drop to the bed. No leaves (none under water).
 // A column that meets a village block stays as it is; no ground down to the world floor (REPAIR.rootReach) leaves the whole tree as it is.
 // cells: [[x, z]] log cells of the layer y0. -> { blocks, columns, roots, drop, wet, flare (blocks it moved down, 0 = not moved), branches (planBareTrunkGen), x, z } | { error } | { skip: reason }
 const LOG_FACE = {};
@@ -346,7 +344,7 @@ function* planFlareDownGen(at, trunk, cx, cz, y0) {
   return { blocks, ground, water, base };
 }
 
-// Low branches on the bare part of a stretched trunk (owner 2026-12-16, variant A: not the ivy of the small supports, the bark stays visible): like the
+// Low branches on the bare part of a stretched trunk (variant A: not the ivy of the small supports, the bark stays visible): like the
 // piece's own low branches (village_mallorn.mjs bentBranch), short, bent, with a leaf tuft, every 6-8 blocks from the lowest baked branch down, each on
 // another side than the one above. Only where more than BARE.min blocks are bare, never lower than BARE.ground above the ground or the water, never on the
 // rope side, and only where log, tuft and the BARE.under cells below the tip are free (no hillside, no water, no other build).
@@ -467,7 +465,7 @@ export function* planForestFloorGen(at, rect, trunks, ropeFoot, seed, o = {}) {
   const rOf = (t) => t === central ? FLOOR.rCentral : FLOOR.rTree, pOf = (t) => t === central ? FLOOR.pCentral : FLOOR.pTree, r0Of = (t) => Math.max(1.5, t.r);
   const S = (seed | 0) * 7919;
   // candidate cells: the disc round every trunk; a cell belongs to the trunk it is closest to (in disc fractions)
-  // numeric column keys (no template string per cell: the floor visits thousands of cells and QuickJS GC pauses of 20+ ms were seen, owner DIAG 0.8.9)
+  // numeric column keys (no template string per cell: the floor visits thousands of cells and QuickJS GC pauses of 20+ ms were seen)
   const ck = (x, z) => (x + 32768) * 65536 + (z + 32768);
   const cells = new Map(), due = pace(at);
   for (const t of trunks) {
@@ -559,7 +557,7 @@ export function* planForestFloorGen(at, rect, trunks, ropeFoot, seed, o = {}) {
     if (U(c.x, c.z, S + 5) >= core * pc * 1.4) continue;
     const u = U(c.x, c.z, S + 10);
     let kind;
-    // owner 2026-10-15: no vanilla leaf litter under the village trees (mallorn carpets only), few flowers, in small clusters near the trunk feet
+    // No vanilla leaf litter under the village trees (mallorn carpets only), few flowers, in small clusters near the trunk feet
     if (b.theme === "litter" || b.theme === "drift") kind = u < 0.88 ? "carpet" : "fern";
     else if (b.theme === "fern") kind = u < 0.9 ? "fern" : u < 0.96 ? "golden_fern" : "carpet";
     else kind = u < 0.3 ? "elanor" : u < 0.58 ? "niphredil" : u < 0.8 ? "wild" : u < 0.9 ? "golden_fern" : "carpet";

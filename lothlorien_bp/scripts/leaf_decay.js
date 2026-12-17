@@ -1,11 +1,11 @@
-// Event-driven leaf decay rules (owner 2026-11-08; replaces a script random tick on every natural leaf, which cost a
+// Event-driven leaf decay rules (replaces a script random tick on every natural leaf, which cost a
 // script call per leaf tick and a growing memo). Pure: no @minecraft/server, so tests can run it offline; trees.js
 // wires it to the onBreak hooks and events.
 //
 // Rule: a natural (non-persistent) Mallorn leaf stays while tree wood is at most LEAF_REACH leaf steps away (a leaf next to
 // wood is 1 step). Leaves of any species carry the path. Leaves only re-check when a log, wood or leaf next to them is
 // destroyed (findDecay) or placed (findRescue), so a standing forest costs nothing. A leaf found cut off is only marked
-// as decaying; the game's own random tick breaks it later, at vanilla pace (owner 2026-11-08).
+// as decaying; the game's own random tick breaks it later, at vanilla pace.
 
 export const LEAF_REACH = 10;
 // A leaf whose wood path can change through a cell is at most LEAF_REACH steps from it, and the rest of its path to wood
@@ -29,7 +29,7 @@ const SPAN = 2048, HALF = SPAN / 2;
 // Leaves within SEARCH_STEPS of the origins (an origin that is itself a leaf counts as step 0), each with its steps to
 // wood inside the searched set when that is at most LEAF_REACH (`reach`). Wood and unreadable cells count as wood.
 // Returns undefined past MAX_SEARCH_LEAVES.
-// Step budget (owner rule 2026-11-21, tablet target): one step makes at most `yieldEvery` + 5 fresh native reads (a cell's six neighbours are read before the
+// Step budget (tablet target): one step makes at most `yieldEvery` + 5 fresh native reads (a cell's six neighbours are read before the
 // check; the default 120 keeps that under 128) and walks at most PURE_STEP cells of pure bookkeeping.
 export const STEP_READS = 120, PURE_STEP = 256;
 function* survey(classify, origins, yieldEvery) {

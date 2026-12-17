@@ -1,4 +1,4 @@
-// Small helpers shared by the creature, trade and Renown scripts (LM-09): chat lines, player lookup, entity reads, held-item
+// Small helpers shared by the creature, trade and Renown scripts: chat lines, player lookup, entity reads, held-item
 // consumption, natural-spawn judging and the guide beacon's two moves. Block and biome helpers live in world_util.js, which stays
 // free of @minecraft/server so rule modules may import it; these need the API.
 import { world } from "@minecraft/server";

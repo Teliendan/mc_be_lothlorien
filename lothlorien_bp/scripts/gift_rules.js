@@ -1,4 +1,4 @@
-// M5 balance values. Generators and runtime share this file; regenerate assets/tables after edits.
+// Balance values. Generators and runtime share this file; regenerate assets/tables after edits.
 export const BOW_ID = "lothlorien:bow";
 export const ARROW_ID = "lothlorien:galadhrim_arrow";
 export const BOW = { drawSeconds: 0.6, durability: 384, enchantability: 1, useSeconds: 3600,

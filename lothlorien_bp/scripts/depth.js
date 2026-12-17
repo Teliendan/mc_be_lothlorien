@@ -36,8 +36,8 @@ function levelFor(borderDistance) {
 // sample(dx, dz) returns the biome id at that surface offset, or undefined when it cannot be
 // read (unloaded chunk). `transparent` ids (rivers) count as inside the biome.
 // Returns { level, distance, beyond, complete }: distance is the radius of the first ring with
-// a readable foreign point (Infinity if none observed through `beyond`). Owner
-// policy2026-10-20: skip unreadable outer points and keep looking, preferring an
+// a readable foreign point (Infinity if none observed through `beyond`).
+// Skip unreadable outer points and keep looking, preferring an
 // optimistic heart to underestimating newly loaded forest. `complete:false`
 // retains missing-data uncertainty; distance/beyond then describe observations,
 // not a guaranteed distance from an unseen border. The centre must be readable.

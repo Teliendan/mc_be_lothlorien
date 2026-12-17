@@ -71,13 +71,11 @@ export function brakes(dy, downSpeed) {
 }
 
 // Climbing, by script: vanilla makes only ladders, vines and scaffolding climbable and a custom block cannot be
-// (no component, checked 2026-10-02). While a player stands in a rope cell, Jump or walking forward climbs (levitation)
-// and otherwise the player sinks slowly (slow falling). This is the version that worked in game (owner). Two others
-// failed: teleporting a small step every tick (jumpy, no way down) and steering the velocity with applyKnockback
-// (not worked out). The effects' HUD icons show whatever showParticles says: see TECHNICAL_NOTES.md "Elven rope" for what to do.
+// (no component). While a player stands in a rope cell, Jump or walking forward climbs (levitation)
+// and otherwise the player sinks slowly (slow falling). [in game]. Teleport steps do not work (jumpy, no way down). The effects' HUD icons show whatever showParticles says: see TECHNICAL_NOTES.md "Elven rope" for what to do.
 export const CLIMB = {
   effectTicks: 4, // short, re-applied every tick and removed on leaving (only while this short: see elven_rope.js ours())
-  // blocks per second; a vanilla ladder speeds up to about 4 both up and down (owner, tools/dev_scripts/ladder_speed.js)
+  // blocks per second; a vanilla ladder speeds up to about 4 both up and down (tools/dev_scripts/ladder_speed.js)
   jumpSpeed: 4,
   forwardSpeed: 4,
   downSpeed: 4, // slow falling alone keeps speeding up (7+ on a long rope); brakes() holds it here

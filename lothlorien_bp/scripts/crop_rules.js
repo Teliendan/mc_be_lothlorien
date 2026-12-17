@@ -1,7 +1,7 @@
 // Pure: Western Corn growth rules (tests/run.mjs imports this).
 export const MAX_GROWTH = 7;
 
-// Preserve approved baseline rates at uncrowded fertility10 wet/4 dry;
+// Preserve the approved baseline rates at uncrowded fertility (10 wet / 4 dry);
 // wheat-like soil layout/crowding reduces packed corn's growth probability.
 // These are random-tick probabilities, not verified real-time growth durations.
 // Highest possible result (dry centre cell, all eight neighbours wet farmland): lets the caller roll before reading the 3x3.
