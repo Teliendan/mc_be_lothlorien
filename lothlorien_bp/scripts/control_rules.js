@@ -26,7 +26,7 @@ export function pairedDoorHinge(facing, typeId, left, right) {
   const match = (neighbor, hingeRight) => neighbor?.typeId === typeId &&
     neighbor.permutation.getState("minecraft:cardinal_direction") === facing &&
     neighbor.permutation.getState("minecraft:multi_block_part") === 0 &&
-    neighbor.permutation.getState("lothlorien:hinge_right") === hingeRight;
+    neighbor.permutation.getState("tel_lothlorien:hinge_right") === hingeRight;
   const leftPair = match(left, false), rightPair = match(right, true);
   if (leftPair && !rightPair) return true;
   if (rightPair && !leftPair) return false;

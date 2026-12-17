@@ -2,7 +2,7 @@
 
     python -B mods/lothlorien/tools/make_nectar_dew.py
 
-Output (overwritten every run): lothlorien_rp/textures/items/{mallorn_nectar,dew_bottle,morning_dew}.png
+Output (overwritten every run): lothlorien_rp/textures/tel/lothlorien/items/{mallorn_nectar,dew_bottle,morning_dew}.png
 (vanilla empty bottle with a coloured fill; needs reference/vanilla, see tools/refresh_vanilla_ref.ps1).
 """
 from pathlib import Path
@@ -37,7 +37,7 @@ def icon(palette, first_row, sparks=()):
 
 
 def main():
-    out = RP / "textures/items"
+    out = RP / "textures/tel/lothlorien/items"
     out.mkdir(parents=True, exist_ok=True)
     icon(GOLD, 9, sparks=((7, 11),)).save(out / "mallorn_nectar.png")
     icon(DEW, 12).save(out / "dew_bottle.png")

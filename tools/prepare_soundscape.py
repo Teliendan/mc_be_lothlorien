@@ -33,24 +33,24 @@ RATE = 48000
 # output (relative to RP), master, kind, options. Owner picks; 8 s fade-outs on music 2, 4-6
 # (a tester heard abrupt ends; a plain fade beat a cut at a quiet gap, no reverb tail).
 TAKES = (
-    ("ambient/lothlorien/shrine_tone_1", "shrine_tone_s321", "sfx", {}),
+    ("tel/lothlorien/ambient/shrine_tone_1", "shrine_tone_s321", "sfx", {}),
     # owner: the ends sound silent (a low drone a small speaker drops); cut seconds into the trimmed take
-    ("ambient/lothlorien/shrine_tone_2", "shrine_tone_s322", "sfx", {"cut": 8.0, "fade_out": 2.0}),
-    ("ambient/lothlorien/shrine_tone_3", "shrine_tone_s323", "sfx", {"cut": 10.0}),
-    ("ambient/lothlorien/shrine_tone_4", "shrine_tone_long_s322", "sfx", {"cut": 17.5}),
-    ("ambient/lothlorien/shrine_bell", "shrine_bell_s322", "sfx", {}),
-    ("ambient/lothlorien/memorial_tones_1", "memorial_tones_s321", "sfx", {}),
-    ("ambient/lothlorien/memorial_tones_2", "memorial_tones_s322", "sfx", {}),
-    ("ambient/lothlorien/memorial_harp_1", "memorial_harp_s321", "sfx", {}),
-    ("ambient/lothlorien/memorial_harp_2", "memorial_harp_s322", "sfx", {}),
-    ("music/lothlorien/village_1", "music/harp_flute_s411", "music", {"cut": 86.0}),  # weak after the drop at 86 s
-    ("music/lothlorien/village_2", "music/harp_solo_s402", "music", {"fade_out": 8.0}),
-    ("music/lothlorien/village_3", "music/harp_flute_s431", "music", {"fade_out": 8.0}),  # abrupt ending
-    ("music/lothlorien/village_4", "music/harp_flute_s432", "music", {"fade_out": 8.0}),
-    ("music/lothlorien/village_5", "music/harp_flute_s433", "music", {"fade_out": 8.0}),
-    ("music/lothlorien/village_6", "music/harp_solo_s451", "music", {"fade_out": 8.0}),
+    ("tel/lothlorien/ambient/shrine_tone_2", "shrine_tone_s322", "sfx", {"cut": 8.0, "fade_out": 2.0}),
+    ("tel/lothlorien/ambient/shrine_tone_3", "shrine_tone_s323", "sfx", {"cut": 10.0}),
+    ("tel/lothlorien/ambient/shrine_tone_4", "shrine_tone_long_s322", "sfx", {"cut": 17.5}),
+    ("tel/lothlorien/ambient/shrine_bell", "shrine_bell_s322", "sfx", {}),
+    ("tel/lothlorien/ambient/memorial_tones_1", "memorial_tones_s321", "sfx", {}),
+    ("tel/lothlorien/ambient/memorial_tones_2", "memorial_tones_s322", "sfx", {}),
+    ("tel/lothlorien/ambient/memorial_harp_1", "memorial_harp_s321", "sfx", {}),
+    ("tel/lothlorien/ambient/memorial_harp_2", "memorial_harp_s322", "sfx", {}),
+    ("tel/lothlorien/music/village_1", "music/harp_flute_s411", "music", {"cut": 86.0}),  # weak after the drop at 86 s
+    ("tel/lothlorien/music/village_2", "music/harp_solo_s402", "music", {"fade_out": 8.0}),
+    ("tel/lothlorien/music/village_3", "music/harp_flute_s431", "music", {"fade_out": 8.0}),  # abrupt ending
+    ("tel/lothlorien/music/village_4", "music/harp_flute_s432", "music", {"fade_out": 8.0}),
+    ("tel/lothlorien/music/village_5", "music/harp_flute_s433", "music", {"fade_out": 8.0}),
+    ("tel/lothlorien/music/village_6", "music/harp_solo_s451", "music", {"fade_out": 8.0}),
 )
-REST = "music/lothlorien/village_rest"  # 10 s of silence, looped between pieces
+REST = "tel/lothlorien/music/village_rest"  # 10 s of silence, looped between pieces
 
 
 def db(v):
@@ -226,7 +226,7 @@ def _run(args):
         print(f"{dest}: {seconds:.2f}s, {decoded.shape[1]} ch, peak {peak:.1f} dBFS")
         name = Path(dest).name
         if name.startswith("village_") and name != "village_rest":
-            pieces[f"music.lothlorien.{name.replace('_', '.')}"] = math.ceil(seconds * 20)
+            pieces[f"music.tel_lothlorien.{name.replace('_', '.')}"] = math.ceil(seconds * 20)
     if skipped:
         print(f"skipped (master not in this clone, tick lengths taken from the shipped files): {', '.join(skipped)}")
     shipped = dict(re.findall(r'id: "([^"]+)", ticks: (\d+)', RULES.read_text(encoding="utf-8")))

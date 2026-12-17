@@ -3,7 +3,7 @@
 //   banner_<design>_<facing>   a wall banner (4 designs x 4 facings)
 //   pot_<plant>                a flower pot with its plant (block entity), or empty
 //   cushion_<variant>          a native cushion actor on a structure void cell
-// Run from mods/lothlorien: node tools/build_furnish.mjs   (writes lothlorien_bp/structures/lothlorien/furnish/*.mcstructure)
+// Run from mods/tel_lothlorien: node tools/build_furnish.mjs   (writes lothlorien_bp/structures/tel_lothlorien/furnish/*.mcstructure)
 import { mkdirSync, writeFileSync, readdirSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,7 +22,7 @@ export function furnishStructures() {
   return out;
 }
 if (process.argv[1] && process.argv[1].endsWith("build_furnish.mjs")) {
-  const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "lothlorien_bp", "structures", "lothlorien", "furnish");
+  const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "lothlorien_bp", "structures", "tel_lothlorien", "furnish");
   mkdirSync(dir, { recursive: true });
   for (const f of readdirSync(dir)) unlinkSync(join(dir, f));
   for (const s of furnishStructures()) writeFileSync(join(dir, s.file), s.buffer);

@@ -5,8 +5,8 @@ import { readFileSync } from "node:fs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const body = read("../lothlorien_bp/blocks/star_canopy.json")["minecraft:block"];
-const table = read("../lothlorien_bp/loot_tables/blocks/star_canopy.json");
-const id = "lothlorien:star_canopy", route = "loot_tables/blocks/star_canopy.json";
+const table = read("../lothlorien_bp/loot_tables/tel/lothlorien/blocks/star_canopy.json");
+const id = "tel_lothlorien:star_canopy", route = "loot_tables/tel/lothlorien/blocks/star_canopy.json";
 
 function assertCollection(block, loot) {
   assert.equal(block.components["minecraft:loot"], route);

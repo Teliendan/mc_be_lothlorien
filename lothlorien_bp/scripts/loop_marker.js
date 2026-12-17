@@ -1,15 +1,15 @@
 // Village loop planner, runtime side.
 //
 // Jigsaw only grows a tree. Every platform piece of an Elven village (central tree, node trees, towers, railing / balcony / lookout ends) carries
-// invisible `lothlorien:loop_marker` entities. The FIRST marker that loads (the first tree that comes into simulation range, or the first one
+// invisible `tel_lothlorien:loop_marker` entities. The FIRST marker that loads (the first tree that comes into simulation range, or the first one
 // spawned by worldgen) starts ONE planner for its whole village; village_planner.js decides, this file only loads the village and writes:
 //   1 queue      markers wait 5 ticks, then queue up; one planner runs at a time; a marker inside a rectangle that is being planned, was planned
-//                ("lothlorien:village_plans" done-list on the world) or failed this session is dropped / removed.
+//                ("tel_lothlorien:village_plans" done-list on the world) or failed this session is dropped / removed.
 //   2 load       script ticking areas (world.tickingAreaManager) around the known markers, grown round by round until no new marker shows up
 //                (discoverVillage), so the planner never depends on where the player stands. The areas are removed again in `finally`.
 //   3 plan       planGen on the blocks of that area (budget 3 extra links), run as a job (yields, no long tick).
 //   4 build      all picks are written in the same job (2 ms slices, a time check every WRITES_PER_CHECK writes), then every marker in the area is removed.
-//   5 populate   civilian elves: the tree pieces' `lothlorien:elf_post` entities are read, assigned and replaced by elves, their homes furnished, as a job in steps (village_populate.js).
+//   5 populate   civilian elves: the tree pieces' `tel_lothlorien:elf_post` entities are read, assigned and replaced by elves, their homes furnished, as a job in steps (village_populate.js).
 //   6 clear      every minecraft:light_block_0 of the village (the worldgen headroom shield) becomes air, so beds work (village_clear.js); still inside the
 //                ticking areas, which are released afterwards. Existing, already built villages keep their shield.
 // The planner is one-shot: no polling, no retry loop. A failed run (quota, timeout, error) keeps the markers; they retry after world re-entry, at
@@ -31,12 +31,12 @@ export { sliced, stepSummary }; // tests drive them with a mock clock
 // until this many ms are used, then yields once; without it the job may advance only ONE inner step per tick (about 200 steps = 10 s).
 const START_DELAY_TICKS = 5, SETTLE_TICKS = 40, AREA_TIMEOUT_TICKS = 600, JOB_SLICE_MS = 2;
 const ENGINE = { BlockPermutation, BlockVolume }; // the pure build module (village_build.js) imports nothing from @minecraft/server
-const TRIES = "lothlorien:loop_tries", DONE = VILLAGE_PLANS;
+const TRIES = "tel_lothlorien:loop_tries", DONE = VILLAGE_PLANS;
 const seen = new Set(), queue = [], failed = [];
 let claim = null, running = false, loggedQuota = false, areaAttempt = 0;
 
 // Stage logging: all diagnostics (start, timings, per-merge/pick/repair/rejected lines, the run summary, silent exits) log only in debug mode,
-// which `/scriptevent lothlorien:debug` switches on (village_debug.js). Only failures ("gave up", elf population errors) log unconditionally.
+// which `/scriptevent tel_lothlorien:debug` switches on (village_debug.js). Only failures ("gave up", elf population errors) log unconditionally.
 const dlog = (msg) => { if (villageDebug()) console.warn(`[lothlorien] planner: (debug) ${msg}`); };
 const log = (msg) => console.warn(`[lothlorien] planner: ${msg}`);
 
@@ -55,7 +55,7 @@ function removeMarkers(dimension, r) {
 }
 
 async function planVillageAt(entity, trigger) {
-  const dimension = entity.dimension, first = cellOf(entity), tam = world.tickingAreaManager, base = `lothlorien_village_${first[0]}_${first[2]}_${++areaAttempt}`;
+  const dimension = entity.dimension, first = cellOf(entity), tam = world.tickingAreaManager, base = `tel_lothlorien_village_${first[0]}_${first[2]}_${++areaAttempt}`;
   const areas = new Map();
   let ended = false;
   const removeArea = (id) => {

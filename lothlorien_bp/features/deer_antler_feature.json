@@ -2,12 +2,12 @@
   "format_version": "1.21.40",
   "minecraft:single_block_feature": {
     "description": {
-      "identifier": "lothlorien:deer_antler_feature"
+      "identifier": "tel_lothlorien:deer_antler_feature"
     },
     "places_block": [
       {
         "block": {
-          "name": "lothlorien:deer_antler",
+          "name": "tel_lothlorien:deer_antler",
           "states": {
             "minecraft:block_face": "up",
             "minecraft:cardinal_direction": "north"
@@ -17,7 +17,7 @@
       },
       {
         "block": {
-          "name": "lothlorien:deer_antler",
+          "name": "tel_lothlorien:deer_antler",
           "states": {
             "minecraft:block_face": "up",
             "minecraft:cardinal_direction": "west"
@@ -27,7 +27,7 @@
       },
       {
         "block": {
-          "name": "lothlorien:deer_antler",
+          "name": "tel_lothlorien:deer_antler",
           "states": {
             "minecraft:block_face": "up",
             "minecraft:cardinal_direction": "south"
@@ -37,7 +37,7 @@
       },
       {
         "block": {
-          "name": "lothlorien:deer_antler",
+          "name": "tel_lothlorien:deer_antler",
           "states": {
             "minecraft:block_face": "up",
             "minecraft:cardinal_direction": "east"

@@ -3,7 +3,7 @@
     python -B mods/lothlorien/tools/make_swan_squirrel.py [--preview DIR]
 
 Output (overwritten every run): lothlorien_rp/models/entity/{swan,squirrel}.geo.json,
-lothlorien_rp/textures/entity/swan/swan.png, lothlorien_rp/textures/entity/squirrel/squirrel_{brown,russet,dark}.png.
+lothlorien_rp/textures/tel/lothlorien/entity/swan/swan.png, lothlorien_rp/textures/tel/lothlorien/entity/squirrel/squirrel_{brown,russet,dark}.png.
 Same method as make_songbird.py (shelf-packed box UV, every face painted by rule, colour ramps dark -> light, light
 from the top and front). Rotation-free models (the swan's curved neck is stepped boxes), so no bone sign to get wrong.
 Owner brief 2026-10-02: no gold or silver on the animals; the swan is plain white, the squirrel brown. Not seen in game yet.
@@ -197,7 +197,7 @@ def swan_paint(pt, name, f):
 
 
 def build_swan():
-    geo, uvs = geometry("geometry.lothlorien.swan", SWAN_BONES, SWAN_CUBES, SW, SH, (2.5, 2.0))
+    geo, uvs = geometry("geometry.tel_lothlorien.swan", SWAN_BONES, SWAN_CUBES, SW, SH, (2.5, 2.0))
     pt = Painter(SW, SH)
     for cname, _b, _o, size, _r in SWAN_CUBES:
         swan_paint(pt, cname, faces(*uvs[cname], size))
@@ -295,8 +295,8 @@ def squirrel_paint(pt, pal, name, f):
 
 
 def build_squirrel(coat):
-    geo, uvs = geometry("geometry.lothlorien.squirrel", SQUIRREL_BONES, SQUIRREL_CUBES, QW, QH, (1.0, 1.0))
-    # where it digs: between the front paws, under the chin, 1.5 px up (crumbs of animation.lothlorien.squirrel.dig); an own bone,
+    geo, uvs = geometry("geometry.tel_lothlorien.squirrel", SQUIRREL_BONES, SQUIRREL_CUBES, QW, QH, (1.0, 1.0))
+    # where it digs: between the front paws, under the chin, 1.5 px up (crumbs of animation.tel_lothlorien.squirrel.dig); an own bone,
     # so it stays put while the body moves. Not on the ground: a crumb that starts in the floor can stick there (2026-12-16)
     geo["minecraft:geometry"][0]["bones"].append({"name": "ground", "pivot": [0, 0, 0], "locators": {"dig": [0, 1.5, -4]}})
     pt = Painter(QW, QH)
@@ -308,16 +308,16 @@ def build_squirrel(coat):
 
 def main():
     (RP / "models/entity").mkdir(parents=True, exist_ok=True)
-    (RP / "textures/entity/swan").mkdir(parents=True, exist_ok=True)
-    (RP / "textures/entity/squirrel").mkdir(parents=True, exist_ok=True)
+    (RP / "textures/tel/lothlorien/entity/swan").mkdir(parents=True, exist_ok=True)
+    (RP / "textures/tel/lothlorien/entity/squirrel").mkdir(parents=True, exist_ok=True)
     imgs = {}
     geo, img = build_swan()
-    img.save(RP / "textures/entity/swan/swan.png")
+    img.save(RP / "textures/tel/lothlorien/entity/swan/swan.png")
     write_json(RP / "models/entity/swan.geo.json", geo)
     imgs["swan"] = img
     for coat in COATS:
         geo, img = build_squirrel(coat)
-        img.save(RP / f"textures/entity/squirrel/squirrel_{coat}.png")
+        img.save(RP / f"textures/tel/lothlorien/entity/squirrel/squirrel_{coat}.png")
         imgs[f"squirrel_{coat}"] = img
     write_json(RP / "models/entity/squirrel.geo.json", geo)
     if "--preview" in sys.argv:

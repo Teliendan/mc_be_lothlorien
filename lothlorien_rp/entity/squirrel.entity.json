@@ -2,36 +2,36 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:squirrel",
+      "identifier": "tel_lothlorien:squirrel",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "brown": "textures/entity/squirrel/squirrel_brown",
-        "russet": "textures/entity/squirrel/squirrel_russet",
-        "dark": "textures/entity/squirrel/squirrel_dark"
+        "brown": "textures/tel/lothlorien/entity/squirrel/squirrel_brown",
+        "russet": "textures/tel/lothlorien/entity/squirrel/squirrel_russet",
+        "dark": "textures/tel/lothlorien/entity/squirrel/squirrel_dark"
       },
       "geometry": {
-        "default": "geometry.lothlorien.squirrel"
+        "default": "geometry.tel_lothlorien.squirrel"
       },
       "animations": {
-        "idle": "animation.lothlorien.squirrel.idle",
-        "walk": "animation.lothlorien.squirrel.walk",
+        "idle": "animation.tel_lothlorien.squirrel.idle",
+        "walk": "animation.tel_lothlorien.squirrel.walk",
         "look_at_target": "animation.common.look_at_target",
-        "dig": "animation.lothlorien.squirrel.dig",
-        "dig_controller": "controller.animation.lothlorien.squirrel.dig"
+        "dig": "animation.tel_lothlorien.squirrel.dig",
+        "dig_controller": "controller.animation.tel_lothlorien.squirrel.dig"
       },
       "sound_effects": {
-        "dig": "mob.lothlorien.squirrel.dig"
+        "dig": "mob.tel_lothlorien.squirrel.dig"
       },
       "particle_effects": {
-        "crumbs": "lothlorien:dig_crumbs"
+        "crumbs": "tel_lothlorien:dig_crumbs"
       },
       "scripts": {
         "animate": [
           "idle",
           {
-            "look_at_target": "!query.property('lothlorien:digging')"
+            "look_at_target": "!query.property('tel_lothlorien:digging')"
           },
           {
             "walk": "query.modified_move_speed > 0.01"
@@ -40,10 +40,10 @@
         ]
       },
       "render_controllers": [
-        "controller.render.lothlorien.squirrel"
+        "controller.render.tel_lothlorien.squirrel"
       ],
       "spawn_egg": {
-        "texture": "lothlorien:spawn_egg_squirrel"
+        "texture": "tel_lothlorien:spawn_egg_squirrel"
       }
     }
   }

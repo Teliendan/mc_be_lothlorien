@@ -2,7 +2,7 @@
   "format_version": "1.26.50",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:suspicious_stew_from_elanor"
+      "identifier": "tel_lothlorien:suspicious_stew_from_elanor"
     },
     "tags": [
       "crafting_table"
@@ -19,12 +19,12 @@
         "item": "minecraft:bowl"
       },
       "F": {
-        "item": "lothlorien:elanor"
+        "item": "tel_lothlorien:elanor"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:elanor"
+        "item": "tel_lothlorien:elanor"
       }
     ],
     "result": {

@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_slab",
+      "identifier": "tel_lothlorien:mallorn_slab",
       "traits": {
         "minecraft:placement_position": {
           "enabled_states": [
@@ -37,18 +37,18 @@
         "particle_count": 48
       },
       "minecraft:map_color": "#c7c7c7",
-      "minecraft:geometry": "geometry.lothlorien.mallorn_slab_bottom",
+      "minecraft:geometry": "geometry.tel_lothlorien.mallorn_slab_bottom",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_planks",
+          "texture": "tel_lothlorien:mallorn_planks",
           "render_method": "opaque"
         }
       },
       "minecraft:item_visual": {
-        "geometry": "geometry.lothlorien.mallorn_slab_bottom",
+        "geometry": "geometry.tel_lothlorien.mallorn_slab_bottom",
         "material_instances": {
           "*": {
-            "texture": "lothlorien:mallorn_planks",
+            "texture": "tel_lothlorien:mallorn_planks",
             "render_method": "opaque"
           }
         }
@@ -99,7 +99,7 @@
       {
         "condition": "q.block_state('minecraft:vertical_half') == 'top'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_slab_top",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_slab_top",
           "minecraft:collision_box": [
             {
               "min": [

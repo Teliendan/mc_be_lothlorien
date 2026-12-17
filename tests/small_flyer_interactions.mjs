@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createWorld, stack } from './fixtures/bottle_runtime.mjs';
-const GLASS='minecraft:glass_bottle', BOTTLE='lothlorien:bottle_of_fireflies';
+const GLASS='minecraft:glass_bottle', BOTTLE='tel_lothlorien:bottle_of_fireflies';
 const read=path=>JSON.parse(readFileSync(new URL('../lothlorien_bp/'+path,import.meta.url),'utf8'));
 let cases=0;
 async function test(name,fn){await fn(await createWorld());cases++;console.log('ok   small flyers: '+name);}
@@ -79,7 +79,7 @@ await test('a full inventory refuses the catch: firefly and bottles stay, the pl
     e.catch(p,f); e.flush();
     assert.equal(f.isValid,true); assert.equal(p.held.amount,3); assert.equal(e.drops.length,0); assert.equal(p.inventory.length,0);
     assert.deepEqual(p.sounds,['bundle.insert_fail']); assert.equal(p.messages.length,1);
-    assert.equal(p.messages[0].translate,'lothlorien.message.firefly.inventory_full');
+    assert.equal(p.messages[0].translate,'tel_lothlorien.message.firefly.inventory_full');
     p.full=false; e.catch(p,f); e.flush();
     assert.equal(f.isValid,false); assert.equal(p.held.amount,creative?3:2); assert.equal(p.messages.length,1);
     assert.equal(p.inventory.at(-1).typeId,BOTTLE);

@@ -7,13 +7,13 @@ import { swingArm } from "./swing.js";
 // Custom block components for the Mallorn wood set (TECHNICAL_NOTES.md "Mallorn wood set").
 // Stripping logs and merging slabs are world events (see bottom), not block components: a block
 // component's onPlayerInteract swallows block placement against that block (logs could not be built on).
-//   lothlorien:toggleable {block_state,..} open/close on interact (trapdoor, fence gate)
-//   lothlorien:door {block_state,..}       same for the 2-part door, plus hinge choice on placement
-//   lothlorien:button {ticks}              press: powered for `ticks`, then released
-//   lothlorien:pressure_plate              powered while any entity stands in the block
-//   lothlorien:redstone_toggle {..}        trapdoor/gate/door open while powered (edge-detected)
+//   tel_lothlorien:toggleable {block_state,..} open/close on interact (trapdoor, fence gate)
+//   tel_lothlorien:door {block_state,..}       same for the 2-part door, plus hinge choice on placement
+//   tel_lothlorien:button {ticks}              press: powered for `ticks`, then released
+//   tel_lothlorien:pressure_plate              powered while any entity stands in the block
+//   tel_lothlorien:redstone_toggle {..}        trapdoor/gate/door open while powered (edge-detected)
 
-const NS = "lothlorien";
+const NS = "tel_lothlorien";
 
 function setState(block, name, value) {
   block.setPermutation(block.permutation.withState(name, value));
@@ -100,16 +100,16 @@ const stuckProjectile = (block) =>
   block.dimension.getEntities({ location: block.center(), maxDistance: 1 }).some((e) => PRESSERS.has(e.typeId));
 
 const components = {
-  "lothlorien:toggleable": {
+  "tel_lothlorien:toggleable": {
     onPlayerInteract({ block, player }, { params }) { toggleOpen(block, params, player?.location); },
   },
 
-  "lothlorien:gate_wall": {
+  "tel_lothlorien:gate_wall": {
     onPlace({ block }) { updateGateWall(block); },
     onRandomTick({ block }) { updateGateWall(block); },
   },
 
-  "lothlorien:door": {
+  "tel_lothlorien:door": {
     beforeOnPlayerPlace(event) {
       const perm = event.permutationToPlace;
       const facing = perm.getState("minecraft:cardinal_direction");
@@ -126,7 +126,7 @@ const components = {
 
   // Redstone opening. The engine also sends redstone updates on placement and chunk load, so the
   // block stores the last power state it acted on and only reacts to a real change; open follows power.
-  "lothlorien:redstone_toggle": {
+  "tel_lothlorien:redstone_toggle": {
     onRedstoneUpdate({ block, dimension, powerLevel }, { params }) {
       const parts = block.getParts?.() ?? [block];
       const powered = Math.max(powerLevel, ...parts.map((p) => p.getRedstonePower() ?? 0)) > 0;
@@ -140,10 +140,10 @@ const components = {
     },
   },
 
-  "lothlorien:button": {
+  "tel_lothlorien:button": {
     onPlayerInteract({ block }) { pressButton(block); },
   },
-  "lothlorien:button_release": {
+  "tel_lothlorien:button_release": {
     // Powered-only looping native tick (every 30 ticks): no idle callbacks or lost JS timeout after reload.
     // A stuck arrow keeps the button pressed until the next tick finds it gone.
     onTick({ block, dimension }) {
@@ -153,7 +153,7 @@ const components = {
     },
   },
 
-  "lothlorien:pressure_plate": {
+  "tel_lothlorien:pressure_plate": {
     // minecraft:tick polls; the plate has no collision so step events are not relied on.
     onTick({ block, dimension }) {
       const { x, y, z } = block.location;
@@ -174,13 +174,13 @@ const components = {
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
   // literal ids, so the workspace verifier can match them against the block JSON
-  blockComponentRegistry.registerCustomComponent("lothlorien:toggleable", components["lothlorien:toggleable"]);
-  blockComponentRegistry.registerCustomComponent("lothlorien:door", components["lothlorien:door"]);
-  blockComponentRegistry.registerCustomComponent("lothlorien:redstone_toggle", components["lothlorien:redstone_toggle"]);
-  blockComponentRegistry.registerCustomComponent("lothlorien:button", components["lothlorien:button"]);
-  blockComponentRegistry.registerCustomComponent("lothlorien:button_release", components["lothlorien:button_release"]);
-  blockComponentRegistry.registerCustomComponent("lothlorien:pressure_plate", components["lothlorien:pressure_plate"]);
-  blockComponentRegistry.registerCustomComponent("lothlorien:gate_wall", components["lothlorien:gate_wall"]);
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:toggleable", components["tel_lothlorien:toggleable"]);
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:door", components["tel_lothlorien:door"]);
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:redstone_toggle", components["tel_lothlorien:redstone_toggle"]);
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:button", components["tel_lothlorien:button"]);
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:button_release", components["tel_lothlorien:button_release"]);
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:pressure_plate", components["tel_lothlorien:pressure_plate"]);
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:gate_wall", components["tel_lothlorien:gate_wall"]);
 });
 
 // A placed or broken block re-checks the Mallorn gates beside it (explosions and pistons are left to the gate's sparse
@@ -286,7 +286,7 @@ function barkChips(block, blockFace) {
   const [x, y, z] = FACE_OFFSET[blockFace], at = block.center();
   const variables = new MolangVariableMap();
   variables.setVector3("variable.normal", { x, y, z });
-  block.dimension.spawnParticle("lothlorien:bark_chips", { x: at.x + x * 0.6, y: at.y + y * 0.6, z: at.z + z * 0.6 }, variables);
+  block.dimension.spawnParticle("tel_lothlorien:bark_chips", { x: at.x + x * 0.6, y: at.y + y * 0.6, z: at.z + z * 0.6 }, variables);
 }
 
 function mergeSlab(target, double, player, itemStack) {

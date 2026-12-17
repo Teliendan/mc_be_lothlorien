@@ -4,14 +4,14 @@ import { system } from "@minecraft/server";
 // arm swing, also in first person; native item use and place sound):
 //  - both covers are `minecraft:replaceable`, like vanilla leaf litter, so the engine puts a placement aimed at a cover
 //    (any face, or a neighbour face pointing into its cell) into the cover's own cell;
-//  - `lothlorien:cover_stack` turns placing the same cover there into the old permutation with one more segment
+//  - `tel_lothlorien:cover_stack` turns placing the same cover there into the old permutation with one more segment
 //    (direction, dew and grass top kept) and refuses a full cover. Any other block replaces the cover, as in vanilla
 //    (grass_overlay.js gives the grass back under it).
 // Configured by tools/configure_support.py, which also keeps a cover off the top of another cover.
-const AMOUNT = "lothlorien:amount", MAX_AMOUNT = 4;
+const AMOUNT = "tel_lothlorien:amount", MAX_AMOUNT = 4;
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("lothlorien:cover_stack", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:cover_stack", {
     beforeOnPlayerPlace(event) {
       if (event.block.typeId !== event.permutationToPlace.type.id) return;
       const existing = event.block.permutation, amount = existing.getState(AMOUNT);

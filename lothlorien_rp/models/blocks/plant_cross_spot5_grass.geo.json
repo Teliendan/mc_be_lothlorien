@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.plant_cross_spot5_grass",
+        "identifier": "geometry.tel_lothlorien.plant_cross_spot5_grass",
         "texture_width": 16,
         "texture_height": 16
       },

@@ -1,6 +1,6 @@
 [
   {
-    "featureId": "lothlorien:butterfly",
+    "featureId": "tel_lothlorien:butterfly",
     "details": {
       "group": "wildlife",
       "summary": "Small daytime flyers with eight wing colours.",
@@ -11,7 +11,7 @@
         },
         {
           "title": "Hatching",
-          "text": "A Butterfly that hatched from a Chrysalis never despawns and stays within {{lothlorien:rule/chrysalis-home}} blocks of where it hatched."
+          "text": "A Butterfly that hatched from a Chrysalis never despawns and stays within {{tel_lothlorien:rule/chrysalis-home}} blocks of where it hatched."
         }
       ],
       "spoilers": [],
@@ -22,7 +22,7 @@
         },
         {
           "label": "Feeding",
-          "text": "Flowers heal up to {{lothlorien:rule/food-health}} health points and prevent ordinary despawning."
+          "text": "Flowers heal up to {{tel_lothlorien:rule/food-health}} health points and prevent ordinary despawning."
         },
         {
           "label": "Breeding",
@@ -39,12 +39,12 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/butterfly.json",
-        "sha256": "c8cb8b0be73e87735ef72c3325028e22d9a0f4159805cf6c736027730d6dedd1"
+        "sha256": "679eb5db510561f032a50d78f4c8ca5596dbed16d1595ae912b464691866b0d6"
       }
     ]
   },
   {
-    "featureId": "lothlorien:deer",
+    "featureId": "tel_lothlorien:deer",
     "details": {
       "group": "wildlife",
       "summary": "Wary woodland herds, with antlered bucks and spotted fawns.",
@@ -66,7 +66,7 @@
         },
         {
           "label": "Breeding",
-          "text": "Western Corn Grain; fawns mature in {{lothlorien:rule/deer-maturity|duration}}, faster with grain."
+          "text": "Western Corn Grain; fawns mature in {{tel_lothlorien:rule/deer-maturity|duration}}, faster with grain."
         },
         {
           "label": "Lead",
@@ -83,23 +83,23 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/deer.json",
-        "sha256": "bfc6b043f062b66bb9c4b017e2062672f2e14969d9c67c82df919c9417343c23"
+        "sha256": "f444b7a37a254c983540cc815dbce1f82b20d9e0df6f8c2b7de4dbac4aa51db0"
       },
       {
         "path": "lothlorien_bp/scripts/deer.js",
-        "sha256": "29829cacfce2988a0d5e64b9d14615d01da120ddb8cf8754d0bc2654ad203212"
+        "sha256": "f45b7b970856ea3116bcb6b16ca0afcbcda29d4b06fdec7b0b615759d1af42b2"
       },
       {
         "path": "lothlorien_bp/scripts/deer_rules.js",
-        "sha256": "df18f8739efd464efe1e5bf128bda8dfb9f06e99968447bf32586b3a71688ddb"
+        "sha256": "8d6dedfb1a431c3a9d00c4fa66857c0aa8f5b15aafb836d6d15c9de9af9e3a91"
       },
       {
-        "path": "lothlorien_bp/loot_tables/entities/deer.json",
-        "sha256": "08a3e222106ed184ad83dab09ed37fa567d5a8299896d18e2cd2932ff1fd5043"
+        "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/deer.json",
+        "sha256": "c40fa7718c614b89ee61624da863a07578ad489498a1f3c94df625b4db2148bc"
       },
       {
-        "path": "lothlorien_bp/loot_tables/entities/deer_buck.json",
-        "sha256": "43a162e1438b8e7ac6d347fc852e7101e71ae3bedec3364723f2c7a681857b8f"
+        "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/deer_buck.json",
+        "sha256": "58fe15d67911701a8ea94bb17c327d975afd5a63a506baa7cd891c50c8ac1760"
       },
       {
         "path": "lothlorien_bp/scripts/depth.js",
@@ -107,12 +107,12 @@
       },
       {
         "path": "lothlorien_bp/spawn_rules/deer.json",
-        "sha256": "3aab1d881a86774bb0c46c27ba8ccc4323e4ef8ccd5ee47e5002dfcb172e7150"
+        "sha256": "22fe6e3d0a2c27c4c26eec852ca80931adddd20f4441ebfcce6b031862d85413"
       }
     ]
   },
   {
-    "featureId": "lothlorien:elf",
+    "featureId": "tel_lothlorien:elf",
     "details": {
       "group": "village",
       "summary": "Five professions bring the villages to life.",
@@ -159,11 +159,11 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/elf.json",
-        "sha256": "9a8429e734f46b04bc8f75173f61abc76dbd0ad74163a2ec037717b6083d8bc2"
+        "sha256": "4b98960eb385a4a777e2cdb253bcc9a9b097b9290ef9c9ef3ceccb53c268f788"
       },
       {
         "path": "lothlorien_bp/scripts/elven_warden.js",
-        "sha256": "081c0b2f0f6a7c606f806c26e44d9ef945b5c3839afbdc9aa6bb9c46994a7cdf"
+        "sha256": "1943553ad322b5e969c937e1676a2f87e60c865c6ee6de885116915e6ccadc03"
       },
       {
         "path": "lothlorien_bp/scripts/elf_native_use.js",
@@ -171,15 +171,15 @@
       },
       {
         "path": "lothlorien_bp/scripts/elf_rules.js",
-        "sha256": "5108418e1c033c0317bea353299f4b595266667d05dffa8d78a473e3038ab15f"
+        "sha256": "2efab6d1ce8a10f0e8f75ba63bfa6f8403ff9100ef835022375e17439fe229ba"
       },
       {
         "path": "lothlorien_bp/scripts/elf_village.js",
-        "sha256": "02ebce2fb46b2ed3e8040e9f3908d83a491be9f8933471ac82cb501eca1bccfb"
+        "sha256": "b97c1e89fa69a73f36a6a63f8bf878abea27230690e0d312dc948044ced4d15d"
       },
       {
         "path": "lothlorien_bp/scripts/harmony_game.js",
-        "sha256": "5d22dcd76468a92a8fa238dfdd330d5a485ac8c6c44d1edac3abc43b4a55f4b4"
+        "sha256": "51c4a37c660c60241a966916d950ac8e19349d7a4835f16867cdfd88e87891a6"
       },
       {
         "path": "lothlorien_bp/scripts/healer.js",
@@ -187,28 +187,28 @@
       },
       {
         "path": "lothlorien_bp/scripts/healer_rules.js",
-        "sha256": "f1c4782c8602f8ea492e63e469f8d837689562b1d9e405135bf17bc831f9cef5"
+        "sha256": "f78c5a5a87c36dfb15077da40b46402f6d4ea6d20540e9eeebd1df979c1da60b"
       },
       {
         "path": "lothlorien_bp/scripts/loremaster.js",
-        "sha256": "1ffa9717426b85cc412782c5e404db1054c5f1269cb0a9b100a17acaad487537"
+        "sha256": "4f72ca5fcc1ffb44feeb35003c9899999021f9c6364cd9f26d3d4f72d5d7663b"
       },
       {
         "path": "lothlorien_bp/scripts/renown_rules.js",
-        "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
+        "sha256": "44a3a33a4ec6af4311ec806388268fc06ff00e6aafa3672684b1f1d005dda662"
       },
       {
         "path": "lothlorien_bp/scripts/trade_rules.js",
-        "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+        "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
       },
       {
         "path": "lothlorien_bp/scripts/village_populate.js",
-        "sha256": "3f8752792dd48aca2b7ad94e9b39d6474786cb818d33db9c66b6636824c771e7"
+        "sha256": "96802fb752138c0b85cfa0feedaae6433407392a9791169e6dbecf3329d7d7e0"
       }
     ]
   },
   {
-    "featureId": "lothlorien:elven_warden",
+    "featureId": "tel_lothlorien:elven_warden",
     "details": {
       "group": "village",
       "summary": "Bow-carrying defenders of the forest and its villages.",
@@ -243,28 +243,28 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/elven_warden.json",
-        "sha256": "6626e9d179161abf13241e59a5e5e2ffee139349793aa336a389b76b5eac4e82"
+        "sha256": "e0d867c6856b0f0712dfaeecfbb513dd569303e2465d634e736d0aa8ab0b8233"
       },
       {
         "path": "lothlorien_bp/scripts/elven_warden.js",
-        "sha256": "081c0b2f0f6a7c606f806c26e44d9ef945b5c3839afbdc9aa6bb9c46994a7cdf"
+        "sha256": "1943553ad322b5e969c937e1676a2f87e60c865c6ee6de885116915e6ccadc03"
       },
       {
         "path": "lothlorien_bp/scripts/elven_warden_rules.js",
-        "sha256": "e916fb741f10f563ba48c613a332bae42ae3479ff39af7473a7cf6bb07a75607"
+        "sha256": "a6c0a28569cd3b933f41bd4846094a3bb6f5ca00ad1e0a1cff6c04b48f91bcac"
       },
       {
-        "path": "lothlorien_bp/loot_tables/entities/elven_warden.json",
+        "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/elven_warden.json",
         "sha256": "195d1b55974e5de78662d943697d0222b3ae44d300fbe6babf0300f01041b0da"
       },
       {
         "path": "lothlorien_bp/spawn_rules/elven_warden.json",
-        "sha256": "49e5a74f093e125babd0e2376c8bc9939428864d7f4352cbba4733feb2aff47f"
+        "sha256": "802b2d7a818918a5e197b197306e20ec501e0d3c28f12ba47de6d26de0e7cde4"
       }
     ]
   },
   {
-    "featureId": "lothlorien:firefly",
+    "featureId": "tel_lothlorien:firefly",
     "details": {
       "group": "wildlife",
       "summary": "Tiny hovering insects that glow in the dark.",
@@ -301,20 +301,20 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/firefly.json",
-        "sha256": "946dd624ae1393f1b4676ae77388c2c1dbd797f6132336b4f076d9cce794bed5"
+        "sha256": "5222ccd6613dc7bf579f24910d8ed8502c6efb6bbf8dc80456c139339e2a96c2"
       },
       {
         "path": "lothlorien_bp/scripts/firefly_bottle.js",
-        "sha256": "3b911fde046d3773f52a9e8eca499f9ae210f9cc986377bbfd6731f017ecf696"
+        "sha256": "951ee867687a76b174c2f1bad965a304273e013106ae593175b5430c781a611f"
       },
       {
         "path": "lothlorien_bp/scripts/fireflies.js",
-        "sha256": "4e0731421bc77cd7ce1d7783c601d920008a0620a5c9d82aff78d99d1fc6d0d8"
+        "sha256": "fb5e7336e37d230f826530cd50e067f61919dcb11c28bef14e3cd9d9455b230f"
       }
     ]
   },
   {
-    "featureId": "lothlorien:songbird",
+    "featureId": "tel_lothlorien:songbird",
     "details": {
       "group": "wildlife",
       "summary": "Blue, yellow and pink birds with woodland songs.",
@@ -332,7 +332,7 @@
         },
         {
           "label": "Feeding",
-          "text": "Grain heals up to {{lothlorien:rule/food-health}} health points and prevents ordinary despawning."
+          "text": "Grain heals up to {{tel_lothlorien:rule/food-health}} health points and prevents ordinary despawning."
         },
         {
           "label": "Breeding",
@@ -349,12 +349,12 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/songbird.json",
-        "sha256": "11d905e591ae120fb11a991c18fac8a3d3cbddb57247be5dc1bf803cc35fbe38"
+        "sha256": "af3cd78b1af47f50db2a9f5e823090a8040de12714d265eede44c805b1f6f1cb"
       }
     ]
   },
   {
-    "featureId": "lothlorien:squirrel",
+    "featureId": "tel_lothlorien:squirrel",
     "details": {
       "group": "wildlife",
       "summary": "Small forest-floor residents drawn to Mallorn Acorns.",
@@ -372,7 +372,7 @@
         },
         {
           "label": "Feeding",
-          "text": "Acorns heal up to {{lothlorien:rule/food-health}} health points. Feeding outside Lothlórien, or while leashed, prevents ordinary despawning; outside the forest the squirrel says it runs no errands there. Inside the forest, an eligible Friend can start an errand with the acorn; feeding there does not make it stay."
+          "text": "Acorns heal up to {{tel_lothlorien:rule/food-health}} health points. Feeding outside Lothlórien, or while leashed, prevents ordinary despawning; outside the forest the squirrel says it runs no errands there. Inside the forest, an eligible Friend can start an errand with the acorn; feeding there does not make it stay."
         },
         {
           "label": "Breeding",
@@ -384,39 +384,39 @@
         }
       ],
       "production": [
-        "Inside Lothlórien, a Friend can offer a Mallorn Acorn to an unalarmed, unleashed squirrel to start an errand; the same acorn heals a hurt squirrel. It runs away, digs (head down, paws scratching, with crumbs of earth and a quiet scraping) and returns with one gift: most often a Chrysalis, otherwise a Nectar Bloom, Western Corn Seeds or Athelas. Stay close when it returns. After a successful gift, that squirrel has a cooldown of {{lothlorien:rule/errand-cooldown|duration}}.",
-        "A squirrel that is startled, already on an errand or resting after a gift says so and keeps the acorn (a hurt one resting after a gift still eats it to heal). Leashing, damage, moving more than 40 blocks away or losing Friend standing can end the errand, and the squirrel tells you why; running past the forest edge does not. An errand that cannot finish ends after {{lothlorien:rule/errand-timeout|duration}}."
+        "Inside Lothlórien, a Friend can offer a Mallorn Acorn to an unalarmed, unleashed squirrel to start an errand; the same acorn heals a hurt squirrel. It runs away, digs (head down, paws scratching, with crumbs of earth and a quiet scraping) and returns with one gift: most often a Chrysalis, otherwise a Nectar Bloom, Western Corn Seeds or Athelas. Stay close when it returns. After a successful gift, that squirrel has a cooldown of {{tel_lothlorien:rule/errand-cooldown|duration}}.",
+        "A squirrel that is startled, already on an errand or resting after a gift says so and keeps the acorn (a hurt one resting after a gift still eats it to heal). Leashing, damage, moving more than 40 blocks away or losing Friend standing can end the errand, and the squirrel tells you why; running past the forest edge does not. An errand that cannot finish ends after {{tel_lothlorien:rule/errand-timeout|duration}}."
       ],
       "dropNotes": []
     },
     "evidence": [
       {
         "path": "lothlorien_bp/entities/squirrel.json",
-        "sha256": "762ecf3afa19df135c12197718347f03b841bf2eb2963536b798b3acbed65367"
+        "sha256": "c993291c31e724f8f2e8dbc18b8c7b08de762a729a720710cc9667029a7a3171"
       },
       {
-        "path": "lothlorien_bp/loot_tables/gifts/squirrel.json",
-        "sha256": "3a3278d3040a77213a34601e9d92899544e953635085b75dd86cd5900789adcb"
+        "path": "lothlorien_bp/loot_tables/tel/lothlorien/gifts/squirrel.json",
+        "sha256": "469df372ab73f01807d51e45e883386f656b0d89e3707eb75da6f14988801396"
       },
       {
         "path": "lothlorien_bp/scripts/squirrel.js",
-        "sha256": "07c061325f7fa35cca7786e98a95e03eb093a0c8af92172b272f68993da33812"
+        "sha256": "f6b4ea2348108323d5b7cbdbde2b180faf0214e8306f4d91e85e6eb1ab626102"
       },
       {
         "path": "lothlorien_bp/scripts/squirrel_rules.js",
-        "sha256": "37f9c52465942869f3d2df4e9bfc76419c4f8d717fbd185d0d0731ed1ee0fb24"
+        "sha256": "def6b6e544fd9543379fef5ad006584ca1abe198ddf20d38b8d4f83d36639384"
       }
     ]
   },
   {
-    "featureId": "lothlorien:swan",
+    "featureId": "tel_lothlorien:swan",
     "details": {
       "group": "wildlife",
       "summary": "White water birds with cygnets and naturally shed feathers.",
       "sections": [
         {
           "title": "Encounter",
-          "text": "Look on lakes, rivers and large ponds in and near Lothlórien. Wild swans appear only on open water of at least {{lothlorien:rule/swan-open-water}} surface blocks, about 4 × 4, so the small water basins in elven villages have none. Swans float at the surface and walk on land. Each player's own Harmony decides how far swans keep from that player; alarms and negative Harmony take precedence over a food lure."
+          "text": "Look on lakes, rivers and large ponds in and near Lothlórien. Wild swans appear only on open water of at least {{tel_lothlorien:rule/swan-open-water}} surface blocks, about 4 × 4, so the small water basins in elven villages have none. Swans float at the surface and walk on land. Each player's own Harmony decides how far swans keep from that player; alarms and negative Harmony take precedence over a food lure."
         }
       ],
       "spoilers": [],
@@ -431,7 +431,7 @@
         },
         {
           "label": "Breeding",
-          "text": "Wheat or Western Corn Grain, including outside the forest. Cygnets mature in {{lothlorien:rule/swan-maturity|duration}}, faster with grain."
+          "text": "Wheat or Western Corn Grain, including outside the forest. Cygnets mature in {{tel_lothlorien:rule/swan-maturity|duration}}, faster with grain."
         },
         {
           "label": "Lead",
@@ -439,7 +439,7 @@
         }
       ],
       "production": [
-        "Adult swans shed {{lothlorien:rule/swan-shed-count}} feather every {{lothlorien:rule/swan-shed-min}}-{{lothlorien:rule/swan-shed-max}} seconds. Cygnets do not."
+        "Adult swans shed {{tel_lothlorien:rule/swan-shed-count}} feather every {{tel_lothlorien:rule/swan-shed-min}}-{{tel_lothlorien:rule/swan-shed-max}} seconds. Cygnets do not."
       ],
       "dropNotes": [
         "Cygnets drop nothing."
@@ -448,11 +448,11 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/swan.json",
-        "sha256": "cddf8a68389adb43e0996f686143c9015c8281a86d992f78f902c14cfb610d30"
+        "sha256": "5e02b3f07b459beb6abdcddf5deb76104b97d82a9fa5f3d36bd98293dc714e5d"
       },
       {
         "path": "lothlorien_bp/scripts/swan.js",
-        "sha256": "fc5fe1bd2fc9a4daee4539745070e666b3376173826cb44e6272e7c672711b93"
+        "sha256": "95eae330c06bddfc468150a8b7a38258cbd469e4b3c60130b6b799f413681044"
       },
       {
         "path": "lothlorien_bp/scripts/swan_rules.js",
@@ -460,12 +460,12 @@
       },
       {
         "path": "lothlorien_bp/spawn_rules/swan.json",
-        "sha256": "93a104d07dcd8b44d74fc2356a9d154c06edafdcccff510f5de9f1bd36ac45af"
+        "sha256": "3ad006db57412e8dd25e31b7a373a096bed2d738d78ae54ca0f37035998e8673"
       }
     ]
   },
   {
-    "featureId": "lothlorien:unicorn",
+    "featureId": "tel_lothlorien:unicorn",
     "details": {
       "group": "wildlife",
       "summary": "A rare, timid forest encounter.",
@@ -486,7 +486,7 @@
       "spoilers": [
         {
           "title": "Earning a bond",
-          "text": "Become a Friend of Lothlórien and hold Elanor to lure a unicorn. Offer {{lothlorien:rule/unicorn-offers}} Elanor flowers, leaving at least {{lothlorien:rule/unicorn-gap}} seconds between accepted offers. Trust remains between visits. Accepted offers restore up to {{lothlorien:rule/food-health}} health points. The bond belongs to the player who completes it."
+          "text": "Become a Friend of Lothlórien and hold Elanor to lure a unicorn. Offer {{tel_lothlorien:rule/unicorn-offers}} Elanor flowers, leaving at least {{tel_lothlorien:rule/unicorn-gap}} seconds between accepted offers. Trust remains between visits. Accepted offers restore up to {{tel_lothlorien:rule/food-health}} health points. The bond belongs to the player who completes it."
         },
         {
           "title": "Caring for a bonded unicorn",
@@ -500,7 +500,7 @@
         },
         {
           "label": "Feeding",
-          "text": "Accepted Elanor offers heal up to {{lothlorien:rule/food-health}} health points. Once bonded, only its owner can feed or name it."
+          "text": "Accepted Elanor offers heal up to {{tel_lothlorien:rule/food-health}} health points. Once bonded, only its owner can feed or name it."
         },
         {
           "label": "Breeding",
@@ -521,28 +521,28 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/unicorn.json",
-        "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
+        "sha256": "9a6c84f12befe7c13f014b8791c2682908b44166a25720a158b91ae36e704ebd"
       },
       {
         "path": "lothlorien_bp/scripts/unicorn.js",
-        "sha256": "253fc07ff2ee71e433bf74ad9f1b5494374188c5f846f3830c6d769cc2d485d7"
+        "sha256": "624cb4cf964d3d6f0f3a6ffae434fe0e07ae37a6251bf26323df6af0890ff9df"
       },
       {
         "path": "lothlorien_bp/scripts/unicorn_rules.js",
-        "sha256": "3d8fa344316eafd953e293e405b67f764f35817c382fe7e830a9d546e23ddafb"
+        "sha256": "425c549ddd8d62b4fb3c15e614251bb519de99942f03fbaa71dd8ba9ba703744"
       },
       {
         "path": "lothlorien_bp/spawn_rules/unicorn.json",
-        "sha256": "b2d51d191441c4949b1a23390ddae350066893127d28a48deaa7e18ddc863084"
+        "sha256": "bb995e8349a01adead3d67e33291cdeec96be5cb0729160c46740e406f05d88d"
       },
       {
         "path": "lothlorien_bp/spawn_rules/deer.json",
-        "sha256": "3aab1d881a86774bb0c46c27ba8ccc4323e4ef8ccd5ee47e5002dfcb172e7150"
+        "sha256": "22fe6e3d0a2c27c4c26eec852ca80931adddd20f4441ebfcce6b031862d85413"
       }
     ]
   },
   {
-    "featureId": "lothlorien:white_deer",
+    "featureId": "tel_lothlorien:white_deer",
     "details": {
       "group": "wildlife",
       "summary": "A solitary white hart, always bearing antlers.",
@@ -564,7 +564,7 @@
         },
         {
           "label": "Feeding",
-          "text": "Acorns heal up to {{lothlorien:rule/food-health}} health points. Outside Lothlórien, feeding prevents ordinary despawning and the deer says it leads no one there; an eligible Friend inside can start guidance with the acorn."
+          "text": "Acorns heal up to {{tel_lothlorien:rule/food-health}} health points. Outside Lothlórien, feeding prevents ordinary despawning and the deer says it leads no one there; an eligible Friend inside can start guidance with the acorn."
         },
         {
           "label": "Breeding",
@@ -584,19 +584,19 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/white_deer.json",
-        "sha256": "24fb2c41c65ca4787f8baf4f329012feb1d4f35ac26c3f761d475122d714df2f"
+        "sha256": "49b320ed2940652b77655a88b73c8e88323716d89180f4fae31531977d788f98"
       },
       {
         "path": "lothlorien_bp/scripts/white_deer.js",
-        "sha256": "55c5bf75c310ec3ed8b986268f28c7c411cdcf2cbc9cef30ec49c4043e57e226"
+        "sha256": "603163dbc74735835e66b92769186e867b466efe23f15c8b90eb12e7b60d6a3d"
       },
       {
         "path": "lothlorien_bp/scripts/white_deer_rules.js",
-        "sha256": "577bec06d5791d2dff614ef5f159aaa543b356189dcf187b00c9c6f800e43034"
+        "sha256": "6de862ad52ef35866897db3428271020581adb426e74c2c426774ee9a3def207"
       },
       {
         "path": "lothlorien_bp/spawn_rules/white_deer.json",
-        "sha256": "f99e5cca099443bcab84b936b5432162f9f2484bc9705b0213d45e055b51b5d0"
+        "sha256": "7d29ed4336e33140bf262c11fbff33e3bd45159fb01f805e3e70633ff2536a85"
       },
       {
         "path": "lothlorien_bp/scripts/depth.js",
@@ -605,117 +605,117 @@
     ]
   },
   {
-    "featureId": "lothlorien:athelas_salve",
+    "featureId": "tel_lothlorien:athelas_salve",
     "details": {
       "introduction": "Grants a short regeneration effect and removes poison when consumed."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/items/athelas_salve.json",
-        "sha256": "9daa53e96fc26992ccbc10cb939c00ff77455d3bd9bc8a9f244fb953c2f18383"
+        "sha256": "52f640fa41db48bb5a18d67a06222f44805be52daa52d033a400f9bbdcedac54"
       },
       {
         "path": "lothlorien_bp/scripts/athelas.js",
-        "sha256": "30d08cec3e0de3132567ce83edc0c16120dfdae6d2b51688054acd69a768028c"
+        "sha256": "e7f63a0e0e20b06c0a5b2c3d0da7ff7459955b8ecf39fb1705f15ad4ab573688"
       }
     ]
   },
   {
-    "featureId": "lothlorien:lembas_dough",
+    "featureId": "tel_lothlorien:lembas_dough",
     "details": {
       "introduction": "Made from Western Corn grain and sugar. Cook the dough into Lembas Cake, then wrap it for travel."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/items/lembas_dough.json",
-        "sha256": "09ed0074f4024005b238081ff7d6bbe9c476835b7d79bec28f86780633d14de6"
+        "sha256": "0e4f6eebd99f663b8c807ce49ace36383a8e4c4fa8b5d78a6499a573ec1879f5"
       },
       {
         "path": "lothlorien_bp/recipes/furnace_lembas_cake.json",
-        "sha256": "b190601533a6b689262643572276e82f85783f5d967ebe3b98215005da2f3749"
+        "sha256": "cb302e4ea85f868e54b1d6339cc7c7dc6a162199960ea0516165b4df0b979bed"
       },
       {
         "path": "lothlorien_bp/recipes/lembas_dough.json",
-        "sha256": "d3242e7bcf03ca5846bafc34de061f467b83e030980191c21f99ebe6eeebebbf"
+        "sha256": "6517b03660320f590fccb603a3dd4ea263058bdb7cb08cd94b4488cfce3f9899"
       },
       {
         "path": "lothlorien_bp/recipes/lembas_wrapped.json",
-        "sha256": "e917164c59d6afb40c70daf775d475702721c7c9edfd3a18fd31468e2a62f847"
+        "sha256": "3ceb345254d6a42a056cad5e91663a1bf135bcf8231cbc9bfb89f4795118e68d"
       }
     ]
   },
   {
-    "featureId": "lothlorien:mallorn_blossom",
+    "featureId": "tel_lothlorien:mallorn_blossom",
     "details": {
       "introduction": "A placeable layer of fallen Mallorn petals. Under Mallorn leaves, dewy patches offer another place to gather morning dew with a glass bottle."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/blocks/mallorn_blossom.json",
-        "sha256": "a6da15f48926fce6c2561cdf147e36d37ab5d02506e7fd3adbd0162cb58e2b53"
+        "sha256": "0678d273b1fe947f3ad61d5ae885987a4962f08a54a4f33e0633863d5e012313"
       },
       {
         "path": "lothlorien_bp/items/mallorn_blossom.json",
-        "sha256": "b79b4511e90ab33747f97c5acb5b04d7b652f7bb29fcf3eb56c0d535e164d109"
+        "sha256": "55ac282b3124b1e045d24761450cbc21f19fe042d6037f26a9998331e6e5a27c"
       },
       {
         "path": "lothlorien_bp/scripts/dew.js",
-        "sha256": "0e0b83d769c963fc7f60d4cec1d4aa23e885199f622cf25c05ddc02421222a9c"
+        "sha256": "048860f4d1e85d0f3c7c6e1d13cfcf4c49696781ed20b71ebbe82c0ca4498d2a"
       }
     ]
   },
   {
-    "featureId": "lothlorien:western_corn_grain",
+    "featureId": "tel_lothlorien:western_corn_grain",
     "details": {
       "introduction": "A crop ingredient for Lembas, and food or lure for several woodland animals."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/items/western_corn_grain.json",
-        "sha256": "301f8e60ce8187264ad0a37f46231810a6bb5407c107863a60039f27d80d878d"
+        "sha256": "5daccda74268156c1e1b8664b163d71696443cbf323d39ab45db7ef23ac9f9c9"
       },
       {
         "path": "lothlorien_bp/recipes/lembas_dough.json",
-        "sha256": "d3242e7bcf03ca5846bafc34de061f467b83e030980191c21f99ebe6eeebebbf"
+        "sha256": "6517b03660320f590fccb603a3dd4ea263058bdb7cb08cd94b4488cfce3f9899"
       },
       {
         "path": "lothlorien_bp/scripts/animal_food_rules.js",
-        "sha256": "2de889a7e113837cbc9617f4d487da0cf5a2bbc20dcc3223e823bf03e2f0a05e"
+        "sha256": "b1caafbbbd1fda31d23307de60d19b787e5af4aae02582711a1e5eee762c4338"
       }
     ]
   },
   {
-    "featureId": "lothlorien:western_corn_seeds",
+    "featureId": "tel_lothlorien:western_corn_seeds",
     "details": {
       "introduction": "Plant these to grow Western Corn. Its grain supplies Lembas recipes and food or lures for woodland animals."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/blocks/western_corn.json",
-        "sha256": "8f0bf98799d75e24441e0b6b384746df043c4522875f35f0b6872ab1e77a0bbe"
+        "sha256": "b26422d28c6427b247b4f37d81433702ea61e35c91c8cdaf1f2ba14055256544"
       },
       {
         "path": "lothlorien_bp/items/western_corn_seeds.json",
-        "sha256": "93f5b9fdaadd501e9442f51eb7e4b8592208ba6cebef07a970215ed1415f1d27"
+        "sha256": "58380b1b06c6ea289bf452cafc10c11f1af5f6f5c3ee97e9c5a9fc5635290f6d"
       },
       {
         "path": "lothlorien_bp/recipes/lembas_dough.json",
-        "sha256": "d3242e7bcf03ca5846bafc34de061f467b83e030980191c21f99ebe6eeebebbf"
+        "sha256": "6517b03660320f590fccb603a3dd4ea263058bdb7cb08cd94b4488cfce3f9899"
       },
       {
         "path": "lothlorien_bp/scripts/animal_food_rules.js",
-        "sha256": "2de889a7e113837cbc9617f4d487da0cf5a2bbc20dcc3223e823bf03e2f0a05e"
+        "sha256": "b1caafbbbd1fda31d23307de60d19b787e5af4aae02582711a1e5eee762c4338"
       },
       {
         "path": "lothlorien_bp/scripts/crop.js",
-        "sha256": "9442e4a9f1b68403ee062895f61608454d14177e4faaf2a4637f7e83fe3510e1"
+        "sha256": "4e59ee1aa0ea8cdba4dc72a128dfcfd977e9ee73eb792d8b1071c4362492691d"
       }
     ]
   },
   {
-    "featureId": "lothlorien:silver_belt",
+    "featureId": "tel_lothlorien:silver_belt",
     "details": {
-      "introduction": "Held offhand. Grants Regeneration level {{lothlorien:rule/belt-level}} while your health is below half your maximum.",
+      "introduction": "Held offhand. Grants Regeneration level {{tel_lothlorien:rule/belt-level}} while your health is below half your maximum.",
       "equipment": {
         "summary": "Hold the belt in your offhand to recover health when badly injured.",
         "stats": [
@@ -725,11 +725,11 @@
           },
           {
             "label": "Activation",
-            "value": "Health below {{lothlorien:rule/belt-health-fraction}} of your maximum."
+            "value": "Health below {{tel_lothlorien:rule/belt-health-fraction}} of your maximum."
           },
           {
             "label": "Effect",
-            "value": "Regeneration level {{lothlorien:rule/belt-level}}"
+            "value": "Regeneration level {{tel_lothlorien:rule/belt-level}}"
           },
           {
             "label": "Durability",
@@ -745,7 +745,7 @@
     "evidence": [
       {
         "path": "lothlorien_bp/items/silver_belt.json",
-        "sha256": "206ec317e6caa5ca4fd34bb9844333a7761c8a1ae794382752ad28c9478fdb8a"
+        "sha256": "448e96b22a0857c0932af748e9f33f31da83ecdba072cfb6eaa8a8ee12043852"
       },
       {
         "path": "lothlorien_bp/scripts/worn_gifts.js",
@@ -754,77 +754,77 @@
     ]
   },
   {
-    "featureId": "lothlorien:great_mallorn_nut",
+    "featureId": "tel_lothlorien:great_mallorn_nut",
     "details": {
       "introduction": "A one-time gift from a White Deer to a Friend of Lothlórien. Plant it to grow a giant Mallorn; leave room for its crown and roots."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/blocks/great_mallorn_nut.json",
-        "sha256": "582e28b2edbbdb3bca53bbcf8634826690746d5623de12063fd1ec0aa53a6ab3"
+        "sha256": "5b9b043d476b1b436814e781b8f4c06cace3fc6a0af48a4900abc51211eb825f"
       },
       {
         "path": "lothlorien_bp/items/great_mallorn_nut.json",
-        "sha256": "3f35672f9d1c698645b92bbd3ce516a602c4b00b060581769822c12a8bf90bd4"
+        "sha256": "95d3c5eb23186b624e9d0f71acd7a4dfdd16427e88bb14f4e9e6d2a522825351"
       },
       {
         "path": "lothlorien_bp/scripts/great_mallorn.js",
-        "sha256": "89f511f148693a663b843bc7784b25c1a2cf729dbdde9144e143515a83a274e3"
+        "sha256": "920a8c4a07b38f0fe1dd01ce7edadd9eb857164f190fb2c87c1d6a4d06fa5885"
       },
       {
         "path": "lothlorien_bp/scripts/white_deer.js",
-        "sha256": "55c5bf75c310ec3ed8b986268f28c7c411cdcf2cbc9cef30ec49c4043e57e226"
+        "sha256": "603163dbc74735835e66b92769186e867b466efe23f15c8b90eb12e7b60d6a3d"
       }
     ]
   },
   {
-    "featureId": "lothlorien:lembas_wrapped",
+    "featureId": "tel_lothlorien:lembas_wrapped",
     "details": {
-      "introduction": "A journey food that restores {{lothlorien:rule/lembas-food}} food points and removes the Hunger effect when eaten."
+      "introduction": "A journey food that restores {{tel_lothlorien:rule/lembas-food}} food points and removes the Hunger effect when eaten."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/items/lembas_wrapped.json",
-        "sha256": "60cd7e675644327710b802bb76423a6eaa81be1e4a443e249d17e6072bde00d5"
+        "sha256": "f4e3caff33c37ef827bb466dee617777680ec810c130321d647597c3b08ca976"
       },
       {
         "path": "lothlorien_bp/scripts/lembas.js",
-        "sha256": "7d16fa4efa5dce0458deb668c526105a733f04c8a499403547d1475482e206e1"
+        "sha256": "160486a45b004045d8b8590b4845e04df51f03139553478e79db1c9b7ec182a2"
       }
     ]
   },
   {
-    "featureId": "lothlorien:mallorn_acorn",
+    "featureId": "tel_lothlorien:mallorn_acorn",
     "details": {
       "introduction": "Plants an ordinary Mallorn sapling. Also used when interacting with white deer and squirrels."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/blocks/mallorn_acorn.json",
-        "sha256": "196f79c510a20646ddf84a119706c8cecee8ef3f866e705cb77c43eda1b06cbe"
+        "sha256": "a3c9d8d3bb28a12a0aa38ac3431cf3727db6739654e32bf7a527236eb091e8ec"
       },
       {
         "path": "lothlorien_bp/items/mallorn_acorn.json",
-        "sha256": "a115fc7e0b25f001ee943d59401097a0e874b843288b80ac1534b19baf2ef7c1"
+        "sha256": "3fc62fffbccdd3627c43a4b0d308e2d93db8ffd8023312df02c64ea6a5ac7bf7"
       },
       {
         "path": "lothlorien_bp/scripts/squirrel.js",
-        "sha256": "07c061325f7fa35cca7786e98a95e03eb093a0c8af92172b272f68993da33812"
+        "sha256": "f6b4ea2348108323d5b7cbdbde2b180faf0214e8306f4d91e85e6eb1ab626102"
       },
       {
         "path": "lothlorien_bp/scripts/trees.js",
-        "sha256": "e805bb75d1b93c1d8871d0e00c66293f22bce05e428ab675816216ff6a599cd2"
+        "sha256": "671989f21ef0049ae09a99b1e26cfd85aedcb26798ebfb000b80559e63911ad5"
       },
       {
         "path": "lothlorien_bp/scripts/white_deer.js",
-        "sha256": "55c5bf75c310ec3ed8b986268f28c7c411cdcf2cbc9cef30ec49c4043e57e226"
+        "sha256": "603163dbc74735835e66b92769186e867b466efe23f15c8b90eb12e7b60d6a3d"
       }
     ]
   },
   {
-    "featureId": "lothlorien:elven_cloak",
+    "featureId": "tel_lothlorien:elven_cloak",
     "details": {
-      "introduction": "Worn in the chest slot. Sneaking without moving for {{lothlorien:rule/cloak-still-seconds|duration}} grants invisibility; movement stops its renewal.",
+      "introduction": "Worn in the chest slot. Sneaking without moving for {{tel_lothlorien:rule/cloak-still-seconds|duration}} grants invisibility; movement stops its renewal.",
       "equipment": {
         "summary": "Sneak and stand still to become invisible.",
         "stats": [
@@ -834,7 +834,7 @@
           },
           {
             "label": "Activation",
-            "value": "Sneak without moving for {{lothlorien:rule/cloak-still-seconds|duration}}."
+            "value": "Sneak without moving for {{tel_lothlorien:rule/cloak-still-seconds|duration}}."
           },
           {
             "label": "Effect",
@@ -842,11 +842,11 @@
           },
           {
             "label": "Armor",
-            "value": "{{lothlorien:rule/cloak-armor}} armor points"
+            "value": "{{tel_lothlorien:rule/cloak-armor}} armor points"
           },
           {
             "label": "Durability",
-            "value": "{{lothlorien:rule/cloak-durability}}"
+            "value": "{{tel_lothlorien:rule/cloak-durability}}"
           }
         ],
         "notes": [
@@ -858,7 +858,7 @@
     "evidence": [
       {
         "path": "lothlorien_bp/items/elven_cloak.json",
-        "sha256": "a58f943d5d8fae6420128694b1457cfce6b6d3b568a3a7fbb3ad970c20616a9a"
+        "sha256": "b92bcff5d11feeb26b227d7092296177a515ca524dc4da553e684ea64ceae4ea"
       },
       {
         "path": "lothlorien_bp/scripts/worn_gifts.js",
@@ -867,7 +867,7 @@
     ]
   },
   {
-    "featureId": "lothlorien:phial_of_galadriel",
+    "featureId": "tel_lothlorien:phial_of_galadriel",
     "details": {
       "introduction": "Held offhand. Lights up the area around you and repels spiders.",
       "equipment": {
@@ -879,11 +879,11 @@
           },
           {
             "label": "Light level",
-            "value": "{{lothlorien:rule/phial-light}} nearby; fades with distance."
+            "value": "{{tel_lothlorien:rule/phial-light}} nearby; fades with distance."
           },
           {
             "label": "Repels",
-            "value": "Spiders and cave spiders within {{lothlorien:rule/phial-radius}} blocks"
+            "value": "Spiders and cave spiders within {{tel_lothlorien:rule/phial-radius}} blocks"
           },
           {
             "label": "Durability",
@@ -899,48 +899,48 @@
     "evidence": [
       {
         "path": "lothlorien_bp/items/phial_of_galadriel.json",
-        "sha256": "805007197734433ea2f35a6db86e0847302b73585d2c82b5f803191b239cf984"
+        "sha256": "931d9c8c323e9919d1f9bd5abc88df1137eb941c94838f8ef10c989b8f625139"
       },
       {
         "path": "lothlorien_bp/scripts/phial.js",
-        "sha256": "2b530f2673235ff37cd5f78577d4fbda960c1da447c61852babf9042dd3b178b"
+        "sha256": "4c8691b0c8313a02dd3fe098ff05e2896a2531db9190d72cbf89164781b92880"
       }
     ]
   },
   {
-    "featureId": "lothlorien:miruvor",
+    "featureId": "tel_lothlorien:miruvor",
     "details": {
-      "introduction": "A {{lothlorien:rule/miruvor-sips}}-sip skin with a {{lothlorien:rule/miruvor-cooldown}}-second cooldown after each completed sip. Grants healing, regeneration and speed, and removes poison. The last sip returns the empty skin for refilling."
+      "introduction": "A {{tel_lothlorien:rule/miruvor-sips}}-sip skin with a {{tel_lothlorien:rule/miruvor-cooldown}}-second cooldown after each completed sip. Grants healing, regeneration and speed, and removes poison. The last sip returns the empty skin for refilling."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/items/miruvor.json",
-        "sha256": "c8abc79fa686aa77f0c84d091d0e0df8330b87a61eb6d2499c71104e9d5ccdce"
+        "sha256": "c603b1cfcf0135b300a5fa5508dbc0a086b83771ee6d8c07725864d84ba59484"
       },
       {
         "path": "lothlorien_bp/scripts/athelas.js",
-        "sha256": "30d08cec3e0de3132567ce83edc0c16120dfdae6d2b51688054acd69a768028c"
+        "sha256": "e7f63a0e0e20b06c0a5b2c3d0da7ff7459955b8ecf39fb1705f15ad4ab573688"
       }
     ]
   },
   {
-    "featureId": "lothlorien:dew_bottle",
+    "featureId": "tel_lothlorien:dew_bottle",
     "details": {
       "introduction": "A partly filled collection bottle. Gather dew from damp Mallorn leaf litter or blossoms until it becomes Morning Dew."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/items/dew_bottle.json",
-        "sha256": "8aafa188194d3b249972ab1315269a9e1093983a8f179813d96101a84ca7bc29"
+        "sha256": "97aa5fa86e13189cb2890d4a77b09d9847e2f8241e88a8524d2e1383d85f2f28"
       },
       {
         "path": "lothlorien_bp/scripts/dew.js",
-        "sha256": "0e0b83d769c963fc7f60d4cec1d4aa23e885199f622cf25c05ddc02421222a9c"
+        "sha256": "048860f4d1e85d0f3c7c6e1d13cfcf4c49696781ed20b71ebbe82c0ca4498d2a"
       }
     ]
   },
   {
-    "featureId": "lothlorien:galadhrim_arrow",
+    "featureId": "tel_lothlorien:galadhrim_arrow",
     "details": {
       "introduction": "Arrows for the Bow of the Galadhrim that you can pick up again after a hit.",
       "equipment": {
@@ -952,7 +952,7 @@
           },
           {
             "label": "Stack size",
-            "value": "{{lothlorien:rule/arrow-stack}}"
+            "value": "{{tel_lothlorien:rule/arrow-stack}}"
           },
           {
             "label": "Compatible bow",
@@ -968,52 +968,52 @@
     "evidence": [
       {
         "path": "lothlorien_bp/entities/galadhrim_arrow.json",
-        "sha256": "7ce3834070d6ebf3d59e7a549821f4a2a0dd313b4a96706b6aa39346fde336e8"
+        "sha256": "539ff7a607b10471e98d13cb3872e379f72ffdf97f8e1072ecd7a77b088ecb1c"
       },
       {
         "path": "lothlorien_bp/items/galadhrim_arrow.json",
-        "sha256": "dcde064e8e00f8394b756155b452776051eebfa66d80014c6bea6993bf6aa82a"
+        "sha256": "151e7f802878cff359874d16d582830d45abfeec07b7257582795e0ead6a8bfd"
       },
       {
         "path": "lothlorien_bp/scripts/archery.js",
-        "sha256": "ac06f6600bf8c6dce134bcbe51a8607f34e40f60215be2f5668d878cfe250fc8"
+        "sha256": "f01acfd12e31973e716d39e1cfa2a8d0446d027525f1c05d585ab239be7a9630"
       }
     ]
   },
   {
-    "featureId": "lothlorien:nectar_bloom",
+    "featureId": "tel_lothlorien:nectar_bloom",
     "details": {
-      "introduction": "Refills through {{lothlorien:rule/nectar-stage}} stages when Mallorn leaves hang directly above it."
+      "introduction": "Refills through {{tel_lothlorien:rule/nectar-stage}} stages when Mallorn leaves hang directly above it."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/blocks/nectar_bloom.json",
-        "sha256": "2d7381c2a91810fa11c7fc42b073aab26616a82378d8c66fbc82fa69dbbe0094"
+        "sha256": "47256d8567ae5a0037ab7d7dcfaff430f23e386e842ce7701a31fc23120501f0"
       },
       {
         "path": "lothlorien_bp/items/nectar_bloom.json",
-        "sha256": "47998a2ec57816431ffabe58753b6ca63f0aaf8188e4af309c89196c52837068"
+        "sha256": "b267edb1f1a0a8feb5eb3b5e218c2e8193017ae334dabe7019b338d719f5708a"
       },
       {
         "path": "lothlorien_bp/scripts/nectar.js",
-        "sha256": "fd89899c0ff74e6269de8bc960df338342e72c3c5dbc23ee995648fec98b708a"
+        "sha256": "fef77cfcc980204ba7223108ede022d3ff4858282a697a7f6fcb80d2cb87b36e"
       },
       {
         "path": "lothlorien_bp/scripts/nectar_rules.js",
-        "sha256": "b42376424523de46292379da7f9d798254ef73745d4afb9568eef74d37b8832a"
+        "sha256": "54a7e73fac7c981305e60421a98058e06ecb294310aa714cd628352a96a58699"
       }
     ]
   },
   {
-    "featureId": "lothlorien:bow",
+    "featureId": "tel_lothlorien:bow",
     "details": {
-      "introduction": "The Bow of the Galadhrim has a {{lothlorien:rule/bow-draw}}-second full draw and {{lothlorien:rule/bow-durability}} durability.",
+      "introduction": "The Bow of the Galadhrim has a {{tel_lothlorien:rule/bow-draw}}-second full draw and {{tel_lothlorien:rule/bow-durability}} durability.",
       "equipment": {
         "summary": "A faster-drawing bow with the same damage as a normal bow. Use Galadhrim Arrows to recover ammunition after hits.",
         "stats": [
           {
             "label": "Full draw",
-            "value": "{{lothlorien:rule/bow-draw}} seconds"
+            "value": "{{tel_lothlorien:rule/bow-draw}} seconds"
           },
           {
             "label": "Damage",
@@ -1021,7 +1021,7 @@
           },
           {
             "label": "Durability",
-            "value": "{{lothlorien:rule/bow-durability}}"
+            "value": "{{tel_lothlorien:rule/bow-durability}}"
           },
           {
             "label": "Ammunition",
@@ -1041,31 +1041,31 @@
     "evidence": [
       {
         "path": "lothlorien_bp/items/bow.json",
-        "sha256": "20c84a9668afc8312b17dfcc3b5cf9492b61d902265988ba6cac43a4d85c24de"
+        "sha256": "f04877d9cf87155b65817cee21776f457746621f14340a6ae7ceee82cca6b051"
       },
       {
         "path": "lothlorien_bp/scripts/archery.js",
-        "sha256": "ac06f6600bf8c6dce134bcbe51a8607f34e40f60215be2f5668d878cfe250fc8"
+        "sha256": "f01acfd12e31973e716d39e1cfa2a8d0446d027525f1c05d585ab239be7a9630"
       }
     ]
   },
   {
-    "featureId": "lothlorien:empty_miruvor_skin",
+    "featureId": "tel_lothlorien:empty_miruvor_skin",
     "details": {
       "introduction": "A reusable leather container. Fill it with the Miruvor recipe; drinking the last sip returns it."
     },
     "evidence": [
       {
         "path": "lothlorien_bp/items/empty_miruvor_skin.json",
-        "sha256": "b9da3ad1940dd67d26c1d2781222d6762353b9b5ace60139f4dc67862960629d"
+        "sha256": "de8ac3c955d05d50d53bddee63f901a8ebe994dbf11d3ae5617c25a72e38b5d5"
       },
       {
         "path": "lothlorien_bp/recipes/miruvor.json",
-        "sha256": "8fee27617379ee54cef85cf4a8cf50d6ac1c700bbfa95fe5a2f52be0fa998b70"
+        "sha256": "d70e9196d51ae99f7c80b6691fe56c5f36cc2b1d468a89b9fdbff5b15e48f054"
       },
       {
         "path": "lothlorien_bp/scripts/athelas.js",
-        "sha256": "30d08cec3e0de3132567ce83edc0c16120dfdae6d2b51688054acd69a768028c"
+        "sha256": "e7f63a0e0e20b06c0a5b2c3d0da7ff7459955b8ecf39fb1705f15ad4ab573688"
       }
     ]
   }

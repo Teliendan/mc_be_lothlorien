@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_heartwood_fence",
+      "identifier": "tel_lothlorien:mallorn_heartwood_fence",
       "traits": {
         "minecraft:connection": {
           "enabled_states": [
@@ -82,7 +82,7 @@
         }
       ],
       "minecraft:geometry": {
-        "identifier": "geometry.lothlorien.mallorn_fence",
+        "identifier": "geometry.tel_lothlorien.mallorn_fence",
         "bone_visibility": {
           "north_rails": "q.block_state('minecraft:connection_north')",
           "south_rails": "q.block_state('minecraft:connection_south')",
@@ -92,15 +92,15 @@
       },
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_heartwood_fence_post",
+          "texture": "tel_lothlorien:mallorn_heartwood_fence_post",
           "render_method": "opaque"
         }
       },
       "minecraft:item_visual": {
-        "geometry": "geometry.lothlorien.mallorn_fence_carried",
+        "geometry": "geometry.tel_lothlorien.mallorn_fence_carried",
         "material_instances": {
           "*": {
-            "texture": "lothlorien:mallorn_heartwood_fence_post",
+            "texture": "tel_lothlorien:mallorn_heartwood_fence_post",
             "render_method": "opaque"
           }
         }

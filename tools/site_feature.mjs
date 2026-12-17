@@ -10,7 +10,7 @@ export const SITE_ALLOWLIST = Object.freeze([
   "minecraft:stone", "minecraft:granite", "minecraft:diorite", "minecraft:andesite",
   "minecraft:coal_ore", "minecraft:iron_ore", "minecraft:copper_ore",
   "minecraft:short_grass", "minecraft:fern", "minecraft:leaf_litter",
-  "lothlorien:elanor", "lothlorien:niphredil", "lothlorien:athelas", "lothlorien:golden_fern",
+  "tel_lothlorien:elanor", "tel_lothlorien:niphredil", "tel_lothlorien:athelas", "tel_lothlorien:golden_fern",
 ]);
 
 // The tuned configuration (simulated before the 2026-10-28 game test): ground_level is the grass/deck row (the layer that replaces
@@ -66,8 +66,8 @@ export function shuffledPick(cell, cx, cz) {
 // Centre extent [7, 8] (the upper bound is exclusive, so always 7) keeps both boxes in one chunk: garden half 6 + radius 1,
 // memorial rotated half 7 + radius 0.
 export const SITES = Object.freeze({
-  select: "lothlorien:site_select_feature", rule: "lothlorien:site_feature_rules",
-  features: Object.freeze([["lothlorien:flower_garden_feature", 1], ["lothlorien:memorial_feature", 1]]),
+  select: "tel_lothlorien:site_select_feature", rule: "tel_lothlorien:site_feature_rules",
+  features: Object.freeze([["tel_lothlorien:flower_garden_feature", 1], ["tel_lothlorien:memorial_feature", 1]]),
   lattice: 4, chance: Object.freeze({ numerator: 2, denominator: 5 }), extent: Object.freeze([7, 8]),
   files: Object.freeze({ select: "features/site_select_feature.json", rule: "feature_rules/site_feature_rules.json" }),
 });
@@ -82,7 +82,7 @@ export function siteFeatureRule() {
     description: { identifier: SITES.rule, places_feature: SITES.select },
     conditions: {
       placement_pass: "before_surface_pass",
-      "minecraft:biome_filter": [{ test: "has_biome_tag", value: "lothlorien" }],
+      "minecraft:biome_filter": [{ test: "has_biome_tag", value: "tel_lothlorien" }],
     },
     distribution: {
       iterations: shuffledLatticeIterations(SITES.lattice),

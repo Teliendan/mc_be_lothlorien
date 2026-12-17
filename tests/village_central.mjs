@@ -8,7 +8,7 @@ import { BASIN, SPRING, READING_POST } from "../tools/village_central.mjs";
 
 let failed = 0;
 function test(name, fn) { try { fn(); console.log(`ok   ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.message}`); } }
-const piece = parseMcstructure(readFileSync(new URL("../lothlorien_bp/structures/lothlorien/village/central_mallorn_01.mcstructure", import.meta.url)), "central");
+const piece = parseMcstructure(readFileSync(new URL("../lothlorien_bp/structures/tel_lothlorien/village/central_mallorn_01.mcstructure", import.meta.url)), "central");
 const [SX, SY, SZ] = piece.size, OX = (SX - 1) / 2, OZ = (SZ - 1) / 2, D = FLOOR_H, H = FLOOR_H + LEVEL_H;
 // tree coordinates (trunk axis 0,0; nominal ground y 0) -> block name / states
 const nameAt = (x, y, z) => piece.at(x + OX, y + ROOTS, z + OZ);
@@ -21,17 +21,17 @@ test("central tree: 23 x 48 x 23, four Court connectors at deck 16, none on the 
   const horiz = piece.jigsaws.filter((j) => j.dir), up = piece.jigsaws.filter((j) => j.dirId === 1);
   assert.equal(horiz.length, 4); assert.ok(horiz.every((j) => j.y - ROOTS === D), "connectors on the Court layer");
   assert.equal(up.length, 1); assert.equal(up[0].y - ROOTS, H + 5);
-  for (const [x, z] of [[0, -3]]) assert.equal(nameAt(x, D, z), "lothlorien:elven_rope_hanging", "the rope arrives at the Court (0, -3)");
-  assert.equal(nameAt(0, H, -3), "lothlorien:mallorn_planks", "no rope hole in the Hall floor");
-  for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) { assert.equal(nameAt(x, D + 3, z), "lothlorien:mallorn_log", "stair pillar between the decks"); assert.notEqual(nameAt(x, 8, z), "lothlorien:mallorn_log", "the trunk is round below the Court"); }
+  for (const [x, z] of [[0, -3]]) assert.equal(nameAt(x, D, z), "tel_lothlorien:elven_rope_hanging", "the rope arrives at the Court (0, -3)");
+  assert.equal(nameAt(0, H, -3), "tel_lothlorien:mallorn_planks", "no rope hole in the Hall floor");
+  for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) { assert.equal(nameAt(x, D + 3, z), "tel_lothlorien:mallorn_log", "stair pillar between the decks"); assert.notEqual(nameAt(x, 8, z), "tel_lothlorien:mallorn_log", "the trunk is round below the Court"); }
 });
 
 test("central tree: the slab spiral climbs 16 half-block treads round the round trunk from the Court to the Hall, the exit on the west", () => {
   STAIR7.forEach(([x, z], i) => {
     const n = nameAt(x, D + stairLayer(i), z);
-    assert.ok(n === "lothlorien:mallorn_planks" || n === "lothlorien:mallorn_slab", `tread ${i} at ${x},${z}: ${n}`);
+    assert.ok(n === "tel_lothlorien:mallorn_planks" || n === "tel_lothlorien:mallorn_slab", `tread ${i} at ${x},${z}: ${n}`);
   });
-  assert.deepEqual(STAIR7[15], [-3, -1]); assert.equal(nameAt(-3, H, -1), "lothlorien:mallorn_planks", "the last tread is Hall floor");
+  assert.deepEqual(STAIR7[15], [-3, -1]); assert.equal(nameAt(-3, H, -1), "tel_lothlorien:mallorn_planks", "the last tread is Hall floor");
   assert.ok(["minecraft:air", "minecraft:light_block_0"].includes(nameAt(-4, H + 1, -1)), "no rail at the exit"); // light_block_0: headroom shield
   assert.ok(["minecraft:air", "minecraft:light_block_0"].includes(nameAt(-3, H + 1, 2)), "the stair opening itself is open (railed on the outside)");
 });
@@ -63,7 +63,7 @@ test("central tree stream: a spring vessel in the trunk, a contained trough (hea
   assert.match(nameAt(sx, H + 5, sz), /heartwood_stairs$/, "hood");
   for (let z = sz + 1; z <= 8; z++) {
     assert.equal(nameAt(sx, H + 4, z), "minecraft:water", `trough water at z ${z}`);
-    assert.equal(nameAt(sx, H + 3, z), "lothlorien:mallorn_heartwood_planks", "trough floor");
+    assert.equal(nameAt(sx, H + 3, z), "tel_lothlorien:mallorn_heartwood_planks", "trough floor");
     for (const dx of [-1, 1]) assert.ok(!/air$|water$/.test(nameAt(sx + dx, H + 4, z)), `trough wall ${dx},${z}`);
   }
   const [fx, fz] = BASIN.fall;
@@ -72,7 +72,7 @@ test("central tree stream: a spring vessel in the trunk, a contained trough (hea
   // the basin: water at Court + 1 inside a rim of full blocks of the same height, floor = deck, outside the walk ring / paths
   for (let x = BASIN.x0; x <= BASIN.x1; x++) for (let z = BASIN.z0; z <= BASIN.z1; z++) {
     assert.ok(/water$|sea_pickle$/.test(nameAt(x, D + 1, z)), `basin cell ${x},${z}`);
-    assert.equal(nameAt(x, D, z), "lothlorien:mallorn_planks", "floor");
+    assert.equal(nameAt(x, D, z), "tel_lothlorien:mallorn_planks", "floor");
   }
   for (let x = BASIN.x0 - 1; x <= BASIN.x1 + 1; x++) for (let z = BASIN.z0 - 1; z <= BASIN.z1 + 1; z++) {
     if (x >= BASIN.x0 && x <= BASIN.x1 && z >= BASIN.z0 && z <= BASIN.z1) continue;
@@ -94,20 +94,20 @@ test("central tree: reading circle on the west rim of the Court (chiseled booksh
   assert.equal(count(/lectern$/), 1);
   assert.equal(nameAt(-9, D + 1, -1), "minecraft:lectern");
   assert.equal(get(-9, D + 1, -1).states["minecraft:cardinal_direction"], "east");
-  assert.equal(nameAt(-10, D + 3, -1), "lothlorien:firefly_jar", "a jar on the shelf behind the lectern keeps the Loremaster from climbing the shelves");
+  assert.equal(nameAt(-10, D + 3, -1), "tel_lothlorien:firefly_jar", "a jar on the shelf behind the lectern keeps the Loremaster from climbing the shelves");
   assert.match(nameAt(-10, D + 1, -4), /stripped_log$/, "the banner pole at the north end of the shelves");
   assert.equal(nameAt(-9, D + 3, -4), "minecraft:wall_banner", "its cloth hangs on the inward face");
-  const lore = piece.entities.find((e) => e.id === "lothlorien:elf_post" && e.defs.includes("+lothlorien:post_loremaster"));
+  const lore = piece.entities.find((e) => e.id === "tel_lothlorien:elf_post" && e.defs.includes("+tel_lothlorien:post_loremaster"));
   assert.ok(lore, "the Loremaster post exists");
   assert.deepEqual([Math.floor(lore.pos[0]) - OX, Math.floor(lore.pos[2]) - OZ], [READING_POST.x, READING_POST.z], "the post stands in front of the lectern");
   assert.equal(READING_POST.x, -7); assert.equal(READING_POST.z, -1);
   for (const x of [-1, 1]) assert.equal(get(x, D + 4, -3).name, "minecraft:wall_banner", "banner by the rope");
   assert.equal(get(-1, D + 4, -3).states.facing_direction, 2); // faces north: the visitor's side
-  assert.equal(nameAt(0, D, -3), "lothlorien:elven_rope_hanging");
+  assert.equal(nameAt(0, D, -3), "tel_lothlorien:elven_rope_hanging");
 });
 
 test("central tree: elves - 2 wardens, the Loremaster and 4 reserve posts on the Court deck", () => {
-  const posts = piece.entities.filter((e) => e.id === "lothlorien:elf_post"), wardens = piece.entities.filter((e) => e.id === "lothlorien:elven_warden");
+  const posts = piece.entities.filter((e) => e.id === "tel_lothlorien:elf_post"), wardens = piece.entities.filter((e) => e.id === "tel_lothlorien:elven_warden");
   assert.equal(wardens.length, 2); assert.equal(posts.length, 5);
   for (const e of [...posts, ...wardens]) assert.equal(Math.floor(e.pos[1]) - ROOTS, D + 1, "standing on the Court layer");
 });
@@ -116,7 +116,7 @@ test("central tree: elves - 2 wardens, the Loremaster and 4 reserve posts on the
 import { readdirSync } from "node:fs";
 import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 test("crown stars: every crown carries lanterns on green copper chains, central crowns 8-10 plus spore blossoms, froglights sit inside leaf blobs (no bare cube), all supported", () => {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   const want = { crown_small: [2, 1], crown_medium: [3, 2], crown_large: [4, 3], crown_central_a: [10, 3], crown_central_b: [8, 3], crown_tiny: [1, 0], crown_nub: [1, 0] };
   for (const [name, [lamps, fruit]] of Object.entries(want)) {
     const p = parseMcstructure(readFileSync(new URL(`${name}.mcstructure`, dir)), name), n = (re) => p.blocks.filter((b) => re.test(b.name)).length;
@@ -133,11 +133,11 @@ test("crown stars: every crown carries lanterns on green copper chains, central 
   }
 });
 test("no stub trees: the crown pools end in last-resort crowns (7 x 8 x 7 and 5 x 8 x 5), every tree piece's trunk top carries a leaf cap", () => {
-  const dir = "../lothlorien_bp/structures/lothlorien/village/";
+  const dir = "../lothlorien_bp/structures/tel_lothlorien/village/";
   for (const [name, size] of [["crown_tiny", [7, 8, 7]], ["crown_nub", [5, 8, 5]]]) assert.deepEqual(parseMcstructure(readFileSync(new URL(`${dir}${name}.mcstructure`, import.meta.url)), name).size, size);
   for (const f of readdirSync(new URL(dir, import.meta.url)).filter((q) => /^combo_(node|tower)/.test(q))) {
     const p = parseMcstructure(readFileSync(new URL(dir + f, import.meta.url)), f), up = p.jigsaws.find((j) => j.dirId === 1);
-    const leaves = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dz]) => p.at(up.x + dx, up.y, up.z + dz) === "lothlorien:mallorn_leaves").length;
+    const leaves = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dz]) => p.at(up.x + dx, up.y, up.z + dz) === "tel_lothlorien:mallorn_leaves").length;
     assert.ok(leaves >= 2, `${f}: leaf cap round the crown jigsaw (${leaves})`);
   }
 });

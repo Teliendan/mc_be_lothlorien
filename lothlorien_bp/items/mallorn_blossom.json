@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:mallorn_blossom",
+      "identifier": "tel_lothlorien:mallorn_blossom",
       "menu_category": {
         "category": "nature",
         "group": "minecraft:itemGroup.name.flower"
@@ -10,17 +10,17 @@
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:mallorn_blossom",
+        "block": "tel_lothlorien:mallorn_blossom",
         "replace_block_item": true
       },
-      "minecraft:icon": "lothlorien:mallorn_blossom",
+      "minecraft:icon": "tel_lothlorien:mallorn_blossom",
       "minecraft:use_animation": "eat",
       "minecraft:compostable": {
         "composting_chance": 30
       },
       "minecraft:tags": {
         "tags": [
-          "lothlorien:flower"
+          "tel_lothlorien:flower"
         ]
       }
     }

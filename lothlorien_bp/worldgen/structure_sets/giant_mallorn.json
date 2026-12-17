@@ -2,7 +2,7 @@
   "format_version": "1.21.100",
   "minecraft:structure_set": {
     "description": {
-      "identifier": "lothlorien:giant_mallorn"
+      "identifier": "tel_lothlorien:giant_mallorn"
     },
     "placement": {
       "type": "minecraft:random_spread",
@@ -13,19 +13,19 @@
     },
     "structures": [
       {
-        "structure": "lothlorien:elven_village",
+        "structure": "tel_lothlorien:elven_village",
         "weight": 10
       },
       {
-        "structure": "lothlorien:tree_grid_platform",
+        "structure": "tel_lothlorien:tree_grid_platform",
         "weight": 19
       },
       {
-        "structure": "lothlorien:tree_grid_plain",
+        "structure": "tel_lothlorien:tree_grid_plain",
         "weight": 33
       },
       {
-        "structure": "lothlorien:tree_grid_shrine",
+        "structure": "tel_lothlorien:tree_grid_shrine",
         "weight": 18
       }
     ]

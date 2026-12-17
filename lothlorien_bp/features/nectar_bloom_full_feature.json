@@ -2,12 +2,12 @@
   "format_version": "1.21.40",
   "minecraft:single_block_feature": {
     "description": {
-      "identifier": "lothlorien:nectar_bloom_full_feature"
+      "identifier": "tel_lothlorien:nectar_bloom_full_feature"
     },
     "places_block": {
-      "name": "lothlorien:nectar_bloom",
+      "name": "tel_lothlorien:nectar_bloom",
       "states": {
-        "lothlorien:nectar": 3
+        "tel_lothlorien:nectar": 3
       }
     },
     "enforce_survivability_rules": true,
@@ -19,10 +19,10 @@
       "min_sides_must_attach": 1,
       "top": [
         {
-          "name": "lothlorien:mallorn_leaves"
+          "name": "tel_lothlorien:mallorn_leaves"
         },
         {
-          "name": "lothlorien:mallorn_golden_leaves"
+          "name": "tel_lothlorien:mallorn_golden_leaves"
         }
       ]
     }

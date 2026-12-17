@@ -2,12 +2,12 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:nectar_bloom",
+      "identifier": "tel_lothlorien:nectar_bloom",
       "menu_category": {
         "category": "none"
       },
       "states": {
-        "lothlorien:nectar": [
+        "tel_lothlorien:nectar": [
           0,
           1,
           2,
@@ -46,16 +46,16 @@
       },
       "minecraft:map_color": "#007c00",
       "minecraft:geometry": {
-        "identifier": "geometry.lothlorien.plant_cross"
+        "identifier": "geometry.tel_lothlorien.plant_cross"
       },
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:nectar_bloom_0",
+          "texture": "tel_lothlorien:nectar_bloom_0",
           "render_method": "alpha_test",
           "ambient_occlusion": 0.0
         }
       },
-      "minecraft:loot": "loot_tables/blocks/nectar_bloom.json",
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/nectar_bloom.json",
       "minecraft:placement_filter": {
         "conditions": [
           {
@@ -63,23 +63,23 @@
               "down"
             ],
             "block_filter": [
-              "lothlorien:mallorn_leaves",
-              "lothlorien:mallorn_golden_leaves",
-              "lothlorien:mallorn_log",
-              "lothlorien:mallorn_wood",
-              "lothlorien:mallorn_stripped_log",
-              "lothlorien:mallorn_stripped_wood",
-              "lothlorien:mallorn_planks",
-              "lothlorien:mallorn_heartwood_planks"
+              "tel_lothlorien:mallorn_leaves",
+              "tel_lothlorien:mallorn_golden_leaves",
+              "tel_lothlorien:mallorn_log",
+              "tel_lothlorien:mallorn_wood",
+              "tel_lothlorien:mallorn_stripped_log",
+              "tel_lothlorien:mallorn_stripped_wood",
+              "tel_lothlorien:mallorn_planks",
+              "tel_lothlorien:mallorn_heartwood_planks"
             ]
           }
         ]
       },
-      "lothlorien:nectar_bloom": {},
+      "tel_lothlorien:nectar_bloom": {},
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "up"
@@ -95,7 +95,7 @@
         ]
       },
       "minecraft:tags": [
-        "lothlorien:flower"
+        "tel_lothlorien:flower"
       ],
       "minecraft:support": {
         "shape": "stair"
@@ -103,11 +103,11 @@
     },
     "permutations": [
       {
-        "condition": "query.block_state('lothlorien:nectar') == 1",
+        "condition": "query.block_state('tel_lothlorien:nectar') == 1",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:nectar_bloom_1",
+              "texture": "tel_lothlorien:nectar_bloom_1",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }
@@ -115,11 +115,11 @@
         }
       },
       {
-        "condition": "query.block_state('lothlorien:nectar') == 2",
+        "condition": "query.block_state('tel_lothlorien:nectar') == 2",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:nectar_bloom_2",
+              "texture": "tel_lothlorien:nectar_bloom_2",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }
@@ -127,11 +127,11 @@
         }
       },
       {
-        "condition": "query.block_state('lothlorien:nectar') == 3",
+        "condition": "query.block_state('tel_lothlorien:nectar') == 3",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:nectar_bloom_3",
+              "texture": "tel_lothlorien:nectar_bloom_3",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }

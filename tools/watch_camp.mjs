@@ -4,7 +4,7 @@ import { CAMP, SILVER_WATCH, LOOT } from "./watch_camp_rules.mjs";
 import { WARDEN_ID, VILLAGE_GROUP, BOW_ID } from "../lothlorien_bp/scripts/elven_warden_rules.js";
 
 const key = (x, y, z) => `${x},${y},${z}`;
-export const CAMP_LANTERN = "lothlorien:elven_lantern";
+export const CAMP_LANTERN = "tel_lothlorien:elven_lantern";
 
 // Returns entity positions in tree coordinates. Plain giants have no camp.
 export function furnishWatchCamp(tree) {
@@ -48,7 +48,7 @@ export function furnishWatchCamp(tree) {
       definitions: [`+${WARDEN_ID}`, `+${VILLAGE_GROUP}`], mainhand: BOW_ID, invulnerable: false });
   }
   // Reuse the village's one-shot native rail repair after placement.
-  entities.push({ id: "lothlorien:rail_mender", x: 1.5, y, z: 1.5 });
+  entities.push({ id: "tel_lothlorien:rail_mender", x: 1.5, y, z: 1.5 });
   return entities;
 }
 

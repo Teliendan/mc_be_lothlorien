@@ -2,7 +2,7 @@ import { test, finish, readJson } from './test_helpers.mjs';
 import assert from "node:assert/strict";
 import { estimateDepth, isInside, probeCount, ringOffsets, DEPTH_RADII } from "../lothlorien_bp/scripts/depth.js";
 
-const L = "lothlorien:lothlorien", RIVER = "minecraft:river", FOREST = "minecraft:forest";
+const L = "tel_lothlorien:lothlorien", RIVER = "minecraft:river", FOREST = "minecraft:forest";
 const T = new Set([RIVER]);
 const depth = (fn) => estimateDepth(fn, L, T);
 const halfPlane = (border) => (dx) => (dx < border ? L : FOREST);
@@ -136,12 +136,12 @@ test("client biome: vanilla underwater sounds under the water, the leaf rustle a
   const [major, minor, patch] = biome.format_version.split(".").map(Number);
   assert.ok(major > 1 || minor > 21 || (minor === 21 && patch >= 120), "older formats give the water the dry-land sounds");
   assert.deepEqual(biome["minecraft:client_biome"].components["minecraft:ambient_sounds"], {
-    addition: { asset: "ambient.lothlorien.forest.additions", chance: 0.0111 }, // the engine's fixed chance in older formats
+    addition: { asset: "ambient.tel_lothlorien.forest.additions", chance: 0.0111 }, // the engine's fixed chance in older formats
     underwater_addition: { asset: "ambient.underwater.additions", chance: 0.01 },
     underwater_loop: "ambient.underwater.loop",
   });
   // our own name needs a binding in sounds.json; the two underwater names are bound by vanilla's
-  assert.deepEqual(Object.keys(readJson("../lothlorien_rp/sounds.json").individual_named_sounds.sounds), ["ambient.lothlorien.forest.additions"]);
+  assert.deepEqual(Object.keys(readJson("../lothlorien_rp/sounds.json").individual_named_sounds.sounds), ["ambient.tel_lothlorien.forest.additions"]);
 });
 
 finish();

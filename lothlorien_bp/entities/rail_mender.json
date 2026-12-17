@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:rail_mender",
+      "identifier": "tel_lothlorien:rail_mender",
       "is_spawnable": false,
       "is_summonable": true
     },
     "components": {
       "minecraft:type_family": {
         "family": [
-          "lothlorien_rail_mender",
+          "tel_lothlorien_rail_mender",
           "inanimate"
         ]
       },

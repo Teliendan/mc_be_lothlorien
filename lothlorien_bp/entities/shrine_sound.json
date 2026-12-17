@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:shrine_sound",
+      "identifier": "tel_lothlorien:shrine_sound",
       "is_spawnable": false,
       "is_summonable": true
     },
     "components": {
       "minecraft:type_family": {
         "family": [
-          "lothlorien_place_sound",
+          "tel_lothlorien_place_sound",
           "inanimate"
         ]
       },

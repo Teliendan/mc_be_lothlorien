@@ -2,7 +2,7 @@
   "format_version": "1.21.110",
   "minecraft:biome": {
     "description": {
-      "identifier": "lothlorien:lothlorien"
+      "identifier": "tel_lothlorien:lothlorien"
     },
     "components": {
       "minecraft:climate": {
@@ -42,7 +42,7 @@
         "tags": [
           "overworld",
           "bee_habitat",
-          "lothlorien"
+          "tel_lothlorien"
         ]
       }
     }

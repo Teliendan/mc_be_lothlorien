@@ -3,7 +3,7 @@
 //   - `minecraft:` ids: the engine's own answer for vanilla leaf litter on the top face (cover_support_data.js, generated):
 //     a plain allow list, or state rules for types where only some permutations allow (top slab, upside-down stair, closed
 //     upside-down trapdoor); everything else in the namespace is refused
-//   - `lothlorien:` ids: only the named full blocks (`listed`, support_policies.js); slabs, stairs, fences, leaves: refused
+//   - `tel_lothlorien:` ids: only the named full blocks (`listed`, support_policies.js); slabs, stairs, fences, leaves: refused
 //   - every other namespace (another add-on's block, all treated alike): allowed exactly when the block has collision
 // One shared module: the vanilla data is not repeated per cover. Runs on placement and neighbour change only, O(1) per check.
 // Generated data: tools/derive_cover_support.py -> tools/data/vanilla_cover_support.json -> tools/configure_support.py.
@@ -23,7 +23,7 @@ export function vanillaCoverSurface(typeId, permutation) {
   return rule.some(alt => alt.every(([state, value]) => p.getState(state) === value));
 }
 
-export const OWN_NAMESPACES = new Set(["minecraft", "lothlorien"]);
+export const OWN_NAMESPACES = new Set(["minecraft", "tel_lothlorien"]);
 
 // Dimension.getBlockBelow (stable in 2.12.0) returns the first block below a location that is solid: by default it
 // skips air, passable blocks (no collision: vines, flowers, our own covers) and, with includeLiquidBlocks false, liquids.

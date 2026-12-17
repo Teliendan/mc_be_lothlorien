@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:mallorn_fence"
+      "identifier": "tel_lothlorien:mallorn_fence"
     },
     "tags": [
       "crafting_table"
@@ -16,16 +16,16 @@
         "item": "minecraft:stick"
       },
       "W": {
-        "item": "lothlorien:mallorn_planks"
+        "item": "tel_lothlorien:mallorn_planks"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:mallorn_planks"
+        "item": "tel_lothlorien:mallorn_planks"
       }
     ],
     "result": {
-      "item": "lothlorien:mallorn_fence",
+      "item": "tel_lothlorien:mallorn_fence",
       "count": 3
     }
   }

@@ -3,7 +3,7 @@
     python -B mods/lothlorien/tools/make_antler_block.py
 
 Output (overwritten every run): lothlorien_rp/models/blocks/deer_antler_{wall,floor,ceiling}.geo.json and
-lothlorien_rp/textures/blocks/deer_antler.png.
+lothlorien_rp/textures/tel/lothlorien/blocks/deer_antler.png.
 
 The wall model is authored once (back against the wall at +z, tips up, width filling the 16-unit block). The floor
 model is the SAME cube list turned onto its back by coordinates (skull on the floor, tips pointing to -z), so both
@@ -240,10 +240,10 @@ def main():
     floor = clamp(to_floor(wall_layout()))
     ceiling = clamp(to_ceiling(to_floor(wall_layout())))
     for name, cubes in (("wall", wall), ("floor", floor), ("ceiling", ceiling)):
-        write_json(RP / f"models/blocks/deer_antler_{name}.geo.json", geo(f"geometry.lothlorien.deer_antler_{name}", cubes, name))
+        write_json(RP / f"models/blocks/deer_antler_{name}.geo.json", geo(f"geometry.tel_lothlorien.deer_antler_{name}", cubes, name))
         lo, hi = bounds(cubes)
         print(name, "bounds", [round(v, 2) for v in lo], [round(v, 2) for v in hi])
-    texture().save(RP / "textures/blocks/deer_antler.png")
+    texture().save(RP / "textures/tel/lothlorien/blocks/deer_antler.png")
     print("antler block art written")
 
 

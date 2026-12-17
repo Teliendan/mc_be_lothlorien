@@ -1,4 +1,4 @@
-// ASCII cross-sections of one Elven village .mcstructure piece (lothlorien_bp/structures/lothlorien/village/), run from mods/lothlorien:
+// ASCII cross-sections of one Elven village .mcstructure piece (lothlorien_bp/structures/tel_lothlorien/village/), run from mods/tel_lothlorien:
 //   node tools/piece_ascii.mjs                              list the piece names
 //   node tools/piece_ascii.mjs <piece>                      size, jigsaw connectors (position, facing, name, pool) and entities
 //   node tools/piece_ascii.mjs <piece> y <y>                one horizontal layer (rows = z, columns = x)
@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "lothlorien_bp", "structures", "lothlorien", "village");
+const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "lothlorien_bp", "structures", "tel_lothlorien", "village");
 const [name, mode, ...rest] = process.argv.slice(2);
 if (!name) { console.log(readdirSync(dir).map((f) => f.replace(".mcstructure", "")).join("\n")); process.exit(0); }
 const p = parseMcstructure(readFileSync(join(dir, name + ".mcstructure")), name);

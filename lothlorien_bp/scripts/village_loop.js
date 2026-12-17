@@ -3,7 +3,7 @@
 // runs the very same functions on the simulated village, tests/run.mjs checks them with fixtures.
 //
 // A jigsaw village is a tree, so exits that found no room end in a `railing_end` piece (5 planks + 5 fences, carrying one invisible
-// `lothlorien:loop_marker`). The planner joins two such exits that face each other on the same deck height with an arched slab bridge
+// `tel_lothlorien:loop_marker`). The planner joins two such exits that face each other on the same deck height with an arched slab bridge
 // (scripts/village_bridge.js), and also uses the plaza, L-join and side joins below.
 //
 // An exit may also join the SIDE of any platform (node / tower deck at either level, central deck, braced balcony, lookout): a straight
@@ -14,16 +14,16 @@
 import { bridgeShape } from "./village_bridge.js";
 import { layerCells, drive, pace, prefetchBox } from "./village_geom.js";
 
-export const MARKER_ID = "lothlorien:loop_marker";
-export const PLANKS = "lothlorien:mallorn_planks", SLAB = "lothlorien:mallorn_slab", FENCE = "lothlorien:mallorn_fence", LANTERN = "lothlorien:elven_lantern", HEART = "lothlorien:mallorn_heartwood_planks";
+export const MARKER_ID = "tel_lothlorien:loop_marker";
+export const PLANKS = "tel_lothlorien:mallorn_planks", SLAB = "tel_lothlorien:mallorn_slab", FENCE = "tel_lothlorien:mallorn_fence", LANTERN = "tel_lothlorien:elven_lantern", HEART = "tel_lothlorien:mallorn_heartwood_planks";
 // the heartwood ring round a trunk (tools/village_dress.mjs) is deck like planks: every deck test below that is not about a plain railing_end accepts it
 export const isPlank = (n) => n === PLANKS || n === HEART;
 // a rim cell is a fence, or a stripped-log post standing on the deck (pavilion / flag posts replace the rim fence under them, tools/village_dress.mjs)
-export const isRailPost = (n) => n === FENCE || n === "lothlorien:mallorn_stripped_log";
+export const isRailPost = (n) => n === FENCE || n === "tel_lothlorien:mallorn_stripped_log";
 // Light of runtime-built links (style guide docs/design/village_style.md section 5): the safety light is HIDDEN (`minecraft:light_block_14`, plan.lights, invisible; the sim and
 // the tests count it like a lantern of 14), the visible lamps are art (plan.lamps: a lamp post = a second fence on a rail post + an elven lantern on top, at
 // both bridge ends and beside a gate arch). A visible lamp is never counted for the safety: it may be broken or taken.
-export const HIDDEN_LIGHT = "minecraft:light_block_14", LANTERN_GOLD = "lothlorien:elven_lantern_heartwood", LOG_STRIPPED = "lothlorien:mallorn_stripped_log";
+export const HIDDEN_LIGHT = "minecraft:light_block_14", LANTERN_GOLD = "tel_lothlorien:elven_lantern_heartwood", LOG_STRIPPED = "tel_lothlorien:mallorn_stripped_log";
 const LIGHT_BLOCK_RE = /^minecraft:light_block_(\d+)$/;
 // level an existing block emits for the planners' light models (lanterns 14, hidden light blocks their own level)
 export const lightLevel = (n) => (n === LANTERN || n === LANTERN_GOLD ? 14 : LIGHT_BLOCK_RE.test(n ?? "") ? +LIGHT_BLOCK_RE.exec(n)[1] : 0);
@@ -40,7 +40,7 @@ export const LOOP = { minDist: 2, maxDist: 17, maxSpan: 30, maxOffset: 8, maxSpa
 // Plaza: filled deck over the bounding rectangle of two facing exits that no bridge can join (dist 1..maxDist, |lat| <= maxLat), fill cells at most
 // `cantilever` (Chebyshev) from an existing deck cell, a log pier under the patch when a fill cell is more than `needPier` from the old deck.
 export const PLAZA = { maxDist: 6, maxLat: 8, cantilever: 4, needPier: 2 };
-export const LOG = "lothlorien:mallorn_log";
+export const LOG = "tel_lothlorien:mallorn_log";
 
 const AIRS = ["minecraft:air", "minecraft:cave_air", "minecraft:void_air"];
 const isAir = (n) => AIRS.includes(n) || /^minecraft:light_block_\d+$/.test(n); // a hidden light block (village generator) is air for every planner test
@@ -115,7 +115,7 @@ export function* planBridgeGen(A, B, length, offset, side = false, sideA = false
   const lamps = pl.lamps.map((q) => ({ ...w(q.x, q.y, q.z), row: q.z, id: q.id }));
   const gateBlock = (q) => {
     if (q.kind === "hang") return { id: LANTERN_GOLD, states: { "minecraft:block_face": "down" } };
-    if (q.kind === "crest") return { id: "lothlorien:mallorn_golden_leaves", states: {} };
+    if (q.kind === "crest") return { id: "tel_lothlorien:mallorn_golden_leaves", states: {} };
     const states = { "minecraft:connection_north": false, "minecraft:connection_south": false, "minecraft:connection_west": false, "minecraft:connection_east": false };
     if (q.kind === "bar") { // the bar links to its neighbours across the bridge (world side of the local +-x)
       if (!q.first) states[`minecraft:connection_${SIDE_OF([-ex[0], -ex[1]])}`] = true;

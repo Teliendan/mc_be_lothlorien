@@ -4,7 +4,7 @@
 //   node tools/build_structures.mjs <variant|all> [count] [firstSeed]      (defaults 8 1)
 //      curation candidates for the dev-only showcase (tools/dev_scripts/showcase.js); they replace that variant's files but never
 //      enter worldgen. Run the plain command again before committing, so the pack keeps only CHOSEN.
-// -> lothlorien_bp/structures/lothlorien/mallorn_<variant>_NN.mcstructure (id lothlorien:mallorn_<variant>_NN)
+// -> lothlorien_bp/structures/tel_lothlorien/mallorn_<variant>_NN.mcstructure (id tel_lothlorien:mallorn_<variant>_NN)
 //    giantMallornPool() (75% trees, 25% shrine) is the element list build_tree_grid.mjs splits into the natural set
 //    (village/platform/plain/shrine). A plain structure feature was cut at chunk borders; jigsaw structures may span chunks.
 // Tree NN of every variant uses the same seed, so round_07 and roundplain_07 share their trunk and height.
@@ -51,9 +51,9 @@ export function giantMallornPool() {
   return {
     format_version: "1.21.100",
     "minecraft:template_pool": {
-      description: { identifier: "lothlorien:giant_mallorn" },
+      description: { identifier: "tel_lothlorien:giant_mallorn" },
       elements: [
-        ...CHOSEN.map(([v, n, weight]) => entry(`lothlorien/${treeName(v, n)}`, weight * 3)),
+        ...CHOSEN.map(([v, n, weight]) => entry(`tel_lothlorien/${treeName(v, n)}`, weight * 3)),
         entry(SHRINE.id.replace(":", "/"), treeWeight),
       ],
     },
@@ -64,9 +64,9 @@ export function writeRootShrineFiles(bp) {
   const shrine = buildRootShrine();
   const { buffer, clipped } = toMcstructure(shrine.blocks, SHRINE.size, SHRINE.offset, placeEntities(shrine.entities, SHRINE.offset));
   if (clipped) throw new Error(`root shrine clips ${clipped} blocks`);
-  mkdirSync(join(bp, "structures", "lothlorien"), { recursive: true });
-  mkdirSync(join(bp, "loot_tables", "chests"), { recursive: true });
-  writeFileSync(join(bp, "structures", "lothlorien", "root_shrine_01.mcstructure"), buffer);
+  mkdirSync(join(bp, "structures", "tel_lothlorien"), { recursive: true });
+  mkdirSync(join(bp, "loot_tables", "tel/lothlorien/chests"), { recursive: true });
+  writeFileSync(join(bp, "structures", "tel_lothlorien", "root_shrine_01.mcstructure"), buffer);
   writeFileSync(join(bp, SHRINE.loot), JSON.stringify(rootShrineLoot(), null, 2) + "\n");
   console.log(`${SHRINE.id}: ${buffer.length} bytes, ground offset ${SHRINE.offset[1]}, 25% of the mixed-pool selections`);
   return shrine;
@@ -75,7 +75,7 @@ export function writeRootShrineFiles(bp) {
 if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) {
   const [which, countArg, seedArg] = process.argv.slice(2);
   const bp = join(dirname(fileURLToPath(import.meta.url)), "..", "lothlorien_bp");
-  const out = join(bp, "structures", "lothlorien");
+  const out = join(bp, "structures", "tel_lothlorien");
   mkdirSync(out, { recursive: true });
   // removes the structure files of the given variants (and per-tree feature files from before 2026-09-30)
   const clean = (variants) => {
@@ -113,5 +113,5 @@ if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpath
   }
   writeRootShrineFiles(bp);
   console.log(`mixed pool: 75% trees (${CHOSEN.map(([v, n]) => treeName(v, n)).join(", ")}), 25% root shrine; build_tree_grid.mjs writes the natural set`);
-  writeFileSync(join(bp, "loot_tables/chests/mallorn_flet.json"), JSON.stringify(watchCampLoot(), null, 2) + "\n");
+  writeFileSync(join(bp, "loot_tables/tel/lothlorien/chests/mallorn_flet.json"), JSON.stringify(watchCampLoot(), null, 2) + "\n");
 }

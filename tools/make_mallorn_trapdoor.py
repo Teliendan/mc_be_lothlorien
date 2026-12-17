@@ -108,7 +108,7 @@ def main():
     a = ap.parse_args()
     here = os.path.dirname(os.path.abspath(__file__))
     rp = os.path.join(here, "..", "lothlorien_rp")
-    out = os.path.join(a.out or os.path.join(rp, "textures"), "blocks")
+    out = os.path.join(a.out or os.path.join(rp, "textures", "tel", "lothlorien"), "blocks")
     os.makedirs(out, exist_ok=True)
     im = build()
     im.save(os.path.join(out, "mallorn_trapdoor.png"))

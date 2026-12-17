@@ -3,7 +3,7 @@
 //
 // A Friend of Lothlorien offers a Mallorn acorn: the squirrel takes it, scampers off (the engine's own pathfinding follows
 // the invisible guide beacon, as the white deer does), digs for a moment, comes back to the player and drops a small gift
-// (loot_tables/gifts/squirrel.json, rolled by the native loot-table API). One errand per squirrel every COOLDOWN_TICKS.
+// (loot_tables/tel/lothlorien/gifts/squirrel.json, rolled by the native loot-table API). One errand per squirrel every COOLDOWN_TICKS.
 
 import { SQUIRREL_ID } from "./ids.js";
 export { SQUIRREL_ID };
@@ -51,7 +51,7 @@ export function pickAway(from, stand, start = 0) {
 // What the errand does next: "away" | "dig" | "return" | "gift" | "abort". `phase` is the current one, `age` the ticks since
 // the start, `phaseAge` the ticks in this phase, `toBeacon` the squirrel's distance to the away point, `toPlayer` to the
 // player, `digFor` how long this dig lasts, `interrupted` true when the engine stopped the dig early (the squirrel panicked
-// after a hit or fled a wolf: its dig hold ended and cleared `lothlorien:digging`, entities/squirrel.json `dig_stopped`).
+// after a hit or fled a wolf: its dig hold ended and cleared `tel_lothlorien:digging`, entities/squirrel.json `dig_stopped`).
 export function nextPhase({ phase, age, phaseAge, toBeacon, toPlayer, digFor, interrupted = false }) {
   if (age > MAX_TICKS || toPlayer > ABORT_DIST) return "abort";
   if (phase === "away") return toBeacon <= AWAY_ARRIVE || phaseAge >= AWAY_TIMEOUT ? "dig" : "away";

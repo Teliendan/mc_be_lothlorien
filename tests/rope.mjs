@@ -81,16 +81,16 @@ test("Elven rope: every rule the wiring calls is imported (a missing import thro
 
 test("Elven rope: block, item and recipe agree", () => {
   const block = readJson("../lothlorien_bp/blocks/elven_rope.json")["minecraft:block"];
-  assert.deepEqual(block.description.states["lothlorien:face"], ROPE.FACES);
+  assert.deepEqual(block.description.states["tel_lothlorien:face"], ROPE.FACES);
   assert.equal(block.components["minecraft:collision_box"], false, "climb through it");
-  assert.equal(block.components["minecraft:loot"], "loot_tables/blocks/elven_rope.json", "native loot covers the popped piece; script drops remaining pieces");
+  assert.equal(block.components["minecraft:loot"], "loot_tables/tel/lothlorien/blocks/elven_rope.json", "native loot covers the popped piece; script drops remaining pieces");
   assert.equal(block.permutations.length, ROPE.FACES.length);
   const item = readJson("../lothlorien_bp/items/elven_rope.json")["minecraft:item"];
   assert.equal(item.components["minecraft:max_stack_size"], 64);
-  assert.ok("lothlorien:rope" in item.components);
+  assert.ok("tel_lothlorien:rope" in item.components);
   const recipe = readJson("../lothlorien_bp/recipes/elven_rope.json")["minecraft:recipe_shaped"];
-  assert.deepEqual(Object.values(recipe.key).map((i) => i.item).sort(), ["lothlorien:golden_fern", "lothlorien:morning_dew"]);
-  assert.deepEqual(recipe.result, [{ item: "lothlorien:elven_rope", count: 1 }, { item: "minecraft:glass_bottle", count: 1 }]);
+  assert.deepEqual(Object.values(recipe.key).map((i) => i.item).sort(), ["tel_lothlorien:golden_fern", "tel_lothlorien:morning_dew"]);
+  assert.deepEqual(recipe.result, [{ item: "tel_lothlorien:elven_rope", count: 1 }, { item: "minecraft:glass_bottle", count: 1 }]);
 });
 
 finish();

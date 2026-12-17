@@ -25,23 +25,23 @@
         "operation": "insert_back",
         "value": [
           {
-            "lothlorien_book_factory": {
+            "tel_lothlorien_book_factory": {
               "type": "panel",
               "factory": {
                 "name": "server_form_factory",
                 "control_ids": {
-                  "long_form": "@server_form.lothlorien_book"
+                  "long_form": "@server_form.tel_lothlorien_book"
                 }
               }
             }
           },
           {
-            "lothlorien_note_factory": {
+            "tel_lothlorien_note_factory": {
               "type": "panel",
               "factory": {
                 "name": "server_form_factory",
                 "control_ids": {
-                  "long_form": "@server_form.lothlorien_note"
+                  "long_form": "@server_form.tel_lothlorien_note"
                 }
               }
             }
@@ -50,7 +50,7 @@
       }
     ]
   },
-  "lothlorien_book": {
+  "tel_lothlorien_book": {
     "type": "panel",
     "size": [
       344,
@@ -71,7 +71,7 @@
       {
         "spread": {
           "type": "image",
-          "texture": "textures/ui/lothlorien_book/spread",
+          "texture": "textures/tel/lothlorien/book/spread",
           "size": [
             344,
             214
@@ -129,12 +129,12 @@
           "layer": 3,
           "controls": [
             {
-              "scroll@server_form.lothlorien_scroll": {
+              "scroll@server_form.tel_lothlorien_scroll": {
                 "size": [
                   "100%",
                   "100%"
                 ],
-                "$scrolling_content": "server_form.lothlorien_book_words"
+                "$scrolling_content": "server_form.tel_lothlorien_book_words"
               }
             }
           ]
@@ -156,19 +156,19 @@
           "layer": 3,
           "controls": [
             {
-              "scroll@server_form.lothlorien_scroll": {
+              "scroll@server_form.tel_lothlorien_scroll": {
                 "size": [
                   "100%",
                   "100%"
                 ],
-                "$scrolling_content": "server_form.lothlorien_book_choices"
+                "$scrolling_content": "server_form.tel_lothlorien_book_choices"
               }
             }
           ]
         }
       },
       {
-        "close@server_form.lothlorien_close": {
+        "close@server_form.tel_lothlorien_close": {
           "anchor_from": "top_right",
           "anchor_to": "top_right",
           "offset": [
@@ -179,7 +179,7 @@
       }
     ]
   },
-  "lothlorien_book_words": {
+  "tel_lothlorien_book_words": {
     "type": "stack_panel",
     "orientation": "vertical",
     "size": [
@@ -219,7 +219,7 @@
             {
               "initial": {
                 "type": "image",
-                "texture": "textures/ui/lothlorien_book/initial_m",
+                "texture": "textures/tel/lothlorien/book/initial_m",
                 "size": [
                   26,
                   26
@@ -365,7 +365,7 @@
       }
     ]
   },
-  "lothlorien_book_choices": {
+  "tel_lothlorien_book_choices": {
     "type": "stack_panel",
     "orientation": "vertical",
     "size": [
@@ -377,10 +377,10 @@
     "factory": {
       "name": "buttons",
       "control_ids": {
-        "button": "@server_form.lothlorien_book_button",
-        "label": "@server_form.lothlorien_empty",
-        "header": "@server_form.lothlorien_empty",
-        "divider": "@server_form.lothlorien_empty"
+        "button": "@server_form.tel_lothlorien_book_button",
+        "label": "@server_form.tel_lothlorien_empty",
+        "header": "@server_form.tel_lothlorien_empty",
+        "divider": "@server_form.tel_lothlorien_empty"
       }
     },
     "collection_name": "form_buttons",
@@ -391,7 +391,7 @@
       }
     ]
   },
-  "lothlorien_book_button@common.button": {
+  "tel_lothlorien_book_button@common.button": {
     "$pressed_button_name": "button.form_button_click",
     "size": [
       144,
@@ -405,18 +405,18 @@
     ],
     "controls": [
       {
-        "default@server_form.lothlorien_face": {
-          "$face": "textures/ui/lothlorien_book/button"
+        "default@server_form.tel_lothlorien_face": {
+          "$face": "textures/tel/lothlorien/book/button"
         }
       },
       {
-        "hover@server_form.lothlorien_face": {
-          "$face": "textures/ui/lothlorien_book/button_hover"
+        "hover@server_form.tel_lothlorien_face": {
+          "$face": "textures/tel/lothlorien/book/button_hover"
         }
       },
       {
-        "pressed@server_form.lothlorien_face": {
-          "$face": "textures/ui/lothlorien_book/button_pressed",
+        "pressed@server_form.tel_lothlorien_face": {
+          "$face": "textures/tel/lothlorien/book/button_pressed",
           "$text_offset": [
             24,
             0
@@ -425,7 +425,7 @@
       }
     ]
   },
-  "lothlorien_note": {
+  "tel_lothlorien_note": {
     "type": "panel",
     "size": [
       220,
@@ -446,7 +446,7 @@
       {
         "page": {
           "type": "image",
-          "texture": "textures/ui/lothlorien_book/note",
+          "texture": "textures/tel/lothlorien/book/note",
           "size": [
             220,
             196
@@ -504,19 +504,19 @@
           "layer": 3,
           "controls": [
             {
-              "scroll@server_form.lothlorien_scroll": {
+              "scroll@server_form.tel_lothlorien_scroll": {
                 "size": [
                   "100%",
                   "100%"
                 ],
-                "$scrolling_content": "server_form.lothlorien_note_content"
+                "$scrolling_content": "server_form.tel_lothlorien_note_content"
               }
             }
           ]
         }
       },
       {
-        "close@server_form.lothlorien_close": {
+        "close@server_form.tel_lothlorien_close": {
           "anchor_from": "top_right",
           "anchor_to": "top_right",
           "offset": [
@@ -527,7 +527,7 @@
       }
     ]
   },
-  "lothlorien_note_content": {
+  "tel_lothlorien_note_content": {
     "type": "stack_panel",
     "orientation": "vertical",
     "size": [
@@ -580,14 +580,14 @@
           ],
           "controls": [
             {
-              "list@server_form.lothlorien_note_choices": {}
+              "list@server_form.tel_lothlorien_note_choices": {}
             }
           ]
         }
       }
     ]
   },
-  "lothlorien_note_choices": {
+  "tel_lothlorien_note_choices": {
     "type": "stack_panel",
     "orientation": "vertical",
     "size": [
@@ -599,10 +599,10 @@
     "factory": {
       "name": "buttons",
       "control_ids": {
-        "button": "@server_form.lothlorien_note_button",
-        "label": "@server_form.lothlorien_empty",
-        "header": "@server_form.lothlorien_empty",
-        "divider": "@server_form.lothlorien_empty"
+        "button": "@server_form.tel_lothlorien_note_button",
+        "label": "@server_form.tel_lothlorien_empty",
+        "header": "@server_form.tel_lothlorien_empty",
+        "divider": "@server_form.tel_lothlorien_empty"
       }
     },
     "collection_name": "form_buttons",
@@ -613,14 +613,14 @@
       }
     ]
   },
-  "lothlorien_empty": {
+  "tel_lothlorien_empty": {
     "type": "panel",
     "size": [
       0,
       0
     ]
   },
-  "lothlorien_note_button@common.button": {
+  "tel_lothlorien_note_button@common.button": {
     "$pressed_button_name": "button.form_button_click",
     "size": [
       166,
@@ -634,18 +634,18 @@
     ],
     "controls": [
       {
-        "default@server_form.lothlorien_face": {
-          "$face": "textures/ui/lothlorien_book/note_button"
+        "default@server_form.tel_lothlorien_face": {
+          "$face": "textures/tel/lothlorien/book/note_button"
         }
       },
       {
-        "hover@server_form.lothlorien_face": {
-          "$face": "textures/ui/lothlorien_book/note_button_hover"
+        "hover@server_form.tel_lothlorien_face": {
+          "$face": "textures/tel/lothlorien/book/note_button_hover"
         }
       },
       {
-        "pressed@server_form.lothlorien_face": {
-          "$face": "textures/ui/lothlorien_book/note_button_pressed",
+        "pressed@server_form.tel_lothlorien_face": {
+          "$face": "textures/tel/lothlorien/book/note_button_pressed",
           "$text_offset": [
             24,
             0
@@ -654,7 +654,7 @@
       }
     ]
   },
-  "lothlorien_face": {
+  "tel_lothlorien_face": {
     "type": "image",
     "texture": "$face",
     "size": [
@@ -734,7 +734,7 @@
       }
     ]
   },
-  "lothlorien_close@common.button": {
+  "tel_lothlorien_close@common.button": {
     "$pressed_button_name": "button.menu_exit",
     "size": [
       11,
@@ -745,42 +745,42 @@
       {
         "default": {
           "type": "image",
-          "texture": "textures/ui/lothlorien_book/close"
+          "texture": "textures/tel/lothlorien/book/close"
         }
       },
       {
         "hover": {
           "type": "image",
-          "texture": "textures/ui/lothlorien_book/close_hover"
+          "texture": "textures/tel/lothlorien/book/close_hover"
         }
       },
       {
         "pressed": {
           "type": "image",
-          "texture": "textures/ui/lothlorien_book/close_hover"
+          "texture": "textures/tel/lothlorien/book/close_hover"
         }
       }
     ]
   },
-  "lothlorien_scroll_rail": {
+  "tel_lothlorien_scroll_rail": {
     "type": "image",
-    "texture": "textures/ui/lothlorien_book/scroll_rail",
+    "texture": "textures/tel/lothlorien/book/scroll_rail",
     "size": [
       3,
       "100%"
     ],
     "layer": 3
   },
-  "lothlorien_scroll_handle": {
+  "tel_lothlorien_scroll_handle": {
     "type": "image",
-    "texture": "textures/ui/lothlorien_book/scroll_handle",
+    "texture": "textures/tel/lothlorien/book/scroll_handle",
     "size": [
       3,
       "100%"
     ],
     "layer": 4
   },
-  "lothlorien_scroll@common.scrolling_panel": {
+  "tel_lothlorien_scroll@common.scrolling_panel": {
     "$show_background": false,
     "$scroll_size": [
       3,
@@ -798,9 +798,9 @@
       0,
       0
     ],
-    "$scroll_track_image_control": "server_form.lothlorien_scroll_rail",
-    "$scroll_box_mouse_image_control": "server_form.lothlorien_scroll_handle",
-    "$scroll_box_touch_image_control": "server_form.lothlorien_scroll_handle",
+    "$scroll_track_image_control": "server_form.tel_lothlorien_scroll_rail",
+    "$scroll_box_mouse_image_control": "server_form.tel_lothlorien_scroll_handle",
+    "$scroll_box_touch_image_control": "server_form.tel_lothlorien_scroll_handle",
     "$allow_scroll_even_when_content_fits": false
   }
 }

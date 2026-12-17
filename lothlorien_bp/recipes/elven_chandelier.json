@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:elven_chandelier"
+      "identifier": "tel_lothlorien:elven_chandelier"
     },
     "tags": [
       "crafting_table"
@@ -14,19 +14,19 @@
     ],
     "key": {
       "A": {
-        "item": "lothlorien:deer_antler"
+        "item": "tel_lothlorien:deer_antler"
       },
       "L": {
-        "tag": "lothlorien:elven_lantern"
+        "tag": "tel_lothlorien:elven_lantern"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:deer_antler"
+        "item": "tel_lothlorien:deer_antler"
       }
     ],
     "result": {
-      "item": "lothlorien:elven_chandelier",
+      "item": "tel_lothlorien:elven_chandelier",
       "count": 1
     }
   }

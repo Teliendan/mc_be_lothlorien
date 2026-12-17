@@ -1,7 +1,7 @@
 {
   "format_version": "1.10.0",
   "animations": {
-    "animation.lothlorien.bow.grip": {
+    "animation.tel_lothlorien.bow.grip": {
       "loop": true,
       "bones": {
         "rightitem": {

@@ -2,15 +2,15 @@
   "format_version": "1.13.0",
   "minecraft:feature_rules": {
     "description": {
-      "identifier": "lothlorien:site_feature_rules",
-      "places_feature": "lothlorien:site_select_feature"
+      "identifier": "tel_lothlorien:site_feature_rules",
+      "places_feature": "tel_lothlorien:site_select_feature"
     },
     "conditions": {
       "placement_pass": "before_surface_pass",
       "minecraft:biome_filter": [
         {
           "test": "has_biome_tag",
-          "value": "lothlorien"
+          "value": "tel_lothlorien"
         }
       ]
     },

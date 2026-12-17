@@ -11,28 +11,28 @@
     {
       "rule": "plant.compostable_missing",
       "path": "bp/items/great_mallorn_nut.json",
-      "subject": "lothlorien:great_mallorn_nut",
+      "subject": "tel_lothlorien:great_mallorn_nut",
       "reason": "Owner confirmed: Great Mallorn nut must not be compostable. Its rare gift/planting lifecycle is intentional.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.display_name_missing",
       "path": "rp/texts/en_US.lang",
-      "subject": "lothlorien:elf_post",
+      "subject": "tel_lothlorien:elf_post",
       "reason": "Invisible village role/location marker, assigned and replaced by actual elves. No spawn egg or player-facing mob name; deliberate omission.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.display_name_missing",
       "path": "rp/texts/en_US.lang",
-      "subject": "lothlorien:loop_marker",
+      "subject": "tel_lothlorien:loop_marker",
       "reason": "Invisible marker queues one village loop plan and is removed after completion. No spawn egg or player-facing mob name; deliberate omission.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.display_name_missing",
       "path": "rp/texts/en_US.lang",
-      "subject": "lothlorien:rail_mender",
+      "subject": "tel_lothlorien:rail_mender",
       "reason": "Invisible one-shot structure helper repairs missing village rail connections and removes itself. No spawn egg or player-facing mob name; deliberate omission.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
@@ -67,7 +67,7 @@
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/elven_warden.json",
-      "subject": "lothlorien:leashed -> lothlorien:village_warden / minecraft:home",
+      "subject": "tel_lothlorien:leashed -> tel_lothlorien:village_warden / minecraft:home",
       "reason": "Leashed warden has no home restriction on purpose: removing village_warden strips the base home too and kept_warden is added.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
@@ -298,37 +298,51 @@
     {
       "rule": "block.pick_block_item",
       "path": "bp/blocks/western_corn.json",
-      "subject": "lothlorien:western_corn",
+      "subject": "tel_lothlorien:western_corn",
       "reason": "The seeds have another id than the crop and released ids do not change. scripts/pick_block.js turns the raw block item of a Creative pick-block into seeds (tests/pick_block.mjs)..",
       "evidence": "docs/TECHNICAL_NOTES.md"
     },
     {
       "rule": "entity.hurt_death_sound_missing",
       "path": "bp/entities/butterfly.json",
-      "subject": "lothlorien:butterfly",
+      "subject": "tel_lothlorien:butterfly",
       "reason": "No own hurt/death sound: the engine default is kept. The owner heard it in game and accepted the default thuds.",
       "evidence": "docs/parity/CREATURES.md"
     },
     {
       "rule": "entity.hurt_death_sound_missing",
       "path": "bp/entities/firefly.json",
-      "subject": "lothlorien:firefly",
+      "subject": "tel_lothlorien:firefly",
       "reason": "No own hurt/death sound: the engine default is kept. The owner heard it in game and accepted the default thuds.",
       "evidence": "docs/parity/CREATURES.md"
     },
     {
       "rule": "entity.hurt_death_sound_missing",
       "path": "bp/entities/elf.json",
-      "subject": "lothlorien:elf",
+      "subject": "tel_lothlorien:elf",
       "reason": "Elves hurt and die with the player sounds: the owner checked them in game and kept them.",
       "evidence": "docs/parity/CREATURES.md"
     },
     {
       "rule": "entity.hurt_death_sound_missing",
       "path": "bp/entities/elven_warden.json",
-      "subject": "lothlorien:elven_warden",
+      "subject": "tel_lothlorien:elven_warden",
       "reason": "Elven Wardens hurt and die with the player sounds: the owner checked them in game and kept them.",
       "evidence": "docs/parity/CREATURES.md"
+    },
+    {
+      "rule": "coop.ui_or_font",
+      "path": "rp/ui",
+      "subject": "ui",
+      "reason": "The Loremaster's book and the traders' note need their own form layout. server_form.json only adds layouts picked by an invisible title marker; every other form keeps the vanilla look.",
+      "evidence": "docs/design/elven_inhabitants.md"
+    },
+    {
+      "rule": "coop.ui_or_font",
+      "path": "rp/font",
+      "subject": "font",
+      "reason": "The five harmony icons are text glyphs, and only a font page can show them in chat and action bar. Vanilla does not use page E5; another add-on could.",
+      "evidence": "docs/design/harmony.md"
     }
   ]
 }

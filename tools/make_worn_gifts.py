@@ -28,8 +28,8 @@ def write(path, value):
 def item(name, components):
     write(BP / f'items/{name}.json', {
         'format_version': FMT, 'minecraft:item': {
-            'description': {'identifier': f'lothlorien:{name}', 'menu_category': {'category': 'equipment'}},
-            'components': {'minecraft:icon': f'lothlorien:{name}', 'minecraft:rarity': 'rare', 'minecraft:max_stack_size': 1, **components},
+            'description': {'identifier': f'tel_lothlorien:{name}', 'menu_category': {'category': 'equipment'}},
+            'components': {'minecraft:icon': f'tel_lothlorien:{name}', 'minecraft:rarity': 'rare', 'minecraft:max_stack_size': 1, **components},
         },
     })
 
@@ -73,7 +73,7 @@ def icons():
     cloak = cloak_icon()
     belt = belt_icon()
     for name, image in [('elven_cloak', cloak), ('silver_belt', belt)]:
-        target = RP / f'textures/items/{name}.png'
+        target = RP / f'textures/tel/lothlorien/items/{name}.png'
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
 
@@ -271,7 +271,7 @@ def mesh(name, cubes):
     anchor, bone = f'{name}_anchor', f'{name}_mesh'
     write(RP / f'models/entity/{name}.geo.json', {
         'format_version': '1.16.0', 'minecraft:geometry': [{
-            'description': {'identifier': f'geometry.lothlorien.{name}', 'texture_width': 64, 'texture_height': 64,
+            'description': {'identifier': f'geometry.tel_lothlorien.{name}', 'texture_width': 64, 'texture_height': 64,
                             'visible_bounds_width': 2, 'visible_bounds_height': 3, 'visible_bounds_offset': [0, 1, 0]},
             # Scale only the visible child, never the owner-bound anchor. Each
             # attachable has its own names so independent hide gates stay local.
@@ -281,16 +281,16 @@ def mesh(name, cubes):
             ],
         }],
     })
-    hide = f'animation.lothlorien.{name}.hide_first_person'
+    hide = f'animation.tel_lothlorien.{name}.hide_first_person'
     write(RP / f'animations/{name}.animation.json', {
         'format_version': '1.8.0', 'animations': {hide: {'loop': True, 'bones': {bone: {'scale': 0}}}},
     })
     write(RP / f'attachables/{name}.json', {
         'format_version': '1.10.0', 'minecraft:attachable': {'description': {
-            'identifier': f'lothlorien:{name}',
+            'identifier': f'tel_lothlorien:{name}',
             'materials': {'default': 'entity_alphatest', 'enchanted': 'entity_alphatest_glint'},
-            'textures': {'default': f'textures/models/{name}', 'enchanted': 'textures/misc/enchanted_item_glint'},
-            'geometry': {'default': f'geometry.lothlorien.{name}'},
+            'textures': {'default': f'textures/tel/lothlorien/models/{name}', 'enchanted': 'textures/misc/enchanted_item_glint'},
+            'geometry': {'default': f'geometry.tel_lothlorien.{name}'},
             'animations': {'hide_first_person': hide},
             'scripts': {'animate': [{'hide_first_person': 'c.is_first_person || query.is_invisible' if name == 'elven_cloak' else 'c.is_first_person'}],
                         **({'parent_setup': 'variable.is_holding_left = 0.0;'} if name == 'silver_belt' else {})},
@@ -319,7 +319,7 @@ def main():
     for name, kind in [('elven_cloak', 'cloak'), ('silver_belt', 'belt')]:
         cubes, texture = design(kind)
         mesh(name, cubes)
-        target = RP / f'textures/models/{name}.png'
+        target = RP / f'textures/tel/lothlorien/models/{name}.png'
         target.parent.mkdir(parents=True, exist_ok=True)
         texture.save(target)
     print('Generated selected B4-v2 belt and C2-v2 cloak at 1 texel/unit; hooded cloak icon D.')

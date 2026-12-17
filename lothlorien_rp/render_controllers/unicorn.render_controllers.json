@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "render_controllers": {
-    "controller.render.lothlorien.unicorn": {
+    "controller.render.tel_lothlorien.unicorn": {
       "geometry": "Geometry.default",
       "materials": [
         {

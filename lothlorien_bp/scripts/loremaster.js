@@ -33,7 +33,7 @@ const MAX_SCREENS = 100;
 
 const ICON = {
   ready: "textures/ui/confirm", done: "textures/ui/check", offered: "textures/items/book_writable", lore: "textures/items/book_normal",
-  teaching: "textures/items/book_enchanted", kin: "textures/items/bundle", setAside: "textures/ui/trash_default", back: "textures/ui/lothlorien_book/icon_back",
+  teaching: "textures/items/book_enchanted", kin: "textures/items/bundle", setAside: "textures/ui/trash_default", back: "textures/tel/lothlorien/book/icon_back",
   farewell: "textures/items/nether_star", next: "textures/ui/arrowRight",
 };
 // Icon of the task: its item in this pack (lessons) or the profession's typical item (requests).
@@ -42,7 +42,7 @@ const LESSON_ICON = {
   rope: "elven_rope", gifts: "mallorn_acorn",
 };
 const PROFESSION_ICON = { gardener: "mallorn_acorn", healer: "mallorn_nectar", woodwright: "elven_rope", lamplighter: "bottle_of_fireflies" };
-const itemIcon = (name) => `textures/items/${name}`;
+const itemIcon = (name) => `textures/tel/lothlorien/items/${name}`;
 
 const open = new Map(); // player ids -> dialog token (an old answer cannot affect a rejoined player's dialog)
 const BUSY = Symbol("busy");
@@ -384,7 +384,7 @@ async function traderDialog(ctx, profession) {
   if (status === "ready") buttons.push({ text: t("lore.btn.handover"), icon: ICON.ready, next: step("handOver") });
   buttons.push({ text: join(t("lore.btn.trade"), "\n§8", t("lore.btn.trade_hint")), icon: "textures/items/emerald", next: step("trade") });
   buttons.push({ text: t("lore.btn.farewell"), icon: ICON.farewell, next: undefined });
-  ctx.title = join(NOTE_TITLE, { translate: `lothlorien.elf.profession.${profession}` });
+  ctx.title = join(NOTE_TITLE, { translate: `tel_lothlorien.elf.profession.${profession}` });
   // the request first, then the grey block: Harmony and what the player carries (same layout as the Loremaster's main window)
   const next = await choose(ctx, join(t(`lore.req.${request.id}.text`), "\n\n", statusLine(harmonyOf(player)), "\n", progressLine(player, request)), buttons);
   const current = renownOf(player);

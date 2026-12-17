@@ -1,6 +1,6 @@
 # Lothlorien: development
 
-Namespace `lothlorien:`. Packs: `lothlorien_bp/` (JSON plus Script API in `scripts/`), `lothlorien_rp/`, the skin pack `lothlorien_skins/` (`SKINS.md`). `tools/` holds generators (art, audio, structures) and previews; `tests/` the offline tests.
+Namespace `tel_lothlorien:` (was `lothlorien:` up to 0.9.4; saved worlds: workspace `tools/migrate_world.py`). Packs: `lothlorien_bp/` (JSON plus Script API in `scripts/`), `lothlorien_rp/`, the skin pack `lothlorien_skins/` (`SKINS.md`). `tools/` holds generators (art, audio, structures) and previews; `tests/` the offline tests.
 Design, decisions and limits are indexed in `README.md`; what is left to do is `TODO.md`. Translations: `LOCALIZATION.md`, read before changing player text. Generic workflow, deploy rules and the weak-device target: workspace `AGENTS.md`.
 
 ## Commands (from the workspace root)
@@ -34,9 +34,9 @@ node mods/lothlorien/tests/run.mjs --suite crops             # one suite directl
 
 ## Debug commands in the pack
 
-- `/scriptevent lothlorien:debug` toggles an action-bar readout (biome id, depth level, hostile mobs within 64 blocks) and every diagnostic Content Log line through `village_debug.js` (planner, elf village summary, rail mender, warden replace); only failures log unconditionally.
+- `/scriptevent tel_lothlorien:debug` toggles an action-bar readout (biome id, depth level, hostile mobs within 64 blocks) and every diagnostic Content Log line through `village_debug.js` (planner, elf village summary, rail mender, warden replace); only failures log unconditionally.
   The switch follows the debug tag: it is re-derived at world load and when a tagged player joins, so one command toggles tag and log lines together after a reload.
-- `lothlorien:depth` prints the depth estimate and its cost; `lothlorien:harmony [value]` shows or sets Harmony (-60..+10); `lothlorien:renown ...`: `design/elven_inhabitants.md` section 3. Nothing else is in the pack.
+- `tel_lothlorien:depth` prints the depth estimate and its cost; `tel_lothlorien:harmony [value]` shows or sets Harmony (-60..+10); `tel_lothlorien:renown ...`: `design/elven_inhabitants.md` section 3. Nothing else is in the pack.
 - `tools/dev_scripts/` (not shipped; `README.md`): `showcase.js` lays out giant Mallorn structures, `ladder_speed.js` reads real climb speeds. To use one, copy it into `lothlorien_bp/scripts/`, import it from `main.js`, and take it out again before committing.
 
 ### Village planner debug lines

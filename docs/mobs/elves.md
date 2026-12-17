@@ -1,4 +1,4 @@
-# Civilian elves (`lothlorien:elf`)
+# Civilian elves (`tel_lothlorien:elf`)
 
 The five professions that live in the Lothlorien villages. This sheet covers the entity, homes, leads, village placement and art;
 the roster, Renown and Loremaster are in [../design/elven_inhabitants.md](../design/elven_inhabitants.md), shops and the healer
@@ -13,10 +13,10 @@ sheets to `temp/elves/`). Tests: `tests/elves.mjs`, "civilian elves" in `tests/s
 ## Entity
 | Area | Decision |
 |---|---|
-| Identity | One entity; name "Elf" for every profession (titles `lothlorien.elf.profession.<p>`); one random-profession spawn egg; summonable and spawnable. `/summon lothlorien:elf ~ ~ ~ ~ ~ lothlorien:as_<profession>` (the rotation is required before an event) |
-| Families | `lothlorien_elf`, `wandering_trader`, `mob`. `wandering_trader` is owner-approved: zombies and illagers hunt elves, skeletons do not |
+| Identity | One entity; name "Elf" for every profession (titles `tel_lothlorien.elf.profession.<p>`); one random-profession spawn egg; summonable and spawnable. `/summon tel_lothlorien:elf ~ ~ ~ ~ ~ tel_lothlorien:as_<profession>` (the rotation is required before an event) |
+| Families | `tel_lothlorien_elf`, `wandering_trader`, `mob`. `wandering_trader` is owner-approved: zombies and illagers hunt elves, skeletons do not |
 | Body | 0.6 x 1.95, 20 HP, movement 0.3 (under the template-mob threshold 0.5), `persistent`, no despawn, no spawn rule (a test checks both). Nameable. Fall damage off, lava hurts, pushable. No loot, no XP; killing one costs 6 Harmony |
-| Professions | `minecraft:variant` = `query.variant`: 0 gardener, 1 healer, 2 woodwright, 3 lamplighter, 4 loremaster (a test keeps `PROFESSIONS` equal to `make_elves.py`). Events `lothlorien:as_<profession>` are idempotent (each removes the other four groups); `minecraft:entity_spawned` picks one at random when none is set (the egg) |
+| Professions | `minecraft:variant` = `query.variant`: 0 gardener, 1 healer, 2 woodwright, 3 lamplighter, 4 loremaster (a test keeps `PROFESSIONS` equal to `make_elves.py`). Events `tel_lothlorien:as_<profession>` are idempotent (each removes the other four groups); `minecraft:entity_spawned` picks one at random when none is set (the egg) |
 | Goals | float 0, panic 1 (x1.25), avoid monsters except endermen within 6 (x1.0 / x1.25) 2, trade 2, open door 4, move towards home 5 (x0.6), stroll 6, look at trading player 6, look at player 7, look around 8 |
 | Doors | Opens and closes vanilla wooden doors with the villager set (`annotation.open_door`, `can_open_doors`, `behavior.open_door` priority 4) [in game on the warden]. Mallorn doors are never opened ([../NOT_IMPLEMENTED.md](../NOT_IMPLEMENTED.md)); open ones are passable |
 | Interaction | Dialogs: [../design/elven_inhabitants.md](../design/elven_inhabitants.md); shops and healer: [../design/elf_shops.md](../design/elf_shops.md). Native shears cutting wins over dialogs (`scripts/elf_native_use.js`). Lead and name tags work. No tempt, breeding, babies, taming or riding |
@@ -24,7 +24,7 @@ sheets to `temp/elves/`). Tests: `tests/elves.mjs`, "civilian elves" in `tests/s
 | Names | Generated names are locale-only; the planner assigns no personal `nameTag` |
 
 ## Hit by a player
-- The elf panics and flees monsters within 6 blocks. Wardens defend it: the hitter carries tag `lothlorien_elf_foe` for `FOE_MS` 60 s
+- The elf panics and flees monsters within 6 blocks. Wardens defend it: the hitter carries tag `tel_lothlorien_elf_foe` for `FOE_MS` 60 s
   after the LAST hit; wardens target that tag and warden arrows stop being shielded from that player
   ([elven_warden.md](elven_warden.md)).
 - Harmony: 1 per fight (the first hit after 60 s without one) + 6 per kill, like a warden, **anywhere in the world**
@@ -55,19 +55,19 @@ lantern, the 8 copper lanterns, waxed or not), the firefly jar, the decorated po
 - **Strolls:** `STROLL` xz 8, y 1, interval 60 ticks, speed 0.6 (the default interval 120 left elves standing for minutes; decks
   are flat). The radius is a fence, not a drive, so the healer's day group strolls far (`HEALER_ROAM` xz 32, y 4, default interval):
   in the roam simulation 32 / 4 / 64 reached another tree in 89-100 % of the first 40 strolls, 8 / 3 / 16 in 0-80 %. 
-- **Healer:** its own tree, radius 64 by day; `environment_sensor` `is_daytime` false fires `lothlorien:healer_dusk` (group
-  `healer_night`, radius 10) and `is_daytime` true fires `lothlorien:healer_dawn`. Healers cross bridges by day and return from dusk.
-- **Leads:** every elf is leashable (presets soft 4 / hard 6 / max 10; not stealable, cuttable). `lothlorien:leashed` removes all
-  radius groups, so a led elf has no radius; `on_unleash` (untie, cut, break by distance) fires `lothlorien:rehome`:
+- **Healer:** its own tree, radius 64 by day; `environment_sensor` `is_daytime` false fires `tel_lothlorien:healer_dusk` (group
+  `healer_night`, radius 10) and `is_daytime` true fires `tel_lothlorien:healer_dawn`. Healers cross bridges by day and return from dusk.
+- **Leads:** every elf is leashable (presets soft 4 / hard 6 / max 10; not stealable, cuttable). `tel_lothlorien:leashed` removes all
+  radius groups, so a led elf has no radius; `on_unleash` (untie, cut, break by distance) fires `tel_lothlorien:rehome`:
   `set_home_position` plus the profession's radius group.
 - A fallen elf lives on the ground for good.
-- **Retired keys:** older worlds still hold the dynamic properties `lothlorien:home`, `lothlorien:moved` (elves) and
-  `lothlorien:village_homes` (world), a record of each elf's post for a planned home step. Owner: dropped, because homes were built
+- **Retired keys:** older worlds still hold the dynamic properties `tel_lothlorien:home`, `tel_lothlorien:moved` (elves) and
+  `tel_lothlorien:village_homes` (world), a record of each elf's post for a planned home step. Owner: dropped, because homes were built
   another way ([../VILLAGE_HOMES.md](../VILLAGE_HOMES.md)). Nothing reads or writes them; do not reuse the keys.
 
 ## Village placement
-A jigsaw piece cannot know its profession, so tree pieces carry invisible `lothlorien:elf_post` entities (`entities/elf_post.json`;
-kind by group `lothlorien:post_<loremaster|reserve|home>`, which adds the family `elf_post_<kind>`): `central_mallorn_01` has 1
+A jigsaw piece cannot know its profession, so tree pieces carry invisible `tel_lothlorien:elf_post` entities (`entities/elf_post.json`;
+kind by group `tel_lothlorien:post_<loremaster|reserve|home>`, which adds the family `elf_post_<kind>`): `central_mallorn_01` has 1
 loremaster post (at the reading circle on the west rim, `READING_POST`, outside his home radius from the rope hole) and 4 reserve
 posts; every `combo_*` piece has 1 home post (`postCells` in `tools/build_village.mjs`). Home posts need warden-like margins on the
 central tree; on nodes only their own cell is open. The planner (`loop_marker.js` `planVillageAt`, after the links, before the
@@ -78,7 +78,7 @@ markers go) calls `populateVillage`:
    professions in `HOME_ORDER` (healer, gardener, woodwright, lamplighter); leftover professions take reserve posts, nearest to the
    Loremaster first. Warden trees are allowed (post at least `POST_SPACING` 3 cells from the warden). A village with at least
    `HEALER2_MIN_TREES` 6 outer trees gets a second healer on a leftover home post, never on a reserve.
-3. Spawn one elf per post with `spawnEntity(ELF_ID, ..., { spawnEvent: lothlorien:as_<p> })`: script-spawned, so the elves get their
+3. Spawn one elf per post with `spawnEntity(ELF_ID, ..., { spawnEvent: tel_lothlorien:as_<p> })`: script-spawned, so the elves get their
    JSON attributes, not the template-mob default trap ([elven_warden.md](elven_warden.md)).
 4. Remove all posts (also those whose elf could not be spawned) and log one summary line. A re-run finds no posts and spawns nothing.
 Every new village gets all five professions; existing villages get none (owner). A failed post is only logged. Simulation
@@ -86,7 +86,7 @@ Every new village gets all five professions; existing villages get none (owner).
 Planner speed and timeouts: [../design/lothlorien_jigsaw_settlement.md](../design/lothlorien_jigsaw_settlement.md).
 
 ## Art (`tools/make_elves.py`)
-- One geometry and texture per profession (`geometry.lothlorien.elf_<p>`, `textures/entity/elf/<p>.png`, 64x64 or 64x96); the render
+- One geometry and texture per profession (`geometry.tel_lothlorien.elf_<p>`, `textures/tel/lothlorien/entity/elf/<p>.png`, 64x64 or 64x96); the render
   controller indexes `Array.geos[query.variant]` / `Array.skins[query.variant]`. Same head, skin, 1.95 height and ramps as the Warden.
 - Hair is a 9x9x9 cap on bone `hat` with an alpha-tested window onto the face; pointed ears are tilted sub-bones; long hair is a cube
   on `hair` (sways); robes and coats are stepped skirts on `robe` (sways with the stride); the lantern swings on `lantern`.

@@ -6,7 +6,7 @@ import { BOW_ID, ARROW_ID, BOW, ARROW } from "./gift_rules.js";
 import { PLAYER_ID } from "./ids.js";
 import { message } from "./messages.js";
 
-const ZOOM_PROPERTY = "lothlorien:bow_zoom";
+const ZOOM_PROPERTY = "tel_lothlorien:bow_zoom";
 const VANILLA_BOW_ID = "minecraft:bow";
 const drawing = new Map();
 const recovered = new Set();

@@ -2,10 +2,10 @@
   "format_version": "1.10.0",
   "particle_effect": {
     "description": {
-      "identifier": "lothlorien:falling_leaf",
+      "identifier": "tel_lothlorien:falling_leaf",
       "basic_render_parameters": {
         "material": "particles_alpha",
-        "texture": "textures/particle/mallorn_leaf"
+        "texture": "textures/tel/lothlorien/particle/mallorn_leaf"
       }
     },
     "components": {

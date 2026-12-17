@@ -6,8 +6,8 @@ They are not wired up: to use one, copy it into `lothlorien_bp/scripts/`, import
 
 | File | Command |
 |---|---|
-| `showcase.js` | `/scriptevent lothlorien:showcase [variant] [n] [rot]` lays out giant Mallorn structures |
-| `ladder_speed.js` | `lothlorien:ladder_speed` toggles a readout of real climb speeds on a ladder and on the Elven rope (by input) |
+| `showcase.js` | `/scriptevent tel_lothlorien:showcase [variant] [n] [rot]` lays out giant Mallorn structures |
+| `ladder_speed.js` | `tel_lothlorien:ladder_speed` toggles a readout of real climb speeds on a ladder and on the Elven rope (by input) |
 
-Kept in the pack on purpose: `lothlorien:depth` (depth estimate), `lothlorien:debug` (actionbar, depth-change chat and
-content-log lines), `lothlorien:harmony [value]` (shows or sets Harmony, -60..+10; needed by the deer test plan) and `lothlorien:renown`.
+Kept in the pack on purpose: `tel_lothlorien:depth` (depth estimate), `tel_lothlorien:debug` (actionbar, depth-change chat and
+content-log lines), `tel_lothlorien:harmony [value]` (shows or sets Harmony, -60..+10; needed by the deer test plan) and `tel_lothlorien:renown`.

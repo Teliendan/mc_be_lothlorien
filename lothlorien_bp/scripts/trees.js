@@ -9,17 +9,17 @@ import { TREE_WOOD, TREE_LEAVES, validSaplingSoil, saplingSoil, saplingLight } f
 import { findDecay, findRescue, BATCH_SPAN, OTHER, LEAF, DECAYABLE, WOOD, UNKNOWN, DECAYING } from "./leaf_decay.js";
 
 // Mallorn sapling growth, bone meal, leaf decay, and the tree balance instruments.
-//   lothlorien:sapling  random tick: stage 0 -> 1 -> grows a small Mallorn (needs light and room);
+//   tel_lothlorien:sapling  random tick: stage 0 -> 1 -> grows a small Mallorn (needs light and room);
 //                       four saplings in a 2x2 square grow one big Mallorn with a 2x2 trunk
-//   lothlorien:leaves   places as persistent (player-placed never decays); natural leaves with no tree log/wood
-//                       within LEAF_REACH steps through leaves get marked (state lothlorien:decay) after a
+//   tel_lothlorien:leaves   places as persistent (player-placed never decays); natural leaves with no tree log/wood
+//                       within LEAF_REACH steps through leaves get marked (state tel_lothlorien:decay) after a
 //                       neighbouring log, wood or leaf is destroyed, and a placed one clears the mark (leaf_decay.js)
-//   lothlorien:leaf_decaying  only on marked leaves: native random tick breaks them with drops (vanilla pace)
-//   lothlorien:tree_part  onBreak on Mallorn logs, wood and golden leaves: starts that check
+//   tel_lothlorien:leaf_decaying  only on marked leaves: native random tick breaks them with drops (vanilla pace)
+//   tel_lothlorien:tree_part  onBreak on Mallorn logs, wood and golden leaves: starts that check
 // Tree shape: mallorn_tree.js. Balance: `node tools/tree_stats.mjs`. In-game helpers (grow, treecount,
 // treestats) live in tools/dev_scripts/, not in the pack.
 
-const NS = "lothlorien";
+const NS = "tel_lothlorien";
 const LEAVES = `${NS}:mallorn_leaves`;
 const LOG = `${NS}:mallorn_log`;
 const SAPLING = `${NS}:mallorn_acorn`;
@@ -148,7 +148,7 @@ function advance(block) {
 // destruction: players, explosions, fire, popping); vanilla wood and leaves through the player-break and explosion
 // events; placement of any tree wood or leaves through the player-place event. Ordinary leaves have no random tick, so a
 // standing forest runs no script. A leaf found cut off only gets DECAY 1 (2 = frontier, see findDecay); that permutation
-// alone carries lothlorien:leaf_decaying, whose native random tick breaks it with drops: vanilla pace, the world's
+// alone carries tel_lothlorien:leaf_decaying, whose native random tick breaks it with drops: vanilla pace, the world's
 // randomTickSpeed applies (0 = no decay), and the mark survives a reload. A placed log, wood or leaf that reconnects
 // marked leaves clears their mark over the whole reach (findRescue). Not covered: wood moved by a piston, /setblock or
 // /fill without `destroy`, until a neighbouring log or leaf breaks or is placed.
@@ -237,13 +237,13 @@ world.afterEvents.playerPlaceBlock.subscribe(({ block, dimension }) => treePartC
 // --- components -----------------------------------------------------------------------------
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("lothlorien:sapling", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:sapling", {
     onRandomTick({ block }) {
       if (Math.random() >= GROW_CHANCE || saplingLight(block) < MIN_LIGHT) return;
       advance(block);
     },
   });
-  blockComponentRegistry.registerCustomComponent("lothlorien:leaves", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:leaves", {
     beforeOnPlayerPlace(event) {
       event.permutationToPlace = event.permutationToPlace.withState(PERSISTENT, true);
     },
@@ -254,14 +254,14 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
     },
   });
   // Only in the DECAY 1 and 2 permutations of Mallorn leaves: the native random tick breaks the leaf, with drops.
-  blockComponentRegistry.registerCustomComponent("lothlorien:leaf_decaying", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:leaf_decaying", {
     onRandomTick({ block, dimension }) {
       const { x, y, z } = block.location;
       dimension.runCommand(`setblock ${x} ${y} ${z} air destroy`);
     },
   });
   // Mallorn logs, wood (also stripped) and golden leaves: they carry or support leaves but never decay themselves.
-  blockComponentRegistry.registerCustomComponent("lothlorien:tree_part", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:tree_part", {
     onBreak({ block, dimension }) { treePartChanged(dimension, block.location); },
   });
 });

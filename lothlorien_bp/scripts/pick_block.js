@@ -8,10 +8,10 @@ import { ItemStack, world } from "@minecraft/server";
 // name keys (tile.<id>.name) therefore read the name of the item they become (Mallorn Slab, Western Corn Seeds, Elven Rope).
 // Not listed: phial_light cannot be targeted, memorial_seed turns into a log before anybody reaches it (memorial_seed.js).
 const PICKED = new Map(Object.entries({
-  "lothlorien:western_corn": "lothlorien:western_corn_seeds",
-  "lothlorien:elven_rope_hanging": "lothlorien:elven_rope",
-  "lothlorien:mallorn_double_slab": "lothlorien:mallorn_slab",
-  "lothlorien:mallorn_heartwood_double_slab": "lothlorien:mallorn_heartwood_slab",
+  "tel_lothlorien:western_corn": "tel_lothlorien:western_corn_seeds",
+  "tel_lothlorien:elven_rope_hanging": "tel_lothlorien:elven_rope",
+  "tel_lothlorien:mallorn_double_slab": "tel_lothlorien:mallorn_slab",
+  "tel_lothlorien:mallorn_heartwood_double_slab": "tel_lothlorien:mallorn_heartwood_slab",
 }));
 
 // No includeItems filter: the plain event is the form verified in game [in game], and every

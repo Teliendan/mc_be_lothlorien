@@ -19,7 +19,7 @@ async function scenario(name, body) {
   }) }) };
   const dimension = { id: "overworld", spawnItem: (item, location) => drops.push({ item, location }) };
   globalThis.__archery = { ...rules, ...ids, system, world, EasingType: { Linear: "Linear" },
-    message: key => ({ translate: "lothlorien.message." + key }),
+    message: key => ({ translate: "tel_lothlorien.message." + key }),
     ItemStack: class { constructor(typeId, amount) { Object.assign(this, { typeId, amount }); } } };
   const { startArchery } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}#${++serial}`);
   delete globalThis.__archery;
@@ -92,15 +92,15 @@ await scenario("separate players share one timer; slot, hand, death, dimension a
 });
 
 await scenario("reload marker is cleared; unavailable camera is retried on spawn", async e => {
-  const p = e.player(); p.setDynamicProperty("lothlorien:bow_zoom", true);
+  const p = e.player(); p.setDynamicProperty("tel_lothlorien:bow_zoom", true);
   e.startArchery(); assert.deepEqual(p.cameraCalls, [undefined]);
   p.cameraBroken = true; e.begin(p); assert.equal(e.timers.size, 0);
   assert.equal(e.warnings.length, 2, "zoom and failed cleanup each warn once");
   e.begin(p); e.begin(p);
   assert.equal(e.warnings.length, 2, "repeated failures do not spam Content Log");
-  assert.equal(p.getDynamicProperty("lothlorien:bow_zoom"), true);
+  assert.equal(p.getDynamicProperty("tel_lothlorien:bow_zoom"), true);
   p.cameraBroken = false; e.fire("playerSpawn", { player: p });
-  assert.equal(p.getDynamicProperty("lothlorien:bow_zoom"), undefined);
+  assert.equal(p.getDynamicProperty("tel_lothlorien:bow_zoom"), undefined);
   e.begin(p); p.isValid = false; e.advance(rules.BOW.watchTicks); assert.equal(e.timers.size, 0);
 });
 
@@ -109,7 +109,7 @@ await scenario("camera mock rejects command-style lowercase easing so the origin
   assert.throws(() => p.camera.setFov({ fov: 60, easeOptions: { easeType: "linear" } }), /Invalid EasingType/);
   e.begin(p);
   assert.equal(p.cameraCalls.length, 1);
-  assert.equal(p.getDynamicProperty("lothlorien:bow_zoom"), true);
+  assert.equal(p.getDynamicProperty("tel_lothlorien:bow_zoom"), true);
   assert.equal(e.warnings.length, 0, "supported enum successfully applies camera FOV");
 });
 
@@ -137,7 +137,7 @@ await scenario("entity hits recover exactly one custom arrow at hit position, wi
 
 await scenario("vanilla bow that cannot draw hints in chat only when Galadhrim arrows are carried", async e => {
   e.startArchery(); const p = e.player();
-  const hint = { translate: "lothlorien.message.archery.normal_bow" };
+  const hint = { translate: "tel_lothlorien.message.archery.normal_bow" };
   const use = typeId => e.fire("itemUse", { source: p, itemStack: { typeId } });
   const cooldown = () => e.advance(200);
   // Observed in game: a refused vanilla bow fires itemUse but no itemStartUse.

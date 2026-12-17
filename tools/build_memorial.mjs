@@ -7,7 +7,7 @@ import { placeEntities, toMcstructure } from "../../../.claude/skills/bedrock-wo
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export function writeMemorial() {
-  const dir = join(root, "lothlorien_bp", "structures", "lothlorien");
+  const dir = join(root, "lothlorien_bp", "structures", "tel_lothlorien");
   mkdirSync(dir, { recursive: true });
   // Natural feature copy (placed by the shared site rule, build_flower_garden.mjs).
   const memorial = buildMemorial();

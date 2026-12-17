@@ -41,7 +41,7 @@ const gift = await (async () => {
   const wrap = (obj, name) => { const f = obj[name]; obj[name] = function (...a) { if (!depth) c.reads++; depth++; try { return f.apply(this, a); } finally { depth--; } }; };
   const getBlock = h.dimension.getBlock;
   const leaf = (p) => Math.floor(p.y) >= 70 && Math.floor(p.y) <= 115;
-  h.dimension.getBlock = function (p) { return leaf(p) ? { ...getBlock.call(this, p), typeId: "lothlorien:mallorn_leaves", isAir: false } : getBlock.call(this, p); };
+  h.dimension.getBlock = function (p) { return leaf(p) ? { ...getBlock.call(this, p), typeId: "tel_lothlorien:mallorn_leaves", isAir: false } : getBlock.call(this, p); };
   h.dimension.top = 116;
   for (const name of ["getBlock", "getBlockFromRay", "getTopmostBlock"]) wrap(h.dimension, name);
   const at = h.biome.at; h.biome.at = (...a) => { c.reads += 2; return at(...a); }; // the real sampler: topmost block + biome
@@ -112,7 +112,7 @@ test("elven rope: removing a 384-piece rope runs in counted steps and drops one 
   const make = () => {
     const cells = new Map(), items = [];
     const dimension = { heightRange: { min: -64, max: 320 }, getBlock(p) { c.reads++; return cells.get(p.y); }, spawnItem(stack) { c.writes++; items.push(stack.amount); } };
-    const piece = () => ({ typeId: "lothlorien:elven_rope", permutation: perm("lothlorien:elven_rope"), setType(id) { c.writes++; this.typeId = id; this.permutation = perm(id); } });
+    const piece = () => ({ typeId: "tel_lothlorien:elven_rope", permutation: perm("tel_lothlorien:elven_rope"), setType(id) { c.writes++; this.typeId = id; this.permutation = perm(id); } });
     for (let y = -64; y < 320; y++) cells.set(y, piece());
     cells.get(100).setType("minecraft:air"); c.writes--; // the piece the player broke
     return { dimension, cells, items };
@@ -157,7 +157,7 @@ const loadRopeFull = serial(async (system, hooks) => {
   const mod = await import(`data:text/javascript;base64,${Buffer.from(src).toString("base64")}#${Math.random()}`);
   delete globalThis.__ropeBudget; return mod;
 });
-const ROPE = "lothlorien:elven_rope";
+const ROPE = "tel_lothlorien:elven_rope";
 const ropePerm = (id = ROPE) => ({ type: { id }, getState: () => "north" });
 
 await (async () => {
@@ -339,17 +339,17 @@ await (async () => {
     const event = (block, direction, before) => ({ block, dimension, getChanges: () => [{ direction,
       previousPermutation: { type: { id: before } }, blockPermutation: { type: { id: "minecraft:air" } } }] });
     for (let x = 0; x < 25; x++) for (let z = 0; z < 25; z++) {
-      put({ x, y: 1, z }, "lothlorien:elanor"); put({ x, y: 0, z }, "minecraft:grass_block"); put({ x, y: -1, z }, "minecraft:stone");
+      put({ x, y: 1, z }, "tel_lothlorien:elanor"); put({ x, y: 0, z }, "minecraft:grass_block"); put({ x, y: -1, z }, "minecraft:stone");
       exploded.push({ x, y: 0, z });
       if (z < 15) exploded.push({ x, y: -1, z });
     }
     for (let k = 0; k < 3; k++) for (let y = 10; y < 60; y++) {
-      put({ x: 40 + k, y, z: 0 }, ROPE, { "lothlorien:face": "north" }); put({ x: 40 + k, y, z: 1 }, "minecraft:stone"); exploded.push({ x: 40 + k, y, z: 1 });
+      put({ x: 40 + k, y, z: 0 }, ROPE, { "tel_lothlorien:face": "north" }); put({ x: 40 + k, y, z: 1 }, "minecraft:stone"); exploded.push({ x: 40 + k, y, z: 1 });
     }
     return { c, cells, commands, items, components, events, dimension, exploded, event, air };
   };
   const r = await build(); jobs.length = 0;
-  const component = r.components.get("lothlorien:motion_support");
+  const component = r.components.get("tel_lothlorien:motion_support");
   // the blast: the floor and the wall are gone; the engine sends one event to each flower and rope piece beside a lost block
   const delivered = [];
   for (const p of r.exploded) r.cells.delete(key(p));

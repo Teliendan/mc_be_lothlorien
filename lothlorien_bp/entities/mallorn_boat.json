@@ -2,12 +2,12 @@
   "format_version": "1.26.30",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:mallorn_boat",
+      "identifier": "tel_lothlorien:mallorn_boat",
       "runtime_identifier": "minecraft:boat",
       "is_summonable": true,
       "is_spawnable": false,
       "properties": {
-        "lothlorien:hits": {
+        "tel_lothlorien:hits": {
           "type": "int",
           "range": [
             0,
@@ -125,7 +125,7 @@
       },
       "minecraft:leashable_to": {},
       "minecraft:loot": {
-        "table": "loot_tables/entities/mallorn_boat.json"
+        "table": "loot_tables/tel/lothlorien/entities/mallorn_boat.json"
       },
       "minecraft:physics": {},
       "minecraft:pushable_by_entity": {

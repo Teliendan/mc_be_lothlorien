@@ -2,15 +2,15 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:rail_mender",
+      "identifier": "tel_lothlorien:rail_mender",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/guide_beacon"
+        "default": "textures/tel/lothlorien/entity/guide_beacon"
       },
       "geometry": {
-        "default": "geometry.lothlorien.rail_mender"
+        "default": "geometry.tel_lothlorien.rail_mender"
       },
       "render_controllers": [
         "controller.render.default"

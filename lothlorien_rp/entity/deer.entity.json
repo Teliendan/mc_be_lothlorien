@@ -2,24 +2,24 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:deer",
+      "identifier": "tel_lothlorien:deer",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/deer/deer",
-        "baby": "textures/entity/deer/deer_baby"
+        "default": "textures/tel/lothlorien/entity/deer/deer",
+        "baby": "textures/tel/lothlorien/entity/deer/deer_baby"
       },
       "geometry": {
-        "default": "geometry.lothlorien.deer",
-        "buck": "geometry.lothlorien.deer_buck",
-        "baby": "geometry.lothlorien.deer_baby"
+        "default": "geometry.tel_lothlorien.deer",
+        "buck": "geometry.tel_lothlorien.deer_buck",
+        "baby": "geometry.tel_lothlorien.deer_baby"
       },
       "animations": {
-        "idle": "animation.lothlorien.deer.idle",
-        "walk": "animation.lothlorien.deer.walk",
-        "run": "animation.lothlorien.deer.run",
-        "look_at_target": "animation.lothlorien.deer.look_at_target"
+        "idle": "animation.tel_lothlorien.deer.idle",
+        "walk": "animation.tel_lothlorien.deer.walk",
+        "run": "animation.tel_lothlorien.deer.run",
+        "look_at_target": "animation.tel_lothlorien.deer.look_at_target"
       },
       "scripts": {
         "scale": "query.is_baby ? 2.0 : 1.0",
@@ -35,10 +35,10 @@
         ]
       },
       "render_controllers": [
-        "controller.render.lothlorien.deer"
+        "controller.render.tel_lothlorien.deer"
       ],
       "spawn_egg": {
-        "texture": "lothlorien:spawn_egg_deer"
+        "texture": "tel_lothlorien:spawn_egg_deer"
       }
     }
   }

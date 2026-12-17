@@ -2,12 +2,12 @@
   "format_version": "1.26.30",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:mallorn_heartwood_chest_boat",
+      "identifier": "tel_lothlorien:mallorn_heartwood_chest_boat",
       "runtime_identifier": "minecraft:chest_boat",
       "is_summonable": true,
       "is_spawnable": false,
       "properties": {
-        "lothlorien:hits": {
+        "tel_lothlorien:hits": {
           "type": "int",
           "range": [
             0,
@@ -192,7 +192,7 @@
         ]
       },
       "minecraft:loot": {
-        "table": "loot_tables/entities/mallorn_heartwood_chest_boat.json"
+        "table": "loot_tables/tel/lothlorien/entities/mallorn_heartwood_chest_boat.json"
       }
     },
     "component_groups": {

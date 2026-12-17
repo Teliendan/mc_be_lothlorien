@@ -2,7 +2,7 @@
 // test and tools/village_steps.mjs pass fakes). It runs in loop_marker.js inside the village's ticking areas right after the build, as steps of at most
 // ~128 native block reads, 16 writes and ONE structure placement / elf spawn / entity query (docs/SCRIPT_PERFORMANCE.md): the elves and the furnishing appear
 // over about 0.5-1 s instead of one 74 ms call.
-//   1 posts      the tree pieces' `lothlorien:elf_post` entities (one query), the site of each (home_furnish.js siteOfGen, cells read in paced prefetch steps)
+//   1 posts      the tree pieces' `tel_lothlorien:elf_post` entities (one query), the site of each (home_furnish.js siteOfGen, cells read in paced prefetch steps)
 //   2 homes      elf_rules.js assignHomes decides who stands where; one elf per assignment (one spawn per step), then its pavilion is furnished:
 //                the cells are read, planFurnish plans, <= 16 block writes per step, ONE structure placement per step (a cushion's entity check in the same step),
 //                the fence mend of the written cells (3 cells per step)
@@ -18,7 +18,7 @@ const KIND_PREFIX = "elf_post_";
 export const WRITES_PER_STEP = 16, MENDS_PER_STEP = 3, REMOVES_PER_STEP = 8;
 export const boxQuery = (r) => ({ type: POST_ID, location: { x: r.x0, y: -64, z: r.z0 }, volume: { x: r.x1 - r.x0 + 1, y: 420, z: r.z1 - r.z0 + 1 } });
 
-// the kind from the post's type families (definitions group lothlorien:post_<kind>); a post without one counts as a home post
+// the kind from the post's type families (definitions group tel_lothlorien:post_<kind>); a post without one counts as a home post
 export function kindOf(entity) {
   try {
     const families = entity.getComponent("minecraft:type_family")?.getTypeFamilies?.() ?? [];

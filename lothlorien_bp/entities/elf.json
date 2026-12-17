@@ -2,12 +2,12 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:elf",
+      "identifier": "tel_lothlorien:elf",
       "spawn_category": "creature",
       "is_spawnable": true,
       "is_summonable": true,
       "properties": {
-        "lothlorien:trade": {
+        "tel_lothlorien:trade": {
           "type": "enum",
           "values": [
             "none",
@@ -27,7 +27,7 @@
       }
     },
     "component_groups": {
-      "lothlorien:gardener": {
+      "tel_lothlorien:gardener": {
         "minecraft:variant": {
           "value": 0
         },
@@ -45,7 +45,7 @@
                     {
                       "test": "has_tag",
                       "subject": "other",
-                      "value": "lothlorien_deliver_gardener"
+                      "value": "tel_lothlorien_deliver_gardener"
                     },
                     {
                       "none_of": [
@@ -79,7 +79,7 @@
                         {
                           "test": "has_tag",
                           "subject": "other",
-                          "value": "lothlorien_trade_pass"
+                          "value": "tel_lothlorien_trade_pass"
                         }
                       ]
                     }
@@ -88,12 +88,12 @@
               },
               "use_item": false,
               "swing": true,
-              "interact_text": "action.interact.lothlorien.hand_over"
+              "interact_text": "action.interact.tel_lothlorien.hand_over"
             }
           ]
         }
       },
-      "lothlorien:healer": {
+      "tel_lothlorien:healer": {
         "minecraft:variant": {
           "value": 1
         },
@@ -111,7 +111,7 @@
                     {
                       "test": "has_tag",
                       "subject": "other",
-                      "value": "lothlorien_deliver_healer"
+                      "value": "tel_lothlorien_deliver_healer"
                     },
                     {
                       "none_of": [
@@ -145,7 +145,7 @@
                         {
                           "test": "has_tag",
                           "subject": "other",
-                          "value": "lothlorien_trade_pass"
+                          "value": "tel_lothlorien_trade_pass"
                         }
                       ]
                     }
@@ -154,12 +154,12 @@
               },
               "use_item": false,
               "swing": true,
-              "interact_text": "action.interact.lothlorien.hand_over"
+              "interact_text": "action.interact.tel_lothlorien.hand_over"
             }
           ]
         }
       },
-      "lothlorien:woodwright": {
+      "tel_lothlorien:woodwright": {
         "minecraft:variant": {
           "value": 2
         },
@@ -177,7 +177,7 @@
                     {
                       "test": "has_tag",
                       "subject": "other",
-                      "value": "lothlorien_deliver_woodwright"
+                      "value": "tel_lothlorien_deliver_woodwright"
                     },
                     {
                       "none_of": [
@@ -211,7 +211,7 @@
                         {
                           "test": "has_tag",
                           "subject": "other",
-                          "value": "lothlorien_trade_pass"
+                          "value": "tel_lothlorien_trade_pass"
                         }
                       ]
                     }
@@ -220,12 +220,12 @@
               },
               "use_item": false,
               "swing": true,
-              "interact_text": "action.interact.lothlorien.hand_over"
+              "interact_text": "action.interact.tel_lothlorien.hand_over"
             }
           ]
         }
       },
-      "lothlorien:lamplighter": {
+      "tel_lothlorien:lamplighter": {
         "minecraft:variant": {
           "value": 3
         },
@@ -243,7 +243,7 @@
                     {
                       "test": "has_tag",
                       "subject": "other",
-                      "value": "lothlorien_deliver_lamplighter"
+                      "value": "tel_lothlorien_deliver_lamplighter"
                     },
                     {
                       "none_of": [
@@ -277,7 +277,7 @@
                         {
                           "test": "has_tag",
                           "subject": "other",
-                          "value": "lothlorien_trade_pass"
+                          "value": "tel_lothlorien_trade_pass"
                         }
                       ]
                     }
@@ -286,12 +286,12 @@
               },
               "use_item": false,
               "swing": true,
-              "interact_text": "action.interact.lothlorien.hand_over"
+              "interact_text": "action.interact.tel_lothlorien.hand_over"
             }
           ]
         }
       },
-      "lothlorien:loremaster": {
+      "tel_lothlorien:loremaster": {
         "minecraft:variant": {
           "value": 4
         },
@@ -342,12 +342,12 @@
               },
               "use_item": false,
               "swing": true,
-              "interact_text": "action.interact.lothlorien.speak"
+              "interact_text": "action.interact.tel_lothlorien.speak"
             }
           ]
         }
       },
-      "lothlorien:home_near": {
+      "tel_lothlorien:home_near": {
         "minecraft:follow_range": {
           "value": 64,
           "max": 64
@@ -367,7 +367,7 @@
           "value": 1
         }
       },
-      "lothlorien:home_lore": {
+      "tel_lothlorien:home_lore": {
         "minecraft:follow_range": {
           "value": 64,
           "max": 64
@@ -387,7 +387,7 @@
           "value": 2
         }
       },
-      "lothlorien:healer_day": {
+      "tel_lothlorien:healer_day": {
         "minecraft:follow_range": {
           "value": 64,
           "max": 64
@@ -414,13 +414,13 @@
                 "operator": "==",
                 "value": false
               },
-              "event": "lothlorien:healer_dusk",
+              "event": "tel_lothlorien:healer_dusk",
               "target": "self"
             }
           ]
         }
       },
-      "lothlorien:healer_night": {
+      "tel_lothlorien:healer_night": {
         "minecraft:follow_range": {
           "value": 64,
           "max": 64
@@ -448,296 +448,296 @@
                 "operator": "==",
                 "value": true
               },
-              "event": "lothlorien:healer_dawn",
+              "event": "tel_lothlorien:healer_dawn",
               "target": "self"
             }
           ]
         }
       },
-      "lothlorien:trade_gardener_uneasy": {
+      "tel_lothlorien:trade_gardener_uneasy": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.gardener",
-          "table": "trading/lothlorien/gardener_uneasy.json",
+          "display_name": "tel_lothlorien.elf.profession.gardener",
+          "table": "trading/tel/lothlorien/gardener_uneasy.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_gardener_guest_0": {
+      "tel_lothlorien:trade_gardener_guest_0": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.gardener",
-          "table": "trading/lothlorien/gardener_guest_0.json",
+          "display_name": "tel_lothlorien.elf.profession.gardener",
+          "table": "trading/tel/lothlorien/gardener_guest_0.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_gardener_guest_1": {
+      "tel_lothlorien:trade_gardener_guest_1": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.gardener",
-          "table": "trading/lothlorien/gardener_guest_1.json",
+          "display_name": "tel_lothlorien.elf.profession.gardener",
+          "table": "trading/tel/lothlorien/gardener_guest_1.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_gardener_guest_2": {
+      "tel_lothlorien:trade_gardener_guest_2": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.gardener",
-          "table": "trading/lothlorien/gardener_guest_2.json",
+          "display_name": "tel_lothlorien.elf.profession.gardener",
+          "table": "trading/tel/lothlorien/gardener_guest_2.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_gardener_guest_3": {
+      "tel_lothlorien:trade_gardener_guest_3": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.gardener",
-          "table": "trading/lothlorien/gardener_guest_3.json",
+          "display_name": "tel_lothlorien.elf.profession.gardener",
+          "table": "trading/tel/lothlorien/gardener_guest_3.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_gardener_friend_0": {
+      "tel_lothlorien:trade_gardener_friend_0": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.gardener",
-          "table": "trading/lothlorien/gardener_friend_0.json",
+          "display_name": "tel_lothlorien.elf.profession.gardener",
+          "table": "trading/tel/lothlorien/gardener_friend_0.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_gardener_friend_1": {
+      "tel_lothlorien:trade_gardener_friend_1": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.gardener",
-          "table": "trading/lothlorien/gardener_friend_1.json",
+          "display_name": "tel_lothlorien.elf.profession.gardener",
+          "table": "trading/tel/lothlorien/gardener_friend_1.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_gardener_friend_2": {
+      "tel_lothlorien:trade_gardener_friend_2": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.gardener",
-          "table": "trading/lothlorien/gardener_friend_2.json",
+          "display_name": "tel_lothlorien.elf.profession.gardener",
+          "table": "trading/tel/lothlorien/gardener_friend_2.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_gardener_friend_3": {
+      "tel_lothlorien:trade_gardener_friend_3": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.gardener",
-          "table": "trading/lothlorien/gardener_friend_3.json",
+          "display_name": "tel_lothlorien.elf.profession.gardener",
+          "table": "trading/tel/lothlorien/gardener_friend_3.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_healer_uneasy": {
+      "tel_lothlorien:trade_healer_uneasy": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.healer",
-          "table": "trading/lothlorien/healer_uneasy.json",
+          "display_name": "tel_lothlorien.elf.profession.healer",
+          "table": "trading/tel/lothlorien/healer_uneasy.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_healer_guest_0": {
+      "tel_lothlorien:trade_healer_guest_0": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.healer",
-          "table": "trading/lothlorien/healer_guest_0.json",
+          "display_name": "tel_lothlorien.elf.profession.healer",
+          "table": "trading/tel/lothlorien/healer_guest_0.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_healer_guest_1": {
+      "tel_lothlorien:trade_healer_guest_1": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.healer",
-          "table": "trading/lothlorien/healer_guest_1.json",
+          "display_name": "tel_lothlorien.elf.profession.healer",
+          "table": "trading/tel/lothlorien/healer_guest_1.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_healer_guest_2": {
+      "tel_lothlorien:trade_healer_guest_2": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.healer",
-          "table": "trading/lothlorien/healer_guest_2.json",
+          "display_name": "tel_lothlorien.elf.profession.healer",
+          "table": "trading/tel/lothlorien/healer_guest_2.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_healer_guest_3": {
+      "tel_lothlorien:trade_healer_guest_3": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.healer",
-          "table": "trading/lothlorien/healer_guest_3.json",
+          "display_name": "tel_lothlorien.elf.profession.healer",
+          "table": "trading/tel/lothlorien/healer_guest_3.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_healer_friend_0": {
+      "tel_lothlorien:trade_healer_friend_0": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.healer",
-          "table": "trading/lothlorien/healer_friend_0.json",
+          "display_name": "tel_lothlorien.elf.profession.healer",
+          "table": "trading/tel/lothlorien/healer_friend_0.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_healer_friend_1": {
+      "tel_lothlorien:trade_healer_friend_1": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.healer",
-          "table": "trading/lothlorien/healer_friend_1.json",
+          "display_name": "tel_lothlorien.elf.profession.healer",
+          "table": "trading/tel/lothlorien/healer_friend_1.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_healer_friend_2": {
+      "tel_lothlorien:trade_healer_friend_2": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.healer",
-          "table": "trading/lothlorien/healer_friend_2.json",
+          "display_name": "tel_lothlorien.elf.profession.healer",
+          "table": "trading/tel/lothlorien/healer_friend_2.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_healer_friend_3": {
+      "tel_lothlorien:trade_healer_friend_3": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.healer",
-          "table": "trading/lothlorien/healer_friend_3.json",
+          "display_name": "tel_lothlorien.elf.profession.healer",
+          "table": "trading/tel/lothlorien/healer_friend_3.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_woodwright_uneasy": {
+      "tel_lothlorien:trade_woodwright_uneasy": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.woodwright",
-          "table": "trading/lothlorien/woodwright_uneasy.json",
+          "display_name": "tel_lothlorien.elf.profession.woodwright",
+          "table": "trading/tel/lothlorien/woodwright_uneasy.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_woodwright_guest_0": {
+      "tel_lothlorien:trade_woodwright_guest_0": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.woodwright",
-          "table": "trading/lothlorien/woodwright_guest_0.json",
+          "display_name": "tel_lothlorien.elf.profession.woodwright",
+          "table": "trading/tel/lothlorien/woodwright_guest_0.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_woodwright_guest_1": {
+      "tel_lothlorien:trade_woodwright_guest_1": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.woodwright",
-          "table": "trading/lothlorien/woodwright_guest_1.json",
+          "display_name": "tel_lothlorien.elf.profession.woodwright",
+          "table": "trading/tel/lothlorien/woodwright_guest_1.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_woodwright_guest_2": {
+      "tel_lothlorien:trade_woodwright_guest_2": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.woodwright",
-          "table": "trading/lothlorien/woodwright_guest_2.json",
+          "display_name": "tel_lothlorien.elf.profession.woodwright",
+          "table": "trading/tel/lothlorien/woodwright_guest_2.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_woodwright_guest_3": {
+      "tel_lothlorien:trade_woodwright_guest_3": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.woodwright",
-          "table": "trading/lothlorien/woodwright_guest_3.json",
+          "display_name": "tel_lothlorien.elf.profession.woodwright",
+          "table": "trading/tel/lothlorien/woodwright_guest_3.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_woodwright_friend_0": {
+      "tel_lothlorien:trade_woodwright_friend_0": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.woodwright",
-          "table": "trading/lothlorien/woodwright_friend_0.json",
+          "display_name": "tel_lothlorien.elf.profession.woodwright",
+          "table": "trading/tel/lothlorien/woodwright_friend_0.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_woodwright_friend_1": {
+      "tel_lothlorien:trade_woodwright_friend_1": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.woodwright",
-          "table": "trading/lothlorien/woodwright_friend_1.json",
+          "display_name": "tel_lothlorien.elf.profession.woodwright",
+          "table": "trading/tel/lothlorien/woodwright_friend_1.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_woodwright_friend_2": {
+      "tel_lothlorien:trade_woodwright_friend_2": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.woodwright",
-          "table": "trading/lothlorien/woodwright_friend_2.json",
+          "display_name": "tel_lothlorien.elf.profession.woodwright",
+          "table": "trading/tel/lothlorien/woodwright_friend_2.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_woodwright_friend_3": {
+      "tel_lothlorien:trade_woodwright_friend_3": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.woodwright",
-          "table": "trading/lothlorien/woodwright_friend_3.json",
+          "display_name": "tel_lothlorien.elf.profession.woodwright",
+          "table": "trading/tel/lothlorien/woodwright_friend_3.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_lamplighter_uneasy": {
+      "tel_lothlorien:trade_lamplighter_uneasy": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.lamplighter",
-          "table": "trading/lothlorien/lamplighter_uneasy.json",
+          "display_name": "tel_lothlorien.elf.profession.lamplighter",
+          "table": "trading/tel/lothlorien/lamplighter_uneasy.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_lamplighter_guest_0": {
+      "tel_lothlorien:trade_lamplighter_guest_0": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.lamplighter",
-          "table": "trading/lothlorien/lamplighter_guest_0.json",
+          "display_name": "tel_lothlorien.elf.profession.lamplighter",
+          "table": "trading/tel/lothlorien/lamplighter_guest_0.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_lamplighter_guest_1": {
+      "tel_lothlorien:trade_lamplighter_guest_1": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.lamplighter",
-          "table": "trading/lothlorien/lamplighter_guest_1.json",
+          "display_name": "tel_lothlorien.elf.profession.lamplighter",
+          "table": "trading/tel/lothlorien/lamplighter_guest_1.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_lamplighter_guest_2": {
+      "tel_lothlorien:trade_lamplighter_guest_2": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.lamplighter",
-          "table": "trading/lothlorien/lamplighter_guest_2.json",
+          "display_name": "tel_lothlorien.elf.profession.lamplighter",
+          "table": "trading/tel/lothlorien/lamplighter_guest_2.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_lamplighter_guest_3": {
+      "tel_lothlorien:trade_lamplighter_guest_3": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.lamplighter",
-          "table": "trading/lothlorien/lamplighter_guest_3.json",
+          "display_name": "tel_lothlorien.elf.profession.lamplighter",
+          "table": "trading/tel/lothlorien/lamplighter_guest_3.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_lamplighter_friend_0": {
+      "tel_lothlorien:trade_lamplighter_friend_0": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.lamplighter",
-          "table": "trading/lothlorien/lamplighter_friend_0.json",
+          "display_name": "tel_lothlorien.elf.profession.lamplighter",
+          "table": "trading/tel/lothlorien/lamplighter_friend_0.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_lamplighter_friend_1": {
+      "tel_lothlorien:trade_lamplighter_friend_1": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.lamplighter",
-          "table": "trading/lothlorien/lamplighter_friend_1.json",
+          "display_name": "tel_lothlorien.elf.profession.lamplighter",
+          "table": "trading/tel/lothlorien/lamplighter_friend_1.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_lamplighter_friend_2": {
+      "tel_lothlorien:trade_lamplighter_friend_2": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.lamplighter",
-          "table": "trading/lothlorien/lamplighter_friend_2.json",
+          "display_name": "tel_lothlorien.elf.profession.lamplighter",
+          "table": "trading/tel/lothlorien/lamplighter_friend_2.json",
           "new_screen": true,
           "persist_trades": false
         }
       },
-      "lothlorien:trade_lamplighter_friend_3": {
+      "tel_lothlorien:trade_lamplighter_friend_3": {
         "minecraft:economy_trade_table": {
-          "display_name": "lothlorien.elf.profession.lamplighter",
-          "table": "trading/lothlorien/lamplighter_friend_3.json",
+          "display_name": "tel_lothlorien.elf.profession.lamplighter",
+          "table": "trading/tel/lothlorien/lamplighter_friend_3.json",
           "new_screen": true,
           "persist_trades": false
         }
@@ -746,7 +746,7 @@
     "components": {
       "minecraft:type_family": {
         "family": [
-          "lothlorien_elf",
+          "tel_lothlorien_elf",
           "wandering_trader",
           "mob"
         ]
@@ -771,16 +771,16 @@
         "using_door_annotation": true,
         "blocks_to_avoid": [
           {
-            "name": "lothlorien:elven_rope"
+            "name": "tel_lothlorien:elven_rope"
           },
           {
-            "name": "lothlorien:elven_rope_hanging"
+            "name": "tel_lothlorien:elven_rope_hanging"
           },
           {
-            "name": "lothlorien:mallorn_fence"
+            "name": "tel_lothlorien:mallorn_fence"
           },
           {
-            "name": "lothlorien:mallorn_heartwood_fence"
+            "name": "tel_lothlorien:mallorn_heartwood_fence"
           },
           {
             "name": "minecraft:oak_fence"
@@ -936,10 +936,10 @@
             "name": "minecraft:snow_brick_wall"
           },
           {
-            "name": "lothlorien:elven_lantern"
+            "name": "tel_lothlorien:elven_lantern"
           },
           {
-            "name": "lothlorien:elven_lantern_heartwood"
+            "name": "tel_lothlorien:elven_lantern_heartwood"
           },
           {
             "name": "minecraft:lantern"
@@ -972,7 +972,7 @@
             "name": "minecraft:waxed_oxidized_copper_lantern"
           },
           {
-            "name": "lothlorien:firefly_jar"
+            "name": "tel_lothlorien:firefly_jar"
           },
           {
             "name": "minecraft:decorated_pot"
@@ -1017,11 +1017,11 @@
         "can_be_stolen": false,
         "can_be_cut": true,
         "on_leash": {
-          "event": "lothlorien:leashed",
+          "event": "tel_lothlorien:leashed",
           "target": "self"
         },
         "on_unleash": {
-          "event": "lothlorien:rehome",
+          "event": "tel_lothlorien:rehome",
           "target": "self"
         },
         "presets": [
@@ -1119,120 +1119,120 @@
       }
     },
     "events": {
-      "lothlorien:as_gardener": {
+      "tel_lothlorien:as_gardener": {
         "remove": {
           "component_groups": [
-            "lothlorien:healer",
-            "lothlorien:woodwright",
-            "lothlorien:lamplighter",
-            "lothlorien:loremaster",
-            "lothlorien:home_lore",
-            "lothlorien:healer_day",
-            "lothlorien:healer_night"
+            "tel_lothlorien:healer",
+            "tel_lothlorien:woodwright",
+            "tel_lothlorien:lamplighter",
+            "tel_lothlorien:loremaster",
+            "tel_lothlorien:home_lore",
+            "tel_lothlorien:healer_day",
+            "tel_lothlorien:healer_night"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:gardener",
-            "lothlorien:home_near"
+            "tel_lothlorien:gardener",
+            "tel_lothlorien:home_near"
           ]
         }
       },
-      "lothlorien:as_healer": {
+      "tel_lothlorien:as_healer": {
         "remove": {
           "component_groups": [
-            "lothlorien:gardener",
-            "lothlorien:woodwright",
-            "lothlorien:lamplighter",
-            "lothlorien:loremaster",
-            "lothlorien:home_near",
-            "lothlorien:home_lore",
-            "lothlorien:healer_night"
+            "tel_lothlorien:gardener",
+            "tel_lothlorien:woodwright",
+            "tel_lothlorien:lamplighter",
+            "tel_lothlorien:loremaster",
+            "tel_lothlorien:home_near",
+            "tel_lothlorien:home_lore",
+            "tel_lothlorien:healer_night"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:healer",
-            "lothlorien:healer_day"
+            "tel_lothlorien:healer",
+            "tel_lothlorien:healer_day"
           ]
         }
       },
-      "lothlorien:as_woodwright": {
+      "tel_lothlorien:as_woodwright": {
         "remove": {
           "component_groups": [
-            "lothlorien:gardener",
-            "lothlorien:healer",
-            "lothlorien:lamplighter",
-            "lothlorien:loremaster",
-            "lothlorien:home_lore",
-            "lothlorien:healer_day",
-            "lothlorien:healer_night"
+            "tel_lothlorien:gardener",
+            "tel_lothlorien:healer",
+            "tel_lothlorien:lamplighter",
+            "tel_lothlorien:loremaster",
+            "tel_lothlorien:home_lore",
+            "tel_lothlorien:healer_day",
+            "tel_lothlorien:healer_night"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:woodwright",
-            "lothlorien:home_near"
+            "tel_lothlorien:woodwright",
+            "tel_lothlorien:home_near"
           ]
         }
       },
-      "lothlorien:as_lamplighter": {
+      "tel_lothlorien:as_lamplighter": {
         "remove": {
           "component_groups": [
-            "lothlorien:gardener",
-            "lothlorien:healer",
-            "lothlorien:woodwright",
-            "lothlorien:loremaster",
-            "lothlorien:home_lore",
-            "lothlorien:healer_day",
-            "lothlorien:healer_night"
+            "tel_lothlorien:gardener",
+            "tel_lothlorien:healer",
+            "tel_lothlorien:woodwright",
+            "tel_lothlorien:loremaster",
+            "tel_lothlorien:home_lore",
+            "tel_lothlorien:healer_day",
+            "tel_lothlorien:healer_night"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:lamplighter",
-            "lothlorien:home_near"
+            "tel_lothlorien:lamplighter",
+            "tel_lothlorien:home_near"
           ]
         }
       },
-      "lothlorien:as_loremaster": {
+      "tel_lothlorien:as_loremaster": {
         "remove": {
           "component_groups": [
-            "lothlorien:gardener",
-            "lothlorien:healer",
-            "lothlorien:woodwright",
-            "lothlorien:lamplighter",
-            "lothlorien:home_near",
-            "lothlorien:healer_day",
-            "lothlorien:healer_night"
+            "tel_lothlorien:gardener",
+            "tel_lothlorien:healer",
+            "tel_lothlorien:woodwright",
+            "tel_lothlorien:lamplighter",
+            "tel_lothlorien:home_near",
+            "tel_lothlorien:healer_day",
+            "tel_lothlorien:healer_night"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:loremaster",
-            "lothlorien:home_lore"
+            "tel_lothlorien:loremaster",
+            "tel_lothlorien:home_lore"
           ]
         }
       },
-      "lothlorien:leashed": {
+      "tel_lothlorien:leashed": {
         "remove": {
           "component_groups": [
-            "lothlorien:home_near",
-            "lothlorien:home_lore",
-            "lothlorien:healer_day",
-            "lothlorien:healer_night"
+            "tel_lothlorien:home_near",
+            "tel_lothlorien:home_lore",
+            "tel_lothlorien:healer_day",
+            "tel_lothlorien:healer_night"
           ]
         }
       },
-      "lothlorien:rehome": {
+      "tel_lothlorien:rehome": {
         "sequence": [
           {
             "remove": {
               "component_groups": [
-                "lothlorien:home_near",
-                "lothlorien:home_lore",
-                "lothlorien:healer_day",
-                "lothlorien:healer_night"
+                "tel_lothlorien:home_near",
+                "tel_lothlorien:home_lore",
+                "tel_lothlorien:healer_day",
+                "tel_lothlorien:healer_night"
               ]
             },
             "set_home_position": {}
@@ -1246,7 +1246,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:home_lore"
+                "tel_lothlorien:home_lore"
               ]
             }
           },
@@ -1269,7 +1269,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:home_near"
+                "tel_lothlorien:home_near"
               ]
             }
           },
@@ -1282,7 +1282,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:healer_day"
+                "tel_lothlorien:healer_day"
               ]
             }
           },
@@ -1291,27 +1291,27 @@
           }
         ]
       },
-      "lothlorien:healer_dusk": {
+      "tel_lothlorien:healer_dusk": {
         "remove": {
           "component_groups": [
-            "lothlorien:healer_day"
+            "tel_lothlorien:healer_day"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:healer_night"
+            "tel_lothlorien:healer_night"
           ]
         }
       },
-      "lothlorien:healer_dawn": {
+      "tel_lothlorien:healer_dawn": {
         "remove": {
           "component_groups": [
-            "lothlorien:healer_night"
+            "tel_lothlorien:healer_night"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:healer_day"
+            "tel_lothlorien:healer_day"
           ]
         }
       },
@@ -1321,8 +1321,8 @@
             "weight": 1,
             "add": {
               "component_groups": [
-                "lothlorien:gardener",
-                "lothlorien:home_near"
+                "tel_lothlorien:gardener",
+                "tel_lothlorien:home_near"
               ]
             }
           },
@@ -1330,8 +1330,8 @@
             "weight": 1,
             "add": {
               "component_groups": [
-                "lothlorien:healer",
-                "lothlorien:healer_day"
+                "tel_lothlorien:healer",
+                "tel_lothlorien:healer_day"
               ]
             }
           },
@@ -1339,8 +1339,8 @@
             "weight": 1,
             "add": {
               "component_groups": [
-                "lothlorien:woodwright",
-                "lothlorien:home_near"
+                "tel_lothlorien:woodwright",
+                "tel_lothlorien:home_near"
               ]
             }
           },
@@ -1348,8 +1348,8 @@
             "weight": 1,
             "add": {
               "component_groups": [
-                "lothlorien:lamplighter",
-                "lothlorien:home_near"
+                "tel_lothlorien:lamplighter",
+                "tel_lothlorien:home_near"
               ]
             }
           },
@@ -1357,8 +1357,8 @@
             "weight": 1,
             "add": {
               "component_groups": [
-                "lothlorien:loremaster",
-                "lothlorien:home_lore"
+                "tel_lothlorien:loremaster",
+                "tel_lothlorien:home_lore"
               ]
             }
           }
@@ -1369,46 +1369,46 @@
           "value": "minecraft:variant"
         }
       },
-      "lothlorien:trade_uneasy": {
+      "tel_lothlorien:trade_uneasy": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:trade": "uneasy"
+              "tel_lothlorien:trade": "uneasy"
             },
             "remove": {
               "component_groups": [
-                "lothlorien:trade_gardener_guest_0",
-                "lothlorien:trade_gardener_guest_1",
-                "lothlorien:trade_gardener_guest_2",
-                "lothlorien:trade_gardener_guest_3",
-                "lothlorien:trade_gardener_friend_0",
-                "lothlorien:trade_gardener_friend_1",
-                "lothlorien:trade_gardener_friend_2",
-                "lothlorien:trade_gardener_friend_3",
-                "lothlorien:trade_healer_guest_0",
-                "lothlorien:trade_healer_guest_1",
-                "lothlorien:trade_healer_guest_2",
-                "lothlorien:trade_healer_guest_3",
-                "lothlorien:trade_healer_friend_0",
-                "lothlorien:trade_healer_friend_1",
-                "lothlorien:trade_healer_friend_2",
-                "lothlorien:trade_healer_friend_3",
-                "lothlorien:trade_woodwright_guest_0",
-                "lothlorien:trade_woodwright_guest_1",
-                "lothlorien:trade_woodwright_guest_2",
-                "lothlorien:trade_woodwright_guest_3",
-                "lothlorien:trade_woodwright_friend_0",
-                "lothlorien:trade_woodwright_friend_1",
-                "lothlorien:trade_woodwright_friend_2",
-                "lothlorien:trade_woodwright_friend_3",
-                "lothlorien:trade_lamplighter_guest_0",
-                "lothlorien:trade_lamplighter_guest_1",
-                "lothlorien:trade_lamplighter_guest_2",
-                "lothlorien:trade_lamplighter_guest_3",
-                "lothlorien:trade_lamplighter_friend_0",
-                "lothlorien:trade_lamplighter_friend_1",
-                "lothlorien:trade_lamplighter_friend_2",
-                "lothlorien:trade_lamplighter_friend_3"
+                "tel_lothlorien:trade_gardener_guest_0",
+                "tel_lothlorien:trade_gardener_guest_1",
+                "tel_lothlorien:trade_gardener_guest_2",
+                "tel_lothlorien:trade_gardener_guest_3",
+                "tel_lothlorien:trade_gardener_friend_0",
+                "tel_lothlorien:trade_gardener_friend_1",
+                "tel_lothlorien:trade_gardener_friend_2",
+                "tel_lothlorien:trade_gardener_friend_3",
+                "tel_lothlorien:trade_healer_guest_0",
+                "tel_lothlorien:trade_healer_guest_1",
+                "tel_lothlorien:trade_healer_guest_2",
+                "tel_lothlorien:trade_healer_guest_3",
+                "tel_lothlorien:trade_healer_friend_0",
+                "tel_lothlorien:trade_healer_friend_1",
+                "tel_lothlorien:trade_healer_friend_2",
+                "tel_lothlorien:trade_healer_friend_3",
+                "tel_lothlorien:trade_woodwright_guest_0",
+                "tel_lothlorien:trade_woodwright_guest_1",
+                "tel_lothlorien:trade_woodwright_guest_2",
+                "tel_lothlorien:trade_woodwright_guest_3",
+                "tel_lothlorien:trade_woodwright_friend_0",
+                "tel_lothlorien:trade_woodwright_friend_1",
+                "tel_lothlorien:trade_woodwright_friend_2",
+                "tel_lothlorien:trade_woodwright_friend_3",
+                "tel_lothlorien:trade_lamplighter_guest_0",
+                "tel_lothlorien:trade_lamplighter_guest_1",
+                "tel_lothlorien:trade_lamplighter_guest_2",
+                "tel_lothlorien:trade_lamplighter_guest_3",
+                "tel_lothlorien:trade_lamplighter_friend_0",
+                "tel_lothlorien:trade_lamplighter_friend_1",
+                "tel_lothlorien:trade_lamplighter_friend_2",
+                "tel_lothlorien:trade_lamplighter_friend_3"
               ]
             }
           },
@@ -1421,7 +1421,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_gardener_uneasy"
+                "tel_lothlorien:trade_gardener_uneasy"
               ]
             }
           },
@@ -1434,7 +1434,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_healer_uneasy"
+                "tel_lothlorien:trade_healer_uneasy"
               ]
             }
           },
@@ -1447,7 +1447,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_woodwright_uneasy"
+                "tel_lothlorien:trade_woodwright_uneasy"
               ]
             }
           },
@@ -1460,52 +1460,52 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_lamplighter_uneasy"
+                "tel_lothlorien:trade_lamplighter_uneasy"
               ]
             }
           }
         ]
       },
-      "lothlorien:trade_guest_0": {
+      "tel_lothlorien:trade_guest_0": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:trade": "guest_0"
+              "tel_lothlorien:trade": "guest_0"
             },
             "remove": {
               "component_groups": [
-                "lothlorien:trade_gardener_uneasy",
-                "lothlorien:trade_gardener_guest_1",
-                "lothlorien:trade_gardener_guest_2",
-                "lothlorien:trade_gardener_guest_3",
-                "lothlorien:trade_gardener_friend_0",
-                "lothlorien:trade_gardener_friend_1",
-                "lothlorien:trade_gardener_friend_2",
-                "lothlorien:trade_gardener_friend_3",
-                "lothlorien:trade_healer_uneasy",
-                "lothlorien:trade_healer_guest_1",
-                "lothlorien:trade_healer_guest_2",
-                "lothlorien:trade_healer_guest_3",
-                "lothlorien:trade_healer_friend_0",
-                "lothlorien:trade_healer_friend_1",
-                "lothlorien:trade_healer_friend_2",
-                "lothlorien:trade_healer_friend_3",
-                "lothlorien:trade_woodwright_uneasy",
-                "lothlorien:trade_woodwright_guest_1",
-                "lothlorien:trade_woodwright_guest_2",
-                "lothlorien:trade_woodwright_guest_3",
-                "lothlorien:trade_woodwright_friend_0",
-                "lothlorien:trade_woodwright_friend_1",
-                "lothlorien:trade_woodwright_friend_2",
-                "lothlorien:trade_woodwright_friend_3",
-                "lothlorien:trade_lamplighter_uneasy",
-                "lothlorien:trade_lamplighter_guest_1",
-                "lothlorien:trade_lamplighter_guest_2",
-                "lothlorien:trade_lamplighter_guest_3",
-                "lothlorien:trade_lamplighter_friend_0",
-                "lothlorien:trade_lamplighter_friend_1",
-                "lothlorien:trade_lamplighter_friend_2",
-                "lothlorien:trade_lamplighter_friend_3"
+                "tel_lothlorien:trade_gardener_uneasy",
+                "tel_lothlorien:trade_gardener_guest_1",
+                "tel_lothlorien:trade_gardener_guest_2",
+                "tel_lothlorien:trade_gardener_guest_3",
+                "tel_lothlorien:trade_gardener_friend_0",
+                "tel_lothlorien:trade_gardener_friend_1",
+                "tel_lothlorien:trade_gardener_friend_2",
+                "tel_lothlorien:trade_gardener_friend_3",
+                "tel_lothlorien:trade_healer_uneasy",
+                "tel_lothlorien:trade_healer_guest_1",
+                "tel_lothlorien:trade_healer_guest_2",
+                "tel_lothlorien:trade_healer_guest_3",
+                "tel_lothlorien:trade_healer_friend_0",
+                "tel_lothlorien:trade_healer_friend_1",
+                "tel_lothlorien:trade_healer_friend_2",
+                "tel_lothlorien:trade_healer_friend_3",
+                "tel_lothlorien:trade_woodwright_uneasy",
+                "tel_lothlorien:trade_woodwright_guest_1",
+                "tel_lothlorien:trade_woodwright_guest_2",
+                "tel_lothlorien:trade_woodwright_guest_3",
+                "tel_lothlorien:trade_woodwright_friend_0",
+                "tel_lothlorien:trade_woodwright_friend_1",
+                "tel_lothlorien:trade_woodwright_friend_2",
+                "tel_lothlorien:trade_woodwright_friend_3",
+                "tel_lothlorien:trade_lamplighter_uneasy",
+                "tel_lothlorien:trade_lamplighter_guest_1",
+                "tel_lothlorien:trade_lamplighter_guest_2",
+                "tel_lothlorien:trade_lamplighter_guest_3",
+                "tel_lothlorien:trade_lamplighter_friend_0",
+                "tel_lothlorien:trade_lamplighter_friend_1",
+                "tel_lothlorien:trade_lamplighter_friend_2",
+                "tel_lothlorien:trade_lamplighter_friend_3"
               ]
             }
           },
@@ -1518,7 +1518,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_gardener_guest_0"
+                "tel_lothlorien:trade_gardener_guest_0"
               ]
             }
           },
@@ -1531,7 +1531,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_healer_guest_0"
+                "tel_lothlorien:trade_healer_guest_0"
               ]
             }
           },
@@ -1544,7 +1544,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_woodwright_guest_0"
+                "tel_lothlorien:trade_woodwright_guest_0"
               ]
             }
           },
@@ -1557,52 +1557,52 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_lamplighter_guest_0"
+                "tel_lothlorien:trade_lamplighter_guest_0"
               ]
             }
           }
         ]
       },
-      "lothlorien:trade_guest_1": {
+      "tel_lothlorien:trade_guest_1": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:trade": "guest_1"
+              "tel_lothlorien:trade": "guest_1"
             },
             "remove": {
               "component_groups": [
-                "lothlorien:trade_gardener_uneasy",
-                "lothlorien:trade_gardener_guest_0",
-                "lothlorien:trade_gardener_guest_2",
-                "lothlorien:trade_gardener_guest_3",
-                "lothlorien:trade_gardener_friend_0",
-                "lothlorien:trade_gardener_friend_1",
-                "lothlorien:trade_gardener_friend_2",
-                "lothlorien:trade_gardener_friend_3",
-                "lothlorien:trade_healer_uneasy",
-                "lothlorien:trade_healer_guest_0",
-                "lothlorien:trade_healer_guest_2",
-                "lothlorien:trade_healer_guest_3",
-                "lothlorien:trade_healer_friend_0",
-                "lothlorien:trade_healer_friend_1",
-                "lothlorien:trade_healer_friend_2",
-                "lothlorien:trade_healer_friend_3",
-                "lothlorien:trade_woodwright_uneasy",
-                "lothlorien:trade_woodwright_guest_0",
-                "lothlorien:trade_woodwright_guest_2",
-                "lothlorien:trade_woodwright_guest_3",
-                "lothlorien:trade_woodwright_friend_0",
-                "lothlorien:trade_woodwright_friend_1",
-                "lothlorien:trade_woodwright_friend_2",
-                "lothlorien:trade_woodwright_friend_3",
-                "lothlorien:trade_lamplighter_uneasy",
-                "lothlorien:trade_lamplighter_guest_0",
-                "lothlorien:trade_lamplighter_guest_2",
-                "lothlorien:trade_lamplighter_guest_3",
-                "lothlorien:trade_lamplighter_friend_0",
-                "lothlorien:trade_lamplighter_friend_1",
-                "lothlorien:trade_lamplighter_friend_2",
-                "lothlorien:trade_lamplighter_friend_3"
+                "tel_lothlorien:trade_gardener_uneasy",
+                "tel_lothlorien:trade_gardener_guest_0",
+                "tel_lothlorien:trade_gardener_guest_2",
+                "tel_lothlorien:trade_gardener_guest_3",
+                "tel_lothlorien:trade_gardener_friend_0",
+                "tel_lothlorien:trade_gardener_friend_1",
+                "tel_lothlorien:trade_gardener_friend_2",
+                "tel_lothlorien:trade_gardener_friend_3",
+                "tel_lothlorien:trade_healer_uneasy",
+                "tel_lothlorien:trade_healer_guest_0",
+                "tel_lothlorien:trade_healer_guest_2",
+                "tel_lothlorien:trade_healer_guest_3",
+                "tel_lothlorien:trade_healer_friend_0",
+                "tel_lothlorien:trade_healer_friend_1",
+                "tel_lothlorien:trade_healer_friend_2",
+                "tel_lothlorien:trade_healer_friend_3",
+                "tel_lothlorien:trade_woodwright_uneasy",
+                "tel_lothlorien:trade_woodwright_guest_0",
+                "tel_lothlorien:trade_woodwright_guest_2",
+                "tel_lothlorien:trade_woodwright_guest_3",
+                "tel_lothlorien:trade_woodwright_friend_0",
+                "tel_lothlorien:trade_woodwright_friend_1",
+                "tel_lothlorien:trade_woodwright_friend_2",
+                "tel_lothlorien:trade_woodwright_friend_3",
+                "tel_lothlorien:trade_lamplighter_uneasy",
+                "tel_lothlorien:trade_lamplighter_guest_0",
+                "tel_lothlorien:trade_lamplighter_guest_2",
+                "tel_lothlorien:trade_lamplighter_guest_3",
+                "tel_lothlorien:trade_lamplighter_friend_0",
+                "tel_lothlorien:trade_lamplighter_friend_1",
+                "tel_lothlorien:trade_lamplighter_friend_2",
+                "tel_lothlorien:trade_lamplighter_friend_3"
               ]
             }
           },
@@ -1615,7 +1615,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_gardener_guest_1"
+                "tel_lothlorien:trade_gardener_guest_1"
               ]
             }
           },
@@ -1628,7 +1628,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_healer_guest_1"
+                "tel_lothlorien:trade_healer_guest_1"
               ]
             }
           },
@@ -1641,7 +1641,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_woodwright_guest_1"
+                "tel_lothlorien:trade_woodwright_guest_1"
               ]
             }
           },
@@ -1654,52 +1654,52 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_lamplighter_guest_1"
+                "tel_lothlorien:trade_lamplighter_guest_1"
               ]
             }
           }
         ]
       },
-      "lothlorien:trade_guest_2": {
+      "tel_lothlorien:trade_guest_2": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:trade": "guest_2"
+              "tel_lothlorien:trade": "guest_2"
             },
             "remove": {
               "component_groups": [
-                "lothlorien:trade_gardener_uneasy",
-                "lothlorien:trade_gardener_guest_0",
-                "lothlorien:trade_gardener_guest_1",
-                "lothlorien:trade_gardener_guest_3",
-                "lothlorien:trade_gardener_friend_0",
-                "lothlorien:trade_gardener_friend_1",
-                "lothlorien:trade_gardener_friend_2",
-                "lothlorien:trade_gardener_friend_3",
-                "lothlorien:trade_healer_uneasy",
-                "lothlorien:trade_healer_guest_0",
-                "lothlorien:trade_healer_guest_1",
-                "lothlorien:trade_healer_guest_3",
-                "lothlorien:trade_healer_friend_0",
-                "lothlorien:trade_healer_friend_1",
-                "lothlorien:trade_healer_friend_2",
-                "lothlorien:trade_healer_friend_3",
-                "lothlorien:trade_woodwright_uneasy",
-                "lothlorien:trade_woodwright_guest_0",
-                "lothlorien:trade_woodwright_guest_1",
-                "lothlorien:trade_woodwright_guest_3",
-                "lothlorien:trade_woodwright_friend_0",
-                "lothlorien:trade_woodwright_friend_1",
-                "lothlorien:trade_woodwright_friend_2",
-                "lothlorien:trade_woodwright_friend_3",
-                "lothlorien:trade_lamplighter_uneasy",
-                "lothlorien:trade_lamplighter_guest_0",
-                "lothlorien:trade_lamplighter_guest_1",
-                "lothlorien:trade_lamplighter_guest_3",
-                "lothlorien:trade_lamplighter_friend_0",
-                "lothlorien:trade_lamplighter_friend_1",
-                "lothlorien:trade_lamplighter_friend_2",
-                "lothlorien:trade_lamplighter_friend_3"
+                "tel_lothlorien:trade_gardener_uneasy",
+                "tel_lothlorien:trade_gardener_guest_0",
+                "tel_lothlorien:trade_gardener_guest_1",
+                "tel_lothlorien:trade_gardener_guest_3",
+                "tel_lothlorien:trade_gardener_friend_0",
+                "tel_lothlorien:trade_gardener_friend_1",
+                "tel_lothlorien:trade_gardener_friend_2",
+                "tel_lothlorien:trade_gardener_friend_3",
+                "tel_lothlorien:trade_healer_uneasy",
+                "tel_lothlorien:trade_healer_guest_0",
+                "tel_lothlorien:trade_healer_guest_1",
+                "tel_lothlorien:trade_healer_guest_3",
+                "tel_lothlorien:trade_healer_friend_0",
+                "tel_lothlorien:trade_healer_friend_1",
+                "tel_lothlorien:trade_healer_friend_2",
+                "tel_lothlorien:trade_healer_friend_3",
+                "tel_lothlorien:trade_woodwright_uneasy",
+                "tel_lothlorien:trade_woodwright_guest_0",
+                "tel_lothlorien:trade_woodwright_guest_1",
+                "tel_lothlorien:trade_woodwright_guest_3",
+                "tel_lothlorien:trade_woodwright_friend_0",
+                "tel_lothlorien:trade_woodwright_friend_1",
+                "tel_lothlorien:trade_woodwright_friend_2",
+                "tel_lothlorien:trade_woodwright_friend_3",
+                "tel_lothlorien:trade_lamplighter_uneasy",
+                "tel_lothlorien:trade_lamplighter_guest_0",
+                "tel_lothlorien:trade_lamplighter_guest_1",
+                "tel_lothlorien:trade_lamplighter_guest_3",
+                "tel_lothlorien:trade_lamplighter_friend_0",
+                "tel_lothlorien:trade_lamplighter_friend_1",
+                "tel_lothlorien:trade_lamplighter_friend_2",
+                "tel_lothlorien:trade_lamplighter_friend_3"
               ]
             }
           },
@@ -1712,7 +1712,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_gardener_guest_2"
+                "tel_lothlorien:trade_gardener_guest_2"
               ]
             }
           },
@@ -1725,7 +1725,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_healer_guest_2"
+                "tel_lothlorien:trade_healer_guest_2"
               ]
             }
           },
@@ -1738,7 +1738,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_woodwright_guest_2"
+                "tel_lothlorien:trade_woodwright_guest_2"
               ]
             }
           },
@@ -1751,52 +1751,52 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_lamplighter_guest_2"
+                "tel_lothlorien:trade_lamplighter_guest_2"
               ]
             }
           }
         ]
       },
-      "lothlorien:trade_guest_3": {
+      "tel_lothlorien:trade_guest_3": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:trade": "guest_3"
+              "tel_lothlorien:trade": "guest_3"
             },
             "remove": {
               "component_groups": [
-                "lothlorien:trade_gardener_uneasy",
-                "lothlorien:trade_gardener_guest_0",
-                "lothlorien:trade_gardener_guest_1",
-                "lothlorien:trade_gardener_guest_2",
-                "lothlorien:trade_gardener_friend_0",
-                "lothlorien:trade_gardener_friend_1",
-                "lothlorien:trade_gardener_friend_2",
-                "lothlorien:trade_gardener_friend_3",
-                "lothlorien:trade_healer_uneasy",
-                "lothlorien:trade_healer_guest_0",
-                "lothlorien:trade_healer_guest_1",
-                "lothlorien:trade_healer_guest_2",
-                "lothlorien:trade_healer_friend_0",
-                "lothlorien:trade_healer_friend_1",
-                "lothlorien:trade_healer_friend_2",
-                "lothlorien:trade_healer_friend_3",
-                "lothlorien:trade_woodwright_uneasy",
-                "lothlorien:trade_woodwright_guest_0",
-                "lothlorien:trade_woodwright_guest_1",
-                "lothlorien:trade_woodwright_guest_2",
-                "lothlorien:trade_woodwright_friend_0",
-                "lothlorien:trade_woodwright_friend_1",
-                "lothlorien:trade_woodwright_friend_2",
-                "lothlorien:trade_woodwright_friend_3",
-                "lothlorien:trade_lamplighter_uneasy",
-                "lothlorien:trade_lamplighter_guest_0",
-                "lothlorien:trade_lamplighter_guest_1",
-                "lothlorien:trade_lamplighter_guest_2",
-                "lothlorien:trade_lamplighter_friend_0",
-                "lothlorien:trade_lamplighter_friend_1",
-                "lothlorien:trade_lamplighter_friend_2",
-                "lothlorien:trade_lamplighter_friend_3"
+                "tel_lothlorien:trade_gardener_uneasy",
+                "tel_lothlorien:trade_gardener_guest_0",
+                "tel_lothlorien:trade_gardener_guest_1",
+                "tel_lothlorien:trade_gardener_guest_2",
+                "tel_lothlorien:trade_gardener_friend_0",
+                "tel_lothlorien:trade_gardener_friend_1",
+                "tel_lothlorien:trade_gardener_friend_2",
+                "tel_lothlorien:trade_gardener_friend_3",
+                "tel_lothlorien:trade_healer_uneasy",
+                "tel_lothlorien:trade_healer_guest_0",
+                "tel_lothlorien:trade_healer_guest_1",
+                "tel_lothlorien:trade_healer_guest_2",
+                "tel_lothlorien:trade_healer_friend_0",
+                "tel_lothlorien:trade_healer_friend_1",
+                "tel_lothlorien:trade_healer_friend_2",
+                "tel_lothlorien:trade_healer_friend_3",
+                "tel_lothlorien:trade_woodwright_uneasy",
+                "tel_lothlorien:trade_woodwright_guest_0",
+                "tel_lothlorien:trade_woodwright_guest_1",
+                "tel_lothlorien:trade_woodwright_guest_2",
+                "tel_lothlorien:trade_woodwright_friend_0",
+                "tel_lothlorien:trade_woodwright_friend_1",
+                "tel_lothlorien:trade_woodwright_friend_2",
+                "tel_lothlorien:trade_woodwright_friend_3",
+                "tel_lothlorien:trade_lamplighter_uneasy",
+                "tel_lothlorien:trade_lamplighter_guest_0",
+                "tel_lothlorien:trade_lamplighter_guest_1",
+                "tel_lothlorien:trade_lamplighter_guest_2",
+                "tel_lothlorien:trade_lamplighter_friend_0",
+                "tel_lothlorien:trade_lamplighter_friend_1",
+                "tel_lothlorien:trade_lamplighter_friend_2",
+                "tel_lothlorien:trade_lamplighter_friend_3"
               ]
             }
           },
@@ -1809,7 +1809,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_gardener_guest_3"
+                "tel_lothlorien:trade_gardener_guest_3"
               ]
             }
           },
@@ -1822,7 +1822,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_healer_guest_3"
+                "tel_lothlorien:trade_healer_guest_3"
               ]
             }
           },
@@ -1835,7 +1835,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_woodwright_guest_3"
+                "tel_lothlorien:trade_woodwright_guest_3"
               ]
             }
           },
@@ -1848,52 +1848,52 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_lamplighter_guest_3"
+                "tel_lothlorien:trade_lamplighter_guest_3"
               ]
             }
           }
         ]
       },
-      "lothlorien:trade_friend_0": {
+      "tel_lothlorien:trade_friend_0": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:trade": "friend_0"
+              "tel_lothlorien:trade": "friend_0"
             },
             "remove": {
               "component_groups": [
-                "lothlorien:trade_gardener_uneasy",
-                "lothlorien:trade_gardener_guest_0",
-                "lothlorien:trade_gardener_guest_1",
-                "lothlorien:trade_gardener_guest_2",
-                "lothlorien:trade_gardener_guest_3",
-                "lothlorien:trade_gardener_friend_1",
-                "lothlorien:trade_gardener_friend_2",
-                "lothlorien:trade_gardener_friend_3",
-                "lothlorien:trade_healer_uneasy",
-                "lothlorien:trade_healer_guest_0",
-                "lothlorien:trade_healer_guest_1",
-                "lothlorien:trade_healer_guest_2",
-                "lothlorien:trade_healer_guest_3",
-                "lothlorien:trade_healer_friend_1",
-                "lothlorien:trade_healer_friend_2",
-                "lothlorien:trade_healer_friend_3",
-                "lothlorien:trade_woodwright_uneasy",
-                "lothlorien:trade_woodwright_guest_0",
-                "lothlorien:trade_woodwright_guest_1",
-                "lothlorien:trade_woodwright_guest_2",
-                "lothlorien:trade_woodwright_guest_3",
-                "lothlorien:trade_woodwright_friend_1",
-                "lothlorien:trade_woodwright_friend_2",
-                "lothlorien:trade_woodwright_friend_3",
-                "lothlorien:trade_lamplighter_uneasy",
-                "lothlorien:trade_lamplighter_guest_0",
-                "lothlorien:trade_lamplighter_guest_1",
-                "lothlorien:trade_lamplighter_guest_2",
-                "lothlorien:trade_lamplighter_guest_3",
-                "lothlorien:trade_lamplighter_friend_1",
-                "lothlorien:trade_lamplighter_friend_2",
-                "lothlorien:trade_lamplighter_friend_3"
+                "tel_lothlorien:trade_gardener_uneasy",
+                "tel_lothlorien:trade_gardener_guest_0",
+                "tel_lothlorien:trade_gardener_guest_1",
+                "tel_lothlorien:trade_gardener_guest_2",
+                "tel_lothlorien:trade_gardener_guest_3",
+                "tel_lothlorien:trade_gardener_friend_1",
+                "tel_lothlorien:trade_gardener_friend_2",
+                "tel_lothlorien:trade_gardener_friend_3",
+                "tel_lothlorien:trade_healer_uneasy",
+                "tel_lothlorien:trade_healer_guest_0",
+                "tel_lothlorien:trade_healer_guest_1",
+                "tel_lothlorien:trade_healer_guest_2",
+                "tel_lothlorien:trade_healer_guest_3",
+                "tel_lothlorien:trade_healer_friend_1",
+                "tel_lothlorien:trade_healer_friend_2",
+                "tel_lothlorien:trade_healer_friend_3",
+                "tel_lothlorien:trade_woodwright_uneasy",
+                "tel_lothlorien:trade_woodwright_guest_0",
+                "tel_lothlorien:trade_woodwright_guest_1",
+                "tel_lothlorien:trade_woodwright_guest_2",
+                "tel_lothlorien:trade_woodwright_guest_3",
+                "tel_lothlorien:trade_woodwright_friend_1",
+                "tel_lothlorien:trade_woodwright_friend_2",
+                "tel_lothlorien:trade_woodwright_friend_3",
+                "tel_lothlorien:trade_lamplighter_uneasy",
+                "tel_lothlorien:trade_lamplighter_guest_0",
+                "tel_lothlorien:trade_lamplighter_guest_1",
+                "tel_lothlorien:trade_lamplighter_guest_2",
+                "tel_lothlorien:trade_lamplighter_guest_3",
+                "tel_lothlorien:trade_lamplighter_friend_1",
+                "tel_lothlorien:trade_lamplighter_friend_2",
+                "tel_lothlorien:trade_lamplighter_friend_3"
               ]
             }
           },
@@ -1906,7 +1906,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_gardener_friend_0"
+                "tel_lothlorien:trade_gardener_friend_0"
               ]
             }
           },
@@ -1919,7 +1919,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_healer_friend_0"
+                "tel_lothlorien:trade_healer_friend_0"
               ]
             }
           },
@@ -1932,7 +1932,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_woodwright_friend_0"
+                "tel_lothlorien:trade_woodwright_friend_0"
               ]
             }
           },
@@ -1945,52 +1945,52 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_lamplighter_friend_0"
+                "tel_lothlorien:trade_lamplighter_friend_0"
               ]
             }
           }
         ]
       },
-      "lothlorien:trade_friend_1": {
+      "tel_lothlorien:trade_friend_1": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:trade": "friend_1"
+              "tel_lothlorien:trade": "friend_1"
             },
             "remove": {
               "component_groups": [
-                "lothlorien:trade_gardener_uneasy",
-                "lothlorien:trade_gardener_guest_0",
-                "lothlorien:trade_gardener_guest_1",
-                "lothlorien:trade_gardener_guest_2",
-                "lothlorien:trade_gardener_guest_3",
-                "lothlorien:trade_gardener_friend_0",
-                "lothlorien:trade_gardener_friend_2",
-                "lothlorien:trade_gardener_friend_3",
-                "lothlorien:trade_healer_uneasy",
-                "lothlorien:trade_healer_guest_0",
-                "lothlorien:trade_healer_guest_1",
-                "lothlorien:trade_healer_guest_2",
-                "lothlorien:trade_healer_guest_3",
-                "lothlorien:trade_healer_friend_0",
-                "lothlorien:trade_healer_friend_2",
-                "lothlorien:trade_healer_friend_3",
-                "lothlorien:trade_woodwright_uneasy",
-                "lothlorien:trade_woodwright_guest_0",
-                "lothlorien:trade_woodwright_guest_1",
-                "lothlorien:trade_woodwright_guest_2",
-                "lothlorien:trade_woodwright_guest_3",
-                "lothlorien:trade_woodwright_friend_0",
-                "lothlorien:trade_woodwright_friend_2",
-                "lothlorien:trade_woodwright_friend_3",
-                "lothlorien:trade_lamplighter_uneasy",
-                "lothlorien:trade_lamplighter_guest_0",
-                "lothlorien:trade_lamplighter_guest_1",
-                "lothlorien:trade_lamplighter_guest_2",
-                "lothlorien:trade_lamplighter_guest_3",
-                "lothlorien:trade_lamplighter_friend_0",
-                "lothlorien:trade_lamplighter_friend_2",
-                "lothlorien:trade_lamplighter_friend_3"
+                "tel_lothlorien:trade_gardener_uneasy",
+                "tel_lothlorien:trade_gardener_guest_0",
+                "tel_lothlorien:trade_gardener_guest_1",
+                "tel_lothlorien:trade_gardener_guest_2",
+                "tel_lothlorien:trade_gardener_guest_3",
+                "tel_lothlorien:trade_gardener_friend_0",
+                "tel_lothlorien:trade_gardener_friend_2",
+                "tel_lothlorien:trade_gardener_friend_3",
+                "tel_lothlorien:trade_healer_uneasy",
+                "tel_lothlorien:trade_healer_guest_0",
+                "tel_lothlorien:trade_healer_guest_1",
+                "tel_lothlorien:trade_healer_guest_2",
+                "tel_lothlorien:trade_healer_guest_3",
+                "tel_lothlorien:trade_healer_friend_0",
+                "tel_lothlorien:trade_healer_friend_2",
+                "tel_lothlorien:trade_healer_friend_3",
+                "tel_lothlorien:trade_woodwright_uneasy",
+                "tel_lothlorien:trade_woodwright_guest_0",
+                "tel_lothlorien:trade_woodwright_guest_1",
+                "tel_lothlorien:trade_woodwright_guest_2",
+                "tel_lothlorien:trade_woodwright_guest_3",
+                "tel_lothlorien:trade_woodwright_friend_0",
+                "tel_lothlorien:trade_woodwright_friend_2",
+                "tel_lothlorien:trade_woodwright_friend_3",
+                "tel_lothlorien:trade_lamplighter_uneasy",
+                "tel_lothlorien:trade_lamplighter_guest_0",
+                "tel_lothlorien:trade_lamplighter_guest_1",
+                "tel_lothlorien:trade_lamplighter_guest_2",
+                "tel_lothlorien:trade_lamplighter_guest_3",
+                "tel_lothlorien:trade_lamplighter_friend_0",
+                "tel_lothlorien:trade_lamplighter_friend_2",
+                "tel_lothlorien:trade_lamplighter_friend_3"
               ]
             }
           },
@@ -2003,7 +2003,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_gardener_friend_1"
+                "tel_lothlorien:trade_gardener_friend_1"
               ]
             }
           },
@@ -2016,7 +2016,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_healer_friend_1"
+                "tel_lothlorien:trade_healer_friend_1"
               ]
             }
           },
@@ -2029,7 +2029,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_woodwright_friend_1"
+                "tel_lothlorien:trade_woodwright_friend_1"
               ]
             }
           },
@@ -2042,52 +2042,52 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_lamplighter_friend_1"
+                "tel_lothlorien:trade_lamplighter_friend_1"
               ]
             }
           }
         ]
       },
-      "lothlorien:trade_friend_2": {
+      "tel_lothlorien:trade_friend_2": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:trade": "friend_2"
+              "tel_lothlorien:trade": "friend_2"
             },
             "remove": {
               "component_groups": [
-                "lothlorien:trade_gardener_uneasy",
-                "lothlorien:trade_gardener_guest_0",
-                "lothlorien:trade_gardener_guest_1",
-                "lothlorien:trade_gardener_guest_2",
-                "lothlorien:trade_gardener_guest_3",
-                "lothlorien:trade_gardener_friend_0",
-                "lothlorien:trade_gardener_friend_1",
-                "lothlorien:trade_gardener_friend_3",
-                "lothlorien:trade_healer_uneasy",
-                "lothlorien:trade_healer_guest_0",
-                "lothlorien:trade_healer_guest_1",
-                "lothlorien:trade_healer_guest_2",
-                "lothlorien:trade_healer_guest_3",
-                "lothlorien:trade_healer_friend_0",
-                "lothlorien:trade_healer_friend_1",
-                "lothlorien:trade_healer_friend_3",
-                "lothlorien:trade_woodwright_uneasy",
-                "lothlorien:trade_woodwright_guest_0",
-                "lothlorien:trade_woodwright_guest_1",
-                "lothlorien:trade_woodwright_guest_2",
-                "lothlorien:trade_woodwright_guest_3",
-                "lothlorien:trade_woodwright_friend_0",
-                "lothlorien:trade_woodwright_friend_1",
-                "lothlorien:trade_woodwright_friend_3",
-                "lothlorien:trade_lamplighter_uneasy",
-                "lothlorien:trade_lamplighter_guest_0",
-                "lothlorien:trade_lamplighter_guest_1",
-                "lothlorien:trade_lamplighter_guest_2",
-                "lothlorien:trade_lamplighter_guest_3",
-                "lothlorien:trade_lamplighter_friend_0",
-                "lothlorien:trade_lamplighter_friend_1",
-                "lothlorien:trade_lamplighter_friend_3"
+                "tel_lothlorien:trade_gardener_uneasy",
+                "tel_lothlorien:trade_gardener_guest_0",
+                "tel_lothlorien:trade_gardener_guest_1",
+                "tel_lothlorien:trade_gardener_guest_2",
+                "tel_lothlorien:trade_gardener_guest_3",
+                "tel_lothlorien:trade_gardener_friend_0",
+                "tel_lothlorien:trade_gardener_friend_1",
+                "tel_lothlorien:trade_gardener_friend_3",
+                "tel_lothlorien:trade_healer_uneasy",
+                "tel_lothlorien:trade_healer_guest_0",
+                "tel_lothlorien:trade_healer_guest_1",
+                "tel_lothlorien:trade_healer_guest_2",
+                "tel_lothlorien:trade_healer_guest_3",
+                "tel_lothlorien:trade_healer_friend_0",
+                "tel_lothlorien:trade_healer_friend_1",
+                "tel_lothlorien:trade_healer_friend_3",
+                "tel_lothlorien:trade_woodwright_uneasy",
+                "tel_lothlorien:trade_woodwright_guest_0",
+                "tel_lothlorien:trade_woodwright_guest_1",
+                "tel_lothlorien:trade_woodwright_guest_2",
+                "tel_lothlorien:trade_woodwright_guest_3",
+                "tel_lothlorien:trade_woodwright_friend_0",
+                "tel_lothlorien:trade_woodwright_friend_1",
+                "tel_lothlorien:trade_woodwright_friend_3",
+                "tel_lothlorien:trade_lamplighter_uneasy",
+                "tel_lothlorien:trade_lamplighter_guest_0",
+                "tel_lothlorien:trade_lamplighter_guest_1",
+                "tel_lothlorien:trade_lamplighter_guest_2",
+                "tel_lothlorien:trade_lamplighter_guest_3",
+                "tel_lothlorien:trade_lamplighter_friend_0",
+                "tel_lothlorien:trade_lamplighter_friend_1",
+                "tel_lothlorien:trade_lamplighter_friend_3"
               ]
             }
           },
@@ -2100,7 +2100,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_gardener_friend_2"
+                "tel_lothlorien:trade_gardener_friend_2"
               ]
             }
           },
@@ -2113,7 +2113,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_healer_friend_2"
+                "tel_lothlorien:trade_healer_friend_2"
               ]
             }
           },
@@ -2126,7 +2126,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_woodwright_friend_2"
+                "tel_lothlorien:trade_woodwright_friend_2"
               ]
             }
           },
@@ -2139,52 +2139,52 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_lamplighter_friend_2"
+                "tel_lothlorien:trade_lamplighter_friend_2"
               ]
             }
           }
         ]
       },
-      "lothlorien:trade_friend_3": {
+      "tel_lothlorien:trade_friend_3": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:trade": "friend_3"
+              "tel_lothlorien:trade": "friend_3"
             },
             "remove": {
               "component_groups": [
-                "lothlorien:trade_gardener_uneasy",
-                "lothlorien:trade_gardener_guest_0",
-                "lothlorien:trade_gardener_guest_1",
-                "lothlorien:trade_gardener_guest_2",
-                "lothlorien:trade_gardener_guest_3",
-                "lothlorien:trade_gardener_friend_0",
-                "lothlorien:trade_gardener_friend_1",
-                "lothlorien:trade_gardener_friend_2",
-                "lothlorien:trade_healer_uneasy",
-                "lothlorien:trade_healer_guest_0",
-                "lothlorien:trade_healer_guest_1",
-                "lothlorien:trade_healer_guest_2",
-                "lothlorien:trade_healer_guest_3",
-                "lothlorien:trade_healer_friend_0",
-                "lothlorien:trade_healer_friend_1",
-                "lothlorien:trade_healer_friend_2",
-                "lothlorien:trade_woodwright_uneasy",
-                "lothlorien:trade_woodwright_guest_0",
-                "lothlorien:trade_woodwright_guest_1",
-                "lothlorien:trade_woodwright_guest_2",
-                "lothlorien:trade_woodwright_guest_3",
-                "lothlorien:trade_woodwright_friend_0",
-                "lothlorien:trade_woodwright_friend_1",
-                "lothlorien:trade_woodwright_friend_2",
-                "lothlorien:trade_lamplighter_uneasy",
-                "lothlorien:trade_lamplighter_guest_0",
-                "lothlorien:trade_lamplighter_guest_1",
-                "lothlorien:trade_lamplighter_guest_2",
-                "lothlorien:trade_lamplighter_guest_3",
-                "lothlorien:trade_lamplighter_friend_0",
-                "lothlorien:trade_lamplighter_friend_1",
-                "lothlorien:trade_lamplighter_friend_2"
+                "tel_lothlorien:trade_gardener_uneasy",
+                "tel_lothlorien:trade_gardener_guest_0",
+                "tel_lothlorien:trade_gardener_guest_1",
+                "tel_lothlorien:trade_gardener_guest_2",
+                "tel_lothlorien:trade_gardener_guest_3",
+                "tel_lothlorien:trade_gardener_friend_0",
+                "tel_lothlorien:trade_gardener_friend_1",
+                "tel_lothlorien:trade_gardener_friend_2",
+                "tel_lothlorien:trade_healer_uneasy",
+                "tel_lothlorien:trade_healer_guest_0",
+                "tel_lothlorien:trade_healer_guest_1",
+                "tel_lothlorien:trade_healer_guest_2",
+                "tel_lothlorien:trade_healer_guest_3",
+                "tel_lothlorien:trade_healer_friend_0",
+                "tel_lothlorien:trade_healer_friend_1",
+                "tel_lothlorien:trade_healer_friend_2",
+                "tel_lothlorien:trade_woodwright_uneasy",
+                "tel_lothlorien:trade_woodwright_guest_0",
+                "tel_lothlorien:trade_woodwright_guest_1",
+                "tel_lothlorien:trade_woodwright_guest_2",
+                "tel_lothlorien:trade_woodwright_guest_3",
+                "tel_lothlorien:trade_woodwright_friend_0",
+                "tel_lothlorien:trade_woodwright_friend_1",
+                "tel_lothlorien:trade_woodwright_friend_2",
+                "tel_lothlorien:trade_lamplighter_uneasy",
+                "tel_lothlorien:trade_lamplighter_guest_0",
+                "tel_lothlorien:trade_lamplighter_guest_1",
+                "tel_lothlorien:trade_lamplighter_guest_2",
+                "tel_lothlorien:trade_lamplighter_guest_3",
+                "tel_lothlorien:trade_lamplighter_friend_0",
+                "tel_lothlorien:trade_lamplighter_friend_1",
+                "tel_lothlorien:trade_lamplighter_friend_2"
               ]
             }
           },
@@ -2197,7 +2197,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_gardener_friend_3"
+                "tel_lothlorien:trade_gardener_friend_3"
               ]
             }
           },
@@ -2210,7 +2210,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_healer_friend_3"
+                "tel_lothlorien:trade_healer_friend_3"
               ]
             }
           },
@@ -2223,7 +2223,7 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_woodwright_friend_3"
+                "tel_lothlorien:trade_woodwright_friend_3"
               ]
             }
           },
@@ -2236,54 +2236,54 @@
             },
             "add": {
               "component_groups": [
-                "lothlorien:trade_lamplighter_friend_3"
+                "tel_lothlorien:trade_lamplighter_friend_3"
               ]
             }
           }
         ]
       },
-      "lothlorien:trade_none": {
+      "tel_lothlorien:trade_none": {
         "set_property": {
-          "lothlorien:trade": "none"
+          "tel_lothlorien:trade": "none"
         },
         "remove": {
           "component_groups": [
-            "lothlorien:trade_gardener_uneasy",
-            "lothlorien:trade_gardener_guest_0",
-            "lothlorien:trade_gardener_guest_1",
-            "lothlorien:trade_gardener_guest_2",
-            "lothlorien:trade_gardener_guest_3",
-            "lothlorien:trade_gardener_friend_0",
-            "lothlorien:trade_gardener_friend_1",
-            "lothlorien:trade_gardener_friend_2",
-            "lothlorien:trade_gardener_friend_3",
-            "lothlorien:trade_healer_uneasy",
-            "lothlorien:trade_healer_guest_0",
-            "lothlorien:trade_healer_guest_1",
-            "lothlorien:trade_healer_guest_2",
-            "lothlorien:trade_healer_guest_3",
-            "lothlorien:trade_healer_friend_0",
-            "lothlorien:trade_healer_friend_1",
-            "lothlorien:trade_healer_friend_2",
-            "lothlorien:trade_healer_friend_3",
-            "lothlorien:trade_woodwright_uneasy",
-            "lothlorien:trade_woodwright_guest_0",
-            "lothlorien:trade_woodwright_guest_1",
-            "lothlorien:trade_woodwright_guest_2",
-            "lothlorien:trade_woodwright_guest_3",
-            "lothlorien:trade_woodwright_friend_0",
-            "lothlorien:trade_woodwright_friend_1",
-            "lothlorien:trade_woodwright_friend_2",
-            "lothlorien:trade_woodwright_friend_3",
-            "lothlorien:trade_lamplighter_uneasy",
-            "lothlorien:trade_lamplighter_guest_0",
-            "lothlorien:trade_lamplighter_guest_1",
-            "lothlorien:trade_lamplighter_guest_2",
-            "lothlorien:trade_lamplighter_guest_3",
-            "lothlorien:trade_lamplighter_friend_0",
-            "lothlorien:trade_lamplighter_friend_1",
-            "lothlorien:trade_lamplighter_friend_2",
-            "lothlorien:trade_lamplighter_friend_3"
+            "tel_lothlorien:trade_gardener_uneasy",
+            "tel_lothlorien:trade_gardener_guest_0",
+            "tel_lothlorien:trade_gardener_guest_1",
+            "tel_lothlorien:trade_gardener_guest_2",
+            "tel_lothlorien:trade_gardener_guest_3",
+            "tel_lothlorien:trade_gardener_friend_0",
+            "tel_lothlorien:trade_gardener_friend_1",
+            "tel_lothlorien:trade_gardener_friend_2",
+            "tel_lothlorien:trade_gardener_friend_3",
+            "tel_lothlorien:trade_healer_uneasy",
+            "tel_lothlorien:trade_healer_guest_0",
+            "tel_lothlorien:trade_healer_guest_1",
+            "tel_lothlorien:trade_healer_guest_2",
+            "tel_lothlorien:trade_healer_guest_3",
+            "tel_lothlorien:trade_healer_friend_0",
+            "tel_lothlorien:trade_healer_friend_1",
+            "tel_lothlorien:trade_healer_friend_2",
+            "tel_lothlorien:trade_healer_friend_3",
+            "tel_lothlorien:trade_woodwright_uneasy",
+            "tel_lothlorien:trade_woodwright_guest_0",
+            "tel_lothlorien:trade_woodwright_guest_1",
+            "tel_lothlorien:trade_woodwright_guest_2",
+            "tel_lothlorien:trade_woodwright_guest_3",
+            "tel_lothlorien:trade_woodwright_friend_0",
+            "tel_lothlorien:trade_woodwright_friend_1",
+            "tel_lothlorien:trade_woodwright_friend_2",
+            "tel_lothlorien:trade_woodwright_friend_3",
+            "tel_lothlorien:trade_lamplighter_uneasy",
+            "tel_lothlorien:trade_lamplighter_guest_0",
+            "tel_lothlorien:trade_lamplighter_guest_1",
+            "tel_lothlorien:trade_lamplighter_guest_2",
+            "tel_lothlorien:trade_lamplighter_guest_3",
+            "tel_lothlorien:trade_lamplighter_friend_0",
+            "tel_lothlorien:trade_lamplighter_friend_1",
+            "tel_lothlorien:trade_lamplighter_friend_2",
+            "tel_lothlorien:trade_lamplighter_friend_3"
           ]
         }
       }

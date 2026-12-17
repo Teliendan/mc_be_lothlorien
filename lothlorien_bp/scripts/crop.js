@@ -2,11 +2,11 @@ import { system } from "@minecraft/server";
 import { MAX_GROWTH, MAX_GROW_CHANCE, advanceGrowth, bonemealSteps, growChance, cropLayout, CORN_ORIGIN, cornSoilAllowed } from "./crop_rules.js";
 import { readBlock } from "./deferred_use.js";
 
-// Western Corn (TECHNICAL_NOTES.md "Western Corn and Lembas"). `lothlorien:crop` (random tick) advances the state lothlorien:growth 0-7 on farmland;
+// Western Corn (TECHNICAL_NOTES.md "Western Corn and Lembas"). `tel_lothlorien:crop` (random tick) advances the state tel_lothlorien:growth 0-7 on farmland;
 // wild corn from worldgen stands on grass at growth 7 and never needs to grow. Seeds only place on farmland
 // (`block_placer.use_on`). Harvest drops come from the loot tables (the mature one is set by a permutation).
-export const CROP = "lothlorien:western_corn";
-const GROWTH = "lothlorien:growth";
+export const CROP = "tel_lothlorien:western_corn";
+const GROWTH = "tel_lothlorien:growth";
 const FARMLAND = "minecraft:farmland";
 
 export function growthOf(block) {
@@ -32,7 +32,7 @@ export function validCropSoil(block) {
 }
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("lothlorien:crop", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:crop", {
     onRandomTick({ block }) {
       const g = growthOf(block);
       const roll = Math.random();

@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:mallorn_heartwood_slab"
+      "identifier": "tel_lothlorien:mallorn_heartwood_slab"
     },
     "tags": [
       "crafting_table"
@@ -13,16 +13,16 @@
     ],
     "key": {
       "#": {
-        "item": "lothlorien:mallorn_heartwood_planks"
+        "item": "tel_lothlorien:mallorn_heartwood_planks"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:mallorn_heartwood_planks"
+        "item": "tel_lothlorien:mallorn_heartwood_planks"
       }
     ],
     "result": {
-      "item": "lothlorien:mallorn_heartwood_slab",
+      "item": "tel_lothlorien:mallorn_heartwood_slab",
       "count": 6
     }
   }

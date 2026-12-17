@@ -48,9 +48,9 @@ import { DEPTH_NAMES, estimateDepth, isInside, probeCount } from "./depth.js";
 import { BIOME_ID, biomeAt } from "./world_util.js";
 import { PLAYER_ID } from "./ids.js";
 
-// `/scriptevent lothlorien:debug` toggles, per player, an actionbar readout of the biome underfoot,
+// `/scriptevent tel_lothlorien:debug` toggles, per player, an actionbar readout of the biome underfoot,
 // the depth level (see below) and hostile mobs standing inside the biome nearby.
-const DEBUG_TAG = "lothlorien_debug";
+const DEBUG_TAG = "tel_lothlorien_debug";
 const DEBUG_INTERVAL_TICKS = 20;
 const HOSTILE_SCAN_RADIUS = 64;
 
@@ -137,7 +137,7 @@ function updateDepth() {
   }
 }
 
-// `/scriptevent lothlorien:depth` reports the estimate: class, nearest border distance and worst-case probe count.
+// `/scriptevent tel_lothlorien:depth` reports the estimate: class, nearest border distance and worst-case probe count.
 function reportDepth(player) {
   const result = playerDepth(player);
   const probes = probeCount();
@@ -150,11 +150,11 @@ function onScriptEvent(event) {
   if (!player || player.typeId !== PLAYER_ID) return;
   if (handleHarmonyEvent(event, player)) return;
   if (handleRenownEvent(event, player)) return; // debug, subcommands: renown_game.js handleRenownEvent
-  if (event.id === "lothlorien:depth") {
+  if (event.id === "tel_lothlorien:depth") {
     reportDepth(player);
     return;
   }
-  if (event.id !== "lothlorien:debug") return;
+  if (event.id !== "tel_lothlorien:debug") return;
   const on = !player.hasTag(DEBUG_TAG);
   if (on) player.addTag(DEBUG_TAG);
   else player.removeTag(DEBUG_TAG);
@@ -166,7 +166,7 @@ function onScriptEvent(event) {
 // column within LEAF_RADIUS is checked (cheap: one topmost-block lookup plus a short walk down).
 const LEAF_INTERVAL_TICKS = 12;
 const LEAF_RADIUS = 14;
-const LEAVES_ID = "lothlorien:mallorn_leaves";
+const LEAVES_ID = "tel_lothlorien:mallorn_leaves";
 
 function fallLeaves() {
   for (const player of world.getPlayers()) {
@@ -182,7 +182,7 @@ function fallLeaves() {
         (yy) => (yy === top.y ? top.typeId : dimension.getBlock({ x, y: yy, z })?.typeId),
         (id) => id === LEAVES_ID
       );
-      if (y !== undefined) dimension.spawnParticle("lothlorien:falling_leaf", { x: x + 0.5, y: y - 0.1, z: z + 0.5 });
+      if (y !== undefined) dimension.spawnParticle("tel_lothlorien:falling_leaf", { x: x + 0.5, y: y - 0.1, z: z + 0.5 });
     } catch {
       // unloaded chunk
     }
@@ -194,7 +194,7 @@ function fallLeaves() {
 world.afterEvents.playerSpawn.subscribe((event) => { if (event.initialSpawn && event.player.hasTag(DEBUG_TAG)) syncVillageDebug(world, DEBUG_TAG); });
 world.afterEvents.worldLoad.subscribe(() => {
   syncVillageDebug(world, DEBUG_TAG);
-  system.afterEvents.scriptEventReceive.subscribe(onScriptEvent, { namespaces: ["lothlorien"] }); // every handled id is lothlorien:*
+  system.afterEvents.scriptEventReceive.subscribe(onScriptEvent, { namespaces: ["tel_lothlorien"] }); // every handled id is tel_lothlorien:*
   system.runInterval(showDebug, DEBUG_INTERVAL_TICKS);
   system.runInterval(updateDepth, DEPTH_INTERVAL_TICKS);
   system.runInterval(fallLeaves, LEAF_INTERVAL_TICKS);

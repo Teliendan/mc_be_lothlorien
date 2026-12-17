@@ -125,31 +125,31 @@
     ]
   },
   "textures": {
-    "blocks/athelas": {
+    "tel/lothlorien/blocks/athelas": {
       "like": "blocks/fern"
     },
-    "blocks/chrysalis_0": {
+    "tel/lothlorien/blocks/chrysalis_0": {
       "like": "blocks/cocoa_stage_0"
     },
-    "blocks/chrysalis_1": {
+    "tel/lothlorien/blocks/chrysalis_1": {
       "like": "blocks/cocoa_stage_0"
     },
-    "blocks/chrysalis_2": {
+    "tel/lothlorien/blocks/chrysalis_2": {
       "like": "blocks/cocoa_stage_0"
     },
-    "blocks/chrysalis_3": {
+    "tel/lothlorien/blocks/chrysalis_3": {
       "like": "blocks/cocoa_stage_0"
     },
-    "blocks/deer_antler": {
+    "tel/lothlorien/blocks/deer_antler": {
       "like": "blocks/bone_block_side"
     },
-    "blocks/elanor": {
+    "tel/lothlorien/blocks/elanor": {
       "like": "blocks/flower_dandelion"
     },
-    "blocks/elven_jar_glass": {
+    "tel/lothlorien/blocks/elven_jar_glass": {
       "like": "blocks/glass"
     },
-    "blocks/elven_jar_inner": {
+    "tel/lothlorien/blocks/elven_jar_inner": {
       "light": 11,
       "regions": [
         {
@@ -167,7 +167,7 @@
         }
       ]
     },
-    "blocks/elven_lamp": {
+    "tel/lothlorien/blocks/elven_lamp": {
       "regions": [
         {
           "select": {
@@ -192,7 +192,7 @@
         }
       ]
     },
-    "blocks/elven_lamp_heartwood": {
+    "tel/lothlorien/blocks/elven_lamp_heartwood": {
       "regions": [
         {
           "select": {
@@ -222,7 +222,7 @@
         }
       ]
     },
-    "blocks/elven_lantern_glow": {
+    "tel/lothlorien/blocks/elven_lantern_glow": {
       "light": 14,
       "note": "E per colour as before (T8 kept); R from blocks/lantern lit pixels (T7), constants computed over the whole strip",
       "regions": [
@@ -316,20 +316,20 @@
         }
       ]
     },
-    "blocks/elven_lantern_wood": {
+    "tel/lothlorien/blocks/elven_lantern_wood": {
       "like": "blocks/planks_birch"
     },
-    "blocks/elven_lantern_wood_heartwood": {
+    "tel/lothlorien/blocks/elven_lantern_wood_heartwood": {
       "like": "blocks/planks_oak"
     },
-    "blocks/elven_rope": {
+    "tel/lothlorien/blocks/elven_rope": {
       "like": "items/lead",
       "like_select": "mers:M==0"
     },
-    "blocks/golden_fern": {
+    "tel/lothlorien/blocks/golden_fern": {
       "like": "blocks/fern"
     },
-    "blocks/great_mallorn_sprout": {
+    "tel/lothlorien/blocks/great_mallorn_sprout": {
       "light": 3,
       "regions": [
         {
@@ -359,10 +359,10 @@
         }
       ]
     },
-    "blocks/mallorn_blossom": {
+    "tel/lothlorien/blocks/mallorn_blossom": {
       "like": "blocks/pink_petals"
     },
-    "blocks/mallorn_blossom_dew": {
+    "tel/lothlorien/blocks/mallorn_blossom_dew": {
       "regions": [
         {
           "select": {
@@ -376,47 +376,47 @@
         }
       ]
     },
-    "blocks/mallorn_door_bottom": {
+    "tel/lothlorien/blocks/mallorn_door_bottom": {
       "like": "blocks/door_birch_lower",
       "M": 0,
       "S": 0
     },
-    "blocks/mallorn_door_top": {
+    "tel/lothlorien/blocks/mallorn_door_top": {
       "like": "blocks/door_birch_upper",
       "M": 0,
       "S": 0
     },
-    "blocks/mallorn_fence_post": {
+    "tel/lothlorien/blocks/mallorn_fence_post": {
       "like": "blocks/planks_birch"
     },
-    "blocks/mallorn_golden_leaves": {
+    "tel/lothlorien/blocks/mallorn_golden_leaves": {
       "like": "blocks/leaves_birch"
     },
-    "blocks/mallorn_heartwood_door_bottom": {
+    "tel/lothlorien/blocks/mallorn_heartwood_door_bottom": {
       "like": "blocks/door_wood_lower",
       "M": 0,
       "S": 0,
       "like_select": "mers:M==0"
     },
-    "blocks/mallorn_heartwood_door_top": {
+    "tel/lothlorien/blocks/mallorn_heartwood_door_top": {
       "like": "blocks/door_wood_upper",
       "M": 0,
       "S": 0,
       "like_select": "mers:M==0"
     },
-    "blocks/mallorn_heartwood_fence_post": {
+    "tel/lothlorien/blocks/mallorn_heartwood_fence_post": {
       "like": "blocks/planks_oak"
     },
-    "blocks/mallorn_heartwood_planks": {
+    "tel/lothlorien/blocks/mallorn_heartwood_planks": {
       "like": "blocks/planks_oak"
     },
-    "blocks/mallorn_heartwood_trapdoor": {
+    "tel/lothlorien/blocks/mallorn_heartwood_trapdoor": {
       "like": "blocks/trapdoor"
     },
-    "blocks/mallorn_leaf_carpet": {
+    "tel/lothlorien/blocks/mallorn_leaf_carpet": {
       "like": "blocks/leaf_litter"
     },
-    "blocks/mallorn_leaf_carpet_dew": {
+    "tel/lothlorien/blocks/mallorn_leaf_carpet_dew": {
       "regions": [
         {
           "select": {
@@ -430,25 +430,25 @@
         }
       ]
     },
-    "blocks/mallorn_leaves_bottom": {
+    "tel/lothlorien/blocks/mallorn_leaves_bottom": {
       "like": "blocks/leaves_birch"
     },
-    "blocks/mallorn_leaves_side": {
+    "tel/lothlorien/blocks/mallorn_leaves_side": {
       "like": "blocks/leaves_birch"
     },
-    "blocks/mallorn_leaves_top": {
+    "tel/lothlorien/blocks/mallorn_leaves_top": {
       "like": "blocks/leaves_birch"
     },
-    "blocks/mallorn_log_side": {
+    "tel/lothlorien/blocks/mallorn_log_side": {
       "like": "blocks/log_birch"
     },
-    "blocks/mallorn_log_top": {
+    "tel/lothlorien/blocks/mallorn_log_top": {
       "like": "blocks/log_birch_top"
     },
-    "blocks/mallorn_planks": {
+    "tel/lothlorien/blocks/mallorn_planks": {
       "like": "blocks/planks_birch"
     },
-    "blocks/mallorn_sapling": {
+    "tel/lothlorien/blocks/mallorn_sapling": {
       "regions": [
         {
           "select": {
@@ -464,36 +464,36 @@
         }
       ]
     },
-    "blocks/mallorn_stripped_log_side": {
+    "tel/lothlorien/blocks/mallorn_stripped_log_side": {
       "like": "blocks/stripped_birch_log"
     },
-    "blocks/mallorn_stripped_log_top": {
+    "tel/lothlorien/blocks/mallorn_stripped_log_top": {
       "like": "blocks/stripped_birch_log_top"
     },
-    "blocks/mallorn_trapdoor": {
+    "tel/lothlorien/blocks/mallorn_trapdoor": {
       "like": "blocks/birch_trapdoor",
       "M": 0,
       "S": 0
     },
-    "blocks/nectar_bloom_0": {
+    "tel/lothlorien/blocks/nectar_bloom_0": {
       "like": "blocks/wheat_stage_0"
     },
-    "blocks/nectar_bloom_1": {
+    "tel/lothlorien/blocks/nectar_bloom_1": {
       "like": "blocks/flower_dandelion"
     },
-    "blocks/nectar_bloom_2": {
+    "tel/lothlorien/blocks/nectar_bloom_2": {
       "like": "blocks/flower_dandelion"
     },
-    "blocks/nectar_bloom_3": {
+    "tel/lothlorien/blocks/nectar_bloom_3": {
       "like": "blocks/flower_dandelion"
     },
-    "blocks/niphredil": {
+    "tel/lothlorien/blocks/niphredil": {
       "like": "blocks/flower_lily_of_the_valley"
     },
-    "blocks/phial_light": {
+    "tel/lothlorien/blocks/phial_light": {
       "exclude": "fully transparent helper texture"
     },
-    "blocks/star_canopy": {
+    "tel/lothlorien/blocks/star_canopy": {
       "light": 6,
       "note": "E per colour as before, dimmed 2026-11-24 (owner: less shine): stars 255->170, halo 90->60; R from blocks/wool_colored_black (T7), S 0",
       "regions": [
@@ -587,55 +587,55 @@
         }
       ]
     },
-    "blocks/western_corn_stage_0": {
+    "tel/lothlorien/blocks/western_corn_stage_0": {
       "like": "blocks/wheat_stage_0"
     },
-    "blocks/western_corn_stage_1": {
+    "tel/lothlorien/blocks/western_corn_stage_1": {
       "like": "blocks/wheat_stage_1"
     },
-    "blocks/western_corn_stage_2": {
+    "tel/lothlorien/blocks/western_corn_stage_2": {
       "like": "blocks/wheat_stage_2"
     },
-    "blocks/western_corn_stage_3": {
+    "tel/lothlorien/blocks/western_corn_stage_3": {
       "like": "blocks/wheat_stage_3"
     },
-    "blocks/western_corn_stage_4": {
+    "tel/lothlorien/blocks/western_corn_stage_4": {
       "like": "blocks/wheat_stage_4"
     },
-    "blocks/western_corn_stage_5": {
+    "tel/lothlorien/blocks/western_corn_stage_5": {
       "like": "blocks/wheat_stage_5"
     },
-    "blocks/western_corn_stage_6": {
+    "tel/lothlorien/blocks/western_corn_stage_6": {
       "like": "blocks/wheat_stage_6"
     },
-    "blocks/western_corn_stage_7": {
+    "tel/lothlorien/blocks/western_corn_stage_7": {
       "like": "blocks/wheat_stage_7"
     },
-    "entity/butterfly/butterfly_blue": {
+    "tel/lothlorien/entity/butterfly/butterfly_blue": {
       "like": "entity/bee/bee"
     },
-    "entity/butterfly/butterfly_lime": {
+    "tel/lothlorien/entity/butterfly/butterfly_lime": {
       "like": "entity/bee/bee"
     },
-    "entity/butterfly/butterfly_orange": {
+    "tel/lothlorien/entity/butterfly/butterfly_orange": {
       "like": "entity/bee/bee"
     },
-    "entity/butterfly/butterfly_pink": {
+    "tel/lothlorien/entity/butterfly/butterfly_pink": {
       "like": "entity/bee/bee"
     },
-    "entity/butterfly/butterfly_red": {
+    "tel/lothlorien/entity/butterfly/butterfly_red": {
       "like": "entity/bee/bee"
     },
-    "entity/butterfly/butterfly_turquoise": {
+    "tel/lothlorien/entity/butterfly/butterfly_turquoise": {
       "like": "entity/bee/bee"
     },
-    "entity/butterfly/butterfly_violet": {
+    "tel/lothlorien/entity/butterfly/butterfly_violet": {
       "like": "entity/bee/bee"
     },
-    "entity/butterfly/butterfly_yellow": {
+    "tel/lothlorien/entity/butterfly/butterfly_yellow": {
       "like": "entity/bee/bee"
     },
-    "entity/deer/deer": {
+    "tel/lothlorien/entity/deer/deer": {
       "regions": [
         {
           "select": {
@@ -649,10 +649,10 @@
         }
       ]
     },
-    "entity/deer/deer_baby": {
+    "tel/lothlorien/entity/deer/deer_baby": {
       "like": "entity/goat/goat"
     },
-    "entity/deer/deer_white": {
+    "tel/lothlorien/entity/deer/deer_white": {
       "regions": [
         {
           "select": {
@@ -666,7 +666,7 @@
         }
       ]
     },
-    "entity/elf/gardener": {
+    "tel/lothlorien/entity/elf/gardener": {
       "regions": [
         {
           "select": {
@@ -681,7 +681,7 @@
         }
       ]
     },
-    "entity/elf/healer": {
+    "tel/lothlorien/entity/elf/healer": {
       "regions": [
         {
           "select": "rest",
@@ -690,7 +690,7 @@
         }
       ]
     },
-    "entity/elf/lamplighter": {
+    "tel/lothlorien/entity/elf/lamplighter": {
       "regions": [
         {
           "select": {
@@ -712,7 +712,7 @@
         }
       ]
     },
-    "entity/elf/loremaster": {
+    "tel/lothlorien/entity/elf/loremaster": {
       "regions": [
         {
           "select": {
@@ -733,7 +733,7 @@
         }
       ]
     },
-    "entity/elf/woodwright": {
+    "tel/lothlorien/entity/elf/woodwright": {
       "regions": [
         {
           "select": {
@@ -748,7 +748,7 @@
         }
       ]
     },
-    "entity/elven_warden/elven_warden": {
+    "tel/lothlorien/entity/elven_warden/elven_warden": {
       "regions": [
         {
           "select": {
@@ -763,14 +763,14 @@
         }
       ]
     },
-    "entity/firefly": {
+    "tel/lothlorien/entity/firefly": {
       "owner": "tools/make_firefly.py",
       "note": "emissive abdomen verified glowing in game 1.26.52 (T9 kept)"
     },
-    "entity/guide_beacon": {
+    "tel/lothlorien/entity/guide_beacon": {
       "exclude": "fully transparent helper texture"
     },
-    "entity/mallorn_boat": {
+    "tel/lothlorien/entity/mallorn_boat": {
       "regions": [
         {
           "select": {
@@ -784,7 +784,7 @@
         }
       ]
     },
-    "entity/mallorn_boat_pretty": {
+    "tel/lothlorien/entity/mallorn_boat_pretty": {
       "regions": [
         {
           "select": {
@@ -798,7 +798,7 @@
         }
       ]
     },
-    "entity/mallorn_chest_boat": {
+    "tel/lothlorien/entity/mallorn_chest_boat": {
       "regions": [
         {
           "select": {
@@ -812,7 +812,7 @@
         }
       ]
     },
-    "entity/mallorn_heartwood_boat": {
+    "tel/lothlorien/entity/mallorn_heartwood_boat": {
       "regions": [
         {
           "select": {
@@ -826,7 +826,7 @@
         }
       ]
     },
-    "entity/mallorn_heartwood_boat_pretty": {
+    "tel/lothlorien/entity/mallorn_heartwood_boat_pretty": {
       "regions": [
         {
           "select": {
@@ -840,7 +840,7 @@
         }
       ]
     },
-    "entity/mallorn_heartwood_chest_boat": {
+    "tel/lothlorien/entity/mallorn_heartwood_chest_boat": {
       "regions": [
         {
           "select": {
@@ -854,28 +854,28 @@
         }
       ]
     },
-    "entity/songbird/songbird_blue": {
+    "tel/lothlorien/entity/songbird/songbird_blue": {
       "like": "entity/parrot/parrot_blue"
     },
-    "entity/songbird/songbird_pink": {
+    "tel/lothlorien/entity/songbird/songbird_pink": {
       "like": "entity/parrot/parrot_blue"
     },
-    "entity/songbird/songbird_yellow": {
+    "tel/lothlorien/entity/songbird/songbird_yellow": {
       "like": "entity/parrot/parrot_blue"
     },
-    "entity/squirrel/squirrel_brown": {
+    "tel/lothlorien/entity/squirrel/squirrel_brown": {
       "like": "entity/fox/fox"
     },
-    "entity/squirrel/squirrel_dark": {
+    "tel/lothlorien/entity/squirrel/squirrel_dark": {
       "like": "entity/fox/fox"
     },
-    "entity/squirrel/squirrel_russet": {
+    "tel/lothlorien/entity/squirrel/squirrel_russet": {
       "like": "entity/fox/fox"
     },
-    "entity/swan/swan": {
+    "tel/lothlorien/entity/swan/swan": {
       "like": "entity/chicken/chicken"
     },
-    "entity/unicorn/unicorn": {
+    "tel/lothlorien/entity/unicorn/unicorn": {
       "regions": [
         {
           "select": {
@@ -889,13 +889,13 @@
         }
       ]
     },
-    "items/athelas": {
+    "tel/lothlorien/items/athelas": {
       "like": "blocks/fern"
     },
-    "items/athelas_salve": {
+    "tel/lothlorien/items/athelas_salve": {
       "like": "items/honey_bottle"
     },
-    "items/bottle_of_fireflies": {
+    "tel/lothlorien/items/bottle_of_fireflies": {
       "regions": [
         {
           "select": {
@@ -910,19 +910,19 @@
         }
       ]
     },
-    "items/chrysalis": {
+    "tel/lothlorien/items/chrysalis": {
       "like": "blocks/cocoa_stage_0"
     },
-    "items/deer_antler": {
+    "tel/lothlorien/items/deer_antler": {
       "like": "items/bone"
     },
-    "items/dew_bottle": {
+    "tel/lothlorien/items/dew_bottle": {
       "like": "items/potion_bottle_drinkable"
     },
-    "items/elanor": {
+    "tel/lothlorien/items/elanor": {
       "like": "blocks/flower_dandelion"
     },
-    "items/elven_chandelier": {
+    "tel/lothlorien/items/elven_chandelier": {
       "regions": [
         {
           "select": {
@@ -943,10 +943,10 @@
         }
       ]
     },
-    "items/elven_cloak": {
+    "tel/lothlorien/items/elven_cloak": {
       "like": "items/leather_chestplate"
     },
-    "items/elven_lantern": {
+    "tel/lothlorien/items/elven_lantern": {
       "regions": [
         {
           "select": {
@@ -967,7 +967,7 @@
         }
       ]
     },
-    "items/elven_lantern_heartwood": {
+    "tel/lothlorien/items/elven_lantern_heartwood": {
       "regions": [
         {
           "select": {
@@ -988,14 +988,14 @@
         }
       ]
     },
-    "items/elven_rope": {
+    "tel/lothlorien/items/elven_rope": {
       "like": "items/lead",
       "like_select": "mers:M==0"
     },
-    "items/empty_miruvor_skin": {
+    "tel/lothlorien/items/empty_miruvor_skin": {
       "like": "items/leather"
     },
-    "items/firefly_jar": {
+    "tel/lothlorien/items/firefly_jar": {
       "regions": [
         {
           "select": {
@@ -1029,25 +1029,25 @@
         }
       ]
     },
-    "items/galadhrim_arrow": {
+    "tel/lothlorien/items/galadhrim_arrow": {
       "like": "items/arrow"
     },
-    "items/galadhrim_bow": {
+    "tel/lothlorien/items/galadhrim_bow": {
       "like": "items/bow_standby"
     },
-    "items/galadhrim_bow_pulling_0": {
+    "tel/lothlorien/items/galadhrim_bow_pulling_0": {
       "like": "items/bow_pulling_0"
     },
-    "items/galadhrim_bow_pulling_1": {
+    "tel/lothlorien/items/galadhrim_bow_pulling_1": {
       "like": "items/bow_pulling_1"
     },
-    "items/galadhrim_bow_pulling_2": {
+    "tel/lothlorien/items/galadhrim_bow_pulling_2": {
       "like": "items/bow_pulling_2"
     },
-    "items/golden_fern": {
+    "tel/lothlorien/items/golden_fern": {
       "like": "blocks/fern"
     },
-    "items/great_mallorn_nut": {
+    "tel/lothlorien/items/great_mallorn_nut": {
       "regions": [
         {
           "select": {
@@ -1067,13 +1067,13 @@
         }
       ]
     },
-    "items/lembas_cake": {
+    "tel/lothlorien/items/lembas_cake": {
       "like": "items/bread"
     },
-    "items/lembas_dough": {
+    "tel/lothlorien/items/lembas_dough": {
       "like": "items/bread"
     },
-    "items/lembas_wrapped": {
+    "tel/lothlorien/items/lembas_wrapped": {
       "regions": [
         {
           "select": {
@@ -1092,13 +1092,13 @@
         }
       ]
     },
-    "items/mallorn_acorn": {
+    "tel/lothlorien/items/mallorn_acorn": {
       "like": "items/apple"
     },
-    "items/mallorn_blossom": {
+    "tel/lothlorien/items/mallorn_blossom": {
       "like": "blocks/pink_petals"
     },
-    "items/mallorn_boat": {
+    "tel/lothlorien/items/mallorn_boat": {
       "regions": [
         {
           "select": {
@@ -1112,7 +1112,7 @@
         }
       ]
     },
-    "items/mallorn_chest_boat": {
+    "tel/lothlorien/items/mallorn_chest_boat": {
       "regions": [
         {
           "select": {
@@ -1126,12 +1126,12 @@
         }
       ]
     },
-    "items/mallorn_door": {
+    "tel/lothlorien/items/mallorn_door": {
       "like": "items/door_birch",
       "M": 0,
       "S": 0
     },
-    "items/mallorn_heartwood_boat": {
+    "tel/lothlorien/items/mallorn_heartwood_boat": {
       "regions": [
         {
           "select": {
@@ -1145,7 +1145,7 @@
         }
       ]
     },
-    "items/mallorn_heartwood_chest_boat": {
+    "tel/lothlorien/items/mallorn_heartwood_chest_boat": {
       "regions": [
         {
           "select": {
@@ -1159,29 +1159,29 @@
         }
       ]
     },
-    "items/mallorn_heartwood_door": {
+    "tel/lothlorien/items/mallorn_heartwood_door": {
       "like": "items/door_wood",
       "like_select": "mers:M==0"
     },
-    "items/mallorn_leaf_carpet": {
+    "tel/lothlorien/items/mallorn_leaf_carpet": {
       "like": "blocks/leaf_litter"
     },
-    "items/mallorn_nectar": {
+    "tel/lothlorien/items/mallorn_nectar": {
       "like": "items/honey_bottle"
     },
-    "items/miruvor": {
+    "tel/lothlorien/items/miruvor": {
       "like": "items/leather"
     },
-    "items/morning_dew": {
+    "tel/lothlorien/items/morning_dew": {
       "like": "items/potion_bottle_drinkable"
     },
-    "items/nectar_bloom": {
+    "tel/lothlorien/items/nectar_bloom": {
       "like": "blocks/flower_dandelion"
     },
-    "items/niphredil": {
+    "tel/lothlorien/items/niphredil": {
       "like": "blocks/flower_lily_of_the_valley"
     },
-    "items/phial_of_galadriel": {
+    "tel/lothlorien/items/phial_of_galadriel": {
       "regions": [
         {
           "select": {
@@ -1201,22 +1201,22 @@
         }
       ]
     },
-    "items/silver_belt": {
+    "tel/lothlorien/items/silver_belt": {
       "like": "items/iron_chestplate"
     },
-    "items/spawn_eggs/spawn_egg_butterfly": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_butterfly": {
       "like": "items/spawn_eggs/spawn_egg_bee"
     },
-    "items/spawn_eggs/spawn_egg_deer": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_deer": {
       "like": "items/spawn_eggs/spawn_egg_goat"
     },
-    "items/spawn_eggs/spawn_egg_elf": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_elf": {
       "like": "items/spawn_eggs/spawn_egg_villager"
     },
-    "items/spawn_eggs/spawn_egg_elven_warden": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_elven_warden": {
       "like": "items/spawn_eggs/spawn_egg_vindicator"
     },
-    "items/spawn_eggs/spawn_egg_firefly": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_firefly": {
       "regions": [
         {
           "select": {
@@ -1232,46 +1232,46 @@
         }
       ]
     },
-    "items/spawn_eggs/spawn_egg_songbird": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_songbird": {
       "like": "items/spawn_eggs/spawn_egg_parrot"
     },
-    "items/spawn_eggs/spawn_egg_squirrel": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_squirrel": {
       "like": "items/spawn_eggs/spawn_egg_fox"
     },
-    "items/spawn_eggs/spawn_egg_swan": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_swan": {
       "like": "items/spawn_eggs/spawn_egg_chicken"
     },
-    "items/spawn_eggs/spawn_egg_unicorn": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_unicorn": {
       "like": "items/spawn_eggs/spawn_egg_horse"
     },
-    "items/spawn_eggs/spawn_egg_white_deer": {
+    "tel/lothlorien/items/spawn_eggs/spawn_egg_white_deer": {
       "like": "items/spawn_eggs/spawn_egg_goat"
     },
-    "items/swan_meat_cooked": {
+    "tel/lothlorien/items/swan_meat_cooked": {
       "like": "items/chicken_cooked"
     },
-    "items/swan_meat_raw": {
+    "tel/lothlorien/items/swan_meat_raw": {
       "like": "items/chicken_raw"
     },
-    "items/venison_cooked": {
+    "tel/lothlorien/items/venison_cooked": {
       "like": "items/beef_cooked"
     },
-    "items/venison_raw": {
+    "tel/lothlorien/items/venison_raw": {
       "like": "items/beef_raw"
     },
-    "items/western_corn_grain": {
+    "tel/lothlorien/items/western_corn_grain": {
       "like": "items/wheat"
     },
-    "items/western_corn_seeds": {
+    "tel/lothlorien/items/western_corn_seeds": {
       "like": "items/seeds_wheat"
     },
-    "models/elven_cloak": {
+    "tel/lothlorien/models/elven_cloak": {
       "like": "models/armor/leather_1"
     },
-    "models/silver_belt": {
+    "tel/lothlorien/models/silver_belt": {
       "like": "models/armor/iron_1"
     },
-    "particle/mallorn_leaf": {
+    "tel/lothlorien/particle/mallorn_leaf": {
       "like": "particle/pale_oak_leaves_atlas"
     }
   }

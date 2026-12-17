@@ -4,11 +4,11 @@
 import { BlockPermutation, system } from "@minecraft/server";
 
 export const MEMORIAL_SEED = Object.freeze({
-  log: "lothlorien:mallorn_log", entity: "lothlorien:memorial_sound", offset: { x: 0.5, y: 1.6, z: 0.5 },
+  log: "tel_lothlorien:mallorn_log", entity: "tel_lothlorien:memorial_sound", offset: { x: 0.5, y: 1.6, z: 0.5 },
 });
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("lothlorien:memorial_seed", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:memorial_seed", {
     onTick({ block, dimension }) {
       const { x, y, z } = block.location, o = MEMORIAL_SEED.offset;
       dimension.spawnEntity(MEMORIAL_SEED.entity, { x: x + o.x, y: y + o.y, z: z + o.z });

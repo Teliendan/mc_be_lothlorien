@@ -1,7 +1,7 @@
 {
   "format_version": "1.10.0",
   "animation_controllers": {
-    "controller.animation.lothlorien.unicorn.leap_sounds": {
+    "controller.animation.tel_lothlorien.unicorn.leap_sounds": {
       "initial_state": "default",
       "states": {
         "default": {
@@ -53,7 +53,7 @@
         }
       }
     },
-    "controller.animation.lothlorien.unicorn.gallop_breath": {
+    "controller.animation.tel_lothlorien.unicorn.gallop_breath": {
       "initial_state": "default",
       "states": {
         "default": {

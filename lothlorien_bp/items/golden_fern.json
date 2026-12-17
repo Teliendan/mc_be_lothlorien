@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:golden_fern",
+      "identifier": "tel_lothlorien:golden_fern",
       "menu_category": {
         "category": "nature",
         "group": "minecraft:itemGroup.name.flower"
@@ -10,16 +10,16 @@
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:golden_fern",
+        "block": "tel_lothlorien:golden_fern",
         "replace_block_item": true
       },
-      "minecraft:icon": "lothlorien:golden_fern",
+      "minecraft:icon": "tel_lothlorien:golden_fern",
       "minecraft:compostable": {
         "composting_chance": 65
       },
       "minecraft:tags": {
         "tags": [
-          "lothlorien:flower"
+          "tel_lothlorien:flower"
         ]
       }
     }

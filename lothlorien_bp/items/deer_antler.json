@@ -2,15 +2,15 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:deer_antler",
+      "identifier": "tel_lothlorien:deer_antler",
       "menu_category": {
         "category": "nature"
       }
     },
     "components": {
-      "minecraft:icon": "lothlorien:deer_antler",
+      "minecraft:icon": "tel_lothlorien:deer_antler",
       "minecraft:block_placer": {
-        "block": "lothlorien:deer_antler",
+        "block": "tel_lothlorien:deer_antler",
         "replace_block_item": true
       }
     }

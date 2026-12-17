@@ -12,8 +12,8 @@ import { bottleFirefly, fireflyInBottle, restoreFirefly } from "./firefly_bottle
 // entities/firefly.json (glass bottle, use_item false, no event, swing true) makes the click a native interaction, so the
 // engine swings the arm, also in first person. The script owns the outcome in the after event: it removes the firefly and
 // hands over a Bottle of fireflies. The deed hook "fireflies" makes the lesson ready.
-const FIREFLY = "lothlorien:firefly";
-const FIREFLY_BOTTLE = "lothlorien:bottle_of_fireflies";
+const FIREFLY = "tel_lothlorien:firefly";
+const FIREFLY_BOTTLE = "tel_lothlorien:bottle_of_fireflies";
 
 world.afterEvents.playerInteractWithEntity.subscribe(({ player, target, beforeItemStack }) => {
   try {
@@ -57,7 +57,7 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
       if (!live || !dimension.getBlock(at)?.isAir) return;
       const state = fireflyInBottle(live.slot.getItem());
       const firefly = dimension.spawnEntity(FIREFLY, { x: at.x + 0.5, y: at.y + 0.4, z: at.z + 0.5 },
-        { spawnEvent: "lothlorien:released" });
+        { spawnEvent: "tel_lothlorien:released" });
       restoreFirefly(firefly, state);
       swapHeldBottle(player, newItem(GLASS_BOTTLE), FIREFLY_BOTTLE);
       swingArm(player);

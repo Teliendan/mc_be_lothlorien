@@ -1,6 +1,6 @@
 import { message } from "./messages.js";
 // Great Mallorn nut in the running game (rules and numbers in great_mallorn_rules.js).
-//   lothlorien:great_sprout  random tick: stage 0 -> 1 -> a plain giant (structure) grows around the sprout, if the light
+//   tel_lothlorien:great_sprout  random tick: stage 0 -> 1 -> a plain giant (structure) grows around the sprout, if the light
 //                            is enough and nothing built stands where the tree would put a block
 // Planting it warns the player about the space it needs; bone meal does nothing on it (and says so).
 import { world, system } from "@minecraft/server";
@@ -11,7 +11,7 @@ import {
   ANCHOR, BLOCKED_TELL_RADIUS, BLOCKED_TELL_TICKS, PLAIN_TREES, GROW_CHANCE, MIN_LIGHT, SIZE, SIZE_Y, SPROUT_ID, isNatural, treeOrigin,
 } from "./great_mallorn_rules.js";
 
-const STAGE = "lothlorien:stage";
+const STAGE = "tel_lothlorien:stage";
 const cellsOf = new Map(); // structure id -> [{x, y, z}] cells the tree fills (read once per session)
 const growing = new Set(); // "dim|x,y,z" of sprouts with a growth check running
 const toldAt = new Map(); // same key -> tick of the last "blocked" message
@@ -77,7 +77,7 @@ function* grow(dimension, at) {
   world.structureManager.place(id, dimension, origin);
   // the worldgen anchor (a jigsaw block in the bottom trunk cell) is only for jigsaw placement: make it wood
   const anchor = dimension.getBlock({ x: origin.x + ANCHOR.x, y: origin.y + ANCHOR.y, z: origin.z + ANCHOR.z });
-  if (anchor?.typeId === "minecraft:jigsaw") anchor.setType("lothlorien:mallorn_wood");
+  if (anchor?.typeId === "minecraft:jigsaw") anchor.setType("tel_lothlorien:mallorn_wood");
   dimension.spawnParticle("minecraft:totem_particle", { x: at.x + 0.5, y: at.y + 1, z: at.z + 0.5 });
 }
 
@@ -101,7 +101,7 @@ function tryGrow(block) {
 }
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("lothlorien:great_sprout", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:great_sprout", {
     onRandomTick({ block }) {
       if (Math.random() >= GROW_CHANCE || saplingLight(block) < MIN_LIGHT || !validSaplingSoil(block)) return;
       if (block.permutation.getState(STAGE) === 0) block.setPermutation(block.permutation.withState(STAGE, 1));

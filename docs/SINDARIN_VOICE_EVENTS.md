@@ -20,19 +20,19 @@ checked in game**: the checks at the end.
 
 ## Pools and trigger points
 
-Eleven pools (`POOLS` in `voice_rules.js`); each is one sound event `lothlorien.voice.<pool>` whose files are random variants.
+Eleven pools (`POOLS` in `voice_rules.js`); each is one sound event `tel_lothlorien.voice.<pool>` whose files are random variants.
 `ma_*` and `mae_*` serve two pools. File names: `SINDARIN_VOICE.md` "Final set".
 
 | Pool | Who | Trigger |
 | --- | --- | --- |
 | `opening_neutral` | any eligible elf, all four traders | first handled conversation use or approved native-trade click; Guest or Uneasy band |
 | `opening_warm` | same | same event, Friend band |
-| `trade_positive` | all four traders | native RP sound event `haggle.yes` for `lothlorien:elf` (never played by script) |
+| `trade_positive` | all four traders | native RP sound event `haggle.yes` for `tel_lothlorien:elf` (never played by script) |
 | `explain` | Loremaster | entering a selected lesson screen, or the kin offer screen after a valid request resolves |
 | `task_taken` | Loremaster | successful `takeLesson(...)` or `accept(...)`, after saving state |
 | `completion` | receiving trader or Loremaster | `handOver(...)` or `turnInLesson(...)` returns true; successful `completeLore(...)` ("I understand") |
 | `refuse_speak` | traders, Loremaster | the existing Shunned refusal branch; Hated stays silent |
-| `combat_start` | warden | `minecraft:on_target_acquired` -> `lothlorien:become_angry` (hostile targets, retaliation, joining a fight) |
+| `combat_start` | warden | `minecraft:on_target_acquired` -> `tel_lothlorien:become_angry` (hostile targets, retaliation, joining a fight) |
 | `healing` | healer | `blessNearby()` batch that blessed someone other than the healer itself |
 | `thanks` | warden | a player kills a monster the wardens hunt (`isWardenQuarry`); the nearest warden within 24 blocks of the player speaks (`entityDie`); band Guest, Uneasy or Shunned; not while the player fights wardens |
 | `thanks_warm` | warden | same, Friend band (Hated: silence) |
@@ -45,12 +45,12 @@ Eleven pools (`POOLS` in `voice_rules.js`); each is one sound event `lothlorien.
 
 ## Binding
 
-- `tools/install_sindarin_voice.py` copies the OGGs to `lothlorien_rp/sounds/voice/lothlorien/` and writes one event per pool
+- `tools/install_sindarin_voice.py` copies the OGGs to `lothlorien_rp/sounds/tel/lothlorien/voice/` and writes one event per pool
   into `sounds/sound_definitions.json` (category `neutral`). `--check` reproduces both without writing.
 - **Weights**: a text with two recordings would otherwise play twice as often as a single-file text. Each file carries a
   `weight`, so every text of a pool is equally likely and the files of one text share its weight (`mae_govannen_mellon` 2;
   `suilad_mellon_1`/`_2` 1 each).
-- `trade_positive` is native: `lothlorien_rp/sounds.json`, `lothlorien:elf`, `haggle.yes` -> volume 0.7, pitch 1.0 (no vanilla
+- `trade_positive` is native: `lothlorien_rp/sounds.json`, `tel_lothlorien:elf`, `haggle.yes` -> volume 0.7, pitch 1.0 (no vanilla
   pitch wobble). There is no `haggle` / `haggle.no` binding. The engine gives no trade or trade-close callback to scripts: never
   infer purchases or closure from table pins, distance, inventory diffs or timers.
 - Hooks: `trade.js` (native-trade click opening, refusal), `loremaster.js` (one opening per dialog session, lesson and offer
@@ -80,6 +80,6 @@ cannot throttle it (its clips are 0.35-0.6 s); rapid trade clicks may overlap it
 
 ## Testing
 
-The voices are accepted [in game]. After a change set Harmony with `/scriptevent lothlorien:harmony <n>` (10 Friend, 5 Guest, -5 Uneasy,
+The voices are accepted [in game]. After a change set Harmony with `/scriptevent tel_lothlorien:harmony <n>` (10 Friend, 5 Guest, -5 Uneasy,
 -20 Shunned, -40 Hated) and listen at a trader, the Loremaster, a healer and a warden camp. If `haggle.yes` ever plays on selecting
 an offer instead of a completed trade, that is an owner decision, not a reason for a synthetic trade tracker.

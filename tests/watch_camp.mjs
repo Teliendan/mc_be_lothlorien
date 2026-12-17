@@ -14,7 +14,7 @@ const json = (p) => JSON.parse(readFileSync(new URL(p, bp), "utf8"));
 const key = (x, y, z) => `${x},${y},${z}`;
 const emitted = json("blocks/elven_lantern.json")["minecraft:block"].components["minecraft:light_emission"];
 for (const [variant, seed] of CHOSEN) {
-  const path = `structures/lothlorien/mallorn_${variant}_${String(seed).padStart(2, "0")}.mcstructure`;
+  const path = `structures/tel_lothlorien/mallorn_${variant}_${String(seed).padStart(2, "0")}.mcstructure`;
   const bytes = readFileSync(new URL(path, bp));
   const raw = readNbt(bytes), piece = parseMcstructure(bytes, path);
   if (variant === "roundplain") {
@@ -23,7 +23,7 @@ for (const [variant, seed] of CHOSEN) {
     continue;
   }
   const get = (x, y, z) => piece.at(x, y, z);
-  const wardens = raw.structure.entities.filter((e) => e.identifier === "lothlorien:elven_warden");
+  const wardens = raw.structure.entities.filter((e) => e.identifier === "tel_lothlorien:elven_warden");
   const cushions = raw.structure.entities.filter((e) => e.identifier === "minecraft:cushion");
   assert.equal(wardens.length, 2);
   assert.deepEqual(cushions.map((e) => e.Variant).sort((a, b) => a-b), [2, 7]);
@@ -35,7 +35,7 @@ for (const [variant, seed] of CHOSEN) {
     assert.equal(e.isPersistent, 1);
   }
   for (const e of wardens) {
-    assert.ok(e.definitions.includes("+lothlorien:village_warden"));
+    assert.ok(e.definitions.includes("+tel_lothlorien:village_warden"));
     assert.equal(e.Mainhand[0].Name, "minecraft:bow");
   }
   const beds = piece.blocks.filter((b) => b.name === "minecraft:straw_bed");
@@ -95,10 +95,10 @@ for (const [variant, seed] of CHOSEN) {
   });
   const local = entities.map((e) => ({ ...e, x: e.x+TRUNK_AT, y: e.y+ROOT_DEPTH, z: e.z+TRUNK_AT }));
   const rebuilt = toGiantMcstructure(t.blocks, local).buffer;
-  assert.deepEqual(rebuilt, readFileSync(new URL(`structures/lothlorien/mallorn_${variant}_${String(seed).padStart(2,"0")}.mcstructure`, bp)), "shipped tree matches generator");
+  assert.deepEqual(rebuilt, readFileSync(new URL(`structures/tel_lothlorien/mallorn_${variant}_${String(seed).padStart(2,"0")}.mcstructure`, bp)), "shipped tree matches generator");
 }
 
-const loot = json("loot_tables/chests/mallorn_flet.json");
+const loot = json("loot_tables/tel/lothlorien/chests/mallorn_flet.json");
 assert.deepEqual(loot, watchCampLoot(), "generated loot is current");
 const shield = loot.pools[2].entries.find((e) => e.name === "minecraft:shield");
 assert.equal(shield.weight / loot.pools[2].entries.reduce((s,e) => s+e.weight,0), 0.5);
@@ -108,8 +108,8 @@ assert.deepEqual(shield.functions[0], { function: "set_banner_details", type: 0,
 ] });
 const supplies = loot.pools[1].entries.map((e) => e.name);
 for (const id of ["mallorn_nectar", "elven_rope", "athelas_salve", "galadhrim_arrow"])
-  assert.ok(supplies.includes(`lothlorien:${id}`));
+  assert.ok(supplies.includes(`tel_lothlorien:${id}`));
 for (const id of ["elanor", "niphredil", "morning_dew", "bottle_of_fireflies"])
-  assert.ok(!supplies.includes(`lothlorien:${id}`), "owner removed this chest supply");
+  assert.ok(!supplies.includes(`tel_lothlorien:${id}`), "owner removed this chest supply");
 assert.ok(!JSON.stringify(loot).includes("great_mallorn_nut"));
 console.log("ok - Great Mallorn watch camps: supported furniture, accessible deck, night light, persistent guards and silver-pattern loot");

@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse
 from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parents[1] / 'lothlorien_rp/textures/items'
+OUT = Path(__file__).resolve().parents[1] / 'lothlorien_rp/textures/tel/lothlorien/items'
 CREAM = ['#75614b', '#ab9068', '#c7ae83', '#dfcca1', '#f1e3ba', '#fff2d0']
 GOLD = ['#614027', '#966034', '#bb813c', '#d9ab52', '#edcf7b', '#fff0b2']
 LEAF = ['#263e38', '#375c46', '#527952', '#77965e', '#a3b97b', '#d2d8a0']

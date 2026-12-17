@@ -15,7 +15,7 @@ function sound(dimension, id, at, options) {
 }
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("lothlorien:chrysalis_growth", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:chrysalis_growth", {
     onTick({ block }) {
       const stage = block.permutation.getState(STAGE);
       if (typeof stage !== "number") return;
@@ -31,7 +31,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
     },
   });
   // Golden Dandelion as on a baby animal: first use pauses, second makes it grow again from the start.
-  blockComponentRegistry.registerCustomComponent("lothlorien:chrysalis", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:chrysalis", {
     onPlayerInteract({ block, player }) {
       if (!player) return;
       const slot = heldSlot(player, GOLDEN_DANDELION);

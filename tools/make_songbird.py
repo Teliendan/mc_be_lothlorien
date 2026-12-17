@@ -3,7 +3,7 @@
     python -B mods/lothlorien/tools/make_songbird.py [--preview DIR]
 
 Output (overwritten every run): lothlorien_rp/models/entity/songbird.geo.json,
-lothlorien_rp/textures/entity/songbird/{songbird_silver,songbird_gold}.png. Same method as make_deer.py (shelf-packed
+lothlorien_rp/textures/tel/lothlorien/entity/songbird/{songbird_silver,songbird_gold}.png. Same method as make_deer.py (shelf-packed
 box UV, every face painted by rule, colour ramps dark -> light, light from top and front). Not seen in game yet.
 """
 import sys
@@ -107,7 +107,7 @@ def geometry():
         entry = next(b for b in bones if b["name"] == bone)
         entry.setdefault("cubes", []).append({"origin": origin, "size": size, "uv": list(uvs[name])})
     geo = {"format_version": "1.12.0", "minecraft:geometry": [{
-        "description": {"identifier": "geometry.lothlorien.songbird", "texture_width": TEX, "texture_height": TEX,
+        "description": {"identifier": "geometry.tel_lothlorien.songbird", "texture_width": TEX, "texture_height": TEX,
                         "visible_bounds_width": 2, "visible_bounds_height": 1.5, "visible_bounds_offset": [0, 0.5, 0]},
         "bones": bones}]}
     return geo, uvs
@@ -215,11 +215,11 @@ def build(name):
 
 def main():
     (RP / "models/entity").mkdir(parents=True, exist_ok=True)
-    (RP / "textures/entity/songbird").mkdir(parents=True, exist_ok=True)
+    (RP / "textures/tel/lothlorien/entity/songbird").mkdir(parents=True, exist_ok=True)
     imgs = {}
     for name in PLUMAGE:
         geo, img = build(name)
-        img.save(RP / f"textures/entity/songbird/songbird_{name}.png")
+        img.save(RP / f"textures/tel/lothlorien/entity/songbird/songbird_{name}.png")
         imgs[name] = img
     write_json(RP / "models/entity/songbird.geo.json", geo)
     if "--preview" in sys.argv:

@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:loop_marker",
+      "identifier": "tel_lothlorien:loop_marker",
       "is_spawnable": false,
       "is_summonable": true
     },
     "components": {
       "minecraft:type_family": {
         "family": [
-          "lothlorien_loop_marker",
+          "tel_lothlorien_loop_marker",
           "inanimate"
         ]
       },

@@ -16,7 +16,7 @@ W = Path(os.environ.get('KEY_ART_DIR', 'temp/key_art'))
 
 
 def T(n):
-    return RP / f'textures/blocks/{n}.png'
+    return RP / f'textures/tel/lothlorien/blocks/{n}.png'
 
 
 TILES = {'log_side': T('mallorn_log_side'), 'log_top': T('mallorn_log_top'), 'leaves_side': T('mallorn_leaves_side'),
@@ -44,8 +44,8 @@ NAMES = list(TILES)
 LAYERS = ['far', 'tree', 'ground', 'lamp', 'tree2']
 FACES = ('north', 'south', 'east', 'west', 'up', 'down')
 NB = {'north': (0, 0, -1), 'south': (0, 0, 1), 'east': (1, 0, 0), 'west': (-1, 0, 0), 'up': (0, 1, 0), 'down': (0, -1, 0)}
-SOLID = {'lothlorien:mallorn_log', 'lothlorien:mallorn_planks', 'lothlorien:mallorn_wood', 'lothlorien:mallorn_heartwood_planks',
-         'lothlorien:mallorn_stripped_log', 'lothlorien:mallorn_stripped_wood'}
+SOLID = {'tel_lothlorien:mallorn_log', 'tel_lothlorien:mallorn_planks', 'tel_lothlorien:mallorn_wood', 'tel_lothlorien:mallorn_heartwood_planks',
+         'tel_lothlorien:mallorn_stripped_log', 'tel_lothlorien:mallorn_stripped_wood'}
 cubes = {l: [] for l in LAYERS}
 skipped = {}
 lights = []
@@ -146,7 +146,7 @@ def add_blocks(layer, bl, wx, wy, wz, lamp_layer='lamp'):
         elif short == 'mallorn_leaves':
             f = {k: 'leaves_side' for k in FACES[:4]}
             f['up'], f['down'] = 'leaves_top', 'leaves_bottom'
-            cube(layer, X, Y, Z, {k: v for k, v in f.items() if nb(k) != 'lothlorien:mallorn_leaves'})
+            cube(layer, X, Y, Z, {k: v for k, v in f.items() if nb(k) != 'tel_lothlorien:mallorn_leaves'})
         elif short == 'mallorn_fence':
             rails = [d + '_rails' for d in ('north', 'south', 'east', 'west') if st.get('minecraft:connection_' + d)]
             stamp(layer, 'mallorn_fence.geo.json', X, Y, Z, {}, 'fence', ['post'] + rails)
@@ -168,7 +168,7 @@ def add_blocks(layer, bl, wx, wy, wz, lamp_layer='lamp'):
                   xf=[0, YROT[st.get('minecraft:cardinal_direction', 'north')], 0])
         elif short == 'mallorn_trapdoor':
             stamp(layer, 'mallorn_trapdoor.geo.json', X, Y, Z, {}, 'trapdoor',
-                  xf=TRAP[(st.get('lothlorien:open', 0), st.get('minecraft:cardinal_direction', 'north'))])
+                  xf=TRAP[(st.get('tel_lothlorien:open', 0), st.get('minecraft:cardinal_direction', 'north'))])
         elif short == 'pale_hanging_moss':
             cross(layer, X, Y, Z, 'moss_tip' if st.get('tip') else 'moss')
         elif short in ('cave_vines_body_with_berries', 'cave_vines_head_with_berries'):
@@ -178,7 +178,7 @@ def add_blocks(layer, bl, wx, wy, wz, lamp_layer='lamp'):
         elif short == 'firefly_jar':
             stamp(lamp_layer, 'firefly_jar.geo.json', X, Y, Z, {'glass': 'jar_glass', 'inner': 'jar_inner'}, 'lamp')
         elif short == 'mallorn_leaf_carpet':  # the plain ground_cover geometry: its grass_overlay twin draws the grass top the scene has already
-            stamp(layer, f"ground_cover_{st.get('lothlorien:amount', 1)}.geo.json", X, Y, Z, {}, 'litter', ['cover'],
+            stamp(layer, f"ground_cover_{st.get('tel_lothlorien:amount', 1)}.geo.json", X, Y, Z, {}, 'litter', ['cover'],
                   xf=[0, YROT[st.get('minecraft:cardinal_direction', 'north')], 0])
         elif short == 'green_carpet':
             cube(layer, X, Y, Z, {k: 'carpet' for k in FACES}, h=1)

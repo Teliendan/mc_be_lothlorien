@@ -1,8 +1,8 @@
 {
  "flat-1": {
-  "steps": 6653,
+  "steps": 6652,
   "plans": {
-   "hash": "ec468a01",
+   "hash": "dd57c8bd",
    "cells": 4642
   },
   "lights": {
@@ -12,9 +12,9 @@
   }
  },
  "flat-2": {
-  "steps": 7662,
+  "steps": 7661,
   "plans": {
-   "hash": "90f3c2e6",
+   "hash": "70d9b6ba",
    "cells": 5076
   },
   "lights": {
@@ -24,9 +24,9 @@
   }
  },
  "flat-3": {
-  "steps": 6590,
+  "steps": 6589,
   "plans": {
-   "hash": "5c67bbac",
+   "hash": "3a673b2e",
    "cells": 3689
   },
   "lights": {
@@ -36,9 +36,9 @@
   }
  },
  "flat-4": {
-  "steps": 2878,
+  "steps": 2877,
   "plans": {
-   "hash": "360356ef",
+   "hash": "26431c09",
    "cells": 2220
   },
   "lights": {
@@ -48,9 +48,9 @@
   }
  },
  "flat-5": {
-  "steps": 4878,
+  "steps": 4877,
   "plans": {
-   "hash": "16403caf",
+   "hash": "b3c9f597",
    "cells": 3883
   },
   "lights": {
@@ -60,9 +60,9 @@
   }
  },
  "flat-6": {
-  "steps": 6119,
+  "steps": 6118,
   "plans": {
-   "hash": "c69214e9",
+   "hash": "ae1e1d01",
    "cells": 3615
   },
   "lights": {
@@ -72,9 +72,9 @@
   }
  },
  "flat-7": {
-  "steps": 4596,
+  "steps": 4595,
   "plans": {
-   "hash": "9d9802cd",
+   "hash": "73d9b3bb",
    "cells": 3962
   },
   "lights": {
@@ -84,9 +84,9 @@
   }
  },
  "flat-8": {
-  "steps": 3059,
+  "steps": 3058,
   "plans": {
-   "hash": "ebedc326",
+   "hash": "54b23556",
    "cells": 2077
   },
   "lights": {
@@ -96,9 +96,9 @@
   }
  },
  "flat-9": {
-  "steps": 2699,
+  "steps": 2698,
   "plans": {
-   "hash": "43037a23",
+   "hash": "b0802397",
    "cells": 2155
   },
   "lights": {
@@ -108,9 +108,9 @@
   }
  },
  "flat-10": {
-  "steps": 3216,
+  "steps": 3215,
   "plans": {
-   "hash": "d0ec0df8",
+   "hash": "c66f4ea8",
    "cells": 2609
   },
   "lights": {
@@ -120,9 +120,9 @@
   }
  },
  "flat-11": {
-  "steps": 9963,
+  "steps": 9962,
   "plans": {
-   "hash": "87bbbd",
+   "hash": "87788a2b",
    "cells": 4653
   },
   "lights": {
@@ -132,9 +132,9 @@
   }
  },
  "flat-12": {
-  "steps": 4893,
+  "steps": 4892,
   "plans": {
-   "hash": "be2d7182",
+   "hash": "c27d0ebc",
    "cells": 4176
   },
   "lights": {
@@ -144,9 +144,9 @@
   }
  },
  "flat-13": {
-  "steps": 6111,
+  "steps": 6110,
   "plans": {
-   "hash": "bb78b812",
+   "hash": "2535b2f0",
    "cells": 3831
   },
   "lights": {
@@ -156,9 +156,9 @@
   }
  },
  "flat-14": {
-  "steps": 6410,
+  "steps": 6409,
   "plans": {
-   "hash": "6447b1b7",
+   "hash": "3009d949",
    "cells": 4325
   },
   "lights": {
@@ -168,9 +168,9 @@
   }
  },
  "flat-15": {
-  "steps": 6878,
+  "steps": 6877,
   "plans": {
-   "hash": "5fea13b",
+   "hash": "b0dd87e3",
    "cells": 4234
   },
   "lights": {
@@ -180,9 +180,9 @@
   }
  },
  "flat-16": {
-  "steps": 3398,
+  "steps": 3397,
   "plans": {
-   "hash": "3fe31d3a",
+   "hash": "d5b3c386",
    "cells": 2326
   },
   "lights": {
@@ -192,9 +192,9 @@
   }
  },
  "flat-17": {
-  "steps": 5345,
+  "steps": 5344,
   "plans": {
-   "hash": "cfdc8154",
+   "hash": "79e8e930",
    "cells": 3276
   },
   "lights": {
@@ -204,9 +204,9 @@
   }
  },
  "flat-18": {
-  "steps": 4416,
+  "steps": 4415,
   "plans": {
-   "hash": "fe85ccc5",
+   "hash": "3cbc231f",
    "cells": 3637
   },
   "lights": {
@@ -216,9 +216,9 @@
   }
  },
  "flat-19": {
-  "steps": 2651,
+  "steps": 2650,
   "plans": {
-   "hash": "cf8c6a26",
+   "hash": "d9e75bcc",
    "cells": 2939
   },
   "lights": {
@@ -228,9 +228,9 @@
   }
  },
  "flat-20": {
-  "steps": 6871,
+  "steps": 6870,
   "plans": {
-   "hash": "902cbd7d",
+   "hash": "fff1f70f",
    "cells": 4075
   },
   "lights": {
@@ -240,9 +240,9 @@
   }
  },
  "valley-3": {
-  "steps": 7021,
+  "steps": 7020,
   "plans": {
-   "hash": "cb6f27be",
+   "hash": "f852ca22",
    "cells": 4724
   },
   "lights": {
@@ -252,9 +252,9 @@
   }
  },
  "valley-12": {
-  "steps": 5331,
+  "steps": 5330,
   "plans": {
-   "hash": "306d8d7f",
+   "hash": "e1dcb747",
    "cells": 5223
   },
   "lights": {
@@ -264,9 +264,9 @@
   }
  },
  "lake-7": {
-  "steps": 5054,
+  "steps": 5053,
   "plans": {
-   "hash": "3b767058",
+   "hash": "ca089f0",
    "cells": 4825
   },
   "lights": {
@@ -276,9 +276,9 @@
   }
  },
  "lake-15": {
-  "steps": 7238,
+  "steps": 7237,
   "plans": {
-   "hash": "4bdd17bd",
+   "hash": "604a9693",
    "cells": 4845
   },
   "lights": {

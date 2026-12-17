@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:elven_lantern_heartwood",
+      "identifier": "tel_lothlorien:elven_lantern_heartwood",
       "traits": {
         "minecraft:placement_position": {
           "enabled_states": [
@@ -28,19 +28,19 @@
       "minecraft:light_emission": 14,
       "minecraft:light_dampening": 0,
       "minecraft:map_color": "#a7a7a7",
-      "minecraft:geometry": "geometry.lothlorien.elven_lantern",
+      "minecraft:geometry": "geometry.tel_lothlorien.elven_lantern",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:elven_lamp_heartwood",
+          "texture": "tel_lothlorien:elven_lamp_heartwood",
           "render_method": "opaque"
         },
         "glow": {
-          "texture": "lothlorien:elven_lantern_glow",
+          "texture": "tel_lothlorien:elven_lantern_glow",
           "render_method": "opaque",
           "ambient_occlusion": 0.0
         },
         "wood": {
-          "texture": "lothlorien:elven_lantern_wood_heartwood",
+          "texture": "tel_lothlorien:elven_lantern_wood_heartwood",
           "render_method": "opaque"
         }
       },
@@ -83,7 +83,7 @@
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "all"

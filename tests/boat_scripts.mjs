@@ -41,7 +41,7 @@ async function scenario(name, body) {
 }
 
 await scenario("every boat entity maps to its own item and the vanilla item of its runtime class", async () => {
-  assert.deepEqual(Object.keys(R.BOAT_DROPS).sort(), ["lothlorien:mallorn_boat", "lothlorien:mallorn_chest_boat", "lothlorien:mallorn_heartwood_boat", "lothlorien:mallorn_heartwood_chest_boat"]);
+  assert.deepEqual(Object.keys(R.BOAT_DROPS).sort(), ["tel_lothlorien:mallorn_boat", "tel_lothlorien:mallorn_chest_boat", "tel_lothlorien:mallorn_heartwood_boat", "tel_lothlorien:mallorn_heartwood_chest_boat"]);
   for (const [entity, { vanilla, own }] of Object.entries(R.BOAT_DROPS)) {
     assert.equal(own, entity, "the item shares the entity id (entity_placer)");
     assert.equal(vanilla, entity.includes("chest") ? "minecraft:oak_chest_boat" : "minecraft:oak_boat");
@@ -62,25 +62,25 @@ await scenario("an oak drop from each Mallorn boat becomes that boat's item and 
 });
 
 await scenario("a break that already dropped the Mallorn item, a vanilla boat and an oak item further away stay untouched", async () => {
-  breakBoat(boat("lothlorien:mallorn_boat", at(0)), "lothlorien:mallorn_boat");
+  breakBoat(boat("tel_lothlorien:mallorn_boat", at(0)), "tel_lothlorien:mallorn_boat");
   const far = item("minecraft:oak_boat", at(0 + R.SEARCH_RADIUS + 1));
   breakBoat(boat("minecraft:boat", at(40)), "minecraft:oak_boat");
   await mock.advance(1);
   assert.equal(far.isValid, true);
-  assert.deepEqual(items(), ["lothlorien:mallorn_boat", "minecraft:oak_boat", "minecraft:oak_boat"]);
+  assert.deepEqual(items(), ["minecraft:oak_boat", "minecraft:oak_boat", "tel_lothlorien:mallorn_boat"]);
 });
 
 await scenario("oak chest boats stored in a Mallorn chest boat spill unchanged; only the engine's own drop converts", async () => {
   const stored = ["minecraft:oak_chest_boat", "minecraft:apple", "minecraft:oak_chest_boat"];
-  const a = boat("lothlorien:mallorn_chest_boat", at(0), stored);
+  const a = boat("tel_lothlorien:mallorn_chest_boat", at(0), stored);
   for (const s of stored) item(s, at(0.2));
   breakBoat(a, "minecraft:oak_chest_boat");
   await mock.advance(1);
-  assert.deepEqual(items(), ["lothlorien:mallorn_chest_boat", "minecraft:apple", "minecraft:oak_chest_boat", "minecraft:oak_chest_boat"]);
+  assert.deepEqual(items(), ["minecraft:apple", "minecraft:oak_chest_boat", "minecraft:oak_chest_boat", "tel_lothlorien:mallorn_chest_boat"]);
 
-  const b = boat("lothlorien:mallorn_heartwood_chest_boat", at(40), stored);
+  const b = boat("tel_lothlorien:mallorn_heartwood_chest_boat", at(40), stored);
   for (const s of stored) item(s, at(40.2));
-  breakBoat(b, "lothlorien:mallorn_heartwood_chest_boat"); // loot-table path: no engine oak drop
+  breakBoat(b, "tel_lothlorien:mallorn_heartwood_chest_boat"); // loot-table path: no engine oak drop
   await mock.advance(1);
   assert.equal(dim().getEntities({ type: R.ITEM_ENTITY, location: at(40), maxDistance: R.SEARCH_RADIUS })
     .filter((e) => e.getComponent("minecraft:item").itemStack.typeId === "minecraft:oak_chest_boat").length, 2, "stored boats are not converted");
@@ -88,7 +88,7 @@ await scenario("oak chest boats stored in a Mallorn chest boat spill unchanged; 
 
 await scenario("a boat removed without a drop (chunk unload, creative break) changes nothing", async () => {
   const keep = item("minecraft:oak_boat", at(30));
-  breakBoat(boat("lothlorien:mallorn_boat", at(0)), undefined);
+  breakBoat(boat("tel_lothlorien:mallorn_boat", at(0)), undefined);
   await mock.advance(1);
   assert.equal(keep.isValid, true);
   assert.deepEqual(items(), ["minecraft:oak_boat"]);
@@ -114,7 +114,7 @@ await scenario("each player hit on a Mallorn boat changes the synced hit count, 
   const vanilla = wobbleBoat("minecraft:boat");
   mock.fire("entityHitEntity", { damagingEntity: player, hitEntity: vanilla });
   assert.equal(vanilla.getProperty(W.HIT_PROPERTY), 0, "vanilla boats keep their own renderer");
-  const broken = wobbleBoat("lothlorien:mallorn_boat", false);
+  const broken = wobbleBoat("tel_lothlorien:mallorn_boat", false);
   mock.fire("entityHitEntity", { damagingEntity: player, hitEntity: broken });
   assert.equal(broken.getProperty(W.HIT_PROPERTY), 0, "the breaking hit has nothing left to rock");
 });
@@ -128,9 +128,9 @@ await scenario("the hit property, its range and the client wobble wiring match o
     assert.deepEqual(prop, { type: "int", range: [0, W.HIT_COUNT - 1], default: 0, client_sync: true });
     const client = json(`lothlorien_rp/entity/${short}.entity.json`)["minecraft:client_entity"].description;
     assert.ok(client.scripts.animate.includes("wobble"));
-    assert.equal(client.animations.wobble, "animation.lothlorien.mallorn_boat.wobble");
+    assert.equal(client.animations.wobble, "animation.tel_lothlorien.mallorn_boat.wobble");
     assert.ok(client.scripts.pre_animation.some((l) => l.includes(`query.property('${W.HIT_PROPERTY}')`)));
   }
-  const anim = json("lothlorien_rp/animations/mallorn_boat.animation.json").animations["animation.lothlorien.mallorn_boat.wobble"];
+  const anim = json("lothlorien_rp/animations/mallorn_boat.animation.json").animations["animation.tel_lothlorien.mallorn_boat.wobble"];
   assert.equal(anim.bones.hull.rotation[1], 0, "the roll leaves the yaw to the turn animation");
 });

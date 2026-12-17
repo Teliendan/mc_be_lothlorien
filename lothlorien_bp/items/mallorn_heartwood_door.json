@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:mallorn_heartwood_door",
+      "identifier": "tel_lothlorien:mallorn_heartwood_door",
       "menu_category": {
         "category": "construction",
         "group": "minecraft:itemGroup.name.door"
@@ -10,11 +10,11 @@
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:mallorn_heartwood_door",
+        "block": "tel_lothlorien:mallorn_heartwood_door",
         "aligned_placement": true,
         "replace_block_item": true
       },
-      "minecraft:icon": "lothlorien:mallorn_heartwood_door",
+      "minecraft:icon": "tel_lothlorien:mallorn_heartwood_door",
       "minecraft:fuel": {
         "duration": 10
       }

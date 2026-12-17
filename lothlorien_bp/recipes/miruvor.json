@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:miruvor"
+      "identifier": "tel_lothlorien:miruvor"
     },
     "tags": [
       "crafting_table"
@@ -14,29 +14,29 @@
     ],
     "key": {
       "E": {
-        "item": "lothlorien:elanor"
+        "item": "tel_lothlorien:elanor"
       },
       "N": {
-        "item": "lothlorien:niphredil"
+        "item": "tel_lothlorien:niphredil"
       },
       "S": {
-        "item": "lothlorien:athelas_salve"
+        "item": "tel_lothlorien:athelas_salve"
       },
       "H": {
-        "item": "lothlorien:mallorn_nectar"
+        "item": "tel_lothlorien:mallorn_nectar"
       },
       "L": {
-        "item": "lothlorien:empty_miruvor_skin"
+        "item": "tel_lothlorien:empty_miruvor_skin"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:athelas_salve"
+        "item": "tel_lothlorien:athelas_salve"
       }
     ],
     "result": [
       {
-        "item": "lothlorien:miruvor",
+        "item": "tel_lothlorien:miruvor",
         "count": 1
       },
       {

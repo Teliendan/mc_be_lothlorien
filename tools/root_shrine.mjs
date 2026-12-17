@@ -12,9 +12,9 @@ export const SHRINE_BANNER = {
 };
 
 export const SHRINE = Object.freeze({
-  id: "lothlorien:root_shrine_01", seed: 3,
+  id: "tel_lothlorien:root_shrine_01", seed: 3,
   size: [40, 54, 40], offset: [18, ROOT_DEPTH, 18],
-  loot: "loot_tables/chests/root_shrine.json",
+  loot: "loot_tables/tel/lothlorien/chests/root_shrine.json",
   chest: [-2, 0, -2], entrance: [1, 0, -6], offering: [1, 0, -1], cacheStand: [-1, 0, -2],
 });
 const key = (x, y, z) => `${x},${y},${z}`;
@@ -65,12 +65,12 @@ export function buildRootShrine() {
   // Two bark supports and three silver slabs; the centre golden inset carries an ordinary vanilla pot.
   for (const x of [0, 2]) put(x, 0, 0, B.log, { "minecraft:block_face": "up" });
   for (let x = 0; x <= 2; x++) put(x, 1, 0,
-    x === 1 ? "lothlorien:mallorn_heartwood_slab" : "lothlorien:mallorn_slab", { "minecraft:vertical_half": "top" });
+    x === 1 ? "tel_lothlorien:mallorn_heartwood_slab" : "tel_lothlorien:mallorn_slab", { "minecraft:vertical_half": "top" });
   // The original trunk touched the pot's top and hid its neck. Open a full air cell
   // above the whole display; the root shoulder at y=4 still shelters the niche.
   for (let x = 0; x <= 2; x++) air(x, 3, 0);
   put(1, 2, 0, "minecraft:decorated_pot", { direction: 0 }, {
-    potItem: { name: "lothlorien:morning_dew", count: 1 },
+    potItem: { name: "tel_lothlorien:morning_dew", count: 1 },
   });
   for (const [x, count] of [[0, 3], [2, 2]]) put(x, 2, 0, "minecraft:white_candle", { candles: count - 1, lit: true });
   // Main banner hangs on the inside face of the east root, facing the prayer mat.
@@ -85,11 +85,11 @@ export function buildRootShrine() {
   const flowers = [[-1, -1], [3, -1], [-1, -4], [3, -4]];
   for (const [x, z] of flowers) {
     put(x, -1, z, "minecraft:grass_block");
-    put(x, 0, z, "lothlorien:niphredil", { "lothlorien:on_grass": false });
+    put(x, 0, z, "tel_lothlorien:niphredil", { "tel_lothlorien:on_grass": false });
   }
   for (const x of [-1, 3]) {
     put(x, -1, -3, "minecraft:grass_block");
-    put(x, 0, -3, "lothlorien:elanor", { "lothlorien:on_grass": false });
+    put(x, 0, -3, "tel_lothlorien:elanor", { "tel_lothlorien:on_grass": false });
     flowers.push([x, -3]);
   }
 
@@ -99,10 +99,10 @@ export function buildRootShrine() {
   for (let y = 1; y <= 2; y++) air(-2, y, -2);
   for (let y = 0; y <= 2; y++) air(-1, y, -2);
   // Leaves persist even if a player trims a root or branch while inspecting the shrine.
-  for (const b of blocks.values()) if (b.name === B.leaves) b.states["lothlorien:persistent"] = true;
+  for (const b of blocks.values()) if (b.name === B.leaves) b.states["tel_lothlorien:persistent"] = true;
   anchorMallorn(blocks);
   // Invisible sound source under the root shoulder above the mat (docs/AUDIO.md): its native ambient timer rings the shrine tone.
-  const entities = [{ id: "lothlorien:shrine_sound", x: 1.5, y: 2.6, z: -2.5 }];
+  const entities = [{ id: "tel_lothlorien:shrine_sound", x: 1.5, y: 2.6, z: -2.5 }];
   return { ...tree, blocks, flowers, entities };
 }
 
@@ -112,8 +112,8 @@ export function rootShrineLoot() {
   const mending = item("minecraft:book", 1, 1);
   mending.functions.push({ function: "specific_enchants", enchants: [{ id: "mending", level: 1 }] });
   return { pools: [
-    { rolls: 1, entries: [item("lothlorien:lembas_wrapped", 1, 2), item("lothlorien:miruvor", 1, 1)] },
-    { rolls: 2, entries: [item("lothlorien:athelas_salve", 1, 1), item("lothlorien:athelas", 2, 4)] },
+    { rolls: 1, entries: [item("tel_lothlorien:lembas_wrapped", 1, 2), item("tel_lothlorien:miruvor", 1, 1)] },
+    { rolls: 2, entries: [item("tel_lothlorien:athelas_salve", 1, 1), item("tel_lothlorien:athelas", 2, 4)] },
     { rolls: 1, entries: [mending] },
   ] };
 }

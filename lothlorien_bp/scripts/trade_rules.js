@@ -6,20 +6,20 @@ export const CURRENCY = "minecraft:emerald";
 export const TABLE_KEYS = ["uneasy", "guest_0", "guest_1", "guest_2", "guest_3", "friend_0", "friend_1", "friend_2", "friend_3"];
 export const NO_TABLE = "none";
 export const PROPERTY_VALUES = [NO_TABLE, ...TABLE_KEYS];
-export const TABLE_PROPERTY = "lothlorien:trade";
+export const TABLE_PROPERTY = "tel_lothlorien:trade";
 export const SWAP_RADIUS = 6;
 export const SWAP_INTERVAL_TICKS = 10;
 export const TRADE_PASS_TICKS = 200;
 export const PASS_REPEAT_TICKS = 10;
 export const PIN_TICKS = 600;
-export const PASS_TAG = "lothlorien_trade_pass";
+export const PASS_TAG = "tel_lothlorien_trade_pass";
 export const MAX_USES = 9999999;
 export const FINAL_KEY = "friend_3";
-export const TABLE_DIR = "trading/lothlorien";
+export const TABLE_DIR = "trading/tel/lothlorien";
 export const tableFileOf = (profession, key) => `${TABLE_DIR}/${profession}_${key}.json`;
-export const groupOf = (profession, key) => `lothlorien:trade_${profession}_${key}`;
-export const swapEventOf = (key) => `lothlorien:trade_${key}`;
-export const displayNameOf = (profession) => `lothlorien.elf.profession.${profession}`;
+export const groupOf = (profession, key) => `tel_lothlorien:trade_${profession}_${key}`;
+export const swapEventOf = (key) => `tel_lothlorien:trade_${key}`;
+export const displayNameOf = (profession) => `tel_lothlorien.elf.profession.${profession}`;
 
 export function tableKey(band, rank) {
   if (band === "uneasy") return "uneasy";
@@ -31,31 +31,31 @@ export function tableKey(band, rank) {
 // Sell [emeralds, items]; buy [items, emeralds]. Stock at rank 0 has an Uneasy price as well.
 export const SELLS = {
   gardener: [
-    { id: "lothlorien:mallorn_acorn", rank: 0, price: { uneasy: [1, 1], guest: [1, 2], friend: [2, 5] } },
-    { id: "lothlorien:elanor", rank: 0, price: { uneasy: [1, 2], guest: [1, 3], friend: [1, 4] } },
-    { id: "lothlorien:niphredil", rank: 0, price: { uneasy: [1, 2], guest: [1, 3], friend: [1, 4] } },
-    { id: "lothlorien:golden_fern", rank: 0, price: { uneasy: [1, 3], guest: [1, 4], friend: [1, 5] } },
-    { id: "lothlorien:athelas", rank: 0, price: { uneasy: [3, 1], guest: [2, 1], friend: [3, 2] } },
-    { id: "lothlorien:mallorn_blossom", rank: 1, price: { guest: [1, 4], friend: [1, 5] } },
-    { id: "lothlorien:western_corn_seeds", rank: 1, price: { guest: [1, 3], friend: [1, 4] } },
-    { id: "lothlorien:nectar_bloom", rank: 2, price: { guest: [4, 1], friend: [3, 1] } },
+    { id: "tel_lothlorien:mallorn_acorn", rank: 0, price: { uneasy: [1, 1], guest: [1, 2], friend: [2, 5] } },
+    { id: "tel_lothlorien:elanor", rank: 0, price: { uneasy: [1, 2], guest: [1, 3], friend: [1, 4] } },
+    { id: "tel_lothlorien:niphredil", rank: 0, price: { uneasy: [1, 2], guest: [1, 3], friend: [1, 4] } },
+    { id: "tel_lothlorien:golden_fern", rank: 0, price: { uneasy: [1, 3], guest: [1, 4], friend: [1, 5] } },
+    { id: "tel_lothlorien:athelas", rank: 0, price: { uneasy: [3, 1], guest: [2, 1], friend: [3, 2] } },
+    { id: "tel_lothlorien:mallorn_blossom", rank: 1, price: { guest: [1, 4], friend: [1, 5] } },
+    { id: "tel_lothlorien:western_corn_seeds", rank: 1, price: { guest: [1, 3], friend: [1, 4] } },
+    { id: "tel_lothlorien:nectar_bloom", rank: 2, price: { guest: [4, 1], friend: [3, 1] } },
   ],
   healer: [
     { id: "minecraft:potion", potion: "healing", rank: 0, price: { uneasy: [5, 1], guest: [3, 1], friend: [2, 1] } },
     { id: "minecraft:potion", potion: "regeneration", rank: 1, price: { guest: [5, 1], friend: [4, 1] } },
     { id: "minecraft:potion", potion: "slow_falling", rank: 2, price: { guest: [4, 1], friend: [3, 1] } },
-    { id: "lothlorien:miruvor", rank: 3, price: { guest: [10, 1], friend: [8, 1] } },
+    { id: "tel_lothlorien:miruvor", rank: 3, price: { guest: [10, 1], friend: [8, 1] } },
   ],
   woodwright: [
-    { id: "lothlorien:mallorn_log", rank: 0, price: { uneasy: [1, 3], guest: [1, 4], friend: [1, 4] } }, // 4 logs = 32 sticks = 1 emerald at a vanilla fletcher: no profit loop
-    { id: "lothlorien:elven_rope", rank: 1, price: { guest: [6, 1], friend: [5, 1] } },
+    { id: "tel_lothlorien:mallorn_log", rank: 0, price: { uneasy: [1, 3], guest: [1, 4], friend: [1, 4] } }, // 4 logs = 32 sticks = 1 emerald at a vanilla fletcher: no profit loop
+    { id: "tel_lothlorien:elven_rope", rank: 1, price: { guest: [6, 1], friend: [5, 1] } },
     { id: ARROW_ID, rank: ARROW.rank, price: { guest: ARROW.guestPrice, friend: ARROW.friendPrice } },
   ],
   lamplighter: [
-    { id: "lothlorien:elven_lantern", rank: 0, price: { uneasy: [4, 1], guest: [3, 1], friend: [2, 1] } },
-    { id: "lothlorien:elven_lantern_heartwood", rank: 0, price: { uneasy: [4, 1], guest: [3, 1], friend: [2, 1] } },
-    { id: "lothlorien:morning_dew", rank: 1, price: { guest: [2, 1], friend: [3, 2] } },
-    { id: "lothlorien:deer_antler", rank: 2, price: { guest: [6, 1], friend: [5, 1] } },
+    { id: "tel_lothlorien:elven_lantern", rank: 0, price: { uneasy: [4, 1], guest: [3, 1], friend: [2, 1] } },
+    { id: "tel_lothlorien:elven_lantern_heartwood", rank: 0, price: { uneasy: [4, 1], guest: [3, 1], friend: [2, 1] } },
+    { id: "tel_lothlorien:morning_dew", rank: 1, price: { guest: [2, 1], friend: [3, 2] } },
+    { id: "tel_lothlorien:deer_antler", rank: 2, price: { guest: [6, 1], friend: [5, 1] } },
     // No loose bottled fireflies: the lamplighter asks for them himself.
   ],
 };
@@ -69,10 +69,10 @@ export const BUYS = {
     { id: "minecraft:oxeye_daisy", price: buyPrices(12, 8, 6) },
   ],
   healer: [
-    { id: "lothlorien:athelas", price: buyPrices(4, 3, 2) },
-    { id: "lothlorien:elanor", price: buyPrices(12, 8, 6) },
-    { id: "lothlorien:niphredil", price: buyPrices(12, 8, 6) },
-    { id: "lothlorien:mallorn_nectar", price: { uneasy: [2, 1], guest: [1, 1], friend: [2, 3] } },
+    { id: "tel_lothlorien:athelas", price: buyPrices(4, 3, 2) },
+    { id: "tel_lothlorien:elanor", price: buyPrices(12, 8, 6) },
+    { id: "tel_lothlorien:niphredil", price: buyPrices(12, 8, 6) },
+    { id: "tel_lothlorien:mallorn_nectar", price: { uneasy: [2, 1], guest: [1, 1], friend: [2, 3] } },
     { id: "minecraft:glistering_melon_slice", price: buyPrices(4, 3, 2) },
   ],
   woodwright: [

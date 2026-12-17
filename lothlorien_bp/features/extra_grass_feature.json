@@ -2,7 +2,7 @@
   "format_version": "1.21.40",
   "minecraft:single_block_feature": {
     "description": {
-      "identifier": "lothlorien:extra_grass_feature"
+      "identifier": "tel_lothlorien:extra_grass_feature"
     },
     "places_block": {
       "name": "minecraft:short_grass"

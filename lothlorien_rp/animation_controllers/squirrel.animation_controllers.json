@@ -1,13 +1,13 @@
 {
   "format_version": "1.10.0",
   "animation_controllers": {
-    "controller.animation.lothlorien.squirrel.dig": {
+    "controller.animation.tel_lothlorien.squirrel.dig": {
       "initial_state": "default",
       "states": {
         "default": {
           "transitions": [
             {
-              "digging": "query.property('lothlorien:digging') && query.is_alive && query.modified_move_speed < 0.1"
+              "digging": "query.property('tel_lothlorien:digging') && query.is_alive && query.modified_move_speed < 0.1"
             }
           ],
           "blend_transition": 0.2
@@ -18,7 +18,7 @@
           ],
           "transitions": [
             {
-              "default": "!query.property('lothlorien:digging') || !query.is_alive || query.modified_move_speed > 0.2"
+              "default": "!query.property('tel_lothlorien:digging') || !query.is_alive || query.modified_move_speed > 0.2"
             }
           ],
           "blend_transition": 0.2

@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:western_corn_grain",
+      "identifier": "tel_lothlorien:western_corn_grain",
       "menu_category": {
         "category": "nature",
         "group": "minecraft:itemGroup.name.crop"
       }
     },
     "components": {
-      "minecraft:icon": "lothlorien:western_corn_grain",
+      "minecraft:icon": "tel_lothlorien:western_corn_grain",
       "minecraft:use_animation": "eat",
       "minecraft:compostable": {
         "composting_chance": 65

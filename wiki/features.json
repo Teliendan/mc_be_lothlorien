@@ -1,17 +1,17 @@
 {
   "features": [
     {
-      "id": "lothlorien:athelas",
+      "id": "tel_lothlorien:athelas",
       "slug": "athelas",
       "name": "Athelas",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:athelas"
+        "tel_lothlorien:athelas"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:athelas/obtain",
+          "id": "tel_lothlorien:athelas/obtain",
           "kind": "gathering",
           "text": "Grows wild on the Lothlórien forest floor, often in patches. Use bone meal on one to spread more onto nearby ground; bone meal on grass inside Lothlórien can also grow woodland flowers. Gardeners sell it, and Great Mallorn flet chests and root-shrine chests can hold it.",
           "related": []
@@ -21,27 +21,27 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/athelas.json",
-          "sha256": "3d19085bc528d0190494a1844f7925e199d41e32882d98f216c0f1c1315e9a6f"
+          "sha256": "adf3efdf7b5fda8177a7c95d34f17008268d129b460c9f4ff90a7c0789e7e950"
         },
         {
           "path": "lothlorien_bp/items/athelas.json",
-          "sha256": "88465382ab41bbc5aeb3d54e52a2909347576d7c207c15e57671d30edf883184"
+          "sha256": "1ae64acbf8314f8114d0e05ac55535642d84ad9c41cdcde890a1b4310945a7df"
         },
         {
           "path": "lothlorien_bp/feature_rules/athelas_patch_feature_rules.json",
-          "sha256": "b8d03b37b6af410045d54b7c7f4eded35873f4f66b8e2528ab41e620220d1005"
+          "sha256": "6a57daace387118960e85b825e6ce61103d8a1ad54fc870dfa617d90ff0da13f"
         },
         {
           "path": "lothlorien_bp/feature_rules/athelas_sparse_feature_rules.json",
-          "sha256": "c3ef58a3330bdd8ec0b70a20efd422d43171e5cdae1ca0ac409c2a56a39451f6"
+          "sha256": "381d40dd9a693facd1d82afd870fcdc85684cfd43b87324967261bb29c3c8269"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/mallorn_flet.json",
-          "sha256": "522d47014f3c0b665d290cb98e6f9befceb0e2d755808041c3e8c6c0cd00d5c8"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json",
+          "sha256": "5e928adb5e10d6ccd4e2955cb8ca5395c030caca3234072c3a103034506af7cf"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/root_shrine.json",
-          "sha256": "150e297866eac8b2ef4656a3681abe63f63c52608e45b9111846620524fd01e7"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/root_shrine.json",
+          "sha256": "e20752ed26ccc6bb85fd32278bb8f1192093e7964a13525ab64bc68c6ee2a999"
         },
         {
           "path": "lothlorien_bp/scripts/bonemeal.js",
@@ -49,26 +49,26 @@
         },
         {
           "path": "lothlorien_bp/scripts/flora_table.js",
-          "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
+          "sha256": "85dd330aded2c36e4d6680f569a50434eee14cf7c77bf15cc5de7ad072517e54"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:athelas_salve",
+      "id": "tel_lothlorien:athelas_salve",
       "slug": "athelas_salve",
       "name": "Athelas Salve",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:athelas_salve"
+        "tel_lothlorien:athelas_salve"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:athelas_salve/obtain",
+          "id": "tel_lothlorien:athelas_salve/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 2 Athelas and a Glass Bottle.",
           "related": []
@@ -78,26 +78,26 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/athelas_salve.json",
-          "sha256": "9daa53e96fc26992ccbc10cb939c00ff77455d3bd9bc8a9f244fb953c2f18383"
+          "sha256": "52f640fa41db48bb5a18d67a06222f44805be52daa52d033a400f9bbdcedac54"
         },
         {
           "path": "lothlorien_bp/recipes/athelas_salve.json",
-          "sha256": "3c8201e563c439de62c832b11e5ed26f66e3f7a97549852b5e16cd8dfd192752"
+          "sha256": "7e6442d440d73f37ae2ed146686a65e7d458a1ef4b6d2bbe3148ac47eeb4008d"
         }
       ]
     },
     {
-      "id": "lothlorien:bottle_of_fireflies",
+      "id": "tel_lothlorien:bottle_of_fireflies",
       "slug": "bottle_of_fireflies",
       "name": "Bottle of Fireflies",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:bottle_of_fireflies"
+        "tel_lothlorien:bottle_of_fireflies"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:bottle_of_fireflies/obtain",
+          "id": "tel_lothlorien:bottle_of_fireflies/obtain",
           "kind": "capture",
           "text": "Use an empty glass bottle on a Firefly to catch it. You need room in your inventory for the filled bottle.",
           "related": []
@@ -106,34 +106,34 @@
       "relations": [
         {
           "kind": "capture",
-          "target": "lothlorien:firefly"
+          "target": "tel_lothlorien:firefly"
         }
       ],
       "evidence": [
         {
           "path": "lothlorien_bp/items/bottle_of_fireflies.json",
-          "sha256": "b141a3f5bf904dd853196780bd011cc4e5a711ff408a984537972f7c803449fa"
+          "sha256": "370703d817b8fc5c3f8f223c4a66b04a2449bdc0aa994453a7e3118e778931b9"
         },
         {
           "path": "lothlorien_bp/scripts/fireflies.js",
-          "sha256": "4e0731421bc77cd7ce1d7783c601d920008a0620a5c9d82aff78d99d1fc6d0d8"
+          "sha256": "fb5e7336e37d230f826530cd50e067f61919dcb11c28bef14e3cd9d9455b230f"
         }
       ]
     },
     {
-      "id": "lothlorien:bow",
+      "id": "tel_lothlorien:bow",
       "slug": "bow",
       "name": "Bow of the Galadhrim",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:bow"
+        "tel_lothlorien:bow"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:bow/obtain",
+          "id": "tel_lothlorien:bow/obtain",
           "kind": "gathering",
-          "text": "Buy it from a Woodwright for 32 emeralds once you are a Friend (Harmony +{{lothlorien:rule/friend-harmony}}) with Elf-friend Renown.",
+          "text": "Buy it from a Woodwright for 32 emeralds once you are a Friend (Harmony +{{tel_lothlorien:rule/friend-harmony}}) with Elf-friend Renown.",
           "related": []
         }
       ],
@@ -141,30 +141,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/bow.json",
-          "sha256": "20c84a9668afc8312b17dfcc3b5cf9492b61d902265988ba6cac43a4d85c24de"
+          "sha256": "f04877d9cf87155b65817cee21776f457746621f14340a6ae7ceee82cca6b051"
         },
         {
           "path": "lothlorien_bp/scripts/gift_rules.js",
-          "sha256": "cdba138428ad7ee2619bfa278bb75924d595aca1a3cdce61cdb41ba3fadf3273"
+          "sha256": "5adeb6e5179333441f0659ff1190a67bfda5bc38a32c7d47da461440398db22c"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:deer_antler",
+      "id": "tel_lothlorien:deer_antler",
       "slug": "deer_antler",
       "name": "Deer Antler",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:deer_antler"
+        "tel_lothlorien:deer_antler"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:deer_antler/obtain",
+          "id": "tel_lothlorien:deer_antler/obtain",
           "kind": "gathering",
           "text": "Antlers lie on the Lothlórien forest floor; break one by hand to pick it up. An adult Deer buck killed by a player can drop one, a White Deer always drops one, and Lamplighters sell them.",
           "related": []
@@ -174,11 +174,11 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/deer_antler.json",
-          "sha256": "674650eef0b65032580fa76b34f764ff839952a3c43c1583871e7d5af5098c02"
+          "sha256": "3bf0940e2c2bba695da21653370362e2afeccb3d89dad78178a85291328ab7e5"
         },
         {
           "path": "lothlorien_bp/items/deer_antler.json",
-          "sha256": "996a105110929f528d79833b669ce61a97f05ff3f6387758ddbf386f9e8afbb4"
+          "sha256": "8670d7b5082e301d1586d18aab4159ce7193930c657ea4af80486fa08181448d"
         },
         {
           "path": "lothlorien_bp/scripts/antler_rules.js",
@@ -186,48 +186,48 @@
         },
         {
           "path": "lothlorien_bp/scripts/support_motion.js",
-          "sha256": "c7541fb589aa7776251210d97da71ede63067a7dd360e3172c1d652febddaaba"
+          "sha256": "98060abefa3630e821865e5a67587da45b04b01e36a211a3f0086cea95a0d8dc"
         },
         {
           "path": "lothlorien_bp/feature_rules/deer_antler_drop_feature_rules.json",
-          "sha256": "1fca1111a7d507f75411bbddaa41b494f8a35b64ef180193d15472c0fdb49993"
+          "sha256": "67adfc3a11b35a9e2598059789398f42a2ca3dce51e64f2e862db1bb6742b8c0"
         },
         {
           "path": "lothlorien_bp/features/deer_antler_drop_feature.json",
-          "sha256": "b40164b5a7126bda95c2819558723e771d191bfb953d50dd826c8b11de8f996f"
+          "sha256": "23060a815ca2574412dded474877d7c5e3b643588b4843d7370efc5259c3fda4"
         },
         {
           "path": "lothlorien_bp/features/deer_antler_feature.json",
-          "sha256": "c8171f977d7d94a1d8e480961b04de0651e491ad045499873706ffc52b6524d4"
+          "sha256": "16521e5fe7b82f4810132564b7fc2b4f3aeed9b47d46e12fca6da567faec6195"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/deer_buck.json",
-          "sha256": "43a162e1438b8e7ac6d347fc852e7101e71ae3bedec3364723f2c7a681857b8f"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/deer_buck.json",
+          "sha256": "58fe15d67911701a8ea94bb17c327d975afd5a63a506baa7cd891c50c8ac1760"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/white_deer.json",
-          "sha256": "c4723feee9dadbbc3d1d78ce37e06169b74fc8313f9b0ab7fe7f2a39a471d3ed"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/white_deer.json",
+          "sha256": "8d047dd0cf99571a4e4d7523a068405bb72daa02aff8402cd89ebab3e5532999"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:dew_bottle",
+      "id": "tel_lothlorien:dew_bottle",
       "slug": "dew_bottle",
       "name": "Dew Bottle",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:dew_bottle"
+        "tel_lothlorien:dew_bottle"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:dew_bottle/obtain",
+          "id": "tel_lothlorien:dew_bottle/obtain",
           "kind": "gathering",
-          "text": "Use an empty glass bottle on Mallorn Leaf Litter or Mallorn Blossom that shows dew in the early morning. The first drop turns the bottle into a Dew Bottle; {{lothlorien:rule/dew-drops}} drops fill it.",
+          "text": "Use an empty glass bottle on Mallorn Leaf Litter or Mallorn Blossom that shows dew in the early morning. The first drop turns the bottle into a Dew Bottle; {{tel_lothlorien:rule/dew-drops}} drops fill it.",
           "related": []
         }
       ],
@@ -235,30 +235,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/dew_bottle.json",
-          "sha256": "8aafa188194d3b249972ab1315269a9e1093983a8f179813d96101a84ca7bc29"
+          "sha256": "97aa5fa86e13189cb2890d4a77b09d9847e2f8241e88a8524d2e1383d85f2f28"
         },
         {
           "path": "lothlorien_bp/scripts/dew.js",
-          "sha256": "0e0b83d769c963fc7f60d4cec1d4aa23e885199f622cf25c05ddc02421222a9c"
+          "sha256": "048860f4d1e85d0f3c7c6e1d13cfcf4c49696781ed20b71ebbe82c0ca4498d2a"
         },
         {
           "path": "lothlorien_bp/scripts/dew_rules.js",
-          "sha256": "869d00bfe9bff61d358b74254d5d032301f35444593e48fe39a29a5138aba68c"
+          "sha256": "0d7bc5611031c8356fc4f438c446f09af3f9e1d55b5e0b2e8f2c603fd237c862"
         }
       ]
     },
     {
-      "id": "lothlorien:elanor",
+      "id": "tel_lothlorien:elanor",
       "slug": "elanor",
       "name": "Elanor",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:elanor"
+        "tel_lothlorien:elanor"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:elanor/obtain",
+          "id": "tel_lothlorien:elanor/obtain",
           "kind": "gathering",
           "text": "Grows wild on the Lothlórien forest floor, often in patches. Use bone meal on one to spread more onto nearby ground; bone meal on grass inside Lothlórien can also grow woodland flowers. Gardeners sell it, and flower-garden supply barrels can hold it.",
           "related": []
@@ -268,23 +268,23 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/elanor.json",
-          "sha256": "4c6565c2c49923b6631a7a630fb0872570863c8ac17dfd7b97a3beaf0530a0c6"
+          "sha256": "3ade4d9a611b6351c6a5f82b958f96c4ddee6a34c081021621a8fe31f21953a2"
         },
         {
           "path": "lothlorien_bp/items/elanor.json",
-          "sha256": "25cf4f6ffb563e9c0b313450bf84795b8f1fedc3d684b1e9d3db0c4d1d7fbac1"
+          "sha256": "99bec7474b118f505ad5c7b2743a8efcba58e09c72ef181420d6c603af8166f1"
         },
         {
           "path": "lothlorien_bp/feature_rules/elanor_patch_feature_rules.json",
-          "sha256": "e54e3402292730b8471e7bbb03d7e907237d9e034e6b9750c4c93a72f11eed2d"
+          "sha256": "49a123fadeaf8ddce2b034ae72521120422e5fa43da85b8ea1857514b02396af"
         },
         {
           "path": "lothlorien_bp/feature_rules/elanor_sparse_feature_rules.json",
-          "sha256": "85802c360dd8a55429afbcef23041eb674d11632d0da246306cd610d7b13ec3f"
+          "sha256": "e92a7c43da3dcf35cda0f322255697adf0a5d18e37257631eb7a829b58009796"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/flower_garden.json",
-          "sha256": "eb703427e368d07b65d9fae7489b4027cbc2e36d443c5ede7a0e8b1feee81917"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/flower_garden.json",
+          "sha256": "625b31202478773139214d7393f626cbc9cb194c88cd4784010c85f1ffad6122"
         },
         {
           "path": "lothlorien_bp/scripts/bonemeal.js",
@@ -292,26 +292,26 @@
         },
         {
           "path": "lothlorien_bp/scripts/flora_table.js",
-          "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
+          "sha256": "85dd330aded2c36e4d6680f569a50434eee14cf7c77bf15cc5de7ad072517e54"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:elven_chandelier",
+      "id": "tel_lothlorien:elven_chandelier",
       "slug": "elven_chandelier",
       "name": "Elven Chandelier",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:elven_chandelier"
+        "tel_lothlorien:elven_chandelier"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:elven_chandelier/obtain",
+          "id": "tel_lothlorien:elven_chandelier/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 4 Elven Lanterns and a Deer Antler.",
           "related": []
@@ -321,32 +321,32 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/elven_chandelier.json",
-          "sha256": "6ff2c6c66b0b400266172704d3c16b986142f0ad15bdd0c870d072e8b40409df"
+          "sha256": "acd1f2ad4bee7a5f97a4aae08692a5789b8490a93337ed63f2aac3361e291438"
         },
         {
           "path": "lothlorien_bp/items/elven_chandelier.json",
-          "sha256": "2952398c397c54859172b7c82707da49b10802b3155293e9c7dc6e953b71b6c3"
+          "sha256": "5e755aaf75caf0878120024e298679160531f799d497ac6943d690c5420cb3ab"
         },
         {
           "path": "lothlorien_bp/recipes/elven_chandelier.json",
-          "sha256": "54282f950fed2305ed98c1c183def18465f7e79b76b48529644708672317d5d8"
+          "sha256": "b64b7f467ca895a7894e59e46574b24cd6076cbf7571561ddab6e312c1578737"
         }
       ]
     },
     {
-      "id": "lothlorien:elven_cloak",
+      "id": "tel_lothlorien:elven_cloak",
       "slug": "elven_cloak",
       "name": "Elven Cloak",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:elven_cloak"
+        "tel_lothlorien:elven_cloak"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:elven_cloak/obtain",
+          "id": "tel_lothlorien:elven_cloak/obtain",
           "kind": "gathering",
-          "text": "Buy it from a Gardener for 32 emeralds once you are a Friend (Harmony +{{lothlorien:rule/friend-harmony}}) with Elf-friend Renown.",
+          "text": "Buy it from a Gardener for 32 emeralds once you are a Friend (Harmony +{{tel_lothlorien:rule/friend-harmony}}) with Elf-friend Renown.",
           "related": []
         }
       ],
@@ -354,30 +354,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/elven_cloak.json",
-          "sha256": "a58f943d5d8fae6420128694b1457cfce6b6d3b568a3a7fbb3ad970c20616a9a"
+          "sha256": "b92bcff5d11feeb26b227d7092296177a515ca524dc4da553e684ea64ceae4ea"
         },
         {
           "path": "lothlorien_bp/scripts/gift_rules.js",
-          "sha256": "cdba138428ad7ee2619bfa278bb75924d595aca1a3cdce61cdb41ba3fadf3273"
+          "sha256": "5adeb6e5179333441f0659ff1190a67bfda5bc38a32c7d47da461440398db22c"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:elven_lantern",
+      "id": "tel_lothlorien:elven_lantern",
       "slug": "elven_lantern",
       "name": "Elven Lantern",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:elven_lantern"
+        "tel_lothlorien:elven_lantern"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:elven_lantern/obtain",
+          "id": "tel_lothlorien:elven_lantern/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 2 Mallorn Trapdoors and a Bottle of Fireflies, or buy it from a Lamplighter.",
           "related": []
@@ -387,34 +387,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/elven_lantern.json",
-          "sha256": "63e2f0d16899ce59b90a6b764c062cd403e34fe2a1e8f96196c7bf1e10d5686e"
+          "sha256": "98af7aee4e2285caecf520dec3a5b8d4f0941e4577f167001682e0a34dcf3e5b"
         },
         {
           "path": "lothlorien_bp/items/elven_lantern.json",
-          "sha256": "65bed33a10cd8cfbdb729d5ab5fc9f069f4b07b3a307b059b4044e5a93d9d8d9"
+          "sha256": "f29de4e29acbb89cdc8e4211342d8491d7ed87b25ce4af9656dbcbed68291a08"
         },
         {
           "path": "lothlorien_bp/recipes/elven_lantern.json",
-          "sha256": "ed8d72760695d271d638a975ff9775de3d7233cb8078482ae42d10da24ddf75e"
+          "sha256": "92fe71a3f4799c32dfeaeb64db7e3280b915e438c89216bf9f518cd4887cae1c"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:elven_lantern_heartwood",
+      "id": "tel_lothlorien:elven_lantern_heartwood",
       "slug": "elven_lantern_heartwood",
       "name": "Golden Elven Lantern",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:elven_lantern_heartwood"
+        "tel_lothlorien:elven_lantern_heartwood"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:elven_lantern_heartwood/obtain",
+          "id": "tel_lothlorien:elven_lantern_heartwood/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 2 Golden Mallorn Trapdoors and a Bottle of Fireflies, or buy it from a Lamplighter.",
           "related": []
@@ -424,36 +424,36 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/elven_lantern_heartwood.json",
-          "sha256": "ac7c64bf78b7392b01d1e6ccfb3e8376b6e89ef607f2588f4bae9390f251a19b"
+          "sha256": "101b20a448830aa1c408241d361ba77adff9f161dbfd7aeec5f057241c73fc40"
         },
         {
           "path": "lothlorien_bp/items/elven_lantern_heartwood.json",
-          "sha256": "30a01e68bd56f66227085596e7e166c5221fb5f33a062dbd0e4ad70f61cb5a2c"
+          "sha256": "eb3c1102f8205a96163dbd417fa7efc0d585938f140a31c7cccf9742fd4a3112"
         },
         {
           "path": "lothlorien_bp/recipes/elven_lantern_heartwood.json",
-          "sha256": "0cf6f70c53f68cab654f8266e65ec600312d721125d58e912e5e67ef4194a634"
+          "sha256": "b0fafa5eae9b3fc618d167e1d0ca4dc1699fcc11909b6e81567968c93406a477"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:elven_rope",
+      "id": "tel_lothlorien:elven_rope",
       "slug": "elven_rope",
       "name": "Elven Rope",
       "kind": "item",
       "aliases": [
-        "lothlorien:elven_rope_hanging"
+        "tel_lothlorien:elven_rope_hanging"
       ],
       "nativeIds": [
-        "lothlorien:elven_rope"
+        "tel_lothlorien:elven_rope"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:elven_rope/obtain",
+          "id": "tel_lothlorien:elven_rope/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from a Bottle of Morning Dew and a Golden Fern; you get the glass bottle back. Woodwrights sell it, and Great Mallorn flet chests can hold it. The recipe unlocks when you fill your first Bottle of Morning Dew.",
           "related": []
@@ -463,50 +463,50 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/elven_rope.json",
-          "sha256": "76a61ee706abf43fe889961c272739de3bdcaca1a537203f1fa447cf8344aa5f"
+          "sha256": "8957b2adef23bca73345e28166d7fc9aa50e74b470e47e88a1c856cda20aeb36"
         },
         {
           "path": "lothlorien_bp/blocks/elven_rope_hanging.json",
-          "sha256": "188211184fc5339f1560d631905b924837c9c039bad83d3af563c63af984b3f9"
+          "sha256": "a6d9d4a5b48c290d21752cb70bed4669ba5592f224777af509d9128d15924f5b"
         },
         {
           "path": "lothlorien_bp/items/elven_rope.json",
-          "sha256": "cc9e8342c8226735f6d97a2731fbcbfc443d792361a463a2384509819db9e6de"
+          "sha256": "9708fdda5cee6911096fd7611ea00b36066c96f39fe87f84ac9db41f8f05339f"
         },
         {
           "path": "lothlorien_bp/scripts/elven_rope.js",
-          "sha256": "05ee5ba415ceaa1b93a5014974134472e5cd50b9b416e941cd8b2c1e9eeebf80"
+          "sha256": "b1cd774ebb74f31097a0ba4c7e4baf7aba9189cfd5dddc2fac32d2cdccfbb2e4"
         },
         {
           "path": "lothlorien_bp/scripts/elven_rope_rules.js",
-          "sha256": "96379e00aa6fdc696549737bd1913c1b29e073dbe530b3e79b32ba919996dbf7"
+          "sha256": "0b6089d7eabd0b22fae8bdce6a4a92417cd1bed283269a0b3393fbc389c27715"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/mallorn_flet.json",
-          "sha256": "522d47014f3c0b665d290cb98e6f9befceb0e2d755808041c3e8c6c0cd00d5c8"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json",
+          "sha256": "5e928adb5e10d6ccd4e2955cb8ca5395c030caca3234072c3a103034506af7cf"
         },
         {
           "path": "lothlorien_bp/recipes/elven_rope.json",
-          "sha256": "08e4122b7ab20d9b2107b543a5f873f89f5acf66c7207f3605e3a5f7610ccac4"
+          "sha256": "2a733fbe48b5525cda17ad5d8e9dbfb5f83992ac98cb4548fcd440459578aad8"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:firefly_jar",
+      "id": "tel_lothlorien:firefly_jar",
       "slug": "firefly_jar",
       "name": "Firefly Jar",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:firefly_jar"
+        "tel_lothlorien:firefly_jar"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:firefly_jar/obtain",
+          "id": "tel_lothlorien:firefly_jar/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from a Mallorn Button and a Bottle of Fireflies.",
           "related": []
@@ -516,30 +516,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/firefly_jar.json",
-          "sha256": "07e8189a603703c8f183997315b8e14b5cd8a7ba0b05156dafdbe40187255c83"
+          "sha256": "1291c413ccf09801fb5cb79cedfa1259d93fdeda187b4df90d2d562c834659b7"
         },
         {
           "path": "lothlorien_bp/items/firefly_jar.json",
-          "sha256": "29cac05d98f4692122667ca555d06c9b1d7f002c13c8fa80d16cffa82c5ff907"
+          "sha256": "650ec42f33f772fdaa3ff8152c09129aa664229e1e07ebeb4e10918f255eb3f5"
         },
         {
           "path": "lothlorien_bp/recipes/firefly_jar.json",
-          "sha256": "0344f8517a1cc34ebf4cb9ec5f558668a6a657c0c72db3bc6270ddc4f47789eb"
+          "sha256": "cd559b48dfb9b566aaea639a80465b3ffefe845e282bf87dd2fcf000eb11b619"
         }
       ]
     },
     {
-      "id": "lothlorien:galadhrim_arrow",
+      "id": "tel_lothlorien:galadhrim_arrow",
       "slug": "galadhrim_arrow",
       "name": "Galadhrim Arrow",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:galadhrim_arrow"
+        "tel_lothlorien:galadhrim_arrow"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:galadhrim_arrow/obtain",
+          "id": "tel_lothlorien:galadhrim_arrow/obtain",
           "kind": "gathering",
           "text": "Buy a bundle from a Woodwright once you have Trusted Renown, or find them in Great Mallorn flet chests.",
           "related": []
@@ -549,38 +549,38 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/galadhrim_arrow.json",
-          "sha256": "7ce3834070d6ebf3d59e7a549821f4a2a0dd313b4a96706b6aa39346fde336e8"
+          "sha256": "539ff7a607b10471e98d13cb3872e379f72ffdf97f8e1072ecd7a77b088ecb1c"
         },
         {
           "path": "lothlorien_bp/items/galadhrim_arrow.json",
-          "sha256": "dcde064e8e00f8394b756155b452776051eebfa66d80014c6bea6993bf6aa82a"
+          "sha256": "151e7f802878cff359874d16d582830d45abfeec07b7257582795e0ead6a8bfd"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/mallorn_flet.json",
-          "sha256": "522d47014f3c0b665d290cb98e6f9befceb0e2d755808041c3e8c6c0cd00d5c8"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json",
+          "sha256": "5e928adb5e10d6ccd4e2955cb8ca5395c030caca3234072c3a103034506af7cf"
         },
         {
           "path": "lothlorien_bp/scripts/gift_rules.js",
-          "sha256": "cdba138428ad7ee2619bfa278bb75924d595aca1a3cdce61cdb41ba3fadf3273"
+          "sha256": "5adeb6e5179333441f0659ff1190a67bfda5bc38a32c7d47da461440398db22c"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:golden_fern",
+      "id": "tel_lothlorien:golden_fern",
       "slug": "golden_fern",
       "name": "Golden Fern",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:golden_fern"
+        "tel_lothlorien:golden_fern"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:golden_fern/obtain",
+          "id": "tel_lothlorien:golden_fern/obtain",
           "kind": "gathering",
           "text": "The most common plant on the Lothlórien forest floor. Break it by hand or with any tool to collect it, or use bone meal on one to spread more nearby. Gardeners sell it too.",
           "related": []
@@ -590,19 +590,19 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/golden_fern.json",
-          "sha256": "9cd180f694f457ad913c6496abca0f1deae5a3f8013362359045fcc625055505"
+          "sha256": "31c6cce0b245a2443f663b5c6930d1d98645c47681805a5c07c9eac625d3fea4"
         },
         {
           "path": "lothlorien_bp/items/golden_fern.json",
-          "sha256": "74e29bcfc960653110165062ee955c168f6af3317470d15b7351983c02466a0f"
+          "sha256": "e960e16e1e5f7c0f6f557ac2784744b4481b561dbe311ead0fa5ef12ed7d61fa"
         },
         {
           "path": "lothlorien_bp/feature_rules/golden_fern_patch_feature_rules.json",
-          "sha256": "f9259cacf05ef792a76280b7ab0b3698be41e8187e29d8677f7bd94db045660e"
+          "sha256": "0ec08b3bcd75dba75e7e57fc69441ed1e323cd6bc9653b46157ca77ced6ada7c"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/golden_fern.json",
-          "sha256": "c2c569f52591325b184de8d36f751d6cd4a342a4cefe8d5d0e9de72367ec2137"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/golden_fern.json",
+          "sha256": "5ce3928f16d07b858aa33be26d17a55d76273caa0f36aff92173f830c774239f"
         },
         {
           "path": "lothlorien_bp/scripts/bonemeal.js",
@@ -610,68 +610,68 @@
         },
         {
           "path": "lothlorien_bp/scripts/flora_table.js",
-          "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
+          "sha256": "85dd330aded2c36e4d6680f569a50434eee14cf7c77bf15cc5de7ad072517e54"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:great_mallorn_nut",
+      "id": "tel_lothlorien:great_mallorn_nut",
       "slug": "great_mallorn_nut",
       "name": "Great Mallorn Nut",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:great_mallorn_nut"
+        "tel_lothlorien:great_mallorn_nut"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:great_mallorn_nut/obtain",
+          "id": "tel_lothlorien:great_mallorn_nut/obtain",
           "kind": "gift",
-          "text": "A White Deer's gift. As a Friend (Harmony +{{lothlorien:rule/friend-harmony}}), offer a Mallorn Acorn to a White Deer inside Lothlórien that is not on a lead, then follow it; when you arrive it lays the nut at its feet. Each White Deer gives one nut in its lifetime.",
+          "text": "A White Deer's gift. As a Friend (Harmony +{{tel_lothlorien:rule/friend-harmony}}), offer a Mallorn Acorn to a White Deer inside Lothlórien that is not on a lead, then follow it; when you arrive it lays the nut at its feet. Each White Deer gives one nut in its lifetime.",
           "related": []
         }
       ],
       "relations": [
         {
           "kind": "gift-from",
-          "target": "lothlorien:white_deer"
+          "target": "tel_lothlorien:white_deer"
         }
       ],
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/great_mallorn_nut.json",
-          "sha256": "582e28b2edbbdb3bca53bbcf8634826690746d5623de12063fd1ec0aa53a6ab3"
+          "sha256": "5b9b043d476b1b436814e781b8f4c06cace3fc6a0af48a4900abc51211eb825f"
         },
         {
           "path": "lothlorien_bp/items/great_mallorn_nut.json",
-          "sha256": "3f35672f9d1c698645b92bbd3ce516a602c4b00b060581769822c12a8bf90bd4"
+          "sha256": "95d3c5eb23186b624e9d0f71acd7a4dfdd16427e88bb14f4e9e6d2a522825351"
         },
         {
           "path": "lothlorien_bp/scripts/white_deer.js",
-          "sha256": "55c5bf75c310ec3ed8b986268f28c7c411cdcf2cbc9cef30ec49c4043e57e226"
+          "sha256": "603163dbc74735835e66b92769186e867b466efe23f15c8b90eb12e7b60d6a3d"
         },
         {
           "path": "lothlorien_bp/scripts/white_deer_rules.js",
-          "sha256": "577bec06d5791d2dff614ef5f159aaa543b356189dcf187b00c9c6f800e43034"
+          "sha256": "6de862ad52ef35866897db3428271020581adb426e74c2c426774ee9a3def207"
         }
       ]
     },
     {
-      "id": "lothlorien:lembas_cake",
+      "id": "tel_lothlorien:lembas_cake",
       "slug": "lembas_cake",
       "name": "Lembas Cake",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:lembas_cake"
+        "tel_lothlorien:lembas_cake"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:lembas_cake/obtain",
+          "id": "tel_lothlorien:lembas_cake/obtain",
           "kind": "crafting",
           "text": "Bake Lembas Dough in a furnace or smoker.",
           "related": []
@@ -681,30 +681,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/lembas_cake.json",
-          "sha256": "abfbbbc103a435cfb8040aa4461fd3872dc32ee36ace31294ecf43f66b7a8ef1"
+          "sha256": "6fb49a4345c194bb683a7929d16746739670ae50a451ea87739cee9497ceaa5d"
         },
         {
           "path": "lothlorien_bp/recipes/furnace_lembas_cake.json",
-          "sha256": "b190601533a6b689262643572276e82f85783f5d967ebe3b98215005da2f3749"
+          "sha256": "cb302e4ea85f868e54b1d6339cc7c7dc6a162199960ea0516165b4df0b979bed"
         },
         {
           "path": "lothlorien_bp/recipes/smoker_lembas_cake.json",
-          "sha256": "71bcc2aa71793f615219b70dc38f682d717912eef491468e6dd473736478e155"
+          "sha256": "43a85133253fe29efaaeb41042a5effef98c3754a910d976fda4c4076f7ad269"
         }
       ]
     },
     {
-      "id": "lothlorien:lembas_dough",
+      "id": "tel_lothlorien:lembas_dough",
       "slug": "lembas_dough",
       "name": "Lembas Dough",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:lembas_dough"
+        "tel_lothlorien:lembas_dough"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:lembas_dough/obtain",
+          "id": "tel_lothlorien:lembas_dough/obtain",
           "kind": "crafting",
           "text": "Craft 2 at a crafting table from 3 Western Corn Grain and 1 Sugar.",
           "related": []
@@ -714,26 +714,26 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/lembas_dough.json",
-          "sha256": "09ed0074f4024005b238081ff7d6bbe9c476835b7d79bec28f86780633d14de6"
+          "sha256": "0e4f6eebd99f663b8c807ce49ace36383a8e4c4fa8b5d78a6499a573ec1879f5"
         },
         {
           "path": "lothlorien_bp/recipes/lembas_dough.json",
-          "sha256": "d3242e7bcf03ca5846bafc34de061f467b83e030980191c21f99ebe6eeebebbf"
+          "sha256": "6517b03660320f590fccb603a3dd4ea263058bdb7cb08cd94b4488cfce3f9899"
         }
       ]
     },
     {
-      "id": "lothlorien:lembas_wrapped",
+      "id": "tel_lothlorien:lembas_wrapped",
       "slug": "lembas_wrapped",
       "name": "Lembas",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:lembas_wrapped"
+        "tel_lothlorien:lembas_wrapped"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:lembas_wrapped/obtain",
+          "id": "tel_lothlorien:lembas_wrapped/obtain",
           "kind": "crafting",
           "text": "Wrap a Lembas Cake in Mallorn Leaves at a crafting table. Great Mallorn flet chests and root-shrine chests can also hold Lembas.",
           "related": []
@@ -743,34 +743,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/lembas_wrapped.json",
-          "sha256": "60cd7e675644327710b802bb76423a6eaa81be1e4a443e249d17e6072bde00d5"
+          "sha256": "f4e3caff33c37ef827bb466dee617777680ec810c130321d647597c3b08ca976"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/mallorn_flet.json",
-          "sha256": "522d47014f3c0b665d290cb98e6f9befceb0e2d755808041c3e8c6c0cd00d5c8"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json",
+          "sha256": "5e928adb5e10d6ccd4e2955cb8ca5395c030caca3234072c3a103034506af7cf"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/root_shrine.json",
-          "sha256": "150e297866eac8b2ef4656a3681abe63f63c52608e45b9111846620524fd01e7"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/root_shrine.json",
+          "sha256": "e20752ed26ccc6bb85fd32278bb8f1192093e7964a13525ab64bc68c6ee2a999"
         },
         {
           "path": "lothlorien_bp/recipes/lembas_wrapped.json",
-          "sha256": "e917164c59d6afb40c70daf775d475702721c7c9edfd3a18fd31468e2a62f847"
+          "sha256": "3ceb345254d6a42a056cad5e91663a1bf135bcf8231cbc9bfb89f4795118e68d"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_acorn",
+      "id": "tel_lothlorien:mallorn_acorn",
       "slug": "mallorn_acorn",
       "name": "Mallorn Acorn",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_acorn"
+        "tel_lothlorien:mallorn_acorn"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_acorn/obtain",
+          "id": "tel_lothlorien:mallorn_acorn/obtain",
           "kind": "gathering",
           "text": "Break Mallorn Leaves without shears or Silk Touch: each leaf block has a small chance to drop an acorn (2%, up to 4% with Fortune III). Gardeners sell acorns, flower-garden supply barrels always hold some, and Great Mallorn flet chests can.",
           "related": []
@@ -780,42 +780,42 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_acorn.json",
-          "sha256": "196f79c510a20646ddf84a119706c8cecee8ef3f866e705cb77c43eda1b06cbe"
+          "sha256": "a3c9d8d3bb28a12a0aa38ac3431cf3727db6739654e32bf7a527236eb091e8ec"
         },
         {
           "path": "lothlorien_bp/items/mallorn_acorn.json",
-          "sha256": "a115fc7e0b25f001ee943d59401097a0e874b843288b80ac1534b19baf2ef7c1"
+          "sha256": "3fc62fffbccdd3627c43a4b0d308e2d93db8ffd8023312df02c64ea6a5ac7bf7"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_leaves.json",
-          "sha256": "208fa674bed07587a09e53809ec79c6d2d795c093822194bb77c3579535cb7c2"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_leaves.json",
+          "sha256": "c8e3eeceb5abc2ea47a1fb72756a2fc6d1b0ae87ef8b341fbfefec380b888b78"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/flower_garden.json",
-          "sha256": "eb703427e368d07b65d9fae7489b4027cbc2e36d443c5ede7a0e8b1feee81917"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/flower_garden.json",
+          "sha256": "625b31202478773139214d7393f626cbc9cb194c88cd4784010c85f1ffad6122"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/mallorn_flet.json",
-          "sha256": "522d47014f3c0b665d290cb98e6f9befceb0e2d755808041c3e8c6c0cd00d5c8"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json",
+          "sha256": "5e928adb5e10d6ccd4e2955cb8ca5395c030caca3234072c3a103034506af7cf"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_blossom",
+      "id": "tel_lothlorien:mallorn_blossom",
       "slug": "mallorn_blossom",
       "name": "Mallorn Blossom",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_blossom"
+        "tel_lothlorien:mallorn_blossom"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_blossom/obtain",
+          "id": "tel_lothlorien:mallorn_blossom/obtain",
           "kind": "gathering",
           "text": "Lies on the forest floor under Mallorn trees; breaking a patch gives back all its pieces (1 to 4). Gardeners sell it.",
           "related": []
@@ -825,50 +825,50 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_blossom.json",
-          "sha256": "a6da15f48926fce6c2561cdf147e36d37ab5d02506e7fd3adbd0162cb58e2b53"
+          "sha256": "0678d273b1fe947f3ad61d5ae885987a4962f08a54a4f33e0633863d5e012313"
         },
         {
           "path": "lothlorien_bp/items/mallorn_blossom.json",
-          "sha256": "b79b4511e90ab33747f97c5acb5b04d7b652f7bb29fcf3eb56c0d535e164d109"
+          "sha256": "55ac282b3124b1e045d24761450cbc21f19fe042d6037f26a9998331e6e5a27c"
         },
         {
           "path": "lothlorien_bp/features/mallorn_blossom_scatter_feature.json",
-          "sha256": "a8176988c1b0f55449b8731de3f1bd68085fd0d06fa8f3c8ca82cddd6a466714"
+          "sha256": "48121b55628f9e09ca5905ff4239a0b889077448af0ad9f6075c8502ed53a564"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_blossom.json",
-          "sha256": "bb0b8d5891aed28567c809d7d1ac12c884d82b181f3d642f87ae62664030bdb1"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_blossom.json",
+          "sha256": "b4d6dc297ad166fd64c761a29e847f0548b62a4482739e511394d8e4bd434249"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_blossom_2.json",
-          "sha256": "c245593dd913af529d6e277c8de424baf8a0402943a26a6883f44dde5cfe37a1"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_blossom_2.json",
+          "sha256": "314deba0895958866d5f7975cb905bf16a1d91fab89ce7c524c72f68918b50bb"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_blossom_3.json",
-          "sha256": "0a799180343df86786443d21fbf9e46204d8c72e9e52b1e9dd6533d1961ac6b8"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_blossom_3.json",
+          "sha256": "cc881436efe5de50f452279d08eefce903f6dde96bdc47129abbf1b311fa85cf"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_blossom_4.json",
-          "sha256": "aee64733e8152f7e6a5f82b2d1cd5a4690f5ac9402a097f0328c3e58c53c7ce1"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_blossom_4.json",
+          "sha256": "596c749b79aa94c33a5e2a99c850f50a268af97446b694f271b5786614708550"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_boat",
+      "id": "tel_lothlorien:mallorn_boat",
       "slug": "mallorn_boat",
       "name": "Mallorn Boat",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_boat"
+        "tel_lothlorien:mallorn_boat"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_boat/obtain",
+          "id": "tel_lothlorien:mallorn_boat/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 5 Mallorn Planks.",
           "related": []
@@ -878,30 +878,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/mallorn_boat.json",
-          "sha256": "0edc866ab52760fa43f4b09d7ab0d7bec776b3b684a1607336fb916eade48f32"
+          "sha256": "6b4c29fe95c954ec736c7b78c72d0543e25b6821650ed9d3bdc556a909ab9c85"
         },
         {
           "path": "lothlorien_bp/items/mallorn_boat.json",
-          "sha256": "3f9fc0b26e2b9c24c7d77f845627340a10a64c459259f64092bc6ff18d7568b5"
+          "sha256": "4c37187a63d86c0c14c26b04985cdd4d3ca4adc08e1f84e48eb14e3e598b3af3"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_boat.json",
-          "sha256": "579a47ce97263b1861da006354ae4b0657a6a5f769b256c1d75e7692d66b1def"
+          "sha256": "4c7094b14a239f8102c1f651a9ab9e0a383bd2642779a132ad03185506f7b10c"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_button",
+      "id": "tel_lothlorien:mallorn_button",
       "slug": "mallorn_button",
       "name": "Mallorn Button",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_button"
+        "tel_lothlorien:mallorn_button"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_button/obtain",
+          "id": "tel_lothlorien:mallorn_button/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 1 Mallorn Planks.",
           "related": []
@@ -911,30 +911,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_button.json",
-          "sha256": "9c4fa0fc143cf971d2df7a515e5b616af780f7995d7779a215624b10e1426147"
+          "sha256": "431518465331d513be4cecf4506207ef3aadd7631b5e6189b31d54cb8b89cdb1"
         },
         {
           "path": "lothlorien_bp/items/mallorn_button.json",
-          "sha256": "93857b63f0ce9e259c8b08e5530d73a14b5e8b7d0b87ebb0858fff9033be7003"
+          "sha256": "9c8cc5b9cc614087922c45eb71d59dde667b8bd385bb94dffee6eba88ec0266e"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_button.json",
-          "sha256": "79063df2232138b8f605452ab9391be5b636e211229c7c42c3a6241d5e0ac9db"
+          "sha256": "c49a92beed93efc897ffcae33323c72632df47be2b1ca97c23826ed91eccd119"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_chest_boat",
+      "id": "tel_lothlorien:mallorn_chest_boat",
       "slug": "mallorn_chest_boat",
       "name": "Mallorn Boat with Chest",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_chest_boat"
+        "tel_lothlorien:mallorn_chest_boat"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_chest_boat/obtain",
+          "id": "tel_lothlorien:mallorn_chest_boat/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from a Mallorn Boat and a Chest.",
           "related": []
@@ -944,30 +944,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/mallorn_chest_boat.json",
-          "sha256": "42d758d02643d8699c017fe48da8809a199989fb098269831949c8472fafb674"
+          "sha256": "d49fe0881945ea8b20002c375b38a0bf2e6c8d0304f505cf91c55c33ef990d10"
         },
         {
           "path": "lothlorien_bp/items/mallorn_chest_boat.json",
-          "sha256": "701eb3c9c28d77bc7328734b6d409598eb33900c92ec0d0a40d2b35cd717118e"
+          "sha256": "e8c78fb119b0c8bb41d3258ed695167c11ad30d0825c99205e9379a14f6b514f"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_chest_boat.json",
-          "sha256": "41efd8de5dac5b1f970f00cc731b9177e403ac44910337f33a9e9e140c87137c"
+          "sha256": "bb3aaf042101de4e38728aebd1fb48588d6f45b89d9e079d6b2a90d39ee9d2b0"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_door",
+      "id": "tel_lothlorien:mallorn_door",
       "slug": "mallorn_door",
       "name": "Mallorn Door",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_door"
+        "tel_lothlorien:mallorn_door"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_door/obtain",
+          "id": "tel_lothlorien:mallorn_door/obtain",
           "kind": "crafting",
           "text": "Craft 3 at a crafting table from 6 Mallorn Planks.",
           "related": []
@@ -977,30 +977,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_door.json",
-          "sha256": "30a7563f8883f218028bf83f34810420432644e26dc5fc4bac4a66d53474919b"
+          "sha256": "47981d3bc91f3c3678b7ca8ec8ac1f3f6d18f91c433da4597f253c1182b7b285"
         },
         {
           "path": "lothlorien_bp/items/mallorn_door.json",
-          "sha256": "99ca17637019efc69f51683d437540c84d57481a360e2bed075bfb12ac2cc267"
+          "sha256": "5b7e3eeee5d2c72d36d948d6ae2c12a2efbfdb46438b7c3ad05880d501a9bdda"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_door.json",
-          "sha256": "ee3723483a422c0610fefd8bb62094eef3e867096a1162f86f92be95f06f00eb"
+          "sha256": "2db3aeeed67fe8e0adf8e40636303a4396917805aa699b5a4d4d6413c67308ca"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_fence",
+      "id": "tel_lothlorien:mallorn_fence",
       "slug": "mallorn_fence",
       "name": "Mallorn Fence",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_fence"
+        "tel_lothlorien:mallorn_fence"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_fence/obtain",
+          "id": "tel_lothlorien:mallorn_fence/obtain",
           "kind": "crafting",
           "text": "Craft 3 at a crafting table from 4 Mallorn Planks and 2 Sticks.",
           "related": []
@@ -1010,30 +1010,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_fence.json",
-          "sha256": "2da007a57433d3c0248bdd2c50171a5dc7ad8767b9cbfda6fb9bdcf23eedca0d"
+          "sha256": "e861f80dbe8932ad149c00b0a6b03fb56da5e65282b4d2e21fce3fa3d561eb54"
         },
         {
           "path": "lothlorien_bp/items/mallorn_fence.json",
-          "sha256": "347538c2b95555a4fb6b696e5eb201871e2f78f707605d866e766dbb1a652655"
+          "sha256": "456db789a4f7ad275464f7733ef5f3a3207a7ebb77b5249b473dbe07d29260c2"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_fence.json",
-          "sha256": "fae6756905850697860f4afac8ff389c99fa6d04eb3c0c6e708929e67c725a30"
+          "sha256": "34d288051d60462ea43cbac2f8ce86e7c41378596a2efc7c4222b87ceeb3f14d"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_fence_gate",
+      "id": "tel_lothlorien:mallorn_fence_gate",
       "slug": "mallorn_fence_gate",
       "name": "Mallorn Fence Gate",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_fence_gate"
+        "tel_lothlorien:mallorn_fence_gate"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_fence_gate/obtain",
+          "id": "tel_lothlorien:mallorn_fence_gate/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 2 Mallorn Planks and 4 Sticks.",
           "related": []
@@ -1043,30 +1043,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_fence_gate.json",
-          "sha256": "b4d72ca21c317108dcef1eccabfe03c9ff6966ebd33cc869248472cca62d2d63"
+          "sha256": "37bad2cb2b05c554041440a7f1b83a2d421f645466d67c0de8cf2446c97a5007"
         },
         {
           "path": "lothlorien_bp/items/mallorn_fence_gate.json",
-          "sha256": "9e37d1a4d6b00b47ffdf0dee4066b50adfc6409783d3f27300fae422a2d459dc"
+          "sha256": "b12a95be1028fc1e659bdc85f0d345898c4054d32790f5a26d03998de86a1aa0"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_fence_gate.json",
-          "sha256": "209e92b4a4a89296c3b64b3d1d8310c31449c88212201f1e69a02aa254992d3a"
+          "sha256": "f115b562245111d37ff1983209700c1711052963350c23db25f4b02c19e102c2"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_golden_leaves",
+      "id": "tel_lothlorien:mallorn_golden_leaves",
       "slug": "mallorn_golden_leaves",
       "name": "Golden Mallorn Leaves",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_golden_leaves"
+        "tel_lothlorien:mallorn_golden_leaves"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_golden_leaves/obtain",
+          "id": "tel_lothlorien:mallorn_golden_leaves/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from a Mallorn Leaf Litter and a Stick. Break it with any tool or by hand to pick it up again.",
           "related": []
@@ -1076,34 +1076,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_golden_leaves.json",
-          "sha256": "895e703fd4a77533f8ba4d848d1cdfedc564903e515645ff323aca74e3465fc6"
+          "sha256": "7a639f99a6d90703c3eeb490bed1f5d424a13f05615dde41a154c0b1488e7ce1"
         },
         {
           "path": "lothlorien_bp/items/mallorn_golden_leaves.json",
-          "sha256": "74481939e6f73ac6feaac31840f0a7c27f2ba446034ead7d19840d52e11185e8"
+          "sha256": "28e8c8e808f0cd0b0e515c632a4443649e8473754e6fcf36f576b7cd1d1fa3cd"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_golden_leaves.json",
-          "sha256": "d7a5b46896fca4cbddc45bb0b9fce73078232d9cbb62a94a1b8f58d1bf70ad1b"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_golden_leaves.json",
+          "sha256": "565472ac524e6a3cb2713833244b4254f8a96d99a6a9c58bcfd943f3cbd7dc8d"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_golden_leaves_from_litter.json",
-          "sha256": "a4fdab8daa711d65fbc9c1a2cd851f355af665348c9612d38c5395556b9e006c"
+          "sha256": "058b608ae59f3767b9d485d56dd75aff1a1a0accd468bd137e262ab61933bcac"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_boat",
+      "id": "tel_lothlorien:mallorn_heartwood_boat",
       "slug": "mallorn_heartwood_boat",
       "name": "Golden Mallorn Boat",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_boat"
+        "tel_lothlorien:mallorn_heartwood_boat"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_boat/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_boat/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 5 Golden Mallorn Planks.",
           "related": []
@@ -1113,30 +1113,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/mallorn_heartwood_boat.json",
-          "sha256": "e00e43314755e57a279e6ce45c60d3b13712d65e5c64cc24113bf9dd60048a2a"
+          "sha256": "aa74a19a341f2045bf2eb907f9c74958a84aa2913258df8ffd4dc4e1e9a3fe53"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_boat.json",
-          "sha256": "744da067ca176de50e17b3f53542ba03469d535ddbccb8234e7f8328ea74168a"
+          "sha256": "558d3dab53a263e562e792d7bb33a7bb4466b32d3c9dc1ac78a7cb7a92d5a76a"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_boat.json",
-          "sha256": "6f13480b0c39a6cfe667d01b2a4d903c7a11bc1cdb9811428965c0234f4c60b3"
+          "sha256": "fe9698e44d095932f6a041579f5a02b102399bd3906c623ea8bddd96c69948cb"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_button",
+      "id": "tel_lothlorien:mallorn_heartwood_button",
       "slug": "mallorn_heartwood_button",
       "name": "Golden Mallorn Button",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_button"
+        "tel_lothlorien:mallorn_heartwood_button"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_button/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_button/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 1 Golden Mallorn Planks.",
           "related": []
@@ -1146,30 +1146,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_button.json",
-          "sha256": "7c33e18eaefee94683ed7afd5e2f6ac5d5097c15338b7f4eb42a566c3d3b3b73"
+          "sha256": "b706826280f6f01c76a9e7d9435fe4c28e6f637fb28e22e4733d3ba49e09c13f"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_button.json",
-          "sha256": "696e17fcfd1729b5843d07653edc89a8d128b130a434ffca66f3d677e8b1ee36"
+          "sha256": "b2240aeb6a7cbf02162b61a786087580f92f47ff9f2f012583273376e83347b1"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_button.json",
-          "sha256": "6a7588977d35b757e3b8ec21b598d8de0d1d168b2e1a3d6b6014b25e35885406"
+          "sha256": "83b66d0818804fbb5d9b0d360500f9c8d69cc108f0b6587f49b5df02a831ce12"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_chest_boat",
+      "id": "tel_lothlorien:mallorn_heartwood_chest_boat",
       "slug": "mallorn_heartwood_chest_boat",
       "name": "Golden Mallorn Boat with Chest",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_chest_boat"
+        "tel_lothlorien:mallorn_heartwood_chest_boat"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_chest_boat/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_chest_boat/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from a Golden Mallorn Boat and a Chest.",
           "related": []
@@ -1179,30 +1179,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/mallorn_heartwood_chest_boat.json",
-          "sha256": "d2ea55d49ecdcd16b884f4040b5f1e34d1a38fb0f59c9ed6dbb2f34ddceef647"
+          "sha256": "76c7773b25dabacf78ed366979e54a8b8546efd746333b067502e83547e8b3a4"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_chest_boat.json",
-          "sha256": "424a9f773c637eecb4711a18f77b92055d35f8f87a6c4b7a77e5e0d29d9d5e48"
+          "sha256": "ce2355563ef9b1549b998d904dc04426b24ade03599bead140d0147c55cb9d88"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_chest_boat.json",
-          "sha256": "3547c6f647e9b540488410bd08850dc401a4d6cbcc09011ff77ef84c5ea6a66d"
+          "sha256": "433893d42e1f290c530c00964f80f0b7d5ef80bdb806f5ae344f5452476a1b1f"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_door",
+      "id": "tel_lothlorien:mallorn_heartwood_door",
       "slug": "mallorn_heartwood_door",
       "name": "Golden Mallorn Door",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_door"
+        "tel_lothlorien:mallorn_heartwood_door"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_door/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_door/obtain",
           "kind": "crafting",
           "text": "Craft 3 at a crafting table from 6 Golden Mallorn Planks.",
           "related": []
@@ -1212,30 +1212,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",
-          "sha256": "334a1ead075236c59bc81cb1f086792f6090abe14053213930e09f88e47f2a33"
+          "sha256": "f379fe22118db59bee29aaf52710b8af3bb265940e39dd6a6c191933a617c92f"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_door.json",
-          "sha256": "05c2d1fb7e9893f98903541f3e330ec6d4a1e17144f0e66e9b8ff70ae78a8191"
+          "sha256": "fa6a4d2d58daa62922d3b64897b4164aaea7e85b436bc1c8ea54a59f931a8a8c"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_door.json",
-          "sha256": "1682fb908357f852d8248fc0c1fd5760c855b9192fcf1b149d83d8d43ef3bd2d"
+          "sha256": "07bdbf8feb08a9a0741b58fc31d63d0489b7ed1648a73e08bc5fbebdeb975a86"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_fence",
+      "id": "tel_lothlorien:mallorn_heartwood_fence",
       "slug": "mallorn_heartwood_fence",
       "name": "Golden Mallorn Fence",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_fence"
+        "tel_lothlorien:mallorn_heartwood_fence"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_fence/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_fence/obtain",
           "kind": "crafting",
           "text": "Craft 3 at a crafting table from 4 Golden Mallorn Planks and 2 Sticks.",
           "related": []
@@ -1245,30 +1245,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_fence.json",
-          "sha256": "344733084461aafa066f4552f5abf79bbfd007f2dffa4416ee8bf8fdcf3e7a2f"
+          "sha256": "8fa300f172d9a23bb1503d62c5264dc246a753773a1e494659f7c2d6b9f908b5"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_fence.json",
-          "sha256": "f626452b032b3efb867a2827ad918a4165623aaa43b1a77de8a3d73abfb2f3bf"
+          "sha256": "4a6437f24d14af0aebf8af8e6ea7eef020079955703ea3401f5bce21bec8956a"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_fence.json",
-          "sha256": "02268a67a9f45a51a677fa18a2b73a5d44a7591d89fe6ec0dc581d1149c3cb6c"
+          "sha256": "a8b23cbcb3dd7c96ef0b8b9a685813545fa34e3b911883e88bcca0883c493561"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_fence_gate",
+      "id": "tel_lothlorien:mallorn_heartwood_fence_gate",
       "slug": "mallorn_heartwood_fence_gate",
       "name": "Golden Mallorn Fence Gate",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_fence_gate"
+        "tel_lothlorien:mallorn_heartwood_fence_gate"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_fence_gate/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_fence_gate/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 2 Golden Mallorn Planks and 4 Sticks.",
           "related": []
@@ -1278,30 +1278,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_fence_gate.json",
-          "sha256": "ad00eea8b0cbb37e8f1462413029fe3c1b13142831b182ff6f5da5353796358f"
+          "sha256": "e0ef4644394a8bc9652957326d4ea54f5bfe7cd73ee4e314db2df2a45c92479c"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_fence_gate.json",
-          "sha256": "e370c53c9f934c4dcdb3145a86f46c72c4c83cdd80ecad88897460dd10d1ce76"
+          "sha256": "32f3df609942b78da26b52a7d27dfd940906e43adf2e607d3581fa87dcfce627"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_fence_gate.json",
-          "sha256": "62e39163351626d2c85ce401bacb898d10ec7c1aee9a9c948a7b61ac796d6ba9"
+          "sha256": "64b240f22ff55d2315a472e8e548000544aa18d2d272cb57d9b1d277f8040b9b"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_planks",
+      "id": "tel_lothlorien:mallorn_heartwood_planks",
       "slug": "mallorn_heartwood_planks",
       "name": "Golden Mallorn Planks",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_planks"
+        "tel_lothlorien:mallorn_heartwood_planks"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_planks/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_planks/obtain",
           "kind": "crafting",
           "text": "Strip a Mallorn Log or Mallorn Wood with an axe, then craft 4 Golden Mallorn Planks from 1 Stripped Mallorn Log or 1 Stripped Mallorn Wood at a crafting table.",
           "related": []
@@ -1311,38 +1311,38 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_planks.json",
-          "sha256": "75126bfb72393cbc81a6e89efff15ebd032a80c0c30d39c16984eb24dce918f8"
+          "sha256": "0caad1f8fb2c85ba7db9f24771ba023f30d17e702c8399c8be6879b7f904e832"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_planks.json",
-          "sha256": "8e611d173ca9a6e6c7f6e18e9c6332c4628cc56023299955ed1e8d475269509f"
+          "sha256": "af35ee80372eda74424116f2cf23f1d76da4ab93546e4f51889194dbc717d4f8"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_planks_from_stripped_log.json",
-          "sha256": "feb6c97b9f0fe855f6385420afd9de7615e4a5d482c2ecf32b94ecebc48d76df"
+          "sha256": "2130cb2d930f80aa1872e8ca7db78bb1d5554f6f81f171ab3308fe9502c6a635"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_planks_from_stripped_wood.json",
-          "sha256": "6c66cc2b0a943bd8b1c87a426f8a2d8c0494acda43e526c05f49e5dc7e89eed7"
+          "sha256": "79bbc453b7aec18fdc8764d7772357382d527a2bd8d83acab3f1d79e0278692e"
         },
         {
           "path": "lothlorien_bp/scripts/blocks.js",
-          "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
+          "sha256": "2c01f9690c88eabde4a15d0c42a19ba82d860064b3f34978735451dc1bb17a37"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_pressure_plate",
+      "id": "tel_lothlorien:mallorn_heartwood_pressure_plate",
       "slug": "mallorn_heartwood_pressure_plate",
       "name": "Golden Mallorn Pressure Plate",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_pressure_plate"
+        "tel_lothlorien:mallorn_heartwood_pressure_plate"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_pressure_plate/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_pressure_plate/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 2 Golden Mallorn Planks.",
           "related": []
@@ -1352,32 +1352,32 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_pressure_plate.json",
-          "sha256": "41e84cb02f0b39736f4376da7f5751d106676a39d1a73133b3f15ba426c44b3c"
+          "sha256": "302d7ceb72ff0ef0405fe7e944ffb05620cbb84f5f116e7e88e593d804b2ce59"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_pressure_plate.json",
-          "sha256": "a57c512c1ef25797854e837b02005c5352918041cd3f7598940cf7f489203687"
+          "sha256": "2df4226d6b776ecf3ae6ed01a7f11ffe08e23ba3e01d3eb44f400cdd4a85aeff"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_pressure_plate.json",
-          "sha256": "14d228bba940422c1be9e44c88c695ff656ecab684a49aee05ac500b73f98ad0"
+          "sha256": "463f05a38f090631bb9e2b06d13ce9d857e9d6e59a87058c8d9b3b6254127d43"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_slab",
+      "id": "tel_lothlorien:mallorn_heartwood_slab",
       "slug": "mallorn_heartwood_slab",
       "name": "Golden Mallorn Slab",
       "kind": "item",
       "aliases": [
-        "lothlorien:mallorn_heartwood_double_slab"
+        "tel_lothlorien:mallorn_heartwood_double_slab"
       ],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_slab"
+        "tel_lothlorien:mallorn_heartwood_slab"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_slab/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_slab/obtain",
           "kind": "crafting",
           "text": "Craft 6 at a crafting table from 3 Golden Mallorn Planks.",
           "related": []
@@ -1387,34 +1387,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_double_slab.json",
-          "sha256": "5590c4b02a18b30902908380e0720ab6dd6c86219de4e9ae6646f589969cee0e"
+          "sha256": "a28395d29f8d40e495e11c7add9f9822c779fe5e61d597bbc11987c886b5a48f"
         },
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_slab.json",
-          "sha256": "cbd60947de0c65d95a62f66c554ccb61b81f6ad2f7e5560ba93df8cea83d5b79"
+          "sha256": "0eef9404efee630df769c829020e2061e44a53e8006308159a38235f0fa2c7cc"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_slab.json",
-          "sha256": "b04cbf3b6e43f2cbcb31b715750a7a78c83a9a1ed4e74a99caaaf737809ae975"
+          "sha256": "7bd0330e90b7894e9b2fcb006bf990f814de8993da29c6eb350e4d0489520e32"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_slab.json",
-          "sha256": "cd115173b6599e7dda9d8683ef0e308a2ff7cc35382f353fb4bf194e39b33d9f"
+          "sha256": "4d03c1f25b2e7dd84bdb146c441df70d84e2064f5eb7ce72dc966b11a94bc096"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_stairs",
+      "id": "tel_lothlorien:mallorn_heartwood_stairs",
       "slug": "mallorn_heartwood_stairs",
       "name": "Golden Mallorn Stairs",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_stairs"
+        "tel_lothlorien:mallorn_heartwood_stairs"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_stairs/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_stairs/obtain",
           "kind": "crafting",
           "text": "Craft 4 at a crafting table from 6 Golden Mallorn Planks.",
           "related": []
@@ -1424,30 +1424,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_stairs.json",
-          "sha256": "b05068bfb7306d971a00a4190db11da19418d386f38d97ce941c444e3c743729"
+          "sha256": "2f6fb9db9e317f7921e9dca1c1b6187eed0efe2af2a148740a0d5da2b6b04f3e"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_stairs.json",
-          "sha256": "b620249d5a389e3eaa560c16e8b6d82a2d326e3fd76050cd3fe788ef810deeeb"
+          "sha256": "3c4f054257457f946f8dfebf8fde722791825523fb2031069efe7183e3c343c5"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_stairs.json",
-          "sha256": "2e2e785ae33e574fdf4e3451ab1d12beefd172a6c309f04ced9d94cf65ad0669"
+          "sha256": "6d45707c679b7f9f5886b33c0acd751bea6843a057b6fb2c2854e4a771b3ecc4"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_heartwood_trapdoor",
+      "id": "tel_lothlorien:mallorn_heartwood_trapdoor",
       "slug": "mallorn_heartwood_trapdoor",
       "name": "Golden Mallorn Trapdoor",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_heartwood_trapdoor"
+        "tel_lothlorien:mallorn_heartwood_trapdoor"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_heartwood_trapdoor/obtain",
+          "id": "tel_lothlorien:mallorn_heartwood_trapdoor/obtain",
           "kind": "crafting",
           "text": "Craft 2 at a crafting table from 6 Golden Mallorn Planks.",
           "related": []
@@ -1457,30 +1457,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_heartwood_trapdoor.json",
-          "sha256": "989a9bcc3d1e3a09e46c2b81dd82cb4f6a5516fb06d2a8d44214168cf31ce333"
+          "sha256": "80a05edfcaa87de593a2ee5583c226680a6750a15c0294d8bb129f7ee5a9f12a"
         },
         {
           "path": "lothlorien_bp/items/mallorn_heartwood_trapdoor.json",
-          "sha256": "11407177a9169a1736195530dc0386a54267ed2da1fb4a1480cf734539eb8cc7"
+          "sha256": "d6e6c15492b00503fecab6bcfd0906b8fdb9bc5d3d5b25650251e90c1da8f028"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_heartwood_trapdoor.json",
-          "sha256": "0470067c48cd7276ac473d0a5e7b8017c9d69edf18d6ae2a166f8f8a5d7f0f71"
+          "sha256": "0aea25ab03061ce9929e8c3f4d4a89aeeec238d0f30332ecb6aaefdf0894a8df"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_leaf_carpet",
+      "id": "tel_lothlorien:mallorn_leaf_carpet",
       "slug": "mallorn_leaf_carpet",
       "name": "Mallorn Leaf Litter",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_leaf_carpet"
+        "tel_lothlorien:mallorn_leaf_carpet"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_leaf_carpet/obtain",
+          "id": "tel_lothlorien:mallorn_leaf_carpet/obtain",
           "kind": "crafting",
           "text": "Lies on the forest floor under Mallorn trees; breaking a patch gives back all its pieces (1 to 4). You can also craft it from Golden Mallorn Leaves, smelt Mallorn Leaves or Golden Mallorn Leaves in a furnace.",
           "related": []
@@ -1490,58 +1490,58 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_leaf_carpet.json",
-          "sha256": "87398ea71bffa60b1c7e5cd6ff852585b5995e42bd17703cd31a5ea023018cca"
+          "sha256": "efa0e13c2d28f733638d614ef4b9ed71e6cab26d48fa7fff1abe3ed2cd0b941b"
         },
         {
           "path": "lothlorien_bp/items/mallorn_leaf_carpet.json",
-          "sha256": "c6aa01a99fbb43f2af1b3f81ae1839fb7927590c76550823f7a6ee18bfc2d432"
+          "sha256": "7542b8b8d75a8d921b3dea4a5c8e5fe865c0586ef9a73a345f8533ef2cacc038"
         },
         {
           "path": "lothlorien_bp/features/mallorn_leaf_carpet_scatter_feature.json",
-          "sha256": "a4c7cb54056ae8c35ab60023ef1b3188d0e2a1dd43113b385c8f4a60cd72e70a"
+          "sha256": "1bdd57f597d0c5ab205c0efcf6e11482489fb54806973d2ce512371ea39ef9ed"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_leaf_carpet.json",
-          "sha256": "c386b5f0a5d6f0b4b08b40c6c4661d99ef801a36ed88562db6e506471a06053b"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_leaf_carpet.json",
+          "sha256": "191ac239a3109af355af9cc2e4a152ba29c2a020f248f0f5f5e180b35f88f6f9"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_leaf_carpet_2.json",
-          "sha256": "c97e928f9e91ca93d8adfe70e352090170b09340807c7ef1815a630bafc9f666"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_leaf_carpet_2.json",
+          "sha256": "06a548362571a0fdb3e5b99b340eca74664ff1fc2a6174fa381e482b894ed36a"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_leaf_carpet_3.json",
-          "sha256": "1581a0acba7d9f9e7b2de96b3c470dbe604768d4d522b3eadbdd7f2c2c47058c"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_leaf_carpet_3.json",
+          "sha256": "4e1dd5dde6353d2bb02090fa657498387fd684596bd1eb186849830b7feb19f9"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_leaf_carpet_4.json",
-          "sha256": "79db0959d6776267fdf2e3c84ba31ea80328a15a9a3a39b5a9256c0a5bf41557"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_leaf_carpet_4.json",
+          "sha256": "4a17cfc0fa316a6649f788f75d50db3384ce1ab1fc34c74b0d15fd63c3b0abb5"
         },
         {
           "path": "lothlorien_bp/recipes/furnace_mallorn_golden_leaves.json",
-          "sha256": "710b3126df8e95e9e5cb2d177a48a07bd86da7557d638ef53bd1b6049a9af4bf"
+          "sha256": "dcd228f0e36a409747e275476da89b791f251c0ff683c5338567f6a96107e2c2"
         },
         {
           "path": "lothlorien_bp/recipes/furnace_mallorn_leaves.json",
-          "sha256": "62a6e1021848b0870c4586a391a0640004793920e1ec4b2049777182db6efa34"
+          "sha256": "4506a35d21716921e92abdbb0c4e854e98f7766c0899e41ae04bab935d174c90"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_leaf_litter_from_golden_leaves.json",
-          "sha256": "84353dc8b52bc054a9fa76849c3b6b9a2b5e76f668e059da50df5019053c5435"
+          "sha256": "d9597fccb2bd8fcc4f70d9439ec5b76453803f25c68a9655e83d909eea210b56"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_leaves",
+      "id": "tel_lothlorien:mallorn_leaves",
       "slug": "mallorn_leaves",
       "name": "Mallorn Leaves",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_leaves"
+        "tel_lothlorien:mallorn_leaves"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_leaves/obtain",
+          "id": "tel_lothlorien:mallorn_leaves/obtain",
           "kind": "gathering",
           "text": "Grows on Mallorn trees in Lothlórien and on trees you grow from Mallorn Acorns. Collect the leaf block with shears or a Silk Touch tool; broken any other way, it can drop sticks or Mallorn Acorns instead.",
           "related": []
@@ -1551,19 +1551,19 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_leaves.json",
-          "sha256": "6f5dbd810bf85cfffae3e6a76f579cccd10fc9514bac523fa7bdbad71a53956d"
+          "sha256": "db65ea40242d9a039e245a9a7a3886c48934e1d740be1ec6ff852689a1c92cbf"
         },
         {
           "path": "lothlorien_bp/items/mallorn_leaves.json",
-          "sha256": "a786dc00e3dc16099c84d8447f5d1ae713333e91670b45ce049918fdc90bd1f5"
+          "sha256": "1f32df2bcf2353b42e80e103cc743d33864929498fffc2ef92dba70cbaa202ff"
         },
         {
           "path": "lothlorien_bp/feature_rules/mallorn_trees_feature_rules.json",
-          "sha256": "0ca2333ee4001ca757eca4d6bd1d27bc156fa9e19c2f0c0a88b244051a05596c"
+          "sha256": "6636466d30894ceed9bc5c848e76c01c6654cf42a6bd594c2bbbc7fd2e25c0b9"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/mallorn_leaves.json",
-          "sha256": "208fa674bed07587a09e53809ec79c6d2d795c093822194bb77c3579535cb7c2"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/mallorn_leaves.json",
+          "sha256": "c8e3eeceb5abc2ea47a1fb72756a2fc6d1b0ae87ef8b341fbfefec380b888b78"
         },
         {
           "path": "lothlorien_bp/scripts/mallorn_tree.js",
@@ -1571,22 +1571,22 @@
         },
         {
           "path": "lothlorien_bp/scripts/trees.js",
-          "sha256": "e805bb75d1b93c1d8871d0e00c66293f22bce05e428ab675816216ff6a599cd2"
+          "sha256": "671989f21ef0049ae09a99b1e26cfd85aedcb26798ebfb000b80559e63911ad5"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_log",
+      "id": "tel_lothlorien:mallorn_log",
       "slug": "mallorn_log",
       "name": "Mallorn Log",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_log"
+        "tel_lothlorien:mallorn_log"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_log/obtain",
+          "id": "tel_lothlorien:mallorn_log/obtain",
           "kind": "gathering",
           "text": "Cut it from Mallorn trees in Lothlórien, or grow your own trees from Mallorn Acorns. Woodwrights also sell logs.",
           "related": []
@@ -1596,15 +1596,15 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_log.json",
-          "sha256": "602f71bd65c592d7fb81ac01c67c6ba0cd16d8c037be0070fb60bff1b1cf4556"
+          "sha256": "96606d3bedd0e97f521c8345952c6018a477ee64e2258f18648428a46fabb8bc"
         },
         {
           "path": "lothlorien_bp/items/mallorn_log.json",
-          "sha256": "55b57b07e2d02b004fbb50bf29748bda499934f73ff43801a08b6dce7ba37df7"
+          "sha256": "f6b7a81d84a8c359432ba805e6c0b479f154c4a117389df6c21c41ecb10da6e3"
         },
         {
           "path": "lothlorien_bp/feature_rules/mallorn_trees_feature_rules.json",
-          "sha256": "0ca2333ee4001ca757eca4d6bd1d27bc156fa9e19c2f0c0a88b244051a05596c"
+          "sha256": "6636466d30894ceed9bc5c848e76c01c6654cf42a6bd594c2bbbc7fd2e25c0b9"
         },
         {
           "path": "lothlorien_bp/scripts/mallorn_tree.js",
@@ -1612,28 +1612,28 @@
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         },
         {
           "path": "lothlorien_bp/scripts/trees.js",
-          "sha256": "e805bb75d1b93c1d8871d0e00c66293f22bce05e428ab675816216ff6a599cd2"
+          "sha256": "671989f21ef0049ae09a99b1e26cfd85aedcb26798ebfb000b80559e63911ad5"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_nectar",
+      "id": "tel_lothlorien:mallorn_nectar",
       "slug": "mallorn_nectar",
       "name": "Mallorn Nectar",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_nectar"
+        "tel_lothlorien:mallorn_nectar"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_nectar/obtain",
+          "id": "tel_lothlorien:mallorn_nectar/obtain",
           "kind": "gathering",
-          "text": "Use an empty glass bottle on a full Nectar Bloom, one that has refilled through all {{lothlorien:rule/nectar-stage}} stages. The bloom empties and starts refilling. Great Mallorn flet chests can also hold nectar.",
+          "text": "Use an empty glass bottle on a full Nectar Bloom, one that has refilled through all {{tel_lothlorien:rule/nectar-stage}} stages. The bloom empties and starts refilling. Great Mallorn flet chests can also hold nectar.",
           "related": []
         }
       ],
@@ -1641,34 +1641,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/mallorn_nectar.json",
-          "sha256": "81c21a65ca466be634ca235677f3c98a192a60dde0f72aa0da56e1c6ff866aa6"
+          "sha256": "0b09b17c949627d1ac887fab412d78b4bc157f60461eb0c32ac603a0ec087776"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/mallorn_flet.json",
-          "sha256": "522d47014f3c0b665d290cb98e6f9befceb0e2d755808041c3e8c6c0cd00d5c8"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json",
+          "sha256": "5e928adb5e10d6ccd4e2955cb8ca5395c030caca3234072c3a103034506af7cf"
         },
         {
           "path": "lothlorien_bp/scripts/nectar.js",
-          "sha256": "fd89899c0ff74e6269de8bc960df338342e72c3c5dbc23ee995648fec98b708a"
+          "sha256": "fef77cfcc980204ba7223108ede022d3ff4858282a697a7f6fcb80d2cb87b36e"
         },
         {
           "path": "lothlorien_bp/scripts/nectar_rules.js",
-          "sha256": "b42376424523de46292379da7f9d798254ef73745d4afb9568eef74d37b8832a"
+          "sha256": "54a7e73fac7c981305e60421a98058e06ecb294310aa714cd628352a96a58699"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_planks",
+      "id": "tel_lothlorien:mallorn_planks",
       "slug": "mallorn_planks",
       "name": "Mallorn Planks",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_planks"
+        "tel_lothlorien:mallorn_planks"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_planks/obtain",
+          "id": "tel_lothlorien:mallorn_planks/obtain",
           "kind": "crafting",
           "text": "Craft 4 at a crafting table from 1 Mallorn Log or 1 Mallorn Wood.",
           "related": []
@@ -1678,34 +1678,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_planks.json",
-          "sha256": "7b2c6265609e9f558bf1f49e16428f84bb2db6d0cb11db5fd1d656428b8eae17"
+          "sha256": "49f70abaca440a778eda9b10a95a2c0b6570b5b99007169461d3030faad2580f"
         },
         {
           "path": "lothlorien_bp/items/mallorn_planks.json",
-          "sha256": "752e6cf9d9332b2cb879c3ac8c4f0c87a3698531bc1db661a901a49a9d2aaead"
+          "sha256": "62b3763731b4403afdbcf09669d0a2129b42723004a7585013a686b1f2ad3714"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_planks_from_log.json",
-          "sha256": "6f1a8053a12c3f40ede64918d9f4c8a4d6d2460e83e1ab451122a7dd3e0c70dc"
+          "sha256": "27437a742f7f4b60894eb5f891f1f6118c199405393eed9546e75bc4b99e3818"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_planks_from_wood.json",
-          "sha256": "79e59ccca285043df026be3f49bc9481d2ca1e6e62513a433bb036ebd374102e"
+          "sha256": "fb2d25bba37ecfdd236f6aa798e4e7ead0da34a06582ad1b1a7cc275b871e863"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_pressure_plate",
+      "id": "tel_lothlorien:mallorn_pressure_plate",
       "slug": "mallorn_pressure_plate",
       "name": "Mallorn Pressure Plate",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_pressure_plate"
+        "tel_lothlorien:mallorn_pressure_plate"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_pressure_plate/obtain",
+          "id": "tel_lothlorien:mallorn_pressure_plate/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from 2 Mallorn Planks.",
           "related": []
@@ -1715,32 +1715,32 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_pressure_plate.json",
-          "sha256": "02ebc24bbffe2be97817e8a6e9098ac2d3a5f612b04dcc745bf1798b807e7998"
+          "sha256": "697f93c6fd2e65b8bc5fbaed583c7a90f5c4250ca318bbfff12265b0be0ec15f"
         },
         {
           "path": "lothlorien_bp/items/mallorn_pressure_plate.json",
-          "sha256": "42d4a8a445171d46a5445583928ec2f9ba41a0e558c485aefe89bd5905cc582d"
+          "sha256": "484a9e8a3d6cd9d4578dc7ad1936673115088a4caece45922ce8d82dff1b97ae"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_pressure_plate.json",
-          "sha256": "c0c3c907744f6beaa757d31529b0a18dfe44608106386cc6ac1e5056a9643e8d"
+          "sha256": "0bbf05e491f11c0a77b78fb13da9c9dad5d73cf1c66ffd2cfe0e048ea8b8cb2d"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_slab",
+      "id": "tel_lothlorien:mallorn_slab",
       "slug": "mallorn_slab",
       "name": "Mallorn Slab",
       "kind": "item",
       "aliases": [
-        "lothlorien:mallorn_double_slab"
+        "tel_lothlorien:mallorn_double_slab"
       ],
       "nativeIds": [
-        "lothlorien:mallorn_slab"
+        "tel_lothlorien:mallorn_slab"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_slab/obtain",
+          "id": "tel_lothlorien:mallorn_slab/obtain",
           "kind": "crafting",
           "text": "Craft 6 at a crafting table from 3 Mallorn Planks.",
           "related": []
@@ -1750,34 +1750,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_double_slab.json",
-          "sha256": "a8952a1fd62046daab307b054b59201524fa8344581ffef4d48e7c8e84508abf"
+          "sha256": "c57233d09728691b96c1f42a0a762f7b83aee8977c3120e09dbf54056f01e79f"
         },
         {
           "path": "lothlorien_bp/blocks/mallorn_slab.json",
-          "sha256": "9f4a947aa11e446922ec8491139f40e062253fe4adfd8ba584a5313171731472"
+          "sha256": "436166b655ac324aa8fc03e56d5c5bf67884575cdbf3a3cd3204914c7414d66e"
         },
         {
           "path": "lothlorien_bp/items/mallorn_slab.json",
-          "sha256": "084f11a72d1cfeaad160765e47485aaa481a16cd209bc94a72a5eaeed063c620"
+          "sha256": "ff7179317cd4c21a3e3c345b9e35645e20b11e90639ab181a8eab29cad1fcd01"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_slab.json",
-          "sha256": "5692823bf70d0ee7f0fbb34361206ca048e7d573cc685d636f7dc278c6a5971f"
+          "sha256": "ae5727dc8ad5d68ec808c7ac6d552de269524511bd4d4911689f5535d29c0086"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_stairs",
+      "id": "tel_lothlorien:mallorn_stairs",
       "slug": "mallorn_stairs",
       "name": "Mallorn Stairs",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_stairs"
+        "tel_lothlorien:mallorn_stairs"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_stairs/obtain",
+          "id": "tel_lothlorien:mallorn_stairs/obtain",
           "kind": "crafting",
           "text": "Craft 4 at a crafting table from 6 Mallorn Planks.",
           "related": []
@@ -1787,30 +1787,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_stairs.json",
-          "sha256": "5e3cd7cacb36d4fb4fa63c354644a737a103d3235fafa3e996b5cc1193c5b064"
+          "sha256": "a361b1a542536981fa174d36e892690aa127cb4aa0bb1c856e906fd9dedabc11"
         },
         {
           "path": "lothlorien_bp/items/mallorn_stairs.json",
-          "sha256": "7d2ca69e1595d33d0b691015c8d6951ba9f0f84603e84166e26481d07513d8dd"
+          "sha256": "45b104f88642a7e6e85106f559b995dacaf12651a4ededecbd22fcb319318673"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_stairs.json",
-          "sha256": "899f3f736e9c8aeef45f1b2aeb0e9f2d8812df672c950353fdeae4584c66e0df"
+          "sha256": "85783a3d27b18d56235e5d414fd214293642583711251577aecb46dd7867125d"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_stripped_log",
+      "id": "tel_lothlorien:mallorn_stripped_log",
       "slug": "mallorn_stripped_log",
       "name": "Stripped Mallorn Log",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_stripped_log"
+        "tel_lothlorien:mallorn_stripped_log"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_stripped_log/obtain",
+          "id": "tel_lothlorien:mallorn_stripped_log/obtain",
           "kind": "gathering",
           "text": "Use an axe on a Mallorn Log.",
           "related": []
@@ -1820,30 +1820,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_stripped_log.json",
-          "sha256": "88e3571308b0c1d5d15c29a60249af1287de5c2a01abffc57d089e389ccdbe72"
+          "sha256": "2c41693ca7ba17eec85e5688e7b9d4f5326a7020a7f3046cf883c1a93c390b85"
         },
         {
           "path": "lothlorien_bp/items/mallorn_stripped_log.json",
-          "sha256": "c32b5f748c85d68ca2f802ef4d51b9f20c428b1a9ee8668d59df69f65c4e0c00"
+          "sha256": "be92d8919208197921dc02b4016c16f712d2cede8ef9ce8f23940e4bfbffa4a6"
         },
         {
           "path": "lothlorien_bp/scripts/blocks.js",
-          "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
+          "sha256": "2c01f9690c88eabde4a15d0c42a19ba82d860064b3f34978735451dc1bb17a37"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_stripped_wood",
+      "id": "tel_lothlorien:mallorn_stripped_wood",
       "slug": "mallorn_stripped_wood",
       "name": "Stripped Mallorn Wood",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_stripped_wood"
+        "tel_lothlorien:mallorn_stripped_wood"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_stripped_wood/obtain",
+          "id": "tel_lothlorien:mallorn_stripped_wood/obtain",
           "kind": "crafting",
           "text": "Use an axe on Mallorn Wood, or craft 3 at a crafting table from 4 Stripped Mallorn Logs.",
           "related": []
@@ -1853,34 +1853,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_stripped_wood.json",
-          "sha256": "29ebd2c3c737061f3ec78951feacdc7e7e6667d02d7a28329bace0c41281ee2d"
+          "sha256": "82ad36a37d13a134d047b3ac2fb08a19ae2972f3b3654787c88838d8be01ad30"
         },
         {
           "path": "lothlorien_bp/items/mallorn_stripped_wood.json",
-          "sha256": "60d219a7604e226b543535edc8044e9a4ff825bb1b7debe0f9b852bc3ab8fc97"
+          "sha256": "59eae5977c19c73a616297c3692411cb749a003f6fb4ac2326b8f2ea510dda07"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_stripped_wood_from_stripped_log.json",
-          "sha256": "a91b1d3f844ed0d31b95c2a169954441f6d2b0bbdc13d3706546cf8095e2c272"
+          "sha256": "9d73453cf8ad7900fe5202cea105d9c5c85f0370d881878c9b84d125f202c518"
         },
         {
           "path": "lothlorien_bp/scripts/blocks.js",
-          "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
+          "sha256": "2c01f9690c88eabde4a15d0c42a19ba82d860064b3f34978735451dc1bb17a37"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_trapdoor",
+      "id": "tel_lothlorien:mallorn_trapdoor",
       "slug": "mallorn_trapdoor",
       "name": "Mallorn Trapdoor",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_trapdoor"
+        "tel_lothlorien:mallorn_trapdoor"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_trapdoor/obtain",
+          "id": "tel_lothlorien:mallorn_trapdoor/obtain",
           "kind": "crafting",
           "text": "Craft 2 at a crafting table from 6 Mallorn Planks.",
           "related": []
@@ -1890,30 +1890,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_trapdoor.json",
-          "sha256": "01eb8b48e4b1f5e457fb05eefb1895f6c7be65b6fd7731cff1334f3e20c68411"
+          "sha256": "ed4bbbc7c0d4f027b844d50057046f07b910c2e51ca1629bffd38116a4176cc2"
         },
         {
           "path": "lothlorien_bp/items/mallorn_trapdoor.json",
-          "sha256": "122b824de6f4c9cd45d79b8a6cd49285ab7efea74e3ca0369491703d4f299d93"
+          "sha256": "dcfed59bf89fd3d2c0308bed541e674dd240f043b752f6c8be2b404ec36078f2"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_trapdoor.json",
-          "sha256": "6a68678277aa90677ca8484af3b06cd831e2024f37be9c8e8fed9b38bb24b608"
+          "sha256": "9cce9a45969c0135abe95465ae0318e6b2eeac6d55f491617a79045a124f4a71"
         }
       ]
     },
     {
-      "id": "lothlorien:mallorn_wood",
+      "id": "tel_lothlorien:mallorn_wood",
       "slug": "mallorn_wood",
       "name": "Mallorn Wood",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:mallorn_wood"
+        "tel_lothlorien:mallorn_wood"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:mallorn_wood/obtain",
+          "id": "tel_lothlorien:mallorn_wood/obtain",
           "kind": "crafting",
           "text": "Craft 3 at a crafting table from 4 Mallorn Logs.",
           "related": []
@@ -1923,30 +1923,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/mallorn_wood.json",
-          "sha256": "a455de37a5978e123bfa4d75b074e314f035e1be87a55878826ca82d0ffe2345"
+          "sha256": "c8f82c1849bb09d9472b9fc089f4a0b0e5c2bf09e18a3d7d5c58163feaa6876e"
         },
         {
           "path": "lothlorien_bp/items/mallorn_wood.json",
-          "sha256": "35cf806b17bc1a01038da37d3cf47d7172799b8ede8e243b256995d8c442a294"
+          "sha256": "9629a711b3fd854a43f4e26386a9b40974782a6031e8bf83be4b627fcfd62742"
         },
         {
           "path": "lothlorien_bp/recipes/mallorn_wood_from_log.json",
-          "sha256": "3e5998bb93325776cd81f06255097cbd0205c1e2217e7ddce74708346eaa4067"
+          "sha256": "6715ebff9d67a57dc42c528966529d81345a6ab40fb47816ec5dcf53c243ec09"
         }
       ]
     },
     {
-      "id": "lothlorien:miruvor",
+      "id": "tel_lothlorien:miruvor",
       "slug": "miruvor",
       "name": "Miruvor Skin",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:miruvor"
+        "tel_lothlorien:miruvor"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:miruvor/obtain",
+          "id": "tel_lothlorien:miruvor/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from an Empty Miruvor Skin, 3 Athelas Salves, 2 Elanor, 2 Niphredil and 1 Mallorn Nectar; you get the 4 glass bottles back. Healers sell it once you have Elf-friend Renown, and Great Mallorn flet chests and root-shrine chests can hold it.",
           "related": []
@@ -1956,40 +1956,40 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/miruvor.json",
-          "sha256": "c8abc79fa686aa77f0c84d091d0e0df8330b87a61eb6d2499c71104e9d5ccdce"
+          "sha256": "c603b1cfcf0135b300a5fa5508dbc0a086b83771ee6d8c07725864d84ba59484"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/mallorn_flet.json",
-          "sha256": "522d47014f3c0b665d290cb98e6f9befceb0e2d755808041c3e8c6c0cd00d5c8"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json",
+          "sha256": "5e928adb5e10d6ccd4e2955cb8ca5395c030caca3234072c3a103034506af7cf"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/root_shrine.json",
-          "sha256": "150e297866eac8b2ef4656a3681abe63f63c52608e45b9111846620524fd01e7"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/root_shrine.json",
+          "sha256": "e20752ed26ccc6bb85fd32278bb8f1192093e7964a13525ab64bc68c6ee2a999"
         },
         {
           "path": "lothlorien_bp/recipes/miruvor.json",
-          "sha256": "8fee27617379ee54cef85cf4a8cf50d6ac1c700bbfa95fe5a2f52be0fa998b70"
+          "sha256": "d70e9196d51ae99f7c80b6691fe56c5f36cc2b1d468a89b9fdbff5b15e48f054"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:morning_dew",
+      "id": "tel_lothlorien:morning_dew",
       "slug": "morning_dew",
       "name": "Bottle of Morning Dew",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:morning_dew"
+        "tel_lothlorien:morning_dew"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:morning_dew/obtain",
+          "id": "tel_lothlorien:morning_dew/obtain",
           "kind": "gathering",
-          "text": "Fill a Dew Bottle with {{lothlorien:rule/dew-drops}} drops of dew from Mallorn Leaf Litter or Mallorn Blossom under Mallorn Leaves. Dew forms only from the end of the night into the early morning. Lamplighters also sell it, and the decorated pot at a root shrine holds one.",
+          "text": "Fill a Dew Bottle with {{tel_lothlorien:rule/dew-drops}} drops of dew from Mallorn Leaf Litter or Mallorn Blossom under Mallorn Leaves. Dew forms only from the end of the night into the early morning. Lamplighters also sell it, and the decorated pot at a root shrine holds one.",
           "related": []
         }
       ],
@@ -1997,38 +1997,38 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/morning_dew.json",
-          "sha256": "5ea33e373c95b7e9457dbbdac7e25a7f09f755f3de6f39e3a04b83861e9f34d3"
+          "sha256": "31c7c010026f6ac74d7ae9708e08b552eb849683e08eca65ce71d9be444d4122"
         },
         {
           "path": "lothlorien_bp/scripts/dew.js",
-          "sha256": "0e0b83d769c963fc7f60d4cec1d4aa23e885199f622cf25c05ddc02421222a9c"
+          "sha256": "048860f4d1e85d0f3c7c6e1d13cfcf4c49696781ed20b71ebbe82c0ca4498d2a"
         },
         {
           "path": "lothlorien_bp/scripts/dew_rules.js",
-          "sha256": "869d00bfe9bff61d358b74254d5d032301f35444593e48fe39a29a5138aba68c"
+          "sha256": "0d7bc5611031c8356fc4f438c446f09af3f9e1d55b5e0b2e8f2c603fd237c862"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure",
-          "sha256": "899333fd5462971eecd809b6f0b999241f8d68c7dac4359ead5d044bf1a54d80"
+          "path": "lothlorien_bp/structures/tel_lothlorien/root_shrine_01.mcstructure",
+          "sha256": "d54feeb052304069741f88e8f463afe2bf31e0a607f848f1c431349144d281c1"
         }
       ]
     },
     {
-      "id": "lothlorien:nectar_bloom",
+      "id": "tel_lothlorien:nectar_bloom",
       "slug": "nectar_bloom",
       "name": "Nectar Bloom",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:nectar_bloom"
+        "tel_lothlorien:nectar_bloom"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:nectar_bloom/obtain",
+          "id": "tel_lothlorien:nectar_bloom/obtain",
           "kind": "gathering",
           "text": "Hangs under the leaves of Mallorn trees. Collect it with shears or a Silk Touch tool; broken any other way, it drops nothing. Gardeners sell it once you have Trusted Renown. Ground Squirrels can bring one as a gift.",
           "related": []
@@ -2038,46 +2038,46 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/nectar_bloom.json",
-          "sha256": "2d7381c2a91810fa11c7fc42b073aab26616a82378d8c66fbc82fa69dbbe0094"
+          "sha256": "47256d8567ae5a0037ab7d7dcfaff430f23e386e842ce7701a31fc23120501f0"
         },
         {
           "path": "lothlorien_bp/items/nectar_bloom.json",
-          "sha256": "47998a2ec57816431ffabe58753b6ca63f0aaf8188e4af309c89196c52837068"
+          "sha256": "b267edb1f1a0a8feb5eb3b5e218c2e8193017ae334dabe7019b338d719f5708a"
         },
         {
           "path": "lothlorien_bp/features/nectar_bloom_scatter_feature.json",
-          "sha256": "f2c811fcc8d0c75fd71ad0594973e0c68ab90046c35eb5fc9034eae268767610"
+          "sha256": "97d36cdfcd76d39e1b6b4bbc62657cb031356c9f222c11144cee3e640930184c"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/nectar_bloom.json",
-          "sha256": "63d6477cef2ca1fb8465597b9ac2048f8a26800620403eb304c97132680ecb09"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/nectar_bloom.json",
+          "sha256": "c5b1ee88705b6cb5d4f5fde4f370dc90c6d7748e7d3530b52d39a453c5a2c1de"
         },
         {
-          "path": "lothlorien_bp/loot_tables/gifts/squirrel.json",
-          "sha256": "3a3278d3040a77213a34601e9d92899544e953635085b75dd86cd5900789adcb"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/gifts/squirrel.json",
+          "sha256": "469df372ab73f01807d51e45e883386f656b0d89e3707eb75da6f14988801396"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:chrysalis",
+      "id": "tel_lothlorien:chrysalis",
       "slug": "chrysalis",
       "name": "Chrysalis",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:chrysalis"
+        "tel_lothlorien:chrysalis"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:chrysalis/obtain",
+          "id": "tel_lothlorien:chrysalis/obtain",
           "kind": "gift",
           "text": "Ground Squirrels often bring one back from an errand: about every other gift is a Chrysalis.",
           "related": [
-            "lothlorien:squirrel"
+            "tel_lothlorien:squirrel"
           ]
         }
       ],
@@ -2085,30 +2085,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/chrysalis.json",
-          "sha256": "cd23dcb7ef2a6a4c34c79280a964a53880f7cdace6b6460e9705d79a9e0569a9"
+          "sha256": "379bcc3ce6f8dd154330adb2901dc1f88fab0debbc12da4311ee1b58adb17f0d"
         },
         {
           "path": "lothlorien_bp/items/chrysalis.json",
-          "sha256": "f00c0df69b6f93d53065a59a1ff4d1bb4ddc96034162739140f8909b2d27c84f"
+          "sha256": "2a12bbcc5b21fd48acf0b3452df5f9e79435cc9bb06cb5adff93f55cdbb78c18"
         },
         {
-          "path": "lothlorien_bp/loot_tables/gifts/squirrel.json",
-          "sha256": "3a3278d3040a77213a34601e9d92899544e953635085b75dd86cd5900789adcb"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/gifts/squirrel.json",
+          "sha256": "469df372ab73f01807d51e45e883386f656b0d89e3707eb75da6f14988801396"
         }
       ]
     },
     {
-      "id": "lothlorien:niphredil",
+      "id": "tel_lothlorien:niphredil",
       "slug": "niphredil",
       "name": "Niphredil",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:niphredil"
+        "tel_lothlorien:niphredil"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:niphredil/obtain",
+          "id": "tel_lothlorien:niphredil/obtain",
           "kind": "gathering",
           "text": "Grows wild on the Lothlórien forest floor, often in patches. Use bone meal on one to spread more onto nearby ground; bone meal on grass inside Lothlórien can also grow woodland flowers. Gardeners sell it, and flower-garden supply barrels can hold it.",
           "related": []
@@ -2118,23 +2118,23 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/niphredil.json",
-          "sha256": "57f8b6d0a3522926149d57cb7dad0f60f4bf9c70cf9ce031a1a1336fa4b28c3d"
+          "sha256": "9c542d5570a9a98e21caaf966d24f997a5fcfdcc8f8a519184b36a23cf859384"
         },
         {
           "path": "lothlorien_bp/items/niphredil.json",
-          "sha256": "88b1a5b293db80274415e99677e52ebb3837e624509875bea8cd835ccb85b941"
+          "sha256": "f5ca31026f638bfe24c81dcda78b45da98ef75fc2abded518a23c1780f80ded2"
         },
         {
           "path": "lothlorien_bp/feature_rules/niphredil_patch_feature_rules.json",
-          "sha256": "c372d8855709e20e3c381c348f246c181ca6ab2eddcc6ec06cc788b38fc7e8af"
+          "sha256": "e69842e9402e14bb77dded0f420a17c0dc56b6fe4ab48155964909bb53cf3005"
         },
         {
           "path": "lothlorien_bp/feature_rules/niphredil_sparse_feature_rules.json",
-          "sha256": "b9aa566804113dc3503b5e7c71e198f13e2fd0577949a63460aab79cf5c286f4"
+          "sha256": "f2eb95fcdc58851d5b7b2c676b944847f97192406ce85cf56d79c98a01c59ec6"
         },
         {
-          "path": "lothlorien_bp/loot_tables/chests/flower_garden.json",
-          "sha256": "eb703427e368d07b65d9fae7489b4027cbc2e36d443c5ede7a0e8b1feee81917"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/flower_garden.json",
+          "sha256": "625b31202478773139214d7393f626cbc9cb194c88cd4784010c85f1ffad6122"
         },
         {
           "path": "lothlorien_bp/scripts/bonemeal.js",
@@ -2142,28 +2142,28 @@
         },
         {
           "path": "lothlorien_bp/scripts/flora_table.js",
-          "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
+          "sha256": "85dd330aded2c36e4d6680f569a50434eee14cf7c77bf15cc5de7ad072517e54"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:phial_of_galadriel",
+      "id": "tel_lothlorien:phial_of_galadriel",
       "slug": "phial_of_galadriel",
       "name": "Phial of Galadriel",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:phial_of_galadriel"
+        "tel_lothlorien:phial_of_galadriel"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:phial_of_galadriel/obtain",
+          "id": "tel_lothlorien:phial_of_galadriel/obtain",
           "kind": "gathering",
-          "text": "Buy it from a Lamplighter for 32 emeralds once you are a Friend (Harmony +{{lothlorien:rule/friend-harmony}}) with Elf-friend Renown.",
+          "text": "Buy it from a Lamplighter for 32 emeralds once you are a Friend (Harmony +{{tel_lothlorien:rule/friend-harmony}}) with Elf-friend Renown.",
           "related": []
         }
       ],
@@ -2171,32 +2171,32 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/phial_of_galadriel.json",
-          "sha256": "805007197734433ea2f35a6db86e0847302b73585d2c82b5f803191b239cf984"
+          "sha256": "931d9c8c323e9919d1f9bd5abc88df1137eb941c94838f8ef10c989b8f625139"
         },
         {
           "path": "lothlorien_bp/scripts/gift_rules.js",
-          "sha256": "cdba138428ad7ee2619bfa278bb75924d595aca1a3cdce61cdb41ba3fadf3273"
+          "sha256": "5adeb6e5179333441f0659ff1190a67bfda5bc38a32c7d47da461440398db22c"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:silver_belt",
+      "id": "tel_lothlorien:silver_belt",
       "slug": "silver_belt",
       "name": "Silver Belt",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:silver_belt"
+        "tel_lothlorien:silver_belt"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:silver_belt/obtain",
+          "id": "tel_lothlorien:silver_belt/obtain",
           "kind": "gathering",
-          "text": "Buy it from a Healer for 32 emeralds once you are a Friend (Harmony +{{lothlorien:rule/friend-harmony}}) with Elf-friend Renown.",
+          "text": "Buy it from a Healer for 32 emeralds once you are a Friend (Harmony +{{tel_lothlorien:rule/friend-harmony}}) with Elf-friend Renown.",
           "related": []
         }
       ],
@@ -2204,30 +2204,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/silver_belt.json",
-          "sha256": "206ec317e6caa5ca4fd34bb9844333a7761c8a1ae794382752ad28c9478fdb8a"
+          "sha256": "448e96b22a0857c0932af748e9f33f31da83ecdba072cfb6eaa8a8ee12043852"
         },
         {
           "path": "lothlorien_bp/scripts/gift_rules.js",
-          "sha256": "cdba138428ad7ee2619bfa278bb75924d595aca1a3cdce61cdb41ba3fadf3273"
+          "sha256": "5adeb6e5179333441f0659ff1190a67bfda5bc38a32c7d47da461440398db22c"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:star_canopy",
+      "id": "tel_lothlorien:star_canopy",
       "slug": "star_canopy",
       "name": "Star Canopy",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:star_canopy"
+        "tel_lothlorien:star_canopy"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:star_canopy/obtain",
+          "id": "tel_lothlorien:star_canopy/obtain",
           "kind": "crafting",
           "text": "Craft 9 at a crafting table from 3 Mallorn Leaves, 3 Bottles of Morning Dew and 3 Deepslate Tiles; you get the 3 glass bottles back. The recipe unlocks when you fill your first Bottle of Morning Dew.",
           "related": []
@@ -2237,30 +2237,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/star_canopy.json",
-          "sha256": "e926d804296d9e577a14ba881027bb20740f3b9e8c610722afe124a355d1133b"
+          "sha256": "f9d2fa2bd2c1c6b1b58f0022fff3b951ca0d52fa39c389ef7d04639e3f4c1c0e"
         },
         {
           "path": "lothlorien_bp/items/star_canopy.json",
-          "sha256": "89ea340645705221e11367f2c3265e62fccd61b203c55a04a91b982c3046b18b"
+          "sha256": "87981ac8de392c75a95edbe9d60aba3206a3215bf6f6a37f98c2afc3a559b267"
         },
         {
           "path": "lothlorien_bp/recipes/star_canopy.json",
-          "sha256": "58a5b97d22011cce3a42a61aab0249fad0142b851095708e3c54e5406c391102"
+          "sha256": "e866f5ce72bd355e7e08a1062dd7ef9733ff1dd2ed2d6e71c0ff2d7e66cb7327"
         }
       ]
     },
     {
-      "id": "lothlorien:swan_meat_cooked",
+      "id": "tel_lothlorien:swan_meat_cooked",
       "slug": "swan_meat_cooked",
       "name": "Cooked Swan Meat",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:swan_meat_cooked"
+        "tel_lothlorien:swan_meat_cooked"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:swan_meat_cooked/obtain",
+          "id": "tel_lothlorien:swan_meat_cooked/obtain",
           "kind": "crafting",
           "text": "Cook Raw Swan Meat in a furnace, smoker or campfire, or kill an adult Swan while it is on fire.",
           "related": []
@@ -2270,30 +2270,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/swan_meat_cooked.json",
-          "sha256": "04683afbee7ce12cde9a2a726eb97792fad590d5164be492b73b30265a667378"
+          "sha256": "e64f9e9a5066a11141aa9a5f7a7ee1d8ed26205494af8b7d2deb74f748a3f2dc"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/swan.json",
-          "sha256": "04de578f12817bc984a13ba7bdb0e490c70e2b3c98dbde5dd600aa90f40ef680"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/swan.json",
+          "sha256": "6d7c5a57bc6af50ffbc1d724b0477512ac01efa4e4b75640a7a9160bd9fc05f0"
         },
         {
           "path": "lothlorien_bp/recipes/furnace_swan_meat.json",
-          "sha256": "a8c6175d3b4d8e36fc58d4d16da73c5591fb8749105df35954281ba2fe3c1376"
+          "sha256": "20fd09a73a2d09388dfe3611ed974834910fc91f34c0155cb36a242ae65af626"
         }
       ]
     },
     {
-      "id": "lothlorien:swan_meat_raw",
+      "id": "tel_lothlorien:swan_meat_raw",
       "slug": "swan_meat_raw",
       "name": "Raw Swan Meat",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:swan_meat_raw"
+        "tel_lothlorien:swan_meat_raw"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:swan_meat_raw/obtain",
+          "id": "tel_lothlorien:swan_meat_raw/obtain",
           "kind": "gathering",
           "text": "Adult Swans drop it.",
           "related": []
@@ -2303,26 +2303,26 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/swan_meat_raw.json",
-          "sha256": "cc6f778fced469a922568dad8b7b669888e68e110b1fe28879c8fcc9b0e09d8f"
+          "sha256": "84d68173b7b66232a7751853982d735f3fa65ba952b89df6471fc60e86528f84"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/swan.json",
-          "sha256": "04de578f12817bc984a13ba7bdb0e490c70e2b3c98dbde5dd600aa90f40ef680"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/swan.json",
+          "sha256": "6d7c5a57bc6af50ffbc1d724b0477512ac01efa4e4b75640a7a9160bd9fc05f0"
         }
       ]
     },
     {
-      "id": "lothlorien:venison_cooked",
+      "id": "tel_lothlorien:venison_cooked",
       "slug": "venison_cooked",
       "name": "Cooked Venison",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:venison_cooked"
+        "tel_lothlorien:venison_cooked"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:venison_cooked/obtain",
+          "id": "tel_lothlorien:venison_cooked/obtain",
           "kind": "crafting",
           "text": "Cook Raw Venison in a furnace, smoker or campfire, or kill an adult Deer or a White Deer while it is on fire.",
           "related": []
@@ -2332,38 +2332,38 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/venison_cooked.json",
-          "sha256": "67b51e748e14ce0180cb8187bcec8a0a5d19591b97418b5cfd425167d6ec14ea"
+          "sha256": "5c2248dfd3bb1417c5430a0801ec0ec4fdad12395831454816f84da669122fa1"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/deer.json",
-          "sha256": "08a3e222106ed184ad83dab09ed37fa567d5a8299896d18e2cd2932ff1fd5043"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/deer.json",
+          "sha256": "c40fa7718c614b89ee61624da863a07578ad489498a1f3c94df625b4db2148bc"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/deer_buck.json",
-          "sha256": "43a162e1438b8e7ac6d347fc852e7101e71ae3bedec3364723f2c7a681857b8f"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/deer_buck.json",
+          "sha256": "58fe15d67911701a8ea94bb17c327d975afd5a63a506baa7cd891c50c8ac1760"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/white_deer.json",
-          "sha256": "c4723feee9dadbbc3d1d78ce37e06169b74fc8313f9b0ab7fe7f2a39a471d3ed"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/white_deer.json",
+          "sha256": "8d047dd0cf99571a4e4d7523a068405bb72daa02aff8402cd89ebab3e5532999"
         },
         {
           "path": "lothlorien_bp/recipes/furnace_venison.json",
-          "sha256": "b4f3a54f530fc29101aa75ab598b667d1b5398f880dcfdddd640298c48d04ea2"
+          "sha256": "fa494bc3f6aa4a2dcfe9026dc4c837c351d813ff86ed9356346dae0a224ed76c"
         }
       ]
     },
     {
-      "id": "lothlorien:venison_raw",
+      "id": "tel_lothlorien:venison_raw",
       "slug": "venison_raw",
       "name": "Raw Venison",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:venison_raw"
+        "tel_lothlorien:venison_raw"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:venison_raw/obtain",
+          "id": "tel_lothlorien:venison_raw/obtain",
           "kind": "gathering",
           "text": "Adult Deer and White Deer drop it.",
           "related": []
@@ -2373,34 +2373,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/venison_raw.json",
-          "sha256": "52ef085c9e5bd81ea12c611edf91094de8c976f0f64876285e452c96e16fbfc6"
+          "sha256": "920e4462af64e4ef6b9e58c4ae9832052267f68bc349855d29355e1970f8a7c1"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/deer.json",
-          "sha256": "08a3e222106ed184ad83dab09ed37fa567d5a8299896d18e2cd2932ff1fd5043"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/deer.json",
+          "sha256": "c40fa7718c614b89ee61624da863a07578ad489498a1f3c94df625b4db2148bc"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/deer_buck.json",
-          "sha256": "43a162e1438b8e7ac6d347fc852e7101e71ae3bedec3364723f2c7a681857b8f"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/deer_buck.json",
+          "sha256": "58fe15d67911701a8ea94bb17c327d975afd5a63a506baa7cd891c50c8ac1760"
         },
         {
-          "path": "lothlorien_bp/loot_tables/entities/white_deer.json",
-          "sha256": "c4723feee9dadbbc3d1d78ce37e06169b74fc8313f9b0ab7fe7f2a39a471d3ed"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/entities/white_deer.json",
+          "sha256": "8d047dd0cf99571a4e4d7523a068405bb72daa02aff8402cd89ebab3e5532999"
         }
       ]
     },
     {
-      "id": "lothlorien:western_corn_grain",
+      "id": "tel_lothlorien:western_corn_grain",
       "slug": "western_corn_grain",
       "name": "Western Corn Grain",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:western_corn_grain"
+        "tel_lothlorien:western_corn_grain"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:western_corn_grain/obtain",
+          "id": "tel_lothlorien:western_corn_grain/obtain",
           "kind": "gathering",
           "text": "Harvest fully grown Western Corn; each mature plant gives 1 grain. Young plants give only seeds.",
           "related": []
@@ -2410,28 +2410,28 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/western_corn_grain.json",
-          "sha256": "301f8e60ce8187264ad0a37f46231810a6bb5407c107863a60039f27d80d878d"
+          "sha256": "5daccda74268156c1e1b8664b163d71696443cbf323d39ab45db7ef23ac9f9c9"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/western_corn_mature.json",
-          "sha256": "76f48c5939341631784cedb78c978a8deb4404a7b332f2cfed5c376cfb0e065c"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/western_corn_mature.json",
+          "sha256": "78fe29605bcb56f1f12b0ad6564ca044e89add006d5853717cd70cf099944c0a"
         }
       ]
     },
     {
-      "id": "lothlorien:western_corn_seeds",
+      "id": "tel_lothlorien:western_corn_seeds",
       "slug": "western_corn_seeds",
       "name": "Western Corn Seeds",
       "kind": "item",
       "aliases": [
-        "lothlorien:western_corn"
+        "tel_lothlorien:western_corn"
       ],
       "nativeIds": [
-        "lothlorien:western_corn_seeds"
+        "tel_lothlorien:western_corn_seeds"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:western_corn_seeds/obtain",
+          "id": "tel_lothlorien:western_corn_seeds/obtain",
           "kind": "gathering",
           "text": "Break wild Western Corn on the Lothlórien forest floor, or harvest corn you planted: young plants give 1 seed, mature plants up to 3 (more with Fortune, but sometimes none). Gardeners sell seeds, and Ground Squirrels can bring them.",
           "related": []
@@ -2441,60 +2441,60 @@
       "evidence": [
         {
           "path": "lothlorien_bp/blocks/western_corn.json",
-          "sha256": "8f0bf98799d75e24441e0b6b384746df043c4522875f35f0b6872ab1e77a0bbe"
+          "sha256": "b26422d28c6427b247b4f37d81433702ea61e35c91c8cdaf1f2ba14055256544"
         },
         {
           "path": "lothlorien_bp/items/western_corn_seeds.json",
-          "sha256": "93f5b9fdaadd501e9442f51eb7e4b8592208ba6cebef07a970215ed1415f1d27"
+          "sha256": "58380b1b06c6ea289bf452cafc10c11f1af5f6f5c3ee97e9c5a9fc5635290f6d"
         },
         {
           "path": "lothlorien_bp/feature_rules/western_corn_patch_feature_rules.json",
-          "sha256": "0df79906515979fe7b3bc0dca576a3283a48bacee589e53a5c14dcbd8adf75d3"
+          "sha256": "81024a3f7922ee0763806d123f280f97b4ae7d6f93e6002c793d86158d84fa65"
         },
         {
           "path": "lothlorien_bp/feature_rules/western_corn_sparse_feature_rules.json",
-          "sha256": "8a8bcaeb777e10249921821cd53f3638987d210f4441b48f8594c1045fcc5858"
+          "sha256": "3f065612669bec0a13fa9835c55075b52b4eba3d7dca924271ce8f90199e8115"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/western_corn.json",
-          "sha256": "04275ae924f68d59a91eef45c5c0f7c1bfe452f392009b9a688347109c8c790e"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/western_corn.json",
+          "sha256": "d3328df231b95916e1201eeb304efeaffbc48e8ac763ac37a43c9924aa01e0ca"
         },
         {
-          "path": "lothlorien_bp/loot_tables/blocks/western_corn_mature.json",
-          "sha256": "76f48c5939341631784cedb78c978a8deb4404a7b332f2cfed5c376cfb0e065c"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/blocks/western_corn_mature.json",
+          "sha256": "78fe29605bcb56f1f12b0ad6564ca044e89add006d5853717cd70cf099944c0a"
         },
         {
-          "path": "lothlorien_bp/loot_tables/gifts/squirrel.json",
-          "sha256": "3a3278d3040a77213a34601e9d92899544e953635085b75dd86cd5900789adcb"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/gifts/squirrel.json",
+          "sha256": "469df372ab73f01807d51e45e883386f656b0d89e3707eb75da6f14988801396"
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:butterfly",
+      "id": "tel_lothlorien:butterfly",
       "slug": "butterfly",
       "name": "Butterfly",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:butterfly"
+        "tel_lothlorien:butterfly"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:butterfly/obtain",
+          "id": "tel_lothlorien:butterfly/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
         },
         {
-          "id": "lothlorien:butterfly/hatch",
+          "id": "tel_lothlorien:butterfly/hatch",
           "kind": "system",
           "text": "Hatches from a Chrysalis.",
           "related": [
-            "lothlorien:chrysalis"
+            "tel_lothlorien:chrysalis"
           ]
         }
       ],
@@ -2502,30 +2502,30 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/butterfly.json",
-          "sha256": "c8cb8b0be73e87735ef72c3325028e22d9a0f4159805cf6c736027730d6dedd1"
+          "sha256": "679eb5db510561f032a50d78f4c8ca5596dbed16d1595ae912b464691866b0d6"
         },
         {
           "path": "lothlorien_bp/scripts/chrysalis.js",
-          "sha256": "01e1e21cf3d4e599ad6fde264e3edc96df5a79d202abb790ab11c95eec78713e"
+          "sha256": "4b1b705b3a48f06907ae0037b90598f9b4ea8df3e8c7c4dde4e403b6269b81ca"
         },
         {
           "path": "lothlorien_bp/spawn_rules/butterfly.json",
-          "sha256": "d01c071981a8f3a61a1852b217c7941f35547a95b29f22d3208e85ff78c4de68"
+          "sha256": "fc4bb75aa296d19b68ec923cede8de2f54b44cd3922cde75b4baf86b72b53dbb"
         }
       ]
     },
     {
-      "id": "lothlorien:deer",
+      "id": "tel_lothlorien:deer",
       "slug": "deer",
       "name": "Deer",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:deer"
+        "tel_lothlorien:deer"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:deer/obtain",
+          "id": "tel_lothlorien:deer/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
@@ -2535,34 +2535,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/deer.json",
-          "sha256": "bfc6b043f062b66bb9c4b017e2062672f2e14969d9c67c82df919c9417343c23"
+          "sha256": "f444b7a37a254c983540cc815dbce1f82b20d9e0df6f8c2b7de4dbac4aa51db0"
         },
         {
           "path": "lothlorien_bp/scripts/deer.js",
-          "sha256": "29829cacfce2988a0d5e64b9d14615d01da120ddb8cf8754d0bc2654ad203212"
+          "sha256": "f45b7b970856ea3116bcb6b16ca0afcbcda29d4b06fdec7b0b615759d1af42b2"
         },
         {
           "path": "lothlorien_bp/scripts/deer_rules.js",
-          "sha256": "df18f8739efd464efe1e5bf128bda8dfb9f06e99968447bf32586b3a71688ddb"
+          "sha256": "8d6dedfb1a431c3a9d00c4fa66857c0aa8f5b15aafb836d6d15c9de9af9e3a91"
         },
         {
           "path": "lothlorien_bp/spawn_rules/deer.json",
-          "sha256": "3aab1d881a86774bb0c46c27ba8ccc4323e4ef8ccd5ee47e5002dfcb172e7150"
+          "sha256": "22fe6e3d0a2c27c4c26eec852ca80931adddd20f4441ebfcce6b031862d85413"
         }
       ]
     },
     {
-      "id": "lothlorien:elf",
+      "id": "tel_lothlorien:elf",
       "slug": "elf",
       "name": "Elf",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:elf"
+        "tel_lothlorien:elf"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:elf/obtain",
+          "id": "tel_lothlorien:elf/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
@@ -2572,11 +2572,11 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/elf.json",
-          "sha256": "9a8429e734f46b04bc8f75173f61abc76dbd0ad74163a2ec037717b6083d8bc2"
+          "sha256": "4b98960eb385a4a777e2cdb253bcc9a9b097b9290ef9c9ef3ceccb53c268f788"
         },
         {
           "path": "lothlorien_bp/scripts/elven_warden.js",
-          "sha256": "081c0b2f0f6a7c606f806c26e44d9ef945b5c3839afbdc9aa6bb9c46994a7cdf"
+          "sha256": "1943553ad322b5e969c937e1676a2f87e60c865c6ee6de885116915e6ccadc03"
         },
         {
           "path": "lothlorien_bp/scripts/elf_native_use.js",
@@ -2584,30 +2584,30 @@
         },
         {
           "path": "lothlorien_bp/scripts/elf_rules.js",
-          "sha256": "5108418e1c033c0317bea353299f4b595266667d05dffa8d78a473e3038ab15f"
+          "sha256": "2efab6d1ce8a10f0e8f75ba63bfa6f8403ff9100ef835022375e17439fe229ba"
         },
         {
           "path": "lothlorien_bp/scripts/elf_village.js",
-          "sha256": "02ebce2fb46b2ed3e8040e9f3908d83a491be9f8933471ac82cb501eca1bccfb"
+          "sha256": "b97c1e89fa69a73f36a6a63f8bf878abea27230690e0d312dc948044ced4d15d"
         },
         {
           "path": "lothlorien_bp/scripts/village_populate.js",
-          "sha256": "3f8752792dd48aca2b7ad94e9b39d6474786cb818d33db9c66b6636824c771e7"
+          "sha256": "96802fb752138c0b85cfa0feedaae6433407392a9791169e6dbecf3329d7d7e0"
         }
       ]
     },
     {
-      "id": "lothlorien:elven_warden",
+      "id": "tel_lothlorien:elven_warden",
       "slug": "elven_warden",
       "name": "Elven Warden",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:elven_warden"
+        "tel_lothlorien:elven_warden"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:elven_warden/obtain",
+          "id": "tel_lothlorien:elven_warden/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
@@ -2617,34 +2617,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/elven_warden.json",
-          "sha256": "6626e9d179161abf13241e59a5e5e2ffee139349793aa336a389b76b5eac4e82"
+          "sha256": "e0d867c6856b0f0712dfaeecfbb513dd569303e2465d634e736d0aa8ab0b8233"
         },
         {
           "path": "lothlorien_bp/scripts/elven_warden.js",
-          "sha256": "081c0b2f0f6a7c606f806c26e44d9ef945b5c3839afbdc9aa6bb9c46994a7cdf"
+          "sha256": "1943553ad322b5e969c937e1676a2f87e60c865c6ee6de885116915e6ccadc03"
         },
         {
           "path": "lothlorien_bp/scripts/elven_warden_rules.js",
-          "sha256": "e916fb741f10f563ba48c613a332bae42ae3479ff39af7473a7cf6bb07a75607"
+          "sha256": "a6c0a28569cd3b933f41bd4846094a3bb6f5ca00ad1e0a1cff6c04b48f91bcac"
         },
         {
           "path": "lothlorien_bp/spawn_rules/elven_warden.json",
-          "sha256": "49e5a74f093e125babd0e2376c8bc9939428864d7f4352cbba4733feb2aff47f"
+          "sha256": "802b2d7a818918a5e197b197306e20ec501e0d3c28f12ba47de6d26de0e7cde4"
         }
       ]
     },
     {
-      "id": "lothlorien:firefly",
+      "id": "tel_lothlorien:firefly",
       "slug": "firefly",
       "name": "Firefly",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:firefly"
+        "tel_lothlorien:firefly"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:firefly/obtain",
+          "id": "tel_lothlorien:firefly/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
@@ -2653,36 +2653,36 @@
       "relations": [
         {
           "kind": "captured-as",
-          "target": "lothlorien:bottle_of_fireflies"
+          "target": "tel_lothlorien:bottle_of_fireflies"
         }
       ],
       "evidence": [
         {
           "path": "lothlorien_bp/entities/firefly.json",
-          "sha256": "946dd624ae1393f1b4676ae77388c2c1dbd797f6132336b4f076d9cce794bed5"
+          "sha256": "5222ccd6613dc7bf579f24910d8ed8502c6efb6bbf8dc80456c139339e2a96c2"
         },
         {
           "path": "lothlorien_bp/scripts/firefly_bottle.js",
-          "sha256": "3b911fde046d3773f52a9e8eca499f9ae210f9cc986377bbfd6731f017ecf696"
+          "sha256": "951ee867687a76b174c2f1bad965a304273e013106ae593175b5430c781a611f"
         },
         {
           "path": "lothlorien_bp/spawn_rules/firefly.json",
-          "sha256": "6e7c06bc87906b7aa094f5395d5fe31f539caab276c6c06cf7de3210790b7d38"
+          "sha256": "5b9c0aba7f341dcb58ecab57c74f360a5692f0a0e740a39f946d294d76ece072"
         }
       ]
     },
     {
-      "id": "lothlorien:songbird",
+      "id": "tel_lothlorien:songbird",
       "slug": "songbird",
       "name": "Songbird",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:songbird"
+        "tel_lothlorien:songbird"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:songbird/obtain",
+          "id": "tel_lothlorien:songbird/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
@@ -2692,26 +2692,26 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/songbird.json",
-          "sha256": "11d905e591ae120fb11a991c18fac8a3d3cbddb57247be5dc1bf803cc35fbe38"
+          "sha256": "af3cd78b1af47f50db2a9f5e823090a8040de12714d265eede44c805b1f6f1cb"
         },
         {
           "path": "lothlorien_bp/spawn_rules/songbird.json",
-          "sha256": "f708fbce494f42175ac32e0670717acbc3e372800f1bb2c4ac1afc3e3b9bc8b7"
+          "sha256": "9042c519efaac3c454814ee21736eb63d2b90e7cd9c8d1f339af1b62e4f7cff5"
         }
       ]
     },
     {
-      "id": "lothlorien:squirrel",
+      "id": "tel_lothlorien:squirrel",
       "slug": "squirrel",
       "name": "Ground Squirrel",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:squirrel"
+        "tel_lothlorien:squirrel"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:squirrel/obtain",
+          "id": "tel_lothlorien:squirrel/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
@@ -2721,34 +2721,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/squirrel.json",
-          "sha256": "762ecf3afa19df135c12197718347f03b841bf2eb2963536b798b3acbed65367"
+          "sha256": "c993291c31e724f8f2e8dbc18b8c7b08de762a729a720710cc9667029a7a3171"
         },
         {
           "path": "lothlorien_bp/scripts/squirrel.js",
-          "sha256": "07c061325f7fa35cca7786e98a95e03eb093a0c8af92172b272f68993da33812"
+          "sha256": "f6b4ea2348108323d5b7cbdbde2b180faf0214e8306f4d91e85e6eb1ab626102"
         },
         {
           "path": "lothlorien_bp/scripts/squirrel_rules.js",
-          "sha256": "37f9c52465942869f3d2df4e9bfc76419c4f8d717fbd185d0d0731ed1ee0fb24"
+          "sha256": "def6b6e544fd9543379fef5ad006584ca1abe198ddf20d38b8d4f83d36639384"
         },
         {
           "path": "lothlorien_bp/spawn_rules/squirrel.json",
-          "sha256": "4ea9d603792c0e9fbdcf93dd8057993b6b8f74cc503d33d749a60c94f519ace0"
+          "sha256": "5b5c9f189910ce5bdd9290a07e113dd7ae2524b7006b3df9773d4dd306f2a23b"
         }
       ]
     },
     {
-      "id": "lothlorien:swan",
+      "id": "tel_lothlorien:swan",
       "slug": "swan",
       "name": "Swan",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:swan"
+        "tel_lothlorien:swan"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:swan/obtain",
+          "id": "tel_lothlorien:swan/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
@@ -2758,11 +2758,11 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/swan.json",
-          "sha256": "cddf8a68389adb43e0996f686143c9015c8281a86d992f78f902c14cfb610d30"
+          "sha256": "5e02b3f07b459beb6abdcddf5deb76104b97d82a9fa5f3d36bd98293dc714e5d"
         },
         {
           "path": "lothlorien_bp/scripts/swan.js",
-          "sha256": "fc5fe1bd2fc9a4daee4539745070e666b3376173826cb44e6272e7c672711b93"
+          "sha256": "95eae330c06bddfc468150a8b7a38258cbd469e4b3c60130b6b799f413681044"
         },
         {
           "path": "lothlorien_bp/scripts/swan_rules.js",
@@ -2770,22 +2770,22 @@
         },
         {
           "path": "lothlorien_bp/spawn_rules/swan.json",
-          "sha256": "93a104d07dcd8b44d74fc2356a9d154c06edafdcccff510f5de9f1bd36ac45af"
+          "sha256": "3ad006db57412e8dd25e31b7a373a096bed2d738d78ae54ca0f37035998e8673"
         }
       ]
     },
     {
-      "id": "lothlorien:unicorn",
+      "id": "tel_lothlorien:unicorn",
       "slug": "unicorn",
       "name": "Unicorn",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:unicorn"
+        "tel_lothlorien:unicorn"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:unicorn/obtain",
+          "id": "tel_lothlorien:unicorn/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
@@ -2795,34 +2795,34 @@
       "evidence": [
         {
           "path": "lothlorien_bp/entities/unicorn.json",
-          "sha256": "3c7b7dfd5e3a8b9bf11baabae48b9040c31585410afa0e4937541e153b7d4045"
+          "sha256": "9a6c84f12befe7c13f014b8791c2682908b44166a25720a158b91ae36e704ebd"
         },
         {
           "path": "lothlorien_bp/scripts/unicorn.js",
-          "sha256": "253fc07ff2ee71e433bf74ad9f1b5494374188c5f846f3830c6d769cc2d485d7"
+          "sha256": "624cb4cf964d3d6f0f3a6ffae434fe0e07ae37a6251bf26323df6af0890ff9df"
         },
         {
           "path": "lothlorien_bp/scripts/unicorn_rules.js",
-          "sha256": "3d8fa344316eafd953e293e405b67f764f35817c382fe7e830a9d546e23ddafb"
+          "sha256": "425c549ddd8d62b4fb3c15e614251bb519de99942f03fbaa71dd8ba9ba703744"
         },
         {
           "path": "lothlorien_bp/spawn_rules/unicorn.json",
-          "sha256": "b2d51d191441c4949b1a23390ddae350066893127d28a48deaa7e18ddc863084"
+          "sha256": "bb995e8349a01adead3d67e33291cdeec96be5cb0729160c46740e406f05d88d"
         }
       ]
     },
     {
-      "id": "lothlorien:white_deer",
+      "id": "tel_lothlorien:white_deer",
       "slug": "white_deer",
       "name": "White Deer",
       "kind": "mob",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:white_deer"
+        "tel_lothlorien:white_deer"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:white_deer/obtain",
+          "id": "tel_lothlorien:white_deer/obtain",
           "kind": "encounter",
           "text": "Encounter in the Lothlórien forest.",
           "related": []
@@ -2831,30 +2831,30 @@
       "relations": [
         {
           "kind": "gives",
-          "target": "lothlorien:great_mallorn_nut"
+          "target": "tel_lothlorien:great_mallorn_nut"
         }
       ],
       "evidence": [
         {
           "path": "lothlorien_bp/entities/white_deer.json",
-          "sha256": "24fb2c41c65ca4787f8baf4f329012feb1d4f35ac26c3f761d475122d714df2f"
+          "sha256": "49b320ed2940652b77655a88b73c8e88323716d89180f4fae31531977d788f98"
         },
         {
           "path": "lothlorien_bp/scripts/white_deer.js",
-          "sha256": "55c5bf75c310ec3ed8b986268f28c7c411cdcf2cbc9cef30ec49c4043e57e226"
+          "sha256": "603163dbc74735835e66b92769186e867b466efe23f15c8b90eb12e7b60d6a3d"
         },
         {
           "path": "lothlorien_bp/scripts/white_deer_rules.js",
-          "sha256": "577bec06d5791d2dff614ef5f159aaa543b356189dcf187b00c9c6f800e43034"
+          "sha256": "6de862ad52ef35866897db3428271020581adb426e74c2c426774ee9a3def207"
         },
         {
           "path": "lothlorien_bp/spawn_rules/white_deer.json",
-          "sha256": "f99e5cca099443bcab84b936b5432162f9f2484bc9705b0213d45e055b51b5d0"
+          "sha256": "7d29ed4336e33140bf262c11fbff33e3bd45159fb01f805e3e70633ff2536a85"
         }
       ]
     },
     {
-      "id": "lothlorien:harmony",
+      "id": "tel_lothlorien:harmony",
       "slug": "harmony",
       "name": "Harmony",
       "kind": "system",
@@ -2862,7 +2862,7 @@
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "lothlorien:harmony/obtain",
+          "id": "tel_lothlorien:harmony/obtain",
           "kind": "system",
           "text": "Your actions towards the forest and its inhabitants change how they respond to you.",
           "related": []
@@ -2872,16 +2872,16 @@
       "evidence": [
         {
           "path": "lothlorien_bp/scripts/harmony.js",
-          "sha256": "0c1b5cb2034323fb4bad92609cc623954cef99031ff417ab74ed9038aa57fdea"
+          "sha256": "b66126ce3d3ea6948a9e2b3fc482537667d19a5c3e27eb9e00424ba2a639ac2a"
         },
         {
           "path": "lothlorien_bp/scripts/harmony_game.js",
-          "sha256": "5d22dcd76468a92a8fa238dfdd330d5a485ac8c6c44d1edac3abc43b4a55f4b4"
+          "sha256": "51c4a37c660c60241a966916d950ac8e19349d7a4835f16867cdfd88e87891a6"
         }
       ]
     },
     {
-      "id": "lothlorien:renown",
+      "id": "tel_lothlorien:renown",
       "slug": "renown",
       "name": "Renown",
       "kind": "system",
@@ -2889,7 +2889,7 @@
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "lothlorien:renown/obtain",
+          "id": "tel_lothlorien:renown/obtain",
           "kind": "system",
           "text": "Complete Loremaster lessons and requests to improve your Renown. It is separate from Harmony.",
           "related": []
@@ -2899,16 +2899,16 @@
       "evidence": [
         {
           "path": "lothlorien_bp/scripts/renown_game.js",
-          "sha256": "287248678f75a2f9e3f97901af41a5b28f5d4d1ede65cd0dca4f4b54189bf1b0"
+          "sha256": "ff3118349d618c177969953065ec4862f93fce14a985d2243c19a90a7f15a190"
         },
         {
           "path": "lothlorien_bp/scripts/renown_rules.js",
-          "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
+          "sha256": "44a3a33a4ec6af4311ec806388268fc06ff00e6aafa3672684b1f1d005dda662"
         }
       ]
     },
     {
-      "id": "lothlorien:quests",
+      "id": "tel_lothlorien:quests",
       "slug": "quests",
       "name": "Lessons and requests",
       "kind": "system",
@@ -2916,7 +2916,7 @@
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "lothlorien:quests/obtain",
+          "id": "tel_lothlorien:quests/obtain",
           "kind": "system",
           "text": "Visit a Loremaster to receive lessons and profession requests. Complete the requested handover to earn progress.",
           "related": []
@@ -2926,16 +2926,16 @@
       "evidence": [
         {
           "path": "lothlorien_bp/scripts/loremaster.js",
-          "sha256": "1ffa9717426b85cc412782c5e404db1054c5f1269cb0a9b100a17acaad487537"
+          "sha256": "4f72ca5fcc1ffb44feeb35003c9899999021f9c6364cd9f26d3d4f72d5d7663b"
         },
         {
           "path": "lothlorien_bp/scripts/renown_rules.js",
-          "sha256": "c92b25d03aa109cbb0e78c990a6edbaac057546b58b5a7447e5d45fd3a00ba7f"
+          "sha256": "44a3a33a4ec6af4311ec806388268fc06ff00e6aafa3672684b1f1d005dda662"
         }
       ]
     },
     {
-      "id": "lothlorien:trading",
+      "id": "tel_lothlorien:trading",
       "slug": "trading",
       "name": "Village trading",
       "kind": "system",
@@ -2943,7 +2943,7 @@
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "lothlorien:trading/obtain",
+          "id": "tel_lothlorien:trading/obtain",
           "kind": "system",
           "text": "Trade with gardeners, healers, woodwrights and lamplighters. Harmony changes prices and access; Renown unlocks stock.",
           "related": []
@@ -2957,12 +2957,12 @@
         },
         {
           "path": "lothlorien_bp/scripts/trade_rules.js",
-          "sha256": "6fb34f4b3a9850fee0f3ec90a6a39be7d01310f87ec5ed3b57a30e860b16ffaf"
+          "sha256": "948ec26851224bd89adb954fd4980898784a9a1070303fc1b153d338615cae5a"
         }
       ]
     },
     {
-      "id": "lothlorien:growing",
+      "id": "tel_lothlorien:growing",
       "slug": "growing",
       "name": "Growing and gathering",
       "kind": "system",
@@ -2970,7 +2970,7 @@
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "lothlorien:growing/obtain",
+          "id": "tel_lothlorien:growing/obtain",
           "kind": "system",
           "text": "Plant Mallorn Acorns for trees, grow Western Corn on farmland, and collect dew and nectar for supplies.",
           "related": []
@@ -2980,23 +2980,23 @@
       "evidence": [
         {
           "path": "lothlorien_bp/scripts/animal_food.js",
-          "sha256": "a80f41179056d8680e6696ade0000edff3470125f819336466686ebef74642d5"
+          "sha256": "7176d2f65af0de08a6bc6f5926358d8b271f9f139ccf7f3927b9b2dcd44046a4"
         },
         {
           "path": "lothlorien_bp/scripts/animal_food_rules.js",
-          "sha256": "2de889a7e113837cbc9617f4d487da0cf5a2bbc20dcc3223e823bf03e2f0a05e"
+          "sha256": "b1caafbbbd1fda31d23307de60d19b787e5af4aae02582711a1e5eee762c4338"
         },
         {
           "path": "lothlorien_bp/scripts/archery.js",
-          "sha256": "ac06f6600bf8c6dce134bcbe51a8607f34e40f60215be2f5668d878cfe250fc8"
+          "sha256": "f01acfd12e31973e716d39e1cfa2a8d0446d027525f1c05d585ab239be7a9630"
         },
         {
           "path": "lothlorien_bp/scripts/athelas.js",
-          "sha256": "30d08cec3e0de3132567ce83edc0c16120dfdae6d2b51688054acd69a768028c"
+          "sha256": "e7f63a0e0e20b06c0a5b2c3d0da7ff7459955b8ecf39fb1705f15ad4ab573688"
         },
         {
           "path": "lothlorien_bp/scripts/blocks.js",
-          "sha256": "54154cfea6f0227ad096718269df873ad0112143fa8b4fc0c137198976a5a3a6"
+          "sha256": "2c01f9690c88eabde4a15d0c42a19ba82d860064b3f34978735451dc1bb17a37"
         },
         {
           "path": "lothlorien_bp/scripts/bonemeal.js",
@@ -3008,15 +3008,15 @@
         },
         {
           "path": "lothlorien_bp/scripts/control_rules.js",
-          "sha256": "9986d8b39d57629dcaf2973d8f57177f8096a97dcadb58212b1214498a9ff695"
+          "sha256": "1752a4c4e127bb1d8e57b965fc01487cf95969270adbcd3ce5bfb260652b896e"
         },
         {
           "path": "lothlorien_bp/scripts/crop.js",
-          "sha256": "9442e4a9f1b68403ee062895f61608454d14177e4faaf2a4637f7e83fe3510e1"
+          "sha256": "4e59ee1aa0ea8cdba4dc72a128dfcfd977e9ee73eb792d8b1071c4362492691d"
         },
         {
           "path": "lothlorien_bp/scripts/crop_rules.js",
-          "sha256": "b3fe9efee0f17f62788c7a83e0f3c76752bc1d8feb46469e96c231c8b18133c6"
+          "sha256": "b4eb14c2524f10550b0cca7b648c82afddd82c00e4bf1773fd1e2fcaefba1405"
         },
         {
           "path": "lothlorien_bp/scripts/deeds.js",
@@ -3032,11 +3032,11 @@
         },
         {
           "path": "lothlorien_bp/scripts/dew.js",
-          "sha256": "0e0b83d769c963fc7f60d4cec1d4aa23e885199f622cf25c05ddc02421222a9c"
+          "sha256": "048860f4d1e85d0f3c7c6e1d13cfcf4c49696781ed20b71ebbe82c0ca4498d2a"
         },
         {
           "path": "lothlorien_bp/scripts/dew_rules.js",
-          "sha256": "869d00bfe9bff61d358b74254d5d032301f35444593e48fe39a29a5138aba68c"
+          "sha256": "0d7bc5611031c8356fc4f438c446f09af3f9e1d55b5e0b2e8f2c603fd237c862"
         },
         {
           "path": "lothlorien_bp/scripts/entity_events.js",
@@ -3044,31 +3044,31 @@
         },
         {
           "path": "lothlorien_bp/scripts/fireflies.js",
-          "sha256": "4e0731421bc77cd7ce1d7783c601d920008a0620a5c9d82aff78d99d1fc6d0d8"
+          "sha256": "fb5e7336e37d230f826530cd50e067f61919dcb11c28bef14e3cd9d9455b230f"
         },
         {
           "path": "lothlorien_bp/scripts/flora_table.js",
-          "sha256": "3cb2f18d3da3e089bc15460787821df05214b999b8ca04d4356e6ba57a98f183"
+          "sha256": "85dd330aded2c36e4d6680f569a50434eee14cf7c77bf15cc5de7ad072517e54"
         },
         {
           "path": "lothlorien_bp/scripts/gift_rules.js",
-          "sha256": "cdba138428ad7ee2619bfa278bb75924d595aca1a3cdce61cdb41ba3fadf3273"
+          "sha256": "5adeb6e5179333441f0659ff1190a67bfda5bc38a32c7d47da461440398db22c"
         },
         {
           "path": "lothlorien_bp/scripts/grass_overlay.js",
-          "sha256": "157e31d0fb0402afebbd97c32e09da17f6bd218168c946ff5a72413be7fb0841"
+          "sha256": "670c0a7b2b50f6cde82024438444eba2d3d69de25e4cb52a89509b17524c6bb6"
         },
         {
           "path": "lothlorien_bp/scripts/great_mallorn.js",
-          "sha256": "89f511f148693a663b843bc7784b25c1a2cf729dbdde9144e143515a83a274e3"
+          "sha256": "920a8c4a07b38f0fe1dd01ce7edadd9eb857164f190fb2c87c1d6a4d06fa5885"
         },
         {
           "path": "lothlorien_bp/scripts/great_mallorn_rules.js",
-          "sha256": "e74b1b745b83edbdd1138df23e36ffed3d98b1c8dd1c793409285b712fa17129"
+          "sha256": "edab3ac231acb4bb88dee54773a7b9bfbadf1082b518a8428a130e3bcc2c0490"
         },
         {
           "path": "lothlorien_bp/scripts/ground_cover.js",
-          "sha256": "a5cb4745a687e8003fe56da3e915baa8f7f419fe978895a9958ef34dbf9492ff"
+          "sha256": "20128bbd1df27d524565b35cdb8220f939316b107cd87894a26ffcb6ccbaae0d"
         },
         {
           "path": "lothlorien_bp/scripts/healer.js",
@@ -3076,11 +3076,11 @@
         },
         {
           "path": "lothlorien_bp/scripts/healer_rules.js",
-          "sha256": "f1c4782c8602f8ea492e63e469f8d837689562b1d9e405135bf17bc831f9cef5"
+          "sha256": "f78c5a5a87c36dfb15077da40b46402f6d4ea6d20540e9eeebd1df979c1da60b"
         },
         {
           "path": "lothlorien_bp/scripts/home_furnish.js",
-          "sha256": "e25880c7e5997d09dbf6412cdfc6ccc676d9d8ee657d433a86033c782184910f"
+          "sha256": "24c009e793bf5cc4e747d11ac2e6d256702bc43dc35fe7ea546c119456335fd8"
         },
         {
           "path": "lothlorien_bp/scripts/leaf_fall.js",
@@ -3088,19 +3088,19 @@
         },
         {
           "path": "lothlorien_bp/scripts/lembas.js",
-          "sha256": "7d16fa4efa5dce0458deb668c526105a733f04c8a499403547d1475482e206e1"
+          "sha256": "160486a45b004045d8b8590b4845e04df51f03139553478e79db1c9b7ec182a2"
         },
         {
           "path": "lothlorien_bp/scripts/loop_marker.js",
-          "sha256": "d3922fdeec0762b13bf822edcfd6561978ea122caaa06d8667a7c0d99cdb9fba"
+          "sha256": "665ccad21cbb9c4e4e4263719ba5690e31098577a13a845b9edefa0451b33266"
         },
         {
           "path": "lothlorien_bp/scripts/loremaster.js",
-          "sha256": "1ffa9717426b85cc412782c5e404db1054c5f1269cb0a9b100a17acaad487537"
+          "sha256": "4f72ca5fcc1ffb44feeb35003c9899999021f9c6364cd9f26d3d4f72d5d7663b"
         },
         {
           "path": "lothlorien_bp/scripts/main.js",
-          "sha256": "e7f0981dfa8fcf94660718268413727a0f170f371dad9dd6115c70e1164b0645"
+          "sha256": "b86f8f31a12c96aaf00ece485681e4954baa275de7ff6016e091dbbcf2e4ba1a"
         },
         {
           "path": "lothlorien_bp/scripts/mallorn_tree.js",
@@ -3108,23 +3108,23 @@
         },
         {
           "path": "lothlorien_bp/scripts/messages.js",
-          "sha256": "163b870c41c1aff10c416ffad68bdce484f5ad6f890878c56d20d067b09b2901"
+          "sha256": "8ff243a61d4c2f69768be93a5593896ac7b695459cdd4866651586e8fa53923d"
         },
         {
           "path": "lothlorien_bp/scripts/nectar.js",
-          "sha256": "fd89899c0ff74e6269de8bc960df338342e72c3c5dbc23ee995648fec98b708a"
+          "sha256": "fef77cfcc980204ba7223108ede022d3ff4858282a697a7f6fcb80d2cb87b36e"
         },
         {
           "path": "lothlorien_bp/scripts/nectar_rules.js",
-          "sha256": "b42376424523de46292379da7f9d798254ef73745d4afb9568eef74d37b8832a"
+          "sha256": "54a7e73fac7c981305e60421a98058e06ecb294310aa714cd628352a96a58699"
         },
         {
           "path": "lothlorien_bp/scripts/phial.js",
-          "sha256": "2b530f2673235ff37cd5f78577d4fbda960c1da447c61852babf9042dd3b178b"
+          "sha256": "4c8691b0c8313a02dd3fe098ff05e2896a2531db9190d72cbf89164781b92880"
         },
         {
           "path": "lothlorien_bp/scripts/planter_panels.js",
-          "sha256": "055367929bc5fe1ad69ca9c40f7369bf7f4937580a016ed54d10dbcc87307bf9"
+          "sha256": "88a4d1c86e2e7f2457f50a6291ec697ad8586d9a50dcd96cfe313c125b9f0560"
         },
         {
           "path": "lothlorien_bp/scripts/rail_connections.js",
@@ -3132,15 +3132,15 @@
         },
         {
           "path": "lothlorien_bp/scripts/rail_mender.js",
-          "sha256": "252a66a9083efcfcb615d92127a9760778e73c05b1186413d8eef56bff41abbd"
+          "sha256": "4f4ba78d18770078f362b538e4d249792a21ab52b3cbaaa7035a937323702c22"
         },
         {
           "path": "lothlorien_bp/scripts/rail_mender_rules.js",
-          "sha256": "921ddf478712df5a8428acf134ff608a36238a5dc8d31dbc7ffa1c580074e82a"
+          "sha256": "623b62fb0d2bc3ccc53802b9d4a2dc6c474f9cbe015bdfd653a224b4060eb6e1"
         },
         {
           "path": "lothlorien_bp/scripts/support_motion.js",
-          "sha256": "c7541fb589aa7776251210d97da71ede63067a7dd360e3172c1d652febddaaba"
+          "sha256": "98060abefa3630e821865e5a67587da45b04b01e36a211a3f0086cea95a0d8dc"
         },
         {
           "path": "lothlorien_bp/scripts/support_neighbor.js",
@@ -3148,15 +3148,15 @@
         },
         {
           "path": "lothlorien_bp/scripts/support_policies.js",
-          "sha256": "959000d8c8f287a6442dab96b8f33a8a86484beb96d86b1edb5e0a502d562a22"
+          "sha256": "9873796c794e9acfda6d658b47f66f7db88175605cd8a9dda109e77ad6cd0bec"
         },
         {
           "path": "lothlorien_bp/scripts/tree_interaction_rules.js",
-          "sha256": "29839bfa48c7d89b90a4bb75fa0e5e357865f0115d8f04536d3642d94c94d755"
+          "sha256": "490b77ad8eddea19d4929185b66378e31b751e0dbdcce91fd798eddca56c105e"
         },
         {
           "path": "lothlorien_bp/scripts/trees.js",
-          "sha256": "e805bb75d1b93c1d8871d0e00c66293f22bce05e428ab675816216ff6a599cd2"
+          "sha256": "671989f21ef0049ae09a99b1e26cfd85aedcb26798ebfb000b80559e63911ad5"
         },
         {
           "path": "lothlorien_bp/scripts/use_guard.js",
@@ -3172,15 +3172,15 @@
         },
         {
           "path": "lothlorien_bp/scripts/village_loop.js",
-          "sha256": "4d555e10ca6bb8accbba57cf1e3426f8d113114c6cf267bbb61a47b3a28ea1a5"
+          "sha256": "67df180b93d552ac560067c70e9e5f1b82419c1cb35ab16634bef794465f3eb7"
         },
         {
           "path": "lothlorien_bp/scripts/village_planner.js",
-          "sha256": "a700aff63522093cacca2966f8cc0edc455fbb4f654cfea1991cc4da08ba25fd"
+          "sha256": "0c9576563a146f6eb0baa2b00079da5cf68927dda10060c5abfc7a56a06bf313"
         },
         {
           "path": "lothlorien_bp/scripts/village_repair.js",
-          "sha256": "4b1c553369178fde28c3cf36a2f1d2718ff67ad8983136c2a1bacf2ffd7d24f5"
+          "sha256": "e6902d29e001de8acd7af5dc22070033509cb020418b1aa5b0f8cb509938e009"
         },
         {
           "path": "lothlorien_bp/scripts/warden_replace.js",
@@ -3197,7 +3197,7 @@
       ]
     },
     {
-      "id": "lothlorien:morning_dew_mechanic",
+      "id": "tel_lothlorien:morning_dew_mechanic",
       "slug": "morning_dew_mechanic",
       "name": "Morning dew",
       "kind": "system",
@@ -3205,7 +3205,7 @@
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "lothlorien:morning_dew_mechanic/obtain",
+          "id": "tel_lothlorien:morning_dew_mechanic/obtain",
           "kind": "system",
           "text": "Dew forms on Mallorn Leaf Litter and Mallorn Blossom in the early morning under Mallorn leaves; collect it with a glass bottle.",
           "related": []
@@ -3215,16 +3215,16 @@
       "evidence": [
         {
           "path": "lothlorien_bp/scripts/dew.js",
-          "sha256": "0e0b83d769c963fc7f60d4cec1d4aa23e885199f622cf25c05ddc02421222a9c"
+          "sha256": "048860f4d1e85d0f3c7c6e1d13cfcf4c49696781ed20b71ebbe82c0ca4498d2a"
         },
         {
           "path": "lothlorien_bp/scripts/dew_rules.js",
-          "sha256": "869d00bfe9bff61d358b74254d5d032301f35444593e48fe39a29a5138aba68c"
+          "sha256": "0d7bc5611031c8356fc4f438c446f09af3f9e1d55b5e0b2e8f2c603fd237c862"
         }
       ]
     },
     {
-      "id": "lothlorien:nectar_mechanic",
+      "id": "tel_lothlorien:nectar_mechanic",
       "slug": "nectar_mechanic",
       "name": "Nectar blooms",
       "kind": "system",
@@ -3232,7 +3232,7 @@
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "lothlorien:nectar_mechanic/obtain",
+          "id": "tel_lothlorien:nectar_mechanic/obtain",
           "kind": "system",
           "text": "Nectar Blooms refill slowly under Mallorn leaves; collect a full bloom with a glass bottle.",
           "related": []
@@ -3242,26 +3242,26 @@
       "evidence": [
         {
           "path": "lothlorien_bp/scripts/nectar.js",
-          "sha256": "fd89899c0ff74e6269de8bc960df338342e72c3c5dbc23ee995648fec98b708a"
+          "sha256": "fef77cfcc980204ba7223108ede022d3ff4858282a697a7f6fcb80d2cb87b36e"
         },
         {
           "path": "lothlorien_bp/scripts/nectar_rules.js",
-          "sha256": "b42376424523de46292379da7f9d798254ef73745d4afb9568eef74d37b8832a"
+          "sha256": "54a7e73fac7c981305e60421a98058e06ecb294310aa714cd628352a96a58699"
         }
       ]
     },
     {
-      "id": "lothlorien:root_shrine",
+      "id": "tel_lothlorien:root_shrine",
       "slug": "root_shrine",
       "name": "Root Shrine",
       "kind": "structure",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:shrine_sound"
+        "tel_lothlorien:shrine_sound"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:root_shrine/obtain",
+          "id": "tel_lothlorien:root_shrine/obtain",
           "kind": "encounter",
           "text": "Find the shrine beneath a Great Mallorn. Its west-root chest and decorated pot supply treasure and provisions.",
           "related": []
@@ -3270,13 +3270,13 @@
       "relations": [],
       "evidence": [
         {
-          "path": "lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure",
-          "sha256": "899333fd5462971eecd809b6f0b999241f8d68c7dac4359ead5d044bf1a54d80"
+          "path": "lothlorien_bp/structures/tel_lothlorien/root_shrine_01.mcstructure",
+          "sha256": "d54feeb052304069741f88e8f463afe2bf31e0a607f848f1c431349144d281c1"
         }
       ]
     },
     {
-      "id": "lothlorien:flower_garden",
+      "id": "tel_lothlorien:flower_garden",
       "slug": "flower_garden",
       "name": "Flower Garden",
       "kind": "structure",
@@ -3284,7 +3284,7 @@
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "lothlorien:flower_garden/obtain",
+          "id": "tel_lothlorien:flower_garden/obtain",
           "kind": "encounter",
           "text": "Find woodland flowers, a supply barrel and a place to gather plants.",
           "related": []
@@ -3293,23 +3293,23 @@
       "relations": [],
       "evidence": [
         {
-          "path": "lothlorien_bp/structures/lothlorien/flower_garden_01.mcstructure",
-          "sha256": "23ba904472c55d54490fae37fa6134ec72309382318ceadb87599c1426a09f65"
+          "path": "lothlorien_bp/structures/tel_lothlorien/flower_garden_01.mcstructure",
+          "sha256": "c39a384a7d2187d0872941b774e3305ee7502d8b84d2d0c00838d303c06a7ec0"
         }
       ]
     },
     {
-      "id": "lothlorien:memorial",
+      "id": "tel_lothlorien:memorial",
       "slug": "memorial",
       "name": "Forest Memorial",
       "kind": "structure",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:memorial_sound"
+        "tel_lothlorien:memorial_sound"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:memorial/obtain",
+          "id": "tel_lothlorien:memorial/obtain",
           "kind": "encounter",
           "text": "Explore a forest memorial and its surroundings.",
           "related": []
@@ -3318,13 +3318,13 @@
       "relations": [],
       "evidence": [
         {
-          "path": "lothlorien_bp/structures/lothlorien/memorial_leaf_feature_01.mcstructure",
-          "sha256": "8b14c6586b73a7bbe47505365026b7989b4e0396117d9b16ad37f3ed36097960"
+          "path": "lothlorien_bp/structures/tel_lothlorien/memorial_leaf_feature_01.mcstructure",
+          "sha256": "1302653b3be30045d136c5e9c1cb02218c1d6c8ccc1007181a48401cf71ff3a9"
         }
       ]
     },
     {
-      "id": "lothlorien:great_mallorn",
+      "id": "tel_lothlorien:great_mallorn",
       "slug": "great_mallorn",
       "name": "Great Mallorn",
       "kind": "structure",
@@ -3332,7 +3332,7 @@
       "nativeIds": [],
       "obtaining": [
         {
-          "id": "lothlorien:great_mallorn/obtain",
+          "id": "tel_lothlorien:great_mallorn/obtain",
           "kind": "encounter",
           "text": "Explore naturally generated Great Mallorns and their furnished flet platforms.",
           "related": []
@@ -3341,319 +3341,319 @@
       "relations": [],
       "evidence": [
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_east.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_east.mcstructure",
           "sha256": "ff22b55884c4e7e21eb2edff269440e6a90d4e393d98941936128cba2b9ad788"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_north.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_north.mcstructure",
           "sha256": "c38bde7ed4d98aefbf92cbcdb0a500b8054969fa9aa04c39a9723876b643b1ee"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_south.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_south.mcstructure",
           "sha256": "28901ca5ae4780c5ca8e1dd4cbd5cc547172e604ab12a1532822c25d8d00890a"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_west.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_west.mcstructure",
           "sha256": "c891d490dffae8e51e97a60fabb9cc3aefb93de689b132564fcf9e15be316dae"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_east.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_east.mcstructure",
           "sha256": "274a7f55479667b59d70b35171827a3d0e2015ef804162abd5b31d2fa30ffc76"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_north.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_north.mcstructure",
           "sha256": "fd679398ac340b747c09b260c61eb0695270b41c6df8f4deecb30a67ea9647d0"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_south.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_south.mcstructure",
           "sha256": "947e48518a5350fbf875e5643d5216c9203aa99680045fa2a28c650e1e2b3c7b"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_west.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_west.mcstructure",
           "sha256": "c5afb5f0ccf53f94937d46881fcff27bbb9d8bf514e830fb34c8c363afb281d7"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_east.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_east.mcstructure",
           "sha256": "6ec20c1b35619198c696fb5fddd2261e8b7b6209b5f0def10c3f20f73e18c883"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_north.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_north.mcstructure",
           "sha256": "4275a12d40a51df183be23b0b5291d8979ccef6baa2f9f0e7d0ebc0515284792"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_south.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_south.mcstructure",
           "sha256": "b758242ac2a40bdf1cf8b06ca38e88c624574ebebcd37d651d724d08fe524b22"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_west.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_west.mcstructure",
           "sha256": "feb685852591876216e63c2572ce06d04bb21f85318f1465a1f44fe1e58cdecf"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_white_east.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_east.mcstructure",
           "sha256": "f39695a25592c4b5b2839f62d407e57f675378e2014340405a314d2d7747aa7d"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_white_north.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_north.mcstructure",
           "sha256": "86d89da2bbb60f5bcfd911f6d7c8307ce06d1babca1b2ba65d7b1aa10094f74a"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_white_south.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_south.mcstructure",
           "sha256": "9de6d81bcd819dcc775514f6c2788b8d5be1b747495dd55288a9ea08b0b528d7"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_white_west.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_west.mcstructure",
           "sha256": "b2687b71eb6bf9cca1eaece2187dca1ede09ff60222913083cd7444d7befed29"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_11.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_11.mcstructure",
           "sha256": "acb3b5fd2e44ec2b91e51dc75e1549b3e646bb24f4678068a36ba11d71d4e2d5"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_12.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_12.mcstructure",
           "sha256": "36d4b157eb22cce816647a229dcb5b73845c3140935f4974203433572c4b037f"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_15.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_15.mcstructure",
           "sha256": "d8fbbea944120be2ec429ad1c778fcaa66322ea006b61299021829f5fd6a1434"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_2.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_2.mcstructure",
           "sha256": "a0e1498e5e7b76007e3644c9daee47ccbc135ddb6881906ae6e3974a1868d324"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_7.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_7.mcstructure",
           "sha256": "4ec3bb6ebfcbc825339126d08c3a6810a89012f29d33783ac394e01e23213414"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_allium.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_allium.mcstructure",
           "sha256": "3ad26b65649d5fa542b74ac4742838de2aff8c0d34f5429f45d7ebd0fc501c62"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_athelas.mcstructure",
-          "sha256": "70370ef28477f15ac817c2a8a79f61bc25f6c620c5f1057e3426b5265717f50d"
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_athelas.mcstructure",
+          "sha256": "3094b81d23bb39e31b299bbfcb68d06d95a6437eff0b883f527fdcedb20ae413"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_azure_bluet.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_azure_bluet.mcstructure",
           "sha256": "30f3132e38e8e25d7dd89bd08f0503697b5c5d7eadfa09315b3659f5b37b97f9"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_blue_orchid.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_blue_orchid.mcstructure",
           "sha256": "9b4f758cf2f37c9ac9fc69601d5aa71a2a6dc3c9d23fd4f485b905e1c8319163"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_cornflower.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_cornflower.mcstructure",
           "sha256": "b7bc5cc0451acb8b0eaf58fe8af65c1216b990fc8359bc3af37be782f20543d8"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_elanor.mcstructure",
-          "sha256": "50b9afaaa2548a98fbfed5f7b29f674db3cf9b1e870c7b05d5e3731e0c70bc80"
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_elanor.mcstructure",
+          "sha256": "ff4dd1380507c8d89565336e01f001b9ccb286f2d56eb111cc72f137f1655145"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_empty.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_empty.mcstructure",
           "sha256": "a55d542058852d47d5f2f8d3fc05e3c6d85510302ea11441817f9123f2a76538"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_fern.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_fern.mcstructure",
           "sha256": "294e420dc7432f6fa1b51276f0b9d1355dbb23a707570d9e9e446b43e0cbfdea"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_golden_fern.mcstructure",
-          "sha256": "076d7b47203cb57df1b32d477802cf02053a0a38beb5a0137881b3e85b1f52ec"
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_golden_fern.mcstructure",
+          "sha256": "e50e74f926a570cb59ad738732fd479a906a9a0528a541c4070dbeb350d94b82"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_lily_of_the_valley.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_lily_of_the_valley.mcstructure",
           "sha256": "fd947dcea8dff0264da50ca698fb6772f64fe8b0264aa08ca08237c1e85781bb"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_niphredil.mcstructure",
-          "sha256": "b14dd433d5a213f62611fd3bbd6397c3a360dc65bada598c8992c1bff1b21293"
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_niphredil.mcstructure",
+          "sha256": "a310ec458cc281a4ff1714b444272a0c50bd644c60445367a68a73241ae735a3"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_oxeye_daisy.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_oxeye_daisy.mcstructure",
           "sha256": "34debdaf16546215cd796dd16b3bcf440bd660dde816b804aaaff2c8e7daf6fb"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_pink_tulip.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_pink_tulip.mcstructure",
           "sha256": "d0ccafad711cf9669042ed85ea17abf9d0beb24bdc1e112334ae62c7e291454e"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_white_tulip.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_white_tulip.mcstructure",
           "sha256": "f7253a1c6e5c53939f98a69b3cd0985c4305a456cb686607f3f2a09a74ac82d8"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_round_05.mcstructure",
-          "sha256": "7b84c9d5ce5dd0998bbfcb407e55b2aaf3e3a4745013c0ffec60538f9c74f3f2"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_round_05.mcstructure",
+          "sha256": "4199e3bd7f7916f3f5331823632217659405c635d2e189f92c2cf45ed999afea"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_round_07.mcstructure",
-          "sha256": "f5e258eff57712c65e568a67d286d3f2698e85f6547adc61b58737acc6879628"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_round_07.mcstructure",
+          "sha256": "cb9931d9aecf8f02971a7d089c5897d770b92464eb791ecdefaf62cae6922a14"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_02.mcstructure",
-          "sha256": "c6d3c7f72acd5e7bc2b8f1b522ea547296817a03d02d9cb15a25d97795ae2716"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_02.mcstructure",
+          "sha256": "589de7a3741e20a9ffbfc7d3a00bf430727f40bb21cc11aaec60b0f79d4a8028"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_03.mcstructure",
-          "sha256": "0ae39be24e5915655d8413a90302d60361d18d66a0ee793e50396fdc11fe4275"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_03.mcstructure",
+          "sha256": "a86119d3479fc40a8bd36c016bba89612a9cd34d19b26cfc82261427ea1b54f3"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_06.mcstructure",
-          "sha256": "520939173b9ac63152d36531899145c3c0d51e246fe89f56514e215165bf51c9"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_06.mcstructure",
+          "sha256": "329532ad58f5b90bed1407761d987689d7160907449e5cf95bdaaa73b5df62c7"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_08.mcstructure",
-          "sha256": "28aff41294a05a319bd0a23fb83b7ef52cbc567f67032711638d76b138f9d3a5"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_08.mcstructure",
+          "sha256": "c58dff8fba82998569b0282bf78e2c06cf9f941ccd6395e84c7229865f44e18c"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/balcony_braced.mcstructure",
-          "sha256": "364f377f36f30f91bf2869f9211b1e0eb6597a93114c0b116cd6b055802e87dc"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/balcony_braced.mcstructure",
+          "sha256": "bc7c8fb2a3b84da540107cf67e087b9a2492d499e73f8db90a2c82ebdfda8168"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/central_mallorn_01.mcstructure",
-          "sha256": "e41aed87b4095079b67254c8dc13e24429667b9e9c6a3f1a5dadbc794eb94706"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/central_mallorn_01.mcstructure",
+          "sha256": "8a86d418338b9ee3ede3f6ee4dd4efa9ac32b55a11e84b5d49cfcfaef2a63b50"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_a_north_bridge_7.mcstructure",
-          "sha256": "07a0f11389f0843ffc67a584fb8a05ebca1bdbd58db98468b1ddb6da0ed16ee5"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_a_north_bridge_7.mcstructure",
+          "sha256": "59bb457bb35204cfb207096cbc233a81e7f326cef685b028aa41c83b349d9a69"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_a_south_bridge_9.mcstructure",
-          "sha256": "67e897733bbe01d4e476ed8da720bad68102cde06b56e186b2795738103f2303"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_a_south_bridge_9.mcstructure",
+          "sha256": "c2d312082a7f67871d80a6ddd6d6c9c96d139cb326895651882a80c0381f9271"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_b_east_bridge_13.mcstructure",
-          "sha256": "344c3bf9563371150d9a370c1e368120e974a3139f550f90b678368b07e29e02"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_b_east_bridge_13.mcstructure",
+          "sha256": "1266cc97910bc149cb106440396765ef96ebfb7dcd058b0ddf3a34a33d3269b5"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_b_south_bridge_15.mcstructure",
-          "sha256": "0270d3f05a0906c5a24c9186535a378d4df9fc8520358ac5744f10e433d91520"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_b_south_bridge_15.mcstructure",
+          "sha256": "8ff8fed7d75d21e0d05ed8d497b60fc67cac9353d83474c7d6179f83751763af"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_b_west_bridge_11.mcstructure",
-          "sha256": "fab54afd61d353376555460ad45e4182ea3c0f6413d8410b6c6656cc578ad9b9"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_b_west_bridge_11.mcstructure",
+          "sha256": "fe877529b531ec3dd80c0aed4301c7b367f5b7e590742871835e124ea207a65c"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_c_east_bridge_9.mcstructure",
-          "sha256": "f651c4671277f040aa67a9fa26f4d041a2ac127537b090a6b3af191516e8fbb6"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_east_bridge_9.mcstructure",
+          "sha256": "39777b390d6a614194cf7fdfd185bdcbd4542899ed1188a6b9e95622cef44be3"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_c_north_bridge_7.mcstructure",
-          "sha256": "75a7a6e684b4480b2ff9fed65dd75bdc0f03d9f6f5f79c195ac80d4c0bd98590"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_north_bridge_7.mcstructure",
+          "sha256": "dc5f33fe8a1a662c5d1790e3cb1d0cbe4f4858c95572f38dc0a643e355b81ca4"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_c_south_bridge_11.mcstructure",
-          "sha256": "5ec5e3bcb8da9b87fcdf0a89a408c2ca89be470ffe5fd6e772507c7de51a9c68"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_south_bridge_11.mcstructure",
+          "sha256": "eb96e55507fafabb4084e1c9ce13aad01df817f14d546dafa9c616fa8f9a7c8e"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_c_west_bridge_13.mcstructure",
-          "sha256": "678576c8f4c846c8ee13b2bca1b4595f4ce0f6ab13aeb06847b35222c23c9686"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_west_bridge_13.mcstructure",
+          "sha256": "8ea259959d8705ad2d784903e8f8f8c9ec98b450e0c303ba4837f13738a919e0"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_d_east_bridge_15.mcstructure",
-          "sha256": "2f24b4b84564ce00b2762ed9c5f439a9883aefe1856a303e123b7e1da64b74e0"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_d_east_bridge_15.mcstructure",
+          "sha256": "529eee6888a5710bda8cbe600ddbf316dc994ca6be1150417875f37b00bcfab1"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_d_north_bridge_9.mcstructure",
-          "sha256": "cc9f80eebb35119cec075ce1363e70948a6adde5065597b8d8cd1e2cad5d8cf8"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_d_north_bridge_9.mcstructure",
+          "sha256": "f2b898d1921f201711c15820aecfa4c54433c1037285096a9daa6fc762cdc4af"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_d_west_bridge_7.mcstructure",
-          "sha256": "6ae37bcb0614062243070746b832e7654ba455d842e61de4e0e5cfd45a879745"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_d_west_bridge_7.mcstructure",
+          "sha256": "5341ce6e5d59c83824fcf2d37684609f90ea8afd757f472ca7c1bdd1f2239f6e"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_e_east_bridge_13.mcstructure",
-          "sha256": "c7b6845bf0cd610effc2ef576655c524e5046bc44a482b1652e019d8b9267b16"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_e_east_bridge_13.mcstructure",
+          "sha256": "2a6929a96951e2183278fbe124ec70d36bc14ccc6e8b85d4086ab182591243c8"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_e_north_bridge_11.mcstructure",
-          "sha256": "b3ac8a0519e35891af72afc21e793cfe25b15829bc42c57ad5c61c73e7db234e"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_e_north_bridge_11.mcstructure",
+          "sha256": "6924a7670f6d9092102c727bb243bf0f8edab19e85fa877bb1c42573c02af064"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_f_east_bridge_7.mcstructure",
-          "sha256": "09d51013f7e08f6af6e70f408a2179e6c8ca711b4a1af6c9d166bf936239d078"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_f_east_bridge_7.mcstructure",
+          "sha256": "97bf1ebdab876109735c21d9c4b2fb92bb6ea0057975385efee9a58ca19b99dc"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_f_south_bridge_9.mcstructure",
-          "sha256": "c019383e4ee18d4d7ba2cfe9be9c03c05c284045b84920c0947e21cde8f3b999"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_f_south_bridge_9.mcstructure",
+          "sha256": "53e12165e863e527d5b71c11ff4957cc6d6179b80b4b56a0c92cd1376fe6a6c8"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_f_west_bridge_15.mcstructure",
-          "sha256": "8b05ab2af850c78f60885554a1f5bf70110437106b0873cdfd71dea959cfca7e"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_f_west_bridge_15.mcstructure",
+          "sha256": "74c1dad5f96f807d8c7fb2a8357b0651b4752d9a037856f4a37d39b1aab28b76"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_a_south_bridge_11.mcstructure",
-          "sha256": "e3d2c0ad7a6ecf8e6070e0129a8d3840c2935d41f40e480ba8ab29383e7f931d"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_a_south_bridge_11.mcstructure",
+          "sha256": "0852e09cfd8bf5e12a4d26637fe3f225921ec815b651b917ca2e5043acb6a9fb"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_a_west_bridge_13.mcstructure",
-          "sha256": "d70fe6590e1b9e4f71b6da93d16e3cbaf015ee567a9b4527dd2582e12b3f3db8"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_a_west_bridge_13.mcstructure",
+          "sha256": "4fd8a42e6372991e070e62ac60ff9aeb2a1df3cfcc1963260baf300d0b78aae7"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_b_east_bridge_15.mcstructure",
-          "sha256": "592a6e9bd51a62ce27b50605fe1fced8ee47cea6656b666c93b0f0f2a44c05f6"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_b_east_bridge_15.mcstructure",
+          "sha256": "ece7cbb4c3aea94b7555bfa6797ac22f1cbddc5128c85d3061b4e31640b9596d"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_b_north_bridge_7.mcstructure",
-          "sha256": "b11bdd43b81aabf7f5f87a37268f7fb2458e34399318820729f00de09f248a58"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_b_north_bridge_7.mcstructure",
+          "sha256": "e00c47fae9a706ba95fd10897a629df7ab20c508109797cce4b51b25f908115c"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_c_north_bridge_9.mcstructure",
-          "sha256": "212d20bef5729f02ca41ca54f505cc5a4850adff1e3e4a52c2f1046e38aab121"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_c_north_bridge_9.mcstructure",
+          "sha256": "6ea882d137e58679d8593c772dcfbffc97ca59b2d0aa844aa4cb4a50c4a6ab23"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_c_south_bridge_11.mcstructure",
-          "sha256": "8b54df1b2d69906a454242721132640c6f74aed0e335aa933941f95c2b8a4eba"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_c_south_bridge_11.mcstructure",
+          "sha256": "9803d30363a4d19eda942faaf6aa0f6e86e5c1cfeea3a3d93b2bcaa8af7d838d"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_central_a.mcstructure",
-          "sha256": "20b4520d7e394be044397d6321f8d7af18bb48f0da0763db4336dbd399b3d992"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_central_a.mcstructure",
+          "sha256": "dc59dd59bd24067be8eb8a331e13e98126d0a4f8713547ef5481ee25030e8c90"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_central_b.mcstructure",
-          "sha256": "4f8de8e895f5ae50e40330cf7120f4956bc5bdbd69d59b7a49a10fecc647bd56"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_central_b.mcstructure",
+          "sha256": "46e6929e4ac3335106996ef0b0bbff007f5c2644dedb3eb2d4fc1b834556ad72"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_large.mcstructure",
-          "sha256": "cfd12ad7f7f01cd280cf98a4edb8e206f2ce7207163f77ca23b665c82db53bbe"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_large.mcstructure",
+          "sha256": "026b2f83797f938cf8bc7fb9c9430f763799f6b8b2154e53e62fb1ad4997aa10"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_medium.mcstructure",
-          "sha256": "b0a651caed2dff283dbad6c729a06fea11666f16821a40e70de224aa51e62229"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_medium.mcstructure",
+          "sha256": "0892f84bee02978e990381d83ea7e879e7b3fb5461cec1ce89f20fda2e212589"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_nub.mcstructure",
-          "sha256": "e923d840a04029eecf7592480487ea149e0311d675df2e7324bf17c5a2876169"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_nub.mcstructure",
+          "sha256": "b61c9fd3a347c0f86f308b8c968660b898d825df4419854899190d96fff2bcab"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_small.mcstructure",
-          "sha256": "f774c6273549b4682cfb2665ae9c871e7ad1ca9091cf49b515e8354c643b803c"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_small.mcstructure",
+          "sha256": "eea930d7f22f13c04a39bdf4f7a3091e51997c2d3efc0cfa8af90015612452a4"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_tiny.mcstructure",
-          "sha256": "ec82c037bb1d57afa1356f623c3b7b5647f047357f4bf003fae444b04f8720b4"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_tiny.mcstructure",
+          "sha256": "6d205f0e60e2a734f737fa69791950cd6a2c70e67d22370aaf40ed7c73e22e34"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/lookout_01.mcstructure",
-          "sha256": "2476b7e5c97012a532b78286f47d5cd3a38a4f90f2235f8a2e6269750660d4af"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/lookout_01.mcstructure",
+          "sha256": "03308ff793a956429a3cd2e240e1733c0f892856a3477a3feff8df93e3b0176e"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/railing_end.mcstructure",
-          "sha256": "da548628a00772238a7dbd30298a8c1535b3227dbc69f1cdf1e126f361499f45"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/railing_end.mcstructure",
+          "sha256": "8dc5fa0eec651c6ac51e2fa80fae6aebe3065800c0c1c11b0c56e370dc6b9e05"
         }
       ]
     },
     {
-      "id": "lothlorien:empty_miruvor_skin",
+      "id": "tel_lothlorien:empty_miruvor_skin",
       "slug": "empty_miruvor_skin",
       "name": "Empty Miruvor Skin",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "lothlorien:empty_miruvor_skin"
+        "tel_lothlorien:empty_miruvor_skin"
       ],
       "obtaining": [
         {
-          "id": "lothlorien:empty_miruvor_skin/obtain",
+          "id": "tel_lothlorien:empty_miruvor_skin/obtain",
           "kind": "crafting",
           "text": "Craft from leather, or recover the container after the last sip of Miruvor.",
           "related": []
@@ -3663,42 +3663,42 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/empty_miruvor_skin.json",
-          "sha256": "b9da3ad1940dd67d26c1d2781222d6762353b9b5ace60139f4dc67862960629d"
+          "sha256": "de8ac3c955d05d50d53bddee63f901a8ebe994dbf11d3ae5617c25a72e38b5d5"
         },
         {
           "path": "lothlorien_bp/recipes/empty_miruvor_skin.json",
-          "sha256": "11b998372bbd940aeb2e6d195db5735fcaa82c94fd551dc6ad4a17f9500f1638"
+          "sha256": "96487d2d0acea6949bfb0bafe25b91ba7b923180d8afafac98bf09873a6a153f"
         },
         {
           "path": "lothlorien_bp/scripts/athelas.js",
-          "sha256": "30d08cec3e0de3132567ce83edc0c16120dfdae6d2b51688054acd69a768028c"
+          "sha256": "e7f63a0e0e20b06c0a5b2c3d0da7ff7459955b8ecf39fb1705f15ad4ab573688"
         }
       ]
     }
   ],
   "exclusions": [
     {
-      "id": "lothlorien:phial_light",
+      "id": "tel_lothlorien:phial_light",
       "reason": "Internal light, marker or pathfinding helper; not a separate player article."
     },
     {
-      "id": "lothlorien:elf_post",
+      "id": "tel_lothlorien:elf_post",
       "reason": "Internal light, marker or pathfinding helper; not a separate player article."
     },
     {
-      "id": "lothlorien:guide_beacon",
+      "id": "tel_lothlorien:guide_beacon",
       "reason": "Internal light, marker or pathfinding helper; not a separate player article."
     },
     {
-      "id": "lothlorien:loop_marker",
+      "id": "tel_lothlorien:loop_marker",
       "reason": "Internal light, marker or pathfinding helper; not a separate player article."
     },
     {
-      "id": "lothlorien:rail_mender",
+      "id": "tel_lothlorien:rail_mender",
       "reason": "Internal light, marker or pathfinding helper; not a separate player article."
     },
     {
-      "id": "lothlorien:memorial_seed",
+      "id": "tel_lothlorien:memorial_seed",
       "reason": "Internal light, marker or pathfinding helper; not a separate player article."
     }
   ]

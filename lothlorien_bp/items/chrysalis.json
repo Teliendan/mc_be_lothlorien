@@ -2,17 +2,17 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:chrysalis",
+      "identifier": "tel_lothlorien:chrysalis",
       "menu_category": {
         "category": "nature"
       }
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:chrysalis",
+        "block": "tel_lothlorien:chrysalis",
         "replace_block_item": true
       },
-      "minecraft:icon": "lothlorien:chrysalis"
+      "minecraft:icon": "tel_lothlorien:chrysalis"
     }
   }
 }

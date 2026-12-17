@@ -13,11 +13,11 @@ import { wkey } from "../tools/village_sim.mjs";
 import { applyPlan, joinChecks } from "../tools/village_sim.mjs";
 import { gunzipSync } from "node:zlib";
 
-const L = "lothlorien:lothlorien", RIVER = "minecraft:river", FOREST = "minecraft:forest";
+const L = "tel_lothlorien:lothlorien", RIVER = "minecraft:river", FOREST = "minecraft:forest";
 const T = new Set([RIVER]);
 const depth = (fn) => estimateDepth(fn, L, T);
 const at = (t, x, y, z) => t.blocks.get(`${x},${y},${z}`)?.name;
-const SLAB_NAME = "lothlorien:mallorn_slab";
+const SLAB_NAME = "tel_lothlorien:mallorn_slab";
 function fixtureWorld(exits) {
   const w = new Map(), at = (x, y, z) => w.get(`${x},${y},${z}`) ?? "minecraft:air";
   for (const e of exits) {
@@ -67,7 +67,7 @@ function addPlatform(w, x0, x1, z0, z1, y = 40) {
   }
 }
 const withGround = (at, top, extra = () => undefined) => (x, y, z) => extra(x, y, z) ?? (at(x, y, z) !== "minecraft:air" ? at(x, y, z) : y <= top ? "minecraft:stone" : "minecraft:air");
-const LOGN = "lothlorien:mallorn_log";
+const LOGN = "tel_lothlorien:mallorn_log";
 function exitPlatform(w, ex, ez, dir, { y = 40, depth = 9, half = 4 } = {}) {
   const a = [Math.abs(dir[1]), Math.abs(dir[0])], xz = (t, o) => [ex - dir[0] * t + a[0] * o, ez - dir[1] * t + a[1] * o];
   const put = (t, o, fence) => { const [x, z] = xz(t, o); w.set(`${x},${y},${z}`, PLANKS); if (fence) w.set(`${x},${y + 1},${z}`, FENCE); };
@@ -144,7 +144,7 @@ test("loop closer: corridor check - air and leaves are cleared, anything else (l
   assert.deepEqual(LOOP.blockedCells(base.at, plan), []);
   const mid = [...LOOP.finalBlocks(plan)].find(([k, b]) => b.id === PLANKS && k.split(",")[2] === "6")[0];
   const [mx, my, mz] = mid.split(",").map(Number);
-  for (const [name, block, blocks] of [["leaves", "lothlorien:mallorn_leaves", false], ["log", "lothlorien:mallorn_log", true], ["stone", "minecraft:stone", true], ["planks", PLANKS, true]]) {
+  for (const [name, block, blocks] of [["leaves", "tel_lothlorien:mallorn_leaves", false], ["log", "tel_lothlorien:mallorn_log", true], ["stone", "minecraft:stone", true], ["planks", PLANKS, true]]) {
     for (const dy of [0, 1, 3]) { // the deck itself and the headroom both count
       const f = build([[`${mx},${my + dy},${mz}`, block]]), d = LEG.decide(f.at, A);
       if (name === "planks" && dy === 0) continue; // the deck cell may already be planks only in the end rows
@@ -153,7 +153,7 @@ test("loop closer: corridor check - air and leaves are cleared, anything else (l
     }
   }
   assert.equal(LEG.decide((x, y, z) => (z === 6 ? undefined : base.at(x, y, z)), A).action, "none", "unloaded cells abort");
-  const f = build([[`${mx},${my + 2},${mz}`, "lothlorien:mallorn_leaves"]]), d = LEG.decide(f.at, A);
+  const f = build([[`${mx},${my + 2},${mz}`, "tel_lothlorien:mallorn_leaves"]]), d = LEG.decide(f.at, A);
   assert.equal(d.action, "build");
   for (const [k, b] of LOOP.finalBlocks(d.plan)) b.id === "minecraft:air" ? f.w.delete(k) : f.w.set(k, b.id);
   assert.equal(LOOP.exitAt(f.at, A.x, A.y, A.z), null);
@@ -185,7 +185,7 @@ test("loop closer (P7b): an exit joins the side of a platform - straight 5-cell 
   const none = (edit, why) => assert.equal(LEG.findSide(mk(edit).at, A), null, why);
   none((w) => { for (const o of [-1, 0, 1]) w.delete(`${o},40,13`); }, "stair opening / hole right behind the rim");
   none((w) => { w.set("0,40,13", SLAB_NAME); }, "slab behind the rim");
-  none((w) => { w.set("0,41,13", "lothlorien:mallorn_log"); }, "obstacle in the walk cells behind");
+  none((w) => { w.set("0,41,13", "tel_lothlorien:mallorn_log"); }, "obstacle in the walk cells behind");
   none((w) => { for (let x = -3; x <= 3; x++) for (let z = 14; z <= 20; z++) w.delete(`${x},40,${z}`), w.delete(`${x},41,${z}`); }, "only one deck row behind");
   none((w) => { w.delete("-1,41,12"); }, "rail run shorter than 5 around the centre");
   const short = fixtureWorld([A]); addPlatform(short.w, -2, 3, 12, 20); // 6 wide platform: a run of 6 rail cells (a 5-wide one is a railing_end lookalike) -> accepted
@@ -209,7 +209,7 @@ test("loop closer (P7b): an exit joins the side of a platform - straight 5-cell 
   assert.equal(pick.kind, "exit");
   assert.equal(pick.partner.z, 15);
   // blocked side corridor reports
-  const blockedSide = mk((w) => w.set("0,43,6", "lothlorien:mallorn_log"));
+  const blockedSide = mk((w) => w.set("0,43,6", "tel_lothlorien:mallorn_log"));
   assert.equal(LEG.decide(blockedSide.at, A).reason, "blocked");
 });
 
@@ -240,7 +240,7 @@ test("loop closer: runtime bridges are lit to >= 8 on every walk cell (shared fl
         const ends = plan.lamps.filter((l) => l.id === undefined);
         if (off === 0) { const rows = new Map(); for (const l of plan.lamps) rows.set(l.row, (rows.get(l.row) ?? 0) + 1); for (const [r, n] of rows) assert.equal(n, 2, `heading ${dir} length ${length}: lamp row ${r} has ${n} posts (every post has its twin on the other rail)`); }
         if (length >= 4) assert.ok(ends.length >= 2 && plan.lamps.every((l) => blocks.get(`${l.x},${l.y - 1},${l.z}`)?.id === FENCE && blocks.get(`${l.x},${l.y},${l.z}`)?.id.includes("elven_lantern")), `heading ${dir} length ${length} offset ${off}: lamp posts`);
-        if (length >= 11 && off === 0) assert.ok(plan.lamps.filter((l) => l.id === "lothlorien:elven_lantern_heartwood" && l.row === (length - 1) >> 1).length === 2 && plan.blocks.length === 0, `heading ${dir} length ${length}: gate (two gold lamp posts at mid-span, no bar, nothing hanging)`);
+        if (length >= 11 && off === 0) assert.ok(plan.lamps.filter((l) => l.id === "tel_lothlorien:elven_lantern_heartwood" && l.row === (length - 1) >> 1).length === 2 && plan.blocks.length === 0, `heading ${dir} length ${length}: gate (two gold lamp posts at mid-span, no bar, nothing hanging)`);
         else assert.equal(plan.lamps.filter((l) => l.id !== undefined).length, 0, "no gate on short or offset bridges");
         return levels.sort((a, b) => a - b).join();
   };
@@ -338,7 +338,7 @@ test("loop closer (pier): stands on any ground, goes through leaves and a lake t
   assert.ok(logs.includes("1,34,12") && !logs.includes("1,33,12") && logs.includes("0,21,12"), "each column stops on its own ground");
   const lake = plan(20, (x, y, z) => (y >= 21 && y <= 33 && Math.abs(x) < 8 && z > 5 && z < 20 ? "minecraft:water" : undefined));
   assert.equal(lake.action, "build"); assert.ok(LOOP.finalBlocks(lake.plan).get("0,25,12")?.id === LOGN, "pier stands in the water down to the bottom");
-  const leaves = plan(20, (x, y, z) => (y === 30 && z === 12 && x === 0 ? "lothlorien:mallorn_leaves" : undefined));
+  const leaves = plan(20, (x, y, z) => (y === 30 && z === 12 && x === 0 ? "tel_lothlorien:mallorn_leaves" : undefined));
   assert.equal(leaves.action, "build"); assert.equal(LOOP.finalBlocks(leaves.plan).get("0,30,12")?.id, LOGN, "leaves are replaced");
   assert.equal(plan(20, (x, y, z) => (x === 0 && z === 12 && y === 25 ? "minecraft:lava" : undefined)).reason, "pier over lava");
   const D = LOOP.LOOP.pierMaxDepth; // ground at 39 - D is just in reach (D free cells below the deck at 39)
@@ -353,7 +353,7 @@ test("loop closer (pier): stands on any ground, goes through leaves and a lake t
 test("loop closer (lantern on a rim post): a bridge into a platform side may replace the lantern that stands next to the opening", () => {
   const A = E(0, 0, [0, 1]), f = fixtureWorld([A]);
   addPlatform(f.w, -6, 6, 12, 20);
-  for (const x of [-2, 2]) f.w.set(`${x},42,12`, "lothlorien:elven_lantern");
+  for (const x of [-2, 2]) f.w.set(`${x},42,12`, "tel_lothlorien:elven_lantern");
   const d = LEG.decide(f.at, A);
   assert.equal(d.action, "build"); assert.equal(d.kind, "side");
   assert.deepEqual(LOOP.blockedCells(f.at, d.plan), []);
@@ -388,7 +388,7 @@ test("loop closer: no side start from a stair opening; the clutter rule refuses 
     const farOff = mk((w) => { for (let x = 9; x <= 12; x++) { w.set(`${x},40,13`, PLANKS); w.set(`${x},41,13`, FENCE); } });
     assert.equal(LEG.decide(farOff.at, A, { sideStart: true }).action, "build", "3 cells away is fine");
   }
-  const blocked = mkWorld((w) => { addPlatform(w, -5, 5, 0, 8); addPlatform(w, -5, 5, 19, 27); for (let x = -9; x <= 9; x++) w.set(`${x},42,13`, "lothlorien:mallorn_log"); });
+  const blocked = mkWorld((w) => { addPlatform(w, -5, 5, 0, 8); addPlatform(w, -5, 5, 19, 27); for (let x = -9; x <= 9; x++) w.set(`${x},42,13`, "tel_lothlorien:mallorn_log"); });
   assert.equal(LEG.decide(blocked.at, { x: 0, y: 40, z: 8, dir: [0, 1] }, { sideStart: true }).reason, "blocked");
   const stairs = mkWorld((w) => { addPlatform(w, -5, 5, 0, 8); addPlatform(w, -5, 5, 19, 27); for (let x = -1; x <= 1; x++) w.delete(`${x},40,7`); });
   assert.equal(LEG.sideAt(stairs.at, 0, 40, 8), null, "a hole behind the rim (stair opening) is no side");
@@ -427,7 +427,7 @@ test("loop closer: the plaza - two close balcony ends 6 sideways (the owner's ga
   joined(f, d);
   for (const [x, z] of [[0, 0], [6, 2]]) assert.equal(f.at(x, 41, z), "minecraft:air", "the rails of the joined edges are gone");
   assert.ok([...f.world].some(([, n]) => n === LOOP.HIDDEN_LIGHT));
-  const log = mk((w) => w.set("3,41,1", "lothlorien:mallorn_log"));
+  const log = mk((w) => w.set("3,41,1", "tel_lothlorien:mallorn_log"));
   assert.notEqual(LEG.decide(log.at, LOOP.exitAt(log.at, 0, 40, 0)).kind, "plaza", "a log in the patch: no plaza");
   const cant = mkWorld((w) => { exitPlatform(w, 0, 0, [0, 1], { depth: 2, half: 2 }); exitPlatform(w, 8, 6, [0, -1], { depth: 2, half: 2 }); });
   assert.notEqual(LEG.decide(cant.at, LOOP.exitAt(cant.at, 0, 40, 0)).kind, "plaza", "the patch would hang more than 4 cells out");
@@ -447,7 +447,7 @@ test("loop closer: L-join - exits at right angles meet on a 5 x 5 railed, lit la
   assert.equal(f.at(7, 41, 8), "minecraft:air");
   assert.equal(f.at(0, 40, 8), PLANKS);
   assert.equal(PL.enumerate(mkWorld((w) => { exitPlatform(w, 0, 0, [0, 1]); exitPlatform(w, 12, 12, [-1, 0]); }).at, { exits: [LOOP.exitAt(mkWorld((w) => { exitPlatform(w, 0, 0, [0, 1]); exitPlatform(w, 12, 12, [-1, 0]); }).at, 0, 40, 0)], rims: [] }).filter((c) => c.kind === "L").length, 0, "big L refused");
-  const g = mk((w) => { w.set("0,42,3", "lothlorien:mallorn_log"); }); // in the arch of the first leg
+  const g = mk((w) => { w.set("0,42,3", "tel_lothlorien:mallorn_log"); }); // in the arch of the first leg
   assert.notEqual(LEG.decide(g.at, LOOP.exitAt(g.at, 0, 40, 0)).kind, "L", "obstacle in a leg");
   const h = mk((w) => { for (let x = 3; x <= 5; x++) { w.set(`${x},40,3`, PLANKS); w.set(`${x},41,3`, FENCE); } });
   assert.notEqual(LEG.decide(h.at, LOOP.exitAt(h.at, 0, 40, 0)).kind, "L", "foreign deck within 2 cells of the first leg");
@@ -513,7 +513,7 @@ test("loop planner: picks the best links of a village globally and respects the 
   for (const [budget, want] of [[1, 1], [2, 2], [3, 3], [4, 4], [9, 4]]) assert.equal(PL.planVillage(f.at, marks, { budget }).picks.length, want, `budget ${budget}`);
   assert.equal(PL.PLAN.budget, 3, "default: up to 3 extra links per village (owner)");
   assert.equal(PL.planVillage(f.at, marks).picks.length, 3);
-  const blocked = (x, y, z) => (x === 0 && y > 40 && y < 48 && z === 6 ? "lothlorien:mallorn_log" : f.at(x, y, z));
+  const blocked = (x, y, z) => (x === 0 && y > 40 && y < 48 && z === 6 ? "tel_lothlorien:mallorn_log" : f.at(x, y, z));
   assert.ok(PL.planVillage(blocked, marks, { budget: 9 }).picks.every((p) => p.A.x !== 0 && p.B.x !== 0), "a trunk in the corridor: that pair is skipped, the others stay");
   assert.equal(PL.planVillage(blocked, marks, { budget: 9 }).picks.length, 3);
   const bounded = PL.boundedReader(f.at, { x0: -16, x1: 15, z0: -16, z1: 15 });

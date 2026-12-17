@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "render_controllers": {
-    "controller.render.lothlorien.squirrel": {
+    "controller.render.tel_lothlorien.squirrel": {
       "geometry": "Geometry.default",
       "materials": [
         {
@@ -9,7 +9,7 @@
         }
       ],
       "textures": [
-        "query.property('lothlorien:coat') == 'russet' ? Texture.russet : (query.property('lothlorien:coat') == 'dark' ? Texture.dark : Texture.brown)"
+        "query.property('tel_lothlorien:coat') == 'russet' ? Texture.russet : (query.property('tel_lothlorien:coat') == 'dark' ? Texture.dark : Texture.brown)"
       ]
     }
   }

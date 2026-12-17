@@ -53,19 +53,19 @@ export const lessonsOfChapter = (n) => LESSONS.filter((l) => l.chapter === n);
 
 // ---- Requests ----
 export const PROFESSIONS = TRADERS; // the trading professions (elf_rules.js), in variant order
-export const SAPLING_BLOCK = "lothlorien:mallorn_acorn";
-export const SAPLING_GROWN = ["lothlorien:mallorn_log"]; // a spot where the sapling grew into a tree still counts
+export const SAPLING_BLOCK = "tel_lothlorien:mallorn_acorn";
+export const SAPLING_GROWN = ["tel_lothlorien:mallorn_log"]; // a spot where the sapling grew into a tree still counts
 export const REQUESTS = [
   { id: "g_acorns", profession: "gardener", deed: { block: SAPLING_BLOCK, count: 5 } },
-  { id: "g_dew", profession: "gardener", items: [{ ids: ["lothlorien:morning_dew"], count: 2 }] },
+  { id: "g_dew", profession: "gardener", items: [{ ids: ["tel_lothlorien:morning_dew"], count: 2 }] },
   { id: "g_bonemeal", profession: "gardener", items: [{ ids: ["minecraft:bone_meal"], count: 16 }] },
-  { id: "h_athelas", profession: "healer", items: [{ ids: ["lothlorien:athelas"], count: 4 }] },
-  { id: "h_nectar", profession: "healer", items: [{ ids: ["lothlorien:mallorn_nectar"], count: 2 }] },
-  { id: "h_flowers", profession: "healer", items: [{ ids: ["lothlorien:elanor"], count: 4 }, { ids: ["lothlorien:niphredil"], count: 4 }] },
+  { id: "h_athelas", profession: "healer", items: [{ ids: ["tel_lothlorien:athelas"], count: 4 }] },
+  { id: "h_nectar", profession: "healer", items: [{ ids: ["tel_lothlorien:mallorn_nectar"], count: 2 }] },
+  { id: "h_flowers", profession: "healer", items: [{ ids: ["tel_lothlorien:elanor"], count: 4 }, { ids: ["tel_lothlorien:niphredil"], count: 4 }] },
   { id: "w_logs", profession: "woodwright", items: [{ ids: ["minecraft:birch_log", "minecraft:cherry_log"], count: 32 }] },
   { id: "w_fletching", profession: "woodwright", items: [{ ids: ["minecraft:string"], count: 8 }, { ids: ["minecraft:feather"], count: 8 }] },
   { id: "w_iron", profession: "woodwright", items: [{ ids: ["minecraft:iron_ingot"], count: 6 }] },
-  { id: "l_fireflies", profession: "lamplighter", items: [{ ids: ["lothlorien:bottle_of_fireflies"], count: 3 }] },
+  { id: "l_fireflies", profession: "lamplighter", items: [{ ids: ["tel_lothlorien:bottle_of_fireflies"], count: 3 }] },
   { id: "l_coal", profession: "lamplighter", items: [{ ids: ["minecraft:coal", "minecraft:charcoal"], count: 16 }] },
   { id: "l_glass", profession: "lamplighter", items: [{ ids: ["minecraft:glass"], count: 16 }] },
 ];
@@ -319,7 +319,7 @@ export function deliver(state) {
 // ---- Delivery to the traders ----
 // Tag on the player while the current task is a request of that profession (the elf's hover prompt tests it; the script keeps it in step).
 // Underscores only, like FOE_TAG: a colon in a tag name is not known to work in filters.
-export const DELIVER_TAG_PREFIX = "lothlorien_deliver_";
+export const DELIVER_TAG_PREFIX = "tel_lothlorien_deliver_";
 export const deliverTagOf = (profession) => DELIVER_TAG_PREFIX + profession;
 export const DELIVER_TAGS = PROFESSIONS.map(deliverTagOf);
 // profession of the request that is the current task, or null

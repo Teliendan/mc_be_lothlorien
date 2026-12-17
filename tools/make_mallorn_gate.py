@@ -105,14 +105,14 @@ def opened(plus, minus):
 
 def geometries(transforms=None):
     posts, plus, minus = build()
-    closed = fence.geometry("geometry.lothlorien.mallorn_fence_gate_closed",
+    closed = fence.geometry("geometry.tel_lothlorien.mallorn_fence_gate_closed",
                             [{"name": "posts", "pivot": [0, 0, 0], "cubes": posts},
                              {"name": "rails", "pivot": [0, 0, 0], "cubes": plus + minus}], transforms)
     leaves = opened(plus, minus)
     for c in leaves:  # sanity: the open leaves stay north of the posts' line, inside the block
         z0, z1 = c["origin"][2], c["origin"][2] + c["size"][2]
         assert -8.5 <= z0 and z1 <= 1.5 and (z0 + z1) / 2 < 0.5, c
-    opn = fence.geometry("geometry.lothlorien.mallorn_fence_gate_open",
+    opn = fence.geometry("geometry.tel_lothlorien.mallorn_fence_gate_open",
                          [{"name": "posts", "pivot": [0, 0, 0], "cubes": posts},
                           {"name": "leaves", "pivot": [0, 0, 0], "cubes": leaves}])
     return closed, opn

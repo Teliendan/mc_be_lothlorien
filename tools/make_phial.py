@@ -51,8 +51,8 @@ def main():
     block = json.loads(block_path.read_text(encoding="utf-8"))
     configure_helper(block, rules["level"])
     write_json(block_path, block)
-    phial_icon().save(RP / "textures/items/phial_of_galadriel.png")
-    Image.new("RGBA", (16, 16)).save(RP / "textures/blocks/phial_light.png")
+    phial_icon().save(RP / "textures/tel/lothlorien/items/phial_of_galadriel.png")
+    Image.new("RGBA", (16, 16)).save(RP / "textures/tel/lothlorien/blocks/phial_light.png")
 
 
 def configure_helper(block, level):
@@ -63,7 +63,7 @@ def configure_helper(block, level):
     components["minecraft:chest_obstruction"] = {"obstruction_rule": "never"}
     components["minecraft:precipitation_interactions"] = {"precipitation_behavior": "none"}
     # Named tick "phial" (scripts/phial.js): the light removes itself once no holder wants its cell.
-    components["lothlorien:phial_light"] = {}
+    components["tel_lothlorien:phial_light"] = {}
 
 
 if __name__ == "__main__":

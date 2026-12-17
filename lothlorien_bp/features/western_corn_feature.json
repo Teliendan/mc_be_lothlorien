@@ -2,13 +2,13 @@
   "format_version": "1.21.40",
   "minecraft:single_block_feature": {
     "description": {
-      "identifier": "lothlorien:western_corn_feature"
+      "identifier": "tel_lothlorien:western_corn_feature"
     },
     "places_block": {
-      "name": "lothlorien:western_corn",
+      "name": "tel_lothlorien:western_corn",
       "states": {
-        "lothlorien:growth": 7,
-        "lothlorien:wild": true
+        "tel_lothlorien:growth": 7,
+        "tel_lothlorien:wild": true
       }
     },
     "enforce_survivability_rules": true,

@@ -28,7 +28,7 @@ Design authority for the elves of the villages. Entity, leads, avoided blocks an
   Galadhrim"), per player, stored on the player, **never lost**. Controls **stock depth**. Ranks **Stranger (0) -> Welcome (1) ->
   Trusted (2) -> Elf-friend (3)** at **3 / 8 / 15 points** (`THRESHOLDS` in `scripts/renown_rules.js`, which holds all values). Points:
   a deed lesson 1, a lore lesson 0, a request 2. Uncapped; the rank stops at Elf-friend. Stored in the player dynamic property
-  `lothlorien:renown` (JSON `{ v: 2, points, done, task, offer, queue }`; any other version or junk reads as a fresh state).
+  `tel_lothlorien:renown` (JSON `{ v: 2, points, done, task, offer, queue }`; any other version or junk reads as a fresh state).
 - The **final trade of a shop** needs Elf-friend and the Friend band. The full Renown reward is the unlocked trades, nothing more
   (owner).
 - Script cannot see trades (no trade event in the API; `.claude/skills/bedrock-modding/references/08-trading.md`), so Renown comes
@@ -74,20 +74,20 @@ requests). No deferred points for the white animals (owner). Players who had fin
   offer and Task screen say where such an elf lives (8 compass words, north = -Z, "close by" under `NEARBY_BLOCKS` 8, search
   `SEARCH_RADIUS` 96 in loaded chunks). If none is found, the Loremaster takes the request himself ("Our village has no gardener any
   more, so I ask in their place..."). At the trader a small form shows the request and progress, "Hand over" only when ready; the hover
-  prompt "Hand over" shows only while the player's current request is of that profession (player tag `lothlorien_deliver_<profession>`,
+  prompt "Hand over" shows only while the player's current request is of that profession (player tag `tel_lothlorien_deliver_<profession>`,
   kept by `syncDeliverTag`). A refused (Shunned or Hated) player with a request gets the refusal line first.
 - **Files:** `renown_rules.js` (pure), `deeds.js` (hook bus), `renown_game.js` (state, deed listener, sapling watch, Harmony nudge,
   inventory, turn-in feedback), `loremaster.js` (interception, forms, hand-over form, direction line), `fireflies.js`, `dew.js`,
-  prompts in `entities/elf.json`, tests `tests/renown.mjs`. Texts: keys `lothlorien.message.lore.*`.
-- **Interaction:** `beforeEvents.playerInteractWithEntity` on `lothlorien:elf` cancels and a `system.run` opens the form (lead and name
+  prompts in `entities/elf.json`, tests `tests/renown.mjs`. Texts: keys `tel_lothlorien.message.lore.*`.
+- **Interaction:** `beforeEvents.playerInteractWithEntity` on `tel_lothlorien:elf` cancels and a `system.run` opens the form (lead and name
   tag return early). `elf.json` has a prompt-only "Speak" in the loremaster group and a conditional "Hand over" prompt per trader
   group. The forms are an `ActionFormData` loop (the set-aside confirm is a two-button `ActionFormData`, not `MessageFormData`, whose
   button order is a trap); `UserBusy` is retried 10 times every 10 ticks; answers apply only within `MAX_DISTANCE` 12 blocks.
   The sapling request listens to `afterEvents.playerPlaceBlock`. Firefly catch: [../mobs/firefly.md](../mobs/firefly.md).
-- **Debug** (`/scriptevent lothlorien:renown`): shows the state; `points N`, `reset`, `deed <id>`, `take <lesson id>`, `chapter N`,
+- **Debug** (`/scriptevent tel_lothlorien:renown`): shows the state; `points N`, `reset`, `deed <id>`, `take <lesson id>`, `chapter N`,
   `offer <request id>`; bands via `harmony <value>`. Others: `../DEVELOPMENT.md`.
 - **Book look:** the Loremaster's forms open as an illuminated book and a trader's hand-over form as a parchment note (owner's pick
-  of four proposals). `tools/make_loremaster_book.py` draws `textures/ui/lothlorien_book/*` and writes
+  of four proposals). `tools/make_loremaster_book.py` draws `textures/tel/lothlorien/book/*` and writes
   `lothlorien_rp/ui/server_form.json`; `loremaster.js` adds title markers (`BOOK_TITLE`, `NOTE_TITLE`, invisible formatting codes) and
   `CAP`. Method (title marker picks the layout, shared family marker hides the vanilla form): `.claude/skills/bedrock-scripting/references/guide-books.md`.
   Left page = body (scrolls), right = buttons (scroll), close button top right for touch; label, header and divider elements are not
@@ -101,9 +101,9 @@ requests). No deferred points for the white animals (owner). Players who had fin
 - The four gifts (cloak, belt, bow with its arrows, phial) cost 32 emeralds each, need Friend and Elf-friend, and are the final trade of
   one profession each. Values, art and mechanics: [../GIFTS.md](../GIFTS.md). Trusted woodwright arrows sell at 1 emerald for 8 (Guest)
   or 10 (Friend); Great Mallorn chests add stacks of 4-8 arrows at weight 6. Arrows are not craftable.
-- **Welcome** (`scripts/welcome.js`): the mod has no guide book, so each player gets two chat lines (`lothlorien.message.welcome.title`
+- **Welcome** (`scripts/welcome.js`): the mod has no guide book, so each player gets two chat lines (`tel_lothlorien.message.welcome.title`
   and `.body`; plain directions to the Loremaster, not a riddle; owner's wording) once per player per world, 100 ticks after the first
-  spawn, then sets dynamic property `lothlorien:welcomed`. Players of existing worlds get it once too (accepted). Tests
+  spawn, then sets dynamic property `tel_lothlorien:welcomed`. Players of existing worlds get it once too (accepted). Tests
   `tests/welcome.mjs`. Seen [in game].
 
 ## 5. Homes and population

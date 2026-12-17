@@ -34,22 +34,22 @@ test("unicorn: the third offer bonds it; only the owner may ride", () => {
 
 test("unicorn entity: native band-tag flight in state_wild (a Guest is as timid as Uneasy; only a Friend with Elanor comes close)", () => {
   const e = unicornEntity();
-  const entries = e.component_groups["lothlorien:state_wild"]["minecraft:behavior.avoid_mob_type"].entity_types;
+  const entries = e.component_groups["tel_lothlorien:state_wild"]["minecraft:behavior.avoid_mob_type"].entity_types;
   const dist = (tag) => entries.filter((t) => t.filters.all_of?.some((f) => f.test === "has_tag" && f.operator !== "!=" && `"${f.value}"` === tag)).map((t) => t.max_dist);
-  assert.deepEqual([dist('"lothlorien_friend"'), dist('"lothlorien_uneasy"'), dist('"lothlorien_shunned"'), dist('"lothlorien_hated"')], [[3, 2], [13, 6], [20, 10], [30, 15]]);
+  assert.deepEqual([dist('"tel_lothlorien_friend"'), dist('"tel_lothlorien_uneasy"'), dist('"tel_lothlorien_shunned"'), dist('"tel_lothlorien_hated"')], [[3, 2], [13, 6], [20, 10], [30, 15]]);
   assert.deepEqual(entries.filter((t) => t.filters.all_of?.some((f) => f.operator === "!=" && f.test === "has_tag")).map((t) => t.max_dist), [13, 6], "Guest: 13/6");
-  assert.equal(e.component_groups["lothlorien:state_wild"]["minecraft:behavior.avoid_mob_type"].priority, 3);
-  assert.equal(e.component_groups["lothlorien:state_alarmed"]["minecraft:behavior.avoid_mob_type"].entity_types[0].max_dist, 36);
+  assert.equal(e.component_groups["tel_lothlorien:state_wild"]["minecraft:behavior.avoid_mob_type"].priority, 3);
+  assert.equal(e.component_groups["tel_lothlorien:state_alarmed"]["minecraft:behavior.avoid_mob_type"].entity_types[0].max_dist, 36);
   // the Elanor tempt lives in its own group (tests/unicorn_luring.mjs)
-  assert.deepEqual(e.component_groups["lothlorien:lure"]["minecraft:behavior.tempt"].items, [UR.ELANOR_ID]);
-  assert.ok(!("minecraft:behavior.tempt" in e.component_groups["lothlorien:state_wild"]), "the lure group alone owns tempt");
-  assert.ok(e.events["lothlorien:alarm"] && e.events["lothlorien:alarm_over"]);
-  assert.ok("lothlorien:alarmed" in e.description.properties && "lothlorien:tame" in e.description.properties);
+  assert.deepEqual(e.component_groups["tel_lothlorien:lure"]["minecraft:behavior.tempt"].items, [UR.ELANOR_ID]);
+  assert.ok(!("minecraft:behavior.tempt" in e.component_groups["tel_lothlorien:state_wild"]), "the lure group alone owns tempt");
+  assert.ok(e.events["tel_lothlorien:alarm"] && e.events["tel_lothlorien:alarm_over"]);
+  assert.ok("tel_lothlorien:alarmed" in e.description.properties && "tel_lothlorien:tame" in e.description.properties);
 });
 
 test("unicorn entity: bonded = rideable without a saddle or lead, persistent, the best horse's stats", () => {
   const e = unicornEntity();
-  const bonded = e.component_groups["lothlorien:bonded"];
+  const bonded = e.component_groups["tel_lothlorien:bonded"];
   for (const c of ["minecraft:rideable", "minecraft:input_ground_controlled", "minecraft:can_power_jump", "minecraft:behavior.player_ride_tamed", "minecraft:persistent", "minecraft:variable_max_auto_step"]) {
     assert.ok(c in bonded, c);
   }
@@ -65,27 +65,27 @@ test("unicorn entity: bonded = rideable without a saddle or lead, persistent, th
   const fall = e.components["minecraft:damage_sensor"].triggers;
   assert.deepEqual([fall.cause, fall.deals_damage, fall.damage_multiplier, fall.damage_modifier], ["fall", "yes", 0.5, -3]);
   for (const height of [5.3, 5.92]) assert.ok(Math.ceil(height - 3) * fall.damage_multiplier + fall.damage_modifier <= 0 && (Math.ceil(height - 3) + fall.damage_modifier) * fall.damage_multiplier <= 0, "power jump is free in either order");
-  assert.ok(e.events["lothlorien:become_tame"].sequence[0].add.component_groups.includes("lothlorien:bonded"));
+  assert.ok(e.events["tel_lothlorien:become_tame"].sequence[0].add.component_groups.includes("tel_lothlorien:bonded"));
 });
 
 test("unicorn: spawn rule is uncommon and in Lothlorien; art, sounds and names are wired", () => {
   const rule = readJson("../lothlorien_bp/spawn_rules/unicorn.json")["minecraft:spawn_rules"].conditions[0];
-  assert.equal(rule["minecraft:biome_filter"].value, "lothlorien");
+  assert.equal(rule["minecraft:biome_filter"].value, "tel_lothlorien");
   assert.ok(rule["minecraft:weight"].default < 10, "rarer than the deer (10)");
   const client = readJson("../lothlorien_rp/entity/unicorn.entity.json")["minecraft:client_entity"].description;
   assert.ok(existsSync(new URL(`../lothlorien_rp/${client.textures.default}.png`, import.meta.url)));
   assert.ok(readJson(`../lothlorien_rp/models/entity/unicorn.geo.json`)[client.geometry.default]);
-  assert.ok(readJson("../lothlorien_rp/sounds.json").entity_sounds.entities["lothlorien:unicorn"].events.ambient);
+  assert.ok(readJson("../lothlorien_rp/sounds.json").entity_sounds.entities["tel_lothlorien:unicorn"].events.ambient);
   const lang = readFileSync(new URL("../lothlorien_rp/texts/en_US.lang", import.meta.url), "utf8");
-  for (const k of ["entity.lothlorien:unicorn.name=", "item.spawn_egg.entity.lothlorien:unicorn.name=", "action.interact.lothlorien.offer_elanor="]) assert.ok(lang.includes(k), k);
+  for (const k of ["entity.tel_lothlorien:unicorn.name=", "item.spawn_egg.entity.tel_lothlorien:unicorn.name=", "action.interact.tel_lothlorien.offer_elanor="]) assert.ok(lang.includes(k), k);
 });
 
 
 // The horse's sound events and animations the unicorn lacked (mobs/unicorn.md, "Movement, fall damage, animations").
 test("unicorn sounds: horse eat, hooves by ground under the full id, jump and land from the client entity", () => {
   const sounds = readJson("../lothlorien_rp/sounds.json"), defs = readJson("../lothlorien_rp/sounds/sound_definitions.json").sound_definitions;
-  assert.equal(sounds.entity_sounds.entities["lothlorien:unicorn"].events.eat.sound, "mob.horse.eat");
-  const hooves = sounds.interactive_sounds.entity_sounds.entities["lothlorien:unicorn"].events;
+  assert.equal(sounds.entity_sounds.entities["tel_lothlorien:unicorn"].events.eat.sound, "mob.horse.eat");
+  const hooves = sounds.interactive_sounds.entity_sounds.entities["tel_lothlorien:unicorn"].events;
   assert.deepEqual([hooves.step.wood, hooves.step.default, hooves.gallop.default], ["mob.horse.wood", "mob.horse.soft", "mob.horse.gallop"]);
   const d = readJson("../lothlorien_rp/entity/unicorn.entity.json")["minecraft:client_entity"].description;
   for (const [k, id] of Object.entries(d.sound_effects)) assert.ok(defs[id] || id.startsWith("mob.horse."), `${k}: ${id}`);

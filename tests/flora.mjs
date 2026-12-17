@@ -6,7 +6,7 @@ import { BONEMEAL_TABLE, SPREAD_TRIES, SPOT, SPOTS, pickWeighted, spotAt } from 
 import { potPlantBlock } from "../lothlorien_bp/scripts/home_furnish.js";
 import { buildFlowerGarden } from "../tools/flower_garden.mjs";
 
-const LEAF = "lothlorien:mallorn_leaves", AIR = "minecraft:air";
+const LEAF = "tel_lothlorien:mallorn_leaves", AIR = "minecraft:air";
 const isLeaf = (id) => id === LEAF;
 
 test("leaf fall: single-layer canopy lets go at the top leaf", () =>
@@ -23,8 +23,8 @@ test("leaf fall: unreadable block gives up", () =>
 
 test("bone meal table: ends of the range and only known ids", () => {
   assert.equal(pickWeighted(BONEMEAL_TABLE, 0), "minecraft:short_grass");
-  assert.equal(pickWeighted(BONEMEAL_TABLE, 0.999999), "lothlorien:athelas");
-  for (const [id] of BONEMEAL_TABLE) assert.ok(["minecraft:short_grass", "minecraft:fern"].includes(id) || id.startsWith("lothlorien:"));
+  assert.equal(pickWeighted(BONEMEAL_TABLE, 0.999999), "tel_lothlorien:athelas");
+  for (const [id] of BONEMEAL_TABLE) assert.ok(["minecraft:short_grass", "minecraft:fern"].includes(id) || id.startsWith("tel_lothlorien:"));
 });
 
 test("bone meal table: no vanilla flowers, athelas is the rarest", () => {
@@ -33,27 +33,27 @@ test("bone meal table: no vanilla flowers, athelas is the rarest", () => {
 });
 
 test("bone meal spread: our plants grow more, Athelas the least", () => {
-  for (const id of ["elanor", "niphredil", "golden_fern", "athelas"]) assert.ok(SPREAD_TRIES[`lothlorien:${id}`] > 0, id);
-  assert.equal(Math.min(...Object.values(SPREAD_TRIES)), SPREAD_TRIES["lothlorien:athelas"]);
+  for (const id of ["elanor", "niphredil", "golden_fern", "athelas"]) assert.ok(SPREAD_TRIES[`tel_lothlorien:${id}`] > 0, id);
+  assert.equal(Math.min(...Object.values(SPREAD_TRIES)), SPREAD_TRIES["tel_lothlorien:athelas"]);
 });
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
-const PLANTS = ["elanor", "niphredil", "athelas", "golden_fern"], ON_GRASS = "lothlorien:on_grass";
+const PLANTS = ["elanor", "niphredil", "athelas", "golden_fern"], ON_GRASS = "tel_lothlorien:on_grass";
 const bones = (id) => {
-  const geo = readJson(`lothlorien_rp/models/blocks/${id.replace("geometry.lothlorien.", "")}.geo.json`)["minecraft:geometry"][0];
+  const geo = readJson(`lothlorien_rp/models/blocks/${id.replace("geometry.tel_lothlorien.", "")}.geo.json`)["minecraft:geometry"][0];
   assert.equal(geo.description.identifier, id);
   return Object.fromEntries(geo.bones.map((b) => [b.name, b]));
 };
 
 test("off-centre plants: only the plant moves, the grass top stays on its cell, the box follows", () => {
-  const centre = bones("geometry.lothlorien.plant_cross_grass"), seen = new Set();
+  const centre = bones("geometry.tel_lothlorien.plant_cross_grass"), seen = new Set();
   for (const name of PLANTS) {
     const block = readJson(`lothlorien_bp/blocks/${name}.json`)["minecraft:block"], base = block.components;
     assert.deepEqual(block.description.states[SPOT], [...Array(SPOTS).keys()], "0 (the centre) is the default of old worlds, pots and structures");
-    assert.equal(base["minecraft:geometry"], "geometry.lothlorien.plant_cross");
+    assert.equal(base["minecraft:geometry"], "geometry.tel_lothlorien.plant_cross");
     assert.ok(!("minecraft:random_offset" in base), "would move the grass top off its cell");
     const at = (condition) => block.permutations.filter((p) => p.condition === condition).map((p) => p.components);
-    assert.equal(at(`q.block_state('${ON_GRASS}')`)[0]["minecraft:geometry"], "geometry.lothlorien.plant_cross_grass");
+    assert.equal(at(`q.block_state('${ON_GRASS}')`)[0]["minecraft:geometry"], "geometry.tel_lothlorien.plant_cross_grass");
     assert.equal(block.permutations.length, 1 + 2 * (SPOTS - 1));
     for (let spot = 1; spot < SPOTS; spot++) {
       const plain = at(`q.block_state('${SPOT}') == ${spot}`), grass = at(`q.block_state('${SPOT}') == ${spot} && q.block_state('${ON_GRASS}')`);
@@ -86,7 +86,7 @@ test("off-centre plants: only the plant moves, the grass top stays on its cell, 
 test("off-centre plants: worldgen draws every spot equally, one plant per placement, always with the grass top", () => {
   for (const name of PLANTS) {
     const list = readJson(`lothlorien_bp/features/${name}_feature.json`)["minecraft:single_block_feature"].places_block;
-    assert.deepEqual(list, [...Array(SPOTS).keys()].map((spot) => ({ block: { name: `lothlorien:${name}`, states: { [ON_GRASS]: true, [SPOT]: spot } }, weight: 1 })));
+    assert.deepEqual(list, [...Array(SPOTS).keys()].map((spot) => ({ block: { name: `tel_lothlorien:${name}`, states: { [ON_GRASS]: true, [SPOT]: spot } }, weight: 1 })));
   }
 });
 
@@ -107,7 +107,7 @@ test("off-centre plants: the spot follows the position, evenly and without rows"
 test("off-centre plants: pots and designed beds keep the centred plant", () => {
   for (const name of PLANTS) assert.ok(!(SPOT in potPlantBlock(name).states), name);
   const garden = buildFlowerGarden();
-  const ours = garden.flowers.map((p) => garden.blocks.get(p.join(","))).filter((b) => b.name.startsWith("lothlorien:"));
+  const ours = garden.flowers.map((p) => garden.blocks.get(p.join(","))).filter((b) => b.name.startsWith("tel_lothlorien:"));
   assert.ok(ours.length > 0 && ours.every((b) => !(SPOT in b.states)));
 });
 

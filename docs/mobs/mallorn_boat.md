@@ -1,6 +1,6 @@
 # Mallorn boats
 
-Four boats: `lothlorien:mallorn_boat`, `mallorn_chest_boat`, `mallorn_heartwood_boat`, `mallorn_heartwood_chest_boat`. Final design;
+Four boats: `tel_lothlorien:mallorn_boat`, `mallorn_chest_boat`, `mallorn_heartwood_boat`, `mallorn_heartwood_chest_boat`. Final design;
 verified in game (owner) except the last art round (chest 2 back, seat 0.35, a shared `lead` locator fixing a Content Log
 error), which was approved from renders. Leads, boarding, steering, leaving and self-drop work; native dispenser, environment
 and chest checks are listed in [../parity/BLOCKS_ITEMS.md](../parity/BLOCKS_ITEMS.md).
@@ -30,7 +30,7 @@ is a recolour of the silver art; chest geometry; icons; BP entities, items, reci
   (`MODEL_LIFT_PX` in the generator; `tests/boats.mjs` checks both), keeping the rider-to-floor height. 3 px still showed about
   1 px of water at the bottom of the wave bob; 4 px works through the whole bob [in game].
 - **Hit wobble** (vanilla boats shake when hit; the roll is part of the hard-coded renderer). `scripts/boat_wobble.js` bumps the
-  synced int property `lothlorien:hits` (0..7) on every player melee hit (`entityHitEntity` filtered to players; damage events do
+  synced int property `tel_lothlorien:hits` (0..7) on every player melee hit (`entityHitEntity` filtered to players; damage events do
   not fire for boats). The client `pre_animation` restarts `variable.wobble_t` when the count changes; the `wobble` animation rolls
   `hull` about the long axis for 0.5 s on the Java curve sin(h)·h²/10 degrees (h = 10 to 0, about ±6°), alternating direction per
   hit. The chest geometry shares the bone and rocks too. Projectile hits do not rock it [in game].
@@ -49,6 +49,6 @@ no sail. Palette: silver planks with gold gunwale and leaves; heartwood = golden
   a level head. Chest boats use the same hull with the midship 2 longer at the stern, so the chest sits at x -10..2.
 - **"Prettier boats"** (opt-in per player): `tools/make_mallorn_boat.py`, the stepped 158-cube model (it also draws the icon). It
   breaks the style guide on element count and stair curves, hence opt-in. The chest at x -10..2 fits it as is.
-- **Switch:** RP pack setting `lothlorien:pretty_boats` (manifest `settings`; Resource Packs, Lothlorien RP, gear icon), read by the
+- **Switch:** RP pack setting `tel_lothlorien:pretty_boats` (manifest `settings`; Resource Packs, Lothlorien RP, gear icon), read by the
   boat and chest render controllers [in game].
 - **Icon:** vanilla boat-icon projection (inventory pose [30, 225, 0]); chest boats show a smaller isometric chest at the stern.

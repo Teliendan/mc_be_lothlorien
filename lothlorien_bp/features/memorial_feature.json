@@ -2,9 +2,9 @@
   "format_version": "1.26.30",
   "minecraft:structure_template_feature": {
     "description": {
-      "identifier": "lothlorien:memorial_feature"
+      "identifier": "tel_lothlorien:memorial_feature"
     },
-    "structure_name": "lothlorien:memorial_leaf_feature_01",
+    "structure_name": "tel_lothlorien:memorial_leaf_feature_01",
     "adjustment_radius": 0,
     "facing_direction": "random",
     "ground_level": 3,
@@ -38,10 +38,10 @@
           "minecraft:short_grass",
           "minecraft:fern",
           "minecraft:leaf_litter",
-          "lothlorien:elanor",
-          "lothlorien:niphredil",
-          "lothlorien:athelas",
-          "lothlorien:golden_fern"
+          "tel_lothlorien:elanor",
+          "tel_lothlorien:niphredil",
+          "tel_lothlorien:athelas",
+          "tel_lothlorien:golden_fern"
         ]
       }
     }

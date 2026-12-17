@@ -1,4 +1,4 @@
-"""Falling Mallorn leaves (particle `lothlorien:falling_leaf`): a 40x8 sheet of five 8x8 sprites, one picked at random per particle.
+"""Falling Mallorn leaves (particle `tel_lothlorien:falling_leaf`): a 40x8 sheet of five 8x8 sprites, one picked at random per particle.
 
 Lore (Tolkien Gateway "Mallorn", LotR II 6): the golden leaves fall when the spring green comes, and the boughs are laden with
 yellow flowers: so four gold leaves (different length, width and curl, so a drift of them never looks copied) and one pale
@@ -6,7 +6,7 @@ yellow blossom. Same gold ramp as the leaf litter and the Mallorn blossoms (make
 Sprites are drawn lit from the top-left; the particle spins them, so the base angle does not matter. They are about 2 px across in
 game (0.12 block), so each reads by its silhouette and one highlight; no dark outline (it would turn to mush at that size).
 
-  python -B tools/make_falling_leaf.py [OUT_DIR]      (default lothlorien_rp/textures/particle)
+  python -B tools/make_falling_leaf.py [OUT_DIR]      (default lothlorien_rp/textures/tel/lothlorien/particle)
 """
 import os
 import sys
@@ -92,7 +92,7 @@ def pad_colour(img):
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "lothlorien_rp", "textures", "particle")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "lothlorien_rp", "textures", "tel/lothlorien/particle")
     os.makedirs(out, exist_ok=True)
     img = sheet()
     assert all(p[3] in (0, 255) for p in img.getdata())

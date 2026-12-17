@@ -8,18 +8,18 @@
 
 export const CHECK_TICKS = 40;
 export const LEAVE_TICKS = 200;
-export const REST_ID = "music.lothlorien.village_rest";
+export const REST_ID = "music.tel_lothlorien.village_rest";
 export const REST_TICKS = [10 * 20, 30 * 20]; // quiet interval after a piece, uniform
 export const FADE_IN = 3, FADE_OUT = 5, VOLUME = 1;
 
 // The pool: sound event and length of each encoded piece (tools/prepare_soundscape.py prints the lengths).
 export const PIECES = [
-  { id: "music.lothlorien.village.1", ticks: 1720 },
-  { id: "music.lothlorien.village.2", ticks: 2104 },
-  { id: "music.lothlorien.village.3", ticks: 1861 },
-  { id: "music.lothlorien.village.4", ticks: 1902 },
-  { id: "music.lothlorien.village.5", ticks: 1612 },
-  { id: "music.lothlorien.village.6", ticks: 1873 },
+  { id: "music.tel_lothlorien.village.1", ticks: 1720 },
+  { id: "music.tel_lothlorien.village.2", ticks: 2104 },
+  { id: "music.tel_lothlorien.village.3", ticks: 1861 },
+  { id: "music.tel_lothlorien.village.4", ticks: 1902 },
+  { id: "music.tel_lothlorien.village.5", ticks: 1612 },
+  { id: "music.tel_lothlorien.village.6", ticks: 1873 },
 ];
 
 // state: { phase: "out" | "playing", last, nextAt, outsideSince } | undefined. -> { state, actions: [{ type: "play", id } | { type: "stop" }] }

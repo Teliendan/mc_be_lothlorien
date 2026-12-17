@@ -4,6 +4,7 @@
         "name": "pack.name",
         "description": "pack.description",
         "uuid": "d535a52f-4844-41f8-a99f-343476d5c9dd",
+        "pack_scope": "world",
         "version": "0.9.4",
         "min_engine_version": "1.26.70"
     },
@@ -12,6 +13,12 @@
             "type": "resources",
             "uuid": "057f5dd9-fe4f-4184-9165-9bbf094df65f",
             "version": "0.8.0"
+        }
+    ],
+    "dependencies": [
+        {
+            "uuid": "f1017fe8-4525-4d1b-9e5d-8e1c13851057",
+            "version": "0.9.4"
         }
     ],
     "capabilities": [
@@ -25,12 +32,12 @@
     "settings": [
         {
             "type": "label",
-            "text": "lothlorien.settings.appearance"
+            "text": "tel_lothlorien.settings.appearance"
         },
         {
             "type": "toggle",
-            "text": "lothlorien.settings.pretty_boats",
-            "name": "lothlorien:pretty_boats",
+            "text": "tel_lothlorien.settings.pretty_boats",
+            "name": "tel_lothlorien:pretty_boats",
             "default": false
         }
     ]

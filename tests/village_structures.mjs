@@ -17,26 +17,26 @@ import * as LOOP from "../lothlorien_bp/scripts/village_loop.js";
 import { applyPlan, joinChecks } from "../tools/village_sim.mjs";
 import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 
-const L = "lothlorien:lothlorien", RIVER = "minecraft:river", FOREST = "minecraft:forest";
+const L = "tel_lothlorien:lothlorien", RIVER = "minecraft:river", FOREST = "minecraft:forest";
 const at = (t, x, y, z) => t.blocks.get(`${x},${y},${z}`)?.name;
 const flat = () => 64;
-const VILLAGE = "../lothlorien_bp/structures/lothlorien/village";
+const VILLAGE = "../lothlorien_bp/structures/tel_lothlorien/village";
 const villageData = loadVillageData();
-const DECK_NAME = "lothlorien:village_deck", DECK_HI_NAME = "lothlorien:village_deck_hi", CROWN_NAME = "lothlorien:village_crown";
-const MALLORN_LOG = "lothlorien:mallorn_log";
+const DECK_NAME = "tel_lothlorien:village_deck", DECK_HI_NAME = "tel_lothlorien:village_deck_hi", CROWN_NAME = "tel_lothlorien:village_crown";
+const MALLORN_LOG = "tel_lothlorien:mallorn_log";
 let piecesMemo; // parsed once (46 ms a pass, 22 callers); tests only read pieces or derive new objects from them
 const villagePieces = () => (piecesMemo ??= readdirSync(new URL(`${VILLAGE}/`, import.meta.url)).filter((f) => f.endsWith(".mcstructure")).map((f) =>
   parseMcstructure(readFileSync(new URL(`${VILLAGE}/${f}`, import.meta.url)), f.replace(".mcstructure", ""))));
 const isTree = (n) => /^(combo_|central_)/.test(n);
-const shippedStructures = () => ["../lothlorien_bp/structures/lothlorien", VILLAGE].flatMap((d) =>
+const shippedStructures = () => ["../lothlorien_bp/structures/tel_lothlorien", VILLAGE].flatMap((d) =>
   readdirSync(new URL(`${d}/`, import.meta.url)).filter((f) => f.endsWith(".mcstructure")).map((f) =>
     parseMcstructure(readFileSync(new URL(`${d}/${f}`, import.meta.url)), f.replace(".mcstructure", ""))));
 const POST_FOOT = /mallorn_(heartwood_)?planks$|mallorn_slab$/;
 function railPosts(piece) {
-  const isPost = (x, y, z) => piece.at(x, y, z) === "lothlorien:mallorn_stripped_log" && POST_FOOT.test(piece.at(x, y - 1, z) ?? "");
+  const isPost = (x, y, z) => piece.at(x, y, z) === "tel_lothlorien:mallorn_stripped_log" && POST_FOOT.test(piece.at(x, y - 1, z) ?? "");
   const byKey = new Map(piece.blocks.map((b) => [`${b.x},${b.y},${b.z}`, b]));
   const SIDES = { north: [0, -1, "south"], south: [0, 1, "north"], west: [-1, 0, "east"], east: [1, 0, "west"] };
-  const topSet = new Set(piece.blocks.filter((b) => b.name === "lothlorien:mallorn_slab" && b.states?.["minecraft:vertical_half"] === "top").map((b) => `${b.x},${b.y},${b.z}`)), roofKeys = new Set(), seenS = new Set();
+  const topSet = new Set(piece.blocks.filter((b) => b.name === "tel_lothlorien:mallorn_slab" && b.states?.["minecraft:vertical_half"] === "top").map((b) => `${b.x},${b.y},${b.z}`)), roofKeys = new Set(), seenS = new Set();
   for (const k0 of topSet) { // groups of top slabs standing on fence posts and on nothing else: a roof, no floor
     if (seenS.has(k0)) continue;
     const grp = [k0]; seenS.add(k0); let post = false, solid = false;
@@ -46,16 +46,16 @@ function railPosts(piece) {
   const roofSlab = (b) => roofKeys.has(`${b.x},${b.y},${b.z}`); // a top-slab roof on posts is no floor
   const blocks = piece.blocks.map((b) => {
     if (isPlanterPanel((x,y,z)=>byKey.get(`${x},${y},${z}`),b.x,b.y,b.z,b)) return {...b,name:"minecraft:air",states:{}}; // thin moss skirts leave the cell-center walk lane open
-    if (roofSlab(b)) return { ...b, name: "lothlorien:mallorn_log" };
+    if (roofSlab(b)) return { ...b, name: "tel_lothlorien:mallorn_log" };
     if (!isPost(b.x, b.y, b.z)) return b;
     const states = {};
     for (const [side, [dx, dz, back]] of Object.entries(SIDES)) states[`minecraft:connection_${side}`] = !!byKey.get(`${b.x + dx},${b.y},${b.z + dz}`)?.states?.[`minecraft:connection_${back}`];
     return { ...b, name: FENCE, states, post: true };
   });
   const roofAt = new Set(piece.blocks.filter(roofSlab).map((b) => `${b.x},${b.y},${b.z}`));
-  return { ...piece, blocks, at: (x, y, z) => (isPlanterPanel((a,b,c)=>byKey.get(`${a},${b},${c}`),x,y,z) ? "minecraft:air" : isPost(x, y, z) ? FENCE : roofAt.has(`${x},${y},${z}`) ? "lothlorien:mallorn_log" : piece.at(x, y, z)) };
+  return { ...piece, blocks, at: (x, y, z) => (isPlanterPanel((a,b,c)=>byKey.get(`${a},${b},${c}`),x,y,z) ? "minecraft:air" : isPost(x, y, z) ? FENCE : roofAt.has(`${x},${y},${z}`) ? "tel_lothlorien:mallorn_log" : piece.at(x, y, z)) };
 }
-const SLAB_ID = "lothlorien:mallorn_slab", LEAVES_ID = "lothlorien:mallorn_leaves";
+const SLAB_ID = "tel_lothlorien:mallorn_slab", LEAVES_ID = "tel_lothlorien:mallorn_leaves";
 const halfOf = (p) => { const up = p.jigsaws.find((j) => j.dirId === 1); return up ? [up.x, up.z] : [(p.size[0] - 1) / 2, (p.size[2] - 1) / 2]; };
 const walkOf = (p) => { // a parsed piece as get(x, y, z) for the checker (jigsaw states: horizontal ones are deck connectors)
   const st = new Map(p.blocks.map((b) => [`${b.x},${b.y},${b.z}`, b.states]));
@@ -142,26 +142,26 @@ test("village: tree pieces carry an upward rollable crown jigsaw (log final stat
     assert.equal(j.name, CROWN_NAME); assert.equal(j.target, CROWN_NAME); assert.equal(j.final, MALLORN_LOG); assert.equal(j.pool, "minecraft:empty");
     assert.deepEqual([j.x, j.y, j.z], [(sx - 1) / 2, 0, (sz - 1) / 2], `${p.name}: jigsaw at the bottom centre`);
     assert.equal(p.at(j.x, 1, j.z), MALLORN_LOG, `${p.name}: the trunk continues above the jigsaw`);
-    assert.ok(p.blocks.some((b) => b.name === "lothlorien:mallorn_leaves"), `${p.name}: leaves`);
-    assert.equal(p.blocks.filter((b) => b.y === 0 && b.name !== "lothlorien:mallorn_leaves" && b.name !== MALLORN_LOG).length, 0, `${p.name}: nothing but leaves and trunk in the jigsaw layer`);
+    assert.ok(p.blocks.some((b) => b.name === "tel_lothlorien:mallorn_leaves"), `${p.name}: leaves`);
+    assert.equal(p.blocks.filter((b) => b.y === 0 && b.name !== "tel_lothlorien:mallorn_leaves" && b.name !== MALLORN_LOG).length, 0, `${p.name}: nothing but leaves and trunk in the jigsaw layer`);
   }
-  const pool = (id) => villageData.pools.get(`lothlorien:village/${id}`);
+  const pool = (id) => villageData.pools.get(`tel_lothlorien:village/${id}`);
   const locs = (id) => pool(id).elements.map((e) => e.element.location.split("/").pop());
   assert.deepEqual(locs("crowns"), ["crown_large", "crown_medium"]);
-  assert.equal(pool("crowns").fallback, "lothlorien:village/crowns_fallback");
+  assert.equal(pool("crowns").fallback, "tel_lothlorien:village/crowns_fallback");
   assert.deepEqual(locs("crowns_fallback"), ["crown_large", "crown_medium", "crown_small", "crown_tiny", "crown_nub"], "trees at max_depth only see the fallback: it offers the big crowns too, and the last resorts (small weights)");
   assert.deepEqual(locs("crowns_small"), ["crown_small", "crown_tiny", "crown_nub"]);
-  assert.equal(pool("crowns_central").fallback, "lothlorien:village/crowns_small");
+  assert.equal(pool("crowns_central").fallback, "tel_lothlorien:village/crowns_small");
   assert.ok(locs("crowns_central").length >= 2);
   assert.equal(pool("exits").elements.length, 3);
-  assert.equal(pool("combos").fallback, "lothlorien:village/exits");
-  assert.equal(pool("exits").fallback, "lothlorien:village/plugs");
-  assert.ok(!villageData.pools.has("lothlorien:village/bridges") && !villageData.pools.has("lothlorien:village/nodes"), "no pool hands out a bridge or a node alone");
-  assert.ok(villageData.getPiece("lothlorien/village/central_mallorn_01").jigsaws.some((j) => j.name === "lothlorien:village_anchor"), "start anchor");
+  assert.equal(pool("combos").fallback, "tel_lothlorien:village/exits");
+  assert.equal(pool("exits").fallback, "tel_lothlorien:village/plugs");
+  assert.ok(!villageData.pools.has("tel_lothlorien:village/bridges") && !villageData.pools.has("tel_lothlorien:village/nodes"), "no pool hands out a bridge or a node alone");
+  assert.ok(villageData.getPiece("tel_lothlorien/village/central_mallorn_01").jigsaws.some((j) => j.name === "tel_lothlorien:village_anchor"), "start anchor");
 });
 
 test("village: the one rail constant is the only rail block, bridges are symmetric slab arches in half steps, rails follow", () => {
-  const SLAB_ID = "lothlorien:mallorn_slab";
+  const SLAB_ID = "tel_lothlorien:mallorn_slab";
   for (const p of villagePieces()) {
     for (const b of p.blocks) assert.ok(!b.name.endsWith("_fence") || b.name === FENCE, `${p.name}: another rail block ${b.name}`);
     for (const b of p.blocks) if (b.name === SLAB_ID) assert.ok(["bottom", "top"].includes(b.states["minecraft:vertical_half"]), `${p.name}: slab state`);
@@ -207,12 +207,12 @@ test("village: platform shapes differ (irregular rectilinear outlines of differe
   const nodes = new Set([...seen.keys()].filter((n) => /^combo_node_/.test(n)).map((n) => n.match(/^combo_(node_[a-z])_/)[1]));
   assert.equal(nodes.size, 6, "all six node platforms are used by combos");
   assert.ok(new Set(villagePieces().filter((q) => /^combo_tower_/.test(q.name)).map((q) => q.name.match(/^combo_(tower_[a-z])_/)[1])).size === 3, "all three towers are used by combos");
-  const sizes = new Set([...seen.keys()].map((n) => villageData.getPiece(`lothlorien/village/${n}`).size.slice(0, 1).concat(villageData.getPiece(`lothlorien/village/${n}`).size.slice(2)).join("x")));
+  const sizes = new Set([...seen.keys()].map((n) => villageData.getPiece(`tel_lothlorien/village/${n}`).size.slice(0, 1).concat(villageData.getPiece(`tel_lothlorien/village/${n}`).size.slice(2)).join("x")));
   assert.ok(sizes.size >= 8, `footprint sizes: ${[...sizes]}`);
 });
 
 test("village: pools, fallbacks, piece files and connector pools all resolve", () => {
-  const ids = [...villageData.pools.keys()].filter((k) => k.startsWith("lothlorien:village/"));
+  const ids = [...villageData.pools.keys()].filter((k) => k.startsWith("tel_lothlorien:village/"));
   assert.ok(ids.length >= 8, `${ids.length} pools`);
   for (const id of ids) {
     const p = villageData.pools.get(id);
@@ -235,7 +235,7 @@ test("village combos: a bridge only exists inside a combo piece with its destina
   assert.ok(!names.some((n) => /^(bridge_|node_|tower_|tree_platform)/.test(n)), "no bridge, node or tower piece is shipped alone");
   const combos = villagePieces().filter((p) => p.name.startsWith("combo_"));
   assert.ok(combos.length >= 20, `${combos.length} combo pieces`); // straight bridges only
-  const pool = (id) => villageData.pools.get(`lothlorien:village/${id}`);
+  const pool = (id) => villageData.pools.get(`tel_lothlorien:village/${id}`);
   const inCombos = new Set(pool("combos").elements.map((e) => e.element.location.split("/").pop()));
   for (const p of combos) {
     assert.ok(inCombos.has(p.name), `${p.name} is in the combos pool`);
@@ -244,7 +244,7 @@ test("village combos: a bridge only exists inside a combo piece with its destina
     assert.equal(entries.length, 1, `${p.name}: exactly one entry connector (the bridge's far end)`);
     const [en] = entries;
     assert.deepEqual([en.dirId, en.z, en.pool], [2, 0, "minecraft:empty"], `${p.name}: entry faces north on the bridge end`);
-    assert.ok(deck.length >= 2 && deck.every((j) => j === en || (j.name === DECK_HI_NAME && j.pool === "lothlorien:village/combos")), `${p.name}: the tree's exits only act as parents and point at combos`);
+    assert.ok(deck.length >= 2 && deck.every((j) => j === en || (j.name === DECK_HI_NAME && j.pool === "tel_lothlorien:village/combos")), `${p.name}: the tree's exits only act as parents and point at combos`);
     // the destination tree: crown jigsaw on a log trunk that reaches the bottom of the box, deck on the entry level
     const up = p.jigsaws.find((j) => j.dirId === 1);
     assert.ok(up, `${p.name}: crown jigsaw`);
@@ -271,9 +271,9 @@ test("village exits: no free-floating balcony; the braced balcony and the lookou
   assert.ok(braces.every((b) => ["bottom", undefined].every(() => true)) && braces.some((b) => b.y === con.y - 1), "a brace ends right under the deck");
   const lookout = villagePieces().find((p) => p.name === "lookout_01");
   assert.equal(lookout.at(5, 0, 5), MALLORN_LOG, "lookout pillar to the bottom of the box (11 x 11 since phase 3)");
-  const ex = villageData.pools.get("lothlorien:village/exits");
+  const ex = villageData.pools.get("tel_lothlorien:village/exits");
   assert.deepEqual(ex.elements.map((e) => e.element.location.split("/").pop()).sort(), ["balcony_braced", "lookout_01", "railing_end"]);
-  assert.equal(ex.fallback, "lothlorien:village/plugs");
+  assert.equal(ex.fallback, "tel_lothlorien:village/plugs");
 });
 
 test("village sim: the bridge-without-destination metric flags a bridge piece placed alone and a combo without its tree", () => {
@@ -281,7 +281,7 @@ test("village sim: the bridge-without-destination metric flags a bridge piece pl
     const hasLog = (p) => p.piece.blocks.some((b) => b.y === 0 && /_(log|wood)$/.test(b.name));
     return placed.filter((p) => p.name.startsWith("bridge_") || (p.name.startsWith("combo_") && !(hasLog(p) && p.piece.jigsaws.some((j) => j.dirId === 1)))).length;
   };
-  const good = villageData.getPiece("lothlorien/village/" + villagePieces().find((p) => p.name.startsWith("combo_")).name);
+  const good = villageData.getPiece("tel_lothlorien/village/" + villagePieces().find((p) => p.name.startsWith("combo_")).name);
   assert.equal(ck([{ name: "combo_x", piece: good }]), 0);
   assert.equal(ck([{ name: "bridge_7", piece: good }]), 1);
   assert.equal(ck([{ name: "combo_x", piece: { blocks: [], jigsaws: [] } }]), 1);
@@ -302,18 +302,18 @@ test("village: every branch end of every shipped village piece carries leaves (>
 test("village and giants: no orphan leaves (every leaf has a 6-neighbour path of <= 10 leaves to a log; trees.js decays the rest)", () => {
   for (const piece of shippedStructures()) {
     const names = new Map(piece.blocks.map((b) => [`${b.x},${b.y},${b.z}`, b.name]));
-    for (const b of piece.blocks) if (b.name === "lothlorien:mallorn_leaves" && [true, 1].includes(b.states?.["lothlorien:persistent"])) names.set(`${b.x},${b.y},${b.z}`, "persistent_leaves"); // placed by the dressing: never decays, carries nothing
+    for (const b of piece.blocks) if (b.name === "tel_lothlorien:mallorn_leaves" && [true, 1].includes(b.states?.["tel_lothlorien:persistent"])) names.set(`${b.x},${b.y},${b.z}`, "persistent_leaves"); // placed by the dressing: never decays, carries nothing
     const dist = new Map();
     const queue = [];
-    for (const [k, n] of names) if (n === "lothlorien:mallorn_log" || n === "lothlorien:mallorn_wood") { dist.set(k, 0); queue.push(k); }
+    for (const [k, n] of names) if (n === "tel_lothlorien:mallorn_log" || n === "tel_lothlorien:mallorn_wood") { dist.set(k, 0); queue.push(k); }
     for (let i = 0; i < queue.length; i++) {
       const [x, y, z] = queue[i].split(",").map(Number);
       for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
         const n = `${x + dx},${y + dy},${z + dz}`;
-        if (names.get(n) === "lothlorien:mallorn_leaves" && !dist.has(n)) { dist.set(n, dist.get(queue[i]) + 1); queue.push(n); }
+        if (names.get(n) === "tel_lothlorien:mallorn_leaves" && !dist.has(n)) { dist.set(n, dist.get(queue[i]) + 1); queue.push(n); }
       }
     }
-    const orphans = [...names].filter(([k, n]) => n === "lothlorien:mallorn_leaves" && !(dist.get(k) <= 10));
+    const orphans = [...names].filter(([k, n]) => n === "tel_lothlorien:mallorn_leaves" && !(dist.get(k) <= 10));
     assert.equal(orphans.length, 0, `${piece.name}: ${orphans.length} orphan leaves, e.g. ${orphans[0]?.[0]}`);
   }
 });
@@ -321,7 +321,7 @@ test("village and giants: no orphan leaves (every leaf has a 6-neighbour path of
 test("village: fence links are symmetric and consistent in every piece (the stored state matches the neighbouring fence)", () => {
   const OPP = { north: "south", south: "north", east: "west", west: "east" };
   const VEC = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] };
-  const pieces = shippedStructures().filter((p) => villageData.pieces.has(`lothlorien/village/${p.name}`)).map(railPosts);
+  const pieces = shippedStructures().filter((p) => villageData.pieces.has(`tel_lothlorien/village/${p.name}`)).map(railPosts);
   assert.ok(pieces.length >= 25);
   for (const piece of pieces) {
     const at = new Map(piece.blocks.map((b) => [`${b.x},${b.y},${b.z}`, b]));
@@ -343,7 +343,7 @@ test("village: fence links are symmetric and consistent in every piece (the stor
 
 test("village: rails are straight runs and square corners only (no diagonal staircase of single cells)", () => {
   for (const piece0 of shippedStructures()) {
-    if (!villageData.pieces.has(`lothlorien/village/${piece0.name}`)) continue;
+    if (!villageData.pieces.has(`tel_lothlorien/village/${piece0.name}`)) continue;
     const piece = railPosts(piece0);
     const rail = new Set(piece.blocks.filter((b) => b.name === FENCE && b.y > 0).map((b) => `${b.x},${b.y},${b.z}`));
     for (const k of rail) {
@@ -359,18 +359,18 @@ test("village: rails are straight runs and square corners only (no diagonal stai
 test("Elven rope hanging: structure-only twin of the rope, same geometry, a state Bedrock rotates, same script handling", () => {
   const rope = readJson("../lothlorien_bp/blocks/elven_rope.json")["minecraft:block"];
   const hang = readJson("../lothlorien_bp/blocks/elven_rope_hanging.json")["minecraft:block"];
-  assert.equal(hang.description.identifier, "lothlorien:elven_rope_hanging");
+  assert.equal(hang.description.identifier, "tel_lothlorien:elven_rope_hanging");
   assert.deepEqual(hang.description.menu_category, { category: "none" }, "hidden from the Creative menu");
   assert.deepEqual(hang.description.traits["minecraft:placement_direction"].enabled_states, ["minecraft:cardinal_direction"]);
   assert.equal(hang.description.states, undefined, "no custom state: custom-namespace states are not rotated with a piece");
   assert.deepEqual(hang.components, rope.components, "same geometry, texture, sound, selection box");
-  assert.equal(hang.components["minecraft:loot"], "loot_tables/blocks/elven_rope.json", "native loot uses the normal rope item for either block variant");
-  assert.deepEqual(hang.permutations.map((p) => p.condition.replace("minecraft:cardinal_direction", "lothlorien:face")), rope.permutations.map((p) => p.condition));
+  assert.equal(hang.components["minecraft:loot"], "loot_tables/tel/lothlorien/blocks/elven_rope.json", "native loot uses the normal rope item for either block variant");
+  assert.deepEqual(hang.permutations.map((p) => p.condition.replace("minecraft:cardinal_direction", "tel_lothlorien:face")), rope.permutations.map((p) => p.condition));
   assert.deepEqual(hang.permutations.map((p) => p.components), rope.permutations.map((p) => p.components), "same side for the same value");
   const js = readFileSync(new URL("../lothlorien_bp/scripts/elven_rope.js", import.meta.url), "utf8");
-  assert.ok(js.includes('"lothlorien:elven_rope_hanging"') && js.includes("ROPE_IDS.has"), "script treats it as a rope (climb, break, wall check)");
+  assert.ok(js.includes('"tel_lothlorien:elven_rope_hanging"') && js.includes("ROPE_IDS.has"), "script treats it as a rope (climb, break, wall check)");
   const lang = readFileSync(new URL("../lothlorien_rp/texts/en_US.lang", import.meta.url), "utf8");
-  assert.ok(lang.includes("tile.lothlorien:elven_rope_hanging.name=Elven Rope"), "named like the rope");
+  assert.ok(lang.includes("tile.tel_lothlorien:elven_rope_hanging.name=Elven Rope"), "named like the rope");
 });
 
 test("village crowns: the trunk keeps its full section well up into the crown and thins only in the top third (3x3 village, 5x5 central)", () => {
@@ -394,7 +394,7 @@ test("village crowns: the trunk keeps its full section well up into the crown an
 });
 
 test("village trees (P9, giant Mallorn style): root flare of bark at ground level, trunk down to ROOTS, bent branches and big leaf blobs in the crowns", () => {
-  const WOOD_ID = "lothlorien:mallorn_wood", BRANCH = (b) => b.name === MALLORN_LOG && ["east", "south", "west", "north"].includes(b.states["minecraft:block_face"]); // combos are turned: east/south become west/north
+  const WOOD_ID = "tel_lothlorien:mallorn_wood", BRANCH = (b) => b.name === MALLORN_LOG && ["east", "south", "west", "north"].includes(b.states["minecraft:block_face"]); // combos are turned: east/south become west/north
   for (const p of villagePieces().filter((q) => isTree(q.name))) {
     const [hx, hz] = halfOf(p), central = p.name.startsWith("central"), r = central ? 2 : 1;
     const outside = (b) => Math.max(Math.abs(b.x - hx), Math.abs(b.z - hz)) > r;
@@ -540,7 +540,7 @@ test("village walkability: synthetic cases of the checker model (step height, ce
   const ok = new Map(flat); ok.set("4,1,4", slab()); ok.set("4,3,4", slab("top"));
   assert.equal(run(ok).nodes.filter((n) => n.x === 4 && n.z === 4 && n.T === 1.5).length, 1, "bottom slab tread under a top slab: 2.0 free");
   // a rope side is a way down, not a fall
-  const rope = deck(); rope.set("4,0,4", { name: "lothlorien:elven_rope_hanging", states: {} });
+  const rope = deck(); rope.set("4,0,4", { name: "tel_lothlorien:elven_rope_hanging", states: {} });
   assert.ok(!run(rope).violations.some((v) => v.rule === "unguarded_edge" && Math.abs(v.at[0] - 4) + Math.abs(v.at[2] - 4) === 1));
   // protected cells: rails, and the surface block plus the two cells above it
   const pc = protectedCells((x, y, z) => flat.get(`${x},${y},${z}`), BOX);
@@ -548,7 +548,7 @@ test("village walkability: synthetic cases of the checker model (step height, ce
 });
 
 test("village: crown pieces never reach a platform's rail, deck, walk or headroom cells in any of the 4 rollable rotations; crowns own only their cells (void elsewhere, no air)", () => {
-  const pool = (id) => villageData.pools.get(`lothlorien:village/${id}`);
+  const pool = (id) => villageData.pools.get(`tel_lothlorien:village/${id}`);
   const crownsOf = (first) => {
     const out = [];
     for (let id = first; id && id !== "minecraft:empty"; id = pool(id.split("/").pop())?.fallback) for (const e of pool(id.split("/").pop()).elements) out.push(villageData.getPiece(e.element.location));

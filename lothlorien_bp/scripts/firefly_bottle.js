@@ -2,9 +2,9 @@ import { message } from "./messages.js";
 
 // Stackable items cannot use ItemStack dynamic properties in the Script API (still in 2.12.0: setDynamicProperty throws on a stackable item). Visible,
 // localized RawMessage lore carries just captured identity/current health.
-const NAME = "lothlorien.message.firefly.name";
-const MORE_NAME = "lothlorien.message.firefly.name_more";
-const HEALTH = "lothlorien.message.firefly.health";
+const NAME = "tel_lothlorien.message.firefly.name";
+const MORE_NAME = "tel_lothlorien.message.firefly.name_more";
+const HEALTH = "tel_lothlorien.message.firefly.health";
 export const FIREFLY_HEALTH = 2;
 
 export function bottleFirefly(item, entity) {

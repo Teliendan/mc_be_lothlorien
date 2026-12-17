@@ -1,6 +1,6 @@
 // Generated from the native block placement filters by tools/configure_support.py.
 export const SUPPORT_POLICIES = {
-  "lothlorien:athelas": {
+  "tel_lothlorien:athelas": {
     "mount": "floor",
     "allowed": [
       "minecraft:grass_block",
@@ -16,15 +16,15 @@ export const SUPPORT_POLICIES = {
       "minecraft:muddy_mangrove_roots"
     ]
   },
-  "lothlorien:chrysalis": {
+  "tel_lothlorien:chrysalis": {
     "mount": "face",
     "allowed": null
   },
-  "lothlorien:deer_antler": {
+  "tel_lothlorien:deer_antler": {
     "mount": "face",
     "allowed": null
   },
-  "lothlorien:elanor": {
+  "tel_lothlorien:elanor": {
     "mount": "floor",
     "allowed": [
       "minecraft:grass_block",
@@ -40,31 +40,31 @@ export const SUPPORT_POLICIES = {
       "minecraft:muddy_mangrove_roots"
     ]
   },
-  "lothlorien:elven_chandelier": {
+  "tel_lothlorien:elven_chandelier": {
     "mount": "face",
     "allowed": null
   },
-  "lothlorien:elven_lantern": {
+  "tel_lothlorien:elven_lantern": {
     "mount": "face",
     "allowed": null
   },
-  "lothlorien:elven_lantern_heartwood": {
+  "tel_lothlorien:elven_lantern_heartwood": {
     "mount": "face",
     "allowed": null
   },
-  "lothlorien:elven_rope": {
+  "tel_lothlorien:elven_rope": {
     "mount": "rope",
     "allowed": null
   },
-  "lothlorien:elven_rope_hanging": {
+  "tel_lothlorien:elven_rope_hanging": {
     "mount": "rope",
     "allowed": null
   },
-  "lothlorien:firefly_jar": {
+  "tel_lothlorien:firefly_jar": {
     "mount": "face",
     "allowed": null
   },
-  "lothlorien:golden_fern": {
+  "tel_lothlorien:golden_fern": {
     "mount": "floor",
     "allowed": [
       "minecraft:grass_block",
@@ -80,7 +80,7 @@ export const SUPPORT_POLICIES = {
       "minecraft:muddy_mangrove_roots"
     ]
   },
-  "lothlorien:great_mallorn_nut": {
+  "tel_lothlorien:great_mallorn_nut": {
     "mount": "floor",
     "allowed": [
       "minecraft:grass_block",
@@ -95,7 +95,7 @@ export const SUPPORT_POLICIES = {
       "minecraft:mycelium"
     ]
   },
-  "lothlorien:mallorn_acorn": {
+  "tel_lothlorien:mallorn_acorn": {
     "mount": "floor",
     "allowed": [
       "minecraft:grass_block",
@@ -110,72 +110,72 @@ export const SUPPORT_POLICIES = {
       "minecraft:mycelium"
     ]
   },
-  "lothlorien:mallorn_blossom": {
+  "tel_lothlorien:mallorn_blossom": {
     "mount": "floor",
     "allowed": [
-      "lothlorien:mallorn_log",
-      "lothlorien:mallorn_wood",
-      "lothlorien:mallorn_stripped_log",
-      "lothlorien:mallorn_stripped_wood",
-      "lothlorien:mallorn_planks",
-      "lothlorien:mallorn_heartwood_planks",
-      "lothlorien:mallorn_double_slab",
-      "lothlorien:mallorn_heartwood_double_slab"
+      "tel_lothlorien:mallorn_log",
+      "tel_lothlorien:mallorn_wood",
+      "tel_lothlorien:mallorn_stripped_log",
+      "tel_lothlorien:mallorn_stripped_wood",
+      "tel_lothlorien:mallorn_planks",
+      "tel_lothlorien:mallorn_heartwood_planks",
+      "tel_lothlorien:mallorn_double_slab",
+      "tel_lothlorien:mallorn_heartwood_double_slab"
     ],
     "foreign": "collision"
   },
-  "lothlorien:mallorn_button": {
+  "tel_lothlorien:mallorn_button": {
     "mount": "face",
     "allowed": null
   },
-  "lothlorien:mallorn_door": {
+  "tel_lothlorien:mallorn_door": {
     "mount": "door",
     "allowed": null
   },
-  "lothlorien:mallorn_heartwood_button": {
+  "tel_lothlorien:mallorn_heartwood_button": {
     "mount": "face",
     "allowed": null
   },
-  "lothlorien:mallorn_heartwood_door": {
+  "tel_lothlorien:mallorn_heartwood_door": {
     "mount": "door",
     "allowed": null
   },
-  "lothlorien:mallorn_heartwood_pressure_plate": {
+  "tel_lothlorien:mallorn_heartwood_pressure_plate": {
     "mount": "floor",
     "allowed": null
   },
-  "lothlorien:mallorn_leaf_carpet": {
+  "tel_lothlorien:mallorn_leaf_carpet": {
     "mount": "floor",
     "allowed": [
-      "lothlorien:mallorn_log",
-      "lothlorien:mallorn_wood",
-      "lothlorien:mallorn_stripped_log",
-      "lothlorien:mallorn_stripped_wood",
-      "lothlorien:mallorn_planks",
-      "lothlorien:mallorn_heartwood_planks",
-      "lothlorien:mallorn_double_slab",
-      "lothlorien:mallorn_heartwood_double_slab"
+      "tel_lothlorien:mallorn_log",
+      "tel_lothlorien:mallorn_wood",
+      "tel_lothlorien:mallorn_stripped_log",
+      "tel_lothlorien:mallorn_stripped_wood",
+      "tel_lothlorien:mallorn_planks",
+      "tel_lothlorien:mallorn_heartwood_planks",
+      "tel_lothlorien:mallorn_double_slab",
+      "tel_lothlorien:mallorn_heartwood_double_slab"
     ],
     "foreign": "collision"
   },
-  "lothlorien:mallorn_pressure_plate": {
+  "tel_lothlorien:mallorn_pressure_plate": {
     "mount": "floor",
     "allowed": null
   },
-  "lothlorien:nectar_bloom": {
+  "tel_lothlorien:nectar_bloom": {
     "mount": "ceiling",
     "allowed": [
-      "lothlorien:mallorn_leaves",
-      "lothlorien:mallorn_golden_leaves",
-      "lothlorien:mallorn_log",
-      "lothlorien:mallorn_wood",
-      "lothlorien:mallorn_stripped_log",
-      "lothlorien:mallorn_stripped_wood",
-      "lothlorien:mallorn_planks",
-      "lothlorien:mallorn_heartwood_planks"
+      "tel_lothlorien:mallorn_leaves",
+      "tel_lothlorien:mallorn_golden_leaves",
+      "tel_lothlorien:mallorn_log",
+      "tel_lothlorien:mallorn_wood",
+      "tel_lothlorien:mallorn_stripped_log",
+      "tel_lothlorien:mallorn_stripped_wood",
+      "tel_lothlorien:mallorn_planks",
+      "tel_lothlorien:mallorn_heartwood_planks"
     ]
   },
-  "lothlorien:niphredil": {
+  "tel_lothlorien:niphredil": {
     "mount": "floor",
     "allowed": [
       "minecraft:grass_block",
@@ -191,7 +191,7 @@ export const SUPPORT_POLICIES = {
       "minecraft:muddy_mangrove_roots"
     ]
   },
-  "lothlorien:western_corn": {
+  "tel_lothlorien:western_corn": {
     "mount": "floor",
     "allowed": [
       "minecraft:farmland",

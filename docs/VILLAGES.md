@@ -9,11 +9,11 @@ Changes are one-shot: existing structures do not regenerate.
 
 ## Sequence
 
-1. **Trigger** (`scripts/loop_marker.js`). Tree and platform pieces carry `lothlorien:loop_marker` entities (one per straight rim run, a fallback on the lowest rail cell; crowns none).
+1. **Trigger** (`scripts/loop_marker.js`). Tree and platform pieces carry `tel_lothlorien:loop_marker` entities (one per straight rim run, a fallback on the lowest rail cell; crowns none).
    The first marker that loads or spawns (`entityLoad`/`entitySpawn`, `START_DELAY_TICKS` 5, serial queue) starts ONE run for its village. A village's first marker records its territory; later markers inside it write nothing.
 2. **Ticking area** (`discoverVillage`, `village_planner.js`). Round 1 covers 48 blocks round the first marker, later rounds the chunk-aligned hull of the known markers plus a margin of 32 (28, 24 when `hasCapacity` says no), until no new marker appears (`AREA.maxRounds` 8).
    The previous area is removed once the next is up, always in `finally`. The quota is `maxChunkCount` 300; 2-3 rounds are typical [in game]. Over quota with nothing loaded: "over chunk limit", 3 tries per marker.
-   The village list (territory and done-list `lothlorien:village_plans`) keeps 256 villages (`AREA.maxDone`).
+   The village list (territory and done-list `tel_lothlorien:village_plans`) keeps 256 villages (`AREA.maxDone`).
 3. **Selection** (`village_planner.js`, `PLAN`). Candidates: exit-exit, exit-side, side-side, plaza, L. Eligible when a link saves at least 30 walking steps and is 2.5 times shorter.
    Value = min(steps saved, 140) - 2 x length - kind cost (exit 0, plaza 3, side 3, side-side 6, L 8) - 6 for a landing - 0.5 |offset|; minimum value 10.
    Greedy: take the best, build its real plan on an overlay world, enumerate again; spread penalty 15 within 12 blocks. **Budget 3 links** per village.
@@ -40,7 +40,7 @@ Changes are one-shot: existing structures do not regenerate.
 - **Hidden lights have no Vibrant Visuals colour** (owner): the villages' `light_block_1..15` keep the standard light colour. A pack may colour vanilla blocks, but it would apply to every light block in the world, other builds and add-ons included.
 - **Beds.** In villages generated before 0.9.0 beds can say they are obstructed, also beds a player places there: the worldgen headroom shield `light_block_0` ringed them (seen [in game] on the healer bed after clearing its ring).
   The runtime builder now replaces EVERY `light_block_0` of a newly built village with air as its last step (`village_clear.js`, after planning, writing and populating, inside the ticking areas), so any bed works there. Villages already built keep their shield (no command, no migration: owner decision).
-  A few leaves from later-generated trees may appear at the rim (accepted). Spawn lights `light_block_1..15` are never cleared. (Wiki: `lothlorien:elf/village-beds`.)
+  A few leaves from later-generated trees may appear at the rim (accepted). Spawn lights `light_block_1..15` are never cleared. (Wiki: `tel_lothlorien:elf/village-beds`.)
 - **Fence links** (`rail_mender`, `rail_connections.js`): wood posts continue down to the deck. Generator and runtime share one explicit fence-target policy (incl. Mallorn slabs and moss). Repairs follow furnishing, bridges and local player edits, never poll idle, and keep unloaded directions as they were.
   Repair jobs are finite and serialized. A broken or TNT-hit link repairs essentially instantly [in game].
 - **Closed mouths:** unused flat connector mouths get rails when no onward surface exists, including at the lower half-step; existing bridges and stairs stay open.
@@ -62,5 +62,5 @@ Changes are one-shot: existing structures do not regenerate.
   Seeds 1..40 give 40 distinct layouts with no failures; 300 seeds take about 80 s and must stay at 0 failures.
 - Furnishing and skirt checks use the runtime's own free-cell tests (`isFree`, `PANEL_AIR`), so the `light_block_0` shield counts as free; real lights `light_block_1..15` never do.
 - Regressions cover seats, wood supports, fence targets and edits, unload safety, planter coverage (healer and gardener in all four orientations and sizes k 4..7), cushion protection and bridge preservation.
-- Inspect a saved world without the game: workspace `tools/world_scan.py "<world>" --dump X0 Y0 Z0 X1 Y1 Z1 <dump>.json` (render with `village_render.mjs dump`); `--actors lothlorien:loop_marker --json <markers>.json` gives marker positions.
+- Inspect a saved world without the game: workspace `tools/world_scan.py "<world>" --dump X0 Y0 Z0 X1 Y1 Z1 <dump>.json` (render with `village_render.mjs dump`); `--actors tel_lothlorien:loop_marker --json <markers>.json` gives marker positions.
 - Technique for the final pass and loaded-scene cost: `bedrock-worldgen` `20-structure-polish.md`.

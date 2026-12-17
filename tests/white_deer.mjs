@@ -12,7 +12,7 @@ const flat = () => 64;
 const at0 = { x: 0, y: 64, z: 0 };
 const whiteEntity = () => readJson("../lothlorien_bp/entities/white_deer.json")["minecraft:entity"];
 const everything = (e) => [e.components, ...Object.values(e.component_groups)];
-const GRAIN = "lothlorien:western_corn_grain";
+const GRAIN = "tel_lothlorien:western_corn_grain";
 
 test("white deer: a guidance in progress continues only while Friend", () => {
   assert.equal(W.canBeGuided("friend"), true);
@@ -132,9 +132,9 @@ test("white deer: phases (arrive, wait for the player, give up)", () => {
 
 test("ordinary deer: Western Corn grain is the only food (lure, breeding, fawn growth); not the seeds, acorn or apple", () => {
   const e = deerEntity();
-  for (const w of ["wild", "tame"]) assert.deepEqual(e.component_groups[`lothlorien:state_${w}`]["minecraft:behavior.tempt"].items, [GRAIN], w);;
-  assert.deepEqual(e.component_groups["lothlorien:adult"]["minecraft:breedable"].breed_items, [GRAIN]);
-  assert.deepEqual(e.component_groups["lothlorien:baby"]["minecraft:ageable"].feed_items, [GRAIN]);
+  for (const w of ["wild", "tame"]) assert.deepEqual(e.component_groups[`tel_lothlorien:state_${w}`]["minecraft:behavior.tempt"].items, [GRAIN], w);;
+  assert.deepEqual(e.component_groups["tel_lothlorien:adult"]["minecraft:breedable"].breed_items, [GRAIN]);
+  assert.deepEqual(e.component_groups["tel_lothlorien:baby"]["minecraft:ageable"].feed_items, [GRAIN]);
   const text = JSON.stringify(e);
   for (const bad of ["mallorn_acorn", "\"apple\"", "western_corn_seeds"]) assert.ok(!text.includes(bad), bad);
   assert.ok(existsSync(new URL("../lothlorien_bp/items/western_corn_grain.json", import.meta.url)), "grain item exists");
@@ -153,10 +153,10 @@ test("white deer: a separate loner entity, not tamable, not breedable, no babies
   }
   assert.ok(e.components["minecraft:leashable"], "a lead works on it (the owner's wish)");
   assert.ok(!e.events["minecraft:entity_born"] && !e.events["minecraft:ageable_grow_up"]);
-  assert.ok(!e.description.properties["lothlorien:coat"]);
+  assert.ok(!e.description.properties["tel_lothlorien:coat"]);
   assert.deepEqual(e.components["minecraft:despawn"], { despawn_from_distance: {} });
-  assert.ok(e.components["minecraft:type_family"].family.includes("lothlorien_white_deer"));
-  assert.ok(!e.components["minecraft:type_family"].family.includes("lothlorien_deer"), "own family");
+  assert.ok(e.components["minecraft:type_family"].family.includes("tel_lothlorien_white_deer"));
+  assert.ok(!e.components["minecraft:type_family"].family.includes("tel_lothlorien_deer"), "own family");
 });
 
 test("white deer: same states and flight entries as the deer; only the acorn lures it", () => {
@@ -164,14 +164,14 @@ test("white deer: same states and flight entries as the deer; only the acorn lur
   // same flight, except the lure item that switches flight from its holder off
   const sameLure = (avoid) => JSON.parse(JSON.stringify(avoid).replaceAll(W.ACORN_ID, R.CORN_ID));
   for (const w of ["wild", "tame", "alarmed"]) {
-    assert.deepEqual(sameLure(e.component_groups[`lothlorien:state_${w}`]["minecraft:behavior.avoid_mob_type"]),
-      d.component_groups[`lothlorien:state_${w}`]["minecraft:behavior.avoid_mob_type"], w);
+    assert.deepEqual(sameLure(e.component_groups[`tel_lothlorien:state_${w}`]["minecraft:behavior.avoid_mob_type"]),
+      d.component_groups[`tel_lothlorien:state_${w}`]["minecraft:behavior.avoid_mob_type"], w);
   }
-  const lured = (w) => e.component_groups[`lothlorien:state_${w}`]["minecraft:behavior.tempt"]?.items;
+  const lured = (w) => e.component_groups[`tel_lothlorien:state_${w}`]["minecraft:behavior.tempt"]?.items;
   assert.deepEqual(["wild", "tame"].map(lured), [[W.ACORN_ID], [W.ACORN_ID]]);
   assert.equal(lured("alarmed"), undefined);
-  assert.deepEqual(e.events["lothlorien:alarm_over"], d.events["lothlorien:alarm_over"]);
-  assert.equal(e.component_groups["lothlorien:state_alarmed"]["minecraft:timer"].time_down_event.event, "lothlorien:alarm_over");
+  assert.deepEqual(e.events["tel_lothlorien:alarm_over"], d.events["tel_lothlorien:alarm_over"]);
+  assert.equal(e.component_groups["tel_lothlorien:state_alarmed"]["minecraft:timer"].time_down_event.event, "tel_lothlorien:alarm_over");
   for (const k of ["minecraft:behavior.panic", "minecraft:behavior.float", "minecraft:behavior.random_stroll", "minecraft:navigation.walk", "minecraft:movement"]) {
     assert.deepEqual(e.components[k], d.components[k], k);
   }
@@ -185,42 +185,42 @@ test("both deer: a held lure beats flight for Guest and Friend only, a fed (tame
       .filter((t) => JSON.stringify(t.filters).includes('"value":"player"'));
     const exempts = (t) => t.filters.all_of?.some((f) => f.test === "has_equipment" && f.subject === "other" && f.operator === "!=" && f.value === lure);
     const tagOf = (t) => t.filters.all_of.filter((f) => f.test === "has_tag" && f.operator !== "!=").map((f) => f.value)[0]; // Guest: only `!=` tests
-    const wild = playerEntries(g["lothlorien:state_wild"]);
-    for (const t of wild) assert.equal(exempts(t), tagOf(t) === undefined || tagOf(t) === "lothlorien_friend", `wild ${tagOf(t) ?? "guest"}: only Guest and Friend are exempt`);
-    assert.equal(g["lothlorien:state_wild"]["minecraft:behavior.tempt"].can_get_scared, false, "the lure is not broken by movement");
-    const tame = playerEntries(g["lothlorien:state_tame"]);
-    assert.deepEqual([...new Set(tame.map(tagOf))].sort(), ["lothlorien_hated", "lothlorien_shunned", "lothlorien_uneasy"], "tame: Guest and Friend are not fled from");
+    const wild = playerEntries(g["tel_lothlorien:state_wild"]);
+    for (const t of wild) assert.equal(exempts(t), tagOf(t) === undefined || tagOf(t) === "tel_lothlorien_friend", `wild ${tagOf(t) ?? "guest"}: only Guest and Friend are exempt`);
+    assert.equal(g["tel_lothlorien:state_wild"]["minecraft:behavior.tempt"].can_get_scared, false, "the lure is not broken by movement");
+    const tame = playerEntries(g["tel_lothlorien:state_tame"]);
+    assert.deepEqual([...new Set(tame.map(tagOf))].sort(), ["tel_lothlorien_hated", "tel_lothlorien_shunned", "tel_lothlorien_uneasy"], "tame: Guest and Friend are not fled from");
     assert.ok(!tame.some(exempts));
-    assert.ok(!playerEntries(g["lothlorien:state_alarmed"]).some(exempts), "alarmed: the lure does not help");
-    assert.deepEqual(g["lothlorien:state_tame"]["minecraft:behavior.tempt"].items, [lure]);
-    assert.equal(e.description.properties["lothlorien:tame"].default, false);
+    assert.ok(!playerEntries(g["tel_lothlorien:state_alarmed"]).some(exempts), "alarmed: the lure does not help");
+    assert.deepEqual(g["tel_lothlorien:state_tame"]["minecraft:behavior.tempt"].items, [lure]);
+    assert.equal(e.description.properties["tel_lothlorien:tame"].default, false);
     for (const [name, ev] of Object.entries(e.events)) {
       const removes = [ev, ...(ev.sequence ?? [])].flatMap((s) => s.remove?.component_groups ?? []);
-      if (removes.includes("lothlorien:state_wild") && name !== "lothlorien:become_tame") assert.ok(removes.includes("lothlorien:state_tame"), `${name} removes state_tame`);
+      if (removes.includes("tel_lothlorien:state_wild") && name !== "tel_lothlorien:become_tame") assert.ok(removes.includes("tel_lothlorien:state_tame"), `${name} removes state_tame`);
     }
     assert.equal(e.components["minecraft:behavior.panic"].priority, 1, "panic outranks the lure (4) and the flight (3)");
   }
   const src = (f) => readFileSync(new URL(`../lothlorien_bp/scripts/${f}`, import.meta.url), "utf8");
-  assert.ok(src("deer.js").includes('triggerEvent("lothlorien:untame")'), "a player hurting a deer untames it");
+  assert.ok(src("deer.js").includes('triggerEvent("tel_lothlorien:untame")'), "a player hurting a deer untames it");
   assert.ok(/tame\(target\)/.test(src("deer.js")), "feeding corn tames a deer");
-  assert.ok(src("white_deer.js").includes('triggerEvent("lothlorien:become_tame")'), "a white deer taking the acorn is tamed");
+  assert.ok(src("white_deer.js").includes('triggerEvent("tel_lothlorien:become_tame")'), "a white deer taking the acorn is tamed");
   // a property set by script is not visible before the next tick, so tame state goes through entity events
-  for (const f of ["deer.js", "white_deer.js"]) assert.ok(!/setProperty\("lothlorien:tame"/.test(src(f)), f);
+  for (const f of ["deer.js", "white_deer.js"]) assert.ok(!/setProperty\("tel_lothlorien:tame"/.test(src(f)), f);
 });
 
 test("both deer: tame or leashed = persistent, like vanilla tamed animals; either one alone keeps it", () => {
   for (const e of [deerEntity(), whiteEntity()]) {
-    const K = "lothlorien:kept", ev = e.events;
+    const K = "tel_lothlorien:kept", ev = e.events;
     assert.deepEqual(e.component_groups[K], { "minecraft:persistent": {} });
     assert.ok(e.components["minecraft:despawn"], "wild deer still despawn");
     const l = e.components["minecraft:leashable"];
-    assert.deepEqual([l.on_leash.event, l.on_unleash.event], ["lothlorien:leashed", "lothlorien:unleashed"]);
-    assert.deepEqual(ev["lothlorien:leashed"].add.component_groups, [K]);
-    assert.deepEqual(ev["lothlorien:become_tame"].sequence[0], { set_property: { "lothlorien:tame": true }, add: { component_groups: [K] } });
-    const unleash = ev["lothlorien:unleashed"].sequence[0];
-    assert.deepEqual([unleash.filters.domain, unleash.filters.value, unleash.remove.component_groups], ["lothlorien:tame", false, [K]]);
-    const [untameSet, untameRemove] = ev["lothlorien:untame"].sequence;
-    assert.equal(untameSet.set_property["lothlorien:tame"], false);
+    assert.deepEqual([l.on_leash.event, l.on_unleash.event], ["tel_lothlorien:leashed", "tel_lothlorien:unleashed"]);
+    assert.deepEqual(ev["tel_lothlorien:leashed"].add.component_groups, [K]);
+    assert.deepEqual(ev["tel_lothlorien:become_tame"].sequence[0], { set_property: { "tel_lothlorien:tame": true }, add: { component_groups: [K] } });
+    const unleash = ev["tel_lothlorien:unleashed"].sequence[0];
+    assert.deepEqual([unleash.filters.domain, unleash.filters.value, unleash.remove.component_groups], ["tel_lothlorien:tame", false, [K]]);
+    const [untameSet, untameRemove] = ev["tel_lothlorien:untame"].sequence;
+    assert.equal(untameSet.set_property["tel_lothlorien:tame"], false);
     assert.deepEqual([untameRemove.filters.test, untameRemove.filters.value, untameRemove.remove.component_groups], ["is_leashed", false, [K]]);
     for (const [name, x] of Object.entries(ev)) {
       if (!name.includes("tame") && !name.includes("leash")) assert.ok(!JSON.stringify(x).includes(K), `${name} leaves ${K} alone`);
@@ -230,17 +230,17 @@ test("both deer: tame or leashed = persistent, like vanilla tamed animals; eithe
 
 test("white deer: guiding state follows the beacon (one goal, below panic, above avoid) and only guide_start adds it", () => {
   const e = whiteEntity();
-  const g = "lothlorien:state_guiding";
+  const g = "tel_lothlorien:state_guiding";
   for (const [name, ev] of Object.entries(e.events)) {
-    if (name === "lothlorien:alarm") {
+    if (name === "tel_lothlorien:alarm") {
       assert.ok(ev.remove.component_groups.includes(g), name);
-      assert.equal(ev.set_property["lothlorien:guiding"], false, name);
+      assert.equal(ev.set_property["tel_lothlorien:guiding"], false, name);
     }
-    if (name !== "lothlorien:guide_start") assert.ok(![ev, ...(ev.sequence ?? [])].some((s) => s.add?.component_groups?.includes(g)), name);
+    if (name !== "tel_lothlorien:guide_start") assert.ok(![ev, ...(ev.sequence ?? [])].some((s) => s.add?.component_groups?.includes(g)), name);
   }
-  assert.deepEqual(e.events["lothlorien:guide_start"].add.component_groups, [g]);
-  assert.equal(e.events["lothlorien:guide_start"].set_property["lothlorien:guiding"], true);
-  assert.equal(e.events["lothlorien:guide_end"].trigger, "lothlorien:alarm_over");
+  assert.deepEqual(e.events["tel_lothlorien:guide_start"].add.component_groups, [g]);
+  assert.equal(e.events["tel_lothlorien:guide_start"].set_property["tel_lothlorien:guiding"], true);
+  assert.equal(e.events["tel_lothlorien:guide_end"].trigger, "tel_lothlorien:alarm_over");
   const guiding = e.component_groups[g];
   assert.ok(!guiding["minecraft:behavior.tempt"]);
   assert.deepEqual(guiding["minecraft:behavior.avoid_mob_type"].entity_types.map((t) => t.filters.value).sort(), ["monster", "wolf"]);
@@ -258,10 +258,10 @@ test("white deer: holding an acorn gives the interaction the script listens for;
   assert.equal(i.use_item, false);
   assert.ok(existsSync(new URL(`../lothlorien_bp/items/${W.ACORN_ID.split(":")[1]}.json`, import.meta.url)), "acorn item exists");
   const lang = readFileSync(new URL("../lothlorien_rp/texts/en_US.lang", import.meta.url), "utf8");
-  for (const key of [i.interact_text, "entity.lothlorien:white_deer.name", "item.spawn_egg.entity.lothlorien:white_deer.name"]) {
+  for (const key of [i.interact_text, "entity.tel_lothlorien:white_deer.name", "item.spawn_egg.entity.tel_lothlorien:white_deer.name"]) {
     assert.ok(lang.includes(`${key}=`), key);
   }
-  assert.ok(lang.includes("entity.lothlorien:white_deer.name=White Deer\n") || lang.includes("entity.lothlorien:white_deer.name=White Deer\r\n"));
+  assert.ok(lang.includes("entity.tel_lothlorien:white_deer.name=White Deer\n") || lang.includes("entity.tel_lothlorien:white_deer.name=White Deer\r\n"));
 });
 
 test("white deer: rare single spawns in the biome at SPAWN_WEIGHT, flagged natural by the herd event", () => {
@@ -271,17 +271,17 @@ test("white deer: rare single spawns in the biome at SPAWN_WEIGHT, flagged natur
   assert.equal(rule.description.population_control, "animal");
   const [c] = rule.conditions, [dc] = deer.conditions;
   assert.equal(rule.conditions.length, 1);
-  assert.deepEqual(c["minecraft:herd"], { min_size: 1, max_size: 1, event: "lothlorien:spawn_natural" });
+  assert.deepEqual(c["minecraft:herd"], { min_size: 1, max_size: 1, event: "tel_lothlorien:spawn_natural" });
   assert.equal(c["minecraft:density_limit"].surface, 1);
   assert.equal(c["minecraft:weight"].default, W.SPAWN_WEIGHT, "tune in white_deer_rules.js and the spawn rule together");
   assert.ok(c["minecraft:weight"].default < dc["minecraft:weight"].default, "fewer than deer");
   assert.deepEqual(c["minecraft:biome_filter"], dc["minecraft:biome_filter"]);
   const e = whiteEntity();
-  assert.deepEqual(e.description.properties["lothlorien:natural"], { type: "bool", default: false, client_sync: false });
-  const natural = e.events["lothlorien:spawn_natural"];
-  assert.equal(natural.set_property["lothlorien:natural"], true);
-  assert.deepEqual(natural.add.component_groups, ["lothlorien:state_wild"], "a natural spawn is fully set up even if entity_spawned does not also run");
-  assert.deepEqual(e.events["minecraft:entity_spawned"], { add: { component_groups: ["lothlorien:state_wild"] } }, "summon and egg: never flagged");
+  assert.deepEqual(e.description.properties["tel_lothlorien:natural"], { type: "bool", default: false, client_sync: false });
+  const natural = e.events["tel_lothlorien:spawn_natural"];
+  assert.equal(natural.set_property["tel_lothlorien:natural"], true);
+  assert.deepEqual(natural.add.component_groups, ["tel_lothlorien:state_wild"], "a natural spawn is fully set up even if entity_spawned does not also run");
+  assert.deepEqual(e.events["minecraft:entity_spawned"], { add: { component_groups: ["tel_lothlorien:state_wild"] } }, "summon and egg: never flagged");
   assert.ok(!JSON.stringify(e.events["minecraft:entity_spawned"]).includes("natural"));
 });
 
@@ -304,16 +304,16 @@ test("white deer: depth table - none outside, few at the edge, more inside, all 
 
 test("white deer: always an antlered hart; sure antler plus the usual deer drops, on any death", () => {
   const e = whiteEntity();
-  assert.equal(e.components["minecraft:loot"].table, "loot_tables/entities/white_deer.json");
+  assert.equal(e.components["minecraft:loot"].table, "loot_tables/tel/lothlorien/entities/white_deer.json");
   assert.ok(!e.components["minecraft:experience_reward"].on_bred);
-  const loot = readJson("../lothlorien_bp/loot_tables/entities/white_deer.json");
+  const loot = readJson("../lothlorien_bp/loot_tables/tel/lothlorien/entities/white_deer.json");
   const pool = (name) => loot.pools.find((p) => p.entries.some((x) => x.name === name));
-  const antler = pool("lothlorien:deer_antler");
+  const antler = pool("tel_lothlorien:deer_antler");
   assert.ok(antler && !antler.conditions && antler.entries.length === 1 && antler.rolls === 1, "guaranteed, no player-kill or chance condition");
   assert.deepEqual(antler.entries[0].functions, [{ function: "set_count", count: 1 }]);
   // leather and venison exactly as a buck deer
-  const buck = readJson("../lothlorien_bp/loot_tables/entities/deer_buck.json");
-  for (const name of ["minecraft:leather", "lothlorien:venison_raw"]) {
+  const buck = readJson("../lothlorien_bp/loot_tables/tel/lothlorien/entities/deer_buck.json");
+  for (const name of ["minecraft:leather", "tel_lothlorien:venison_raw"]) {
     assert.deepEqual(pool(name), buck.pools.find((p) => p.entries.some((x) => x.name === name)), name);
   }
 });
@@ -336,10 +336,10 @@ test("white deer: leash rule - a lead always wins over guidance", () => {
 test("white deer: client entity uses the white texture on the antlered deer model only", () => {
   const c = readJson("../lothlorien_rp/entity/white_deer.entity.json")["minecraft:client_entity"].description;
   assert.equal(c.identifier, W.WHITE_DEER_ID);
-  assert.deepEqual(c.geometry, { default: "geometry.lothlorien.deer_buck" }, "always antlered");
-  const rc = readJson("../lothlorien_rp/render_controllers/white_deer.render_controllers.json").render_controllers["controller.render.lothlorien.white_deer"];
+  assert.deepEqual(c.geometry, { default: "geometry.tel_lothlorien.deer_buck" }, "always antlered");
+  const rc = readJson("../lothlorien_rp/render_controllers/white_deer.render_controllers.json").render_controllers["controller.render.tel_lothlorien.white_deer"];
   assert.equal(rc.geometry, "Geometry.default");
-  assert.deepEqual(c.textures, { default: "textures/entity/deer/deer_white" });
+  assert.deepEqual(c.textures, { default: "textures/tel/lothlorien/entity/deer/deer_white" });
   assert.ok(existsSync(new URL(`../lothlorien_rp/${c.textures.default}.png`, import.meta.url)));
   assert.ok(c.spawn_egg, "spawn egg");
   const geo = readFileSync(new URL("../lothlorien_rp/models/entity/deer.geo.json", import.meta.url), "utf8");
@@ -353,7 +353,7 @@ test("guide beacon: invisible, weightless, untouchable helper that removes itsel
   assert.equal(b.description.is_spawnable, false);
   assert.equal(b.description.is_summonable, true, "spawnEntity and /summon need it");
   const c = b.components;
-  assert.ok(c["minecraft:type_family"].family.includes("lothlorien_guide_beacon"));
+  assert.ok(c["minecraft:type_family"].family.includes("tel_lothlorien_guide_beacon"));
   assert.deepEqual(c["minecraft:physics"], { has_gravity: false, has_collision: false });
   // Not pushable = no pushable_by_* component; minecraft:pushable is rejected by entity format 1.26.50.
   for (const k of ["minecraft:pushable", "minecraft:pushable_by_entity", "minecraft:pushable_by_block"]) assert.equal(c[k], undefined, k);

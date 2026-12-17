@@ -6,7 +6,7 @@ scripts/cover_support_data.js (the vanilla data). The block JSON filter is face-
   - minecraft: blocks: the engine's own answer for vanilla leaf litter on the top face, derived from an in-game sweep
     (tools/data/vanilla_cover_support.json, rebuilt by tools/derive_cover_support.py): a plain allow list plus state
     rules for types where only some permutations allow (top slabs, upside-down stairs, closed upside-down trapdoors).
-  - lothlorien: blocks: only the full blocks named below, no slab, stair, fence, wall or thin block.
+  - tel_lothlorien: blocks: only the full blocks named below, no slab, stair, fence, wall or thin block.
   - any other namespace (every add-on, all treated alike): allowed when the block below has collision, refused when passable.
 The world generation features keep their own exact native surface list (features/mallorn_*_feature.json may_attach_to).
 """
@@ -18,9 +18,9 @@ VANILLA_ALLOW = tuple(VANILLA_DATA["allow"])
 VANILLA_RULES = VANILLA_DATA["rules"]
 
 LOTHLORIEN_FULL = (
-    "lothlorien:mallorn_log", "lothlorien:mallorn_wood", "lothlorien:mallorn_stripped_log",
-    "lothlorien:mallorn_stripped_wood", "lothlorien:mallorn_planks", "lothlorien:mallorn_heartwood_planks",
-    "lothlorien:mallorn_double_slab", "lothlorien:mallorn_heartwood_double_slab",
+    "tel_lothlorien:mallorn_log", "tel_lothlorien:mallorn_wood", "tel_lothlorien:mallorn_stripped_log",
+    "tel_lothlorien:mallorn_stripped_wood", "tel_lothlorien:mallorn_planks", "tel_lothlorien:mallorn_heartwood_planks",
+    "tel_lothlorien:mallorn_double_slab", "tel_lothlorien:mallorn_heartwood_double_slab",
 )
 
 COVER_SUPPORT = list(LOTHLORIEN_FULL)  # the policy lists only our own blocks; the vanilla data is one shared module

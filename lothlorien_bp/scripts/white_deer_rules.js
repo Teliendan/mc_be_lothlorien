@@ -1,16 +1,16 @@
 // White deer guidance rules (mobs/white_deer.md). Pure (no @minecraft/server) so tests/run.mjs can check them offline;
 // white_deer.js wires them to the game.
 //
-// Offer a Mallorn acorn to a white deer (entity lothlorien:white_deer) as a Friend of Lothlorien (harmony +10; a mere Guest is
+// Offer a Mallorn acorn to a white deer (entity tel_lothlorien:white_deer) as a Friend of Lothlorien (harmony +10; a mere Guest is
 // refused): once in its life it leads the player to its gift, a Great Mallorn nut (great_mallorn_rules.js) at a spot inside
 // Lothlorien 36-56 blocks away (giftCandidates), and lays it there on arrival. The walking is the engine's own pathfinding: the deer follows an invisible
-// helper entity (lothlorien:guide_beacon, goal in the `state_guiding` group of entities/white_deer.json) that the script
+// helper entity (tel_lothlorien:guide_beacon, goal in the `state_guiding` group of entities/white_deer.json) that the script
 // moves ahead in hops of HOP..MIN_HOP blocks (pickWaypoint), checking each hop with hopStatus.
 
 import { WHITE_DEER_ID } from "./ids.js";
 export { WHITE_DEER_ID };
-export const BEACON_ID = "lothlorien:guide_beacon";
-export const ACORN_ID = "lothlorien:mallorn_acorn";
+export const BEACON_ID = "tel_lothlorien:guide_beacon";
+export const ACORN_ID = "tel_lothlorien:mallorn_acorn";
 
 export const GUIDE_TICKS = 5; // the session is checked this often
 export const WAIT_DIST = 12; // the deer waits while the player is farther than this
@@ -47,7 +47,7 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 // ---- Natural spawns by depth: THE place to tune how often the white deer is met. ----
 // spawn_rules/white_deer.json spawns single white deer everywhere in the biome at weight SPAWN_WEIGHT (a test keeps the
 // two equal; the deer has 10, herds of 2-4) with density_limit 1. Natural spawns fire the herd event
-// lothlorien:spawn_natural, which sets the property lothlorien:natural; white_deer.js then keeps each one with the chance
+// tel_lothlorien:spawn_natural, which sets the property tel_lothlorien:natural; white_deer.js then keeps each one with the chance
 // below for the depth level at its spot (scripts/depth.js: 0 outside, 1 edge, 2 inner, 3 heart) and removes the rest.
 // /summon and spawn eggs never set the flag, so they always work. Expected share of white deer among deer spawns, before
 // the density limit: weight 3 / (10 x 3 deer per herd) = 1 per 10 deer in the heart, 1 per 20 inner, 1 per ~67 at the edge.

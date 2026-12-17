@@ -3,8 +3,8 @@
     python -B mods/lothlorien/tools/make_butterfly.py
 
 Output (overwritten every run): lothlorien_rp/models/entity/butterfly.geo.json,
-lothlorien_rp/textures/entity/butterfly/butterfly_<colour>.png for every colour in COLOURS.
-The colour index (position in COLOURS) is the `lothlorien:wing` property in the BP entity and the
+lothlorien_rp/textures/tel/lothlorien/entity/butterfly/butterfly_<colour>.png for every colour in COLOURS.
+The colour index (position in COLOURS) is the `tel_lothlorien:wing` property in the BP entity and the
 texture array in the render controller; keep the three in step (tests/run.mjs does not cover it, verify does).
 """
 from pathlib import Path
@@ -73,7 +73,7 @@ def geometry():
         b["cubes"] = cubes
         bones.append(b)
     return {"format_version": "1.12.0", "minecraft:geometry": [{
-        "description": {"identifier": "geometry.lothlorien.butterfly", "texture_width": W, "texture_height": H,
+        "description": {"identifier": "geometry.tel_lothlorien.butterfly", "texture_width": W, "texture_height": H,
                         "visible_bounds_width": 2, "visible_bounds_height": 1, "visible_bounds_offset": [0, 0.3, 0]},
         "bones": bones}]}
 
@@ -111,7 +111,7 @@ def paint(colour):
 
 def main():
     (RP / "models/entity").mkdir(parents=True, exist_ok=True)
-    out = RP / "textures/entity/butterfly"
+    out = RP / "textures/tel/lothlorien/entity/butterfly"
     out.mkdir(parents=True, exist_ok=True)
     write_json(RP / "models/entity/butterfly.geo.json", geometry())
     for name, colour in COLOURS.items():

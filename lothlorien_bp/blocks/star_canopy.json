@@ -2,10 +2,10 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:star_canopy"
+      "identifier": "tel_lothlorien:star_canopy"
     },
     "components": {
-      "minecraft:loot": "loot_tables/blocks/star_canopy.json",
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/star_canopy.json",
       "minecraft:tags": ["minecraft:is_pickaxe_item_destructible"],
       "minecraft:flammable": false,
       "minecraft:destructible_by_mining": {
@@ -25,7 +25,7 @@
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:star_canopy",
+          "texture": "tel_lothlorien:star_canopy",
           "render_method": "opaque"
         }
       },

@@ -4,7 +4,7 @@ import { PLANKS } from "../tools/village_sim.mjs";
 import * as PL from "../lothlorien_bp/scripts/village_planner.js";
 import * as RP from "../lothlorien_bp/scripts/village_repair.js";
 
-const LEAF = "lothlorien:mallorn_leaves", AIR = "minecraft:air";
+const LEAF = "tel_lothlorien:mallorn_leaves", AIR = "minecraft:air";
 const at = (t, x, y, z) => t.blocks.get(`${x},${y},${z}`)?.name;
 const flat = () => 64;
 const HROPE = RP.ROPE_ID, WALLS = { north: [0, 1], south: [0, -1], east: [-1, 0], west: [1, 0] };
@@ -12,13 +12,13 @@ function ropeWorld(face, { top = -1, ropeBottom = 0, deckY = 16, extra = {}, wal
   const w = new Map(), [wx, wz] = WALLS[face], [fx, fz] = [-wx, -wz], px = 5, pz = 5;
   const terrain = (x, y, z) => (y > top ? "minecraft:air" : y === top ? "minecraft:grass_block" : "minecraft:dirt");
   const cells = new Map();
-  for (let y = wallFrom; y <= deckY + 3; y++) cells.set(`${px + wx},${y},${pz + wz}`, "lothlorien:mallorn_log");
+  for (let y = wallFrom; y <= deckY + 3; y++) cells.set(`${px + wx},${y},${pz + wz}`, "tel_lothlorien:mallorn_log");
   for (let y = ropeBottom; y <= deckY; y++) cells.set(`${px},${y},${pz}`, HROPE);
   for (const [k, v] of Object.entries(extra)) cells.set(k.replace("X", px).replace("Z", pz), v);
   const at = (x, y, z) => { const v = cells.get(`${x},${y},${z}`); return v !== undefined ? (v === "UNLOADED" ? undefined : v) : terrain(x, y, z); };
   return { at, top: { x: px, y: deckY, z: pz }, face, front: [fx, fz] };
 }
-const PILLAR_LOG = "lothlorien:mallorn_log";
+const PILLAR_LOG = "tel_lothlorien:mallorn_log";
 function pillarWorld({ ground = () => -1, bottom = -12, deck = 16, extra = {} } = {}) { // plus-shaped pillar at 5,5 from `bottom` up to deck - 1; terrain: grass at ground(x, z), dirt below, air above
   const cells = new Map(), cx = 5, cz = 5;
   for (let y = bottom; y < deck; y++) for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) cells.set(`${cx + a},${y},${cz + b}`, PILLAR_LOG);
@@ -125,7 +125,7 @@ test("root flare: a pillar that ends above the ground, unloaded cells and missin
 });
 
 test("pillar foot: no decoration leaves from the ground up to ground + 4 round the pillar; leaves above, buried leaves and foreign blocks stay; a twig whose tip is in the band goes", () => {
-  const LEAF = "lothlorien:mallorn_leaves", extra = {};
+  const LEAF = "tel_lothlorien:mallorn_leaves", extra = {};
   for (const y of [-1, 0, 1, 2, 3, 4, 5, 6, 9]) { extra[`7,${y},6`] = LEAF; extra[`3,${y},4`] = LEAF; extra[`5,${y},8`] = LEAF; } // ivy beside the arms (ground block at -1)
   extra["8,2,5"] = "minecraft:stone"; extra["6,2,6"] = "minecraft:oak_leaves"; extra["15,2,5"] = LEAF; // a foreign block, a vanilla leaf, a leaf far outside the ring
   // a low twig: out from the +x arm at y 1, up to y 3, its tuft round it; a high twig: out at y 8, up to 10
@@ -149,14 +149,14 @@ test("pillar foot: no decoration leaves from the ground up to ground + 4 round t
 
 test("pillar foot: unloaded cells error; a pillar without ground is left alone", () => {
   assert.match(RP.planPillarClear(pillarWorld({ extra: { "7,2,5": "UNLOADED" } }).at, { x: 5, z: 5, y: 16 }, -1).error ?? "", /unloaded/);
-  const w = pillarWorld({ ground: () => -500, extra: { "7,2,6": "lothlorien:mallorn_leaves" } }), rect = { x0: -30, x1: 30, z0: -30, z1: 30 };
+  const w = pillarWorld({ ground: () => -500, extra: { "7,2,6": "tel_lothlorien:mallorn_leaves" } }), rect = { x0: -30, x1: 30, z0: -30, z1: 30 };
   assert.deepEqual(PL.drive(RP.repairGen(PL.overlay(PL.boundedReader(w.at, rect)), [w.marker], { rect })), []);
 });
 
 // root down (owner): a 3x3 trunk from `bottom` up to y 30 as the pieces have it: a brace cross in the top layer (woven
 // under the deck), and the baked root flare (mallorn_wood in a 5x5, 4 high, with spurs of 2 at distance 3) on `nominal`, its footprint as logs 8 down;
 // terrain: ground(x, z) grass, dirt below; water from the ground up to `water` (if given), air above
-const TRUNK3 = [], BARK = "lothlorien:mallorn_wood"; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) TRUNK3.push([a, b]);
+const TRUNK3 = [], BARK = "tel_lothlorien:mallorn_wood"; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) TRUNK3.push([a, b]);
 const BRACES = [2, 3, 4].flatMap((d) => [[d, 0], [-d, 0], [0, d], [0, -d]]), FOOT = [];
 for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const d = Math.max(Math.abs(a), Math.abs(b)); if (d === 2) FOOT.push([a, b, 4]); else if (d === 3 && !(a && b)) FOOT.push([a, b, 2]); }
 function trunkWorld({ bottom = 10, nominal = bottom + 10, flare = true, ground = () => 0, water = null, extra = {} } = {}) {

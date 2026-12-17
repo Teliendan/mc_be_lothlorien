@@ -2,12 +2,12 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:western_corn",
+      "identifier": "tel_lothlorien:western_corn",
       "menu_category": {
         "category": "none"
       },
       "states": {
-        "lothlorien:growth": [
+        "tel_lothlorien:growth": [
           0,
           1,
           2,
@@ -17,7 +17,7 @@
           6,
           7
         ],
-        "lothlorien:wild": [
+        "tel_lothlorien:wild": [
           false,
           true
         ]
@@ -53,16 +53,16 @@
       },
       "minecraft:map_color": "#007c00",
       "minecraft:geometry": {
-        "identifier": "geometry.lothlorien.plant_cross"
+        "identifier": "geometry.tel_lothlorien.plant_cross"
       },
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:western_corn_stage_0",
+          "texture": "tel_lothlorien:western_corn_stage_0",
           "render_method": "alpha_test",
           "ambient_occlusion": 0.0
         }
       },
-      "minecraft:loot": "loot_tables/blocks/western_corn.json",
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/western_corn.json",
       "minecraft:placement_filter": {
         "conditions": [
           {
@@ -78,11 +78,11 @@
           }
         ]
       },
-      "lothlorien:crop": {},
+      "tel_lothlorien:crop": {},
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "down"
@@ -103,11 +103,11 @@
     },
     "permutations": [
       {
-        "condition": "query.block_state('lothlorien:growth') == 1",
+        "condition": "query.block_state('tel_lothlorien:growth') == 1",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:western_corn_stage_1",
+              "texture": "tel_lothlorien:western_corn_stage_1",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }
@@ -115,11 +115,11 @@
         }
       },
       {
-        "condition": "query.block_state('lothlorien:growth') == 2",
+        "condition": "query.block_state('tel_lothlorien:growth') == 2",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:western_corn_stage_2",
+              "texture": "tel_lothlorien:western_corn_stage_2",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }
@@ -127,11 +127,11 @@
         }
       },
       {
-        "condition": "query.block_state('lothlorien:growth') == 3",
+        "condition": "query.block_state('tel_lothlorien:growth') == 3",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:western_corn_stage_3",
+              "texture": "tel_lothlorien:western_corn_stage_3",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }
@@ -139,11 +139,11 @@
         }
       },
       {
-        "condition": "query.block_state('lothlorien:growth') == 4",
+        "condition": "query.block_state('tel_lothlorien:growth') == 4",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:western_corn_stage_4",
+              "texture": "tel_lothlorien:western_corn_stage_4",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }
@@ -151,11 +151,11 @@
         }
       },
       {
-        "condition": "query.block_state('lothlorien:growth') == 5",
+        "condition": "query.block_state('tel_lothlorien:growth') == 5",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:western_corn_stage_5",
+              "texture": "tel_lothlorien:western_corn_stage_5",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }
@@ -163,11 +163,11 @@
         }
       },
       {
-        "condition": "query.block_state('lothlorien:growth') == 6",
+        "condition": "query.block_state('tel_lothlorien:growth') == 6",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:western_corn_stage_6",
+              "texture": "tel_lothlorien:western_corn_stage_6",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }
@@ -175,11 +175,11 @@
         }
       },
       {
-        "condition": "query.block_state('lothlorien:growth') == 7",
+        "condition": "query.block_state('tel_lothlorien:growth') == 7",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:western_corn_stage_7",
+              "texture": "tel_lothlorien:western_corn_stage_7",
               "render_method": "alpha_test",
               "ambient_occlusion": 0.0
             }
@@ -187,13 +187,13 @@
         }
       },
       {
-        "condition": "query.block_state('lothlorien:growth') == 7",
+        "condition": "query.block_state('tel_lothlorien:growth') == 7",
         "components": {
-          "minecraft:loot": "loot_tables/blocks/western_corn_mature.json"
+          "minecraft:loot": "loot_tables/tel/lothlorien/blocks/western_corn_mature.json"
         }
       },
       {
-        "condition": "!q.block_state('lothlorien:wild')",
+        "condition": "!q.block_state('tel_lothlorien:wild')",
         "components": {
           "minecraft:placement_filter": {
             "conditions": [

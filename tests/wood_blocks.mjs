@@ -7,18 +7,18 @@ import { existsSync, readdirSync } from "node:fs";
 
 test("two plank sets: logs -> silver planks, stripped -> heartwood planks; heartwood blocks are clones on shared geometry", () => {
   const result = (f) => readJson(`../lothlorien_bp/recipes/${f}.json`)["minecraft:recipe_shaped"].result.item;
-  assert.equal(result("mallorn_planks_from_log"), "lothlorien:mallorn_planks");
-  assert.equal(result("mallorn_planks_from_wood"), "lothlorien:mallorn_planks");
-  assert.equal(result("mallorn_heartwood_planks_from_stripped_log"), "lothlorien:mallorn_heartwood_planks");
-  assert.equal(result("mallorn_heartwood_planks_from_stripped_wood"), "lothlorien:mallorn_heartwood_planks");
+  assert.equal(result("mallorn_planks_from_log"), "tel_lothlorien:mallorn_planks");
+  assert.equal(result("mallorn_planks_from_wood"), "tel_lothlorien:mallorn_planks");
+  assert.equal(result("mallorn_heartwood_planks_from_stripped_log"), "tel_lothlorien:mallorn_heartwood_planks");
+  assert.equal(result("mallorn_heartwood_planks_from_stripped_wood"), "tel_lothlorien:mallorn_heartwood_planks");
   const lang = readFileSync(new URL("../lothlorien_rp/texts/en_US.lang", import.meta.url), "utf8");
   const strip = (v) => JSON.stringify(v).replaceAll("mallorn_heartwood_", "mallorn_").replace(/"minecraft:map_color":"#[0-9a-f]{6}"/g, "");
   for (const part of ["planks", "stairs", "slab", "double_slab", "fence", "fence_gate", "door", "trapdoor", "button", "pressure_plate"]) {
     const gold = readJson(`../lothlorien_bp/blocks/mallorn_heartwood_${part}.json`);
     const silver = readJson(`../lothlorien_bp/blocks/mallorn_${part}.json`);
     assert.equal(strip(gold), strip(silver), `${part}: out of step with silver (run python -B tools/make_heartwood_set.py)`);
-    assert.ok(!JSON.stringify(gold).includes("geometry.lothlorien.mallorn_heartwood"), `${part}: geometry is shared`);
-    assert.ok(lang.includes(`tile.lothlorien:mallorn_heartwood_${part}.name=`), `${part}: name`);
+    assert.ok(!JSON.stringify(gold).includes("geometry.tel_lothlorien.mallorn_heartwood"), `${part}: geometry is shared`);
+    assert.ok(lang.includes(`tile.tel_lothlorien:mallorn_heartwood_${part}.name=`), `${part}: name`);
     if (part !== "double_slab") {
       assert.ok(existsSync(new URL(`../lothlorien_bp/items/mallorn_heartwood_${part}.json`, import.meta.url)), `${part}: item`);
     }
@@ -49,9 +49,9 @@ test("icons: every non-cube plank-family block draws its icon through item_visua
     }
   }
   // the stairs icon is a straight stair whose tall half is EAST (geometry x is mirrored: x -8..0)
-  const top = geos.get("geometry.lothlorien.mallorn_stairs_item").bones[0].cubes.find((c) => c.origin[1] === 8);
+  const top = geos.get("geometry.tel_lothlorien.mallorn_stairs_item").bones[0].cubes.find((c) => c.origin[1] === 8);
   assert.deepEqual([top.origin, top.size], [[-8, 8, -8], [8, 8, 16]]);
-  const stair = geos.get("geometry.lothlorien.mallorn_stairs_item");
+  const stair = geos.get("geometry.tel_lothlorien.mallorn_stairs_item");
   for (const cube of stair.bones[0].cubes) {
     assert.equal(cube.uv.up.uv_rotation, 90, "stair item top grain follows the stair run");
     assert.equal(cube.uv.down.uv_rotation, 90, "stair item underside follows the stair run");
@@ -69,7 +69,7 @@ test("fence: every material instance the fence models name is defined on the blo
       const c = readJson(`../lothlorien_bp/blocks/${set}_fence.json`)["minecraft:block"].components;
       const mi = g.endsWith("carried") ? c["minecraft:item_visual"].material_instances : c["minecraft:material_instances"];
       for (const name of used) assert.ok(mi[name], `${set} ${g}: ${name}`);
-      assert.equal(mi["*"].texture, `lothlorien:${set}_fence_post`);
+      assert.equal(mi["*"].texture, `tel_lothlorien:${set}_fence_post`);
     }
     const f = readJson(`../lothlorien_rp/models/blocks/${g}.geo.json`);
     const v = f.format_version.split(".").map(Number);
@@ -98,10 +98,10 @@ test("gate: carved models (tools/make_mallorn_gate.py) wear the fence post textu
   for (const set of ["mallorn", "mallorn_heartwood"]) {
     const c = readJson(`../lothlorien_bp/blocks/${set}_fence_gate.json`)["minecraft:block"].components;
     for (const mi of [c["minecraft:material_instances"], c["minecraft:item_visual"].material_instances]) {
-      assert.equal(mi["*"].texture, `lothlorien:${set}_fence_post`);
+      assert.equal(mi["*"].texture, `tel_lothlorien:${set}_fence_post`);
       assert.ok(atlas[mi["*"].texture], `${set}: texture key in terrain_texture.json`);
     }
-    assert.equal(c["minecraft:item_visual"].geometry, "geometry.lothlorien.mallorn_fence_gate_closed");
+    assert.equal(c["minecraft:item_visual"].geometry, "geometry.tel_lothlorien.mallorn_fence_gate_closed");
   }
 });
 

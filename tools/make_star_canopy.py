@@ -3,7 +3,7 @@
     python -B mods/lothlorien/tools/make_star_canopy.py
 
 Output (overwritten every run): lothlorien_bp/blocks/star_canopy.json, items/star_canopy.json,
-recipes/star_canopy.json, lothlorien_rp/textures/blocks/star_canopy.png and lothlorien_rp/textures/flipbook_textures.json (merged, other entries kept).
+recipes/star_canopy.json, lothlorien_rp/textures/tel/lothlorien/blocks/star_canopy.png and lothlorien_rp/textures/flipbook_textures.json (merged, other entries kept).
 The texture is a vertical strip of FRAMES 16x16 frames, flipbooked with blended frames: silver stars on deep night
 blue, each star on its own phase so they twinkle slowly. Under Vibrant Visuals the stars glow (emissive MERS channel, tools/pbr_spec.json).
 """
@@ -19,7 +19,7 @@ from block_fmt import FMT, mining  # noqa: E402
 
 MOD = Path(__file__).resolve().parents[1]
 BP, RP = MOD / "lothlorien_bp", MOD / "lothlorien_rp"
-NS = "lothlorien"
+NS = "tel_lothlorien"
 FRAMES = 6
 TICKS_PER_FRAME = 40
 NIGHT = [(10, 14, 38, 255), (14, 18, 48, 255), (18, 24, 60, 255), (22, 30, 72, 255)]
@@ -77,14 +77,14 @@ def dump(path, obj):
 
 def main():
     img, mers = strip()
-    (RP / "textures/blocks").mkdir(parents=True, exist_ok=True)
-    img.save(RP / "textures/blocks/star_canopy.png")
+    (RP / "textures/tel/lothlorien/blocks").mkdir(parents=True, exist_ok=True)
+    img.save(RP / "textures/tel/lothlorien/blocks/star_canopy.png")
     # star_canopy_mers.tga and the texture set come from tools/pbr_spec.json (pbr_mers.py, make_pbr row): the stars'
     # emissive values there are the ones that used to be written here
 
     flip = RP / "textures/flipbook_textures.json"
     entries = json.loads(flip.read_text()) if flip.exists() else []
-    entry = {"flipbook_texture": "textures/blocks/star_canopy", "atlas_tile": f"{NS}:star_canopy",
+    entry = {"flipbook_texture": "textures/tel/lothlorien/blocks/star_canopy", "atlas_tile": f"{NS}:star_canopy",
              "ticks_per_frame": TICKS_PER_FRAME, "frames": list(range(FRAMES)), "blend_frames": True}
     for i, e in enumerate(entries):  # replace in place so the committed entry order survives a re-run
         if e.get("atlas_tile") == f"{NS}:star_canopy":
@@ -97,7 +97,7 @@ def main():
     dump(BP / "blocks/star_canopy.json", {"format_version": FMT, "minecraft:block": {
         "description": {"identifier": f"{NS}:star_canopy"},
         "components": {
-            "minecraft:loot": "loot_tables/blocks/star_canopy.json",
+            "minecraft:loot": "loot_tables/tel/lothlorien/blocks/star_canopy.json",
             "minecraft:tags": ["minecraft:is_pickaxe_item_destructible"],
             "minecraft:flammable": False,
             "minecraft:destructible_by_mining": mining(3.5, FMT),

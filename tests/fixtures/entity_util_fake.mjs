@@ -11,8 +11,8 @@ export function entityUtilFake(bindings) {
     familiesOf: (entity) => { try { return entity.getComponent("minecraft:type_family")?.getTypeFamilies?.() ?? []; } catch { return []; } },
     judgeNatural: (entity, judge) => {
       try {
-        if (!entity.isValid || !entity.getProperty("lothlorien:natural")) return;
-        entity.setProperty("lothlorien:natural", false); judge(entity);
+        if (!entity.isValid || !entity.getProperty("tel_lothlorien:natural")) return;
+        entity.setProperty("tel_lothlorien:natural", false); judge(entity);
       } catch { /* unloaded meanwhile */ }
     },
     traderProfession: (elf) => { try { return elf.typeId === ids.ELF_ID ? TRADERS[elf.getComponent("minecraft:variant")?.value] : undefined; } catch { return undefined; } },

@@ -11,7 +11,7 @@ async function squirrel() {
   const h = await setup(); h.world.getAbsoluteTime = () => h.system.currentTick;
   h.s = h.entity(Q.SQUIRREL_ID); h.s.health.currentValue = h.s.health.effectiveMax = 4;
   h.messages = []; h.player.sendMessage = text => h.messages.push(text); h.deeds = 0; h.rolls = 0;
-  h.loot = [new Item("lothlorien:mallorn_leaf_carpet", 3)];
+  h.loot = [new Item("tel_lothlorien:mallorn_leaf_carpet", 3)];
   h.manager = { getLootTable(path) { assert.equal(path, Q.GIFT_TABLE); return h.table; },
     generateLootFromTable(table) { assert.equal(table, h.table); h.rolls++; return h.loot; } };
   h.table = {}; h.world.getLootTableManager = () => h.manager;
@@ -28,10 +28,10 @@ async function squirrel() {
 
 await test("owner's exact four-entry gift table and native hazard/lead policies", async () => {
   const json = name => JSON.parse(readFileSync(new URL(`../lothlorien_bp/${name}`, import.meta.url)));
-  const entries = json("loot_tables/gifts/squirrel.json").pools[0]; assert.equal(entries.rolls, 1);
+  const entries = json("loot_tables/tel/lothlorien/gifts/squirrel.json").pools[0]; assert.equal(entries.rolls, 1);
   assert.deepEqual(entries.entries.map(e => [e.name, e.weight, e.functions[0].count]), [
-    ["lothlorien:chrysalis", 50, 1], ["lothlorien:nectar_bloom", 25, 1],
-    ["lothlorien:athelas", 10, { min: 1, max: 2 }], ["lothlorien:western_corn_seeds", 15, { min: 1, max: 3 }],
+    ["tel_lothlorien:chrysalis", 50, 1], ["tel_lothlorien:nectar_bloom", 25, 1],
+    ["tel_lothlorien:athelas", 10, { min: 1, max: 2 }], ["tel_lothlorien:western_corn_seeds", 15, { min: 1, max: 3 }],
   ]);
   const q = json("entities/squirrel.json")["minecraft:entity"].components;
   assert.deepEqual(q["minecraft:can_stand_on_powder_snow"], {}); assert.deepEqual(q["minecraft:leashable_to"], {});
@@ -43,10 +43,10 @@ await test("owner's exact four-entry gift table and native hazard/lead policies"
 await test("swans need an actually readable nearby Lothlorien sample, once only", async () => {
   for (const forest of [false, true]) {
     const h = await setup(), m = await load("swan", { ...h.base, ...S }, "\nexport { judgeNaturalSpawn };\n");
-    const swan = h.entity(S.SWAN_ID); swan.setProperty("lothlorien:natural", true); let probes = 0;
-    const biome = { id: "lothlorien", at() { probes++; return forest && probes === 25 ? "lothlorien" : undefined; } };
+    const swan = h.entity(S.SWAN_ID); swan.setProperty("tel_lothlorien:natural", true); let probes = 0;
+    const biome = { id: "tel_lothlorien", at() { probes++; return forest && probes === 25 ? "tel_lothlorien" : undefined; } };
     m.judgeNaturalSpawn(swan, biome);
-    assert.equal(swan.isValid, forest); assert.equal(probes, 25); assert.equal(swan.getProperty("lothlorien:natural"), false);
+    assert.equal(swan.isValid, forest); assert.equal(probes, 25); assert.equal(swan.getProperty("tel_lothlorien:natural"), false);
     m.judgeNaturalSpawn(swan, biome); assert.equal(probes, 25);
   }
 });
@@ -63,17 +63,17 @@ await test("natural swan surface rule: deep open water moves up, bank removes, s
   const deep = Array.from({ length: 40 }, (_, i) => 10 + i); // scan stops at the cap
   assert.equal(S.surfaceAction(10.5, column(deep)).action, "remove");
   const h = await setup(), m = await load("swan", { ...h.base, ...S }, "\nexport { judgeNaturalSpawn };\n");
-  const biome = { id: "lothlorien", at: () => "lothlorien" };
+  const biome = { id: "tel_lothlorien", at: () => "tel_lothlorien" };
   const water = (...ys) => { for (const y of ys) h.dimension.blocked.set(`0,${y},0`, "minecraft:water"); };
-  const deepSwan = h.entity(S.SWAN_ID, { x: 0.5, y: 62.2, z: 0.5 }); deepSwan.setProperty("lothlorien:natural", true);
+  const deepSwan = h.entity(S.SWAN_ID, { x: 0.5, y: 62.2, z: 0.5 }); deepSwan.setProperty("tel_lothlorien:natural", true);
   h.dimension.blocked.clear(); water(62, 63, 64); // air above, grass block y=64 replaced by water
   for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) if (dx || dz) h.dimension.blocked.set(`${dx},64,${dz}`, "minecraft:water"); // a 5 x 5 pond
   m.judgeNaturalSpawn(deepSwan, biome); assert.equal(deepSwan.isValid, true); assert.equal(deepSwan.location.y, 64);
   assert.equal(deepSwan.location.x, 0.5); assert.equal(deepSwan.location.z, 0.5);
-  const bank = h.entity(S.SWAN_ID, { x: 0.5, y: 62.2, z: 0.5 }); bank.setProperty("lothlorien:natural", true);
+  const bank = h.entity(S.SWAN_ID, { x: 0.5, y: 62.2, z: 0.5 }); bank.setProperty("tel_lothlorien:natural", true);
   h.dimension.blocked.set("0,65,0", "minecraft:stone");
   m.judgeNaturalSpawn(bank, biome); assert.equal(bank.isValid, false);
-  const land = h.entity(S.SWAN_ID, { x: 20.5, y: 65, z: 20.5 }); land.setProperty("lothlorien:natural", true);
+  const land = h.entity(S.SWAN_ID, { x: 20.5, y: 65, z: 20.5 }); land.setProperty("tel_lothlorien:natural", true);
   m.judgeNaturalSpawn(land, biome); assert.equal(land.isValid, true); assert.equal(land.location.y, 65);
 });
 await test("natural swans need open water of MIN_OPEN_WATER cells: lakes keep, village vessels and small ponds remove", async () => {
@@ -88,17 +88,17 @@ await test("natural swans need open water of MIN_OPEN_WATER cells: lakes keep, v
   assert.equal(S.openWaterArea((dx, dz) => dx === dz), 1); // diagonals do not join
   let calls = 0; S.openWaterArea(() => (calls++, true)); assert.ok(calls <= 4 * S.MIN_OPEN_WATER, `${calls} reads`);
   const h = await setup(), m = await load("swan", { ...h.base, ...S }, "\nexport { judgeNaturalSpawn };\n");
-  const biome = { id: "lothlorien", at: () => "lothlorien" };
+  const biome = { id: "tel_lothlorien", at: () => "tel_lothlorien" };
   const pond = (w, d, y) => { h.dimension.blocked.clear(); for (let dx = 0; dx < w; dx++) for (let dz = 0; dz < d; dz++) h.dimension.blocked.set(`${dx},${y},${dz}`, "minecraft:water"); };
   for (const [w, d, y, stays] of [[3, 2, 90, false], [1, 1, 90, false], [3, 3, 64, false], [4, 4, 64, true], [8, 8, 64, true]]) {
     pond(w, d, y);
-    const swan = h.entity(S.SWAN_ID, { x: 0.5, y: y + 0.2, z: 0.5 }); swan.setProperty("lothlorien:natural", true);
+    const swan = h.entity(S.SWAN_ID, { x: 0.5, y: y + 0.2, z: 0.5 }); swan.setProperty("tel_lothlorien:natural", true);
     m.judgeNaturalSpawn(swan, biome); assert.equal(swan.isValid, stays, `${w} x ${d} at y ${y}`);
   }
 });
 await test("swan eggs/summons and born cygnets are not filtered without the natural flag", async () => {
   const h = await setup(), m = await load("swan", { ...h.base, ...S }); let probes = 0;
-  m.startSwans({ id: "lothlorien", at: () => { probes++; return undefined; } });
+  m.startSwans({ id: "tel_lothlorien", at: () => { probes++; return undefined; } });
   for (const cause of ["Spawned", "Born"]) { const swan = h.entity(S.SWAN_ID); h.fire("entitySpawn", { entity: swan, cause }); h.advance(1); assert.equal(swan.isValid, true); }
   assert.equal(probes, 0);
 });
@@ -108,8 +108,8 @@ const changes = {
 };
 for (const [name, prepare] of Object.entries(changes)) await test(`ordinary offer input rejects ${name}`, async () => {
   const h = await squirrel(); prepare(h); h.click(); assert.equal(h.dimension.meals.length, name === "outside" ? 1 : 0, "munches only when eaten (outside: ordinary feeding)");
-  assert.equal(h.q.isErrand(h.s.id), false); assert.equal(h.s.getProperty("lothlorien:guiding"), undefined);
-  assert.equal(h.s.getDynamicProperty("lothlorien:gift_ready_at"), undefined); assert.equal(h.deeds, 0);
+  assert.equal(h.q.isErrand(h.s.id), false); assert.equal(h.s.getProperty("tel_lothlorien:guiding"), undefined);
+  assert.equal(h.s.getDynamicProperty("tel_lothlorien:gift_ready_at"), undefined); assert.equal(h.deeds, 0);
 });
 await test("accepted current named acorns preserve metadata in Survival and Adventure", async () => {
   for (const mode of ["survival", "adventure"]) {
@@ -123,7 +123,7 @@ await test("Survival last acorn, stacked acorns and Creative Friend have correct
     const h = await squirrel(); h.player.slot.item.amount = amount; if (creative) h.player.mode = "creative";
     h.depth = { level: 3, complete: false }; h.click(); assert.equal(h.q.isErrand(h.s.id), true);
     assert.equal(h.player.slot.item?.amount, creative ? amount : amount > 1 ? amount - 1 : undefined);
-    assert.ok(!h.s.events.includes("lothlorien:fed"), "wild inside errand is not domestication");
+    assert.ok(!h.s.events.includes("tel_lothlorien:fed"), "wild inside errand is not domestication");
   }
 });
 await test("owner limits domestication to outside/leashed feeding; an injured squirrel inside runs its errand ", async () => {
@@ -132,13 +132,13 @@ await test("owner limits domestication to outside/leashed feeding; an injured sq
     if (kind === "outside") { h.depth = { level: 0, complete: true }; h.player.band = "hated"; }
     if (kind === "leashed") { h.s.leashed = true; h.player.band = "hated"; }
     h.click(); assert.equal(h.s.health.currentValue, 4); assert.equal(h.player.slot.item.amount, 2);
-    assert.equal(h.s.events.includes("lothlorien:fed"), kind !== "inside"); assert.equal(h.q.isErrand(h.s.id), kind === "inside");
+    assert.equal(h.s.events.includes("tel_lothlorien:fed"), kind !== "inside"); assert.equal(h.q.isErrand(h.s.id), kind === "inside");
     assert.deepEqual(h.dimension.meals, [{ x: 0, y: 65.28, z: 0.45 }], "munches once, at the mouth, also on a lead"); assert.deepEqual(h.dimension.crumbs, h.dimension.meals[0]);
   }
 });
 await test("optional deed failure preserves the accepted session and only one charge", async () => {
   const h = await squirrel(); h.deedError = true; h.click(); h.click();
-  assert.equal(h.q.isErrand(h.s.id), true); assert.equal(h.s.getProperty("lothlorien:guiding"), true);
+  assert.equal(h.q.isErrand(h.s.id), true); assert.equal(h.s.getProperty("tel_lothlorien:guiding"), true);
   assert.equal(h.player.slot.item.amount, 2); assert.equal(h.deeds, 1);
 });
 const endings = {
@@ -146,12 +146,12 @@ const endings = {
   spectator: h => h.player.mode = "spectator", trust: h => h.player.band = "guest",
   bothDimensions: h => { const d = { ...h.dimension, id: "nether" }; h.player.dimension = d; h.s.dimension = d; },
   leash: h => h.s.leashed = true,
-  stoppedGuiding: h => h.s.setProperty("lothlorien:guiding", false),
+  stoppedGuiding: h => h.s.setProperty("tel_lothlorien:guiding", false),
 };
 for (const [name, mutate] of Object.entries(endings)) await test(`return eligibility rejects ${name} before gift`, async () => {
   const h = await squirrel(); h.click(); const s = h.returning(), beacon = h.world.getEntity(s.beaconId);
   mutate(h); h.q.tickSessions(); assert.equal(h.q.isErrand(h.s.id), false); assert.equal(beacon.isValid, false);
-  assert.equal(h.dimension.drops.length, 0); assert.equal(h.s.getDynamicProperty("lothlorien:gift_ready_at"), undefined);
+  assert.equal(h.dimension.drops.length, 0); assert.equal(h.s.getDynamicProperty("tel_lothlorien:gift_ready_at"), undefined);
 });
 await test("an errand that cannot finish ends at the time cap with a message", async () => {
   const h = await squirrel(); h.click(); const s = h.returning(), beacon = h.world.getEntity(s.beaconId);
@@ -167,10 +167,10 @@ await test("the gift is handed over horizontally near, within a small height dif
   h.player.location.y -= 2; h.q.tickSessions(); assert.equal(h.dimension.drops.length, 1);
 });
 await test("every rolled stack is delivered unchanged once and the cooldown is kept", async () => {
-  for (const loot of [[new Item("lothlorien:mallorn_leaf_carpet", 4)], [new Item("lothlorien:athelas", 1), new Item("lothlorien:mallorn_blossom", 2)]]) {
+  for (const loot of [[new Item("tel_lothlorien:mallorn_leaf_carpet", 4)], [new Item("tel_lothlorien:athelas", 1), new Item("tel_lothlorien:mallorn_blossom", 2)]]) {
     const h = await squirrel(); h.loot = loot; h.dimension.particleError = true; h.click(); h.returning(); h.q.tickSessions(); h.q.tickSessions();
     assert.deepEqual(h.dimension.drops.map(d => d.item), loot); assert.equal(h.rolls, 1);
-    assert.equal(h.s.getDynamicProperty("lothlorien:gift_ready_at"), Q.COOLDOWN_TICKS); assert.ok(h.messages.includes("squirrel.gift"));
+    assert.equal(h.s.getDynamicProperty("tel_lothlorien:gift_ready_at"), Q.COOLDOWN_TICKS); assert.ok(h.messages.includes("squirrel.gift"));
     h.click(); assert.equal(h.q.isErrand(h.s.id), false); assert.ok(h.messages.includes("squirrel.full")); assert.equal(h.player.slot.item.amount, 2);
   }
 });
@@ -201,17 +201,17 @@ await test("every exit says something: a lead says stop_leashed, a vanished squi
   r = await run(h => h.s.remove()); assert.deepEqual(r.said, ["squirrel.abort"]); assert.equal(r.beacon.isValid, false);
   r = await run(h => h.s.health.currentValue = 0); assert.deepEqual(r.said, []); assert.equal(r.h.q.isErrand(r.h.s.id), false);
   r = await run(h => h.player.isValid = false); assert.deepEqual(r.said, []); assert.equal(r.h.q.isErrand(r.h.s.id), false);
-  r = await run(h => h.s.setProperty("lothlorien:alarmed", true)); assert.deepEqual(r.said, ["squirrel.alarmed"]);
+  r = await run(h => h.s.setProperty("tel_lothlorien:alarmed", true)); assert.deepEqual(r.said, ["squirrel.alarmed"]);
   const h = await squirrel(); h.click(); const s = h.returning(), get = h.world.getEntity.bind(h.world), ev = [...h.s.events];
   h.world.getEntity = id => { if (id === s.beaconId) throw Error("boom"); return get(id); };
   const before = h.messages.length; h.q.tickSessions();
   assert.equal(h.q.isErrand(h.s.id), false, "the session is gone at once, no silent retry"); assert.deepEqual(h.messages.slice(before), ["squirrel.abort"]);
-  assert.ok(h.s.events.includes("lothlorien:guide_end") && h.s.events.length > ev.length);
+  assert.ok(h.s.events.includes("tel_lothlorien:guide_end") && h.s.events.length > ev.length);
 });
 await test("an offer to a squirrel on its errand answers busy and keeps the acorn; an alarmed squirrel answers startled and keeps it", async () => {
   const h = await squirrel(); h.click(); const r = offerTo(h, h.s);
   assert.deepEqual(r.said, ["squirrel.busy"]); assert.equal(r.eaten, 0);
-  const calm = fresh(h); calm.setProperty("lothlorien:alarmed", true); const a = offerTo(h, calm);
+  const calm = fresh(h); calm.setProperty("tel_lothlorien:alarmed", true); const a = offerTo(h, calm);
   assert.deepEqual(a.said, ["squirrel.startled"]); assert.equal(a.eaten, 0); assert.equal(a.errand, false);
 });
 await test("an injured Friend's acorn starts the errand and heals it, one acorn; on cooldown a hurt squirrel eats, heals and says fed", async () => {
@@ -223,7 +223,7 @@ await test("an injured Friend's acorn starts the errand and heals it, one acorn;
 });
 await test("feeding outside the forest eats one acorn and says outside; an errand squirrel clicked outside ends with abort first", async () => {
   const h = await squirrel(); h.depth = { level: 0, complete: true };
-  const r = offerTo(h, h.s); assert.deepEqual(r.said, ["squirrel.outside"]); assert.equal(r.eaten, 1); assert.ok(h.s.events.includes("lothlorien:fed")); assert.equal(r.errand, false);
+  const r = offerTo(h, h.s); assert.deepEqual(r.said, ["squirrel.outside"]); assert.equal(r.eaten, 1); assert.ok(h.s.events.includes("tel_lothlorien:fed")); assert.equal(r.errand, false);
   const g = await squirrel(); g.click(); g.depth = { level: 0, complete: true }; const beacon = g.world.getEntity(g.returning().beaconId);
   const e = offerTo(g, g.s); assert.deepEqual(e.said, ["squirrel.abort", "squirrel.outside"]); assert.equal(e.errand, false); assert.equal(beacon.isValid, false);
 });
@@ -233,7 +233,7 @@ await test("a failing start keeps the acorn, releases the squirrel and says no_p
     if (failAt === "spawn") h.dimension.spawnEntity = () => { throw Error("spawn"); };
     else h.s.triggerEvent = () => { throw Error("event"); };
     const r = offerTo(h, h.s); assert.deepEqual(r.said, ["squirrel.no_path"], failAt); assert.equal(r.eaten, 0, failAt); assert.equal(r.errand, false);
-    assert.equal(h.s.getProperty("lothlorien:guiding"), undefined, failAt); assert.equal(h.q.sessions.size, 0);
+    assert.equal(h.s.getProperty("tel_lothlorien:guiding"), undefined, failAt); assert.equal(h.q.sessions.size, 0);
     assert.equal([...h.timers.values()].filter(t => t.period === Q.SQUIRREL_TICKS).length, 0);
   }
 });
@@ -262,7 +262,7 @@ await test("debug lines only while the switch is on: none when off; offer, accep
 // The squirrel's own JSON events, applied to the mock: properties and component groups as the engine would set them.
 function realEvents(h) {
   const json = JSON.parse(readFileSync(new URL("../lothlorien_bp/entities/squirrel.json", import.meta.url)))["minecraft:entity"];
-  const groups = new Set(["lothlorien:state_guiding"]), fired = [], base = h.s.triggerEvent.bind(h.s);
+  const groups = new Set(["tel_lothlorien:state_guiding"]), fired = [], base = h.s.triggerEvent.bind(h.s);
   h.s.triggerEvent = (name) => {
     base(name); fired.push(name);
     const ev = json.events[name]; assert.ok(ev, `event ${name} exists in entities/squirrel.json`);
@@ -276,36 +276,36 @@ const toDig = (h) => { const s = h.q.sessions.get(h.s.id); h.s.location = { x: s
 
 await test("owner: the dig swaps the follow goal for the digging hold, then back", async () => {
   const h = await squirrel(); h.click(); const ev = realEvents(h); const s = toDig(h);
-  assert.equal(s.phase, "dig"); assert.equal(h.s.getProperty("lothlorien:digging"), true);
-  assert.deepEqual([...ev.groups], ["lothlorien:state_digging"], "no follow goal while digging");
+  assert.equal(s.phase, "dig"); assert.equal(h.s.getProperty("tel_lothlorien:digging"), true);
+  assert.deepEqual([...ev.groups], ["tel_lothlorien:state_digging"], "no follow goal while digging");
   const beacon = h.world.getEntity(s.beaconId), at = { ...beacon.location }, fired = ev.fired.length;
   const set = []; const orig = h.s.setProperty; h.s.setProperty = (k, v) => { set.push(k); orig(k, v); };
   h.q.tickSessions(); assert.deepEqual(set, [], "no property write while the phase stays"); assert.equal(ev.fired.length, fired, "no event either");
   assert.deepEqual(beacon.location, at, "the beacon is not moved while the squirrel digs");
   s.phaseStart -= s.digFor; h.q.tickSessions();
-  assert.equal(s.phase, "return"); assert.equal(h.s.getProperty("lothlorien:digging"), false);
-  assert.deepEqual([...ev.groups], ["lothlorien:state_guiding"]); assert.equal(ev.fired.at(-1), "lothlorien:dig_end");
+  assert.equal(s.phase, "return"); assert.equal(h.s.getProperty("tel_lothlorien:digging"), false);
+  assert.deepEqual([...ev.groups], ["tel_lothlorien:state_guiding"]); assert.equal(ev.fired.at(-1), "tel_lothlorien:dig_end");
   assert.deepEqual(beacon.location, h.player.location, "the beacon goes onto the player");
 });
 
 await test("a dig the engine interrupts (hit: panic, a wolf: flight; dig_stopped clears the property) ends early and the squirrel comes back", async () => {
   const h = await squirrel(); h.click(); const ev = realEvents(h); const s = toDig(h);
   h.q.tickSessions(); assert.equal(s.phase, "dig");
-  h.s.triggerEvent("lothlorien:dig_stopped"); // the hold's on_end, fired by the engine
+  h.s.triggerEvent("tel_lothlorien:dig_stopped"); // the hold's on_end, fired by the engine
   h.q.tickSessions();
-  assert.equal(s.phase, "return"); assert.equal(ev.fired.at(-1), "lothlorien:dig_end"); assert.deepEqual([...ev.groups], ["lothlorien:state_guiding"]);
+  assert.equal(s.phase, "return"); assert.equal(ev.fired.at(-1), "tel_lothlorien:dig_end"); assert.deepEqual([...ev.groups], ["tel_lothlorien:state_guiding"]);
 });
 
 await test("an errand that ends mid-dig (lead, alarm, player gone) leaves no digging state behind", async () => {
   for (const cause of ["leash", "alarm", "player"]) {
     const h = await squirrel(); h.click(); const ev = realEvents(h); toDig(h);
     if (cause === "leash") h.s.leashed = true;
-    if (cause === "alarm") h.s.triggerEvent("lothlorien:alarm");
+    if (cause === "alarm") h.s.triggerEvent("tel_lothlorien:alarm");
     if (cause === "player") h.player.isValid = false;
     h.q.tickSessions();
     assert.equal(h.q.isErrand(h.s.id), false, cause);
-    assert.equal(h.s.getProperty("lothlorien:digging"), false, cause);
-    assert.ok(!ev.groups.has("lothlorien:state_digging") && !ev.groups.has("lothlorien:state_guiding"), `${cause}: ${[...ev.groups]}`);
+    assert.equal(h.s.getProperty("tel_lothlorien:digging"), false, cause);
+    assert.ok(!ev.groups.has("tel_lothlorien:state_digging") && !ev.groups.has("tel_lothlorien:state_guiding"), `${cause}: ${[...ev.groups]}`);
   }
 });
 

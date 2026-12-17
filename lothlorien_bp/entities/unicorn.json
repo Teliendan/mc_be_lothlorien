@@ -2,27 +2,27 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:unicorn",
+      "identifier": "tel_lothlorien:unicorn",
       "spawn_category": "creature",
       "is_spawnable": true,
       "is_summonable": true,
       "properties": {
-        "lothlorien:alarmed": {
+        "tel_lothlorien:alarmed": {
           "type": "bool",
           "default": false,
           "client_sync": false
         },
-        "lothlorien:tame": {
+        "tel_lothlorien:tame": {
           "type": "bool",
           "default": false,
           "client_sync": false
         },
-        "lothlorien:offer_ready": {
+        "tel_lothlorien:offer_ready": {
           "type": "bool",
           "default": true,
           "client_sync": false
         },
-        "lothlorien:trust": {
+        "tel_lothlorien:trust": {
           "type": "int",
           "range": [
             0,
@@ -34,7 +34,7 @@
       }
     },
     "component_groups": {
-      "lothlorien:state_wild": {
+      "tel_lothlorien:state_wild": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 3,
           "max_dist": 30,
@@ -56,14 +56,14 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_equipment",
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:elanor"
+                    "value": "tel_lothlorien:elanor"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -94,14 +94,14 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_equipment",
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:elanor"
+                    "value": "tel_lothlorien:elanor"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -133,25 +133,25 @@
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -183,25 +183,25 @@
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -232,7 +232,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -263,7 +263,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -294,7 +294,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -325,7 +325,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -356,7 +356,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -387,7 +387,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -428,7 +428,7 @@
                       "test": "has_equipment",
                       "domain": "hand",
                       "subject": "other",
-                      "value": "lothlorien:elanor"
+                      "value": "tel_lothlorien:elanor"
                     }
                   ]
                 }
@@ -436,23 +436,23 @@
               "use_item": false,
               "swing": true,
               "cooldown": 1,
-              "interact_text": "action.interact.lothlorien.offer_elanor"
+              "interact_text": "action.interact.tel_lothlorien.offer_elanor"
             }
           ]
         }
       },
-      "lothlorien:lure": {
+      "tel_lothlorien:lure": {
         "minecraft:behavior.tempt": {
           "priority": 4,
           "speed_multiplier": 1.0,
           "items": [
-            "lothlorien:elanor"
+            "tel_lothlorien:elanor"
           ],
           "within_radius": 10,
           "can_get_scared": false
         }
       },
-      "lothlorien:offer_wait": {
+      "tel_lothlorien:offer_wait": {
         "minecraft:timer": {
           "time": {
             "min": 10,
@@ -460,12 +460,12 @@
           },
           "looping": false,
           "time_down_event": {
-            "event": "lothlorien:offer_ready",
+            "event": "tel_lothlorien:offer_ready",
             "target": "self"
           }
         }
       },
-      "lothlorien:state_alarmed": {
+      "tel_lothlorien:state_alarmed": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 3,
           "max_dist": 36,
@@ -541,19 +541,19 @@
           },
           "looping": false,
           "time_down_event": {
-            "event": "lothlorien:alarm_over",
+            "event": "tel_lothlorien:alarm_over",
             "target": "self"
           }
         }
       },
-      "lothlorien:bonded": {
+      "tel_lothlorien:bonded": {
         "minecraft:is_tamed": {},
         "minecraft:persistent": {},
         "minecraft:healable": {
           "force_use": false,
           "items": [
             {
-              "item": "lothlorien:elanor",
+              "item": "tel_lothlorien:elanor",
               "heal_amount": 2
             }
           ]
@@ -587,7 +587,7 @@
     "components": {
       "minecraft:type_family": {
         "family": [
-          "lothlorien_unicorn",
+          "tel_lothlorien_unicorn",
           "mob"
         ]
       },
@@ -686,48 +686,48 @@
       }
     },
     "events": {
-      "lothlorien:alarm": {
+      "tel_lothlorien:alarm": {
         "set_property": {
-          "lothlorien:alarmed": true,
-          "lothlorien:offer_ready": true
+          "tel_lothlorien:alarmed": true,
+          "tel_lothlorien:offer_ready": true
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_wild",
-            "lothlorien:lure",
-            "lothlorien:offer_wait",
-            "lothlorien:state_alarmed"
+            "tel_lothlorien:state_wild",
+            "tel_lothlorien:lure",
+            "tel_lothlorien:offer_wait",
+            "tel_lothlorien:state_alarmed"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:state_alarmed"
+            "tel_lothlorien:state_alarmed"
           ]
         }
       },
-      "lothlorien:alarm_over": {
+      "tel_lothlorien:alarm_over": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:alarmed": false
+              "tel_lothlorien:alarmed": false
             },
             "remove": {
               "component_groups": [
-                "lothlorien:state_wild",
-                "lothlorien:lure",
-                "lothlorien:state_alarmed"
+                "tel_lothlorien:state_wild",
+                "tel_lothlorien:lure",
+                "tel_lothlorien:state_alarmed"
               ]
             }
           },
           {
             "filters": {
               "test": "bool_property",
-              "domain": "lothlorien:tame",
+              "domain": "tel_lothlorien:tame",
               "value": false
             },
             "add": {
               "component_groups": [
-                "lothlorien:state_wild"
+                "tel_lothlorien:state_wild"
               ]
             }
           },
@@ -736,120 +736,120 @@
               "all_of": [
                 {
                   "test": "bool_property",
-                  "domain": "lothlorien:tame",
+                  "domain": "tel_lothlorien:tame",
                   "value": false
                 },
                 {
                   "test": "bool_property",
-                  "domain": "lothlorien:offer_ready",
+                  "domain": "tel_lothlorien:offer_ready",
                   "value": true
                 }
               ]
             },
             "add": {
               "component_groups": [
-                "lothlorien:lure"
+                "tel_lothlorien:lure"
               ]
             }
           }
         ]
       },
-      "lothlorien:lure_on": {
+      "tel_lothlorien:lure_on": {
         "sequence": [
           {
             "filters": {
               "all_of": [
                 {
                   "test": "bool_property",
-                  "domain": "lothlorien:alarmed",
+                  "domain": "tel_lothlorien:alarmed",
                   "value": false
                 },
                 {
                   "test": "bool_property",
-                  "domain": "lothlorien:tame",
+                  "domain": "tel_lothlorien:tame",
                   "value": false
                 }
               ]
             },
             "add": {
               "component_groups": [
-                "lothlorien:lure"
+                "tel_lothlorien:lure"
               ]
             }
           }
         ]
       },
-      "lothlorien:offer_taken": {
+      "tel_lothlorien:offer_taken": {
         "sequence": [
           {
             "filters": {
               "test": "bool_property",
-              "domain": "lothlorien:alarmed",
+              "domain": "tel_lothlorien:alarmed",
               "value": false
             },
             "set_property": {
-              "lothlorien:offer_ready": false
+              "tel_lothlorien:offer_ready": false
             },
             "remove": {
               "component_groups": [
-                "lothlorien:lure"
+                "tel_lothlorien:lure"
               ]
             },
             "add": {
               "component_groups": [
-                "lothlorien:offer_wait"
+                "tel_lothlorien:offer_wait"
               ]
             }
           }
         ]
       },
-      "lothlorien:offer_ready": {
+      "tel_lothlorien:offer_ready": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:offer_ready": true
+              "tel_lothlorien:offer_ready": true
             },
             "remove": {
               "component_groups": [
-                "lothlorien:offer_wait"
+                "tel_lothlorien:offer_wait"
               ]
             }
           },
           {
-            "trigger": "lothlorien:lure_on"
+            "trigger": "tel_lothlorien:lure_on"
           }
         ]
       },
       "minecraft:entity_spawned": {
         "add": {
           "component_groups": [
-            "lothlorien:state_wild",
-            "lothlorien:lure"
+            "tel_lothlorien:state_wild",
+            "tel_lothlorien:lure"
           ]
         }
       },
-      "lothlorien:become_tame": {
+      "tel_lothlorien:become_tame": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:tame": true
+              "tel_lothlorien:tame": true
             },
             "add": {
               "component_groups": [
-                "lothlorien:bonded"
+                "tel_lothlorien:bonded"
               ]
             }
           },
           {
             "filters": {
               "test": "bool_property",
-              "domain": "lothlorien:alarmed",
+              "domain": "tel_lothlorien:alarmed",
               "value": false
             },
             "remove": {
               "component_groups": [
-                "lothlorien:state_wild",
-                "lothlorien:lure"
+                "tel_lothlorien:state_wild",
+                "tel_lothlorien:lure"
               ]
             }
           }

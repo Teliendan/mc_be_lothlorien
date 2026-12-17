@@ -1,9 +1,9 @@
 import { message } from "./messages.js";
 // Renown in the running game (rules and every tunable value: renown_rules.js). State is kept per player in the dynamic property
-// `lothlorien:renown` (one JSON, v: 2), cached, and written only when it changed. This file also owns:
+// `tel_lothlorien:renown` (one JSON, v: 2), cached, and written only when it changed. This file also owns:
 //  - the deed listener (deeds.js hooks; a deed only makes the current task ready) and the sapling count of the "plant acorns" request,
 //  - the Harmony nudge (chat line when Harmony reaches the level while the Harmony lesson is the task),
-//  - inventory counting and removal for deliveries, the rank-up feedback, and the debug command `/scriptevent lothlorien:renown`.
+//  - inventory counting and removal for deliveries, the rank-up feedback, and the debug command `/scriptevent tel_lothlorien:renown`.
 // The firefly catch is script-owned in fireflies.js (it calls noteDeed like the other hooks).
 import { system, world } from "@minecraft/server";
 import { onDeed, noteDeed } from "./deeds.js";
@@ -16,7 +16,7 @@ import {
 import { harmonyOf, onHarmonyChange } from "./harmony_game.js";
 import { speak } from "./voice.js";
 
-const PROPERTY = "lothlorien:renown";
+const PROPERTY = "tel_lothlorien:renown";
 
 const states = new Map();
 const harmonyReady = new Map(); // player id -> was Harmony at the level at the last check (for the one-time nudge)
@@ -249,7 +249,7 @@ function watchSaplings() {
   }, { blockTypes: [SAPLING_BLOCK] });
 }
 
-// ---- Debug: /scriptevent lothlorien:renown [points N | reset | deed <id> | take <lesson id> | chapter N | offer <request id>] ----
+// ---- Debug: /scriptevent tel_lothlorien:renown [points N | reset | deed <id> | take <lesson id> | chapter N | offer <request id>] ----
 function describe(player, state) {
   const lesson = lessonTask(state);
   const active = lesson ? `${lesson.id}${lesson.ready ? " (ready)" : ""}` : "-";
@@ -266,7 +266,7 @@ function pointsOfDone(state) {
 }
 
 export function handleRenownEvent(event, player) {
-  if (event.id !== "lothlorien:renown") return false;
+  if (event.id !== "tel_lothlorien:renown") return false;
   const state = renownOf(player);
   const [cmd, arg] = event.message.trim().split(/\s+/);
   if (cmd === "reset") {

@@ -2,13 +2,13 @@
   "format_version": "1.21.100",
   "minecraft:template_pool": {
     "description": {
-      "identifier": "lothlorien:village/combos"
+      "identifier": "tel_lothlorien:village/combos"
     },
     "elements": [
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_a_north_bridge_7",
+          "location": "tel_lothlorien/village/combo_node_a_north_bridge_7",
           "projection": "rigid"
         },
         "weight": 3
@@ -16,7 +16,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_a_south_bridge_9",
+          "location": "tel_lothlorien/village/combo_node_a_south_bridge_9",
           "projection": "rigid"
         },
         "weight": 3
@@ -24,7 +24,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_b_west_bridge_11",
+          "location": "tel_lothlorien/village/combo_node_b_west_bridge_11",
           "projection": "rigid"
         },
         "weight": 3
@@ -32,7 +32,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_b_east_bridge_13",
+          "location": "tel_lothlorien/village/combo_node_b_east_bridge_13",
           "projection": "rigid"
         },
         "weight": 3
@@ -40,7 +40,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_b_south_bridge_15",
+          "location": "tel_lothlorien/village/combo_node_b_south_bridge_15",
           "projection": "rigid"
         },
         "weight": 3
@@ -48,7 +48,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_c_north_bridge_7",
+          "location": "tel_lothlorien/village/combo_node_c_north_bridge_7",
           "projection": "rigid"
         },
         "weight": 3
@@ -56,7 +56,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_c_east_bridge_9",
+          "location": "tel_lothlorien/village/combo_node_c_east_bridge_9",
           "projection": "rigid"
         },
         "weight": 3
@@ -64,7 +64,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_c_south_bridge_11",
+          "location": "tel_lothlorien/village/combo_node_c_south_bridge_11",
           "projection": "rigid"
         },
         "weight": 3
@@ -72,7 +72,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_c_west_bridge_13",
+          "location": "tel_lothlorien/village/combo_node_c_west_bridge_13",
           "projection": "rigid"
         },
         "weight": 3
@@ -80,7 +80,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_d_east_bridge_15",
+          "location": "tel_lothlorien/village/combo_node_d_east_bridge_15",
           "projection": "rigid"
         },
         "weight": 3
@@ -88,7 +88,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_d_west_bridge_7",
+          "location": "tel_lothlorien/village/combo_node_d_west_bridge_7",
           "projection": "rigid"
         },
         "weight": 3
@@ -96,7 +96,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_d_north_bridge_9",
+          "location": "tel_lothlorien/village/combo_node_d_north_bridge_9",
           "projection": "rigid"
         },
         "weight": 3
@@ -104,7 +104,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_e_north_bridge_11",
+          "location": "tel_lothlorien/village/combo_node_e_north_bridge_11",
           "projection": "rigid"
         },
         "weight": 3
@@ -112,7 +112,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_e_east_bridge_13",
+          "location": "tel_lothlorien/village/combo_node_e_east_bridge_13",
           "projection": "rigid"
         },
         "weight": 3
@@ -120,7 +120,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_f_west_bridge_15",
+          "location": "tel_lothlorien/village/combo_node_f_west_bridge_15",
           "projection": "rigid"
         },
         "weight": 3
@@ -128,7 +128,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_f_east_bridge_7",
+          "location": "tel_lothlorien/village/combo_node_f_east_bridge_7",
           "projection": "rigid"
         },
         "weight": 3
@@ -136,7 +136,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_node_f_south_bridge_9",
+          "location": "tel_lothlorien/village/combo_node_f_south_bridge_9",
           "projection": "rigid"
         },
         "weight": 3
@@ -144,7 +144,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_tower_a_south_bridge_11",
+          "location": "tel_lothlorien/village/combo_tower_a_south_bridge_11",
           "projection": "rigid"
         },
         "weight": 5
@@ -152,7 +152,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_tower_a_west_bridge_13",
+          "location": "tel_lothlorien/village/combo_tower_a_west_bridge_13",
           "projection": "rigid"
         },
         "weight": 5
@@ -160,7 +160,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_tower_b_east_bridge_15",
+          "location": "tel_lothlorien/village/combo_tower_b_east_bridge_15",
           "projection": "rigid"
         },
         "weight": 5
@@ -168,7 +168,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_tower_b_north_bridge_7",
+          "location": "tel_lothlorien/village/combo_tower_b_north_bridge_7",
           "projection": "rigid"
         },
         "weight": 5
@@ -176,7 +176,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_tower_c_north_bridge_9",
+          "location": "tel_lothlorien/village/combo_tower_c_north_bridge_9",
           "projection": "rigid"
         },
         "weight": 5
@@ -184,7 +184,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/combo_tower_c_south_bridge_11",
+          "location": "tel_lothlorien/village/combo_tower_c_south_bridge_11",
           "projection": "rigid"
         },
         "weight": 5
@@ -192,7 +192,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/railing_end",
+          "location": "tel_lothlorien/village/railing_end",
           "projection": "rigid"
         },
         "weight": 10
@@ -200,7 +200,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/balcony_braced",
+          "location": "tel_lothlorien/village/balcony_braced",
           "projection": "rigid"
         },
         "weight": 6
@@ -208,12 +208,12 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/lookout_01",
+          "location": "tel_lothlorien/village/lookout_01",
           "projection": "rigid"
         },
         "weight": 2
       }
     ],
-    "fallback": "lothlorien:village/exits"
+    "fallback": "tel_lothlorien:village/exits"
   }
 }

@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:athelas_salve"
+      "identifier": "tel_lothlorien:athelas_salve"
     },
     "tags": [
       "crafting_table"
@@ -14,7 +14,7 @@
     ],
     "key": {
       "A": {
-        "item": "lothlorien:athelas"
+        "item": "tel_lothlorien:athelas"
       },
       "B": {
         "item": "minecraft:glass_bottle"
@@ -22,11 +22,11 @@
     },
     "unlock": [
       {
-        "item": "lothlorien:athelas"
+        "item": "tel_lothlorien:athelas"
       }
     ],
     "result": {
-      "item": "lothlorien:athelas_salve",
+      "item": "tel_lothlorien:athelas_salve",
       "count": 1
     }
   }

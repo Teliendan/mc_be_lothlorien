@@ -24,7 +24,7 @@ Furnishing happens once at population; populated villages are not refurnished.
 - **Owner rules:** nothing floats (support scan in tests and sim); no lantern beside a fence; nothing hanging below +3 over a walk cell (the chain at +3 is the only thing besides the marker lantern; `findHome` ignores it); decorated pots only on the floor, planted pots only on barrels, never on rails inside;
   seats are cushions; the original watch banner is the main banner.
 - **Basin:** the style guide's one-block stair basin (water + four stairs) needs a plus of five free cells; the furnishing area never has one beside the free aisle column, so the vessel is a cauldron. A stair basin would need another place or giving up the aisle.
-- **Pre-built structures** (`tools/build_furnish.mjs` writes 35 files into `structures/lothlorien/furnish/`) because script cannot set these: banners (4 designs: healer, watch, lightblue, white; 4 facings), planted flower pots (14 plants incl. empty; the plant is block entity data) and cushions (5 colours; an actor on a structure-void cell).
+- **Pre-built structures** (`tools/build_furnish.mjs` writes 35 files into `structures/tel_lothlorien/furnish/`) because script cannot set these: banners (4 designs: healer, watch, lightblue, white; 4 facings), planted flower pots (14 plants incl. empty; the plant is block entity data) and cushions (5 colours; an actor on a structure-void cell).
   A cushion is placed only when none stands in its cell yet. Roofed view bays have two adjacent cushions; pots and firefly jars move to nearby free rail positions to leave the view clear, or are omitted.
 
 ## Moss-bed skirts (thin trapdoor borders)

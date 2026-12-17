@@ -1,6 +1,6 @@
 // Elven rope (TECHNICAL_NOTES.md "Elven rope") rules. Pure, so tests/run.mjs can check them offline; elven_rope.js wires them up.
 //
-// A rope is a vertical column of pieces hung flat on one wall. State `lothlorien:face` is the direction the rope
+// A rope is a vertical column of pieces hung flat on one wall. State `tel_lothlorien:face` is the direction the rope
 // faces (the face of the wall block that was clicked), so the wall lies on the opposite side of the piece.
 export const FACES = ["north", "south", "east", "west"];
 const DIRS = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };

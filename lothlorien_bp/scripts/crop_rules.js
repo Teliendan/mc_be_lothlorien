@@ -14,7 +14,7 @@ export function growChance(light, moisture, layout = moisture > 0 ? 10 : 4) {
   return 0;
 }
 
-export const CORN_ORIGIN = "lothlorien:wild";
+export const CORN_ORIGIN = "tel_lothlorien:wild";
 export const WILD_SOILS = ["minecraft:farmland", "minecraft:grass_block", "minecraft:dirt", "minecraft:podzol"];
 export function cornSoilAllowed(wild, soil) {
   return wild === true ? WILD_SOILS.includes(soil) : soil === "minecraft:farmland";
@@ -34,7 +34,7 @@ export function cropLayout(readSoil, readCrop) {
   for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) {
     if (!x && !z) continue;
     const crop = readCrop(x, z); if (!crop) return 0;
-    if (crop.typeId === "lothlorien:western_corn") neighbours.push([x, z]);
+    if (crop.typeId === "tel_lothlorien:western_corn") neighbours.push([x, z]);
   }
   if (neighbours.some(([x, z]) => x && z) ||
       (neighbours.some(([x, z]) => x && !z) && neighbours.some(([x, z]) => !x && z))) score /= 2;

@@ -10,7 +10,7 @@
 //  - afterEvents.entityDie: a player who kills a monster the wardens hunt is thanked by the nearest warden within THANKS_RADIUS.
 // Civilian elves (rules in elf_rules.js, entity entities/elf.json, design docs/mobs/elves.md) live here too, because the wardens defend them:
 //  - the player-hurts-elf case: the elf runs off by itself (panic goal), harmony hears about every new fight (recordElfFight), and the hitter
-//    carries the tag lothlorien_elf_foe for FOE_MS, which the village wardens read (entities/elven_warden.json target entry, and the
+//    carries the tag tel_lothlorien_elf_foe for FOE_MS, which the village wardens read (entities/elven_warden.json target entry, and the
 //    beforeEvents.entityHurt below stops shielding that player from warden arrows). Kills are charged by harmony_game.js (entityDie).
 //  - a lead released the elf: entities/elf.json set the engine home to where it stands; script only records it.
 import { EntityInitializationCause, EquipmentSlot, ItemStack, system, world } from "@minecraft/server";
@@ -39,7 +39,7 @@ function standsOnDeck(dimension, location) {
   }
 }
 
-// Natural spawns only (the spawn rule's herd event sets lothlorien:natural; /summon, eggs and structures do not).
+// Natural spawns only (the spawn rule's herd event sets tel_lothlorien:natural; /summon, eggs and structures do not).
 // The flag is cleared after the roll, so a warden is judged once, not again on every chunk load.
 function judgeNaturalSpawn(warden, depthAt) {
   judgeNatural(warden, () => {

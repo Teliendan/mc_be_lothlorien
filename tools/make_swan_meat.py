@@ -66,6 +66,6 @@ def icon(kind):
 
 if __name__ == '__main__':
     for kind in PALETTES:
-        path = RP / f'textures/items/swan_meat_{kind}.png'
+        path = RP / f'textures/tel/lothlorien/items/swan_meat_{kind}.png'
         icon(kind).save(path)
-        print(f'Generated textures/items/{path.name}')
+        print(f'Generated textures/tel/lothlorien/items/{path.name}')

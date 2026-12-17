@@ -8,7 +8,7 @@ import argparse
 import json
 from pathlib import Path
 
-LOOT_DIR = Path(__file__).resolve().parent.parent / "lothlorien_bp/loot_tables/blocks"
+LOOT_DIR = Path(__file__).resolve().parent.parent / "lothlorien_bp/loot_tables/tel/lothlorien/blocks"
 
 
 def item_pool(name, conditions=()):
@@ -25,11 +25,11 @@ def corn_loot(mature=False):
     pool would award zero or three seeds instead of three independent trials.
     Nonstandard command Fortune levels above III retain the III recipe.
     """
-    seed = "lothlorien:western_corn_seeds"
+    seed = "tel_lothlorien:western_corn_seeds"
     if not mature:
         return {"pools": [item_pool(seed)]}
     chance = {"condition": "random_chance", "chance": 8 / 15}
-    pools = [item_pool("lothlorien:western_corn_grain")]
+    pools = [item_pool("tel_lothlorien:western_corn_grain")]
     pools.extend(item_pool(seed, [dict(chance)]) for _ in range(3))
     for level in range(1, 4):
         gate = {"condition": "match_tool", "enchantments": [

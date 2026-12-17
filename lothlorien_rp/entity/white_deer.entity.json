@@ -2,21 +2,21 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:white_deer",
+      "identifier": "tel_lothlorien:white_deer",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/deer/deer_white"
+        "default": "textures/tel/lothlorien/entity/deer/deer_white"
       },
       "geometry": {
-        "default": "geometry.lothlorien.deer_buck"
+        "default": "geometry.tel_lothlorien.deer_buck"
       },
       "animations": {
-        "idle": "animation.lothlorien.deer.idle",
-        "walk": "animation.lothlorien.deer.walk",
-        "run": "animation.lothlorien.deer.run",
-        "look_at_target": "animation.lothlorien.deer.look_at_target"
+        "idle": "animation.tel_lothlorien.deer.idle",
+        "walk": "animation.tel_lothlorien.deer.walk",
+        "run": "animation.tel_lothlorien.deer.run",
+        "look_at_target": "animation.tel_lothlorien.deer.look_at_target"
       },
       "scripts": {
         "animate": [
@@ -31,10 +31,10 @@
         ]
       },
       "render_controllers": [
-        "controller.render.lothlorien.white_deer"
+        "controller.render.tel_lothlorien.white_deer"
       ],
       "spawn_egg": {
-        "texture": "lothlorien:spawn_egg_white_deer"
+        "texture": "tel_lothlorien:spawn_egg_white_deer"
       }
     }
   }

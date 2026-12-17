@@ -2,19 +2,19 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:guide_beacon",
+      "identifier": "tel_lothlorien:guide_beacon",
       "is_spawnable": false,
       "is_summonable": true
     },
     "component_groups": {
-      "lothlorien:expired": {
+      "tel_lothlorien:expired": {
         "minecraft:instant_despawn": {}
       }
     },
     "components": {
       "minecraft:type_family": {
         "family": [
-          "lothlorien_guide_beacon",
+          "tel_lothlorien_guide_beacon",
           "inanimate"
         ]
       },
@@ -44,17 +44,17 @@
         },
         "looping": false,
         "time_down_event": {
-          "event": "lothlorien:expire",
+          "event": "tel_lothlorien:expire",
           "target": "self"
         }
       },
       "minecraft:conditional_bandwidth_optimization": {}
     },
     "events": {
-      "lothlorien:expire": {
+      "tel_lothlorien:expire": {
         "add": {
           "component_groups": [
-            "lothlorien:expired"
+            "tel_lothlorien:expired"
           ]
         }
       }

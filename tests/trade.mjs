@@ -42,14 +42,14 @@ test("rank stock and fractional prices include final gifts only for Friend Elf-f
     assert.equal(T.offersFor(p, "uneasy").length, stockCounts[p][0] + T.BUYS[p].length);
   }
   const acorn = T.offersFor("gardener", "friend_0")[0];
-  assert.deepEqual(acorn, { wants: [{ id: T.CURRENCY, count: 2 }], gives: [{ id: "lothlorien:mallorn_acorn", count: 5 }] });
-  const nectar = T.offersFor("healer", "friend_0").find((o) => o.wants[0].id === "lothlorien:mallorn_nectar");
-  assert.deepEqual(nectar, { wants: [{ id: "lothlorien:mallorn_nectar", count: 2 }], gives: [{ id: T.CURRENCY, count: 3 }] });
+  assert.deepEqual(acorn, { wants: [{ id: T.CURRENCY, count: 2 }], gives: [{ id: "tel_lothlorien:mallorn_acorn", count: 5 }] });
+  const nectar = T.offersFor("healer", "friend_0").find((o) => o.wants[0].id === "tel_lothlorien:mallorn_nectar");
+  assert.deepEqual(nectar, { wants: [{ id: "tel_lothlorien:mallorn_nectar", count: 2 }], gives: [{ id: T.CURRENCY, count: 3 }] });
   for (const key of T.TABLE_KEYS) {
-    assert.equal(T.offersFor("healer", key).some((o) => o.gives[0].id === "lothlorien:miruvor"), key.endsWith("_3"));
+    assert.equal(T.offersFor("healer", key).some((o) => o.gives[0].id === "tel_lothlorien:miruvor"), key.endsWith("_3"));
   }
   assert.deepEqual(T.SELLS.woodwright.find((s) => s.rank === 2), { id: ARROW_ID, rank: 2, price: { guest: [1, 8], friend: [1, 10] } });
-  assert.ok(!T.SELLS.lamplighter.some((s) => s.id === "lothlorien:bottle_of_fireflies"));
+  assert.ok(!T.SELLS.lamplighter.some((s) => s.id === "tel_lothlorien:bottle_of_fireflies"));
   assert.deepEqual(T.offersFor("loremaster", "friend_3"), []);
   assert.deepEqual(T.offersFor("gardener", "none"), []);
 });
@@ -75,13 +75,13 @@ test("prices improve monotonically with Harmony and no cross-band arbitrage is p
     const bestReturn = Math.max(...Object.keys(buy.price).map((band) => T.perItemValue(buy, band)));
     assert.ok(cheapest > bestReturn, `arbitrage for ${sell.id}: cost ${cheapest}, return ${bestReturn}`);
   }
-  assert.deepEqual([...overlaps].sort(), ["lothlorien:athelas", "lothlorien:elanor", "lothlorien:niphredil"]);
+  assert.deepEqual([...overlaps].sort(), ["tel_lothlorien:athelas", "tel_lothlorien:elanor", "tel_lothlorien:niphredil"]);
 });
 
 test("no profit loop through vanilla villagers: Mallorn sticks at a fletcher, iron against a smith", () => {
   // Uneasy pays more than Guest for everything on the starting shelves (owner)
   for (const sell of Object.values(T.SELLS).flat()) if (sell.rank === 0) assert.ok(T.perItemCost(sell, "uneasy") > T.perItemCost(sell, "guest"), sell.id);
-  const log = T.SELLS.woodwright.find((s) => s.id === "lothlorien:mallorn_log"), iron = T.BUYS.woodwright.find((b) => b.id === "minecraft:iron_ingot");
+  const log = T.SELLS.woodwright.find((s) => s.id === "tel_lothlorien:mallorn_log"), iron = T.BUYS.woodwright.find((b) => b.id === "minecraft:iron_ingot");
   for (const band of ["uneasy", "guest", "friend"]) {
     assert.ok(log.price[band][1] * 8 / 32 <= log.price[band][0], `${band}: 1 log = 8 sticks, a fletcher pays 1 emerald for 32`);
     assert.ok(T.perItemValue(iron, band) <= 1 / 4, `${band}: a vanilla smith pays 1 emerald for 4 iron, with limited uses`);
@@ -101,7 +101,7 @@ test("requests never ask for the same shop's stock; trade ids exist", () => {
 });
 
 test("recoverable arrows also occur in Great Mallorn loot and have no crafting recipe", () => {
-  const loot = json(`${bp}loot_tables/chests/mallorn_flet.json`);
+  const loot = json(`${bp}loot_tables/tel/lothlorien/chests/mallorn_flet.json`);
   assert.deepEqual(loot.pools.flatMap((pool) => pool.entries).filter((entry) => entry.name === ARROW_ID), [{
     type: "item", name: ARROW_ID, weight: ARROW.lootWeight,
     functions: [{ function: "set_count", count: ARROW.lootCount }],
@@ -169,9 +169,9 @@ test("generated elf property, groups and events are idempotent and preserve hand
   const source = json(`${bp}entities/elf.json`), entity = source["minecraft:entity"];
   assert.deepEqual(patchElf(source), source);
   assert.deepEqual(entity.description.properties[T.TABLE_PROPERTY], { type: "enum", values: T.PROPERTY_VALUES, default: "none", client_sync: false });
-  const tradeGroups = Object.keys(entity.component_groups).filter((key) => key.startsWith("lothlorien:trade_"));
+  const tradeGroups = Object.keys(entity.component_groups).filter((key) => key.startsWith("tel_lothlorien:trade_"));
   assert.equal(tradeGroups.length, 36);
-  const tradeEvents = Object.keys(entity.events).filter((key) => key.startsWith("lothlorien:trade_"));
+  const tradeEvents = Object.keys(entity.events).filter((key) => key.startsWith("tel_lothlorien:trade_"));
   assert.equal(tradeEvents.length, 10);
   for (const key of T.TABLE_KEYS) {
     const sequence = entity.events[T.swapEventOf(key)].sequence;
@@ -186,28 +186,28 @@ test("generated elf property, groups and events are idempotent and preserve hand
   }
   assert.deepEqual(entity.events[T.swapEventOf("none")], { set_property: { [T.TABLE_PROPERTY]: "none" }, remove: { component_groups: tradeGroups } });
   for (const p of T.TRADERS) {
-    const filters = entity.component_groups[`lothlorien:${p}`]["minecraft:interact"].interactions[0].on_interact.filters.all_of;
+    const filters = entity.component_groups[`tel_lothlorien:${p}`]["minecraft:interact"].interactions[0].on_interact.filters.all_of;
     const excluded = filters.find((f) => f.none_of).none_of;
     assert.deepEqual(excluded.filter((f) => !f.all_of).map((f) => [f.test, f.value]), [["has_equipment", "minecraft:lead"], ["has_equipment", "minecraft:name_tag"], ["has_tag", T.PASS_TAG]]);
     assert.deepEqual(excluded.find((f) => f.all_of), { all_of: [
       { test: "has_equipment", domain: "hand", subject: "other", value: "minecraft:shears" },
       { test: "is_leashed", subject: "self", value: true },
     ] }, "only a native cut hides the delivery prompt; idle shears still permit dialogs");
-    assert.ok(!JSON.stringify(entity.events[`lothlorien:as_${p}`]).includes("lothlorien:trade_"), "no table assigned at spawn");
+    assert.ok(!JSON.stringify(entity.events[`tel_lothlorien:as_${p}`]).includes("tel_lothlorien:trade_"), "no table assigned at spawn");
   }
   assert.equal(entity.components["minecraft:behavior.trade_with_player"].priority, 2);
   assert.deepEqual(entity.components["minecraft:behavior.look_at_trading_player"], { priority: 6, look_time: { min: 1, max: 2 } });
   assert.ok(!text(`${bp}entities/elven_warden.json`).includes("economy_trade_table"));
   const custom = structuredClone(source);
-  custom["minecraft:entity"].description.properties["lothlorien:unrelated"] = { type: "bool", default: false };
-  custom["minecraft:entity"].events["lothlorien:unrelated"] = { add: { component_groups: ["lothlorien:gardener"] } };
+  custom["minecraft:entity"].description.properties["tel_lothlorien:unrelated"] = { type: "bool", default: false };
+  custom["minecraft:entity"].events["tel_lothlorien:unrelated"] = { add: { component_groups: ["tel_lothlorien:gardener"] } };
   assert.deepEqual(patchElf(custom), custom);
 });
 
 test("shop text and runtime startup hooks stay bound", () => {
   const entries = json("../localization/catalog.json").packs.lothlorien_rp.entries;
   for (const suffix of ["trade.refused.shunned", "trade.refused.hated", "trade.again", "lore.btn.trade"]) {
-    assert.ok(entries[`lothlorien.message.${suffix}`], suffix);
+    assert.ok(entries[`tel_lothlorien.message.${suffix}`], suffix);
   }
   for (const profession of T.TRADERS) assert.ok(entries[T.displayNameOf(profession)], profession);
   const main = text(`${bp}scripts/main.js`);

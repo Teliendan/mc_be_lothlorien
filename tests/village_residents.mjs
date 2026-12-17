@@ -9,7 +9,7 @@ import * as EW from "../lothlorien_bp/scripts/elven_warden_rules.js";
 import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 
 const at = (t, x, y, z) => t.blocks.get(`${x},${y},${z}`)?.name;
-const VILLAGE = "../lothlorien_bp/structures/lothlorien/village";
+const VILLAGE = "../lothlorien_bp/structures/tel_lothlorien/village";
 const villagePieces = () => readdirSync(new URL(`${VILLAGE}/`, import.meta.url)).filter((f) => f.endsWith(".mcstructure")).map((f) =>
   parseMcstructure(readFileSync(new URL(`${VILLAGE}/${f}`, import.meta.url)), f.replace(".mcstructure", "")));
 const isAirName = (n) => n === null || n === undefined || n === "minecraft:air";
@@ -43,7 +43,7 @@ test("elf posts stand on deck: planks underneath, three cells of air, open deck 
       for (const o of posts) if (o !== q) assert.ok(cheb(q, o) >= EL.POST_SPACING, `${p.name}: posts ${cheb(q, o)} apart`);
       if (q.kind !== "home") for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) { // full warden margins on the big central deck
         assert.notEqual(p.at(q.x + dx, q.y, q.z + dz), FENCE, `${p.name}: away from rails`);
-        if (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) assert.ok([PLANKS, "lothlorien:mallorn_heartwood_planks"].includes(p.at(q.x + dx, q.y - 1, q.z + dz)), `${p.name}: open deck around`);
+        if (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) assert.ok([PLANKS, "tel_lothlorien:mallorn_heartwood_planks"].includes(p.at(q.x + dx, q.y - 1, q.z + dz)), `${p.name}: open deck around`);
       }
       if (q.kind === "loremaster") {
         const rope = p.blocks.filter((b) => b.name === B.ropeHanging && b.y === q.y - 1);
@@ -57,11 +57,11 @@ test("elf posts stand on deck: planks underneath, three cells of air, open deck 
         const at = (x, y, z) => p.at(x, y, z) ?? "minecraft:air", mine = EL.homeSite(at, q.x, q.y - 1, q.z);
         // a pavilion (village_dress.mjs) has a marker lantern: a gold elven lantern hanging at deck + 3; the post stands inside its square (its furnishing area is the free space,
         // not a 3 x 3 square of homeSite). Without one (no pavilion fits) the post stands in the reserved biggest free square.
-        const marker = p.blocks.find((b) => b.name === "lothlorien:elven_lantern_heartwood" && b.states["minecraft:block_face"] === "down" && b.y === q.y + 2 && cheb(b, q) <= 3);
+        const marker = p.blocks.find((b) => b.name === "tel_lothlorien:elven_lantern_heartwood" && b.states["minecraft:block_face"] === "down" && b.y === q.y + 2 && cheb(b, q) <= 3);
         if (marker) { assert.ok(cheb(marker, q) <= 2, `${p.name}: the home post is within 2 cells of the pavilion lantern`); continue; }
         assert.ok(mine && mine.k >= EL.HOME_MIN_SQUARE, `${p.name}: a free square round the home post`);
         let best = 0;
-        for (const b of p.blocks) if ((b.name === PLANKS || b.name === "lothlorien:mallorn_heartwood_planks") && b.y === q.y - 1 && !wardens.some((w) => cheb(b, w) < EL.POST_SPACING)) best = Math.max(best, EL.homeSite(at, b.x, b.y, b.z)?.k ?? 0);
+        for (const b of p.blocks) if ((b.name === PLANKS || b.name === "tel_lothlorien:mallorn_heartwood_planks") && b.y === q.y - 1 && !wardens.some((w) => cheb(b, w) < EL.POST_SPACING)) best = Math.max(best, EL.homeSite(at, b.x, b.y, b.z)?.k ?? 0);
         assert.equal(mine.k, best, `${p.name}: the post stands in the biggest free square (${best})`);
       }
     }

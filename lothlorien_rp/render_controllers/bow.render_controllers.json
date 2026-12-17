@@ -1,7 +1,7 @@
 {
   "format_version": "1.10.0",
   "render_controllers": {
-    "controller.render.lothlorien.bow": {
+    "controller.render.tel_lothlorien.bow": {
       "arrays": {
         "textures": {
           "array.bow_textures": [

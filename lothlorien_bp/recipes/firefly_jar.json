@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:firefly_jar"
+      "identifier": "tel_lothlorien:firefly_jar"
     },
     "tags": [
       "crafting_table"
@@ -13,19 +13,19 @@
     ],
     "key": {
       "N": {
-        "item": "lothlorien:mallorn_button"
+        "item": "tel_lothlorien:mallorn_button"
       },
       "B": {
-        "item": "lothlorien:bottle_of_fireflies"
+        "item": "tel_lothlorien:bottle_of_fireflies"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:bottle_of_fireflies"
+        "item": "tel_lothlorien:bottle_of_fireflies"
       }
     ],
     "result": {
-      "item": "lothlorien:firefly_jar",
+      "item": "tel_lothlorien:firefly_jar",
       "count": 1
     }
   }

@@ -2,9 +2,9 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_heartwood_button",
+      "identifier": "tel_lothlorien:mallorn_heartwood_button",
       "states": {
-        "lothlorien:powered": [
+        "tel_lothlorien:powered": [
           false,
           true
         ]
@@ -38,18 +38,18 @@
       "minecraft:destruction_particles": {
         "particle_count": 48
       },
-      "minecraft:geometry": "geometry.lothlorien.mallorn_button",
+      "minecraft:geometry": "geometry.tel_lothlorien.mallorn_button",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_heartwood_planks",
+          "texture": "tel_lothlorien:mallorn_heartwood_planks",
           "render_method": "opaque"
         }
       },
       "minecraft:item_visual": {
-        "geometry": "geometry.lothlorien.mallorn_button_item",
+        "geometry": "geometry.tel_lothlorien.mallorn_button_item",
         "material_instances": {
           "*": {
-            "texture": "lothlorien:mallorn_heartwood_planks",
+            "texture": "tel_lothlorien:mallorn_heartwood_planks",
             "render_method": "opaque"
           }
         }
@@ -73,13 +73,13 @@
         "strongly_powered_face": "down",
         "transform_relative": true
       },
-      "lothlorien:button": {
+      "tel_lothlorien:button": {
         "ticks": 30
       },
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "all"
@@ -102,9 +102,9 @@
     },
     "permutations": [
       {
-        "condition": "q.block_state('minecraft:block_face') == 'up' && q.block_state('lothlorien:powered')",
+        "condition": "q.block_state('minecraft:block_face') == 'up' && q.block_state('tel_lothlorien:powered')",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_button_pressed",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_button_pressed",
           "minecraft:selection_box": {
             "origin": [
               -3,
@@ -137,9 +137,9 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('lothlorien:powered')",
+        "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('tel_lothlorien:powered')",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_button_pressed",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_button_pressed",
           "minecraft:selection_box": {
             "origin": [
               -3,
@@ -172,9 +172,9 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:block_face') == 'north' && q.block_state('lothlorien:powered')",
+        "condition": "q.block_state('minecraft:block_face') == 'north' && q.block_state('tel_lothlorien:powered')",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_button_pressed",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_button_pressed",
           "minecraft:selection_box": {
             "origin": [
               -3,
@@ -207,9 +207,9 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:block_face') == 'south' && q.block_state('lothlorien:powered')",
+        "condition": "q.block_state('minecraft:block_face') == 'south' && q.block_state('tel_lothlorien:powered')",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_button_pressed",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_button_pressed",
           "minecraft:selection_box": {
             "origin": [
               -3,
@@ -239,7 +239,7 @@
               90
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_button_ew",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_button_ew",
           "minecraft:selection_box": {
             "origin": [
               -2,
@@ -255,9 +255,9 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:block_face') == 'west' && q.block_state('lothlorien:powered')",
+        "condition": "q.block_state('minecraft:block_face') == 'west' && q.block_state('tel_lothlorien:powered')",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_button_ew_pressed",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_button_ew_pressed",
           "minecraft:selection_box": {
             "origin": [
               -2,
@@ -287,7 +287,7 @@
               -90
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_button_ew",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_button_ew",
           "minecraft:selection_box": {
             "origin": [
               -2,
@@ -303,9 +303,9 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:block_face') == 'east' && q.block_state('lothlorien:powered')",
+        "condition": "q.block_state('minecraft:block_face') == 'east' && q.block_state('tel_lothlorien:powered')",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_button_ew_pressed",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_button_ew_pressed",
           "minecraft:selection_box": {
             "origin": [
               -2,
@@ -326,7 +326,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:powered')",
+        "condition": "q.block_state('tel_lothlorien:powered')",
         "components": {
           "minecraft:tick": {
             "interval_range": [
@@ -335,11 +335,11 @@
             ],
             "looping": true
           },
-          "lothlorien:button_release": {},
-          "lothlorien:button": {
+          "tel_lothlorien:button_release": {},
+          "tel_lothlorien:button": {
             "ticks": 30
           },
-          "lothlorien:motion_support": {}
+          "tel_lothlorien:motion_support": {}
         }
       }
     ]

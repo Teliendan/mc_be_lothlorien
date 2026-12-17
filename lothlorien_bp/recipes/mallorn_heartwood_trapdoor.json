@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:mallorn_heartwood_trapdoor"
+      "identifier": "tel_lothlorien:mallorn_heartwood_trapdoor"
     },
     "tags": [
       "crafting_table"
@@ -14,16 +14,16 @@
     ],
     "key": {
       "#": {
-        "item": "lothlorien:mallorn_heartwood_planks"
+        "item": "tel_lothlorien:mallorn_heartwood_planks"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:mallorn_heartwood_planks"
+        "item": "tel_lothlorien:mallorn_heartwood_planks"
       }
     ],
     "result": {
-      "item": "lothlorien:mallorn_heartwood_trapdoor",
+      "item": "tel_lothlorien:mallorn_heartwood_trapdoor",
       "count": 2
     }
   }

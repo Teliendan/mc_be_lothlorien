@@ -65,22 +65,22 @@ geos = ["geometry.bow_standby", "geometry.bow_pulling_0", "geometry.bow_pulling_
 write(RP, "attachables/bow.json", {"format_version": "1.10.0", "minecraft:attachable": {"description": {
     "identifier": BOW_ID,
     "materials": {"default": "entity_alphatest", "enchanted": "entity_alphatest_glint"},
-    "textures": {**dict(zip(frames, [f"textures/items/{t}" for t in textures])), "enchanted": "textures/misc/enchanted_item_glint"},
+    "textures": {**dict(zip(frames, [f"textures/tel/lothlorien/items/{t}" for t in textures])), "enchanted": "textures/misc/enchanted_item_glint"},
     "geometry": dict(zip(frames, geos)),
-    "animations": {"wield": "animation.bow.wield", "wield_first_person_pull": "animation.bow.wield_first_person_pull", "grip": "animation.lothlorien.bow.grip"},
+    "animations": {"wield": "animation.bow.wield", "wield_first_person_pull": "animation.bow.wield_first_person_pull", "grip": "animation.tel_lothlorien.bow.grip"},
     "scripts": {"pre_animation": [
         f"variable.charge_amount = math.clamp((query.main_hand_item_max_duration - (query.main_hand_item_use_duration - query.frame_alpha + 1.0)) / {BOW['drawSeconds'] * 20:.1f}, 0.0, 1.0);",
         "variable.bow_tex_idx = query.main_hand_item_use_duration <= 0.0 ? 0 : (variable.charge_amount < 0.65 ? 1 : (variable.charge_amount < 0.9 ? 2 : 3));"],
         "animate": ["wield", {"wield_first_person_pull": "query.main_hand_item_use_duration > 0.0 && c.is_first_person"}, "grip"]},
-    "render_controllers": ["controller.render.lothlorien.bow"]}}})
-write(RP, "render_controllers/bow.render_controllers.json", {"format_version": "1.10.0", "render_controllers": {"controller.render.lothlorien.bow": {
+    "render_controllers": ["controller.render.tel_lothlorien.bow"]}}})
+write(RP, "render_controllers/bow.render_controllers.json", {"format_version": "1.10.0", "render_controllers": {"controller.render.tel_lothlorien.bow": {
     "arrays": {"textures": {"array.bow_textures": [f"texture.{x}" for x in frames]}, "geometries": {"array.bow_geometries": [f"geometry.{x}" for x in frames]}},
     "geometry": "array.bow_geometries[variable.bow_tex_idx]",
     "materials": [{"*": "variable.is_enchanted ? material.enchanted : material.default"}],
     "textures": ["array.bow_textures[variable.bow_tex_idx]", "texture.enchanted"]}}})
 # Keep vanilla first-person pose, lower the third-person grip from the M0 spike.
 # 15-pixel limbs at 1.12 scale make this a modestly longer bow than vanilla.
-write(RP, "animations/bow.animation.json", {"format_version": "1.10.0", "animations": {"animation.lothlorien.bow.grip": {
+write(RP, "animations/bow.animation.json", {"format_version": "1.10.0", "animations": {"animation.tel_lothlorien.bow.grip": {
     "loop": True, "bones": {"rightitem": {"position": [0, "c.is_first_person ? 0.0 : -3.0", 0], "scale": 1.12}}}}})
 
 WOOD = {"shadow": "#645239", "mid": "#b18d4d", "light": "#ddbe76"}
@@ -121,7 +121,7 @@ def bow_frame(frame):
 
 
 for i, name in enumerate(textures):
-    path = RP / f"textures/items/{name}.png"
+    path = RP / f"textures/tel/lothlorien/items/{name}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     bow_frame(i).save(path)
 im = Image.new("RGBA", (16, 16)); d = ImageDraw.Draw(im)
@@ -132,5 +132,5 @@ d.polygon([(10, 3), (14, 1), (12, 5), (12, 3)], fill="#dce4db")
 d.point([(12, 2), (13, 2)], fill="#8faaa1")
 d.polygon([(1, 11), (4, 10), (5, 12), (2, 14)], fill="#60866b")
 d.line([(2, 13), (4, 11)], fill="#b1c5a6")
-im.save(RP / "textures/items/galadhrim_arrow.png")
+im.save(RP / "textures/tel/lothlorien/items/galadhrim_arrow.png")
 print("Generated Galadhrim bow, pull frames and arrow (balance: gift_rules.js).")

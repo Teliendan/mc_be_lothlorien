@@ -19,7 +19,7 @@ const src = readFileSync(new URL("../lothlorien_bp/scripts/elven_rope.js", impor
 const { dropWholeRope } = await import(`data:text/javascript;base64,${Buffer.from(src).toString("base64")}`);
 delete globalThis.__ropeLifecycle;
 
-function rope(typeId = "lothlorien:elven_rope") {
+function rope(typeId = "tel_lothlorien:elven_rope") {
   const cells = new Map(), items = [];
   const permutation = (id, face = "north") => ({ type: { id }, getState: () => face });
   const dimension = { heightRange: { min: -64, max: 320 }, getBlock(p) { return cells.get(`${p.x},${p.y},${p.z}`); },
@@ -30,12 +30,12 @@ function rope(typeId = "lothlorien:elven_rope") {
     cells.set(`0,${y},0`, block);
   }
   const center = cells.get("0,1,0"), before = center.permutation;
-  const nativePop = () => { center.setType("minecraft:air"); items.push({ typeId: "lothlorien:elven_rope", amount: 1 }); };
+  const nativePop = () => { center.setType("minecraft:air"); items.push({ typeId: "tel_lothlorien:elven_rope", amount: 1 }); };
   const count = () => items.reduce((sum, stack) => sum + stack.amount, 0);
   const empty = () => [...cells.values()].every(b => b.typeId === "minecraft:air");
   return { center, before, nativePop, dimension, count, empty };
 }
-for (const id of ["lothlorien:elven_rope", "lothlorien:elven_rope_hanging"]) {
+for (const id of ["tel_lothlorien:elven_rope", "tel_lothlorien:elven_rope_hanging"]) {
   {
     const r = rope(id); r.nativePop();
     for (const fn of breaks) fn({ block: r.center, brokenBlockPermutation: r.before, player: { getGameMode: () => "survival" } });

@@ -3,7 +3,7 @@
 // before/after load and per tick (a drop between two ticks = a garbage-collection pass). The tool behind "the first 20-tick call after world load".
 //   node tools/diag/first_ticks.mjs [--ticks 1200] [--river] [--debug] [--heap] [--check] [--pack <dir holding lothlorien_bp>]
 //   --river  the player stands in a river (centre biome minecraft:river: the 83-probe depth fallback of isInside)
-//   --debug  the player carries the lothlorien_debug tag (showDebug draws the HUD)
+//   --debug  the player carries the tel_lothlorien_debug tag (showDebug draws the HUD)
 //   --gc-probe  after the load, allocate cyclic garbage in small slices and print the longest slice = the pause one garbage collection of THIS heap costs
 //   --check  exit 1 when a callback in the first minute takes more than CHECK_MS (env, default 8)
 // Needs quickjs-emscripten 0.31 in QJS_DIR (see tools/village_steps.mjs).
@@ -34,12 +34,12 @@ export const system = {
 };
 const dimension = {
   id: "minecraft:overworld", heightRange: { min: -64, max: 320 },
-  getBiome(l) { return { id: state.river && Math.hypot(l.x - 100, l.z - 100) < 3 ? "minecraft:river" : "lothlorien:lothlorien" }; },
+  getBiome(l) { return { id: state.river && Math.hypot(l.x - 100, l.z - 100) < 3 ? "minecraft:river" : "tel_lothlorien:lothlorien" }; },
   getTopmostBlock(l) { return { location: { x: l.x, y: 70, z: l.z } }; },
   getBlock() { return undefined; }, containsBlock() { return false; }, getEntities() { return []; }, getPlayers() { return []; },
   getBlockFromRay() { return undefined; }, getBlocks() { return deep("blocks"); }, spawnParticle() {}, playSound() {},
 };
-const tags = new Set(state.debug ? ["lothlorien_debug"] : []);
+const tags = new Set(state.debug ? ["tel_lothlorien_debug"] : []);
 export const player = {
   id: "-123456789", name: "T", typeId: "minecraft:player", isValid: true, dimension, location: { x: 100.5, y: 71, z: 100.5 }, velocity: { x: 0, y: 0, z: 0 },
   hasTag: (t) => tags.has(t), addTag: (t) => tags.add(t), removeTag: (t) => tags.delete(t), getTags: () => [...tags],

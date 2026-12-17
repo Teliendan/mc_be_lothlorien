@@ -1,7 +1,7 @@
 // Add M5 arrows to Great Mallorn chests without regenerating structures or changing other loot.
 import { readFileSync, writeFileSync } from "node:fs";
 import { ARROW, ARROW_ID } from "../lothlorien_bp/scripts/gift_rules.js";
-const file = new URL("../lothlorien_bp/loot_tables/chests/mallorn_flet.json", import.meta.url);
+const file = new URL("../lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json", import.meta.url);
 const existing = readFileSync(file, "utf8");
 const loot = JSON.parse(existing);
 const entries = loot.pools[1].entries;

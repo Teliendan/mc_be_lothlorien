@@ -2,13 +2,13 @@
   "format_version": "1.21.100",
   "minecraft:template_pool": {
     "description": {
-      "identifier": "lothlorien:village/exits"
+      "identifier": "tel_lothlorien:village/exits"
     },
     "elements": [
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/railing_end",
+          "location": "tel_lothlorien/village/railing_end",
           "projection": "rigid"
         },
         "weight": 4
@@ -16,7 +16,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/balcony_braced",
+          "location": "tel_lothlorien/village/balcony_braced",
           "projection": "rigid"
         },
         "weight": 2
@@ -24,12 +24,12 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/lookout_01",
+          "location": "tel_lothlorien/village/lookout_01",
           "projection": "rigid"
         },
         "weight": 1
       }
     ],
-    "fallback": "lothlorien:village/plugs"
+    "fallback": "tel_lothlorien:village/plugs"
   }
 }

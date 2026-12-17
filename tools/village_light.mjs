@@ -5,7 +5,7 @@ import { blockLight } from "../../../.claude/skills/bedrock-worldgen/scripts/str
 import { isPlanterPanel } from "../lothlorien_bp/scripts/planter_panels.js";
 
 const key = (x, y, z) => `${x},${y},${z}`;
-const SLAB = "lothlorien:mallorn_slab";
+const SLAB = "tel_lothlorien:mallorn_slab";
 
 // ---- block light -----------------------------------------------------------------------------------------------------
 // Monsters spawn at block light 0 only; the owner wants a vivid city: >= LIGHT_TARGET on every walkable cell. Visible lamps are art
@@ -17,7 +17,7 @@ const SLAB = "lothlorien:mallorn_slab";
 export const LANTERN_LIGHT = 14, LIGHT_TARGET = 8;
 // ONE emitter table. Block-light levels of the emitters the style guide allows (mod blocks: the light_emission of their block JSON, checked by a test).
 export const EMITTERS = {
-  "lothlorien:elven_lantern": 14, "lothlorien:elven_lantern_heartwood": 14, "lothlorien:elven_chandelier": 15, "lothlorien:firefly_jar": 11,
+  "tel_lothlorien:elven_lantern": 14, "tel_lothlorien:elven_lantern_heartwood": 14, "tel_lothlorien:elven_chandelier": 15, "tel_lothlorien:firefly_jar": 11,
   "minecraft:verdant_froglight": 15, "minecraft:pearlescent_froglight": 15, "minecraft:ochre_froglight": 15,
   "minecraft:cave_vines_body_with_berries": 14, "minecraft:cave_vines_head_with_berries": 14, "minecraft:end_rod": 14,
 };
@@ -56,7 +56,7 @@ export function lightField(nameAt, b, stateAt = null) {
   return L;
 }
 // blocks a walker passes through (their cells count as free for walk cells)
-export const HEART_PLANKS = "lothlorien:mallorn_heartwood_planks", HEART_SLAB = "lothlorien:mallorn_heartwood_slab";
+export const HEART_PLANKS = "tel_lothlorien:mallorn_heartwood_planks", HEART_SLAB = "tel_lothlorien:mallorn_heartwood_slab";
 const isDeckBlock = (n) => n === B.planks || n === SLAB || n === HEART_PLANKS || n === HEART_SLAB; // the heartwood ring of the trunk is deck as well
 const NO_COLLIDE = /(^|:)(air|cave_air|void_air|structure_void)$|light_block|carpet|wall_banner|pale_hanging_moss|cave_vines|glow_lichen|spore_blossom|rope/;
 export function walkCells(nameAt, b, stateAt = null) {

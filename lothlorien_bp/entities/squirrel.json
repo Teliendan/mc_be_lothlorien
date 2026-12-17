@@ -2,27 +2,27 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:squirrel",
+      "identifier": "tel_lothlorien:squirrel",
       "spawn_category": "creature",
       "is_spawnable": true,
       "is_summonable": true,
       "properties": {
-        "lothlorien:alarmed": {
+        "tel_lothlorien:alarmed": {
           "type": "bool",
           "default": false,
           "client_sync": false
         },
-        "lothlorien:guiding": {
+        "tel_lothlorien:guiding": {
           "type": "bool",
           "default": false,
           "client_sync": false
         },
-        "lothlorien:digging": {
+        "tel_lothlorien:digging": {
           "type": "bool",
           "default": false,
           "client_sync": true
         },
-        "lothlorien:coat": {
+        "tel_lothlorien:coat": {
           "type": "enum",
           "values": [
             "brown",
@@ -35,7 +35,7 @@
       }
     },
     "component_groups": {
-      "lothlorien:state_wild": {
+      "tel_lothlorien:state_wild": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 3,
           "max_dist": 30,
@@ -57,14 +57,14 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_equipment",
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:mallorn_acorn"
+                    "value": "tel_lothlorien:mallorn_acorn"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -95,14 +95,14 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_equipment",
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:mallorn_acorn"
+                    "value": "tel_lothlorien:mallorn_acorn"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -134,32 +134,32 @@
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "has_equipment",
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:mallorn_acorn"
+                    "value": "tel_lothlorien:mallorn_acorn"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -191,32 +191,32 @@
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "has_equipment",
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:mallorn_acorn"
+                    "value": "tel_lothlorien:mallorn_acorn"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -247,7 +247,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -278,7 +278,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -309,7 +309,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -340,7 +340,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -371,7 +371,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -402,7 +402,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -432,13 +432,13 @@
           "priority": 4,
           "speed_multiplier": 1.0,
           "items": [
-            "lothlorien:mallorn_acorn"
+            "tel_lothlorien:mallorn_acorn"
           ],
           "within_radius": 10,
           "can_get_scared": false
         }
       },
-      "lothlorien:state_alarmed": {
+      "tel_lothlorien:state_alarmed": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 3,
           "max_dist": 36,
@@ -514,12 +514,12 @@
           },
           "looping": false,
           "time_down_event": {
-            "event": "lothlorien:alarm_over",
+            "event": "tel_lothlorien:alarm_over",
             "target": "self"
           }
         }
       },
-      "lothlorien:state_guiding": {
+      "tel_lothlorien:state_guiding": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 4,
           "entity_types": [
@@ -550,7 +550,7 @@
           "leader_filters": {
             "test": "is_family",
             "subject": "other",
-            "value": "lothlorien_guide_beacon"
+            "value": "tel_lothlorien_guide_beacon"
           },
           "follow_distance": 1,
           "within_radius": 32,
@@ -559,7 +559,7 @@
           "search_cooldown": 5
         }
       },
-      "lothlorien:state_digging": {
+      "tel_lothlorien:state_digging": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 2,
           "entity_types": [
@@ -597,19 +597,19 @@
           ],
           "trigger_on_end_when_interrupted": true,
           "on_end": {
-            "event": "lothlorien:dig_stopped",
+            "event": "tel_lothlorien:dig_stopped",
             "target": "self"
           }
         }
       },
-      "lothlorien:kept": {
+      "tel_lothlorien:kept": {
         "minecraft:persistent": {}
       }
     },
     "components": {
       "minecraft:type_family": {
         "family": [
-          "lothlorien_squirrel",
+          "tel_lothlorien_squirrel",
           "mob"
         ]
       },
@@ -677,7 +677,7 @@
                     "test": "has_equipment",
                     "domain": "hand",
                     "subject": "other",
-                    "value": "lothlorien:mallorn_acorn"
+                    "value": "tel_lothlorien:mallorn_acorn"
                   }
                 ]
               }
@@ -685,7 +685,7 @@
             "use_item": false,
             "swing": true,
             "cooldown": 1,
-            "interact_text": "action.interact.lothlorien.offer_acorn"
+            "interact_text": "action.interact.tel_lothlorien.offer_acorn"
           }
         ]
       },
@@ -719,160 +719,160 @@
       "minecraft:can_stand_on_powder_snow": {}
     },
     "events": {
-      "lothlorien:alarm": {
+      "tel_lothlorien:alarm": {
         "set_property": {
-          "lothlorien:alarmed": true,
-          "lothlorien:digging": false
+          "tel_lothlorien:alarmed": true,
+          "tel_lothlorien:digging": false
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_wild",
-            "lothlorien:state_alarmed",
-            "lothlorien:state_guiding",
-            "lothlorien:state_digging"
+            "tel_lothlorien:state_wild",
+            "tel_lothlorien:state_alarmed",
+            "tel_lothlorien:state_guiding",
+            "tel_lothlorien:state_digging"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:state_alarmed"
+            "tel_lothlorien:state_alarmed"
           ]
         }
       },
-      "lothlorien:alarm_over": {
+      "tel_lothlorien:alarm_over": {
         "set_property": {
-          "lothlorien:alarmed": false
+          "tel_lothlorien:alarmed": false
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_wild",
-            "lothlorien:state_alarmed"
+            "tel_lothlorien:state_wild",
+            "tel_lothlorien:state_alarmed"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:state_wild"
+            "tel_lothlorien:state_wild"
           ]
         }
       },
-      "lothlorien:guide_start": {
+      "tel_lothlorien:guide_start": {
         "set_property": {
-          "lothlorien:guiding": true
+          "tel_lothlorien:guiding": true
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_wild",
-            "lothlorien:state_alarmed",
-            "lothlorien:state_guiding",
-            "lothlorien:state_digging"
+            "tel_lothlorien:state_wild",
+            "tel_lothlorien:state_alarmed",
+            "tel_lothlorien:state_guiding",
+            "tel_lothlorien:state_digging"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:state_guiding"
+            "tel_lothlorien:state_guiding"
           ]
         }
       },
-      "lothlorien:guide_end": {
+      "tel_lothlorien:guide_end": {
         "set_property": {
-          "lothlorien:guiding": false,
-          "lothlorien:digging": false
+          "tel_lothlorien:guiding": false,
+          "tel_lothlorien:digging": false
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_guiding",
-            "lothlorien:state_digging"
+            "tel_lothlorien:state_guiding",
+            "tel_lothlorien:state_digging"
           ]
         },
-        "trigger": "lothlorien:alarm_over"
+        "trigger": "tel_lothlorien:alarm_over"
       },
       "minecraft:entity_spawned": {
         "randomize": [
           {
             "weight": 55,
             "set_property": {
-              "lothlorien:coat": "brown"
+              "tel_lothlorien:coat": "brown"
             },
             "add": {
               "component_groups": [
-                "lothlorien:state_wild"
+                "tel_lothlorien:state_wild"
               ]
             }
           },
           {
             "weight": 25,
             "set_property": {
-              "lothlorien:coat": "russet"
+              "tel_lothlorien:coat": "russet"
             },
             "add": {
               "component_groups": [
-                "lothlorien:state_wild"
+                "tel_lothlorien:state_wild"
               ]
             }
           },
           {
             "weight": 20,
             "set_property": {
-              "lothlorien:coat": "dark"
+              "tel_lothlorien:coat": "dark"
             },
             "add": {
               "component_groups": [
-                "lothlorien:state_wild"
+                "tel_lothlorien:state_wild"
               ]
             }
           }
         ]
       },
-      "lothlorien:guide_abort": {
+      "tel_lothlorien:guide_abort": {
         "set_property": {
-          "lothlorien:guiding": false,
-          "lothlorien:digging": false
+          "tel_lothlorien:guiding": false,
+          "tel_lothlorien:digging": false
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_guiding",
-            "lothlorien:state_digging"
+            "tel_lothlorien:state_guiding",
+            "tel_lothlorien:state_digging"
           ]
         }
       },
-      "lothlorien:dig_start": {
+      "tel_lothlorien:dig_start": {
         "set_property": {
-          "lothlorien:digging": true
+          "tel_lothlorien:digging": true
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_guiding"
+            "tel_lothlorien:state_guiding"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:state_digging"
+            "tel_lothlorien:state_digging"
           ]
         }
       },
-      "lothlorien:dig_end": {
+      "tel_lothlorien:dig_end": {
         "set_property": {
-          "lothlorien:digging": false
+          "tel_lothlorien:digging": false
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_digging"
+            "tel_lothlorien:state_digging"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:state_guiding"
+            "tel_lothlorien:state_guiding"
           ]
         }
       },
-      "lothlorien:dig_stopped": {
+      "tel_lothlorien:dig_stopped": {
         "set_property": {
-          "lothlorien:digging": false
+          "tel_lothlorien:digging": false
         }
       },
-      "lothlorien:fed": {
+      "tel_lothlorien:fed": {
         "add": {
           "component_groups": [
-            "lothlorien:kept"
+            "tel_lothlorien:kept"
           ]
         }
       }

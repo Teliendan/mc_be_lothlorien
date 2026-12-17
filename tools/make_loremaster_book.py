@@ -1,4 +1,4 @@
-"""Loremaster book and traders' note: art (textures/ui/lothlorien_book/) and the layout (ui/server_form.json).
+"""Loremaster book and traders' note: art (textures/tel/lothlorien/book/) and the layout (ui/server_form.json).
 Design: proposal B "Illuminated book", owner's pick 2026-12-14, accepted in game 2026-12-15 (docs/design/elven_inhabitants.md 3).
 1 texture pixel = 1 GUI unit; fixed-size images are drawn at their texture size, stretched ones get a nine-slice .json.
 
@@ -180,7 +180,7 @@ def leaves_on(im, pts, leaves, rng, every=7, offset=0, flowers=None, flower_ever
 
 # ---- art ----
 
-TEX = "textures/ui/lothlorien_book/"
+TEX = "textures/tel/lothlorien/book/"
 
 # Book layout (GUI units), shared with make_book_ui.py
 BOOK_W, BOOK_H = 344, 214
@@ -385,14 +385,14 @@ def title_label(marker, **place):
 
 def scroll(x, y, w, h, content):
     return {"type": "panel", "size": [w, h], "offset": [x, y], **TL, "layer": 3, "controls": [
-        {"scroll@server_form.lothlorien_scroll": {"size": ["100%", "100%"], "$scrolling_content": content}}]}
+        {"scroll@server_form.tel_lothlorien_scroll": {"size": ["100%", "100%"], "$scrolling_content": content}}]}
 
 
-def button_list(button, label="lothlorien_empty"):
+def button_list(button, label="tel_lothlorien_empty"):
     return {"type": "stack_panel", "orientation": "vertical", "size": ["100%", "100%c"], **TL,
             "factory": {"name": "buttons", "control_ids": {
                 "button": "@server_form." + button, "label": "@server_form." + label,
-                "header": "@server_form.lothlorien_empty", "divider": "@server_form.lothlorien_empty"}},
+                "header": "@server_form.tel_lothlorien_empty", "divider": "@server_form.tel_lothlorien_empty"}},
             "collection_name": "form_buttons",
             "bindings": [{"binding_name": "#form_button_contents", "binding_name_override": "#collection_length"}]}
 
@@ -401,9 +401,9 @@ def form_button(width, face):
     return {"$pressed_button_name": "button.form_button_click", "size": [width, BTN_H],
             "bindings": [{"binding_type": "collection_details", "binding_collection_name": "form_buttons"}],
             "controls": [
-                {"default@server_form.lothlorien_face": {"$face": TEX + face}},
-                {"hover@server_form.lothlorien_face": {"$face": TEX + face + "_hover"}},
-                {"pressed@server_form.lothlorien_face": {"$face": TEX + face + "_pressed", "$text_offset": [24, 0]}}]}
+                {"default@server_form.tel_lothlorien_face": {"$face": TEX + face}},
+                {"hover@server_form.tel_lothlorien_face": {"$face": TEX + face + "_hover"}},
+                {"pressed@server_form.tel_lothlorien_face": {"$face": TEX + face + "_pressed", "$text_offset": [24, 0]}}]}
 
 
 def build(rp):
@@ -428,23 +428,23 @@ def build(rp):
             {"binding_type": "view", "source_property_name": "((#title_text - '{}') = #title_text)".format(FAMILY),
              "target_property_name": "#visible"}]}]},
         "main_screen_content": {"modifications": [{"array_name": "controls", "operation": "insert_back", "value": [
-            {"lothlorien_book_factory": {"type": "panel", "factory": {
-                "name": "server_form_factory", "control_ids": {"long_form": "@server_form.lothlorien_book"}}}},
-            {"lothlorien_note_factory": {"type": "panel", "factory": {
-                "name": "server_form_factory", "control_ids": {"long_form": "@server_form.lothlorien_note"}}}}]}]},
+            {"tel_lothlorien_book_factory": {"type": "panel", "factory": {
+                "name": "server_form_factory", "control_ids": {"long_form": "@server_form.tel_lothlorien_book"}}}},
+            {"tel_lothlorien_note_factory": {"type": "panel", "factory": {
+                "name": "server_form_factory", "control_ids": {"long_form": "@server_form.tel_lothlorien_note"}}}}]}]},
 
-        "lothlorien_book": {
+        "tel_lothlorien_book": {
             "type": "panel", "size": [BOOK_W, BOOK_H], "layer": 4,
             "bindings": visible_if("#title_text", has("#title_text", BOOK)),
             "controls": [
                 {"spread": {"type": "image", "texture": TEX + "spread", "size": [BOOK_W, BOOK_H], "layer": 1}},
                 {"title": title_label(BOOK, size=[GUTTER - 10, 10], offset=[8, 12], **TL)},
-                {"words": scroll(BODY[0], BODY[1], BODY[2], BODY[3], "server_form.lothlorien_book_words")},
-                {"choices": scroll(LIST[0], LIST[1], LIST[2] + 5, LIST[3], "server_form.lothlorien_book_choices")},
-                {"close@server_form.lothlorien_close": {"anchor_from": "top_right", "anchor_to": "top_right",
+                {"words": scroll(BODY[0], BODY[1], BODY[2], BODY[3], "server_form.tel_lothlorien_book_words")},
+                {"choices": scroll(LIST[0], LIST[1], LIST[2] + 5, LIST[3], "server_form.tel_lothlorien_book_choices")},
+                {"close@server_form.tel_lothlorien_close": {"anchor_from": "top_right", "anchor_to": "top_right",
                                                          "offset": [-12, 9]}},
             ]},
-        "lothlorien_book_words": {
+        "tel_lothlorien_book_words": {
             "type": "stack_panel", "orientation": "vertical", "size": ["100%", "100%c"], **TL, "controls": [
                 {"pad_top": {"type": "panel", "size": ["100%", 1]}},
                 # The text below starts 10 (one line) under the greeting, so all rows are evenly spaced.
@@ -458,33 +458,33 @@ def build(rp):
                               {"binding_name": "#form_text"},
                               {"binding_type": "view", "source_property_name": below, "target_property_name": "#text"}]}},
                 {"pad_bottom": {"type": "panel", "size": ["100%", 4]}}]},
-        "lothlorien_book_choices": button_list("lothlorien_book_button"),
-        "lothlorien_book_button@common.button": form_button(LIST[2], "button"),
+        "tel_lothlorien_book_choices": button_list("tel_lothlorien_book_button"),
+        "tel_lothlorien_book_button@common.button": form_button(LIST[2], "button"),
 
-        "lothlorien_note": {
+        "tel_lothlorien_note": {
             "type": "panel", "size": [NOTE_W, NOTE_H], "layer": 4,
             "bindings": visible_if("#title_text", has("#title_text", NOTE)),
             "controls": [
                 {"page": {"type": "image", "texture": TEX + "note", "size": [NOTE_W, NOTE_H], "layer": 1}},
                 {"title": title_label(NOTE, size=[NOTE_W - 40, 10], offset=[20, 9], **TL)},
                 {"content": scroll(NOTE_LIST[0], NOTE_LIST[1], NOTE_LIST[2], NOTE_LIST[3],
-                                   "server_form.lothlorien_note_content")},
-                {"close@server_form.lothlorien_close": {"anchor_from": "top_right", "anchor_to": "top_right",
+                                   "server_form.tel_lothlorien_note_content")},
+                {"close@server_form.tel_lothlorien_close": {"anchor_from": "top_right", "anchor_to": "top_right",
                                                          "offset": [-8, 7]}},
             ]},
-        "lothlorien_note_content": {
+        "tel_lothlorien_note_content": {
             "type": "stack_panel", "orientation": "vertical", "size": ["100%", "100%c"], **TL, "controls": [
                 {"pad_top": {"type": "panel", "size": ["100%", 1]}},
                 {"text": {"type": "label", "size": ["100% - 2px", "default"], "color": INK, "shadow": False,
                           "text": "#form_text"}},
                 {"gap": {"type": "panel", "size": ["100%", 6]}},
                 {"choices": {"type": "panel", "size": ["100%", "100%c"], "controls": [
-                    {"list@server_form.lothlorien_note_choices": {}}]}}]},
-        "lothlorien_note_choices": button_list("lothlorien_note_button"),
-        "lothlorien_empty": {"type": "panel", "size": [0, 0]},
-        "lothlorien_note_button@common.button": form_button(NOTE_BTN_W, "note_button"),
+                    {"list@server_form.tel_lothlorien_note_choices": {}}]}}]},
+        "tel_lothlorien_note_choices": button_list("tel_lothlorien_note_button"),
+        "tel_lothlorien_empty": {"type": "panel", "size": [0, 0]},
+        "tel_lothlorien_note_button@common.button": form_button(NOTE_BTN_W, "note_button"),
 
-        "lothlorien_face": {
+        "tel_lothlorien_face": {
             "type": "image", "texture": "$face", "size": ["100%", "100%"], "$text_offset|default": [24, -1],
             "controls": [
                 {"icon": {"type": "image", "size": [16, 16], "anchor_from": "left_middle", "anchor_to": "left_middle",
@@ -499,22 +499,22 @@ def build(rp):
                            "anchor_from": "left_middle", "anchor_to": "left_middle", "offset": "$text_offset",
                            "color": INK, "shadow": False, "layer": 1, "text": "#form_button_text",
                            "bindings": [{"binding_name": "#form_button_text", **COLL}]}}]},
-        "lothlorien_close@common.button": {
+        "tel_lothlorien_close@common.button": {
             "$pressed_button_name": "button.menu_exit", "size": [11, 9], "layer": 5,
             "controls": [
                 {"default": {"type": "image", "texture": TEX + "close"}},
                 {"hover": {"type": "image", "texture": TEX + "close_hover"}},
                 {"pressed": {"type": "image", "texture": TEX + "close_hover"}}]},
-        "lothlorien_scroll_rail": {"type": "image", "texture": TEX + "scroll_rail", "size": [3, "100%"], "layer": 3},
-        "lothlorien_scroll_handle": {"type": "image", "texture": TEX + "scroll_handle", "size": [3, "100%"],
+        "tel_lothlorien_scroll_rail": {"type": "image", "texture": TEX + "scroll_rail", "size": [3, "100%"], "layer": 3},
+        "tel_lothlorien_scroll_handle": {"type": "image", "texture": TEX + "scroll_handle", "size": [3, "100%"],
                                      "layer": 4},
-        "lothlorien_scroll@common.scrolling_panel": {
+        "tel_lothlorien_scroll@common.scrolling_panel": {
             "$show_background": False,
             "$scroll_size": [3, "100%"], "$scrolling_pane_size": ["100% - 5px", "100%"],
             "$scrolling_pane_offset": [0, 0], "$scroll_bar_right_padding_size": [0, 0],
-            "$scroll_track_image_control": "server_form.lothlorien_scroll_rail",
-            "$scroll_box_mouse_image_control": "server_form.lothlorien_scroll_handle",
-            "$scroll_box_touch_image_control": "server_form.lothlorien_scroll_handle",
+            "$scroll_track_image_control": "server_form.tel_lothlorien_scroll_rail",
+            "$scroll_box_mouse_image_control": "server_form.tel_lothlorien_scroll_handle",
+            "$scroll_box_touch_image_control": "server_form.tel_lothlorien_scroll_handle",
             "$allow_scroll_even_when_content_fits": False},
     }
     out.parent.mkdir(parents=True, exist_ok=True)

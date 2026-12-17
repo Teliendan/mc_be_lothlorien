@@ -29,12 +29,12 @@ export function familiesOf(entity) {
   }
 }
 
-// A natural spawn is judged once: the spawn rule's herd event sets lothlorien:natural (/summon, eggs and structures do not), the flag is
+// A natural spawn is judged once: the spawn rule's herd event sets tel_lothlorien:natural (/summon, eggs and structures do not), the flag is
 // cleared before `judge(entity)` runs (so a chunk reload does not roll again) and `judge` removes the entity or leaves it.
 export function judgeNatural(entity, judge) {
   try {
-    if (!entity.isValid || !entity.getProperty("lothlorien:natural")) return;
-    entity.setProperty("lothlorien:natural", false);
+    if (!entity.isValid || !entity.getProperty("tel_lothlorien:natural")) return;
+    entity.setProperty("tel_lothlorien:natural", false);
     judge(entity);
   } catch {
     // unloaded meanwhile

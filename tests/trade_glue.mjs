@@ -25,7 +25,7 @@ function elf(x = 2, variant = 0) {
   const e = mock.addEntity(ELF_ID, { x, y: 70, z: 0 }, { components: { "minecraft:variant": { value: variant } } });
   e.table = "none"; e.events = [];
   e.getProperty = (name) => { assert.equal(name, TABLE_PROPERTY); return e.table; };
-  e.triggerEvent = mutating((name) => { e.events.push(name); e.table = name.replace("lothlorien:trade_", ""); });
+  e.triggerEvent = mutating((name) => { e.events.push(name); e.table = name.replace("tel_lothlorien:trade_", ""); });
   return e;
 }
 function click(p, e, typeId) {
@@ -34,7 +34,7 @@ function click(p, e, typeId) {
   try { mock.fire("playerInteractWithEntity", event, "before"); } finally { inBefore = false; }
   return event.cancel;
 }
-const chatCount = (p, key) => p.sent.filter((m) => m.translate === `lothlorien.message.${key}`).length;
+const chatCount = (p, key) => p.sent.filter((m) => m.translate === `tel_lothlorien.message.${key}`).length;
 async function start(extra = {}) {
   const mod = await import(`../lothlorien_bp/scripts/trade.js?trade_glue=${++run}`);
   mod.startTrade({
@@ -58,12 +58,12 @@ await scenario("nearby swaps are bounded and unchanged tables cause no events", 
   dimension.getEntities = (q) => { queries++; return query(q); };
   await start();
   await mock.advance(110);
-  assert.deepEqual(a.events, ["lothlorien:trade_guest_0"]);
+  assert.deepEqual(a.events, ["tel_lothlorien:trade_guest_0"]);
   assert.deepEqual(b.events, []);
   assert.equal(queries, 11, "one bounded query per player every ten ticks");
   p.band = "friend"; p.rank = 2;
   await mock.advance(20);
-  assert.deepEqual(a.events, ["lothlorien:trade_guest_0", "lothlorien:trade_friend_2"]);
+  assert.deepEqual(a.events, ["tel_lothlorien:trade_guest_0", "tel_lothlorien:trade_friend_2"]);
 });
 
 await scenario("refusal wins over requests and repeats do not repeat feedback", async () => {
@@ -96,7 +96,7 @@ await scenario("a mismatching click swaps next tick and cancels its repeats", as
   assert.equal(e.table, "guest_0"); assert.equal(chatCount(p, "trade.again"), 1);
   assert.equal(click(p, e), true); await mock.advance(8);
   assert.equal(click(p, e), false);
-  assert.deepEqual(e.events, ["lothlorien:trade_guest_0"]);
+  assert.deepEqual(e.events, ["tel_lothlorien:trade_guest_0"]);
 });
 
 await scenario("Trade grants one use with bounded repeats, across player wrappers", async () => {
@@ -142,7 +142,7 @@ await scenario("a mismatching table preserves the unused pass for the retry", as
 });
 
 await scenario("lead, name tag, Loremaster and wardens are untouched", async () => {
-  const p = player(), e = elf(), lore = elf(2, 4), warden = mock.addEntity("lothlorien:elven_warden", { x: 2, y: 70, z: 0 });
+  const p = player(), e = elf(), lore = elf(2, 4), warden = mock.addEntity("tel_lothlorien:elven_warden", { x: 2, y: 70, z: 0 });
   await start();
   for (const item of ["minecraft:lead", "minecraft:name_tag"]) assert.equal(click(p, e, item), false);
   assert.equal(click(p, lore), false); assert.equal(click(p, warden), false);
@@ -271,13 +271,13 @@ const buttonKeys = (form) => form.buttons.map((b) => b.text.translate ?? b.text.
 await scenario("the actual trader form maps Trade and Hand over to the correct buttons", async () => {
   const { openForm, inventory, state } = await requestFormSetup();
   const trade = openForm(), form = globalThis.__tradeUi.at(-1);
-  assert.deepEqual(buttonKeys(form), ["lothlorien.message.lore.btn.trade", "lothlorien.message.lore.btn.farewell"]);
+  assert.deepEqual(buttonKeys(form), ["tel_lothlorien.message.lore.btn.trade", "tel_lothlorien.message.lore.btn.farewell"]);
   assert.equal(form.buttons[0].icon, "textures/items/emerald");
-  assert.deepEqual(form.buttons[0].text.rawtext.slice(1), [{ text: "\n§8" }, { translate: "lothlorien.message.lore.btn.trade_hint" }]);
+  assert.deepEqual(form.buttons[0].text.rawtext.slice(1), [{ text: "\n§8" }, { translate: "tel_lothlorien.message.lore.btn.trade_hint" }]);
   form.resolve({ canceled: false, selection: 0 }); assert.equal(await trade, "trade");
   inventory.item = { typeId: "minecraft:bone_meal", amount: 16 };
   const handOver = openForm(), ready = globalThis.__tradeUi.at(-1);
-  assert.deepEqual(buttonKeys(ready), ["lothlorien.message.lore.btn.handover", "lothlorien.message.lore.btn.trade", "lothlorien.message.lore.btn.farewell"]);
+  assert.deepEqual(buttonKeys(ready), ["tel_lothlorien.message.lore.btn.handover", "tel_lothlorien.message.lore.btn.trade", "tel_lothlorien.message.lore.btn.farewell"]);
   ready.resolve({ canceled: false, selection: 0 }); assert.equal(await handOver, "handed");
   assert.equal(inventory.item, undefined); assert.equal(state.task, null); assert.equal(state.points, 2);
 });

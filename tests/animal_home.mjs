@@ -13,7 +13,7 @@ import * as swanRules from "../lothlorien_bp/scripts/swan_rules.js";
 import * as unicornRules from "../lothlorien_bp/scripts/unicorn_rules.js";
 import { message as localizedMessage } from "../lothlorien_bp/scripts/messages.js";
 
-const ACORN = guideRules.ACORN_ID, BOTTLE = "lothlorien:bottle_of_fireflies";
+const ACORN = guideRules.ACORN_ID, BOTTLE = "tel_lothlorien:bottle_of_fireflies";
 const EMPTY = "minecraft:glass_bottle";
 const entityJson = name => JSON.parse(readFileSync(new URL(`../lothlorien_bp/entities/${name}.json`, import.meta.url)))["minecraft:entity"];
 let serial = 0;
@@ -87,8 +87,8 @@ function engine() {
         if (typeId === swanRules.SWAN_ID)
           for (const [key, value] of Object.entries(entityJson("swan").events[name]?.set_property || {}))
             if (typeof value === "boolean") properties.set(key, value);
-        if (name === "lothlorien:guide_start") properties.set("lothlorien:guiding", true);
-        if (name === "lothlorien:guide_end") properties.set("lothlorien:guiding", false);
+        if (name === "tel_lothlorien:guide_start") properties.set("tel_lothlorien:guiding", true);
+        if (name === "tel_lothlorien:guide_end") properties.set("tel_lothlorien:guiding", false);
       },
       remove() { e.isValid = false; entities.delete(e.id); }, teleport(p) { e.location = p; } };
     entities.set(e.id, e); return e;
@@ -135,22 +135,22 @@ for (const name of ["songbird", "butterfly"]) {
 }
 for (const name of ["squirrel", "butterfly"]) assert.ok(entityJson(name).components["minecraft:leashable"]);
 const swan = entityJson("swan");
-assert.deepEqual(swan.component_groups["lothlorien:adult"]["minecraft:breedable"].breed_items, foods.GRAIN_ITEMS);
-const baby = swan.component_groups["lothlorien:baby"];
+assert.deepEqual(swan.component_groups["tel_lothlorien:adult"]["minecraft:breedable"].breed_items, foods.GRAIN_ITEMS);
+const baby = swan.component_groups["tel_lothlorien:baby"];
 assert.ok(baby["minecraft:is_baby"]); assert.equal(baby["minecraft:loot"], undefined);
 assert.equal(baby["minecraft:breedable"], undefined); assert.equal(baby["minecraft:ageable"].duration, 1200);
-assert.deepEqual(swan.components["minecraft:offspring"].offspring_pairs, { "lothlorien:swan": "lothlorien:swan" });
+assert.deepEqual(swan.components["minecraft:offspring"].offspring_pairs, { "tel_lothlorien:swan": "tel_lothlorien:swan" });
 {
-  const group = swan.component_groups["lothlorien:state_wild"];
+  const group = swan.component_groups["tel_lothlorien:state_wild"];
   assert.deepEqual(group["minecraft:behavior.tempt"].items, foods.GRAIN_ITEMS);
   const friend = group["minecraft:behavior.avoid_mob_type"].entity_types[0].filters.all_of; // Friend walking: one flat != per grain
   assert.deepEqual(friend.filter(f => f.test === "has_equipment").map(f => [f.operator, f.value]), foods.GRAIN_ITEMS.map(v => ["!=", v]));
 }
-const natural = swan.events["lothlorien:spawn_natural"].sequence[1].randomize;
-assert.equal(natural.find(r => r.trigger === "lothlorien:spawn_cygnet").weight, 10);
-assert.deepEqual(swan.events["minecraft:ageable_grow_up"].remove.component_groups, ["lothlorien:baby"]);
-assert.deepEqual(swan.events["minecraft:ageable_grow_up"].add.component_groups, ["lothlorien:adult"]);
-assert.ok(entityJson("firefly").component_groups["lothlorien:released"]["minecraft:persistent"]);
+const natural = swan.events["tel_lothlorien:spawn_natural"].sequence[1].randomize;
+assert.equal(natural.find(r => r.trigger === "tel_lothlorien:spawn_cygnet").weight, 10);
+assert.deepEqual(swan.events["minecraft:ageable_grow_up"].remove.component_groups, ["tel_lothlorien:baby"]);
+assert.deepEqual(swan.events["minecraft:ageable_grow_up"].add.component_groups, ["tel_lothlorien:adult"]);
+assert.ok(entityJson("firefly").component_groups["tel_lothlorien:released"]["minecraft:persistent"]);
 assert.equal(entityJson("firefly").components["minecraft:healable"], undefined);
 
 // Bottle inventories: survival single/stack/full inventory, creative, duplicate
@@ -162,7 +162,7 @@ for (const [amount, creative, full] of [[1,false,false], [3,false,false], [3,fal
   const release = () => { const ev = { player:p, itemStack:{ typeId:BOTTLE }, block:{ dimension:h.dimension, location:{x:4,y:64,z:2} }, blockFace:"Up" };
     h.fire("before", "playerInteractWithBlock", ev); assert.equal(ev.cancel, true); };
   release(); release(); h.advance(1);
-  assert.equal(h.dimension.spawned.length, 1); assert.equal(h.dimension.spawned[0].spawnEvent, "lothlorien:released");
+  assert.equal(h.dimension.spawned.length, 1); assert.equal(h.dimension.spawned[0].spawnEvent, "tel_lothlorien:released");
   assert.deepEqual(h.dimension.spawned[0].location, {x:4.5,y:65.4,z:2.5});
   if (creative) { assert.equal(p.slot.typeId, BOTTLE); assert.equal(p.inventory[0].typeId, EMPTY); }
   else if (amount === 1) assert.equal(p.slot.typeId, EMPTY);
@@ -189,11 +189,11 @@ for (const blocked of [false,true]) {
 }
 {
   const h=engine(), bottles=await load("bottles",h.bindings); await load("fireflies",{...h.bindings,...bottles});
-  const bug=h.entity("lothlorien:firefly"), p=h.player(EMPTY), q=h.player(EMPTY);
+  const bug=h.entity("tel_lothlorien:firefly"), p=h.player(EMPTY), q=h.player(EMPTY);
   for(const player of [p,q]) h.fire("after","playerInteractWithEntity",{player,target:bug,beforeItemStack:{typeId:EMPTY},itemStack:{typeId:EMPTY}});
   assert.equal(bug.isValid,false); assert.equal(p.slot.typeId,BOTTLE); assert.equal(q.slot.typeId,EMPTY);
   assert.equal(h.deeds.length,1);
-  const other=h.entity("lothlorien:firefly");h.advance(10);
+  const other=h.entity("tel_lothlorien:firefly");h.advance(10);
   q.slot.setItem({typeId:"minecraft:diamond",amount:1});
   h.fire("after","playerInteractWithEntity",{player:q,target:other,beforeItemStack:{typeId:"minecraft:diamond"},itemStack:{typeId:"minecraft:diamond"}});
   assert.ok(other.isValid);
@@ -210,14 +210,14 @@ for (const name of ["white_deer","squirrel"]) {
     pickAway:()=>({x:12,y:64,z:0}), pickWaypoint:()=>({x:10,y:64,z:0}),hopStatus:()=>"go"};
   const mod=await load(name,bindings);
   if(name==="white_deer")mod.startWhiteDeer(depth,()=>inside,{});else mod.startSquirrels(depth,()=>inside);
-  const target=h.entity(`lothlorien:${name}`), p=h.player(ACORN,5);h.target=target;p.band="hated";
-  target.setDynamicProperty("lothlorien:gifted",true);target.setDynamicProperty("lothlorien:gift_ready_at",12000);
+  const target=h.entity(`tel_lothlorien:${name}`), p=h.player(ACORN,5);h.target=target;p.band="hated";
+  target.setDynamicProperty("tel_lothlorien:gifted",true);target.setDynamicProperty("tel_lothlorien:gift_ready_at",12000);
   const offer=()=>h.fire("after","playerInteractWithEntity",{player:p,target,itemStack:{typeId:ACORN}});
   offer();assert.equal(p.slot.amount,4);assert.equal(target.health.currentValue,5);
-  assert.ok(target.events.includes(name==="white_deer"?"lothlorien:become_tame":"lothlorien:fed"));
+  assert.ok(target.events.includes(name==="white_deer"?"tel_lothlorien:become_tame":"tel_lothlorien:fed"));
   assert.equal(h.dimension.spawned.length,0);assert.equal(h.deeds.length,0);
-  assert.equal(target.getDynamicProperty("lothlorien:gifted"),true);
-  assert.equal(target.getDynamicProperty("lothlorien:gift_ready_at"),12000);
+  assert.equal(target.getDynamicProperty("tel_lothlorien:gifted"),true);
+  assert.equal(target.getDynamicProperty("tel_lothlorien:gift_ready_at"),12000);
   h.advance(10);target.health.currentValue=7;offer();assert.equal(target.health.currentValue,8,"heal is capped");
     h.advance(10);inside=true;offer();assert.equal(p.slot.amount,3,"inside still needs Friend");
 }
@@ -231,17 +231,17 @@ for (const name of ["white_deer","squirrel"]) {
   h.fire("after","playerInteractWithEntity",{player:p,target:s,itemStack:{typeId:ACORN}});
   assert.ok(mod.isErrand(s.id));const beacon=h.dimension.spawned[0];s.leashed=true;h.advance(10);
   assert.equal(mod.isErrand(s.id),false);assert.equal(beacon.isValid,false);
-  assert.equal(s.getDynamicProperty("lothlorien:gift_ready_at"),undefined);
+  assert.equal(s.getDynamicProperty("tel_lothlorien:gift_ready_at"),undefined);
 }
 
 // Natural river judging never
 // removes a player-bred cygnet simply because the home is outside Lothlorien.
 {
   const h=engine(), mod=await load("swan",{...h.bindings,...swanRules});
-  mod.startSwans({id:"lothlorien:lothlorien",at:()=>"minecraft:plains"});
+  mod.startSwans({id:"tel_lothlorien:lothlorien",at:()=>"minecraft:plains"});
   const cygnet=h.entity(swanRules.SWAN_ID);cygnet.baby=true;
   h.fire("after","entitySpawn",{entity:cygnet,cause:"Born"});h.advance(1);assert.ok(cygnet.isValid);
-  const wild=h.entity(swanRules.SWAN_ID);wild.setProperty("lothlorien:natural",true);
+  const wild=h.entity(swanRules.SWAN_ID);wild.setProperty("tel_lothlorien:natural",true);
   h.fire("after","entitySpawn",{entity:wild,cause:"Spawned"});h.advance(1);assert.equal(wild.isValid,false);
 }
 
@@ -251,7 +251,7 @@ for (const name of ["white_deer","squirrel"]) {
   const h=engine(), food=await load("animal_food",{...h.bindings,...foods});
   const mod=await load("unicorn",{...h.bindings,...food,...unicornRules});mod.startUnicorns();
   const p=h.player(unicornRules.ELANOR_ID,2),q=h.player(unicornRules.ELANOR_ID),u=h.entity(unicornRules.UNICORN_ID);
-  u.setProperty("lothlorien:tame",true);u.setDynamicProperty("lothlorien:owner",p.id);
+  u.setProperty("tel_lothlorien:tame",true);u.setDynamicProperty("tel_lothlorien:owner",p.id);
   for(const health of [3,8]) {
     u.health.currentValue=health;
     const ev={player:p,target:u,itemStack:{typeId:unicornRules.ELANOR_ID}};
@@ -275,17 +275,17 @@ for(const creative of [false,true]) {
   const h=engine(), food=await load("animal_food",{...h.bindings,...foods});
   const mod=await load("unicorn",{...h.bindings,...food,...unicornRules});mod.startUnicorns();
   const p=h.player(unicornRules.ELANOR_ID,3,creative),u=h.entity(unicornRules.UNICORN_ID,20,30);
-  u.setProperty("lothlorien:trust",0); // native description-property default
+  u.setProperty("tel_lothlorien:trust",0); // native description-property default
   for(let offer=1;offer<=3;offer++) {
     h.fire("after","playerInteractWithEntity",{player:p,target:u,itemStack:{typeId:unicornRules.ELANOR_ID}});
-    assert.equal(u.health.currentValue,20+2*offer);assert.equal(u.getProperty("lothlorien:trust"),offer);
+    assert.equal(u.health.currentValue,20+2*offer);assert.equal(u.getProperty("tel_lothlorien:trust"),offer);
     assert.equal(p.slot.amount,creative?3:offer<3?3-offer:undefined);
     assert.deepEqual(h.dimension.sounds,Array(offer).fill("mob.horse.eat"),"each offer munches");
     const hearts=h.dimension.particles.filter(id=>id==="minecraft:heart_particle").length;
     assert.equal(hearts,offer<3?0:7,"hearts only when it bonds (owner)");
-    assert.equal(h.dimension.particles.filter(id=>id==="lothlorien:elanor_crumbs").length,offer);
+    assert.equal(h.dimension.particles.filter(id=>id==="tel_lothlorien:elanor_crumbs").length,offer);
     h.advance(unicornRules.OFFER_GAP_TICKS);
   }
-  assert.equal(u.getDynamicProperty("lothlorien:owner"),p.id);assert.ok(u.events.includes("lothlorien:become_tame"));
+  assert.equal(u.getDynamicProperty("tel_lothlorien:owner"),p.id);assert.ok(u.events.includes("tel_lothlorien:become_tame"));
 }
 console.log("ok   animal home: bottles, outside care/gifts, leads, swan migration, native unicorn healing handoff and trust consumption");

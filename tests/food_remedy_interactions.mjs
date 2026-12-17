@@ -19,7 +19,7 @@ for (const [name, nutrition, saturation] of [['venison_raw', 3, .3], ['venison_c
 for (const meat of ['venison', 'swan_meat']) {
   const r = read(`recipes/furnace_${meat}.json`)['minecraft:recipe_furnace'];
   assert.deepEqual(r.tags, ['furnace', 'smoker', 'campfire', 'soul_campfire']);
-  assert.equal(r.input, `lothlorien:${meat}_raw`); assert.equal(r.output, `lothlorien:${meat}_cooked`);
+  assert.equal(r.input, `tel_lothlorien:${meat}_raw`); assert.equal(r.output, `tel_lothlorien:${meat}_cooked`);
 }
 for (const ingredient of ['mallorn_nectar', 'morning_dew', 'dew_bottle']) {
   assert.equal(components(ingredient)['minecraft:food'], undefined, 'owner ingredient-only policy');
@@ -31,22 +31,22 @@ for (const [name, bottles] of [['miruvor', 4], ['elven_rope', 1], ['star_canopy'
 }
 const miruvorRecipe = read('recipes/miruvor.json')['minecraft:recipe_shaped'];
 assert.deepEqual(miruvorRecipe.pattern, ['ESE', 'SHS', 'NLN']);
-assert.equal(miruvorRecipe.key.S.item, 'lothlorien:athelas_salve');
-assert.equal(miruvorRecipe.key.L.item, 'lothlorien:empty_miruvor_skin');
+assert.equal(miruvorRecipe.key.S.item, 'tel_lothlorien:athelas_salve');
+assert.equal(miruvorRecipe.key.L.item, 'tel_lothlorien:empty_miruvor_skin');
 const emptyRecipe = read('recipes/empty_miruvor_skin.json')['minecraft:recipe_shaped'];
 assert.equal(emptyRecipe.key.L.item, 'minecraft:leather');
-assert.equal(emptyRecipe.result.item, 'lothlorien:empty_miruvor_skin');
+assert.equal(emptyRecipe.result.item, 'tel_lothlorien:empty_miruvor_skin');
 assert.equal(components('empty_miruvor_skin')['minecraft:durability'], undefined);
 assert.equal(components('empty_miruvor_skin')['minecraft:max_stack_size'], 16);
 const canopyRecipe = read('recipes/star_canopy.json')['minecraft:recipe_shaped'];
-assert.equal(canopyRecipe.key.D.item, 'lothlorien:morning_dew');
-assert.deepEqual(canopyRecipe.unlock, [{item: 'lothlorien:morning_dew'}]);
+assert.equal(canopyRecipe.key.D.item, 'tel_lothlorien:morning_dew');
+assert.deepEqual(canopyRecipe.unlock, [{item: 'tel_lothlorien:morning_dew'}]);
 console.log('ok   food/remedy native data, stations, balance and intentional policies');
 
 let handler, deeds = 0;
 globalThis.__food = { PLAYER_ID: 'minecraft:player', noteDeed() { deeds++; },
   system: { beforeEvents: { startup: { subscribe(fn) { fn({ itemComponentRegistry: {
-    registerCustomComponent(id, handlers) { assert.equal(id, 'lothlorien:lembas'); handler = handlers; },
+    registerCustomComponent(id, handlers) { assert.equal(id, 'tel_lothlorien:lembas'); handler = handlers; },
   } }); } } } } };
 const source = readFileSync(new URL('../lothlorien_bp/scripts/lembas.js', import.meta.url), 'utf8')
   .replace(/^import \{([\s\S]*?)\} from "[^"]+";/gm, 'const {$1} = globalThis.__food;');

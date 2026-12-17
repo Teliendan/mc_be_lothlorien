@@ -7,17 +7,17 @@
         "groups": [
           {
             "group_identifier": {
-              "icon": "lothlorien:miruvor",
-              "name": "lothlorien:itemGroup.name.flasks"
+              "icon": "tel_lothlorien:miruvor",
+              "name": "tel_lothlorien:itemGroup.name.flasks"
             },
             "items": [
-              "lothlorien:miruvor",
-              "lothlorien:empty_miruvor_skin",
-              "lothlorien:athelas_salve",
-              "lothlorien:mallorn_nectar",
-              "lothlorien:dew_bottle",
-              "lothlorien:morning_dew",
-              "lothlorien:bottle_of_fireflies"
+              "tel_lothlorien:miruvor",
+              "tel_lothlorien:empty_miruvor_skin",
+              "tel_lothlorien:athelas_salve",
+              "tel_lothlorien:mallorn_nectar",
+              "tel_lothlorien:dew_bottle",
+              "tel_lothlorien:morning_dew",
+              "tel_lothlorien:bottle_of_fireflies"
             ]
           }
         ]

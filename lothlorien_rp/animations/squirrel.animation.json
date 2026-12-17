@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.lothlorien.squirrel.idle": {
+    "animation.tel_lothlorien.squirrel.idle": {
       "loop": true,
       "bones": {
         "tail": {
@@ -20,7 +20,7 @@
         }
       }
     },
-    "animation.lothlorien.squirrel.walk": {
+    "animation.tel_lothlorien.squirrel.walk": {
       "loop": true,
       "anim_time_update": "query.modified_distance_moved",
       "bones": {
@@ -68,7 +68,7 @@
         }
       }
     },
-    "animation.lothlorien.squirrel.dig": {
+    "animation.tel_lothlorien.squirrel.dig": {
       "loop": true,
       "animation_length": 1.6,
       "bones": {

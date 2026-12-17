@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:mallorn_log",
+      "identifier": "tel_lothlorien:mallorn_log",
       "menu_category": {
         "category": "nature",
         "group": "minecraft:itemGroup.name.log"
@@ -10,7 +10,7 @@
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:mallorn_log",
+        "block": "tel_lothlorien:mallorn_log",
         "aligned_placement": true,
         "replace_block_item": true
       },

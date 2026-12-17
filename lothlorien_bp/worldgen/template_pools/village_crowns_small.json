@@ -2,13 +2,13 @@
   "format_version": "1.21.100",
   "minecraft:template_pool": {
     "description": {
-      "identifier": "lothlorien:village/crowns_small"
+      "identifier": "tel_lothlorien:village/crowns_small"
     },
     "elements": [
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/crown_small",
+          "location": "tel_lothlorien/village/crown_small",
           "projection": "rigid"
         },
         "weight": 24
@@ -16,7 +16,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/crown_tiny",
+          "location": "tel_lothlorien/village/crown_tiny",
           "projection": "rigid"
         },
         "weight": 1
@@ -24,7 +24,7 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/crown_nub",
+          "location": "tel_lothlorien/village/crown_nub",
           "projection": "rigid"
         },
         "weight": 1

@@ -2,164 +2,164 @@
   "resource_pack_name": "lothlorien_rp",
   "texture_name": "atlas.items",
   "texture_data": {
-    "lothlorien:bottle_of_fireflies": {
-      "textures": "textures/items/bottle_of_fireflies"
+    "tel_lothlorien:bottle_of_fireflies": {
+      "textures": "textures/tel/lothlorien/items/bottle_of_fireflies"
     },
-    "lothlorien:mallorn_door": {
-      "textures": "textures/items/mallorn_door"
+    "tel_lothlorien:mallorn_door": {
+      "textures": "textures/tel/lothlorien/items/mallorn_door"
     },
-    "lothlorien:great_mallorn_nut": {
-      "textures": "textures/items/great_mallorn_nut"
+    "tel_lothlorien:great_mallorn_nut": {
+      "textures": "textures/tel/lothlorien/items/great_mallorn_nut"
     },
-    "lothlorien:mallorn_acorn": {
-      "textures": "textures/items/mallorn_acorn"
+    "tel_lothlorien:mallorn_acorn": {
+      "textures": "textures/tel/lothlorien/items/mallorn_acorn"
     },
-    "lothlorien:elanor": {
-      "textures": "textures/items/elanor"
+    "tel_lothlorien:elanor": {
+      "textures": "textures/tel/lothlorien/items/elanor"
     },
-    "lothlorien:niphredil": {
-      "textures": "textures/items/niphredil"
+    "tel_lothlorien:niphredil": {
+      "textures": "textures/tel/lothlorien/items/niphredil"
     },
-    "lothlorien:athelas": {
-      "textures": "textures/items/athelas"
+    "tel_lothlorien:athelas": {
+      "textures": "textures/tel/lothlorien/items/athelas"
     },
-    "lothlorien:golden_fern": {
-      "textures": "textures/items/golden_fern"
+    "tel_lothlorien:golden_fern": {
+      "textures": "textures/tel/lothlorien/items/golden_fern"
     },
-    "lothlorien:mallorn_blossom": {
-      "textures": "textures/items/mallorn_blossom"
+    "tel_lothlorien:mallorn_blossom": {
+      "textures": "textures/tel/lothlorien/items/mallorn_blossom"
     },
-    "lothlorien:mallorn_leaf_carpet": {
-      "textures": "textures/items/mallorn_leaf_carpet"
+    "tel_lothlorien:mallorn_leaf_carpet": {
+      "textures": "textures/tel/lothlorien/items/mallorn_leaf_carpet"
     },
-    "lothlorien:western_corn_seeds": {
-      "textures": "textures/items/western_corn_seeds"
+    "tel_lothlorien:western_corn_seeds": {
+      "textures": "textures/tel/lothlorien/items/western_corn_seeds"
     },
-    "lothlorien:western_corn_grain": {
-      "textures": "textures/items/western_corn_grain"
+    "tel_lothlorien:western_corn_grain": {
+      "textures": "textures/tel/lothlorien/items/western_corn_grain"
     },
-    "lothlorien:lembas_dough": {
-      "textures": "textures/items/lembas_dough"
+    "tel_lothlorien:lembas_dough": {
+      "textures": "textures/tel/lothlorien/items/lembas_dough"
     },
-    "lothlorien:lembas_cake": {
-      "textures": "textures/items/lembas_cake"
+    "tel_lothlorien:lembas_cake": {
+      "textures": "textures/tel/lothlorien/items/lembas_cake"
     },
-    "lothlorien:lembas_wrapped": {
-      "textures": "textures/items/lembas_wrapped"
+    "tel_lothlorien:lembas_wrapped": {
+      "textures": "textures/tel/lothlorien/items/lembas_wrapped"
     },
-    "lothlorien:athelas_salve": {
-      "textures": "textures/items/athelas_salve"
+    "tel_lothlorien:athelas_salve": {
+      "textures": "textures/tel/lothlorien/items/athelas_salve"
     },
-    "lothlorien:miruvor": {
-      "textures": "textures/items/miruvor"
+    "tel_lothlorien:miruvor": {
+      "textures": "textures/tel/lothlorien/items/miruvor"
     },
-    "lothlorien:empty_miruvor_skin": {
-      "textures": "textures/items/empty_miruvor_skin"
+    "tel_lothlorien:empty_miruvor_skin": {
+      "textures": "textures/tel/lothlorien/items/empty_miruvor_skin"
     },
-    "lothlorien:venison_raw": {
-      "textures": "textures/items/venison_raw"
+    "tel_lothlorien:venison_raw": {
+      "textures": "textures/tel/lothlorien/items/venison_raw"
     },
-    "lothlorien:venison_cooked": {
-      "textures": "textures/items/venison_cooked"
+    "tel_lothlorien:venison_cooked": {
+      "textures": "textures/tel/lothlorien/items/venison_cooked"
     },
-    "lothlorien:deer_antler": {
-      "textures": "textures/items/deer_antler"
+    "tel_lothlorien:deer_antler": {
+      "textures": "textures/tel/lothlorien/items/deer_antler"
     },
-    "lothlorien:mallorn_heartwood_door": {
-      "textures": "textures/items/mallorn_heartwood_door"
+    "tel_lothlorien:mallorn_heartwood_door": {
+      "textures": "textures/tel/lothlorien/items/mallorn_heartwood_door"
     },
-    "lothlorien:mallorn_boat": {
-      "textures": "textures/items/mallorn_boat"
+    "tel_lothlorien:mallorn_boat": {
+      "textures": "textures/tel/lothlorien/items/mallorn_boat"
     },
-    "lothlorien:mallorn_chest_boat": {
-      "textures": "textures/items/mallorn_chest_boat"
+    "tel_lothlorien:mallorn_chest_boat": {
+      "textures": "textures/tel/lothlorien/items/mallorn_chest_boat"
     },
-    "lothlorien:mallorn_heartwood_boat": {
-      "textures": "textures/items/mallorn_heartwood_boat"
+    "tel_lothlorien:mallorn_heartwood_boat": {
+      "textures": "textures/tel/lothlorien/items/mallorn_heartwood_boat"
     },
-    "lothlorien:mallorn_heartwood_chest_boat": {
-      "textures": "textures/items/mallorn_heartwood_chest_boat"
+    "tel_lothlorien:mallorn_heartwood_chest_boat": {
+      "textures": "textures/tel/lothlorien/items/mallorn_heartwood_chest_boat"
     },
-    "lothlorien:chrysalis": {
-      "textures": "textures/items/chrysalis"
+    "tel_lothlorien:chrysalis": {
+      "textures": "textures/tel/lothlorien/items/chrysalis"
     },
-    "lothlorien:nectar_bloom": {
-      "textures": "textures/items/nectar_bloom"
+    "tel_lothlorien:nectar_bloom": {
+      "textures": "textures/tel/lothlorien/items/nectar_bloom"
     },
-    "lothlorien:mallorn_nectar": {
-      "textures": "textures/items/mallorn_nectar"
+    "tel_lothlorien:mallorn_nectar": {
+      "textures": "textures/tel/lothlorien/items/mallorn_nectar"
     },
-    "lothlorien:dew_bottle": {
-      "textures": "textures/items/dew_bottle"
+    "tel_lothlorien:dew_bottle": {
+      "textures": "textures/tel/lothlorien/items/dew_bottle"
     },
-    "lothlorien:morning_dew": {
-      "textures": "textures/items/morning_dew"
+    "tel_lothlorien:morning_dew": {
+      "textures": "textures/tel/lothlorien/items/morning_dew"
     },
-    "lothlorien:elven_rope": {
-      "textures": "textures/items/elven_rope"
+    "tel_lothlorien:elven_rope": {
+      "textures": "textures/tel/lothlorien/items/elven_rope"
     },
-    "lothlorien:elven_lantern": {
-      "textures": "textures/items/elven_lantern"
+    "tel_lothlorien:elven_lantern": {
+      "textures": "textures/tel/lothlorien/items/elven_lantern"
     },
-    "lothlorien:firefly_jar": {
-      "textures": "textures/items/firefly_jar"
+    "tel_lothlorien:firefly_jar": {
+      "textures": "textures/tel/lothlorien/items/firefly_jar"
     },
-    "lothlorien:elven_chandelier": {
-      "textures": "textures/items/elven_chandelier"
+    "tel_lothlorien:elven_chandelier": {
+      "textures": "textures/tel/lothlorien/items/elven_chandelier"
     },
-    "lothlorien:elven_lantern_heartwood": {
-      "textures": "textures/items/elven_lantern_heartwood"
+    "tel_lothlorien:elven_lantern_heartwood": {
+      "textures": "textures/tel/lothlorien/items/elven_lantern_heartwood"
     },
-    "lothlorien:elven_cloak": {
-      "textures": "textures/items/elven_cloak"
+    "tel_lothlorien:elven_cloak": {
+      "textures": "textures/tel/lothlorien/items/elven_cloak"
     },
-    "lothlorien:bow": {
-      "textures": "textures/items/galadhrim_bow"
+    "tel_lothlorien:bow": {
+      "textures": "textures/tel/lothlorien/items/galadhrim_bow"
     },
-    "lothlorien:silver_belt": {
-      "textures": "textures/items/silver_belt"
+    "tel_lothlorien:silver_belt": {
+      "textures": "textures/tel/lothlorien/items/silver_belt"
     },
-    "lothlorien:phial_of_galadriel": {
-      "textures": "textures/items/phial_of_galadriel"
+    "tel_lothlorien:phial_of_galadriel": {
+      "textures": "textures/tel/lothlorien/items/phial_of_galadriel"
     },
-    "lothlorien:galadhrim_arrow": {
-      "textures": "textures/items/galadhrim_arrow"
+    "tel_lothlorien:galadhrim_arrow": {
+      "textures": "textures/tel/lothlorien/items/galadhrim_arrow"
     },
-    "lothlorien:swan_meat_raw": {
-      "textures": "textures/items/swan_meat_raw"
+    "tel_lothlorien:swan_meat_raw": {
+      "textures": "textures/tel/lothlorien/items/swan_meat_raw"
     },
-    "lothlorien:swan_meat_cooked": {
-      "textures": "textures/items/swan_meat_cooked"
+    "tel_lothlorien:swan_meat_cooked": {
+      "textures": "textures/tel/lothlorien/items/swan_meat_cooked"
     },
-    "lothlorien:spawn_egg_deer": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_deer"
+    "tel_lothlorien:spawn_egg_deer": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_deer"
     },
-    "lothlorien:spawn_egg_white_deer": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_white_deer"
+    "tel_lothlorien:spawn_egg_white_deer": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_white_deer"
     },
-    "lothlorien:spawn_egg_unicorn": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_unicorn"
+    "tel_lothlorien:spawn_egg_unicorn": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_unicorn"
     },
-    "lothlorien:spawn_egg_swan": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_swan"
+    "tel_lothlorien:spawn_egg_swan": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_swan"
     },
-    "lothlorien:spawn_egg_songbird": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_songbird"
+    "tel_lothlorien:spawn_egg_songbird": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_songbird"
     },
-    "lothlorien:spawn_egg_squirrel": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_squirrel"
+    "tel_lothlorien:spawn_egg_squirrel": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_squirrel"
     },
-    "lothlorien:spawn_egg_butterfly": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_butterfly"
+    "tel_lothlorien:spawn_egg_butterfly": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_butterfly"
     },
-    "lothlorien:spawn_egg_firefly": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_firefly"
+    "tel_lothlorien:spawn_egg_firefly": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_firefly"
     },
-    "lothlorien:spawn_egg_elf": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_elf"
+    "tel_lothlorien:spawn_egg_elf": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_elf"
     },
-    "lothlorien:spawn_egg_elven_warden": {
-      "textures": "textures/items/spawn_eggs/spawn_egg_elven_warden"
+    "tel_lothlorien:spawn_egg_elven_warden": {
+      "textures": "textures/tel/lothlorien/items/spawn_eggs/spawn_egg_elven_warden"
     }
   }
 }

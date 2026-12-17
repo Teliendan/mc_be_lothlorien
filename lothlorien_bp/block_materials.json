@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "blocks": {
-    "lothlorien:phial_light": {
+    "tel_lothlorien:phial_light": {
       "profile": "redstone_device",
       "reason": "Script-owned temporary airlike utility light, functional analogue minecraft:light_block. The existing redstone_device profile supplies the desired zero mining/blast resistance, no preferred tools and nonflammability; it does not claim redstone-device function or vanilla light-block destruction parity. Piston popping prevents an untracked relocated helper.",
       "harvest": "No tool or hand can collect the helper: explicit empty loot. Script removes only its owned helper coordinates; replacement, water and explosion produce no drops.",
@@ -42,7 +42,7 @@
         }
       }
     },
-    "lothlorien:athelas": {
+    "tel_lothlorien:athelas": {
       "profile": "flower",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -53,7 +53,7 @@
         }
       }
     },
-    "lothlorien:deer_antler": {
+    "tel_lothlorien:deer_antler": {
       "profile": "bone",
       "harvest": "Instant mining, one antler through ungated native self-drop; pickaxe tag is only material classification, no collection gate.",
       "reason": "Owner: instantly pick up mounted antlers with any tool or by hand; bone blast/fire/sound policy retained.",
@@ -72,7 +72,7 @@
         }
       }
     },
-    "lothlorien:elanor": {
+    "tel_lothlorien:elanor": {
       "profile": "flower",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -83,7 +83,7 @@
         }
       }
     },
-    "lothlorien:elven_chandelier": {
+    "tel_lothlorien:elven_chandelier": {
       "profile": "lantern",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -102,7 +102,7 @@
         }
       }
     },
-    "lothlorien:elven_lantern": {
+    "tel_lothlorien:elven_lantern": {
       "profile": "lantern",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -121,7 +121,7 @@
         }
       }
     },
-    "lothlorien:elven_lantern_heartwood": {
+    "tel_lothlorien:elven_lantern_heartwood": {
       "profile": "lantern",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -140,7 +140,7 @@
         }
       }
     },
-    "lothlorien:elven_rope": {
+    "tel_lothlorien:elven_rope": {
       "profile": "ladder",
       "reason": "Climbable rope uses ladder strength/axe; organic fibres intentionally burn unlike a vanilla ladder.",
       "overrides": {
@@ -172,7 +172,7 @@
         }
       }
     },
-    "lothlorien:elven_rope_hanging": {
+    "tel_lothlorien:elven_rope_hanging": {
       "profile": "ladder",
       "reason": "Climbable rope uses ladder strength/axe; organic fibres intentionally burn unlike a vanilla ladder.",
       "overrides": {
@@ -204,7 +204,7 @@
         }
       }
     },
-    "lothlorien:firefly_jar": {
+    "tel_lothlorien:firefly_jar": {
       "profile": "glass",
       "harvest": "Owner: reusable jar, collected with any tool or by hand through native default self-drop; not glass-shatter harvesting.",
       "reason": "Owner approved any-tool collectible harvesting; material hardness/blast/fire and efficient tools remain separate.",
@@ -218,7 +218,7 @@
         }
       }
     },
-    "lothlorien:golden_fern": {
+    "tel_lothlorien:golden_fern": {
       "profile": "fern",
       "harvest": "Any tool or bare hand collects one golden fern; no wheat-seed pool or Fortune bonus. Native explosion decay retained.",
       "property_checks": {
@@ -235,7 +235,7 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/golden_fern.json": {
+        "loot_tables/tel/lothlorien/blocks/golden_fern.json": {
           "counterpart": "minecraft:fern",
           "explosion_decay": true,
           "source": "Owner decision, docs/HARVEST.md; flower-like collectible override, not vanilla fern drop parity."
@@ -243,7 +243,7 @@
       },
       "reason": "Owner: collectible like a flower, overriding vanilla fern shears/seed harvesting. Retain fern material/fire and nonreplaceable placement."
     },
-    "lothlorien:great_mallorn_nut": {
+    "tel_lothlorien:great_mallorn_nut": {
       "profile": "sapling",
       "reason": "Preserve protected scripted great-tree growth marker.",
       "overrides": {
@@ -265,7 +265,7 @@
         }
       }
     },
-    "lothlorien:mallorn_blossom": {
+    "tel_lothlorien:mallorn_blossom": {
       "profile": "ground_cover",
       "reason": "Segmented Mallorn cover uses petal mining strength but deliberately retains dry organic cover fire behavior.",
       "overrides": {
@@ -289,7 +289,7 @@
         }
       }
     },
-    "lothlorien:mallorn_button": {
+    "tel_lothlorien:mallorn_button": {
       "profile": "wood_control",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -300,11 +300,11 @@
         }
       }
     },
-    "lothlorien:mallorn_door": {
+    "tel_lothlorien:mallorn_door": {
       "profile": "wood_door",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
     },
-    "lothlorien:mallorn_double_slab": {
+    "tel_lothlorien:mallorn_double_slab": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -317,22 +317,22 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/mallorn_double_slab.json": {
+        "loot_tables/tel/lothlorien/blocks/mallorn_double_slab.json": {
           "counterpart": "minecraft:oak_slab",
           "source": "Installed wool/concrete double-slab loot: set_count 2 then explosion_decay; references/harvest-explosion-loot.md.",
           "explosion_decay": true
         }
       }
     },
-    "lothlorien:mallorn_fence": {
+    "tel_lothlorien:mallorn_fence": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
     },
-    "lothlorien:mallorn_fence_gate": {
+    "tel_lothlorien:mallorn_fence_gate": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
     },
-    "lothlorien:mallorn_golden_leaves": {
+    "tel_lothlorien:mallorn_golden_leaves": {
       "profile": "leaves",
       "harvest": "Normal leaves: shears collect leaves; existing random stick/acorn pools remain, Silk Touch not yet implemented. Golden decorative leaves intentionally always self-drop; no decay.",
       "property_checks": {
@@ -350,7 +350,7 @@
         }
       }
     },
-    "lothlorien:mallorn_heartwood_button": {
+    "tel_lothlorien:mallorn_heartwood_button": {
       "profile": "wood_control",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -361,11 +361,11 @@
         }
       }
     },
-    "lothlorien:mallorn_heartwood_door": {
+    "tel_lothlorien:mallorn_heartwood_door": {
       "profile": "wood_door",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
     },
-    "lothlorien:mallorn_heartwood_double_slab": {
+    "tel_lothlorien:mallorn_heartwood_double_slab": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -378,22 +378,22 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/mallorn_heartwood_double_slab.json": {
+        "loot_tables/tel/lothlorien/blocks/mallorn_heartwood_double_slab.json": {
           "counterpart": "minecraft:oak_slab",
           "source": "Installed wool/concrete double-slab loot: set_count 2 then explosion_decay; references/harvest-explosion-loot.md.",
           "explosion_decay": true
         }
       }
     },
-    "lothlorien:mallorn_heartwood_fence": {
+    "tel_lothlorien:mallorn_heartwood_fence": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
     },
-    "lothlorien:mallorn_heartwood_fence_gate": {
+    "tel_lothlorien:mallorn_heartwood_fence_gate": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
     },
-    "lothlorien:mallorn_heartwood_planks": {
+    "tel_lothlorien:mallorn_heartwood_planks": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -406,11 +406,11 @@
         }
       }
     },
-    "lothlorien:mallorn_heartwood_pressure_plate": {
+    "tel_lothlorien:mallorn_heartwood_pressure_plate": {
       "profile": "wood_control",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
     },
-    "lothlorien:mallorn_heartwood_slab": {
+    "tel_lothlorien:mallorn_heartwood_slab": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -435,7 +435,7 @@
         }
       }
     },
-    "lothlorien:mallorn_heartwood_stairs": {
+    "tel_lothlorien:mallorn_heartwood_stairs": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -460,7 +460,7 @@
         }
       }
     },
-    "lothlorien:mallorn_heartwood_trapdoor": {
+    "tel_lothlorien:mallorn_heartwood_trapdoor": {
       "profile": "wood_door",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -498,7 +498,7 @@
         }
       }
     },
-    "lothlorien:mallorn_leaf_carpet": {
+    "tel_lothlorien:mallorn_leaf_carpet": {
       "profile": "ground_cover",
       "reason": "Segmented Mallorn cover uses petal mining strength but deliberately retains dry organic cover fire behavior.",
       "overrides": {
@@ -517,7 +517,7 @@
         }
       }
     },
-    "lothlorien:mallorn_leaves": {
+    "tel_lothlorien:mallorn_leaves": {
       "profile": "leaves",
       "harvest": "Shears/Silk Touch give exactly one leaf and suppress auxiliary pools. Sticks use Wiki Fortune chances 1/50,1/45,1/40,1/30 (IV+:1/10), count1-2; custom acorns use 2%,2.5%,10/3%,4% through Fortune III. Native explosion decay.",
       "property_checks": {
@@ -535,14 +535,14 @@
         }
       },
       "loot_checks": {
-        "loot_tables/blocks/mallorn_leaves.json": {
+        "loot_tables/tel/lothlorien/blocks/mallorn_leaves.json": {
           "counterpart": "minecraft:oak_leaves",
           "source": "references/harvest-explosion-loot.md; docs/HARVEST.md; owner custom acorn base plus relative sapling Fortune curve; Minecraft Wiki Fortune revision3821973/Leaves3810011.",
           "explosion_decay": true
         }
       }
     },
-    "lothlorien:mallorn_log": {
+    "tel_lothlorien:mallorn_log": {
       "profile": "wood_log",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -555,7 +555,7 @@
         }
       }
     },
-    "lothlorien:memorial_seed": {
+    "tel_lothlorien:memorial_seed": {
       "profile": "wood_log",
       "harvest": "Worldgen-only look-alike of the upright Mallorn log in natural memorials; its one-shot tick turns it into the log within a second of a player coming within simulation distance, before it can be reached (scripts/memorial_seed.js).",
       "property_checks": {
@@ -568,7 +568,7 @@
         }
       }
     },
-    "lothlorien:mallorn_planks": {
+    "tel_lothlorien:mallorn_planks": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -581,11 +581,11 @@
         }
       }
     },
-    "lothlorien:mallorn_pressure_plate": {
+    "tel_lothlorien:mallorn_pressure_plate": {
       "profile": "wood_control",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction."
     },
-    "lothlorien:mallorn_acorn": {
+    "tel_lothlorien:mallorn_acorn": {
       "profile": "sapling",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -596,7 +596,7 @@
         }
       }
     },
-    "lothlorien:mallorn_slab": {
+    "tel_lothlorien:mallorn_slab": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -621,7 +621,7 @@
         }
       }
     },
-    "lothlorien:mallorn_stairs": {
+    "tel_lothlorien:mallorn_stairs": {
       "profile": "wood_planks",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -646,7 +646,7 @@
         }
       }
     },
-    "lothlorien:mallorn_stripped_log": {
+    "tel_lothlorien:mallorn_stripped_log": {
       "profile": "wood_log",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -659,7 +659,7 @@
         }
       }
     },
-    "lothlorien:mallorn_stripped_wood": {
+    "tel_lothlorien:mallorn_stripped_wood": {
       "profile": "wood_log",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -672,7 +672,7 @@
         }
       }
     },
-    "lothlorien:mallorn_trapdoor": {
+    "tel_lothlorien:mallorn_trapdoor": {
       "profile": "wood_door",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -710,7 +710,7 @@
         }
       }
     },
-    "lothlorien:mallorn_wood": {
+    "tel_lothlorien:mallorn_wood": {
       "profile": "wood_log",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -723,7 +723,7 @@
         }
       }
     },
-    "lothlorien:chrysalis": {
+    "tel_lothlorien:chrysalis": {
       "profile": "flower",
       "harvest": "Instant, any tool or hand; native default self-drop at every stage, paused or not (owner: players move it).",
       "property_checks": {
@@ -734,7 +734,7 @@
         }
       }
     },
-    "lothlorien:nectar_bloom": {
+    "tel_lothlorien:nectar_bloom": {
       "profile": "flower",
       "harvest": "Owner exception: shears or Silk Touch collect exactly one bloom at every nectar stage; hand/other unenchanted tools do not. Exclusive native pools with explosion_decay; nectar filling/bottle interaction and material settings unchanged.",
       "property_checks": {
@@ -745,7 +745,7 @@
         }
       }
     },
-    "lothlorien:niphredil": {
+    "tel_lothlorien:niphredil": {
       "profile": "flower",
       "harvest": "Existing native loot and scripted family lifecycle retained; tool effectiveness adds no new harvest restriction.",
       "property_checks": {
@@ -756,7 +756,7 @@
         }
       }
     },
-    "lothlorien:star_canopy": {
+    "tel_lothlorien:star_canopy": {
       "profile": "stone_tiles",
       "harvest": "Owner policy: any tool or hand collects one tile; pickaxe is the efficient mining tool, not a collection requirement. Native self loot and explosion_decay remain authoritative; no scripted harvest gate. See docs/HARVEST.md.",
       "property_checks": {
@@ -769,7 +769,7 @@
         }
       }
     },
-    "lothlorien:western_corn": {
+    "tel_lothlorien:western_corn": {
       "profile": "crop",
       "harvest": "Wheat counterpart: young crop one custom seed; mature crop one custom grain and Binomial(3+Fortune, 8/15) custom seeds at standard Fortune I-III. Native explosion_decay follows each count. Custom identity and growth unchanged; Wiki-documented recipe, engine acceptance untested.",
       "property_checks": {

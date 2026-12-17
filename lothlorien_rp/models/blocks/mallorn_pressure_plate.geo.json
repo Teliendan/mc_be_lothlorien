@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.mallorn_pressure_plate",
+        "identifier": "geometry.tel_lothlorien.mallorn_pressure_plate",
         "texture_width": 16,
         "texture_height": 16
       },

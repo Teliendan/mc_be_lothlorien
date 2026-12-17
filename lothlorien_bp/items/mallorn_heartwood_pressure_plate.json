@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:mallorn_heartwood_pressure_plate",
+      "identifier": "tel_lothlorien:mallorn_heartwood_pressure_plate",
       "menu_category": {
         "category": "items",
         "group": "minecraft:itemGroup.name.pressurePlate"
@@ -10,7 +10,7 @@
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:mallorn_heartwood_pressure_plate",
+        "block": "tel_lothlorien:mallorn_heartwood_pressure_plate",
         "aligned_placement": true,
         "replace_block_item": true
       },

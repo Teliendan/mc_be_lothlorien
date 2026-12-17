@@ -85,7 +85,7 @@ against the sky; below, a painted mid rail, trunk and roots over vertical boards
 - **Falling-leaf particle** (`make_falling_leaf.py`): five 8x8 sprites drawn 0.10-0.14 blocks wide: each must read by silhouette.
 - **Western Corn** (`make_western_corn.py`, 8 stages): nodding ears with long silver awns (owner picked them over a plumed millet
   and a maize cob); only stage 7 (ripe) is gold, unmistakable from afar. The crop
-  uses `geometry.lothlorien.plant_cross` (the built-in cross flickered; fix *untested*).
+  uses `geometry.tel_lothlorien.plant_cross` (the built-in cross flickered; fix *untested*).
 - **Provisions** (`make_provisions.py`, also called by `make_deer.py`): salve = low 10 x 10 wide-mouth jar (a narrow vial is no
   place for salve); the empty Miruvor skin is a separate slack icon (`--only empty-miruvor-skin`); wrapped Lembas = cake half
   covered by one folded leaf, no string. Style: crisp binary alpha, top-left light.
@@ -108,7 +108,7 @@ against the sky; below, a painted mid rail, trunk and roots over vertical boards
   floor and ceiling are the wall cubes turned over (mirrored UVs, `uv_rotation`, format 1.21.0); wall back at +z.
 - Swan and squirrel: `make_swan_squirrel.py`.
 - **Spawn eggs** (`make_spawn_eggs.py`, `--sheet`): ten icons in the vanilla style (unicorn follows the horse egg); client entities
-  point at `lothlorien:spawn_egg_<mob>`.
+  point at `tel_lothlorien:spawn_egg_<mob>`.
 
 ## Key art: pack icon and promo banner
 

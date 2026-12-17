@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:mallorn_heartwood_slab",
+      "identifier": "tel_lothlorien:mallorn_heartwood_slab",
       "menu_category": {
         "category": "construction",
         "group": "minecraft:itemGroup.name.slab"
@@ -10,7 +10,7 @@
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:mallorn_heartwood_slab",
+        "block": "tel_lothlorien:mallorn_heartwood_slab",
         "aligned_placement": true,
         "replace_block_item": true
       },

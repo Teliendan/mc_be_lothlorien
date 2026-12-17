@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.mallorn_stairs_inner_left_top",
+        "identifier": "geometry.tel_lothlorien.mallorn_stairs_inner_left_top",
         "texture_width": 16,
         "texture_height": 16
       },

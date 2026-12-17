@@ -15,7 +15,7 @@ import { homeSite, HOME_MAX } from "./elf_rules.js";
 import { planPlanterPanels } from "./planter_panels.js";
 import { drive, pace, prefetchBox } from "./village_geom.js";
 
-const L = "lothlorien:", M = "minecraft:";
+const L = "tel_lothlorien:", M = "minecraft:";
 export const MARKER_LANTERN = `${L}elven_lantern_heartwood`;
 const DECK = new Set([`${L}mallorn_planks`, `${L}mallorn_heartwood_planks`]);
 const AIRS = new Set([`${M}air`, `${M}cave_air`, `${M}void_air`]);
@@ -102,7 +102,7 @@ export const HEALER_BANNER = { base: "white", baseId: 15, patterns: [
   { pattern: "curly_border", color: "light_gray", code: "cbo", colorId: 7 },
   { pattern: "flower", color: "white", code: "flo", colorId: 15 }] };
 export const BANNER_DESIGNS = { healer: HEALER_BANNER, watch: WATCH("silver", 7), lightblue: WATCH("light_blue", 12), white: WATCH("white", 15) };
-export const bannerStructure = (design, facing) => `${L}furnish/banner_${design}_${facing}`; // structures/lothlorien/furnish/banner_<design>_<facing>.mcstructure
+export const bannerStructure = (design, facing) => `${L}furnish/banner_${design}_${facing}`; // structures/tel_lothlorien/furnish/banner_<design>_<facing>.mcstructure
 // Planted flower pots and cushions are structures too (the plant of a pot is block entity data, a cushion is an actor with a colour: script can set neither).
 export const POT_PLANTS = ["empty", "elanor", "niphredil", "athelas", "golden_fern", "lily_of_the_valley", "cornflower", "blue_orchid", "allium", "azure_bluet", "white_tulip", "pink_tulip", "oxeye_daisy", "fern"];
 export const potPlantBlock = (name) => (name === "empty" ? null : /^(elanor|niphredil|athelas|golden_fern)$/.test(name) ? { name: `${L}${name}`, states: { [`${L}on_grass`]: false } } : { name: `${M}${name}`, states: {} });
@@ -262,7 +262,7 @@ export function furnishLayout(profession, frame, flipOverride = null) {
   return out;
 }
 
-const PASS = /^minecraft:(air|cave_air|void_air|wall_banner|pale_hanging_moss|moss_carpet|leaf_litter)$|^minecraft:light_block|carpet$|^lothlorien:elven_rope/;
+const PASS = /^minecraft:(air|cave_air|void_air|wall_banner|pale_hanging_moss|moss_carpet|leaf_litter)$|^minecraft:light_block|carpet$|^tel_lothlorien:elven_rope/;
 const ROOF = /leaves|_log$|_wood$|mallorn_wood$/;
 
 // -> { writes: [{ x, y, z, name, states }], banners: [{ x, y, z, structure, design }], structures: [{ x, y, z, structure, kind, name, states }], skipped: [group], flipped: bool }

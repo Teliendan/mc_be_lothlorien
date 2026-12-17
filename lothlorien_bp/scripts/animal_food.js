@@ -14,9 +14,9 @@ export function healAnimal(animal) {
 // animal's own `eat` event in rp/sounds.json (the engine default `random.eat` where it has none).
 const EAT = { sound: "random.eat", volume: [0.5, 1.1], pitch: [0.8, 1.2] };
 const MOUTH = {
-  [WHITE_DEER_ID]: { up: 1.6, ahead: 0.95, crumbs: "lothlorien:acorn_crumbs", ...EAT, sound: "mob.horse.eat", pitch: [0.9, 1.1] }, // like the deer
-  [SQUIRREL_ID]: { up: 0.28, ahead: 0.45, crumbs: "lothlorien:acorn_crumbs", ...EAT },
-  [UNICORN_ID]: { up: 1.6, ahead: 1.2, crumbs: "lothlorien:elanor_crumbs", sound: "mob.horse.eat", volume: [0.5, 1.5], pitch: [1.0, 1.2] },
+  [WHITE_DEER_ID]: { up: 1.6, ahead: 0.95, crumbs: "tel_lothlorien:acorn_crumbs", ...EAT, sound: "mob.horse.eat", pitch: [0.9, 1.1] }, // like the deer
+  [SQUIRREL_ID]: { up: 0.28, ahead: 0.45, crumbs: "tel_lothlorien:acorn_crumbs", ...EAT },
+  [UNICORN_ID]: { up: 1.6, ahead: 1.2, crumbs: "tel_lothlorien:elanor_crumbs", sound: "mob.horse.eat", volume: [0.5, 1.5], pitch: [1.0, 1.2] },
 };
 const between = ([low, high]) => low + Math.random() * (high - low);
 function munch(animal) {
@@ -50,12 +50,12 @@ export function eatHeldFood(player, animal, foodId) {
 // Native healable / breedable / ageable components own these interactions.
 // Only add persistence; breeders (swans) deliberately have no healable component.
 const FOODS = new Map([
-  ["lothlorien:songbird", new Set(GRAIN_ITEMS)],
-  ["lothlorien:butterfly", new Set(FLOWER_ITEMS)],
-  ["lothlorien:swan", new Set(GRAIN_ITEMS)],
+  ["tel_lothlorien:songbird", new Set(GRAIN_ITEMS)],
+  ["tel_lothlorien:butterfly", new Set(FLOWER_ITEMS)],
+  ["tel_lothlorien:swan", new Set(GRAIN_ITEMS)],
 ]);
 world.afterEvents.playerInteractWithEntity.subscribe(({ target, beforeItemStack, itemStack }) => {
   try {
-    if (FOODS.get(target.typeId)?.has((beforeItemStack ?? itemStack)?.typeId)) target.triggerEvent("lothlorien:fed");
+    if (FOODS.get(target.typeId)?.has((beforeItemStack ?? itemStack)?.typeId)) target.triggerEvent("tel_lothlorien:fed");
   } catch { /* animal unloaded */ }
 });

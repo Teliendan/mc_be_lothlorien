@@ -10,7 +10,7 @@ import { withSpot } from "./flora_table.js";
 // nothing on a timer. Remove this file and the patch once Mojang fixes the bug.
 // The same two placement routes give the four plants their off-centre spot (flora_table.js): native minecraft:random_offset
 // would move the grass top too. Once the bug is fixed that component replaces the spots (tools/make_flower_spots.py).
-export const ON_GRASS = "lothlorien:on_grass";
+export const ON_GRASS = "tel_lothlorien:on_grass";
 const GRASS = "minecraft:grass_block";
 const DIRT = "minecraft:dirt";
 
@@ -24,7 +24,7 @@ export function markOnGrass(block) {
 }
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("lothlorien:grass_overlay", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:grass_overlay", {
     beforeOnPlayerPlace(event) {
       event.permutationToPlace = withSpot(event.permutationToPlace, event.block);
       // A cover replaced by a cover (replaceable) leaves its dirt below: keep drawing the grass top.
@@ -43,7 +43,7 @@ world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation })
 
 // The covers are replaceable: another block placed into a grass-top cover's cell removes the cover without a break
 // event (onBreak skips replaced blocks). Remember the cell a click may replace; after that placement give the grass back.
-const REPLACEABLE = new Set(["lothlorien:mallorn_leaf_carpet", "lothlorien:mallorn_blossom"]);
+const REPLACEABLE = new Set(["tel_lothlorien:mallorn_leaf_carpet", "tel_lothlorien:mallorn_blossom"]);
 const pending = new Map(); // player id -> cell key
 world.beforeEvents.playerInteractWithBlock.subscribe(({ block, blockFace, player }) => {
   pending.delete(player.id);

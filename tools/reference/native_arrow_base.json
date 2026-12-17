@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:spike_arrow",
+      "identifier": "tel_lothlorien:spike_arrow",
       "runtime_identifier": "minecraft:arrow",
       "is_spawnable": false,
       "is_summonable": true

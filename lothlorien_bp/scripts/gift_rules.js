@@ -1,24 +1,24 @@
 // Balance values. Generators and runtime share this file; regenerate assets/tables after edits.
-export const BOW_ID = "lothlorien:bow";
-export const ARROW_ID = "lothlorien:galadhrim_arrow";
+export const BOW_ID = "tel_lothlorien:bow";
+export const ARROW_ID = "tel_lothlorien:galadhrim_arrow";
 export const BOW = { drawSeconds: 0.6, durability: 384, enchantability: 1, useSeconds: 3600,
   zoomFov: 60, zoomEaseSeconds: 0.6, watchTicks: 2 };
 export const ARROW = { recoveryChance: 1, rank: 2, guestPrice: [1, 8], friendPrice: [1, 10],
   lootWeight: 6, lootCount: { min: 4, max: 8 } };
 export const WORN_CHECK_TICKS = 5;
-export const CLOAK = { item: "lothlorien:elven_cloak", armor: 3, durability: 80,
+export const CLOAK = { item: "tel_lothlorien:elven_cloak", armor: 3, durability: 80,
   enchantability: 15, repairMaterial: "minecraft:string", repairFraction: 0.25, stillTicks: 20,
   moveTolerance: 0.025, effect: "invisibility", effectTicks: 10, amplifier: 0 };
-export const BELT = { item: "lothlorien:silver_belt", effect: "regeneration", effectTicks: 60,
+export const BELT = { item: "tel_lothlorien:silver_belt", effect: "regeneration", effectTicks: 60,
   amplifier: 0, healthFraction: 0.5 };
-export const PHIAL_ID = "lothlorien:phial_of_galadriel";
-export const PHIAL_LIGHT_BLOCK = "lothlorien:phial_light";
+export const PHIAL_ID = "tel_lothlorien:phial_of_galadriel";
+export const PHIAL_LIGHT_BLOCK = "tel_lothlorien:phial_light";
 export const PHIAL_LIGHT_LEVEL = 14;
 export const PHIAL_POLL_TICKS = 5;
 export const PHIAL_SPIDER_RADIUS = 8;
 export const PHIAL_SPIDER_FORCE = 0.8;
 export const PHIAL_MAX_SPIDERS = 24;
-export const PHIAL_TICK_NAME = "phial";         // named block tick of lothlorien:phial_light (<= 31 characters)
+export const PHIAL_TICK_NAME = "phial";         // named block tick of tel_lothlorien:phial_light (<= 31 characters)
 export const PHIAL_TICK_DELAY = 10;             // ticks between two looks of a light at the set of wanted cells
 export const PHIAL_SPIDER_TYPES = Object.freeze(["minecraft:spider", "minecraft:cave_spider"]);
 export const PHIAL_LIGHT_OFFSETS = Object.freeze([{ x: 0, y: 1, z: 0 }, { x: 0, y: 0, z: 0 }, { x: 0, y: 2, z: 0 }]);

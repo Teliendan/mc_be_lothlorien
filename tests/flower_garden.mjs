@@ -9,7 +9,7 @@ const garden = buildFlowerGarden(), { blocks } = garden;
 const get = (x, y, z) => blocks.get(`${x},${y},${z}`);
 const must = [[0, 0, -5], [-5, 0, 0], [5, 0, 0], [0, 0, 4], [3, 0, 5], [5, 0, 5]];
 const walk = checkWalk(get, { x0: -6, x1: 6, y0: -2, y1: 2, z0: -6, z1: 6 }, {
-  walkable: (name) => ["minecraft:grass_block", "lothlorien:mallorn_slab", "lothlorien:mallorn_stairs"].includes(name),
+  walkable: (name) => ["minecraft:grass_block", "tel_lothlorien:mallorn_slab", "tel_lothlorien:mallorn_stairs"].includes(name),
   collision: (b) => garden.flowers.some((p) => get(...p) === b) ? null : defaultCollision(b),
   must: must.map(([x, y, z]) => ({ x, y, z })),
 });
@@ -19,19 +19,19 @@ assert.equal(garden.flowers.length, 24);
 for (const [x, y, z] of garden.flowers) assert.equal(get(x, y - 1, z)?.name, "minecraft:grass_block");
 for (const [key, b] of blocks) {
   assert.ok(!/sapling|sprout/.test(b.name), "no planted trees in flower beds");
-  if (b.name === "lothlorien:mallorn_slab") {
+  if (b.name === "tel_lothlorien:mallorn_slab") {
     const [x, y, z] = key.split(",").map(Number);
     assert.equal(get(x, y - 1, z)?.name, "minecraft:grass_block", `edging is supported: ${key}`);
   }
 }
 // An open Mallorn trapdoor stands on the edge opposite its direction: each bench arm is flush with the seat.
-const arms = [...blocks].filter(([, b]) => b.name === "lothlorien:mallorn_trapdoor");
+const arms = [...blocks].filter(([, b]) => b.name === "tel_lothlorien:mallorn_trapdoor");
 assert.equal(arms.length, 2);
 for (const [key, b] of arms) {
   const [x, y, z] = key.split(",").map(Number);
   const [dx, dz] = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] }[b.states["minecraft:cardinal_direction"]];
-  assert.equal(b.states["lothlorien:open"], true);
-  assert.equal(get(x - dx, y, z - dz)?.name, "lothlorien:mallorn_stairs", `bench arm touches the seat: ${key}`);
+  assert.equal(b.states["tel_lothlorien:open"], true);
+  assert.equal(get(x - dx, y, z - dz)?.name, "tel_lothlorien:mallorn_stairs", `bench arm touches the seat: ${key}`);
 }
 assert.deepEqual(garden.entities, []);
 const encoded = toMcstructure(blocks, GARDEN.size, GARDEN.offset);
@@ -57,7 +57,7 @@ const loot = flowerGardenLoot(), nuts = loot.pools[0];
 assert.equal(nuts.rolls, 1);
 assert.equal(nuts.conditions, undefined);
 assert.equal(nuts.entries.length, 1);
-assert.equal(nuts.entries[0].name, "lothlorien:mallorn_acorn");
+assert.equal(nuts.entries[0].name, "tel_lothlorien:mallorn_acorn");
 assert.deepEqual(nuts.entries[0].functions, [{ function: "set_count", count: { min: 2, max: 5 } }]);
 assert.equal(loot.pools[2].rolls, 2, "a few flowers alongside nuts and supplies");
 for (const [i, name] of [[3, "minecraft:wooden_hoe"], [4, "minecraft:shears"]]) {
@@ -67,7 +67,7 @@ for (const [i, name] of [[3, "minecraft:wooden_hoe"], [4, "minecraft:shears"]]) 
     functions: [{ function: "set_count", count: 1 }] }], "both requested tools are guaranteed separately");
 }
 const asset = (path) => readFileSync(new URL(`../lothlorien_bp/${path}`, import.meta.url));
-assert.deepEqual(encoded.buffer, asset("structures/lothlorien/flower_garden_01.mcstructure"));
+assert.deepEqual(encoded.buffer, asset("structures/tel_lothlorien/flower_garden_01.mcstructure"));
 assert.deepEqual(loot, JSON.parse(asset(GARDEN.loot)));
 const feature = flowerGardenFeature(), rule = siteFeatureRule();
 assert.deepEqual(feature, JSON.parse(asset(GARDEN_FILES.feature)));
@@ -75,7 +75,7 @@ assert.deepEqual(rule, JSON.parse(asset(SITES.files.rule)));
 assert.deepEqual(siteSelectFeature(), JSON.parse(asset(SITES.files.select)));
 // owner: gardens and memorials share one lattice, one site per cell, 1:1
 assert.deepEqual(siteSelectFeature()["minecraft:weighted_random_feature"].features,
-  [[GARDEN.feature, 1], ["lothlorien:memorial_feature", 1]]);
+  [[GARDEN.feature, 1], ["tel_lothlorien:memorial_feature", 1]]);
 assert.ok(!readdirSync(new URL("../lothlorien_bp/feature_rules/", import.meta.url)).some((n) => /garden|memorial/.test(n)),
   "no per-feature rule: one site rule places both");
 assert.ok(!readdirSync(new URL("../lothlorien_bp/worldgen/structure_sets/", import.meta.url)).includes("garden_sites.json"));
@@ -99,7 +99,7 @@ const dist = rule["minecraft:feature_rules"].distribution, cond = rule["minecraf
 assert.equal(dist.y, "query.heightmap(variable.worldx, variable.worldz) - 1");
 assert.equal(cond.placement_pass, "before_surface_pass");
 assert.equal(rule["minecraft:feature_rules"].description.places_feature, SITES.select);
-assert.deepEqual(cond["minecraft:biome_filter"], [{ test: "has_biome_tag", value: "lothlorien" }], "same biome eligibility as the old garden");
+assert.deepEqual(cond["minecraft:biome_filter"], [{ test: "has_biome_tag", value: "tel_lothlorien" }], "same biome eligibility as the old garden");
 // the whole box plus the adjustment stays in one chunk for every centre in the extent (all four facings are the same box)
 const half = (GARDEN.size[0] - 1) / 2 + f.adjustment_radius;
 for (const c of SITES.extent) assert.ok(c - half >= 0 && c + half <= 15, `centre ${c} keeps the footprint in its chunk`);
@@ -123,7 +123,7 @@ const treeSet = JSON.parse(asset("worldgen/structure_sets/giant_mallorn.json"))[
 assert.deepEqual(treeSet.placement, { type: "minecraft:random_spread", salt: 518204731,
   separation: 2, spacing: 6, spread_type: "linear" }, "existing big-tree placement rate and grid remain unchanged");
 // shipped template: grass row at ground_level, 3 deep soil, nothing else underground
-const shipped = readNbt(asset("structures/lothlorien/flower_garden_01.mcstructure"));
+const shipped = readNbt(asset("structures/tel_lothlorien/flower_garden_01.mcstructure"));
 assert.deepEqual(shipped.size, GARDEN.size);
 const shippedPalette = shipped.structure.palette.default.block_palette;
 const [, sy, sz] = shipped.size;

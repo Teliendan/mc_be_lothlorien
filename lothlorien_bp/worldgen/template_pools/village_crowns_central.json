@@ -2,13 +2,13 @@
   "format_version": "1.21.100",
   "minecraft:template_pool": {
     "description": {
-      "identifier": "lothlorien:village/crowns_central"
+      "identifier": "tel_lothlorien:village/crowns_central"
     },
     "elements": [
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/crown_central_a",
+          "location": "tel_lothlorien/village/crown_central_a",
           "projection": "rigid"
         },
         "weight": 2
@@ -16,12 +16,12 @@
       {
         "element": {
           "element_type": "minecraft:single_pool_element",
-          "location": "lothlorien/village/crown_central_b",
+          "location": "tel_lothlorien/village/crown_central_b",
           "projection": "rigid"
         },
         "weight": 1
       }
     ],
-    "fallback": "lothlorien:village/crowns_small"
+    "fallback": "tel_lothlorien:village/crowns_small"
   }
 }

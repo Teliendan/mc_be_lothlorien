@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.mallorn_leaf_cube",
+        "identifier": "geometry.tel_lothlorien.mallorn_leaf_cube",
         "texture_width": 16,
         "texture_height": 16
       },

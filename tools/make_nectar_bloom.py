@@ -3,11 +3,11 @@
     python -B mods/lothlorien/tools/make_nectar_bloom.py
 
 Output (overwritten every run): lothlorien_bp/blocks/nectar_bloom.json, items/nectar_bloom.json,
-loot_tables/blocks/nectar_bloom.json, lothlorien_rp/textures/blocks/nectar_bloom_0..3.png and
-textures/items/nectar_bloom.png. The atlas and lang lines are written once by hand (see the notes).
+loot_tables/tel/lothlorien/blocks/nectar_bloom.json, lothlorien_rp/textures/blocks/nectar_bloom_0..3.png and
+textures/tel/lothlorien/items/nectar_bloom.png. The atlas and lang lines are written once by hand (see the notes).
 
 The bloom hangs under a full block face (vanilla spore blossom analogue): three golden flowers on stems from the
-top of a crossed-plane model. State `lothlorien:nectar` 0-3 = dry, budding, open, full; at 3 a golden drop hangs below.
+top of a crossed-plane model. State `tel_lothlorien:nectar` 0-3 = dry, budding, open, full; at 3 a golden drop hangs below.
 """
 import json
 import sys
@@ -19,7 +19,7 @@ from block_fmt import FMT, mining  # noqa: E402
 
 MOD = Path(__file__).resolve().parents[1]
 BP, RP = MOD / "lothlorien_bp", MOD / "lothlorien_rp"
-NS = "lothlorien"
+NS = "tel_lothlorien"
 STAGES = 4
 
 CLEAR = (0, 0, 0, 0)
@@ -95,7 +95,7 @@ def block():
             "minecraft:map_color": "#007c00",  # every vanilla flower on maps
             "minecraft:geometry": {"identifier": f"geometry.{NS}.plant_cross"},
             "minecraft:material_instances": material(0),
-            "minecraft:loot": "loot_tables/blocks/nectar_bloom.json",
+            "minecraft:loot": "loot_tables/tel/lothlorien/blocks/nectar_bloom.json",
             "minecraft:placement_filter": {"conditions": [{"allowed_faces": ["down"], "block_filter": HANG_ON}]},
             f"{NS}:nectar_bloom": {},
             # key order of the committed file; configure_support fills the values (movable, motion_support,
@@ -133,13 +133,13 @@ def loot():
 
 def main():
     for s in range(STAGES):
-        (RP / "textures/blocks").mkdir(parents=True, exist_ok=True)
-        texture(s).save(RP / f"textures/blocks/nectar_bloom_{s}.png")
-    (RP / "textures/items").mkdir(parents=True, exist_ok=True)
-    texture(3).save(RP / "textures/items/nectar_bloom.png")
+        (RP / "textures/tel/lothlorien/blocks").mkdir(parents=True, exist_ok=True)
+        texture(s).save(RP / f"textures/tel/lothlorien/blocks/nectar_bloom_{s}.png")
+    (RP / "textures/tel/lothlorien/items").mkdir(parents=True, exist_ok=True)
+    texture(3).save(RP / "textures/tel/lothlorien/items/nectar_bloom.png")
     dump(BP / "blocks/nectar_bloom.json", block())
     dump(BP / "items/nectar_bloom.json", item())
-    dump(BP / "loot_tables/blocks/nectar_bloom.json", loot())
+    dump(BP / "loot_tables/tel/lothlorien/blocks/nectar_bloom.json", loot())
     print("nectar bloom written")
 
 

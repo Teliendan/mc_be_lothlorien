@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.lothlorien.mallorn_boat.turn": {
+    "animation.tel_lothlorien.mallorn_boat.turn": {
       "loop": true,
       "bones": {
         "hull": {
@@ -10,7 +10,7 @@
         }
       }
     },
-    "animation.lothlorien.mallorn_boat.row": {
+    "animation.tel_lothlorien.mallorn_boat.row": {
       "loop": true,
       "bones": {
         "paddle_left": {
@@ -21,7 +21,7 @@
         }
       }
     },
-    "animation.lothlorien.mallorn_boat.wobble": {
+    "animation.tel_lothlorien.mallorn_boat.wobble": {
       "loop": true,
       "bones": {
         "hull": {

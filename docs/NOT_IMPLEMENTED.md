@@ -36,6 +36,6 @@ Read this before starting any of them, so nobody researches a dead end again or 
 
 ## Redstone
 
-`onRedstoneUpdate` also fires on placement and chunk load, so a plain toggle misbehaves. `lothlorien:redstone_toggle` in
-`scripts/blocks.js` stores the last power state it acted on (`lothlorien:powered`) and reacts only to a change; for a door either powered half
+`onRedstoneUpdate` also fires on placement and chunk load, so a plain toggle misbehaves. `tel_lothlorien:redstone_toggle` in
+`scripts/blocks.js` stores the last power state it acted on (`tel_lothlorien:powered`) and reacts only to a change; for a door either powered half
 counts (`getParts()`). `minecraft:redstone_consumer` stops a block conducting redstone, which is right for these thin blocks.

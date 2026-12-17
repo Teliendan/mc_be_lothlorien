@@ -2,12 +2,12 @@
   "format_version": "1.12",
   "minecraft:recipe_furnace": {
     "description": {
-      "identifier": "lothlorien:furnace_mallorn_stripped_log"
+      "identifier": "tel_lothlorien:furnace_mallorn_stripped_log"
     },
     "tags": [
       "furnace"
     ],
-    "input": "lothlorien:mallorn_stripped_log",
+    "input": "tel_lothlorien:mallorn_stripped_log",
     "output": "minecraft:charcoal"
   }
 }

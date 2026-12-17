@@ -1,30 +1,30 @@
 {
   "format_version": "1.14.0",
   "sound_definitions": {
-    "ambient.lothlorien.shrine": {
+    "ambient.tel_lothlorien.shrine": {
       "category": "ambient",
       "min_distance": 3.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/ambient/lothlorien/shrine_tone_1",
-        "sounds/ambient/lothlorien/shrine_tone_2",
-        "sounds/ambient/lothlorien/shrine_tone_3",
-        "sounds/ambient/lothlorien/shrine_tone_4",
-        "sounds/ambient/lothlorien/shrine_bell"
+        "sounds/tel/lothlorien/ambient/shrine_tone_1",
+        "sounds/tel/lothlorien/ambient/shrine_tone_2",
+        "sounds/tel/lothlorien/ambient/shrine_tone_3",
+        "sounds/tel/lothlorien/ambient/shrine_tone_4",
+        "sounds/tel/lothlorien/ambient/shrine_bell"
       ]
     },
-    "ambient.lothlorien.memorial": {
+    "ambient.tel_lothlorien.memorial": {
       "category": "ambient",
       "min_distance": 3.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/ambient/lothlorien/memorial_tones_1",
-        "sounds/ambient/lothlorien/memorial_tones_2",
-        "sounds/ambient/lothlorien/memorial_harp_1",
-        "sounds/ambient/lothlorien/memorial_harp_2"
+        "sounds/tel/lothlorien/ambient/memorial_tones_1",
+        "sounds/tel/lothlorien/ambient/memorial_tones_2",
+        "sounds/tel/lothlorien/ambient/memorial_harp_1",
+        "sounds/tel/lothlorien/ambient/memorial_harp_2"
       ]
     },
-    "ambient.lothlorien.forest.additions": {
+    "ambient.tel_lothlorien.forest.additions": {
       "category": "ambient",
       "sounds": [
         {
@@ -172,105 +172,105 @@
           "weight": 1
         },
         {
-          "name": "sounds/music/lothlorien/village_rest",
+          "name": "sounds/tel/lothlorien/music/village_rest",
           "is3D": false,
           "volume": 0.0,
           "weight": 168
         }
       ]
     },
-    "music.lothlorien.village.1": {
+    "music.tel_lothlorien.village.1": {
       "category": "music",
       "sounds": [
         {
-          "name": "sounds/music/lothlorien/village_1",
+          "name": "sounds/tel/lothlorien/music/village_1",
           "stream": true,
           "volume": 0.5
         }
       ]
     },
-    "music.lothlorien.village.2": {
+    "music.tel_lothlorien.village.2": {
       "category": "music",
       "sounds": [
         {
-          "name": "sounds/music/lothlorien/village_2",
+          "name": "sounds/tel/lothlorien/music/village_2",
           "stream": true,
           "volume": 0.5
         }
       ]
     },
-    "music.lothlorien.village.3": {
+    "music.tel_lothlorien.village.3": {
       "category": "music",
       "sounds": [
         {
-          "name": "sounds/music/lothlorien/village_3",
+          "name": "sounds/tel/lothlorien/music/village_3",
           "stream": true,
           "volume": 0.5
         }
       ]
     },
-    "music.lothlorien.village.4": {
+    "music.tel_lothlorien.village.4": {
       "category": "music",
       "sounds": [
         {
-          "name": "sounds/music/lothlorien/village_4",
+          "name": "sounds/tel/lothlorien/music/village_4",
           "stream": true,
           "volume": 0.5
         }
       ]
     },
-    "music.lothlorien.village.5": {
+    "music.tel_lothlorien.village.5": {
       "category": "music",
       "sounds": [
         {
-          "name": "sounds/music/lothlorien/village_5",
+          "name": "sounds/tel/lothlorien/music/village_5",
           "stream": true,
           "volume": 0.5
         }
       ]
     },
-    "music.lothlorien.village.6": {
+    "music.tel_lothlorien.village.6": {
       "category": "music",
       "sounds": [
         {
-          "name": "sounds/music/lothlorien/village_6",
+          "name": "sounds/tel/lothlorien/music/village_6",
           "stream": true,
           "volume": 0.5
         }
       ]
     },
-    "music.lothlorien.village_rest": {
+    "music.tel_lothlorien.village_rest": {
       "category": "music",
       "sounds": [
         {
-          "name": "sounds/music/lothlorien/village_rest",
+          "name": "sounds/tel/lothlorien/music/village_rest",
           "stream": true,
           "volume": 0.0
         }
       ]
     },
-    "mob.lothlorien.songbird.ambient": {
+    "mob.tel_lothlorien.songbird.ambient": {
       "category": "neutral",
       "sounds": [
-        "sounds/mob/lothlorien/songbird/ambient2",
-        "sounds/mob/lothlorien/songbird/ambient3"
+        "sounds/tel/lothlorien/mob/songbird/ambient2",
+        "sounds/tel/lothlorien/mob/songbird/ambient3"
       ]
     },
-    "mob.lothlorien.deer.ambient": {
+    "mob.tel_lothlorien.deer.ambient": {
       "category": "neutral",
       "sounds": [
-        "sounds/mob/lothlorien/deer/ambient1",
-        "sounds/mob/lothlorien/deer/ambient2"
+        "sounds/tel/lothlorien/mob/deer/ambient1",
+        "sounds/tel/lothlorien/mob/deer/ambient2"
       ]
     },
-    "mob.lothlorien.swan.ambient": {
+    "mob.tel_lothlorien.swan.ambient": {
       "category": "neutral",
       "sounds": [
-        "sounds/mob/lothlorien/swan/ambient1",
-        "sounds/mob/lothlorien/swan/ambient2"
+        "sounds/tel/lothlorien/mob/swan/ambient1",
+        "sounds/tel/lothlorien/mob/swan/ambient2"
       ]
     },
-    "mob.lothlorien.squirrel.dig": {
+    "mob.tel_lothlorien.squirrel.dig": {
       "category": "neutral",
       "sounds": [
         {
@@ -295,7 +295,7 @@
         }
       ]
     },
-    "mob.lothlorien.unicorn.jump": {
+    "mob.tel_lothlorien.unicorn.jump": {
       "category": "neutral",
       "sounds": [
         {
@@ -305,7 +305,7 @@
         }
       ]
     },
-    "mob.lothlorien.unicorn.land": {
+    "mob.tel_lothlorien.unicorn.land": {
       "category": "neutral",
       "sounds": [
         {
@@ -315,197 +315,197 @@
         }
       ]
     },
-    "lothlorien.voice.opening_neutral": {
+    "tel_lothlorien.voice.opening_neutral": {
       "category": "neutral",
       "sounds": [
         {
-          "name": "sounds/voice/lothlorien/mae_govannen",
+          "name": "sounds/tel/lothlorien/voice/mae_govannen",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/suilad",
+          "name": "sounds/tel/lothlorien/voice/suilad",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/tolo",
+          "name": "sounds/tel/lothlorien/voice/tolo",
           "weight": 1
         }
       ]
     },
-    "lothlorien.voice.opening_warm": {
+    "tel_lothlorien.voice.opening_warm": {
       "category": "neutral",
       "sounds": [
         {
-          "name": "sounds/voice/lothlorien/mae_govannen_mellon",
+          "name": "sounds/tel/lothlorien/voice/mae_govannen_mellon",
           "weight": 2
         },
         {
-          "name": "sounds/voice/lothlorien/suilad_mellon_1",
+          "name": "sounds/tel/lothlorien/voice/suilad_mellon_1",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/suilad_mellon_2",
+          "name": "sounds/tel/lothlorien/voice/suilad_mellon_2",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/tolo_mellon",
-          "weight": 2
-        }
-      ]
-    },
-    "lothlorien.voice.trade_positive": {
-      "category": "neutral",
-      "sounds": [
-        {
-          "name": "sounds/voice/lothlorien/ma_1",
-          "weight": 1
-        },
-        {
-          "name": "sounds/voice/lothlorien/ma_2",
-          "weight": 1
-        },
-        {
-          "name": "sounds/voice/lothlorien/mae_1",
-          "weight": 1
-        },
-        {
-          "name": "sounds/voice/lothlorien/mae_2",
-          "weight": 1
-        }
-      ]
-    },
-    "lothlorien.voice.explain": {
-      "category": "neutral",
-      "sounds": [
-        {
-          "name": "sounds/voice/lothlorien/lasto_1",
-          "weight": 1
-        },
-        {
-          "name": "sounds/voice/lothlorien/lasto_2",
-          "weight": 1
-        },
-        {
-          "name": "sounds/voice/lothlorien/lasto_beth_lammen",
-          "weight": 2
-        },
-        {
-          "name": "sounds/voice/lothlorien/tolo_a_lasto",
+          "name": "sounds/tel/lothlorien/voice/tolo_mellon",
           "weight": 2
         }
       ]
     },
-    "lothlorien.voice.task_taken": {
+    "tel_lothlorien.voice.trade_positive": {
       "category": "neutral",
       "sounds": [
         {
-          "name": "sounds/voice/lothlorien/caro_mae",
-          "weight": 2
-        },
-        {
-          "name": "sounds/voice/lothlorien/dandolo_1",
+          "name": "sounds/tel/lothlorien/voice/ma_1",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/dandolo_2",
+          "name": "sounds/tel/lothlorien/voice/ma_2",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/mae_1",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/mae_2",
           "weight": 1
         }
       ]
     },
-    "lothlorien.voice.completion": {
+    "tel_lothlorien.voice.explain": {
       "category": "neutral",
       "sounds": [
         {
-          "name": "sounds/voice/lothlorien/ma_1",
+          "name": "sounds/tel/lothlorien/voice/lasto_1",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/ma_2",
+          "name": "sounds/tel/lothlorien/voice/lasto_2",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/mae_1",
-          "weight": 1
-        },
-        {
-          "name": "sounds/voice/lothlorien/mae_2",
-          "weight": 1
-        },
-        {
-          "name": "sounds/voice/lothlorien/mae_garnen",
+          "name": "sounds/tel/lothlorien/voice/lasto_beth_lammen",
           "weight": 2
-        }
-      ]
-    },
-    "lothlorien.voice.refuse_speak": {
-      "category": "neutral",
-      "sounds": [
-        {
-          "name": "sounds/voice/lothlorien/avon_1",
-          "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/avon_2",
-          "weight": 1
-        },
-        {
-          "name": "sounds/voice/lothlorien/avam",
+          "name": "sounds/tel/lothlorien/voice/tolo_a_lasto",
           "weight": 2
         }
       ]
     },
-    "lothlorien.voice.combat_start": {
+    "tel_lothlorien.voice.task_taken": {
       "category": "neutral",
       "sounds": [
         {
-          "name": "sounds/voice/lothlorien/daro",
+          "name": "sounds/tel/lothlorien/voice/caro_mae",
+          "weight": 2
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/dandolo_1",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/baw",
-          "weight": 1
-        },
-        {
-          "name": "sounds/voice/lothlorien/avo_garo",
+          "name": "sounds/tel/lothlorien/voice/dandolo_2",
           "weight": 1
         }
       ]
     },
-    "lothlorien.voice.healing": {
+    "tel_lothlorien.voice.completion": {
       "category": "neutral",
       "sounds": [
         {
-          "name": "sounds/voice/lothlorien/cuio_mae_1",
+          "name": "sounds/tel/lothlorien/voice/ma_1",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/cuio_mae_2",
+          "name": "sounds/tel/lothlorien/voice/ma_2",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/cuio_mae_3",
+          "name": "sounds/tel/lothlorien/voice/mae_1",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/mae_2",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/mae_garnen",
+          "weight": 2
+        }
+      ]
+    },
+    "tel_lothlorien.voice.refuse_speak": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/tel/lothlorien/voice/avon_1",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/avon_2",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/avam",
+          "weight": 2
+        }
+      ]
+    },
+    "tel_lothlorien.voice.combat_start": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/tel/lothlorien/voice/daro",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/baw",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/avo_garo",
           "weight": 1
         }
       ]
     },
-    "lothlorien.voice.thanks": {
+    "tel_lothlorien.voice.healing": {
       "category": "neutral",
       "sounds": [
         {
-          "name": "sounds/voice/lothlorien/annon_allen_1",
+          "name": "sounds/tel/lothlorien/voice/cuio_mae_1",
           "weight": 1
         },
         {
-          "name": "sounds/voice/lothlorien/annon_allen_2",
+          "name": "sounds/tel/lothlorien/voice/cuio_mae_2",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/cuio_mae_3",
           "weight": 1
         }
       ]
     },
-    "lothlorien.voice.thanks_warm": {
+    "tel_lothlorien.voice.thanks": {
       "category": "neutral",
       "sounds": [
         {
-          "name": "sounds/voice/lothlorien/annon_allen_mellon",
+          "name": "sounds/tel/lothlorien/voice/annon_allen_1",
+          "weight": 1
+        },
+        {
+          "name": "sounds/tel/lothlorien/voice/annon_allen_2",
+          "weight": 1
+        }
+      ]
+    },
+    "tel_lothlorien.voice.thanks_warm": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/tel/lothlorien/voice/annon_allen_mellon",
           "weight": 1
         }
       ]

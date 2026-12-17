@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "render_controllers": {
-    "controller.render.lothlorien.songbird": {
+    "controller.render.tel_lothlorien.songbird": {
       "geometry": "Geometry.default",
       "materials": [
         {
@@ -9,7 +9,7 @@
         }
       ],
       "textures": [
-        "query.property('lothlorien:plumage') == 'yellow' ? Texture.yellow : (query.property('lothlorien:plumage') == 'pink' ? Texture.pink : Texture.blue)"
+        "query.property('tel_lothlorien:plumage') == 'yellow' ? Texture.yellow : (query.property('tel_lothlorien:plumage') == 'pink' ? Texture.pink : Texture.blue)"
       ]
     }
   }

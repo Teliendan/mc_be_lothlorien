@@ -7,7 +7,7 @@
 //       minecraft:light_block_N emit, they stay invisible), bg ([r,g,b]), leaves (false hides leaves, as the flat renderer's default), quiet (no warning print).
 // Textures: vanilla ones are downloaded once from Mojang's public bedrock-samples repo at the one pinned commit (workspace reference/vanilla-pin.json)
 // into temp/texture_cache/<tag>/ (PNG/JSON only, nothing executed); mod blocks
-// (lothlorien:*) are read from lothlorien_bp/blocks/*.json (material_instances) + lothlorien_rp/textures/terrain_texture.json. Flipbooks use their first frame.
+// (tel_lothlorien:*) are read from lothlorien_bp/blocks/*.json (material_instances) + lothlorien_rp/textures/terrain_texture.json. Flipbooks use their first frame.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, rmSync, readdirSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { encodePng } from "./png.mjs";
@@ -19,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PIN = JSON.parse(readFileSync(join(ROOT, "..", "..", "reference", "vanilla-pin.json"), "utf8")); // the one vanilla pin
 const CACHE = join(ROOT, "..", "..", "temp", "texture_cache", PIN.tag) + "/";
 const RAW = `https://raw.githubusercontent.com/${PIN.repository}/${PIN.commit}/resource_pack/`;
-const MOD_NS = "lothlorien:";
+const MOD_NS = "tel_lothlorien:";
 
 // ---- PNG / TGA decode, PNG encode (pure JS; only these two formats are ever parsed from downloads) ------------------------
 export function decodePng(buf) {
@@ -217,7 +217,7 @@ function blockTextures(n, st) {
       const set = {}, side = typeof tx === "string" ? tx : tx.side ?? tx.north ?? tx.up;
       for (const f of FACES) {
         const short = typeof tx === "string" ? tx : tx[f] ?? (f === "up" || f === "down" ? tx.side : tx.side) ?? side;
-        const path = terrainPath(terrain, short, tip) ?? (terrain[short] ? null : `textures/blocks/${short}`);
+        const path = terrainPath(terrain, short, tip) ?? (terrain[short] ? null : `textures/tel/lothlorien/blocks/${short}`);
         const img = path ? loadImage(path, false) : null;
         if (img) set[f] = { img, tint: tintOf(name, f), tintGrey: (name === "grass_block" || name === "grass") && f !== "up" && f !== "down", blend: /^(flowing_)?water$/.test(name) || /glass$|^ice$|glass_pane$/.test(name) };
       }
@@ -251,7 +251,7 @@ const NB = { up: [0, 1, 0], down: [0, -1, 0], north: [0, 0, -1], south: [0, 0, 1
 const ints = ["east", "west", "south", "north"];
 const cardinal = (st) => st?.["minecraft:cardinal_direction"] ?? (typeof st?.weirdo_direction === "number" ? ints[st.weirdo_direction] : typeof st?.direction === "number" ? ints[st.direction] : typeof st?.facing_direction === "number" ? ["down", "up", "north", "south", "west", "east"][st.facing_direction] : undefined) ?? "south";
 const isTop = (st) => st?.["minecraft:vertical_half"] === "top" || st?.upside_down_bit === true || st?.top_slot_bit === true;
-const isOpen = (st) => [true,1].includes(st?.["lothlorien:open"]) || [true,1].includes(st?.open_bit); // parsed NBT byte states are 0/1
+const isOpen = (st) => [true,1].includes(st?.["tel_lothlorien:open"]) || [true,1].includes(st?.open_bit); // parsed NBT byte states are 0/1
 
 // ---- banners (block data `banner` = { base, patterns: [{ pattern, color }] }, as the generator writes them; piece files carry none: the owner's watch design) ----
 const DYE = { white: [233, 236, 236], light_gray: [142, 142, 134], silver: [142, 142, 134], gray: [62, 68, 71], black: [20, 21, 25], brown: [114, 71, 40], red: [160, 39, 34], orange: [240, 118, 19], yellow: [248, 198, 39],

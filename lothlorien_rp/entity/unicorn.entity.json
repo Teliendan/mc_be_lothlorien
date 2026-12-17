@@ -2,29 +2,29 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:unicorn",
+      "identifier": "tel_lothlorien:unicorn",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/unicorn/unicorn"
+        "default": "textures/tel/lothlorien/entity/unicorn/unicorn"
       },
       "geometry": {
-        "default": "geometry.lothlorien.unicorn"
+        "default": "geometry.tel_lothlorien.unicorn"
       },
       "animations": {
-        "walk": "animation.lothlorien.unicorn.walk",
-        "look_at_player": "animation.lothlorien.unicorn.look_at_player",
-        "eat": "animation.lothlorien.unicorn.eat",
-        "leap": "animation.lothlorien.unicorn.leap",
-        "tail": "animation.lothlorien.unicorn.tail",
-        "gallop_breath": "animation.lothlorien.unicorn.gallop_breath",
-        "leap_sounds": "controller.animation.lothlorien.unicorn.leap_sounds",
-        "gallop_breath_controller": "controller.animation.lothlorien.unicorn.gallop_breath"
+        "walk": "animation.tel_lothlorien.unicorn.walk",
+        "look_at_player": "animation.tel_lothlorien.unicorn.look_at_player",
+        "eat": "animation.tel_lothlorien.unicorn.eat",
+        "leap": "animation.tel_lothlorien.unicorn.leap",
+        "tail": "animation.tel_lothlorien.unicorn.tail",
+        "gallop_breath": "animation.tel_lothlorien.unicorn.gallop_breath",
+        "leap_sounds": "controller.animation.tel_lothlorien.unicorn.leap_sounds",
+        "gallop_breath_controller": "controller.animation.tel_lothlorien.unicorn.gallop_breath"
       },
       "sound_effects": {
-        "jump": "mob.lothlorien.unicorn.jump",
-        "land": "mob.lothlorien.unicorn.land",
+        "jump": "mob.tel_lothlorien.unicorn.jump",
+        "land": "mob.tel_lothlorien.unicorn.land",
         "breathe": "mob.horse.breathe"
       },
       "scripts": {
@@ -56,10 +56,10 @@
         ]
       },
       "render_controllers": [
-        "controller.render.lothlorien.unicorn"
+        "controller.render.tel_lothlorien.unicorn"
       ],
       "spawn_egg": {
-        "texture": "lothlorien:spawn_egg_unicorn"
+        "texture": "tel_lothlorien:spawn_egg_unicorn"
       }
     }
   }

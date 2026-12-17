@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:memorial_seed",
+      "identifier": "tel_lothlorien:memorial_seed",
       "menu_category": {
         "category": "none"
       }
@@ -37,15 +37,15 @@
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_log_side",
+          "texture": "tel_lothlorien:mallorn_log_side",
           "render_method": "opaque"
         },
         "up": {
-          "texture": "lothlorien:mallorn_log_top",
+          "texture": "tel_lothlorien:mallorn_log_top",
           "render_method": "opaque"
         },
         "down": {
-          "texture": "lothlorien:mallorn_log_top",
+          "texture": "tel_lothlorien:mallorn_log_top",
           "render_method": "opaque"
         }
       },
@@ -68,7 +68,7 @@
         ],
         "looping": false
       },
-      "lothlorien:memorial_seed": {}
+      "tel_lothlorien:memorial_seed": {}
     }
   }
 }

@@ -28,15 +28,15 @@ export const SILVER_WATCH = {
 
 export const LOOT = {
   provisions: [
-    ["lothlorien:miruvor", 3, 1, 2], ["lothlorien:lembas_wrapped", 2, 1, 1],
+    ["tel_lothlorien:miruvor", 3, 1, 2], ["tel_lothlorien:lembas_wrapped", 2, 1, 1],
   ],
   supplyRolls: { min: 3, max: 5 },
   supplies: [
-    ["lothlorien:athelas", 4, 1, 3], ["lothlorien:athelas_salve", 1, 1, 1],
-    ["lothlorien:western_corn_grain", 2, 2, 4], ["lothlorien:western_corn_seeds", 4, 1, 3],
-    ["lothlorien:mallorn_acorn", 2, 1, 2], ["minecraft:emerald", 4, 2, 6],
-    ["lothlorien:deer_antler", 2, 1, 1], [ARROW_ID, ARROW.lootWeight, ARROW.lootCount.min, ARROW.lootCount.max],
-    ["lothlorien:mallorn_nectar", 2, 1, 2], ["lothlorien:elven_rope", 2, 1, 4],
+    ["tel_lothlorien:athelas", 4, 1, 3], ["tel_lothlorien:athelas_salve", 1, 1, 1],
+    ["tel_lothlorien:western_corn_grain", 2, 2, 4], ["tel_lothlorien:western_corn_seeds", 4, 1, 3],
+    ["tel_lothlorien:mallorn_acorn", 2, 1, 2], ["minecraft:emerald", 4, 2, 6],
+    ["tel_lothlorien:deer_antler", 2, 1, 1], [ARROW_ID, ARROW.lootWeight, ARROW.lootCount.min, ARROW.lootCount.max],
+    ["tel_lothlorien:mallorn_nectar", 2, 1, 2], ["tel_lothlorien:elven_rope", 2, 1, 4],
   ],
   shieldWeight: 3, emptyWeight: 3, // owner's loot edit: one native patterned shield in 50% of chests
 };

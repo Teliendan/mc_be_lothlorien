@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:swan_meat_cooked",
+      "identifier": "tel_lothlorien:swan_meat_cooked",
       "menu_category": {
         "category": "equipment",
         "group": "minecraft:itemGroup.name.cookedFood"
       }
     },
     "components": {
-      "minecraft:icon": "lothlorien:swan_meat_cooked",
+      "minecraft:icon": "tel_lothlorien:swan_meat_cooked",
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
         "use_duration": 1.6,

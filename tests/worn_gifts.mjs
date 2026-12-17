@@ -277,7 +277,7 @@ for (const name of ["elven_cloak", "silver_belt"]) {
     wornBoneNames.add(bone.name);
   }
   const attachable = json(`../lothlorien_rp/attachables/${name}.json`)["minecraft:attachable"].description;
-  assert.equal(attachable.identifier, `lothlorien:${name}`);
+  assert.equal(attachable.identifier, `tel_lothlorien:${name}`);
   assert.equal(attachable.geometry.default, geometry.description.identifier);
   const animations = json(`../lothlorien_rp/animations/${name}.animation.json`).animations;
   const hide = animations[attachable.animations.hide_first_person];

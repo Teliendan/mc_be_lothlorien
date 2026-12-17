@@ -7,9 +7,9 @@ import { withSpot } from '../lothlorien_bp/scripts/flora_table.js';
 import { MALLORN_LEAVES } from '../lothlorien_bp/scripts/nectar_rules.js';
 import { SUPPORT_POLICIES } from '../lothlorien_bp/scripts/support_policies.js';
 import { vanillaCoverSurface } from '../lothlorien_bp/scripts/cover_rules.js';
-const LITTER = 'lothlorien:mallorn_leaf_carpet', BLOSSOM = 'lothlorien:mallorn_blossom';
-const DEW = 'lothlorien:dew_bottle', GLASS = 'minecraft:glass_bottle', FULL = 'lothlorien:morning_dew';
-const AMOUNT = 'lothlorien:amount', WET = 'lothlorien:dew';
+const LITTER = 'tel_lothlorien:mallorn_leaf_carpet', BLOSSOM = 'tel_lothlorien:mallorn_blossom';
+const DEW = 'tel_lothlorien:dew_bottle', GLASS = 'minecraft:glass_bottle', FULL = 'tel_lothlorien:morning_dew';
+const AMOUNT = 'tel_lothlorien:amount', WET = 'tel_lothlorien:dew';
 let serial = 0, tests = 0, players = 0;
 const read = path => JSON.parse(readFileSync(new URL('../lothlorien_bp/' + path, import.meta.url)));
 const perm = (id, states = {}) => ({ type: { id }, getState: key => states[key], getAllStates: () => ({ ...states }),
@@ -70,7 +70,7 @@ async function scenario(name, test) {
   }
   const cover = (id = LITTER, amount = 1, wet = false) => {
     block('minecraft:stone', {}, { x: 0, y: 63, z: 0 });
-    return block(id, { [AMOUNT]: amount, [WET]: wet, 'lothlorien:on_grass': false, 'minecraft:cardinal_direction': 'east' });
+    return block(id, { [AMOUNT]: amount, [WET]: wet, 'tel_lothlorien:on_grass': false, 'minecraft:cardinal_direction': 'east' });
   };
   const click = (b, p, blockFace = 'North') => { const e = { block: b, player: p, itemStack: p.held.clone(), blockFace, isFirstEvent: true };
     before.forEach(fn => fn(e)); return e; };
@@ -83,31 +83,31 @@ async function scenario(name, test) {
 }
 
 await scenario('placing the same cover into its cell adds one segment and keeps direction, dew and grass top', e => {
-  const stackHook = e.components.get('lothlorien:cover_stack').beforeOnPlayerPlace;
+  const stackHook = e.components.get('tel_lothlorien:cover_stack').beforeOnPlayerPlace;
   for (const id of [LITTER, BLOSSOM]) for (const amount of [1, 2, 3]) {
-    const b = e.cover(id, amount, true); b.setPermutation(b.permutation.withState('lothlorien:on_grass', true));
+    const b = e.cover(id, amount, true); b.setPermutation(b.permutation.withState('tel_lothlorien:on_grass', true));
     const states = b.permutation.getAllStates();
-    const event = { block: b, permutationToPlace: perm(id, { [AMOUNT]: 1, [WET]: false, 'lothlorien:on_grass': false,
+    const event = { block: b, permutationToPlace: perm(id, { [AMOUNT]: 1, [WET]: false, 'tel_lothlorien:on_grass': false,
       'minecraft:cardinal_direction': 'north' }) };
     stackHook(event);
     assert.equal(event.cancel, undefined); assert.deepEqual(event.permutationToPlace.getAllStates(), { ...states, [AMOUNT]: amount + 1 });
   }
 });
 await scenario('a full cover refuses its own item; another block or the other cover replaces it natively', e => {
-  const stackHook = e.components.get('lothlorien:cover_stack').beforeOnPlayerPlace;
+  const stackHook = e.components.get('tel_lothlorien:cover_stack').beforeOnPlayerPlace;
   const full = { block: e.cover(LITTER, 4), permutationToPlace: perm(LITTER, { [AMOUNT]: 1 }) };
   stackHook(full); assert.equal(full.cancel, true);
-  const placing = perm(BLOSSOM, { [AMOUNT]: 1, 'lothlorien:on_grass': false }), other = { block: e.cover(LITTER, 2), permutationToPlace: placing };
+  const placing = perm(BLOSSOM, { [AMOUNT]: 1, 'tel_lothlorien:on_grass': false }), other = { block: e.cover(LITTER, 2), permutationToPlace: placing };
   stackHook(other); assert.equal(other.cancel, undefined); assert.equal(other.permutationToPlace, placing);
   const air = { block: e.block('minecraft:air', {}, { x: 5, y: 64, z: 5 }), permutationToPlace: placing };
   stackHook(air); assert.equal(air.permutationToPlace, placing);
 });
 await scenario('a grass-top cover keeps its grass when replaced: by the other cover (overlay kept) or by any block (grass back)', e => {
-  const overlay = e.components.get('lothlorien:grass_overlay').beforeOnPlayerPlace;
+  const overlay = e.components.get('tel_lothlorien:grass_overlay').beforeOnPlayerPlace;
   const onGrass = (id = LITTER) => { const b = e.cover(id, 2); e.block('minecraft:dirt', {}, { x: 0, y: 63, z: 0 });
-    b.setPermutation(b.permutation.withState('lothlorien:on_grass', true)); return b; };
-  let b = onGrass(); const event = { block: b, permutationToPlace: perm(BLOSSOM, { 'lothlorien:on_grass': false }) };
-  overlay(event); assert.equal(event.permutationToPlace.getState('lothlorien:on_grass'), true);
+    b.setPermutation(b.permutation.withState('tel_lothlorien:on_grass', true)); return b; };
+  let b = onGrass(); const event = { block: b, permutationToPlace: perm(BLOSSOM, { 'tel_lothlorien:on_grass': false }) };
+  overlay(event); assert.equal(event.permutationToPlace.getState('tel_lothlorien:on_grass'), true);
   // A torch clicked onto the cover itself, and a block clicked onto a neighbour face pointing into the cover cell.
   for (const [clicked, face] of [[() => b, 'Up'], [() => e.block('minecraft:stone', {}, { x: 0, y: 64, z: -1 }), 'South']]) {
     b = onGrass(); const p = e.player('minecraft:torch'); e.click(clicked(), p, face);
@@ -147,7 +147,7 @@ await scenario('dew rejects a changed held item type, target and unload', e => {
 });
 await scenario('formation postpones unreadable canopy cells and leaves approved timing/drying rules intact', e => {
   const b = e.cover(); e.unload(p => p.y > 64);
-  const tick = e.components.get('lothlorien:dew_cover').onRandomTick;
+  const tick = e.components.get('tel_lothlorien:dew_cover').onRandomTick;
   assert.doesNotThrow(() => tick({ block: b, dimension: e.dim })); assert.equal(b.permutation.getState(WET), false);
   b.setPermutation(b.permutation.withState(WET, true)); e.context.world.getTimeOfDay = () => 12000; e.context.system.currentTick++;
   tick({ block: b, dimension: e.dim }); assert.equal(b.permutation.getState(WET), false);
@@ -160,7 +160,7 @@ for (const id of [LITTER,BLOSSOM]) {
   assert.equal(item.components['minecraft:fuel']?.duration, id === LITTER ? 5 : undefined);
   assert.equal(body.components['minecraft:sound'].sound, id === LITTER ? 'leaf_litter' : 'pink_petals');
   // Native stacking (owner): replaceable like vanilla litter, segments added in cover_stack, never cover on cover.
-  assert.deepEqual(body.components['minecraft:replaceable'], {}); assert.deepEqual(body.components['lothlorien:cover_stack'], {});
+  assert.deepEqual(body.components['minecraft:replaceable'], {}); assert.deepEqual(body.components['tel_lothlorien:cover_stack'], {});
   for (const cover of [LITTER, BLOSSOM]) assert.ok(!SUPPORT_POLICIES[id].allowed.includes(cover), cover);
   // the native filter is face-only; the surfaces are checked by script (support_motion.js, tests/support_motion.mjs)
   assert.deepEqual(body.components['minecraft:placement_filter'], { conditions: [{ allowed_faces: ['up'] }] });
@@ -169,10 +169,10 @@ for (const id of [LITTER,BLOSSOM]) {
     'minecraft:oak_planks', 'minecraft:stone_bricks', 'minecraft:furnace', 'minecraft:lit_furnace', 'minecraft:redstone_ore',
     'minecraft:lit_redstone_ore', 'minecraft:redstone_lamp', 'minecraft:lit_redstone_lamp', 'minecraft:crimson_nylium'])
     assert.ok(vanillaCoverSurface(support, plain), support);
-  for (const support of ['lothlorien:mallorn_double_slab', 'lothlorien:mallorn_heartwood_planks']) assert.ok(SUPPORT_POLICIES[id].allowed.includes(support), support);
+  for (const support of ['tel_lothlorien:mallorn_double_slab', 'tel_lothlorien:mallorn_heartwood_planks']) assert.ok(SUPPORT_POLICIES[id].allowed.includes(support), support);
   for (const support of ['minecraft:farmland', 'minecraft:oak_slab', 'minecraft:oak_stairs', 'minecraft:snow_layer']) assert.ok(!vanillaCoverSurface(support, plain), support);
   for (const count of [1,2,3,4]) {
-    const loot = read(`loot_tables/blocks/${name}${count === 1 ? '' : '_' + count}.json`);
+    const loot = read(`loot_tables/tel/lothlorien/blocks/${name}${count === 1 ? '' : '_' + count}.json`);
     assert.deepEqual(loot.pools[0].entries[0], { type: 'item', name: id, functions: [{ function: 'set_count', count }] });
   }
 }
@@ -185,12 +185,12 @@ assert.deepEqual(read('recipes/yellow_dye_from_mallorn_blossom.json')['minecraft
   for (const [name, weights, scatter] of [['mallorn_leaf_carpet', [4, 3, 2, 1], 'mallorn_leaf_carpet_scatter_feature'],
     ['mallorn_blossom', [6, 3, 1, 1], 'mallorn_blossom_scatter_feature']]) {
     const f = read(`features/${name}_feature.json`)['minecraft:single_block_feature'];
-    assert.equal(f.description.identifier, `lothlorien:${name}_feature`);
+    assert.equal(f.description.identifier, `tel_lothlorien:${name}_feature`);
     assert.ok(Array.isArray(f.places_block) && f.places_block.length === 16, `${name}: 16 weighted entries`);
     const seen = new Set();
     for (const e of f.places_block) {
-      assert.equal(e.block.name, `lothlorien:${name}`);
-      assert.equal(e.block.states['lothlorien:on_grass'], true, 'worldgen places the grass top');
+      assert.equal(e.block.name, `tel_lothlorien:${name}`);
+      assert.equal(e.block.states['tel_lothlorien:on_grass'], true, 'worldgen places the grass top');
       assert.equal(e.weight, weights[e.block.states[AMOUNT] - 1], `${name} weight of amount ${e.block.states[AMOUNT]}`);
       seen.add(`${e.block.states[AMOUNT]}/${e.block.states['minecraft:cardinal_direction']}`);
     }
@@ -199,7 +199,7 @@ assert.deepEqual(read('recipes/yellow_dye_from_mallorn_blossom.json')['minecraft
     assert.deepEqual(f.may_attach_to.bottom.map(b => b.name), SOIL);
     assert.equal(f.may_attach_to.auto_rotate, false, `${name}: auto_rotate defaults on and overwrites the cardinal_direction of every list entry (all west)`);
     assert.deepEqual(f.may_replace, ['minecraft:air']);
-    assert.equal(read(`features/${scatter}.json`)['minecraft:scatter_feature'].places_feature, `lothlorien:${name}_feature`);
+    assert.equal(read(`features/${scatter}.json`)['minecraft:scatter_feature'].places_feature, `tel_lothlorien:${name}_feature`);
   }
   for (const n of readdirSync(new URL('../lothlorien_bp/features/', import.meta.url)).filter(n => n.endsWith('_feature.json'))) {
     const sbf = read(`features/${n}`)['minecraft:single_block_feature'];

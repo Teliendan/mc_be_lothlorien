@@ -12,12 +12,12 @@ await import(`data:text/javascript;base64,${Buffer.from(source.replace(/^import 
 delete globalThis.__pick;
 
 const EXPECTED = {
-  "lothlorien:western_corn": "lothlorien:western_corn_seeds",
-  "lothlorien:elven_rope_hanging": "lothlorien:elven_rope",
-  "lothlorien:mallorn_double_slab": "lothlorien:mallorn_slab",
-  "lothlorien:mallorn_heartwood_double_slab": "lothlorien:mallorn_heartwood_slab",
+  "tel_lothlorien:western_corn": "tel_lothlorien:western_corn_seeds",
+  "tel_lothlorien:elven_rope_hanging": "tel_lothlorien:elven_rope",
+  "tel_lothlorien:mallorn_double_slab": "tel_lothlorien:mallorn_slab",
+  "tel_lothlorien:mallorn_heartwood_double_slab": "tel_lothlorien:mallorn_heartwood_slab",
 };
-const NOT_PICKABLE = ["lothlorien:phial_light", "lothlorien:memorial_seed"];
+const NOT_PICKABLE = ["tel_lothlorien:phial_light", "tel_lothlorien:memorial_seed"];
 const items = new Set(readdirSync(new URL("items/", BP)).map((f) => bp(`items/${f}`)["minecraft:item"].description.identifier));
 const change = (itemStack) => {
   const writes = [], player = { getComponent: () => ({ container: { setItem: (slot, item) => writes.push([slot, item]) } }) };
@@ -56,7 +56,7 @@ test("Survival never gives a raw block item: no loot table, recipe, trade or scr
     }
   }
   for (const id of raw) // breaking one gives its table's item, not the default self-drop
-    assert.match(bp(`blocks/${id.split(":")[1]}.json`)["minecraft:block"].components["minecraft:loot"], /^loot_tables\/blocks\//, id);
+    assert.match(bp(`blocks/${id.split(":")[1]}.json`)["minecraft:block"].components["minecraft:loot"], /^loot_tables\/tel\/lothlorien\/blocks\//, id);
   for (const file of walk("scripts/")) {
     const stacks = readFileSync(new URL(file, BP), "utf8").matchAll(/new ItemStack\(([^,)]+)/g);
     for (const [, arg] of stacks) assert.ok(!/HANGING_ID|CROP\b|double/i.test(arg) && !raw.some((id) => arg.includes(`"${id}"`)), `${file}: ${arg}`);

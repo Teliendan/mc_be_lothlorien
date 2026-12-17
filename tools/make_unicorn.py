@@ -5,7 +5,7 @@ render controller and texture.
 
 Output (overwritten every run): lothlorien_bp/entities/unicorn.json, lothlorien_rp/entity/unicorn.entity.json,
 lothlorien_rp/models/entity/unicorn.geo.json, lothlorien_rp/animations/unicorn.animation.json,
-lothlorien_rp/animation_controllers/unicorn.animation_controllers.json, lothlorien_rp/render_controllers/unicorn.render_controllers.json, lothlorien_rp/textures/entity/unicorn/unicorn.png.
+lothlorien_rp/animation_controllers/unicorn.animation_controllers.json, lothlorien_rp/render_controllers/unicorn.render_controllers.json, lothlorien_rp/textures/tel/lothlorien/entity/unicorn/unicorn.png.
 
 Body = the vanilla horse (geometry.horse.v3, white horse texture, walk/look animations) with the saddle, bridle, bags and
 mule ears left out and a three-step horn added on the head; the coat is tinted pearl, mane and tail lilac. Reads the
@@ -25,8 +25,8 @@ from block_fmt import FMT  # noqa: E402
 MOD = Path(__file__).resolve().parents[1]
 BP, RP = MOD / "lothlorien_bp", MOD / "lothlorien_rp"
 VANILLA_RP = MOD.parents[1] / "reference" / "vanilla" / "current" / "resource_packs" / "vanilla"
-ID = "lothlorien:unicorn"
-ELANOR = "lothlorien:elanor"
+ID = "tel_lothlorien:unicorn"
+ELANOR = "tel_lothlorien:elanor"
 SEAT = [0.0, 1.1, -0.2]  # blocks; +z is forward (the vanilla horse's seat)
 OFFER_WAIT_SECONDS = 10  # = OFFER_GAP_TICKS / 20 in scripts/unicorn_rules.js (tests/unicorn_luring.mjs checks they agree)
 
@@ -42,11 +42,11 @@ def write(path, data):
 # The Elanor lure is vanilla tempt, the same goal as the deer's working corn lure (priority 4, below the flight at 3). It lives in
 # its own group `lure`, present from spawn while no offer wait runs and the unicorn is neither alarmed nor bonded; a player of a
 # worse band who holds Elanor is fled from at the table distance (owner 2026-11-11: come-and-flee accepted). The wait is the native
-# group lothlorien:offer_wait (a 10 s non-looping timer): the script triggers offer_taken on an accepted offer (property offer_ready
+# group tel_lothlorien:offer_wait (a 10 s non-looping timer): the script triggers offer_taken on an accepted offer (property offer_ready
 # false, lure off, wait on) and the timer's offer_ready event ends it. The alarm group has its own minecraft:timer, so an alarm
 # removes the wait (and sets offer_ready true) rather than let two timers share one entity. The pause counts loaded time (owner
 # 2026-11-11, LM-05). Owner 2026-10-26: works in Survival (earlier "ignores Elanor" retests were in Creative).
-WILD, LURE, ALARMED, WAIT = "lothlorien:state_wild", "lothlorien:lure", "lothlorien:state_alarmed", "lothlorien:offer_wait"
+WILD, LURE, ALARMED, WAIT = "tel_lothlorien:state_wild", "tel_lothlorien:lure", "tel_lothlorien:state_alarmed", "tel_lothlorien:offer_wait"
 LURE_GROUP = {"minecraft:behavior.tempt": table.tempt("unicorn")}
 
 
@@ -55,7 +55,7 @@ def groups(*names):
 
 
 def prop(name, value):
-    return {"test": "bool_property", "domain": f"lothlorien:{name}", "value": value}
+    return {"test": "bool_property", "domain": f"tel_lothlorien:{name}", "value": value}
 
 
 # The offer is only open to a Friend of Lothlorien (scripts/unicorn.js checks it); the interact entry just gives the prompt
@@ -75,7 +75,7 @@ OFFER = {
                 "use_item": False,
                 "swing": True,
                 "cooldown": 1,
-                "interact_text": "action.interact.lothlorien.offer_elanor",
+                "interact_text": "action.interact.tel_lothlorien.offer_elanor",
             }
         ]
     }
@@ -85,35 +85,35 @@ OFFER = {
 def state_events():
     events = {}
     # alarm: flight from every player for 20 s (the group's own timer); the offer pause ends, so offer_ready is free again
-    events["lothlorien:alarm"] = {
-        "set_property": {"lothlorien:alarmed": True, "lothlorien:offer_ready": True},
+    events["tel_lothlorien:alarm"] = {
+        "set_property": {"tel_lothlorien:alarmed": True, "tel_lothlorien:offer_ready": True},
         "remove": groups(WILD, LURE, WAIT, ALARMED),
         "add": groups(ALARMED),
     }
     # back to wild unless bonded; the lure only when the pause is over (offer_ready was set by the alarm, a tick or more ago)
-    events["lothlorien:alarm_over"] = {"sequence": [
-        {"set_property": {"lothlorien:alarmed": False}, "remove": groups(WILD, LURE, ALARMED)},
+    events["tel_lothlorien:alarm_over"] = {"sequence": [
+        {"set_property": {"tel_lothlorien:alarmed": False}, "remove": groups(WILD, LURE, ALARMED)},
         {"filters": prop("tame", False), "add": groups(WILD)},
         {"filters": {"all_of": [prop("tame", False), prop("offer_ready", True)]}, "add": groups(LURE)},
     ]}
-    events["lothlorien:lure_on"] = {"sequence": [{"filters": {"all_of": [prop("alarmed", False), prop("tame", False)]}, "add": groups(LURE)}]}
+    events["tel_lothlorien:lure_on"] = {"sequence": [{"filters": {"all_of": [prop("alarmed", False), prop("tame", False)]}, "add": groups(LURE)}]}
     # An accepted, non-final offer starts the pause; offer_ready (the timer's time_down_event) ends it. An offer to an alarmed
     # unicorn starts none (the alarm timer owns the entity then; the alarm already set offer_ready true).
-    events["lothlorien:offer_taken"] = {"sequence": [{
+    events["tel_lothlorien:offer_taken"] = {"sequence": [{
         "filters": prop("alarmed", False),
-        "set_property": {"lothlorien:offer_ready": False},
+        "set_property": {"tel_lothlorien:offer_ready": False},
         "remove": groups(LURE),
         "add": groups(WAIT),
     }]}
-    events["lothlorien:offer_ready"] = {"sequence": [
-        {"set_property": {"lothlorien:offer_ready": True}, "remove": groups(WAIT)},
-        {"trigger": "lothlorien:lure_on"},  # lure_on's filter does not read offer_ready (a property set above is visible next tick)
+    events["tel_lothlorien:offer_ready"] = {"sequence": [
+        {"set_property": {"tel_lothlorien:offer_ready": True}, "remove": groups(WAIT)},
+        {"trigger": "tel_lothlorien:lure_on"},  # lure_on's filter does not read offer_ready (a property set above is visible next tick)
     ]}
     events["minecraft:entity_spawned"] = {"add": groups(WILD, LURE)}
     # The bond: the script sets the owner. A bonded unicorn flees nobody and is not lured: wild and lure go (an alarmed one keeps
     # the alarm group until alarm_over, which adds nothing to a bonded unicorn).
-    events["lothlorien:become_tame"] = {"sequence": [
-        {"set_property": {"lothlorien:tame": True}, "add": groups("lothlorien:bonded")},
+    events["tel_lothlorien:become_tame"] = {"sequence": [
+        {"set_property": {"tel_lothlorien:tame": True}, "add": groups("tel_lothlorien:bonded")},
         {"filters": prop("alarmed", False), "remove": groups(WILD, LURE)},
     ]}
     return events
@@ -123,16 +123,16 @@ def behaviour_entity():
     groups = {
         WILD: {"minecraft:behavior.avoid_mob_type": table.wild_avoid("unicorn"), **OFFER},  # the script refuses by band
         LURE: LURE_GROUP,
-        "lothlorien:offer_wait": {"minecraft:timer": {"time": {"min": OFFER_WAIT_SECONDS, "max": OFFER_WAIT_SECONDS}, "looping": False,
-                                                      "time_down_event": {"event": "lothlorien:offer_ready", "target": "self"}}},
+        "tel_lothlorien:offer_wait": {"minecraft:timer": {"time": {"min": OFFER_WAIT_SECONDS, "max": OFFER_WAIT_SECONDS}, "looping": False,
+                                                      "time_down_event": {"event": "tel_lothlorien:offer_ready", "target": "self"}}},
         ALARMED: {"minecraft:behavior.avoid_mob_type": table.alarmed_avoid(), "minecraft:timer": {
-            "time": {"min": 20, "max": 20}, "looping": False, "time_down_event": {"event": "lothlorien:alarm_over", "target": "self"}}},
+            "time": {"min": 20, "max": 20}, "looping": False, "time_down_event": {"event": "tel_lothlorien:alarm_over", "target": "self"}}},
         # Bonded to a player: rideable by its owner without a saddle (scripts/unicorn.js keeps everyone else off), the best
         # horse's jump, never despawns. No saddle slot, no armor slot, not leashable.
-        "lothlorien:bonded": {
+        "tel_lothlorien:bonded": {
             "minecraft:is_tamed": {},
             "minecraft:persistent": {},
-            "minecraft:healable": {"force_use": False, "items": [{"item": "lothlorien:elanor", "heal_amount": 2}]},
+            "minecraft:healable": {"force_use": False, "items": [{"item": "tel_lothlorien:elanor", "heal_amount": 2}]},
             "minecraft:rideable": {
                 "seat_count": 1,
                 "family_types": ["player"],
@@ -147,7 +147,7 @@ def behaviour_entity():
         },
     }
     components = {
-        "minecraft:type_family": {"family": ["lothlorien_unicorn", "mob"]},
+        "minecraft:type_family": {"family": ["tel_lothlorien_unicorn", "mob"]},
         "minecraft:collision_box": {"width": 1.4, "height": 1.6},
         # the best horse: top health, top speed, top jump (vanilla ranges are 15-30, 0.1125-0.3375, 0.4-1.0)
         "minecraft:health": {"value": 30, "max": 30},
@@ -186,10 +186,10 @@ def behaviour_entity():
                 "is_spawnable": True,
                 "is_summonable": True,
                 "properties": {
-                    "lothlorien:alarmed": {"type": "bool", "default": False, "client_sync": False},
-                    "lothlorien:tame": {"type": "bool", "default": False, "client_sync": False},
-                    "lothlorien:offer_ready": {"type": "bool", "default": True, "client_sync": False},
-                    "lothlorien:trust": {"type": "int", "range": [0, 3], "default": 0, "client_sync": False},
+                    "tel_lothlorien:alarmed": {"type": "bool", "default": False, "client_sync": False},
+                    "tel_lothlorien:tame": {"type": "bool", "default": False, "client_sync": False},
+                    "tel_lothlorien:offer_ready": {"type": "bool", "default": True, "client_sync": False},
+                    "tel_lothlorien:trust": {"type": "int", "range": [0, 3], "default": 0, "client_sync": False},
                 },
             },
             "component_groups": groups,
@@ -219,7 +219,7 @@ def geometry():
         bones.append({"name": name, "parent": "Head", "pivot": head_pivot, "cubes": [{"origin": origin, "size": size, "uv": uv}]})
     geo = dict(src)
     geo["bones"] = bones
-    return {"format_version": "1.10.0", "geometry.lothlorien.unicorn": {k: v for k, v in geo.items()}}
+    return {"format_version": "1.10.0", "geometry.tel_lothlorien.unicorn": {k: v for k, v in geo.items()}}
 
 
 # The engine feeds stand_anim, eat_anim and shake_tail only to the vanilla horse family, so the unicorn works them out itself:
@@ -272,21 +272,21 @@ def animation():
         anim["bones"] = {b: v for b, v in anim["bones"].items() if not b.startswith("bag")}
         # query.head_y_rotation takes a clamp in degrees only for the vanilla horse family; any other entity must pass 0 (unclamped, so the head can swing right round while ridden: clamp it ourselves)
         anim["bones"] = json.loads(json.dumps(anim["bones"]).replace("query.head_y_rotation(20)", "math.clamp(query.head_y_rotation(0), -20.0, 20.0)"))
-        out[f"animation.lothlorien.unicorn.{key}"] = anim
+        out[f"animation.tel_lothlorien.unicorn.{key}"] = anim
     # the horse lowers its neck 110 degrees; with the horn on its brow that buries muzzle and horn in the grass, so less
-    eat = out["animation.lothlorien.unicorn.eat"]["bones"]["neck"]["rotation"]
+    eat = out["animation.tel_lothlorien.unicorn.eat"]["bones"]["neck"]["rotation"]
     assert "110.0" in eat[0]
     eat[0] = eat[0].replace("110.0", f"{GRAZE_DEGREES}")
-    body = next(b for b in geometry()["geometry.lothlorien.unicorn"]["bones"] if b["name"] == "Body")
-    out["animation.lothlorien.unicorn.leap"] = leap(body["pivot"])
+    body = next(b for b in geometry()["geometry.tel_lothlorien.unicorn"]["bones"] if b["name"] == "Body")
+    out["animation.tel_lothlorien.unicorn.leap"] = leap(body["pivot"])
     # A slow swish, now and then a quick flick (the vanilla shake is 57 degrees and only on a hurt or fed horse), streaming at speed and in a leap.
-    out["animation.lothlorien.unicorn.tail"] = {"loop": True, "bones": {"tail": {"rotation": [
+    out["animation.tel_lothlorien.unicorn.tail"] = {"loop": True, "bones": {"tail": {"rotation": [
         "math.min(query.modified_move_speed, 1.0) * 25.0 + variable.stand_anim * 30.0 + math.sin(query.life_time * 60.0 + variable.graze_offset * 8.0) * 2.0",
         "math.sin(query.life_time * 75.0 + variable.graze_offset * 8.0) * 5.0"
         " + math.pow(math.max(0.0, math.sin(query.life_time * 41.0 + variable.graze_offset * 8.0)), 24.0) * math.sin(query.life_time * 700.0) * 25.0",
         0.0]}}}
     # a snort every few seconds at a gallop (controller gallop_breath)
-    out["animation.lothlorien.unicorn.gallop_breath"] = {"loop": True, "animation_length": 5.0, "sound_effects": {"3.0": {"effect": "breathe"}}}
+    out["animation.tel_lothlorien.unicorn.gallop_breath"] = {"loop": True, "animation_length": 5.0, "sound_effects": {"3.0": {"effect": "breathe"}}}
     return {"format_version": "1.8.0", "animations": out}
 
 
@@ -295,13 +295,13 @@ def controllers():
     code, so a custom mount plays them from its client entity, as the camel does with its dash. Only real falls (over about a block) thud."""
     falling = "!query.is_on_ground && !query.is_in_water && query.vertical_speed < -6.0"
     return {"format_version": "1.10.0", "animation_controllers": {
-        "controller.animation.lothlorien.unicorn.leap_sounds": {"initial_state": "default", "states": {
+        "controller.animation.tel_lothlorien.unicorn.leap_sounds": {"initial_state": "default", "states": {
             "default": {"transitions": [{"leaping": LEAPING}, {"falling": falling}]},
             "leaping": {"sound_effects": [{"effect": "jump"}], "transitions": [{"falling": falling}, {"default": "query.is_on_ground || query.is_in_water"}]},
             "falling": {"transitions": [{"default": "query.is_in_water"}, {"landed": "query.is_on_ground"}]},
             "landed": {"sound_effects": [{"effect": "land"}], "transitions": [{"default": "1.0"}]},
         }},
-        "controller.animation.lothlorien.unicorn.gallop_breath": {"initial_state": "default", "states": {
+        "controller.animation.tel_lothlorien.unicorn.gallop_breath": {"initial_state": "default", "states": {
             "default": {"transitions": [{"galloping": "query.has_rider && query.ground_speed > 8.0"}]},
             "galloping": {"animations": ["gallop_breath"], "transitions": [{"default": "!query.has_rider || query.ground_speed < 6.0"}]},
         }},
@@ -315,14 +315,14 @@ def client_entity():
             "description": {
                 "identifier": ID,
                 "materials": {"default": "entity_alphatest"},
-                "textures": {"default": "textures/entity/unicorn/unicorn"},
-                "geometry": {"default": "geometry.lothlorien.unicorn"},
+                "textures": {"default": "textures/tel/lothlorien/entity/unicorn/unicorn"},
+                "geometry": {"default": "geometry.tel_lothlorien.unicorn"},
                 "animations": {
-                    **{n: f"animation.lothlorien.unicorn.{n}" for n in ("walk", "look_at_player", "eat", "leap", "tail", "gallop_breath")},
-                    "leap_sounds": "controller.animation.lothlorien.unicorn.leap_sounds",
-                    "gallop_breath_controller": "controller.animation.lothlorien.unicorn.gallop_breath",
+                    **{n: f"animation.tel_lothlorien.unicorn.{n}" for n in ("walk", "look_at_player", "eat", "leap", "tail", "gallop_breath")},
+                    "leap_sounds": "controller.animation.tel_lothlorien.unicorn.leap_sounds",
+                    "gallop_breath_controller": "controller.animation.tel_lothlorien.unicorn.gallop_breath",
                 },
-                "sound_effects": {"jump": "mob.lothlorien.unicorn.jump", "land": "mob.lothlorien.unicorn.land", "breathe": "mob.horse.breathe"},
+                "sound_effects": {"jump": "mob.tel_lothlorien.unicorn.jump", "land": "mob.tel_lothlorien.unicorn.land", "breathe": "mob.horse.breathe"},
                 "scripts": {
                     "initialize": ["variable.stand_anim = 0.0;", "variable.eat_anim = 0.0;", f"variable.graze_offset = math.random(0, {GRAZE_EVERY});"],
                     "pre_animation": [
@@ -335,8 +335,8 @@ def client_entity():
                     ],
                     "animate": ["walk", "look_at_player", {"leap": "variable.stand_anim > 0.0"}, {"eat": "variable.eat_anim > 0.0"}, "tail", "leap_sounds", "gallop_breath_controller"],
                 },
-                "render_controllers": ["controller.render.lothlorien.unicorn"],
-                "spawn_egg": {"texture": "lothlorien:spawn_egg_unicorn"},  # icon drawn by make_spawn_eggs.py
+                "render_controllers": ["controller.render.tel_lothlorien.unicorn"],
+                "spawn_egg": {"texture": "tel_lothlorien:spawn_egg_unicorn"},  # icon drawn by make_spawn_eggs.py
             }
         },
     }
@@ -345,7 +345,7 @@ def client_entity():
 def render_controller():
     return {
         "format_version": "1.8.0",
-        "render_controllers": {"controller.render.lothlorien.unicorn": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}},
+        "render_controllers": {"controller.render.tel_lothlorien.unicorn": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}},
     }
 
 
@@ -397,7 +397,7 @@ def texture():
         for x in range(w):
             if not any(x0 <= x < x1 and y0 <= y < y1 for x0, y0, x1, y1 in used):
                 px[x, y] = (0, 0, 0, 0)
-    path = RP / "textures/entity/unicorn/unicorn.png"
+    path = RP / "textures/tel/lothlorien/entity/unicorn/unicorn.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     im.save(path)
 

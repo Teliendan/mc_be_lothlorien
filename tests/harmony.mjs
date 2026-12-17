@@ -19,10 +19,10 @@ test("harmony: band table incl. every edge and boundary constants", () => {
 });
 
 test("harmony: band tags - one tag per band except Guest, edge values carry the right single tag or none", () => {
-  assert.deepEqual(H.BAND_TAGS, { friend: "lothlorien_friend", uneasy: "lothlorien_uneasy", shunned: "lothlorien_shunned", hated: "lothlorien_hated" });
+  assert.deepEqual(H.BAND_TAGS, { friend: "tel_lothlorien_friend", uneasy: "tel_lothlorien_uneasy", shunned: "tel_lothlorien_shunned", hated: "tel_lothlorien_hated" });
   assert.equal(new Set(Object.values(H.BAND_TAGS)).size, 4);
   assert.deepEqual([10, 9, 0, -1, -14, -15, -29, -30, -60].map(H.bandTag),
-    ["lothlorien_friend", undefined, undefined, "lothlorien_uneasy", "lothlorien_uneasy", "lothlorien_shunned", "lothlorien_shunned", "lothlorien_hated", "lothlorien_hated"]);
+    ["tel_lothlorien_friend", undefined, undefined, "tel_lothlorien_uneasy", "tel_lothlorien_uneasy", "tel_lothlorien_shunned", "tel_lothlorien_shunned", "tel_lothlorien_hated", "tel_lothlorien_hated"]);
   const game = readFileSync(new URL("../lothlorien_bp/scripts/harmony_game.js", import.meta.url), "utf8");
   assert.ok(game.includes("HATED_TAG = BAND_TAGS.hated") && game.includes("FRIEND_TAG = BAND_TAGS.friend") && game.includes("Object.entries(BAND_TAGS)"), "the sync loops the table");
 });
@@ -69,19 +69,19 @@ test("harmony: every deed cost", () => {
 test("harmony: victims are classified into deed kinds (inanimate counts nothing, wardens and players are their own kinds)", () => {
   const k = H.deedKindOf;
   assert.equal(k("minecraft:armor_stand", ["inanimate", "mob"]), undefined);
-  assert.equal(k("lothlorien:deer", ["mob"]), "animal");
+  assert.equal(k("tel_lothlorien:deer", ["mob"]), "animal");
   assert.equal(k("minecraft:cow", ["cow", "animal", "mob"]), "animal");
   assert.equal(k("minecraft:villager_v2", ["villager"]), "animal");
   assert.equal(k("minecraft:zombie", ["zombie", "monster", "mob"]), "monster");
   assert.equal(k(W.WHITE_DEER_ID, ["mob"]), "white_deer");
-  assert.equal(k("lothlorien:unicorn"), "unicorn");
-  assert.equal(k(EW.WARDEN_ID, ["lothlorien_warden", "irongolem", "mob"]), "warden_kill");
+  assert.equal(k("tel_lothlorien:unicorn"), "unicorn");
+  assert.equal(k(EW.WARDEN_ID, ["tel_lothlorien_warden", "irongolem", "mob"]), "warden_kill");
   assert.equal(k("minecraft:player", ["player"]), "player");
   assert.equal(k("minecraft:player", ["player"], true), undefined, "a player the wardens hunt (Hated, elf foe) is free");
   assert.equal(k("minecraft:horse", ["horse", "mob"], true), undefined, "a jockey mount is free");
   assert.equal(k("minecraft:cow"), "animal");
-  assert.equal(k("lothlorien:elf", ["lothlorien_elf", "mob"]), "elf_kill", "a civilian elf is its own kind (was a plain animal, 3)");
-  assert.equal(k("lothlorien:elf_post", ["lothlorien_elf_post", "elf_post_home", "inanimate"]), undefined, "a post counts nothing");
+  assert.equal(k("tel_lothlorien:elf", ["tel_lothlorien_elf", "mob"]), "elf_kill", "a civilian elf is its own kind (was a plain animal, 3)");
+  assert.equal(k("tel_lothlorien:elf_post", ["tel_lothlorien_elf_post", "elf_post_home", "inanimate"]), undefined, "a post counts nothing");
 });
 
 test("harmony: deedCounts - elf and warden deeds count anywhere, every other kind only inside the forest, no kind never", () => {
@@ -111,7 +111,7 @@ test("harmony: chat lines per band change and direction; Friend gained / lost; t
   assert.deepEqual(m(3, 2), [], "same band: no band line");
   const entries = catalogEntries();
   for (const key of ["harmony.worse.uneasy", "harmony.worse.shunned", "harmony.worse.hated", "harmony.better.shunned", "harmony.better.uneasy", "harmony.better.guest", "harmony.hint", "harmony.debug", "friend.gained", "friend.lost"]) {
-    assert.ok(entries[`lothlorien.message.${key}`], key);
+    assert.ok(entries[`tel_lothlorien.message.${key}`], key);
   }
   assert.ok(!Object.keys(entries).some((k) => k.includes("disharmony")), "the Disharmony keys are retired");
   assert.ok(H.hintDue(undefined, 5) && !H.hintDue(1000, 1000 + H.HINT_GAP_MS - 1) && H.hintDue(1000, 1000 + H.HINT_GAP_MS));
@@ -145,9 +145,9 @@ test("harmony: entering the forest shows the status after more than 10 s outside
 test("harmony: the status is the band icon and name for every band; saved state round-trips; junk is tolerated", () => {
   const entries = catalogEntries();
   for (const [h, band] of [[10, "friend"], [0, "guest"], [-5, "uneasy"], [-20, "shunned"], [-40, "hated"]]) {
-    assert.deepEqual(H.statusText(hs(h)), { rawtext: [{ text: H.BAND_ICONS[band] }, { translate: `lothlorien.message.status.${band}` }] }, band);
-    assert.deepEqual(H.statusLine(hs(h)), { translate: "lothlorien.message.status.line", with: { rawtext: [{ rawtext: [{ text: H.BAND_ICONS[band] }, { text: "§8" }, { translate: `lothlorien.message.status.${band}` }, { text: "§r" }] }] } }, `${band}: dialog line, grey after the icon`);
-    assert.ok(entries[`lothlorien.message.status.${band}`], band);
+    assert.deepEqual(H.statusText(hs(h)), { rawtext: [{ text: H.BAND_ICONS[band] }, { translate: `tel_lothlorien.message.status.${band}` }] }, band);
+    assert.deepEqual(H.statusLine(hs(h)), { translate: "tel_lothlorien.message.status.line", with: { rawtext: [{ rawtext: [{ text: H.BAND_ICONS[band] }, { text: "§8" }, { translate: `tel_lothlorien.message.status.${band}` }, { text: "§r" }] }] } }, `${band}: dialog line, grey after the icon`);
+    assert.ok(entries[`tel_lothlorien.message.status.${band}`], band);
   }
   const glyphs = Object.values(H.BAND_ICONS).map((i) => i.trim());
   assert.deepEqual(glyphs, ["\uE500", "\uE501", "\uE502", "\uE503", "\uE504"], "one glyph per band, U+E500...U+E504 in band order");
@@ -166,7 +166,7 @@ test("harmony: the status is the band icon and name for every band; saved state 
 
 test("harmony: the game wiring - deeds need player or victim inside, only a player killer, saves only on change, hated tag, debug event", () => {
   const game = readFileSync(new URL("../lothlorien_bp/scripts/harmony_game.js", import.meta.url), "utf8");
-  assert.ok(game.includes('"lothlorien:harmony"') && !game.includes("isharmony"));
+  assert.ok(game.includes('"tel_lothlorien:harmony"') && !game.includes("isharmony"));
   assert.ok(/isInside\(player\.dimension, player\.location\) \|\| isInside\(victim\.dimension, victim\.location\)/.test(game), "player OR victim inside");
   assert.ok(game.includes("damageSource.damagingEntity") && game.includes("deedKindOf(deadEntity.typeId"));
   assert.ok(/if \(state\.harmony === before\) return false;[\s\S]*setDynamicProperty\(PROPERTY/.test(game), "save only when harmony changed");
@@ -182,7 +182,7 @@ test("harmony: a white deer kill costs 6 (two animals), a unicorn 10, a warden 6
   assert.equal(cost("white_deer"), 2 * cost("animal"));
   assert.equal(H.bandOf(-cost("white_deer")), "uneasy");
   assert.equal(cost(H.deedKindOf(EW.WARDEN_ID)) + cost("warden_fight"), 7);
-  assert.equal(cost(H.deedKindOf("lothlorien:elf")) + cost("elf_fight"), 7, "an elf is charged like a warden: 1 per fight + 6 per kill");
+  assert.equal(cost(H.deedKindOf("tel_lothlorien:elf")) + cost("elf_fight"), 7, "an elf is charged like a warden: 1 per fight + 6 per kill");
 });
 
 test("harmony: the timer is a game-tick clock - one second per 20 game ticks (at 10 tps it runs at half real speed)", () => {

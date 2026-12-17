@@ -21,7 +21,7 @@ const CARD_VEC = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] };
 const H4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 // ---- keep-clear cells ----------------------------------------------------------------------------------------------------
-const DECK_NAMES = new Set(["lothlorien:mallorn_planks", "lothlorien:mallorn_slab", "minecraft:jigsaw", "lothlorien:mallorn_heartwood_planks", "lothlorien:mallorn_heartwood_slab"]);
+const DECK_NAMES = new Set(["tel_lothlorien:mallorn_planks", "tel_lothlorien:mallorn_slab", "minecraft:jigsaw", "tel_lothlorien:mallorn_heartwood_planks", "tel_lothlorien:mallorn_heartwood_slab"]);
 // opts:
 //   connectors: [{ x, z, y, facing | d: [dx, dz] }]  deck connectors (y = deck layer; d = outward direction of the connector, or `facing`)
 //   trunkR: trunk half width (plus / 3x3 = 1, round5 = 2)
@@ -108,7 +108,7 @@ const HANG_ALWAYS = /elven_chandelier|(^|:)spore_blossom$|(^|:)pale_hanging_moss
 const TREE = /_log$|_wood$|(^|:)mallorn_wood$|leaves/;
 const STRUCTURE = /(^|:)(mallorn_planks|mallorn_slab|mallorn_heartwood_planks|mallorn_heartwood_slab|mallorn_double_slab|mallorn_heartwood_double_slab|mallorn_fence|mallorn_heartwood_fence|jigsaw)$|light_block/;
 
-let filterTable = null; // "lothlorien:x" -> [{ faces: Set, blocks: Set|null }]
+let filterTable = null; // "tel_lothlorien:x" -> [{ faces: Set, blocks: Set|null }]
 function filters() {
   if (filterTable) return filterTable;
   filterTable = new Map();
@@ -184,7 +184,7 @@ function whyFloating(get, x, y, z, b, opts) {
     if (H4.some(([dx, dz]) => { const q = at(dx, 0, dz); return q && (TREE.test(q.name) || /stairs$/.test(q.name)); })) return null;
   }
   if (/(^|:)ladder$/.test(n)) return ok(wall(FACING_VEC[st.facing_direction]));
-  if (/(^|:)elven_rope$/.test(n)) return ok(wall(CARD_VEC[st["lothlorien:face"]]));
+  if (/(^|:)elven_rope$/.test(n)) return ok(wall(CARD_VEC[st["tel_lothlorien:face"]]));
   if (/(^|:)elven_rope_hanging$/.test(n)) { // carried by the block above (cord) or the block behind (the trunk it lies on)
     const behind = CARD_VEC[st["minecraft:cardinal_direction"]];
     if (behind) { const q = at(-behind[0], 0, -behind[1]); if (q && isCarrier(q.name)) return null; }
@@ -195,7 +195,7 @@ function whyFloating(get, x, y, z, b, opts) {
     return six.some(([dx, dy, dz]) => { const q = at(dx, dy, dz); return q && isCarrier(q.name); }) ? null : "glow lichen on nothing";
   }
   if (/trapdoor$/.test(n)) {
-    const open = st["lothlorien:open"] === true || st.open_bit === true;
+    const open = st["tel_lothlorien:open"] === true || st.open_bit === true;
     if (open) {
       const c = CARD_VEC[st["minecraft:cardinal_direction"]]; // mod trapdoor: attached to the block opposite its direction
       const r = c ? wall([c[0], c[1]]) : wall(null);

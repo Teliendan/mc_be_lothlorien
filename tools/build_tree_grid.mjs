@@ -10,10 +10,10 @@ import { giantMallornPool } from "./build_structures.mjs";
 const mod = join(dirname(fileURLToPath(import.meta.url)), "..");
 const bp = join(mod, "lothlorien_bp");
 export const TREE_GRID_KINDS = Object.freeze([
-  { id: "village", structure: "lothlorien:elven_village", weight: 10 },
-  { id: "platform", structure: "lothlorien:tree_grid_platform", weight: 19 },
-  { id: "plain", structure: "lothlorien:tree_grid_plain", weight: 33 },
-  { id: "shrine", structure: "lothlorien:tree_grid_shrine", weight: 18 },
+  { id: "village", structure: "tel_lothlorien:elven_village", weight: 10 },
+  { id: "platform", structure: "tel_lothlorien:tree_grid_platform", weight: 19 },
+  { id: "plain", structure: "tel_lothlorien:tree_grid_plain", weight: 33 },
+  { id: "shrine", structure: "tel_lothlorien:tree_grid_shrine", weight: 18 },
 ]);
 export const TREE_GRID_PLACEMENT = Object.freeze({
   type: "minecraft:random_spread", salt: 518204731, separation: 2, spacing: 6, spread_type: "linear",
@@ -23,10 +23,10 @@ export const TREE_GRID_SET = "worldgen/structure_sets/giant_mallorn.json";
 export const GIANT_JIGSAW = Object.freeze({
   format_version: "1.21.100",
   "minecraft:jigsaw": {
-    description: { identifier: "lothlorien:giant_mallorn" },
-    biome_filters: [{ test: "has_biome_tag", value: "lothlorien" }],
+    description: { identifier: "tel_lothlorien:giant_mallorn" },
+    biome_filters: [{ test: "has_biome_tag", value: "tel_lothlorien" }],
     step: "surface_structures", terrain_adaptation: "none",
-    start_pool: "lothlorien:giant_mallorn", start_jigsaw_name: "lothlorien:giant_trunk", max_depth: 1,
+    start_pool: "tel_lothlorien:giant_mallorn", start_jigsaw_name: "tel_lothlorien:giant_trunk", max_depth: 1,
     start_height: { type: "constant", value: { absolute: -5 } },
     heightmap_projection: "ocean_floor",
     max_distance_from_center: { horizontal: 116, vertical: 116 },
@@ -39,15 +39,15 @@ export function treeGridDefinitions() {
   const categories = { platform: [], plain: [], shrine: [] };
   for (const entry of legacy.elements) {
     const location = entry.element.location;
-    const kind = location.startsWith("lothlorien/mallorn_roundplain_") ? "plain"
-      : location.startsWith("lothlorien/mallorn_round_") ? "platform"
-      : location === "lothlorien/root_shrine_01" ? "shrine" : null;
+    const kind = location.startsWith("tel_lothlorien/mallorn_roundplain_") ? "plain"
+      : location.startsWith("tel_lothlorien/mallorn_round_") ? "platform"
+      : location === "tel_lothlorien/root_shrine_01" ? "shrine" : null;
     if (!kind) throw new Error(`unclassified legacy tree asset: ${location}`);
     categories[kind].push(structuredClone(entry));
   }
   const definitions = {
     [TREE_GRID_SET]: { format_version: "1.21.100", "minecraft:structure_set": {
-      description: { identifier: "lothlorien:giant_mallorn" }, placement: { ...TREE_GRID_PLACEMENT },
+      description: { identifier: "tel_lothlorien:giant_mallorn" }, placement: { ...TREE_GRID_PLACEMENT },
       structures: TREE_GRID_KINDS.map(({ structure, weight }) => ({ structure, weight })),
     } },
   };

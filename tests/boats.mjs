@@ -4,13 +4,13 @@ import { existsSync } from 'node:fs';
 import { test, finish, bp, readJson } from './test_helpers.mjs';
 
 const variants = ['mallorn', 'mallorn_heartwood'].flatMap((wood) =>
-  ['boat', 'chest_boat'].map((kind) => ({ wood, kind, id: `lothlorien:${wood}_${kind}`, file: `${wood}_${kind}` })));
+  ['boat', 'chest_boat'].map((kind) => ({ wood, kind, id: `tel_lothlorien:${wood}_${kind}`, file: `${wood}_${kind}` })));
 const nativePath = (kind) => `../../../reference/vanilla/current/behavior_packs/vanilla_1.26.30/entities/${kind}.json`;
 // The vanilla reference is git-ignored: without it the byte-for-byte comparison is skipped.
 const haveReference = existsSync(new URL(nativePath('boat'), import.meta.url));
 const native = (kind) => readJson(nativePath(kind))['minecraft:entity'];
 // The client lifts the model above the waterline (turn animation); the seats rise by the same amount.
-const liftPx = readJson('../lothlorien_rp/animations/mallorn_boat.animation.json').animations['animation.lothlorien.mallorn_boat.turn'].bones.hull.position[1];
+const liftPx = readJson('../lothlorien_rp/animations/mallorn_boat.animation.json').animations['animation.tel_lothlorien.mallorn_boat.turn'].bones.hull.position[1];
 
 test('the model lift keeps the floor above the waterline seen in game (owner screenshot)', () => {
   assert.equal(liftPx, 4, 'water reached ~3 px up the hull and the wave bob dips ~1 px more; floor tops are 2 (plain) and 3 (prettier) px');
@@ -38,8 +38,8 @@ test('boat entities retain the installed native physics, bubble state machine, p
     // The complete comparison catches an omitted native interaction even when it
     // is not one of the specifically named mechanics in the current review.
     expected.description = { identifier: id, runtime_identifier: `minecraft:${kind}`, is_summonable: true, is_spawnable: false,
-      properties: { 'lothlorien:hits': { type: 'int', range: [0, 7], default: 0, client_sync: true } } }; // hit wobble counter (boat_wobble.js)
-    expected.components['minecraft:loot'] = { table: `loot_tables/entities/${file}.json` };
+      properties: { 'tel_lothlorien:hits': { type: 'int', range: [0, 7], default: 0, client_sync: true } } }; // hit wobble counter (boat_wobble.js)
+    expected.components['minecraft:loot'] = { table: `loot_tables/tel/lothlorien/entities/${file}.json` };
     delete expected.component_groups['minecraft:can_ride_bamboo']; // Mallorn is not a raft.
     expected.events['minecraft:add_can_ride'] = { add: { component_groups: ['minecraft:can_ride_default'] } };
     expected.events['minecraft:sink'].remove.component_groups = expected.events['minecraft:sink'].remove.component_groups.filter((g) => g !== 'minecraft:can_ride_bamboo');
@@ -57,7 +57,7 @@ test('boat entities retain the installed native physics, bubble state machine, p
 
 test('breaking each variant has one matching boat item in its own loot table', () => {
   for (const { id, file } of variants) {
-    const pools = bp(`loot_tables/entities/${file}.json`).pools;
+    const pools = bp(`loot_tables/tel/lothlorien/entities/${file}.json`).pools;
     assert.equal(pools.length, 1);
     assert.equal(pools[0].rolls, 1);
     assert.deepEqual(pools[0].entries, [{ type: 'item', name: id, weight: 1 }]);
@@ -73,12 +73,12 @@ test('both wood species craft their own boats and convert to their matching ches
     assert.deepEqual(recipe.tags, ['crafting_table']);
     if (kind === 'boat') {
       assert.deepEqual(recipe.pattern, ['# #', '###']);
-      assert.deepEqual(recipe.key, { '#': { item: `lothlorien:${wood}_planks` } });
-      assert.deepEqual(recipe.unlock, [{ item: `lothlorien:${wood}_planks` }]);
+      assert.deepEqual(recipe.key, { '#': { item: `tel_lothlorien:${wood}_planks` } });
+      assert.deepEqual(recipe.unlock, [{ item: `tel_lothlorien:${wood}_planks` }]);
     } else {
       assert.deepEqual(recipe.pattern, ['C', 'B']);
-      assert.deepEqual(recipe.key, { C: { item: 'minecraft:chest' }, B: { item: `lothlorien:${wood}_boat` } });
-      assert.deepEqual(recipe.unlock, [{ item: `lothlorien:${wood}_boat` }]);
+      assert.deepEqual(recipe.key, { C: { item: 'minecraft:chest' }, B: { item: `tel_lothlorien:${wood}_boat` } });
+      assert.deepEqual(recipe.unlock, [{ item: `tel_lothlorien:${wood}_boat` }]);
     }
   }
 });

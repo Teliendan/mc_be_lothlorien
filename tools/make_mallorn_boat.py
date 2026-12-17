@@ -316,7 +316,7 @@ def build(debug=False):
         "format_version": "1.12.0",
         "minecraft:geometry": [{
             "description": {
-                "identifier": "geometry.lothlorien.mallorn_boat_pretty",
+                "identifier": "geometry.tel_lothlorien.mallorn_boat_pretty",
                 "texture_width": TEX_W,
                 "texture_height": tex_h,
                 "visible_bounds_width": math.ceil((max(xs) - min(xs)) / 16) + 1,
@@ -383,8 +383,8 @@ def main():
                                                   "mallorn_boat_icon.png")]
     else:
         paths = [os.path.join(RP, "models", "entity", "mallorn_boat_pretty.geo.json"),
-                 os.path.join(RP, "textures", "entity", "mallorn_boat_pretty.png"),
-                 os.path.join(RP, "textures", "items", "mallorn_boat.png")]
+                 os.path.join(RP, "textures", "tel/lothlorien/entity", "mallorn_boat_pretty.png"),
+                 os.path.join(RP, "textures", "tel/lothlorien/items", "mallorn_boat.png")]
     with open(paths[0], "w", encoding="utf-8", newline="\n") as f:
         json.dump(geo, f, indent=2)
         f.write("\n")

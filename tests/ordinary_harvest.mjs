@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 
 const bp = new URL("../lothlorien_bp/", import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, bp)));
-const exceptions = new Set(["lothlorien:mallorn_leaves", "lothlorien:mallorn_golden_leaves", "lothlorien:western_corn", "lothlorien:nectar_bloom"]);
+const exceptions = new Set(["tel_lothlorien:mallorn_leaves", "tel_lothlorien:mallorn_golden_leaves", "tel_lothlorien:western_corn", "tel_lothlorien:nectar_bloom"]);
 function assertUngated(value) {
   if (Array.isArray(value)) return value.forEach(assertUngated);
   if (!value || typeof value !== "object") return;
@@ -35,20 +35,20 @@ for (const filename of readdirSync(new URL("blocks/", bp)).filter((name) => name
   for (const component of components) if (component?.["minecraft:loot"]) auditTable(component["minecraft:loot"]);
   reviewed.push(id);
 }
-assert.ok(!reviewed.includes("lothlorien:nectar_bloom") && reviewed.includes("lothlorien:star_canopy"));
+assert.ok(!reviewed.includes("tel_lothlorien:nectar_bloom") && reviewed.includes("tel_lothlorien:star_canopy"));
 
-const nectar = read("loot_tables/blocks/nectar_bloom.json");
+const nectar = read("loot_tables/tel/lothlorien/blocks/nectar_bloom.json");
 const shearsCondition = { condition: "match_tool", item: "minecraft:shears" };
 const silkCondition = { condition: "match_tool", enchantments: [
   { enchantment: "silk_touch", levels: { range_min: 1 } }] };
 const expectedNectar = { pools: [[shearsCondition], [silkCondition, { ...shearsCondition, operator: "not" }]]
-  .map((conditions) => ({ rolls: 1, conditions, entries: [{ type: "item", name: "lothlorien:nectar_bloom",
+  .map((conditions) => ({ rolls: 1, conditions, entries: [{ type: "item", name: "tel_lothlorien:nectar_bloom",
     functions: [{ function: "set_count", count: 1 }, { function: "explosion_decay" }],
   }] })) };
 assert.deepEqual(nectar, expectedNectar, "owner exception: shears or Silk Touch, exclusive one-bloom pools with native decay");
 const bloom = read("blocks/nectar_bloom.json")["minecraft:block"];
-assert.deepEqual(bloom.description.states["lothlorien:nectar"], [0, 1, 2, 3]);
-assert.equal(bloom.components["minecraft:loot"], "loot_tables/blocks/nectar_bloom.json");
+assert.deepEqual(bloom.description.states["tel_lothlorien:nectar"], [0, 1, 2, 3]);
+assert.equal(bloom.components["minecraft:loot"], "loot_tables/tel/lothlorien/blocks/nectar_bloom.json");
 for (const permutation of bloom.permutations)
   assert.equal(permutation.components["minecraft:loot"], undefined, "every nectar stage inherits shears/Silk collection");
 const generated = JSON.parse(execFileSync("python", ["-B", "-c",

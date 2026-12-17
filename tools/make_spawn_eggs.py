@@ -2,9 +2,9 @@
 
     python -B mods/lothlorien/tools/make_spawn_eggs.py [--sheet]
 
-Output (overwritten every run): lothlorien_rp/textures/items/spawn_eggs/spawn_egg_<mob>.png and their
-`lothlorien:spawn_egg_<mob>` entries in lothlorien_rp/textures/item_texture.json. The client entities bind them with
-`"spawn_egg": {"texture": "lothlorien:spawn_egg_<mob>"}` (written by hand, or by make_elves.py, make_elven_warden.py and
+Output (overwritten every run): lothlorien_rp/textures/tel/lothlorien/items/spawn_eggs/spawn_egg_<mob>.png and their
+`tel_lothlorien:spawn_egg_<mob>` entries in lothlorien_rp/textures/item_texture.json. The client entities bind them with
+`"spawn_egg": {"texture": "tel_lothlorien:spawn_egg_<mob>"}` (written by hand, or by make_elves.py, make_elven_warden.py and
 make_unicorn.py). --sheet writes a review sheet with vanilla eggs to temp/spawn_eggs/.
 
 Method, read off the vanilla eggs (reference/vanilla/current/resource_packs/vanilla_1.21.70/textures/items/spawn_eggs):
@@ -26,7 +26,7 @@ from artkit import hexc
 MOD = Path(__file__).resolve().parents[1]
 RP = MOD / "lothlorien_rp"
 WS = MOD.parents[1]
-OUT = RP / "textures/items/spawn_eggs"
+OUT = RP / "textures/tel/lothlorien/items/spawn_eggs"
 CLEAR = (0, 0, 0, 0)
 
 # the vanilla egg outline: row -> (first, last) column
@@ -308,7 +308,7 @@ def main():
         path = OUT / f"spawn_egg_{egg['name']}.png"
         img.save(path)
         paths.append(path)
-        data["texture_data"][f"lothlorien:spawn_egg_{egg['name']}"] = {"textures": f"textures/items/spawn_eggs/spawn_egg_{egg['name']}"}
+        data["texture_data"][f"tel_lothlorien:spawn_egg_{egg['name']}"] = {"textures": f"textures/tel/lothlorien/items/spawn_eggs/spawn_egg_{egg['name']}"}
     with open(tex_json, "w", encoding="utf-8", newline="\n") as f:  # LF, as stored (.gitattributes: -text)
         f.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     print(f"{len(EGGS)} eggs -> {OUT.relative_to(MOD)}")

@@ -129,7 +129,7 @@
     "lothlorien_rp": {
       "kind": "resource",
       "entries": {
-        "tile.lothlorien:mallorn_log.name": {
+        "tile.tel_lothlorien:mallorn_log.name": {
           "source": "Mallorn Log",
           "context": {
             "meaning": "Mallorn Log. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -183,10 +183,10 @@
             }
           }
         },
-        "tile.lothlorien:memorial_seed.name": {
+        "tile.tel_lothlorien:memorial_seed.name": {
           "source": "Mallorn Log",
           "context": {
-            "meaning": "Mallorn Log. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block. Technical block that looks and behaves as a Mallorn Log; it intentionally shows the Mallorn Log name. Keep the text identical to tile.lothlorien:mallorn_log.name.",
+            "meaning": "Mallorn Log. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block. Technical block that looks and behaves as a Mallorn Log; it intentionally shows the Mallorn Log name. Keep the text identical to tile.tel_lothlorien:mallorn_log.name.",
             "location": "lothlorien_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
@@ -197,47 +197,47 @@
           "translations": {
             "cs_CZ": {
               "text": "Mallornové poleno",
-              "based_on": "10b54b0512723993b596ea09d7639d8d5bca16c8374b97b7feb2124cafe97c98",
+              "based_on": "b3900de98d92593596513942492a544462547c002efe38025dd28dc8f54859c0",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Tronco de mallorn",
-              "based_on": "10b54b0512723993b596ea09d7639d8d5bca16c8374b97b7feb2124cafe97c98",
+              "based_on": "b3900de98d92593596513942492a544462547c002efe38025dd28dc8f54859c0",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Tronco de mallorn",
-              "based_on": "10b54b0512723993b596ea09d7639d8d5bca16c8374b97b7feb2124cafe97c98",
+              "based_on": "b3900de98d92593596513942492a544462547c002efe38025dd28dc8f54859c0",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Toro de Mallorn",
-              "based_on": "10b54b0512723993b596ea09d7639d8d5bca16c8374b97b7feb2124cafe97c98",
+              "based_on": "b3900de98d92593596513942492a544462547c002efe38025dd28dc8f54859c0",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Tora de Mallorn",
-              "based_on": "10b54b0512723993b596ea09d7639d8d5bca16c8374b97b7feb2124cafe97c98",
+              "based_on": "b3900de98d92593596513942492a544462547c002efe38025dd28dc8f54859c0",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Mallornstamm",
-              "based_on": "10b54b0512723993b596ea09d7639d8d5bca16c8374b97b7feb2124cafe97c98",
+              "based_on": "b3900de98d92593596513942492a544462547c002efe38025dd28dc8f54859c0",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Bûche de mallorn",
-              "based_on": "10b54b0512723993b596ea09d7639d8d5bca16c8374b97b7feb2124cafe97c98",
+              "based_on": "b3900de98d92593596513942492a544462547c002efe38025dd28dc8f54859c0",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Kłoda mallornu",
-              "based_on": "10b54b0512723993b596ea09d7639d8d5bca16c8374b97b7feb2124cafe97c98",
+              "based_on": "b3900de98d92593596513942492a544462547c002efe38025dd28dc8f54859c0",
               "status": "ai-draft"
             }
           }
         },
-        "item.lothlorien:mallorn_log": {
+        "item.tel_lothlorien:mallorn_log": {
           "source": "Mallorn Log",
           "context": {
             "meaning": "Mallorn Log. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -291,7 +291,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_stripped_log.name": {
+        "tile.tel_lothlorien:mallorn_stripped_log.name": {
           "source": "Stripped Mallorn Log",
           "context": {
             "meaning": "Stripped Mallorn Log. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -345,7 +345,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_stripped_log": {
+        "item.tel_lothlorien:mallorn_stripped_log": {
           "source": "Stripped Mallorn Log",
           "context": {
             "meaning": "Stripped Mallorn Log. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -399,7 +399,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_wood.name": {
+        "tile.tel_lothlorien:mallorn_wood.name": {
           "source": "Mallorn Wood",
           "context": {
             "meaning": "Mallorn Wood. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -453,7 +453,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_wood": {
+        "item.tel_lothlorien:mallorn_wood": {
           "source": "Mallorn Wood",
           "context": {
             "meaning": "Mallorn Wood. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -507,7 +507,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_stripped_wood.name": {
+        "tile.tel_lothlorien:mallorn_stripped_wood.name": {
           "source": "Stripped Mallorn Wood",
           "context": {
             "meaning": "Stripped Mallorn Wood. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -561,7 +561,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_stripped_wood": {
+        "item.tel_lothlorien:mallorn_stripped_wood": {
           "source": "Stripped Mallorn Wood",
           "context": {
             "meaning": "Stripped Mallorn Wood. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -615,7 +615,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_planks.name": {
+        "tile.tel_lothlorien:mallorn_planks.name": {
           "source": "Mallorn Planks",
           "context": {
             "meaning": "Mallorn Planks. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -669,7 +669,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_planks": {
+        "item.tel_lothlorien:mallorn_planks": {
           "source": "Mallorn Planks",
           "context": {
             "meaning": "Mallorn Planks. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. Heartwood is the golden inner wood, not a heart-shaped block.",
@@ -723,7 +723,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_leaves.name": {
+        "tile.tel_lothlorien:mallorn_leaves.name": {
           "source": "Mallorn Leaves",
           "context": {
             "meaning": "Mallorn Leaves.",
@@ -777,7 +777,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_golden_leaves.name": {
+        "tile.tel_lothlorien:mallorn_golden_leaves.name": {
           "source": "Golden Mallorn Leaves",
           "context": {
             "meaning": "Golden Mallorn Leaves.",
@@ -831,7 +831,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_leaves": {
+        "item.tel_lothlorien:mallorn_leaves": {
           "source": "Mallorn Leaves",
           "context": {
             "meaning": "Mallorn Leaves.",
@@ -885,7 +885,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_slab.name": {
+        "tile.tel_lothlorien:mallorn_slab.name": {
           "source": "Mallorn Slab",
           "context": {
             "meaning": "Mallorn Slab.",
@@ -939,7 +939,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_slab": {
+        "item.tel_lothlorien:mallorn_slab": {
           "source": "Mallorn Slab",
           "context": {
             "meaning": "Mallorn Slab.",
@@ -993,7 +993,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_double_slab.name": {
+        "tile.tel_lothlorien:mallorn_double_slab.name": {
           "source": "Mallorn Slab",
           "context": {
             "meaning": "Mallorn Slab. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).",
@@ -1047,7 +1047,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_stairs.name": {
+        "tile.tel_lothlorien:mallorn_stairs.name": {
           "source": "Mallorn Stairs",
           "context": {
             "meaning": "Mallorn Stairs.",
@@ -1101,7 +1101,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_stairs": {
+        "item.tel_lothlorien:mallorn_stairs": {
           "source": "Mallorn Stairs",
           "context": {
             "meaning": "Mallorn Stairs.",
@@ -1155,7 +1155,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_fence.name": {
+        "tile.tel_lothlorien:mallorn_fence.name": {
           "source": "Mallorn Fence",
           "context": {
             "meaning": "Mallorn Fence.",
@@ -1209,7 +1209,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_fence": {
+        "item.tel_lothlorien:mallorn_fence": {
           "source": "Mallorn Fence",
           "context": {
             "meaning": "Mallorn Fence.",
@@ -1263,7 +1263,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_fence_gate.name": {
+        "tile.tel_lothlorien:mallorn_fence_gate.name": {
           "source": "Mallorn Fence Gate",
           "context": {
             "meaning": "Mallorn Fence Gate.",
@@ -1317,7 +1317,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_fence_gate": {
+        "item.tel_lothlorien:mallorn_fence_gate": {
           "source": "Mallorn Fence Gate",
           "context": {
             "meaning": "Mallorn Fence Gate.",
@@ -1371,7 +1371,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_trapdoor.name": {
+        "tile.tel_lothlorien:mallorn_trapdoor.name": {
           "source": "Mallorn Trapdoor",
           "context": {
             "meaning": "Mallorn Trapdoor.",
@@ -1425,7 +1425,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_trapdoor": {
+        "item.tel_lothlorien:mallorn_trapdoor": {
           "source": "Mallorn Trapdoor",
           "context": {
             "meaning": "Mallorn Trapdoor.",
@@ -1479,7 +1479,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_door.name": {
+        "tile.tel_lothlorien:mallorn_door.name": {
           "source": "Mallorn Door",
           "context": {
             "meaning": "Mallorn Door.",
@@ -1533,7 +1533,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_door": {
+        "item.tel_lothlorien:mallorn_door": {
           "source": "Mallorn Door",
           "context": {
             "meaning": "Mallorn Door.",
@@ -1587,7 +1587,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_button.name": {
+        "tile.tel_lothlorien:mallorn_button.name": {
           "source": "Mallorn Button",
           "context": {
             "meaning": "Mallorn Button.",
@@ -1641,7 +1641,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_button": {
+        "item.tel_lothlorien:mallorn_button": {
           "source": "Mallorn Button",
           "context": {
             "meaning": "Mallorn Button.",
@@ -1695,7 +1695,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_pressure_plate.name": {
+        "tile.tel_lothlorien:mallorn_pressure_plate.name": {
           "source": "Mallorn Pressure Plate",
           "context": {
             "meaning": "Mallorn Pressure Plate.",
@@ -1749,7 +1749,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_pressure_plate": {
+        "item.tel_lothlorien:mallorn_pressure_plate": {
           "source": "Mallorn Pressure Plate",
           "context": {
             "meaning": "Mallorn Pressure Plate.",
@@ -1803,7 +1803,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_planks.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_planks.name": {
           "source": "Golden Mallorn Planks",
           "context": {
             "meaning": "Golden Mallorn Planks. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -1857,7 +1857,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_planks": {
+        "item.tel_lothlorien:mallorn_heartwood_planks": {
           "source": "Golden Mallorn Planks",
           "context": {
             "meaning": "Golden Mallorn Planks. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -1911,7 +1911,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_stairs.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_stairs.name": {
           "source": "Golden Mallorn Stairs",
           "context": {
             "meaning": "Golden Mallorn Stairs. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -1965,7 +1965,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_stairs": {
+        "item.tel_lothlorien:mallorn_heartwood_stairs": {
           "source": "Golden Mallorn Stairs",
           "context": {
             "meaning": "Golden Mallorn Stairs. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2019,7 +2019,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_slab.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_slab.name": {
           "source": "Golden Mallorn Slab",
           "context": {
             "meaning": "Golden Mallorn Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2073,7 +2073,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_slab": {
+        "item.tel_lothlorien:mallorn_heartwood_slab": {
           "source": "Golden Mallorn Slab",
           "context": {
             "meaning": "Golden Mallorn Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2127,7 +2127,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_double_slab.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_double_slab.name": {
           "source": "Golden Mallorn Slab",
           "context": {
             "meaning": "Golden Mallorn Slab. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).",
@@ -2181,7 +2181,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_fence.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_fence.name": {
           "source": "Golden Mallorn Fence",
           "context": {
             "meaning": "Golden Mallorn Fence. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2235,7 +2235,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_fence": {
+        "item.tel_lothlorien:mallorn_heartwood_fence": {
           "source": "Golden Mallorn Fence",
           "context": {
             "meaning": "Golden Mallorn Fence. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2289,7 +2289,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_fence_gate.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_fence_gate.name": {
           "source": "Golden Mallorn Fence Gate",
           "context": {
             "meaning": "Golden Mallorn Fence Gate. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2343,7 +2343,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_fence_gate": {
+        "item.tel_lothlorien:mallorn_heartwood_fence_gate": {
           "source": "Golden Mallorn Fence Gate",
           "context": {
             "meaning": "Golden Mallorn Fence Gate. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2397,7 +2397,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_door.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_door.name": {
           "source": "Golden Mallorn Door",
           "context": {
             "meaning": "Golden Mallorn Door. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2451,7 +2451,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_door": {
+        "item.tel_lothlorien:mallorn_heartwood_door": {
           "source": "Golden Mallorn Door",
           "context": {
             "meaning": "Golden Mallorn Door. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2505,7 +2505,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_trapdoor.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_trapdoor.name": {
           "source": "Golden Mallorn Trapdoor",
           "context": {
             "meaning": "Golden Mallorn Trapdoor. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2559,7 +2559,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_trapdoor": {
+        "item.tel_lothlorien:mallorn_heartwood_trapdoor": {
           "source": "Golden Mallorn Trapdoor",
           "context": {
             "meaning": "Golden Mallorn Trapdoor. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2613,7 +2613,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_button.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_button.name": {
           "source": "Golden Mallorn Button",
           "context": {
             "meaning": "Golden Mallorn Button. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2667,7 +2667,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_button": {
+        "item.tel_lothlorien:mallorn_heartwood_button": {
           "source": "Golden Mallorn Button",
           "context": {
             "meaning": "Golden Mallorn Button. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2721,7 +2721,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_heartwood_pressure_plate.name": {
+        "tile.tel_lothlorien:mallorn_heartwood_pressure_plate.name": {
           "source": "Golden Mallorn Pressure Plate",
           "context": {
             "meaning": "Golden Mallorn Pressure Plate. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2775,7 +2775,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_pressure_plate": {
+        "item.tel_lothlorien:mallorn_heartwood_pressure_plate": {
           "source": "Golden Mallorn Pressure Plate",
           "context": {
             "meaning": "Golden Mallorn Pressure Plate. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -2829,7 +2829,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_acorn.name": {
+        "tile.tel_lothlorien:mallorn_acorn.name": {
           "source": "Mallorn Sapling",
           "context": {
             "meaning": "Mallorn Sapling.",
@@ -2883,7 +2883,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_acorn": {
+        "item.tel_lothlorien:mallorn_acorn": {
           "source": "Mallorn Acorn",
           "context": {
             "meaning": "Mallorn Acorn.",
@@ -2937,7 +2937,7 @@
             }
           }
         },
-        "item.lothlorien:great_mallorn_nut": {
+        "item.tel_lothlorien:great_mallorn_nut": {
           "source": "Great Mallorn Nut",
           "context": {
             "meaning": "Plantable gift from a white deer; grows into a giant Mallorn with a wooden platform (flet).",
@@ -2991,7 +2991,7 @@
             }
           }
         },
-        "tile.lothlorien:great_mallorn_nut.name": {
+        "tile.tel_lothlorien:great_mallorn_nut.name": {
           "source": "Great Mallorn Sprout",
           "context": {
             "meaning": "Planted Great Mallorn nut in its early growth stage.",
@@ -3045,7 +3045,7 @@
             }
           }
         },
-        "tile.lothlorien:elanor.name": {
+        "tile.tel_lothlorien:elanor.name": {
           "source": "Elanor",
           "context": {
             "meaning": "Lore proper name of a woodland flower/herb. Preserve its identity; Athelas is medicinal. Inflection is allowed by locale, but do not substitute an unrelated real plant.",
@@ -3099,7 +3099,7 @@
             }
           }
         },
-        "item.lothlorien:elanor": {
+        "item.tel_lothlorien:elanor": {
           "source": "Elanor",
           "context": {
             "meaning": "Lore proper name of a woodland flower/herb. Preserve its identity; Athelas is medicinal. Inflection is allowed by locale, but do not substitute an unrelated real plant.",
@@ -3153,7 +3153,7 @@
             }
           }
         },
-        "tile.lothlorien:niphredil.name": {
+        "tile.tel_lothlorien:niphredil.name": {
           "source": "Niphredil",
           "context": {
             "meaning": "Lore proper name of a woodland flower/herb. Preserve its identity; Athelas is medicinal. Inflection is allowed by locale, but do not substitute an unrelated real plant.",
@@ -3207,7 +3207,7 @@
             }
           }
         },
-        "item.lothlorien:niphredil": {
+        "item.tel_lothlorien:niphredil": {
           "source": "Niphredil",
           "context": {
             "meaning": "Lore proper name of a woodland flower/herb. Preserve its identity; Athelas is medicinal. Inflection is allowed by locale, but do not substitute an unrelated real plant.",
@@ -3261,7 +3261,7 @@
             }
           }
         },
-        "tile.lothlorien:athelas.name": {
+        "tile.tel_lothlorien:athelas.name": {
           "source": "Athelas",
           "context": {
             "meaning": "Lore proper name of a woodland flower/herb. Preserve its identity; Athelas is medicinal. Inflection is allowed by locale, but do not substitute an unrelated real plant.",
@@ -3315,7 +3315,7 @@
             }
           }
         },
-        "item.lothlorien:athelas": {
+        "item.tel_lothlorien:athelas": {
           "source": "Athelas",
           "context": {
             "meaning": "Lore proper name of a woodland flower/herb. Preserve its identity; Athelas is medicinal. Inflection is allowed by locale, but do not substitute an unrelated real plant.",
@@ -3369,7 +3369,7 @@
             }
           }
         },
-        "tile.lothlorien:golden_fern.name": {
+        "tile.tel_lothlorien:golden_fern.name": {
           "source": "Golden Fern",
           "context": {
             "meaning": "Golden Fern.",
@@ -3423,7 +3423,7 @@
             }
           }
         },
-        "item.lothlorien:golden_fern": {
+        "item.tel_lothlorien:golden_fern": {
           "source": "Golden Fern",
           "context": {
             "meaning": "Golden Fern.",
@@ -3477,7 +3477,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_blossom.name": {
+        "tile.tel_lothlorien:mallorn_blossom.name": {
           "source": "Mallorn Blossom",
           "context": {
             "meaning": "Decorative fallen Mallorn petals on the ground, rather than a live tree flower.",
@@ -3531,7 +3531,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_blossom": {
+        "item.tel_lothlorien:mallorn_blossom": {
           "source": "Mallorn Blossom",
           "context": {
             "meaning": "Decorative fallen Mallorn petals on the ground, rather than a live tree flower.",
@@ -3585,7 +3585,7 @@
             }
           }
         },
-        "tile.lothlorien:mallorn_leaf_carpet.name": {
+        "tile.tel_lothlorien:mallorn_leaf_carpet.name": {
           "source": "Mallorn Leaf Litter",
           "context": {
             "meaning": "Decorative layer of fallen golden leaves on the forest floor; not garbage and not a woven carpet.",
@@ -3639,7 +3639,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_leaf_carpet": {
+        "item.tel_lothlorien:mallorn_leaf_carpet": {
           "source": "Mallorn Leaf Litter",
           "context": {
             "meaning": "Decorative layer of fallen golden leaves on the forest floor; not garbage and not a woven carpet.",
@@ -3693,7 +3693,7 @@
             }
           }
         },
-        "tile.lothlorien:western_corn.name": {
+        "tile.tel_lothlorien:western_corn.name": {
           "source": "Western Corn Seeds",
           "context": {
             "meaning": "The plantable kernels of the Western Corn cereal crop (the icon shows loose kernels). Must read clearly different from Western Corn Grain, the harvested ears that cannot be planted; in Czech keep Semínka, like vanilla Semínka pšenice (the harvest is the ear, Klas). Corn means grain, not maize. Block name shown only by Creative pick-block, which hands out the item with this name (pick_block.js).",
@@ -3747,7 +3747,7 @@
             }
           }
         },
-        "item.lothlorien:western_corn_seeds": {
+        "item.tel_lothlorien:western_corn_seeds": {
           "source": "Western Corn Seeds",
           "context": {
             "meaning": "The plantable kernels of the Western Corn cereal crop (the icon shows loose kernels). Must read clearly different from Western Corn Grain, the harvested ears that cannot be planted; in Czech keep Semínka, like vanilla Semínka pšenice (the harvest is the ear, Klas). Corn means grain, not maize.",
@@ -3801,7 +3801,7 @@
             }
           }
         },
-        "item.lothlorien:western_corn_grain": {
+        "item.tel_lothlorien:western_corn_grain": {
           "source": "Western Corn Grain",
           "context": {
             "meaning": "Harvested ears of the Western Corn cereal (the icon shows ears of grain on short stalks); used for food, Lembas Dough and feeding deer, swans and songbirds. It cannot be planted. Translate as ear(s) of grain (Czech klas, Polish kłos, French épi, Spanish/Portuguese espiga, German Ähre) so it reads clearly different from Western Corn Seeds, the plantable kernels. Not maize: no cob words.",
@@ -3855,7 +3855,7 @@
             }
           }
         },
-        "item.lothlorien:lembas_dough": {
+        "item.tel_lothlorien:lembas_dough": {
           "source": "Lembas Dough",
           "context": {
             "meaning": "Lembas Dough.",
@@ -3909,7 +3909,7 @@
             }
           }
         },
-        "item.lothlorien:lembas_cake": {
+        "item.tel_lothlorien:lembas_cake": {
           "source": "Lembas Cake",
           "context": {
             "meaning": "Lembas Cake.",
@@ -3963,7 +3963,7 @@
             }
           }
         },
-        "item.lothlorien:lembas_wrapped": {
+        "item.tel_lothlorien:lembas_wrapped": {
           "source": "Lembas",
           "context": {
             "meaning": "Lembas.",
@@ -4017,7 +4017,7 @@
             }
           }
         },
-        "item.lothlorien:athelas_salve": {
+        "item.tel_lothlorien:athelas_salve": {
           "source": "Athelas Salve",
           "context": {
             "meaning": "Athelas Salve.",
@@ -4071,7 +4071,7 @@
             }
           }
         },
-        "item.lothlorien:miruvor": {
+        "item.tel_lothlorien:miruvor": {
           "source": "Miruvor Skin",
           "context": {
             "meaning": "A leather drinking container filled with Miruvor, the restorative elven drink; skin means wineskin, never body skin.",
@@ -4125,7 +4125,7 @@
             }
           }
         },
-        "entity.lothlorien:deer.name": {
+        "entity.tel_lothlorien:deer.name": {
           "source": "Deer",
           "context": {
             "meaning": "Deer.",
@@ -4179,7 +4179,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:deer.name": {
+        "item.spawn_egg.entity.tel_lothlorien:deer.name": {
           "source": "Deer Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for Deer. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -4233,7 +4233,7 @@
             }
           }
         },
-        "item.lothlorien:venison_raw": {
+        "item.tel_lothlorien:venison_raw": {
           "source": "Raw Venison",
           "context": {
             "meaning": "Raw Venison.",
@@ -4287,7 +4287,7 @@
             }
           }
         },
-        "item.lothlorien:venison_cooked": {
+        "item.tel_lothlorien:venison_cooked": {
           "source": "Cooked Venison",
           "context": {
             "meaning": "Cooked Venison.",
@@ -4341,7 +4341,7 @@
             }
           }
         },
-        "tile.lothlorien:deer_antler.name": {
+        "tile.tel_lothlorien:deer_antler.name": {
           "source": "Deer Antler",
           "context": {
             "meaning": "Deer Antler.",
@@ -4395,7 +4395,7 @@
             }
           }
         },
-        "item.lothlorien:deer_antler": {
+        "item.tel_lothlorien:deer_antler": {
           "source": "Deer Antler",
           "context": {
             "meaning": "Deer Antler.",
@@ -4449,7 +4449,7 @@
             }
           }
         },
-        "entity.lothlorien:white_deer.name": {
+        "entity.tel_lothlorien:white_deer.name": {
           "source": "White Deer",
           "context": {
             "meaning": "White Deer.",
@@ -4503,7 +4503,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:white_deer.name": {
+        "item.spawn_egg.entity.tel_lothlorien:white_deer.name": {
           "source": "White Deer Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for White Deer. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -4557,7 +4557,7 @@
             }
           }
         },
-        "entity.lothlorien:guide_beacon.name": {
+        "entity.tel_lothlorien:guide_beacon.name": {
           "source": "Guide Beacon",
           "context": {
             "meaning": "Invisible navigation helper entity used by guiding animals; not a player-buildable Minecraft beacon.",
@@ -4611,7 +4611,7 @@
             }
           }
         },
-        "entity.lothlorien:shrine_sound.name": {
+        "entity.tel_lothlorien:shrine_sound.name": {
           "source": "Shrine Sound",
           "context": {
             "meaning": "Invisible entity in the root shrine that plays its ambient tones; never seen in normal play.",
@@ -4665,7 +4665,7 @@
             }
           }
         },
-        "entity.lothlorien:memorial_sound.name": {
+        "entity.tel_lothlorien:memorial_sound.name": {
           "source": "Memorial Sound",
           "context": {
             "meaning": "Invisible entity on the leaf memorial pillar that plays its ambient tones; never seen in normal play.",
@@ -4719,7 +4719,7 @@
             }
           }
         },
-        "action.interact.lothlorien.offer_acorn": {
+        "action.interact.tel_lothlorien.offer_acorn": {
           "source": "Offer Acorn",
           "context": {
             "meaning": "Offer Acorn.",
@@ -4773,7 +4773,7 @@
             }
           }
         },
-        "action.interact.lothlorien.offer_elanor": {
+        "action.interact.tel_lothlorien.offer_elanor": {
           "source": "Offer Elanor",
           "context": {
             "meaning": "Offer Elanor.",
@@ -4827,7 +4827,7 @@
             }
           }
         },
-        "entity.lothlorien:unicorn.name": {
+        "entity.tel_lothlorien:unicorn.name": {
           "source": "Unicorn",
           "context": {
             "meaning": "Unicorn.",
@@ -4881,7 +4881,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:unicorn.name": {
+        "item.spawn_egg.entity.tel_lothlorien:unicorn.name": {
           "source": "Unicorn Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for Unicorn. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -4935,7 +4935,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_boat": {
+        "item.tel_lothlorien:mallorn_boat": {
           "source": "Mallorn Boat",
           "context": {
             "meaning": "Mallorn Boat.",
@@ -4989,7 +4989,7 @@
             }
           }
         },
-        "entity.lothlorien:mallorn_boat.name": {
+        "entity.tel_lothlorien:mallorn_boat.name": {
           "source": "Mallorn Boat",
           "context": {
             "meaning": "Mallorn Boat.",
@@ -5043,7 +5043,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_chest_boat": {
+        "item.tel_lothlorien:mallorn_chest_boat": {
           "source": "Mallorn Boat with Chest",
           "context": {
             "meaning": "Mallorn Boat with Chest.",
@@ -5097,7 +5097,7 @@
             }
           }
         },
-        "entity.lothlorien:mallorn_chest_boat.name": {
+        "entity.tel_lothlorien:mallorn_chest_boat.name": {
           "source": "Mallorn Boat with Chest",
           "context": {
             "meaning": "Mallorn Boat with Chest.",
@@ -5151,7 +5151,7 @@
             }
           }
         },
-        "entity.lothlorien:songbird.name": {
+        "entity.tel_lothlorien:songbird.name": {
           "source": "Songbird",
           "context": {
             "meaning": "Songbird.",
@@ -5205,7 +5205,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:songbird.name": {
+        "item.spawn_egg.entity.tel_lothlorien:songbird.name": {
           "source": "Songbird Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for Songbird. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -5259,7 +5259,7 @@
             }
           }
         },
-        "entity.lothlorien:firefly.name": {
+        "entity.tel_lothlorien:firefly.name": {
           "source": "Firefly",
           "context": {
             "meaning": "Firefly.",
@@ -5313,7 +5313,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:firefly.name": {
+        "item.spawn_egg.entity.tel_lothlorien:firefly.name": {
           "source": "Firefly Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for Firefly. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -5367,7 +5367,7 @@
             }
           }
         },
-        "item.lothlorien:bottle_of_fireflies": {
+        "item.tel_lothlorien:bottle_of_fireflies": {
           "source": "Bottle of Fireflies",
           "context": {
             "meaning": "Bottle of Fireflies.",
@@ -5421,7 +5421,7 @@
             }
           }
         },
-        "tile.lothlorien:nectar_bloom.name": {
+        "tile.tel_lothlorien:nectar_bloom.name": {
           "source": "Nectar Bloom",
           "context": {
             "meaning": "Harvestable bloom hanging under Mallorn leaves, slowly fills with nectar.",
@@ -5475,7 +5475,7 @@
             }
           }
         },
-        "item.lothlorien:nectar_bloom": {
+        "item.tel_lothlorien:nectar_bloom": {
           "source": "Nectar Bloom",
           "context": {
             "meaning": "Harvestable bloom hanging under Mallorn leaves, slowly fills with nectar.",
@@ -5529,7 +5529,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_nectar": {
+        "item.tel_lothlorien:mallorn_nectar": {
           "source": "Mallorn Nectar",
           "context": {
             "meaning": "Mallorn Nectar.",
@@ -5583,7 +5583,7 @@
             }
           }
         },
-        "item.lothlorien:dew_bottle": {
+        "item.tel_lothlorien:dew_bottle": {
           "source": "Dew Bottle",
           "context": {
             "meaning": "Empty collector bottle placed under open sky to collect morning dew.",
@@ -5637,7 +5637,7 @@
             }
           }
         },
-        "item.lothlorien:morning_dew": {
+        "item.tel_lothlorien:morning_dew": {
           "source": "Bottle of Morning Dew",
           "context": {
             "meaning": "Filled bottle of collected morning dew used in crafting.",
@@ -5691,7 +5691,7 @@
             }
           }
         },
-        "tile.lothlorien:star_canopy.name": {
+        "tile.tel_lothlorien:star_canopy.name": {
           "source": "Star Canopy",
           "context": {
             "meaning": "Decorative ceiling block with a starry night-sky pattern, not the leaves of a tree.",
@@ -5745,7 +5745,7 @@
             }
           }
         },
-        "item.lothlorien:star_canopy": {
+        "item.tel_lothlorien:star_canopy": {
           "source": "Star Canopy",
           "context": {
             "meaning": "Decorative ceiling block with a starry night-sky pattern, not the leaves of a tree.",
@@ -5799,7 +5799,7 @@
             }
           }
         },
-        "entity.lothlorien:butterfly.name": {
+        "entity.tel_lothlorien:butterfly.name": {
           "source": "Butterfly",
           "context": {
             "meaning": "Butterfly.",
@@ -5853,7 +5853,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:butterfly.name": {
+        "item.spawn_egg.entity.tel_lothlorien:butterfly.name": {
           "source": "Butterfly Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for Butterfly. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -5907,7 +5907,7 @@
             }
           }
         },
-        "entity.lothlorien:swan.name": {
+        "entity.tel_lothlorien:swan.name": {
           "source": "Swan",
           "context": {
             "meaning": "Swan.",
@@ -5961,7 +5961,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:swan.name": {
+        "item.spawn_egg.entity.tel_lothlorien:swan.name": {
           "source": "Swan Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for Swan. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -6015,7 +6015,7 @@
             }
           }
         },
-        "entity.lothlorien:squirrel.name": {
+        "entity.tel_lothlorien:squirrel.name": {
           "source": "Ground Squirrel",
           "context": {
             "meaning": "A woodland squirrel that runs on the ground; gameplay description, not a claim that it is a taxonomic ground-squirrel species.",
@@ -6069,7 +6069,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:squirrel.name": {
+        "item.spawn_egg.entity.tel_lothlorien:squirrel.name": {
           "source": "Ground Squirrel Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for Ground Squirrel. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -6123,7 +6123,7 @@
             }
           }
         },
-        "tile.lothlorien:elven_rope.name": {
+        "tile.tel_lothlorien:elven_rope.name": {
           "source": "Elven Rope",
           "context": {
             "meaning": "Elven Rope.",
@@ -6177,7 +6177,7 @@
             }
           }
         },
-        "tile.lothlorien:elven_rope_hanging.name": {
+        "tile.tel_lothlorien:elven_rope_hanging.name": {
           "source": "Elven Rope",
           "context": {
             "meaning": "Elven Rope.",
@@ -6231,7 +6231,7 @@
             }
           }
         },
-        "item.lothlorien:elven_rope": {
+        "item.tel_lothlorien:elven_rope": {
           "source": "Elven Rope",
           "context": {
             "meaning": "Elven Rope.",
@@ -6285,7 +6285,7 @@
             }
           }
         },
-        "tile.lothlorien:elven_lantern.name": {
+        "tile.tel_lothlorien:elven_lantern.name": {
           "source": "Elven Lantern",
           "context": {
             "meaning": "Elven Lantern.",
@@ -6339,7 +6339,7 @@
             }
           }
         },
-        "item.lothlorien:elven_lantern": {
+        "item.tel_lothlorien:elven_lantern": {
           "source": "Elven Lantern",
           "context": {
             "meaning": "Elven Lantern.",
@@ -6393,7 +6393,7 @@
             }
           }
         },
-        "tile.lothlorien:firefly_jar.name": {
+        "tile.tel_lothlorien:firefly_jar.name": {
           "source": "Firefly Jar",
           "context": {
             "meaning": "Firefly Jar.",
@@ -6447,7 +6447,7 @@
             }
           }
         },
-        "item.lothlorien:firefly_jar": {
+        "item.tel_lothlorien:firefly_jar": {
           "source": "Firefly Jar",
           "context": {
             "meaning": "Firefly Jar.",
@@ -6501,7 +6501,7 @@
             }
           }
         },
-        "tile.lothlorien:elven_chandelier.name": {
+        "tile.tel_lothlorien:elven_chandelier.name": {
           "source": "Elven Chandelier",
           "context": {
             "meaning": "Elven Chandelier.",
@@ -6555,7 +6555,7 @@
             }
           }
         },
-        "item.lothlorien:elven_chandelier": {
+        "item.tel_lothlorien:elven_chandelier": {
           "source": "Elven Chandelier",
           "context": {
             "meaning": "Elven Chandelier.",
@@ -6609,7 +6609,7 @@
             }
           }
         },
-        "tile.lothlorien:elven_lantern_heartwood.name": {
+        "tile.tel_lothlorien:elven_lantern_heartwood.name": {
           "source": "Golden Elven Lantern",
           "context": {
             "meaning": "Golden Elven Lantern. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -6663,7 +6663,7 @@
             }
           }
         },
-        "item.lothlorien:elven_lantern_heartwood": {
+        "item.tel_lothlorien:elven_lantern_heartwood": {
           "source": "Golden Elven Lantern",
           "context": {
             "meaning": "Golden Elven Lantern. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -6717,7 +6717,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_boat": {
+        "item.tel_lothlorien:mallorn_heartwood_boat": {
           "source": "Golden Mallorn Boat",
           "context": {
             "meaning": "Golden Mallorn Boat. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -6771,7 +6771,7 @@
             }
           }
         },
-        "entity.lothlorien:mallorn_heartwood_boat.name": {
+        "entity.tel_lothlorien:mallorn_heartwood_boat.name": {
           "source": "Golden Mallorn Boat",
           "context": {
             "meaning": "Golden Mallorn Boat. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -6825,7 +6825,7 @@
             }
           }
         },
-        "item.lothlorien:mallorn_heartwood_chest_boat": {
+        "item.tel_lothlorien:mallorn_heartwood_chest_boat": {
           "source": "Golden Mallorn Boat with Chest",
           "context": {
             "meaning": "Golden Mallorn Boat with Chest. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -6879,7 +6879,7 @@
             }
           }
         },
-        "entity.lothlorien:mallorn_heartwood_chest_boat.name": {
+        "entity.tel_lothlorien:mallorn_heartwood_chest_boat.name": {
           "source": "Golden Mallorn Boat with Chest",
           "context": {
             "meaning": "Golden Mallorn Boat with Chest. Mallorn is a fictional tree. Log is the trunk block with end grain; Wood is the all-bark block; Planks are sawn boards. 'Golden Mallorn' is the warm golden inner wood (heartwood) of Mallorn, crafted from stripped Mallorn logs or wood. Translate 'Golden' as a colour (golden-toned), never as gold metal; owner decision 2026-11-21.",
@@ -6933,7 +6933,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.abort": {
+        "tel_lothlorien.message.squirrel.abort": {
           "source": "§7The squirrel loses its way and gives up. The acorn is gone.",
           "context": {
             "meaning": "Errand failed because of distance, time or navigation; consumed acorn is lost.",
@@ -6990,7 +6990,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.alarmed": {
+        "tel_lothlorien.message.squirrel.alarmed": {
           "source": "§7The squirrel is frightened and drops the errand.",
           "context": {
             "meaning": "A frightened squirrel aborts its gift errand. The already accepted acorn is not returned.",
@@ -7047,7 +7047,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.gift": {
+        "tel_lothlorien.message.squirrel.gift": {
           "source": "§fThe squirrel scampers back and drops something at your feet.",
           "context": {
             "meaning": "Squirrel returns and drops an item gift at the player feet.",
@@ -7104,7 +7104,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.accept": {
+        "tel_lothlorien.message.squirrel.accept": {
           "source": "§fThe squirrel snatches the acorn and bolts into the undergrowth.",
           "context": {
             "meaning": "Acorn is consumed, squirrel runs away to search for a gift before returning.",
@@ -7161,7 +7161,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.no_path": {
+        "tel_lothlorien.message.squirrel.no_path": {
           "source": "§7The squirrel sniffs the acorn, looks around, and stays. It has nowhere to run from here.",
           "context": {
             "meaning": "No standable away point could be found for the gift errand; acorn is kept.",
@@ -7218,7 +7218,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.full": {
+        "tel_lothlorien.message.squirrel.full": {
           "source": "§7The squirrel sniffs the acorn, but it is busy with its stash. Try again later.",
           "context": {
             "meaning": "Squirrel is on its ten-minute gift cooldown; not a claim that it has eaten too much. Acorn is kept.",
@@ -7275,7 +7275,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.untrusted": {
+        "tel_lothlorien.message.squirrel.untrusted": {
           "source": "§7The squirrel sniffs the acorn and watches you, but does not trust you yet.",
           "context": {
             "meaning": "A Guest (Harmony 0 to +9) has not yet earned Friend status (Harmony +10); acorn offer is refused and the item is kept.",
@@ -7332,7 +7332,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.restless": {
+        "tel_lothlorien.message.squirrel.restless": {
           "source": "§7The squirrel shies from your restless spirit.",
           "context": {
             "meaning": "An acorn offer is refused because the player's Harmony is below 0 (Uneasy, Shunned or Hated band); acorn is kept.",
@@ -7389,7 +7389,7 @@
             }
           }
         },
-        "lothlorien.message.deer.abort": {
+        "tel_lothlorien.message.deer.abort": {
           "source": "§7The white deer loses the way and lets you go. Another acorn may set it on its way again.",
           "context": {
             "meaning": "Guidance ended unsuccessfully. Offering another acorn can resume toward the saved gift spot.",
@@ -7446,7 +7446,7 @@
             }
           }
         },
-        "lothlorien.message.deer.leading": {
+        "tel_lothlorien.message.deer.leading": {
           "source": "§7The white deer is already leading the way. Follow it.",
           "context": {
             "meaning": "The player offers a Mallorn acorn to a white deer that is already guiding them to its gift. The acorn is kept; the deer reminds the player to follow it.",
@@ -7503,7 +7503,7 @@
             }
           }
         },
-        "lothlorien.message.deer.stop_leashed": {
+        "tel_lothlorien.message.deer.stop_leashed": {
           "source": "§7The white deer is held on a lead and stops leading you.",
           "context": {
             "meaning": "Leashing the deer during guidance ends the session; it is not killed or untamed.",
@@ -7560,7 +7560,7 @@
             }
           }
         },
-        "lothlorien.message.deer.gift": {
+        "tel_lothlorien.message.deer.gift": {
           "source": "§fThe white deer stops and bows its head. Something glints in the moss: a Great Mallorn nut.",
           "context": {
             "meaning": "Successful guidance ends and a plantable Great Mallorn nut is dropped in moss.",
@@ -7617,7 +7617,7 @@
             }
           }
         },
-        "lothlorien.message.deer.accept": {
+        "tel_lothlorien.message.deer.accept": {
           "source": "§fThe white deer takes the acorn, lifts its head and turns. Follow it.",
           "context": {
             "meaning": "Guidance begins, acorn is consumed; instruct the player to follow the white deer.",
@@ -7674,7 +7674,7 @@
             }
           }
         },
-        "lothlorien.message.deer.no_path": {
+        "tel_lothlorien.message.deer.no_path": {
           "source": "§7The white deer looks around, but finds no way from here.",
           "context": {
             "meaning": "No navigable first waypoint toward an existing gift spot; acorn is kept.",
@@ -7731,7 +7731,7 @@
             }
           }
         },
-        "lothlorien.message.deer.leashed": {
+        "tel_lothlorien.message.deer.leashed": {
           "source": "§7The white deer will not lead while it is held on a lead.",
           "context": {
             "meaning": "Guidance is refused while white deer is attached to a lead. Lead means the rope item, not leadership; acorn is kept.",
@@ -7788,7 +7788,7 @@
             }
           }
         },
-        "lothlorien.message.deer.no_spot": {
+        "tel_lothlorien.message.deer.no_spot": {
           "source": "§7The white deer sniffs the acorn, looks around, and stays. It has nowhere to lead you from here.",
           "context": {
             "meaning": "No suitable gift destination in loaded Lothlorien terrain; acorn is kept.",
@@ -7845,7 +7845,7 @@
             }
           }
         },
-        "lothlorien.message.deer.gifted": {
+        "tel_lothlorien.message.deer.gifted": {
           "source": "§7The white deer nuzzles the acorn and lets it be. It has given its gift already.",
           "context": {
             "meaning": "Each white deer gives a Great Mallorn nut only once. It already gave its gift; offered acorn is kept.",
@@ -7902,7 +7902,7 @@
             }
           }
         },
-        "lothlorien.message.deer.restless": {
+        "tel_lothlorien.message.deer.restless": {
           "source": "§7The white deer shies from your restless spirit.",
           "context": {
             "meaning": "White deer refuses guidance because the player's Harmony is below 0 (Uneasy, Shunned or Hated band); acorn is kept.",
@@ -7959,7 +7959,7 @@
             }
           }
         },
-        "lothlorien.message.deer.untrusted": {
+        "tel_lothlorien.message.deer.untrusted": {
           "source": "§7The white deer watches you, but does not trust you yet.",
           "context": {
             "meaning": "White deer gift guidance needs Friend status (Harmony +10), even though a Guest can approach the deer. Acorn is kept.",
@@ -8016,7 +8016,7 @@
             }
           }
         },
-        "lothlorien.message.nut.lore.plant": {
+        "tel_lothlorien.message.nut.lore.plant": {
           "source": "§7Plant on grass or dirt.",
           "context": {
             "meaning": "Tooltip line 3. Plant the nut on grass or dirt. Full tooltip also explains giant tree and space requirements.",
@@ -8074,7 +8074,7 @@
             }
           }
         },
-        "lothlorien.message.nut.lore.space": {
+        "tel_lothlorien.message.nut.lore.space": {
           "source": "§7Needs space: about 40 wide, 50 high.",
           "context": {
             "meaning": "Tooltip line 2. Dimensions are Minecraft blocks: approximate width 40 and height 50. Full tooltip also explains giant tree and planting surface.",
@@ -8132,7 +8132,7 @@
             }
           }
         },
-        "lothlorien.message.nut.lore.tree": {
+        "tel_lothlorien.message.nut.lore.tree": {
           "source": "§7Grows a giant Mallorn.",
           "context": {
             "meaning": "Tooltip line 1 of gifted Great Mallorn nut. Grows a plain giant tree with no platform, furnishings or elves. Full tooltip explains tree size and planting surface.",
@@ -8190,7 +8190,7 @@
             }
           }
         },
-        "lothlorien.message.unicorn.other_owner": {
+        "tel_lothlorien.message.unicorn.other_owner": {
           "source": "§7This unicorn is bonded to someone else.",
           "context": {
             "meaning": "Mounting refused: unicorn is bonded to a different player.",
@@ -8247,7 +8247,7 @@
             }
           }
         },
-        "lothlorien.message.unicorn.trust3": {
+        "tel_lothlorien.message.unicorn.trust3": {
           "source": "§fThe unicorn bows its horn to you. It is yours now; it needs no saddle.",
           "context": {
             "meaning": "Third accepted offer creates a permanent bond to this player; now rideable without a saddle.",
@@ -8304,7 +8304,7 @@
             }
           }
         },
-        "lothlorien.message.unicorn.trust2": {
+        "tel_lothlorien.message.unicorn.trust2": {
           "source": "§fThe unicorn takes the elanor from your hand.",
           "context": {
             "meaning": "Second accepted Elanor offer; flower consumed, trust stage 2 of 3.",
@@ -8361,7 +8361,7 @@
             }
           }
         },
-        "lothlorien.message.unicorn.trust1": {
+        "tel_lothlorien.message.unicorn.trust1": {
           "source": "§fThe unicorn sniffs the elanor and watches you.",
           "context": {
             "meaning": "First accepted Elanor offer; flower consumed, trust stage 1 of 3.",
@@ -8418,7 +8418,7 @@
             }
           }
         },
-        "lothlorien.message.unicorn.wait": {
+        "tel_lothlorien.message.unicorn.wait": {
           "source": "§7The unicorn is still turning the flower over. Give it a moment.",
           "context": {
             "meaning": "Less than ten seconds since previous offer; flower is kept. Turning over means examining, not rotating a block.",
@@ -8475,7 +8475,7 @@
             }
           }
         },
-        "lothlorien.message.unicorn.died": {
+        "tel_lothlorien.message.unicorn.died": {
           "source": "§7Your unicorn has died.",
           "context": {
             "meaning": "A bonded unicorn has died; its owner is told, like the owner of a tamed wolf or horse.",
@@ -8532,7 +8532,7 @@
             }
           }
         },
-        "lothlorien.message.unicorn.untrusted": {
+        "tel_lothlorien.message.unicorn.untrusted": {
           "source": "§7The unicorn watches the flower, and you, but does not trust you yet.",
           "context": {
             "meaning": "Player lacks Friend status (is a Guest, Harmony 0 to +9); flower is kept.",
@@ -8589,7 +8589,7 @@
             }
           }
         },
-        "lothlorien.message.unicorn.restless": {
+        "tel_lothlorien.message.unicorn.restless": {
           "source": "§7The unicorn shies from your restless spirit.",
           "context": {
             "meaning": "Elanor offer refused because the player's Harmony is below 0 (Uneasy, Shunned or Hated band); flower is kept.",
@@ -8646,7 +8646,7 @@
             }
           }
         },
-        "lothlorien.message.friend.gained": {
+        "tel_lothlorien.message.friend.gained": {
           "source": "§aYou are a Friend of Lothlórien.",
           "context": {
             "meaning": "Friend status gained: the player's Harmony reached +10 inside Lothlorien after peaceful time. Gender-neutral announcement of woodland trust. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -8703,7 +8703,7 @@
             }
           }
         },
-        "lothlorien.message.friend.lost": {
+        "tel_lothlorien.message.friend.lost": {
           "source": "§7You are no longer a Friend of Lothlórien.",
           "context": {
             "meaning": "Friend status lost: Harmony dropped below +10 after a deed (a kill). Gender-neutral announcement. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -8760,7 +8760,7 @@
             }
           }
         },
-        "lothlorien.message.status.friend": {
+        "tel_lothlorien.message.status.friend": {
           "source": "Friend of Lothlórien",
           "context": {
             "meaning": "Short action-bar label for the Friend band (Harmony +10), shown inside the forest. Use an impersonal friendship label to avoid assigning gender to the player. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -8817,7 +8817,7 @@
             }
           }
         },
-        "lothlorien.message.mallorn.blocked": {
+        "tel_lothlorien.message.mallorn.blocked": {
           "source": "§6The Great Mallorn sprout at %s cannot grow. Obstruction: %s at %s.",
           "context": {
             "meaning": "Growth collision warning identifies sprout coordinates, translated obstacle block name and obstacle coordinates. Use Block.localizationKey; never derive a fake English block name from its namespace ID.",
@@ -8890,7 +8890,7 @@
             }
           }
         },
-        "lothlorien.message.mallorn.planted": {
+        "tel_lothlorien.message.mallorn.planted": {
           "source": "§6The Great Mallorn nut grows into a giant tree: about 40 blocks wide and 50 high, with roots 5 blocks deep. It needs light and space free of built blocks. Break the sprout to get the nut back.",
           "context": {
             "meaning": "Planting warning for Great Mallorn nut: plain giant tree with no platform, furnishings or elves. Reserve about 40x40 horizontal blocks, 50 above and 5 below; light required, built blocks prevent growth. Breaking sprout returns nut.",
@@ -8947,7 +8947,7 @@
             }
           }
         },
-        "lothlorien.message.mallorn.no_bonemeal": {
+        "tel_lothlorien.message.mallorn.no_bonemeal": {
           "source": "§7A Great Mallorn will not be hurried.",
           "context": {
             "meaning": "Bone meal is explicitly refused; growth remains governed by natural random ticks and light.",
@@ -9004,7 +9004,7 @@
             }
           }
         },
-        "lothlorien.message.depth.outside": {
+        "tel_lothlorien.message.depth.outside": {
           "source": "outside",
           "context": {
             "meaning": "Debug depth class: outside the Lothlorien biome, not outside a building.",
@@ -9061,7 +9061,7 @@
             }
           }
         },
-        "lothlorien.message.depth.edge": {
+        "tel_lothlorien.message.depth.edge": {
           "source": "edge",
           "context": {
             "meaning": "Debug depth class: within 16 blocks of the biome border.",
@@ -9116,7 +9116,7 @@
             }
           }
         },
-        "lothlorien.message.depth.inner": {
+        "tel_lothlorien.message.depth.inner": {
           "source": "inner",
           "context": {
             "meaning": "Debug depth class: within 40 blocks of the biome border, beyond edge.",
@@ -9171,7 +9171,7 @@
             }
           }
         },
-        "lothlorien.message.depth.heart": {
+        "tel_lothlorien.message.depth.heart": {
           "source": "heart",
           "context": {
             "meaning": "Debug depth class: farther than 40 blocks from the biome border.",
@@ -9226,7 +9226,7 @@
             }
           }
         },
-        "lothlorien.message.depth.uncertain": {
+        "tel_lothlorien.message.depth.uncertain": {
           "source": "%s?",
           "context": {
             "meaning": "A question mark marks an incomplete depth estimate due to unloaded probes.",
@@ -9289,7 +9289,7 @@
             }
           }
         },
-        "lothlorien.message.debug.actionbar": {
+        "tel_lothlorien.message.debug.actionbar": {
           "source": "%s%s§r [%s] hostiles r%s: %s in Lórien / %s",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: %s%s§r [%s] hostiles r%s: %s in Lórien / %s. Translate labels; retain technical tokens and commands.",
@@ -9377,7 +9377,7 @@
             }
           }
         },
-        "lothlorien.message.depth.changed": {
+        "tel_lothlorien.message.depth.changed": {
           "source": "[lothlorien] depth: %s -> %s",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] depth: %s -> %s. Translate labels; retain technical tokens and commands.",
@@ -9445,7 +9445,7 @@
             }
           }
         },
-        "lothlorien.message.depth.report": {
+        "tel_lothlorien.message.depth.report": {
           "source": "[lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] depth %s (nearest border ~%s blocks); worst case %s probes. Translate labels; retain technical tokens and commands.",
@@ -9518,7 +9518,7 @@
             }
           }
         },
-        "lothlorien.message.debug.on": {
+        "tel_lothlorien.message.debug.on": {
           "source": "[lothlorien] debug readout on",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] debug readout on. Translate labels; retain technical tokens and commands.",
@@ -9575,7 +9575,7 @@
             }
           }
         },
-        "lothlorien.message.debug.off": {
+        "tel_lothlorien.message.debug.off": {
           "source": "[lothlorien] debug readout off",
           "context": {
             "meaning": "Developer diagnostic displayed to players who invoke the relevant /scriptevent command: [lothlorien] debug readout off. Translate labels; retain technical tokens and commands.",
@@ -9740,7 +9740,7 @@
             }
           }
         },
-        "lothlorien.settings.appearance": {
+        "tel_lothlorien.settings.appearance": {
           "source": "Lothlórien: appearance settings (each player chooses their own).",
           "context": {
             "meaning": "Resource-pack appearance setting: per-player visual choice. Pretty boats switches to a more detailed boat model; no gameplay changes.",
@@ -9794,7 +9794,7 @@
             }
           }
         },
-        "lothlorien.settings.pretty_boats": {
+        "tel_lothlorien.settings.pretty_boats": {
           "source": "More detailed Mallorn boats",
           "context": {
             "meaning": "Resource-pack appearance setting: per-player visual choice. Pretty boats switches to a more detailed boat model; no gameplay changes.",
@@ -9848,7 +9848,7 @@
             }
           }
         },
-        "action.interact.lothlorien.catch_firefly": {
+        "action.interact.tel_lothlorien.catch_firefly": {
           "source": "Catch Firefly",
           "context": {
             "meaning": "Interaction prompt for catching a firefly in a glass bottle. Uses one bottle and gives a bottle containing the insect.",
@@ -9902,7 +9902,7 @@
             }
           }
         },
-        "entity.lothlorien:elven_warden.name": {
+        "entity.tel_lothlorien:elven_warden.name": {
           "source": "Elven Warden",
           "context": {
             "meaning": "Elven Warden: a bow-armed elven guardian of Lothlorien, defends the woods and the tree villages against monsters. Warden here means guard or protector.",
@@ -9956,7 +9956,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:elven_warden.name": {
+        "item.spawn_egg.entity.tel_lothlorien:elven_warden.name": {
           "source": "Elven Warden Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for Elven Warden. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -10010,7 +10010,7 @@
             }
           }
         },
-        "lothlorien.message.status.guest": {
+        "tel_lothlorien.message.status.guest": {
           "source": "Guest of Lothlórien",
           "context": {
             "meaning": "Action-bar label while the player is in the Guest band (Harmony 0 to +9): welcome, but not yet trusted. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10067,7 +10067,7 @@
             }
           }
         },
-        "lothlorien.message.status.uneasy": {
+        "tel_lothlorien.message.status.uneasy": {
           "source": "Unease in Lothlórien",
           "context": {
             "meaning": "Action-bar label while the player is in the Uneasy band (Harmony -1 to -14): the forest is uneasy about the player. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10124,7 +10124,7 @@
             }
           }
         },
-        "lothlorien.message.status.shunned": {
+        "tel_lothlorien.message.status.shunned": {
           "source": "Shunned by Lothlórien",
           "context": {
             "meaning": "Action-bar label while the player is in the Shunned band (Harmony -15 to -29): the forest turns away from the player. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10181,7 +10181,7 @@
             }
           }
         },
-        "lothlorien.message.status.hated": {
+        "tel_lothlorien.message.status.hated": {
           "source": "Hated by Lothlórien",
           "context": {
             "meaning": "Action-bar label while the player is in the Hated band (Harmony -30 to -60): the forest hates the player and its wardens attack on sight. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10238,7 +10238,7 @@
             }
           }
         },
-        "lothlorien.message.status.line": {
+        "tel_lothlorien.message.status.line": {
           "source": "§8Harmony:§r %s",
           "context": {
             "meaning": "Line on top of an elf dialog window (Loremaster, trader delivery window) showing the player's current Harmony band: a grey label, then the band icon and band name. It is information, not the elf's speech. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60).",
@@ -10302,7 +10302,7 @@
             }
           }
         },
-        "lothlorien.message.harmony.worse.uneasy": {
+        "tel_lothlorien.message.harmony.worse.uneasy": {
           "source": "§6The forest frowns upon your deeds.",
           "context": {
             "meaning": "Chat line when Harmony falls from Guest (or Friend) into the Uneasy band.. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10359,7 +10359,7 @@
             }
           }
         },
-        "lothlorien.message.harmony.worse.shunned": {
+        "tel_lothlorien.message.harmony.worse.shunned": {
           "source": "§cThe forest turns its back on you.",
           "context": {
             "meaning": "Chat line when Harmony falls into the Shunned band (-15 to -29), from a better band.. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10416,7 +10416,7 @@
             }
           }
         },
-        "lothlorien.message.harmony.worse.hated": {
+        "tel_lothlorien.message.harmony.worse.hated": {
           "source": "§4The wardens will no longer suffer your presence.",
           "context": {
             "meaning": "Chat line when Harmony falls into the Hated band (-30 or lower). Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10473,7 +10473,7 @@
             }
           }
         },
-        "lothlorien.message.harmony.better.shunned": {
+        "tel_lothlorien.message.harmony.better.shunned": {
           "source": "§cThe wardens lower their bows, but the forest still shuns you.",
           "context": {
             "meaning": "Chat line when Harmony rises from Hated into the Shunned band. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10530,7 +10530,7 @@
             }
           }
         },
-        "lothlorien.message.harmony.better.uneasy": {
+        "tel_lothlorien.message.harmony.better.uneasy": {
           "source": "§6The forest's anger fades into unease.",
           "context": {
             "meaning": "Chat line when Harmony rises from Shunned (or Hated) into the Uneasy band. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10587,7 +10587,7 @@
             }
           }
         },
-        "lothlorien.message.harmony.better.guest": {
+        "tel_lothlorien.message.harmony.better.guest": {
           "source": "§aThe woods forgive you.",
           "context": {
             "meaning": "Chat line when Harmony rises from Uneasy (or lower) back to Guest (0). Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10644,7 +10644,7 @@
             }
           }
         },
-        "lothlorien.message.harmony.hint": {
+        "tel_lothlorien.message.harmony.hint": {
           "source": "§7The trees grow quiet around you.",
           "context": {
             "meaning": "A short hint after a deed (a kill) that lowered Harmony without changing the band: the forest noticed. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
@@ -10701,12 +10701,12 @@
             }
           }
         },
-        "lothlorien.message.harmony.debug": {
+        "tel_lothlorien.message.harmony.debug": {
           "source": "[lothlorien] harmony=%s band=%s timer=%s s",
           "context": {
-            "meaning": "Developer diagnostic displayed to players who invoke /scriptevent lothlorien:harmony: [lothlorien] harmony=%s band=%s timer=%s s. Translate labels; retain technical tokens and commands. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
+            "meaning": "Developer diagnostic displayed to players who invoke /scriptevent tel_lothlorien:harmony: [lothlorien] harmony=%s band=%s timer=%s s. Translate labels; retain technical tokens and commands. Harmony is a per-player number from -60 to +10 with five bands: Friend (+10), Guest (0 to +9), Uneasy (-1 to -14), Shunned (-15 to -29), Hated (-30 to -60). Deeds against the forest's creatures lower it; peaceful time inside the forest raises it.",
             "location": "lothlorien_rp: chat",
-            "trigger": "Player runs /scriptevent lothlorien:harmony (with or without a value).",
+            "trigger": "Player runs /scriptevent tel_lothlorien:harmony (with or without a value).",
             "tone": "Technical and concise",
             "grammar": "Short diagnostic line made of label=value pairs.",
             "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
@@ -10734,47 +10734,47 @@
           "translations": {
             "cs_CZ": {
               "text": "[lothlorien] soulad=%s pásmo=%s časovač=%s s",
-              "based_on": "fd7a56a82dc35832dbd1711cf6fa583631c2fd9a4445fb66bda7b78455d66944",
+              "based_on": "9c6ff5fd4a1c8c1afe5742a1fe1ee27186daf33718b70970405b451fb7a74e43",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "[lothlorien] armonía=%s nivel=%s temporizador=%s s",
-              "based_on": "fd7a56a82dc35832dbd1711cf6fa583631c2fd9a4445fb66bda7b78455d66944",
+              "based_on": "9c6ff5fd4a1c8c1afe5742a1fe1ee27186daf33718b70970405b451fb7a74e43",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "[lothlorien] armonía=%s nivel=%s temporizador=%s s",
-              "based_on": "fd7a56a82dc35832dbd1711cf6fa583631c2fd9a4445fb66bda7b78455d66944",
+              "based_on": "9c6ff5fd4a1c8c1afe5742a1fe1ee27186daf33718b70970405b451fb7a74e43",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "[lothlorien] harmonia=%s faixa=%s temporizador=%s s",
-              "based_on": "fd7a56a82dc35832dbd1711cf6fa583631c2fd9a4445fb66bda7b78455d66944",
+              "based_on": "9c6ff5fd4a1c8c1afe5742a1fe1ee27186daf33718b70970405b451fb7a74e43",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "[lothlorien] harmonia=%s faixa=%s temporizador=%s s",
-              "based_on": "fd7a56a82dc35832dbd1711cf6fa583631c2fd9a4445fb66bda7b78455d66944",
+              "based_on": "9c6ff5fd4a1c8c1afe5742a1fe1ee27186daf33718b70970405b451fb7a74e43",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "[lothlorien] Harmonie=%s Stufe=%s Timer=%s s",
-              "based_on": "fd7a56a82dc35832dbd1711cf6fa583631c2fd9a4445fb66bda7b78455d66944",
+              "based_on": "9c6ff5fd4a1c8c1afe5742a1fe1ee27186daf33718b70970405b451fb7a74e43",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "[lothlorien] harmonie=%s niveau=%s délai=%s s",
-              "based_on": "fd7a56a82dc35832dbd1711cf6fa583631c2fd9a4445fb66bda7b78455d66944",
+              "based_on": "9c6ff5fd4a1c8c1afe5742a1fe1ee27186daf33718b70970405b451fb7a74e43",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "[lothlorien] harmonia=%s poziom=%s licznik=%s s",
-              "based_on": "fd7a56a82dc35832dbd1711cf6fa583631c2fd9a4445fb66bda7b78455d66944",
+              "based_on": "9c6ff5fd4a1c8c1afe5742a1fe1ee27186daf33718b70970405b451fb7a74e43",
               "status": "ai-draft"
             }
           }
         },
-        "entity.lothlorien:elf.name": {
+        "entity.tel_lothlorien:elf.name": {
           "source": "Elf",
           "context": {
             "meaning": "Elf: a civilian elf, an inhabitant of the Elven tree villages of Lothlorien. One name for all professions.",
@@ -10828,7 +10828,7 @@
             }
           }
         },
-        "item.spawn_egg.entity.lothlorien:elf.name": {
+        "item.spawn_egg.entity.tel_lothlorien:elf.name": {
           "source": "Elf Spawn Egg",
           "context": {
             "meaning": "Creative spawn egg for Elf. Spawn Egg is the Minecraft item type; do not translate as an animal-laid egg.",
@@ -10882,7 +10882,7 @@
             }
           }
         },
-        "lothlorien.elf.profession.gardener": {
+        "tel_lothlorien.elf.profession.gardener": {
           "source": "Gardener",
           "context": {
             "meaning": "Profession title of a civilian elf who tends the plants of the tree village.",
@@ -10940,7 +10940,7 @@
             }
           }
         },
-        "lothlorien.elf.profession.healer": {
+        "tel_lothlorien.elf.profession.healer": {
           "source": "Healer",
           "context": {
             "meaning": "Profession title of a civilian elf who heals the villagers and visitors.",
@@ -10998,7 +10998,7 @@
             }
           }
         },
-        "lothlorien.elf.profession.woodwright": {
+        "tel_lothlorien.elf.profession.woodwright": {
           "source": "Woodwright",
           "context": {
             "meaning": "Profession title of a civilian elf who builds and mends things from wood, a carpenter.",
@@ -11056,7 +11056,7 @@
             }
           }
         },
-        "lothlorien.elf.profession.lamplighter": {
+        "tel_lothlorien.elf.profession.lamplighter": {
           "source": "Lamplighter",
           "context": {
             "meaning": "Profession title of a civilian elf who lights and tends the lanterns of the tree village.",
@@ -11114,7 +11114,7 @@
             }
           }
         },
-        "lothlorien.message.lore.title": {
+        "tel_lothlorien.message.lore.title": {
           "source": "Loremaster",
           "context": {
             "meaning": "Title of the Loremaster dialog forms when the elf has no name tag. The Loremaster is the elf who teaches the player and passes on the requests of the other elves.",
@@ -11172,7 +11172,7 @@
             }
           }
         },
-        "lothlorien.message.lore.greet.friend": {
+        "tel_lothlorien.message.lore.greet.friend": {
           "source": "Mae govannen, friend of the wood. The trees speak well of you.",
           "context": {
             "meaning": "Greeting at the top of the main Loremaster form for a player in the Friend band (Harmony +10). Mae govannen is Sindarin for well met.",
@@ -11230,7 +11230,7 @@
             }
           }
         },
-        "lothlorien.message.lore.greet.guest": {
+        "tel_lothlorien.message.lore.greet.guest": {
           "source": "Mae govannen, traveller. The trees have spoken of you, a little.",
           "context": {
             "meaning": "Greeting at the top of the main Loremaster form for a player in the Guest band (Harmony 0 to +9). Mae govannen is Sindarin for well met.",
@@ -11288,7 +11288,7 @@
             }
           }
         },
-        "lothlorien.message.lore.greet.uneasy": {
+        "tel_lothlorien.message.lore.greet.uneasy": {
           "source": "The forest is troubled by you. Walk gently, and we shall speak of other things.",
           "context": {
             "meaning": "Greeting in the Loremaster form for a player in the Uneasy band (Harmony -1 to -14): the forest is troubled by them, so only the Harmony lesson is offered.",
@@ -11346,7 +11346,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rank.line": {
+        "tel_lothlorien.message.lore.rank.line": {
           "source": "Renown among the Galadhrim: %s",
           "context": {
             "meaning": "Line in the main Loremaster form showing the player's Renown rank. Renown is what the player has done for the elves, not Harmony. %s is the rank name.",
@@ -11410,7 +11410,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rank.next": {
+        "tel_lothlorien.message.lore.rank.next": {
           "source": "Progress to %s: %s / %s",
           "context": {
             "meaning": "Line in the main Loremaster form showing progress toward the next Renown rank. First %s is the next rank name; second %s is the player's current Renown points, a plain number; third %s is the points from which the next rank holds, a plain number.",
@@ -11484,7 +11484,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rank.max": {
+        "tel_lothlorien.message.lore.rank.max": {
           "source": "You have reached the highest renown.",
           "context": {
             "meaning": "Line in the main Loremaster form once the highest Renown rank (Elf-friend) is reached.",
@@ -11542,7 +11542,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rank.stranger": {
+        "tel_lothlorien.message.lore.rank.stranger": {
           "source": "Stranger",
           "context": {
             "meaning": "Renown rank 0, the start: someone the elves do not know yet. Shown after the label 'Renown among the Galadhrim:'.",
@@ -11600,7 +11600,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rank.welcome": {
+        "tel_lothlorien.message.lore.rank.welcome": {
           "source": "Welcome",
           "context": {
             "meaning": "Renown rank 1: the elves welcome the player. Shown after the label 'Renown among the Galadhrim:'.",
@@ -11658,7 +11658,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rank.trusted": {
+        "tel_lothlorien.message.lore.rank.trusted": {
           "source": "Trusted",
           "context": {
             "meaning": "Renown rank 2: the elves trust the player. Shown after the label 'Renown among the Galadhrim:'.",
@@ -11716,7 +11716,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rank.elf_friend": {
+        "tel_lothlorien.message.lore.rank.elf_friend": {
           "source": "Elf-friend",
           "context": {
             "meaning": "Renown rank 3, the highest: Elf-friend, a title of great honour among the Galadhrim. Shown after the label 'Renown among the Galadhrim:'.",
@@ -11774,7 +11774,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rankup.welcome": {
+        "tel_lothlorien.message.lore.rankup.welcome": {
           "source": "§aThe Galadhrim have heard your name. You are welcome among them.",
           "context": {
             "meaning": "Chat line when the player's Renown reaches the first rank, Welcome. The § code colours the line green.",
@@ -11832,7 +11832,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rankup.trusted": {
+        "tel_lothlorien.message.lore.rankup.trusted": {
           "source": "§aYour name is spoken now beneath the mallorns. You are trusted among the Galadhrim.",
           "context": {
             "meaning": "Chat line when the player's Renown reaches the rank Trusted. The § code colours the line green.",
@@ -11890,7 +11890,7 @@
             }
           }
         },
-        "lothlorien.message.lore.rankup.elf_friend": {
+        "tel_lothlorien.message.lore.rankup.elf_friend": {
           "source": "§aYou are named Elf-friend. The Galadhrim will remember it for ever.",
           "context": {
             "meaning": "Chat line when the player's Renown reaches the highest rank, Elf-friend. The § code colours the line green.",
@@ -11948,7 +11948,7 @@
             }
           }
         },
-        "lothlorien.message.lore.requests.locked": {
+        "tel_lothlorien.message.lore.requests.locked": {
           "source": "To win our trust, first come to know the wood. Walk the first two chapters of my teaching with me, and then we will come to you with our requests.",
           "context": {
             "meaning": "Line in the main Loremaster form while chapters I and II of his teaching are not complete: the other elves do not yet bring the player their requests. Owner's framing: the player earns the elves' trust by learning about the forest; then the elves ask favours. Not a rule, permission or reward.",
@@ -12006,7 +12006,7 @@
             }
           }
         },
-        "lothlorien.message.lore.requests.none": {
+        "tel_lothlorien.message.lore.requests.none": {
           "source": "All the tasks of my kin are done. They thank you.",
           "context": {
             "meaning": "Line in the main Loremaster form when every one of the twelve requests of the other elves has been completed.",
@@ -12064,7 +12064,7 @@
             }
           }
         },
-        "lothlorien.message.lore.requests.paused": {
+        "tel_lothlorien.message.lore.requests.paused": {
           "source": "Your task waits until the forest trusts you again.",
           "context": {
             "meaning": "Line in the Loremaster form shown to a player in the Uneasy band who has an active task: the task is kept but waits.",
@@ -12122,7 +12122,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.request_new": {
+        "tel_lothlorien.message.lore.btn.request_new": {
           "source": "A task from my kin",
           "context": {
             "meaning": "Button in the main Loremaster form that opens a new task asked by one of the other elves.",
@@ -12180,7 +12180,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.farewell": {
+        "tel_lothlorien.message.lore.btn.farewell": {
           "source": "Farewell",
           "context": {
             "meaning": "Button that closes the Loremaster dialog.",
@@ -12238,7 +12238,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.understand": {
+        "tel_lothlorien.message.lore.btn.understand": {
           "source": "I understand",
           "context": {
             "meaning": "Button on a lore lesson screen: the player has read it and completes the lesson.",
@@ -12296,7 +12296,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.done": {
+        "tel_lothlorien.message.lore.btn.done": {
           "source": "It is done",
           "context": {
             "meaning": "Button on the Harmony lesson screen: the player claims to be at peace with the forest now.",
@@ -12354,7 +12354,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.back": {
+        "tel_lothlorien.message.lore.btn.back": {
           "source": "Back",
           "context": {
             "meaning": "Button that returns to the previous Loremaster screen.",
@@ -12412,7 +12412,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.accept": {
+        "tel_lothlorien.message.lore.btn.accept": {
           "source": "I will",
           "context": {
             "meaning": "Button on a task offer: the player accepts the task.",
@@ -12470,7 +12470,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.notnow": {
+        "tel_lothlorien.message.lore.btn.notnow": {
           "source": "Not now",
           "context": {
             "meaning": "Button on a task offer: the player declines for now; the same task is offered next time.",
@@ -12528,7 +12528,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.keep": {
+        "tel_lothlorien.message.lore.btn.keep": {
           "source": "Keep it",
           "context": {
             "meaning": "Confirmation button: keep the task after all.",
@@ -12586,7 +12586,7 @@
             }
           }
         },
-        "lothlorien.message.lore.remind.body": {
+        "tel_lothlorien.message.lore.remind.body": {
           "source": "Which lesson shall I tell again?",
           "context": {
             "meaning": "Body of the list of completed lessons in the Loremaster dialog.",
@@ -12644,7 +12644,7 @@
             }
           }
         },
-        "lothlorien.message.lore.harmony.not_yet": {
+        "tel_lothlorien.message.lore.harmony.not_yet": {
           "source": "§7You are not yet at peace with the forest.",
           "context": {
             "meaning": "Line in the Loremaster form when the player presses 'It is done' on the Harmony lesson but their Harmony is below +3. Grey.",
@@ -12702,7 +12702,7 @@
             }
           }
         },
-        "lothlorien.message.lore.abandon.ask": {
+        "tel_lothlorien.message.lore.abandon.ask": {
           "source": "Set this task aside? Nothing is lost, and it may be asked of you again.",
           "context": {
             "meaning": "Body of the confirmation screen when the player wants to abandon the active task.",
@@ -12760,7 +12760,7 @@
             }
           }
         },
-        "lothlorien.message.lore.abandon.done": {
+        "tel_lothlorien.message.lore.abandon.done": {
           "source": "§7The task is set aside.",
           "context": {
             "meaning": "Line in the Loremaster form after the player abandoned the task. Grey.",
@@ -12818,7 +12818,7 @@
             }
           }
         },
-        "lothlorien.message.lore.deliver.ok": {
+        "tel_lothlorien.message.lore.deliver.ok": {
           "source": "§aThe task is done. The Galadhrim are grateful.",
           "context": {
             "meaning": "Chat line when the player completed a task of the other elves and earned Renown. Green.",
@@ -12876,7 +12876,7 @@
             }
           }
         },
-        "lothlorien.message.lore.deliver.missing": {
+        "tel_lothlorien.message.lore.deliver.missing": {
           "source": "§7You do not carry what is asked.",
           "context": {
             "meaning": "Line in the Loremaster form when the player pressed Deliver but does not carry all the asked items. Grey.",
@@ -12934,7 +12934,7 @@
             }
           }
         },
-        "lothlorien.message.lore.saplings.counted": {
+        "tel_lothlorien.message.lore.saplings.counted": {
           "source": "Saplings set in the wood: %s of %s.",
           "context": {
             "meaning": "Progress of the task 'plant five Mallorn acorns': how many saplings stand, of how many asked. Shown in chat after planting and in the task form. Both %s are plain numbers. Grey.",
@@ -13003,7 +13003,7 @@
             }
           }
         },
-        "lothlorien.message.lore.saplings.missing": {
+        "tel_lothlorien.message.lore.saplings.missing": {
           "source": "§7Not all the saplings still stand.",
           "context": {
             "meaning": "Line in the Loremaster form when the player pressed Deliver on the sapling task but fewer saplings still stand than were asked. Grey.",
@@ -13061,7 +13061,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.have": {
+        "tel_lothlorien.message.lore.req.have": {
           "source": "In your pack: %s of %s items.",
           "context": {
             "meaning": "Progress line of an item task: how many of the asked items the player carries. Both %s are plain numbers.",
@@ -13130,7 +13130,7 @@
             }
           }
         },
-        "lothlorien.message.lore.done.lesson": {
+        "tel_lothlorien.message.lore.done.lesson": {
           "source": "§aLesson complete: %s",
           "context": {
             "meaning": "Chat line when a lesson of the Loremaster is completed. %s is the lesson name. Green.",
@@ -13194,7 +13194,7 @@
             }
           }
         },
-        "lothlorien.message.lore.chapter.opened": {
+        "tel_lothlorien.message.lore.chapter.opened": {
           "source": "The Loremaster has more to teach you.",
           "context": {
             "meaning": "Chat line when all lessons of a chapter are complete and the next chapter of the Loremaster's teaching opens.",
@@ -13252,7 +13252,7 @@
             }
           }
         },
-        "lothlorien.message.lore.shunned": {
+        "tel_lothlorien.message.lore.shunned": {
           "source": "§7Learn to live in peace with the forest, then return.",
           "context": {
             "meaning": "Chat line when a player in the Shunned band (Harmony -15 to -29) uses the Loremaster: he refuses to speak, only this hint.",
@@ -13310,12 +13310,12 @@
             }
           }
         },
-        "lothlorien.message.lore.debug.state": {
+        "tel_lothlorien.message.lore.debug.state": {
           "source": "[lothlorien] renown %s (%s), chapter %s, active lessons: %s, request: %s, harmony %s",
           "context": {
-            "meaning": "Developer diagnostic shown to the player who runs /scriptevent lothlorien:renown. Translate labels; keep technical tokens and the command.",
+            "meaning": "Developer diagnostic shown to the player who runs /scriptevent tel_lothlorien:renown. Translate labels; keep technical tokens and the command.",
             "location": "lothlorien_rp: chat",
-            "trigger": "Player runs /scriptevent lothlorien:renown.",
+            "trigger": "Player runs /scriptevent tel_lothlorien:renown.",
             "tone": "Technical and concise",
             "grammar": "Complete line; retain technical tokens and commands.",
             "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Keep % tokens in order. No assumed player gender.",
@@ -13359,47 +13359,47 @@
           "translations": {
             "cs_CZ": {
               "text": "[lothlorien] pověst %s (%s), kapitola %s, aktivní lekce: %s, úkol: %s, soulad %s",
-              "based_on": "1df4529d1e9752687382e0109eb1507b84289009c99b0f08fbbc8fbbeeb0c804",
+              "based_on": "442cd3eafddcd199c724270ed00e2921a30e7c2a7b97335c71a29f7a1922c41c",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "[lothlorien] renombre %s (%s), capítulo %s, lecciones activas: %s, tarea: %s, armonía %s",
-              "based_on": "1df4529d1e9752687382e0109eb1507b84289009c99b0f08fbbc8fbbeeb0c804",
+              "based_on": "442cd3eafddcd199c724270ed00e2921a30e7c2a7b97335c71a29f7a1922c41c",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "[lothlorien] renombre %s (%s), capítulo %s, lecciones activas: %s, tarea: %s, armonía %s",
-              "based_on": "1df4529d1e9752687382e0109eb1507b84289009c99b0f08fbbc8fbbeeb0c804",
+              "based_on": "442cd3eafddcd199c724270ed00e2921a30e7c2a7b97335c71a29f7a1922c41c",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "[lothlorien] renome %s (%s), capítulo %s, lições ativas: %s, tarefa: %s, harmonia %s",
-              "based_on": "1df4529d1e9752687382e0109eb1507b84289009c99b0f08fbbc8fbbeeb0c804",
+              "based_on": "442cd3eafddcd199c724270ed00e2921a30e7c2a7b97335c71a29f7a1922c41c",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "[lothlorien] renome %s (%s), capítulo %s, lições ativas: %s, tarefa: %s, harmonia %s",
-              "based_on": "1df4529d1e9752687382e0109eb1507b84289009c99b0f08fbbc8fbbeeb0c804",
+              "based_on": "442cd3eafddcd199c724270ed00e2921a30e7c2a7b97335c71a29f7a1922c41c",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "[lothlorien] Ansehen %s (%s), Kapitel %s, aktive Lektionen: %s, Aufgabe: %s, Harmonie %s",
-              "based_on": "1df4529d1e9752687382e0109eb1507b84289009c99b0f08fbbc8fbbeeb0c804",
+              "based_on": "442cd3eafddcd199c724270ed00e2921a30e7c2a7b97335c71a29f7a1922c41c",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "[lothlorien] renommée %s (%s), chapitre %s, leçons actives : %s, tâche : %s, harmonie %s",
-              "based_on": "1df4529d1e9752687382e0109eb1507b84289009c99b0f08fbbc8fbbeeb0c804",
+              "based_on": "442cd3eafddcd199c724270ed00e2921a30e7c2a7b97335c71a29f7a1922c41c",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "[lothlorien] sława %s (%s), rozdział %s, aktywne lekcje: %s, zadanie: %s, harmonia %s",
-              "based_on": "1df4529d1e9752687382e0109eb1507b84289009c99b0f08fbbc8fbbeeb0c804",
+              "based_on": "442cd3eafddcd199c724270ed00e2921a30e7c2a7b97335c71a29f7a1922c41c",
               "status": "ai-draft"
             }
           }
         },
-        "lothlorien.message.lore.lesson.harmony.name": {
+        "tel_lothlorien.message.lore.lesson.harmony.name": {
           "source": "Harmony of the forest",
           "context": {
             "meaning": "Name of the Loremaster lesson \"harmony\". Lesson 1 (chapter I, a deed lesson): Harmony, the standing with the forest from Hated to Friend. Peaceful time inside the forest raises it; harming the forest's creatures lowers it; the leaf icon on the action bar shows the band; Friend is exactly +10 and any wrong deed loses it. The task: reach Harmony +3 or more and press 'It is done'.",
@@ -13456,7 +13456,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.harmony.text": {
+        "tel_lothlorien.message.lore.lesson.harmony.text": {
           "source": "The forest weighs how you walk in it. Peaceful time among the trees mends your Harmony, while harming its creatures wounds it; the leaf shows where you stand. Those who keep the peace long become Friends of Lothlórien, and one wrong deed loses it again.",
           "context": {
             "meaning": "Lesson Harmony of the forest (chapter I, Harmony). Peaceful time mends Harmony, harming creatures wounds it, the leaf shows the standing, Friends of Lothlorien lose it by one wrong deed. The task goal is shown separately.",
@@ -13513,7 +13513,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.elves.name": {
+        "tel_lothlorien.message.lore.lesson.elves.name": {
           "source": "Our people",
           "context": {
             "meaning": "Name of the Loremaster lesson \"elves\". Lesson 2 (chapter I, lore): the elves are few. No new elves are born; only the border wardens return over time; healers keep the others alive; killing an elf costs dearly in Harmony.",
@@ -13570,7 +13570,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.elves.text": {
+        "tel_lothlorien.message.lore.lesson.elves.text": {
           "source": "Our people are few, and no new elves are born. Only the wardens at the border return, and the healers keep the rest alive. Raise your hand against one of us, and the price is dear.",
           "context": {
             "meaning": "Lesson 2 (chapter I, lore): the elves are few. No new elves are born; only the border wardens return over time; healers keep the others alive; killing an elf costs dearly in Harmony.",
@@ -13627,7 +13627,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.renown.name": {
+        "tel_lothlorien.message.lore.lesson.renown.name": {
           "source": "Renown",
           "context": {
             "meaning": "Name of the Loremaster lesson \"renown\". Lesson 3 (chapter I, lore): Renown is what the player does for the elves (separate from Harmony); ranks Stranger, Welcome, Trusted, Elf-friend; it grows with deeds and tasks, is never lost, is known in every village, and opens deeper stock with the elven traders.",
@@ -13684,7 +13684,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.renown.text": {
+        "tel_lothlorien.message.lore.lesson.renown.text": {
           "source": "As you do deeds and tasks for my kin, your Renown among us grows. It is never lost, and word of it travels to every village. The higher it stands, the more the elves will offer you.",
           "context": {
             "meaning": "Lesson 3 (chapter I, lore): Renown is what the player does for the elves (separate from Harmony); it grows with deeds and tasks, is never lost, is known in every village, and opens more stock with the elven traders. The rank names are not listed in this text.",
@@ -13741,7 +13741,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.dew.name": {
+        "tel_lothlorien.message.lore.lesson.dew.name": {
           "source": "Dew of the morning",
           "context": {
             "meaning": "Name of the Loremaster lesson \"dew\". Lesson 4 (chapter I, deed): morning dew. At dawn dew gathers on leaf litter and blossoms lying under Mallorn leaves; using a glass bottle on a dewy patch gives one drop and the patch dries; eight drops fill the bottle. Deed: fill a Bottle of morning dew.",
@@ -13798,7 +13798,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.dew.text": {
+        "tel_lothlorien.message.lore.lesson.dew.text": {
           "source": "At first light the leaves weep silver. Dew gathers in the morning on leaf litter and blossoms that lie beneath Mallorn leaves. Fill a glass bottle from each dewy patch, for every patch gives one drop and eight fill the bottle.",
           "context": {
             "meaning": "Lesson Morning dew (chapter I, deed). At dawn dew gathers on leaf litter and blossoms under Mallorn leaves; a glass bottle used on a dewy patch gives one drop and the patch dries; eight drops fill the bottle. The task goal is shown separately.",
@@ -13855,7 +13855,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.nectar.name": {
+        "tel_lothlorien.message.lore.lesson.nectar.name": {
           "source": "Mallorn nectar",
           "context": {
             "meaning": "Name of the Loremaster lesson \"nectar\". Lesson 5 (chapter I, deed): nectar blooms hang beneath Mallorn leaves and fill in four stages; a glass bottle on a full bloom gives Mallorn nectar and empties the bloom, which then fills again. Deed: bottle Mallorn nectar.",
@@ -13912,7 +13912,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.nectar.text": {
+        "tel_lothlorien.message.lore.lesson.nectar.text": {
           "source": "Nectar blooms hang beneath the Mallorn leaves and fill in four stages. Fill a glass bottle from a full bloom: the bloom empties and begins to fill again.",
           "context": {
             "meaning": "Lesson Mallorn nectar (chapter I, deed). Nectar blooms hang under Mallorn leaves and fill in four stages; a glass bottle used on a full bloom gives Mallorn nectar and empties the bloom, which then fills again from the first stage while Mallorn leaves stay above it. The task goal is shown separately.",
@@ -13969,7 +13969,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.depth.name": {
+        "tel_lothlorien.message.lore.lesson.depth.name": {
           "source": "Depth of the wood",
           "context": {
             "meaning": "Name of the Loremaster lesson \"depth\". Lesson 6 (chapter II, lore): the forest has three depths measured from the border: the edge (border within about 16 blocks), the inner wood (within about 40), and the heart (farther). Real effects: border wardens off the villages' wooden decks are fewer the deeper you go; the rarest creatures are met more often deeper in.",
@@ -14026,7 +14026,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.depth.text": {
+        "tel_lothlorien.message.lore.lesson.depth.text": {
           "source": "Near the edge of Lothlórien the border wardens walk in numbers; deeper in they grow fewer, except on the wooden decks of our villages. The deeper you walk, the more often you meet the rarest creatures of the wood.",
           "context": {
             "meaning": "Lesson 6 (chapter II, lore): the further into the forest, the fewer border wardens (except on the villages' wooden decks) and the more often the rarest creatures are met. No depth stage names or distances in the text.",
@@ -14083,7 +14083,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.lembas.name": {
+        "tel_lothlorien.message.lore.lesson.lembas.name": {
           "source": "Lembas",
           "context": {
             "meaning": "Name of the Loremaster lesson \"lembas\". Lesson 7 (chapter II, deed): Lembas. Plant Western Corn and gather its grain; three grains and a sugar make two doughs; bake the dough in a furnace or smoker to a cake; a cake plus a Mallorn leaf makes wrapped Lembas, which lifts the Hunger effect when eaten. Deed: eat wrapped Lembas.",
@@ -14140,7 +14140,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.lembas.text": {
+        "tel_lothlorien.message.lore.lesson.lembas.text": {
           "source": "Plant Western Corn and gather its grain. Mix the grain with sugar to make dough; bake the dough, then wrap the cake in a Mallorn leaf. Wrapped Lembas feeds well and lifts Hunger, the food for a long road.",
           "context": {
             "meaning": "Lesson Lembas (chapter II, deed). Plant Western Corn, make dough with sugar, bake, wrap in a Mallorn leaf; wrapped Lembas feeds well and lifts Hunger. The task goal is shown separately.",
@@ -14197,7 +14197,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.fireflies.name": {
+        "tel_lothlorien.message.lore.lesson.fireflies.name": {
           "source": "Fireflies",
           "context": {
             "meaning": "Name of the Loremaster lesson \"fireflies\". Lesson 8 (chapter II, deed): fireflies appear at night (low light) above the grass of the forest; using a glass bottle on one catches it and gives a Bottle of Fireflies. Deed: catch a firefly in a bottle.",
@@ -14254,7 +14254,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.fireflies.text": {
+        "tel_lothlorien.message.lore.lesson.fireflies.text": {
           "source": "After dusk, fireflies drift above the grass of the wood. A firefly in a bottle is a small light to carry, or a gift for the lamplighter.",
           "context": {
             "meaning": "Lesson Fireflies (chapter II, deed). Fireflies drift above the grass after dusk; one caught in a glass bottle is a small light to carry or a gift for the lamplighter. The task goal is shown separately.",
@@ -14311,7 +14311,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.rope.name": {
+        "tel_lothlorien.message.lore.lesson.rope.name": {
           "source": "Elven rope",
           "context": {
             "meaning": "Name of the Loremaster lesson \"rope\". Lesson 9 (chapter II, deed): Elven rope is crafted from one Bottle of morning dew and a golden fern (the dew takes a whole dawn to gather). Used on the side of a block it hangs down; used on a piece it lengthens the rope up or down; it can be climbed. Deed: hang an elven rope.",
@@ -14368,7 +14368,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.rope.text": {
+        "tel_lothlorien.message.lore.lesson.rope.text": {
           "source": "Elven rope is made of morning dew and a golden fern, and a whole dawn of gathering goes into one. Use it on the side of a block, and it runs the whole way down or up if you have enough of it; if not, it can be lengthened later. It can be climbed.",
           "context": {
             "meaning": "Lesson Elven rope (chapter II, deed). Made of morning dew and a golden fern; used on the side of a block it runs down or up as far as it reaches and can be lengthened later; it can be climbed. The task goal is shown separately.",
@@ -14425,7 +14425,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.gifts.name": {
+        "tel_lothlorien.message.lore.lesson.gifts.name": {
           "source": "Gifts of the forest",
           "context": {
             "meaning": "Name of the Loremaster lesson \"gifts\". Lesson 10 (chapter III, deed): gifts of the forest. Deer love Western Corn and a deer fed with it trusts the player; a Friend of Lothlórien (Harmony +10) may offer a Mallorn acorn to a squirrel, which runs on an errand and brings back a gift. Deed: send a squirrel off with an acorn (needs Friend).",
@@ -14482,7 +14482,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.gifts.text": {
+        "tel_lothlorien.message.lore.lesson.gifts.text": {
           "source": "Deer love Western Corn, and a deer that is fed will trust you. A Friend of Lothlórien may offer a Mallorn acorn to a squirrel, and it may bring you a gift in return.",
           "context": {
             "meaning": "Lesson Gifts of the forest (chapter III, deed). Deer love Western Corn and trust who feeds them; a Friend of Lothlorien may offer a Mallorn acorn to a squirrel, which may bring a gift. The task goal is shown separately.",
@@ -14539,7 +14539,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.white_animals.name": {
+        "tel_lothlorien.message.lore.lesson.white_animals.name": {
           "source": "The white ones",
           "context": {
             "meaning": "Name of the Loremaster lesson \"white_animals\". Lesson 11 (chapter III, lore): a hint only. Rare white animals (the white deer and the unicorn) walk the deepest wood; to a friend of the forest they may give a gift or allow a bond. Do not name the animals plainly. Reading it enables two optional +1 Renown deeds.",
@@ -14596,7 +14596,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.white_animals.text": {
+        "tel_lothlorien.message.lore.lesson.white_animals.text": {
           "source": "Rare white creatures walk the deepest wood. To a friend of the forest they may give, or they may carry. Keep your Harmony high, and be patient.",
           "context": {
             "meaning": "Lesson 11 (chapter III, lore): a hint only. Rare white animals (the white deer and the unicorn) walk the deepest wood; to a friend of the forest they may give a gift or allow a bond. Do not name the animals plainly. Reading it enables two optional +1 Renown deeds.",
@@ -14653,7 +14653,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.trades.name": {
+        "tel_lothlorien.message.lore.lesson.trades.name": {
           "source": "Fine goods",
           "context": {
             "meaning": "Name of the Loremaster lesson \"trades\". Lesson 12 (chapter III, lore): the finest goods of the elven traders go only to an Elf-friend who is also, at that moment, a Friend of Lothlórien (Harmony +10). Renown is never lost; Harmony can be.",
@@ -14710,7 +14710,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.trades.text": {
+        "tel_lothlorien.message.lore.lesson.trades.text": {
           "source": "To one who is an Elf-friend and also a Friend of Lothlórien, my kin may offer our finest goods. They cannot be found anywhere else.",
           "context": {
             "meaning": "Lesson 12 (chapter III, lore): the finest goods of the elven traders may be offered only to one who is an Elf-friend and at that moment also a Friend of Lothlórien; they cannot be found anywhere else. No remark about what is lost or kept.",
@@ -14767,7 +14767,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.butterflies.name": {
+        "tel_lothlorien.message.lore.lesson.butterflies.name": {
           "source": "Butterflies",
           "context": {
             "meaning": "Name of the Loremaster lesson \"butterflies\". Chapter III, lore lesson (read and confirm, no task); it opens only after the \"Gifts of the forest\" lesson (squirrel errand) is finished. Butterflies are small flying critters of the forest; one hatches from a Chrysalis block.",
@@ -14824,7 +14824,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.butterflies.text": {
+        "tel_lothlorien.message.lore.lesson.butterflies.text": {
           "source": "A squirrel may bring you a chrysalis. Hang it where you dwell: a butterfly wakes from it by day and stays near its birthplace. A Golden Dandelion keeps the chrysalis sleeping; a second one sets it growing anew.",
           "context": {
             "meaning": "Lesson Butterflies (chapter III, lore, opens after the squirrel gifts lesson). A Ground Squirrel errand gift may be a Chrysalis (item/block \"Chrysalis\"). Placed at the player's home (on, beside or under a block), it develops and a Butterfly hatches from it in daylight; the butterfly then stays within about 12 blocks of where it hatched (its home). Using a Golden Dandelion (vanilla item) on the chrysalis pauses its growth (\"keeps it sleeping\") so it can stay as a decoration; a second Golden Dandelion restarts growth from the very beginning. \"Hang it where you dwell\" is the hint to place it at the player's base. Poetic \"wakes\" = hatches.",
@@ -14881,7 +14881,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.g_acorns.text": {
+        "tel_lothlorien.message.lore.req.g_acorns.text": {
           "source": "The gardener asks a kindness: five Mallorn acorns set in the earth beneath the eaves of the wood. Plant them inside the forest, and let them stand.",
           "context": {
             "meaning": "Request of the gardener: plant five Mallorn acorns (they become saplings) inside the forest and let them stand; the count is kept and checked on delivery.",
@@ -14938,7 +14938,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.g_dew.text": {
+        "tel_lothlorien.message.lore.req.g_dew.text": {
           "source": "The gardener asks for two Bottles of morning dew, to wake the young trees.",
           "context": {
             "meaning": "Request of the gardener: bring two Bottles of morning dew.",
@@ -14995,7 +14995,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.g_bonemeal.text": {
+        "tel_lothlorien.message.lore.req.g_bonemeal.text": {
           "source": "The gardener asks for sixteen bone meal, to feed the young trees.",
           "context": {
             "meaning": "Request of the gardener: bring sixteen bone meal.",
@@ -15052,7 +15052,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.h_athelas.text": {
+        "tel_lothlorien.message.lore.req.h_athelas.text": {
           "source": "The healer asks for four Athelas, the kingsfoil that mends the wounded.",
           "context": {
             "meaning": "Request of the healer: bring four Athelas.",
@@ -15109,7 +15109,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.h_nectar.text": {
+        "tel_lothlorien.message.lore.req.h_nectar.text": {
           "source": "The healer asks for two bottles of Mallorn nectar, for the sick.",
           "context": {
             "meaning": "Request of the healer: bring two Mallorn nectar.",
@@ -15166,7 +15166,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.h_flowers.text": {
+        "tel_lothlorien.message.lore.req.h_flowers.text": {
           "source": "The healer asks for four Elanor and four Niphredil, flowers of the deep wood.",
           "context": {
             "meaning": "Request of the healer: bring four Elanor and four Niphredil (flowers).",
@@ -15223,7 +15223,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.w_logs.text": {
+        "tel_lothlorien.message.lore.req.w_logs.text": {
           "source": "The woodwright asks for thirty-two logs of birch or cherry, in any mix.",
           "context": {
             "meaning": "Request of the woodwright: bring 32 birch or cherry logs in any mix.",
@@ -15280,7 +15280,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.w_fletching.text": {
+        "tel_lothlorien.message.lore.req.w_fletching.text": {
           "source": "The woodwright asks for eight string and eight feathers, for the fletching of arrows.",
           "context": {
             "meaning": "Request of the woodwright: bring eight string and eight feathers.",
@@ -15337,7 +15337,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.w_iron.text": {
+        "tel_lothlorien.message.lore.req.w_iron.text": {
           "source": "The woodwright asks for six iron ingots, for tools.",
           "context": {
             "meaning": "Request of the woodwright: bring six iron ingots.",
@@ -15394,7 +15394,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.l_fireflies.text": {
+        "tel_lothlorien.message.lore.req.l_fireflies.text": {
           "source": "The lamplighter asks for three bottles of fireflies, to light the lanterns.",
           "context": {
             "meaning": "Request of the lamplighter: bring three Bottles of Fireflies.",
@@ -15451,7 +15451,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.l_coal.text": {
+        "tel_lothlorien.message.lore.req.l_coal.text": {
           "source": "The lamplighter asks for sixteen coal or charcoal, in any mix, for the lamps.",
           "context": {
             "meaning": "Request of the lamplighter: bring sixteen coal or charcoal in any mix.",
@@ -15508,7 +15508,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.l_glass.text": {
+        "tel_lothlorien.message.lore.req.l_glass.text": {
           "source": "The lamplighter asks for sixteen glass, for the lanterns.",
           "context": {
             "meaning": "Request of the lamplighter: bring sixteen glass.",
@@ -15565,7 +15565,7 @@
             }
           }
         },
-        "action.interact.lothlorien.speak": {
+        "action.interact.tel_lothlorien.speak": {
           "source": "Speak",
           "context": {
             "meaning": "Interaction prompt for speaking with the Loremaster elf (opens his dialog).",
@@ -15622,7 +15622,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.harmony.goal": {
+        "tel_lothlorien.message.lore.lesson.harmony.goal": {
           "source": "Walk in peace in Lothlórien for several minutes, then return to me.",
           "context": {
             "meaning": "One-sentence goal of the deed lesson \"harmony\", shown under the lesson text after \"Your task:\" and on the task screen. It names exactly what the player must do.",
@@ -15680,7 +15680,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.dew.goal": {
+        "tel_lothlorien.message.lore.lesson.dew.goal": {
           "source": "Fill a bottle with morning dew.",
           "context": {
             "meaning": "One-sentence goal of the deed lesson \"dew\", shown under the lesson text after \"Your task:\" and on the task screen. It names exactly what the player must do.",
@@ -15738,7 +15738,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.nectar.goal": {
+        "tel_lothlorien.message.lore.lesson.nectar.goal": {
           "source": "Fill a glass bottle from a full bloom.",
           "context": {
             "meaning": "One-sentence goal of the deed lesson \"nectar\", shown under the lesson text after \"Your task:\" and on the task screen. It names exactly what the player must do.",
@@ -15796,7 +15796,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.lembas.goal": {
+        "tel_lothlorien.message.lore.lesson.lembas.goal": {
           "source": "Eat a wrapped Lembas.",
           "context": {
             "meaning": "One-sentence goal of the deed lesson \"lembas\", shown under the lesson text after \"Your task:\" and on the task screen. It names exactly what the player must do.",
@@ -15854,7 +15854,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.fireflies.goal": {
+        "tel_lothlorien.message.lore.lesson.fireflies.goal": {
           "source": "Catch a firefly with a glass bottle.",
           "context": {
             "meaning": "One-sentence goal of the deed lesson \"fireflies\", shown under the lesson text after \"Your task:\" and on the task screen. It names exactly what the player must do.",
@@ -15912,7 +15912,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.rope.goal": {
+        "tel_lothlorien.message.lore.lesson.rope.goal": {
           "source": "Hang an elven rope.",
           "context": {
             "meaning": "One-sentence goal of the deed lesson \"rope\", shown under the lesson text after \"Your task:\" and on the task screen. It names exactly what the player must do.",
@@ -15970,7 +15970,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.gifts.goal": {
+        "tel_lothlorien.message.lore.lesson.gifts.goal": {
           "source": "Win the trust of a squirrel with a Mallorn acorn.",
           "context": {
             "meaning": "One-sentence goal of the deed lesson \"gifts\", shown under the lesson text after \"Your task:\" and on the task screen. It names exactly what the player must do.",
@@ -16028,7 +16028,7 @@
             }
           }
         },
-        "lothlorien.message.lore.task.header": {
+        "tel_lothlorien.message.lore.task.header": {
           "source": "Your task:",
           "context": {
             "meaning": "Line above the current-task button on the main Loremaster screen.",
@@ -16086,7 +16086,7 @@
             }
           }
         },
-        "lothlorien.message.lore.lesson.task": {
+        "tel_lothlorien.message.lore.lesson.task": {
           "source": "Your task: %s",
           "context": {
             "meaning": "Line in a deed lesson screen naming the goal the player must reach. %s is the goal sentence.",
@@ -16150,7 +16150,7 @@
             }
           }
         },
-        "lothlorien.message.lore.status.active": {
+        "tel_lothlorien.message.lore.status.active": {
           "source": "§8Not done yet",
           "context": {
             "meaning": "Second line of the current-task button (grey) and status line of the task screen while the task is still being done.",
@@ -16208,7 +16208,7 @@
             }
           }
         },
-        "lothlorien.message.lore.status.ready": {
+        "tel_lothlorien.message.lore.status.ready": {
           "source": "§2Return to me",
           "context": {
             "meaning": "Second line of the current-task button (green) when the task is complete and only needs to be turned in to the Loremaster.",
@@ -16266,7 +16266,7 @@
             }
           }
         },
-        "lothlorien.message.lore.status.done": {
+        "tel_lothlorien.message.lore.status.done": {
           "source": "§2Done",
           "context": {
             "meaning": "Status line on the task screen when the task is complete.",
@@ -16324,7 +16324,7 @@
             }
           }
         },
-        "lothlorien.message.lore.ready.chat": {
+        "tel_lothlorien.message.lore.ready.chat": {
           "source": "§a%s: done. Return to the Loremaster.",
           "context": {
             "meaning": "Chat line when the player completes the deed of the current lesson in the field. %s is the lesson name.",
@@ -16388,7 +16388,7 @@
             }
           }
         },
-        "lothlorien.message.lore.harmony.ready_chat": {
+        "tel_lothlorien.message.lore.harmony.ready_chat": {
           "source": "§aYou are at peace with the forest. Return to the Loremaster.",
           "context": {
             "meaning": "Chat line when the player's Harmony reaches the level the Harmony lesson asks for while that lesson is the current task.",
@@ -16446,7 +16446,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.teaching": {
+        "tel_lothlorien.message.lore.btn.teaching": {
           "source": "My teaching: %s",
           "context": {
             "meaning": "Main-screen button that opens the chapter of the Loremaster's teaching. %s is the chapter name (for example Chapter I).",
@@ -16510,7 +16510,7 @@
             }
           }
         },
-        "lothlorien.message.lore.chapter.1": {
+        "tel_lothlorien.message.lore.chapter.1": {
           "source": "Chapter I",
           "context": {
             "meaning": "Name of chapter 1 of the Loremaster's teaching (Roman numeral).",
@@ -16568,7 +16568,7 @@
             }
           }
         },
-        "lothlorien.message.lore.chapter.2": {
+        "tel_lothlorien.message.lore.chapter.2": {
           "source": "Chapter II",
           "context": {
             "meaning": "Name of chapter 2 of the Loremaster's teaching (Roman numeral).",
@@ -16626,7 +16626,7 @@
             }
           }
         },
-        "lothlorien.message.lore.chapter.3": {
+        "tel_lothlorien.message.lore.chapter.3": {
           "source": "Chapter III",
           "context": {
             "meaning": "Name of chapter 3 of the Loremaster's teaching (Roman numeral).",
@@ -16684,7 +16684,7 @@
             }
           }
         },
-        "lothlorien.message.lore.teach.count": {
+        "tel_lothlorien.message.lore.teach.count": {
           "source": "Lessons waiting: %s",
           "context": {
             "meaning": "Second line of the teaching button: how many lessons of the open chapter are still unfinished. %s is a plain number.",
@@ -16748,7 +16748,7 @@
             }
           }
         },
-        "lothlorien.message.lore.teach.busy": {
+        "tel_lothlorien.message.lore.teach.busy": {
           "source": "Finish your task, and I will teach you more deeds.",
           "context": {
             "meaning": "Line on the chapter screen shown while the player holds a task: new deed lessons wait until it is finished.",
@@ -16806,7 +16806,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.take": {
+        "tel_lothlorien.message.lore.btn.take": {
           "source": "Take this task",
           "context": {
             "meaning": "Button on a deed lesson screen that makes the lesson the player's current task.",
@@ -16864,7 +16864,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.continue": {
+        "tel_lothlorien.message.lore.btn.continue": {
           "source": "Continue",
           "context": {
             "meaning": "Button on a result screen that returns to the main Loremaster screen.",
@@ -16922,7 +16922,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.earlier": {
+        "tel_lothlorien.message.lore.btn.earlier": {
           "source": "Earlier lessons",
           "context": {
             "meaning": "Button that lists the lessons the player has already completed, to read them again.",
@@ -16980,7 +16980,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.set_aside": {
+        "tel_lothlorien.message.lore.btn.set_aside": {
           "source": "Set this aside",
           "context": {
             "meaning": "Button that sets the current task aside (asks for confirmation); the task may be asked again later.",
@@ -17038,7 +17038,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.prof.gardener": {
+        "tel_lothlorien.message.lore.req.prof.gardener": {
           "source": "The gardener's request",
           "context": {
             "meaning": "Name of the current task button when the task is a request of the gardener elf (first line; the status is the second line).",
@@ -17096,7 +17096,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.prof.healer": {
+        "tel_lothlorien.message.lore.req.prof.healer": {
           "source": "The healer's request",
           "context": {
             "meaning": "Name of the current task button when the task is a request of the healer elf (first line; the status is the second line).",
@@ -17154,7 +17154,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.prof.woodwright": {
+        "tel_lothlorien.message.lore.req.prof.woodwright": {
           "source": "The woodwright's request",
           "context": {
             "meaning": "Name of the current task button when the task is a request of the woodwright elf (first line; the status is the second line).",
@@ -17212,7 +17212,7 @@
             }
           }
         },
-        "lothlorien.message.lore.req.prof.lamplighter": {
+        "tel_lothlorien.message.lore.req.prof.lamplighter": {
           "source": "The lamplighter's request",
           "context": {
             "meaning": "Name of the current task button when the task is a request of the lamplighter elf (first line; the status is the second line).",
@@ -17270,7 +17270,7 @@
             }
           }
         },
-        "lothlorien.message.lore.result.renown": {
+        "tel_lothlorien.message.lore.result.renown": {
           "source": "Your renown among the Galadhrim grows.",
           "context": {
             "meaning": "Line on the result screen after a lesson or request has been handed in and Renown has been paid.",
@@ -17328,7 +17328,7 @@
             }
           }
         },
-        "lothlorien.message.lore.result.learned": {
+        "tel_lothlorien.message.lore.result.learned": {
           "source": "You have learned: %s",
           "context": {
             "meaning": "Line at the top of the teaching screen after the player has read a lore lesson. %s is the lesson name.",
@@ -17392,7 +17392,7 @@
             }
           }
         },
-        "lothlorien.message.lore.too_far": {
+        "tel_lothlorien.message.lore.too_far": {
           "source": "§7You are too far from the Loremaster.",
           "context": {
             "meaning": "Chat line when the Loremaster dialog ends because the player has walked away from him.",
@@ -17450,7 +17450,7 @@
             }
           }
         },
-        "lothlorien.message.lore.busy": {
+        "tel_lothlorien.message.lore.busy": {
           "source": "§7Close the other screen and speak to the Loremaster again.",
           "context": {
             "meaning": "Chat line when the Loremaster dialog could not open because another screen stayed open.",
@@ -17508,7 +17508,7 @@
             }
           }
         },
-        "lothlorien.message.lore.dir.north": {
+        "tel_lothlorien.message.lore.dir.north": {
           "source": "to the north",
           "context": {
             "meaning": "Where the trader elf lives seen from the Loremaster: to the north (compass direction, north is straight ahead on the map, -Z). Completes the sentence \"<profession> lives on a tree ...\".",
@@ -17565,7 +17565,7 @@
             }
           }
         },
-        "lothlorien.message.lore.dir.north_east": {
+        "tel_lothlorien.message.lore.dir.north_east": {
           "source": "to the north-east",
           "context": {
             "meaning": "Where the trader elf lives seen from the Loremaster: to the north-east (compass direction, north is straight ahead on the map, -Z). Completes the sentence \"<profession> lives on a tree ...\".",
@@ -17622,7 +17622,7 @@
             }
           }
         },
-        "lothlorien.message.lore.dir.east": {
+        "tel_lothlorien.message.lore.dir.east": {
           "source": "to the east",
           "context": {
             "meaning": "Where the trader elf lives seen from the Loremaster: to the east (compass direction, north is straight ahead on the map, -Z). Completes the sentence \"<profession> lives on a tree ...\".",
@@ -17679,7 +17679,7 @@
             }
           }
         },
-        "lothlorien.message.lore.dir.south_east": {
+        "tel_lothlorien.message.lore.dir.south_east": {
           "source": "to the south-east",
           "context": {
             "meaning": "Where the trader elf lives seen from the Loremaster: to the south-east (compass direction, north is straight ahead on the map, -Z). Completes the sentence \"<profession> lives on a tree ...\".",
@@ -17736,7 +17736,7 @@
             }
           }
         },
-        "lothlorien.message.lore.dir.south": {
+        "tel_lothlorien.message.lore.dir.south": {
           "source": "to the south",
           "context": {
             "meaning": "Where the trader elf lives seen from the Loremaster: to the south (compass direction, north is straight ahead on the map, -Z). Completes the sentence \"<profession> lives on a tree ...\".",
@@ -17793,7 +17793,7 @@
             }
           }
         },
-        "lothlorien.message.lore.dir.south_west": {
+        "tel_lothlorien.message.lore.dir.south_west": {
           "source": "to the south-west",
           "context": {
             "meaning": "Where the trader elf lives seen from the Loremaster: to the south-west (compass direction, north is straight ahead on the map, -Z). Completes the sentence \"<profession> lives on a tree ...\".",
@@ -17850,7 +17850,7 @@
             }
           }
         },
-        "lothlorien.message.lore.dir.west": {
+        "tel_lothlorien.message.lore.dir.west": {
           "source": "to the west",
           "context": {
             "meaning": "Where the trader elf lives seen from the Loremaster: to the west (compass direction, north is straight ahead on the map, -Z). Completes the sentence \"<profession> lives on a tree ...\".",
@@ -17907,7 +17907,7 @@
             }
           }
         },
-        "lothlorien.message.lore.dir.north_west": {
+        "tel_lothlorien.message.lore.dir.north_west": {
           "source": "to the north-west",
           "context": {
             "meaning": "Where the trader elf lives seen from the Loremaster: to the north-west (compass direction, north is straight ahead on the map, -Z). Completes the sentence \"<profession> lives on a tree ...\".",
@@ -17964,7 +17964,7 @@
             }
           }
         },
-        "lothlorien.message.lore.who.gardener": {
+        "tel_lothlorien.message.lore.who.gardener": {
           "source": "The gardener",
           "context": {
             "meaning": "The gardener (a civilian elf who receives requests) as the subject of a sentence, with its article, e.g. \"The gardener lives on a tree to the north\".",
@@ -18021,7 +18021,7 @@
             }
           }
         },
-        "lothlorien.message.lore.who.healer": {
+        "tel_lothlorien.message.lore.who.healer": {
           "source": "The healer",
           "context": {
             "meaning": "The healer (a civilian elf who receives requests) as the subject of a sentence, with its article, e.g. \"The healer lives on a tree to the north\".",
@@ -18078,7 +18078,7 @@
             }
           }
         },
-        "lothlorien.message.lore.who.woodwright": {
+        "tel_lothlorien.message.lore.who.woodwright": {
           "source": "The woodwright",
           "context": {
             "meaning": "The woodwright (a civilian elf who receives requests) as the subject of a sentence, with its article, e.g. \"The woodwright lives on a tree to the north\".",
@@ -18135,7 +18135,7 @@
             }
           }
         },
-        "lothlorien.message.lore.who.lamplighter": {
+        "tel_lothlorien.message.lore.who.lamplighter": {
           "source": "The lamplighter",
           "context": {
             "meaning": "The lamplighter (a civilian elf who receives requests) as the subject of a sentence, with its article, e.g. \"The lamplighter lives on a tree to the north\".",
@@ -18192,7 +18192,7 @@
             }
           }
         },
-        "lothlorien.message.lore.where.dir": {
+        "tel_lothlorien.message.lore.where.dir": {
           "source": "%s lives on a tree %s.",
           "context": {
             "meaning": "Tells the player where the elf who will receive the current request lives: \"<The gardener> lives on a tree <to the north-east>.\"",
@@ -18260,7 +18260,7 @@
             }
           }
         },
-        "lothlorien.message.lore.where.near": {
+        "tel_lothlorien.message.lore.where.near": {
           "source": "%s lives close by.",
           "context": {
             "meaning": "Tells the player that the elf who will receive the current request lives within about 8 blocks of the Loremaster: \"<The gardener> lives close by.\"",
@@ -18323,7 +18323,7 @@
             }
           }
         },
-        "lothlorien.message.lore.where.none.gardener": {
+        "tel_lothlorien.message.lore.where.none.gardener": {
           "source": "Our village has no gardener any more, so I ask in their place. Bring it to me; other villages may still have their gardeners.",
           "context": {
             "meaning": "Fallback line under a request of the gardener: no gardener lives near the Loremaster, so he takes the request himself and says other villages may still have one. Address the player without assuming gender; \"their\" is neutral.",
@@ -18380,7 +18380,7 @@
             }
           }
         },
-        "lothlorien.message.lore.where.none.healer": {
+        "tel_lothlorien.message.lore.where.none.healer": {
           "source": "Our village has no healer any more, so I ask in their place. Bring it to me; other villages may still have their healers.",
           "context": {
             "meaning": "Fallback line under a request of the healer: no healer lives near the Loremaster, so he takes the request himself and says other villages may still have one. Address the player without assuming gender; \"their\" is neutral.",
@@ -18437,7 +18437,7 @@
             }
           }
         },
-        "lothlorien.message.lore.where.none.woodwright": {
+        "tel_lothlorien.message.lore.where.none.woodwright": {
           "source": "Our village has no woodwright any more, so I ask in their place. Bring it to me; other villages may still have their woodwrights.",
           "context": {
             "meaning": "Fallback line under a request of the woodwright: no woodwright lives near the Loremaster, so he takes the request himself and says other villages may still have one. Address the player without assuming gender; \"their\" is neutral.",
@@ -18494,7 +18494,7 @@
             }
           }
         },
-        "lothlorien.message.lore.where.none.lamplighter": {
+        "tel_lothlorien.message.lore.where.none.lamplighter": {
           "source": "Our village has no lamplighter any more, so I ask in their place. Bring it to me; other villages may still have their lamplighters.",
           "context": {
             "meaning": "Fallback line under a request of the lamplighter: no lamplighter lives near the Loremaster, so he takes the request himself and says other villages may still have one. Address the player without assuming gender; \"their\" is neutral.",
@@ -18551,7 +18551,7 @@
             }
           }
         },
-        "lothlorien.message.lore.status.bring.gardener": {
+        "tel_lothlorien.message.lore.status.bring.gardener": {
           "source": "§2Bring it to the gardener",
           "context": {
             "meaning": "Second line of the current-task button (green) when a request of the gardener is ready: it is handed over to the gardener, not to the Loremaster.",
@@ -18608,7 +18608,7 @@
             }
           }
         },
-        "lothlorien.message.lore.status.bring.healer": {
+        "tel_lothlorien.message.lore.status.bring.healer": {
           "source": "§2Bring it to the healer",
           "context": {
             "meaning": "Second line of the current-task button (green) when a request of the healer is ready: it is handed over to the healer, not to the Loremaster.",
@@ -18665,7 +18665,7 @@
             }
           }
         },
-        "lothlorien.message.lore.status.bring.woodwright": {
+        "tel_lothlorien.message.lore.status.bring.woodwright": {
           "source": "§2Bring it to the woodwright",
           "context": {
             "meaning": "Second line of the current-task button (green) when a request of the woodwright is ready: it is handed over to the woodwright, not to the Loremaster.",
@@ -18722,7 +18722,7 @@
             }
           }
         },
-        "lothlorien.message.lore.status.bring.lamplighter": {
+        "tel_lothlorien.message.lore.status.bring.lamplighter": {
           "source": "§2Bring it to the lamplighter",
           "context": {
             "meaning": "Second line of the current-task button (green) when a request of the lamplighter is ready: it is handed over to the lamplighter, not to the Loremaster.",
@@ -18779,7 +18779,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.handover": {
+        "tel_lothlorien.message.lore.btn.handover": {
           "source": "Hand over",
           "context": {
             "meaning": "Button on the small form of a trader elf that hands the ready request over (items are taken from the pack, or the planted saplings are counted). Shown only when the request is ready.",
@@ -18836,7 +18836,7 @@
             }
           }
         },
-        "action.interact.lothlorien.hand_over": {
+        "action.interact.tel_lothlorien.hand_over": {
           "source": "Hand over",
           "context": {
             "meaning": "Interaction prompt for handing the current request over to the elf (opens the small form with the request). Shown only to a player who carries a request of this elf’s profession.",
@@ -18893,7 +18893,7 @@
             }
           }
         },
-        "lothlorien.message.lore.saplings.outside": {
+        "tel_lothlorien.message.lore.saplings.outside": {
           "source": "§7This sapling stands outside the Golden Wood; it does not count.",
           "context": {
             "meaning": "Chat line when the player sets a Mallorn sapling outside the Lothlorien biome while the current Loremaster task is 'plant five Mallorn acorns'. That sapling is not counted. Grey.",
@@ -18950,7 +18950,7 @@
             }
           }
         },
-        "lothlorien.message.trade.refused.shunned": {
+        "tel_lothlorien.message.trade.refused.shunned": {
           "source": "§7The elf will not trade with you. Learn to live in peace with the forest, then return.",
           "context": {
             "meaning": "The trader refuses a player whose Harmony is Shunned, including a player carrying a request. Peaceful conduct in the forest can restore access; no request form or trade screen opens.",
@@ -19007,7 +19007,7 @@
             }
           }
         },
-        "lothlorien.message.trade.refused.hated": {
+        "tel_lothlorien.message.trade.refused.hated": {
           "source": "§7The elf turns away and will not trade with you.",
           "context": {
             "meaning": "The trader refuses a player whose Harmony is Hated, including a player carrying a request. No request form or trade screen opens.",
@@ -19064,7 +19064,7 @@
             }
           }
         },
-        "lothlorien.message.trade.again": {
+        "tel_lothlorien.message.trade.again": {
           "source": "§7The elf is ready to trade. Use the elf again.",
           "context": {
             "meaning": "The elf’s offers are prepared for this player. The player must interact with the same elf again to open the native trade screen; selecting Trade in a request form grants a short pass for this next interaction.",
@@ -19121,7 +19121,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.trade": {
+        "tel_lothlorien.message.lore.btn.trade": {
           "source": "Trade",
           "context": {
             "meaning": "Button in a trader’s request form. It closes the form and permits the player’s next interaction with this elf to open the native trade screen; the request remains active.",
@@ -19178,7 +19178,7 @@
             }
           }
         },
-        "lothlorien.message.lore.btn.trade_hint": {
+        "tel_lothlorien.message.lore.btn.trade_hint": {
           "source": "Then click the elf again",
           "context": {
             "meaning": "Selecting Trade closes the request form. The player must then click the same elf again to open the native trade screen. This instruction is shown before selecting the button.",
@@ -19235,7 +19235,7 @@
             }
           }
         },
-        "item.lothlorien:elven_cloak": {
+        "item.tel_lothlorien:elven_cloak": {
           "source": "Elven Cloak",
           "context": {
             "meaning": "Chest armour with leather-level protection. Grants invisibility after sneaking without moving for one second.",
@@ -19289,7 +19289,7 @@
             }
           }
         },
-        "lothlorien:itemGroup.name.flasks": {
+        "tel_lothlorien:itemGroup.name.flasks": {
           "source": "Elven Flasks",
           "context": {
             "meaning": "Name of the collapsible Creative inventory group with the mod's bottles and skins: Miruvor Skin (full and empty), Athelas Salve jar, Mallorn Nectar, Dew Bottle, Bottle of Morning Dew, Bottle of Fireflies.",
@@ -19343,7 +19343,7 @@
             }
           }
         },
-        "item.lothlorien:bow": {
+        "item.tel_lothlorien:bow": {
           "source": "Bow of the Galadhrim",
           "context": {
             "meaning": "Elven bow with a faster draw, native bow enchantments and vanilla arrow flight. Galadhrim is a lore proper name.",
@@ -19397,7 +19397,7 @@
             }
           }
         },
-        "item.lothlorien:silver_belt": {
+        "item.tel_lothlorien:silver_belt": {
           "source": "Silver Belt",
           "context": {
             "meaning": "Off-hand gift rendered at the waist; grants Regeneration I while health is strictly below half maximum.",
@@ -19451,7 +19451,7 @@
             }
           }
         },
-        "item.lothlorien:phial_of_galadriel": {
+        "item.tel_lothlorien:phial_of_galadriel": {
           "source": "Phial of Galadriel",
           "context": {
             "meaning": "Off-hand gift that lights nearby air and repels spiders. Galadriel is a lore proper name; phial means a small vial.",
@@ -19505,7 +19505,7 @@
             }
           }
         },
-        "item.lothlorien:galadhrim_arrow": {
+        "item.tel_lothlorien:galadhrim_arrow": {
           "source": "Galadhrim Arrow",
           "context": {
             "meaning": "Recoverable arrow ammunition fired only by the Bow of the Galadhrim in Survival; same trajectory as a vanilla arrow.",
@@ -19559,7 +19559,7 @@
             }
           }
         },
-        "entity.lothlorien:galadhrim_arrow.name": {
+        "entity.tel_lothlorien:galadhrim_arrow.name": {
           "source": "Galadhrim Arrow",
           "context": {
             "meaning": "Recoverable arrow ammunition fired only by the Bow of the Galadhrim in Survival; same trajectory as a vanilla arrow.",
@@ -19613,7 +19613,7 @@
             }
           }
         },
-        "tile.lothlorien:phial_light.name": {
+        "tile.tel_lothlorien:phial_light.name": {
           "source": "Phial Light",
           "context": {
             "meaning": "Invisible temporary air-space light used by the Phial of Galadriel; hidden from creative inventory and drops nothing.",
@@ -19667,7 +19667,7 @@
             }
           }
         },
-        "lothlorien.message.archery.normal_bow": {
+        "tel_lothlorien.message.archery.normal_bow": {
           "source": "§7A normal bow cannot shoot Galadhrim Arrows.",
           "context": {
             "meaning": "The player tried to draw an ordinary (vanilla) bow while carrying Galadhrim arrows and no normal arrows, so it did not draw. Deliberately vague: say only that an ordinary bow cannot shoot them; do not name the elven bow. Galadhrim is a lore proper name; the arrow name should match its item translation.",
@@ -19725,7 +19725,7 @@
             }
           }
         },
-        "item.lothlorien:swan_meat_raw": {
+        "item.tel_lothlorien:swan_meat_raw": {
           "source": "Raw Swan Meat",
           "context": {
             "meaning": "A raw, edible cut of meat dropped by an adult swan; can be cooked.",
@@ -19779,7 +19779,7 @@
             }
           }
         },
-        "item.lothlorien:swan_meat_cooked": {
+        "item.tel_lothlorien:swan_meat_cooked": {
           "source": "Cooked Swan Meat",
           "context": {
             "meaning": "The cooked edible cut of swan meat, made in a furnace, smoker or campfire.",
@@ -19833,7 +19833,7 @@
             }
           }
         },
-        "lothlorien.message.firefly.name": {
+        "tel_lothlorien.message.firefly.name": {
           "source": "Firefly: %s",
           "context": {
             "meaning": "Captured firefly name. Long names continue on additional lore lines; the captured identity, not the anvil bottle title, is restored.",
@@ -19893,7 +19893,7 @@
             }
           }
         },
-        "lothlorien.message.firefly.name_more": {
+        "tel_lothlorien.message.firefly.name_more": {
           "source": "%s",
           "context": {
             "meaning": "Continuation of a captured firefly name on its own tooltip line. Do not add punctuation or change the name.",
@@ -19953,7 +19953,7 @@
             }
           }
         },
-        "lothlorien.message.firefly.health": {
+        "tel_lothlorien.message.firefly.health": {
           "source": "Health: %s",
           "context": {
             "meaning": "Captured firefly current health in health points, not hearts. Only injured or nondefault-health captures need this lore line.",
@@ -20013,7 +20013,7 @@
             }
           }
         },
-        "lothlorien.message.firefly.inventory_full": {
+        "tel_lothlorien.message.firefly.inventory_full": {
           "source": "§7Your inventory is full. Make room to catch the firefly.",
           "context": {
             "meaning": "The player tried to catch a firefly with a glass bottle, but there is no free inventory slot for the Bottle of Fireflies. The catch is refused: the firefly stays and no bottle is used.",
@@ -20070,7 +20070,7 @@
             }
           }
         },
-        "item.lothlorien:empty_miruvor_skin": {
+        "item.tel_lothlorien:empty_miruvor_skin": {
           "source": "Empty Miruvor Skin",
           "context": {
             "meaning": "An empty reusable leather container for Miruvor. Craft it from leather, fill it in the Miruvor recipe, and recover it after the last sip. Skin means wineskin, not body skin.",
@@ -20124,7 +20124,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.busy": {
+        "tel_lothlorien.message.squirrel.busy": {
           "source": "§7The squirrel is already off on your errand.",
           "context": {
             "meaning": "Offering an acorn to a squirrel that is already on its errand for the player; the acorn stays in the hand.",
@@ -20181,7 +20181,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.stop_leashed": {
+        "tel_lothlorien.message.squirrel.stop_leashed": {
           "source": "§7The lead holds the squirrel back, and it drops the errand. The acorn is gone.",
           "context": {
             "meaning": "A squirrel on an errand is put on a lead; the errand ends and the consumed acorn is lost. Lead is the vanilla item.",
@@ -20238,7 +20238,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.fed": {
+        "tel_lothlorien.message.squirrel.fed": {
           "source": "§7The squirrel eats the acorn and feels better. It is still busy with its stash.",
           "context": {
             "meaning": "A hurt squirrel that has just run an errand (cooldown) eats the offered acorn and heals; no new errand starts.",
@@ -20295,7 +20295,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.startled": {
+        "tel_lothlorien.message.squirrel.startled": {
           "source": "§7The squirrel is still startled. Give it a moment.",
           "context": {
             "meaning": "Offering an acorn to a squirrel that is alarmed because a player hit an animal nearby (about 20 seconds); the acorn is kept.",
@@ -20352,7 +20352,7 @@
             }
           }
         },
-        "lothlorien.message.squirrel.outside": {
+        "tel_lothlorien.message.squirrel.outside": {
           "source": "§7The squirrel nibbles the acorn. Beyond Lothlórien it runs no errands.",
           "context": {
             "meaning": "Feeding a squirrel an acorn outside the Lothlórien biome: it eats it like ordinary food but only runs errands inside the forest.",
@@ -20409,7 +20409,7 @@
             }
           }
         },
-        "lothlorien.message.deer.startled": {
+        "tel_lothlorien.message.deer.startled": {
           "source": "§7The white deer is still startled. Give it a moment.",
           "context": {
             "meaning": "Offering an acorn to a white deer that is alarmed because a player hit an animal nearby (about 20 seconds); the acorn is kept.",
@@ -20466,7 +20466,7 @@
             }
           }
         },
-        "lothlorien.message.deer.fed": {
+        "tel_lothlorien.message.deer.fed": {
           "source": "§7The white deer eats the acorn and its wounds ease.",
           "context": {
             "meaning": "A hurt white deer that has already given its gift eats the offered acorn and heals; nothing else happens.",
@@ -20523,7 +20523,7 @@
             }
           }
         },
-        "lothlorien.message.deer.outside": {
+        "tel_lothlorien.message.deer.outside": {
           "source": "§7The white deer eats the acorn. Beyond Lothlórien it leads no one.",
           "context": {
             "meaning": "Feeding a white deer an acorn outside the Lothlórien biome: it eats it like ordinary food but only guides inside the forest.",
@@ -20580,7 +20580,7 @@
             }
           }
         },
-        "tile.lothlorien:chrysalis.name": {
+        "tile.tel_lothlorien:chrysalis.name": {
           "source": "Chrysalis",
           "context": {
             "meaning": "A small twig with a butterfly chrysalis hanging from it; placed on a block, it hatches into a butterfly.",
@@ -20634,7 +20634,7 @@
             }
           }
         },
-        "item.lothlorien:chrysalis": {
+        "item.tel_lothlorien:chrysalis": {
           "source": "Chrysalis",
           "context": {
             "meaning": "A small twig with a butterfly chrysalis hanging from it; placed on a block, it hatches into a butterfly.",
@@ -20688,7 +20688,7 @@
             }
           }
         },
-        "lothlorien.message.welcome.title": {
+        "tel_lothlorien.message.welcome.title": {
           "source": "§2Welcome, traveller. Somewhere in this world grows Lothlórien, a golden forest where elves live.",
           "context": {
             "meaning": "First line of a once-per-player welcome in chat: tells a player who just joined a world with this add-on that the world contains Lothlórien, a golden forest biome inhabited by elves. The second line (welcome.body) follows directly.",
@@ -20696,7 +20696,7 @@
             "trigger": "Sent once per player per world, about 5 seconds after the player's first join.",
             "tone": "Warm, welcoming woodland narration; clear directions a young new player understands, not a riddle.",
             "grammar": "Complete sentences; address the player without assuming gender (no gendered 'welcome, traveller' forms).",
-            "constraints": "Preserve the color code at the start and the proper name Lothlórien. Use the mod's existing translation of Loremaster (lothlorien.elf.profession.loremaster). Elven village is a generated village of elves inside the Lothlórien forest biome.",
+            "constraints": "Preserve the color code at the start and the proper name Lothlórien. Use the mod's existing translation of Loremaster (tel_lothlorien.elf.profession.loremaster). Elven village is a generated village of elves inside the Lothlórien forest biome.",
             "source_paths": [
               "lothlorien_bp/scripts/welcome.js"
             ]
@@ -20705,47 +20705,47 @@
           "translations": {
             "cs_CZ": {
               "text": "§2Vítejte. Kdesi v tomto světě roste Lothlórien, zlatý les, kde žijí elfové.",
-              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "based_on": "989a7d5a1f13640f6445b86cb92aa053784bbb8b50c3a57b3a1b43aaab3be54d",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "§2Saludos, caminante. En algún lugar de este mundo crece Lothlórien, un bosque dorado donde viven los elfos.",
-              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "based_on": "989a7d5a1f13640f6445b86cb92aa053784bbb8b50c3a57b3a1b43aaab3be54d",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "§2Saludos, caminante. En algún lugar de este mundo crece Lothlórien, un bosque dorado donde viven los elfos.",
-              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "based_on": "989a7d5a1f13640f6445b86cb92aa053784bbb8b50c3a57b3a1b43aaab3be54d",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "§2Saudações, viajante. Algures neste mundo cresce Lothlórien, uma floresta dourada onde vivem os elfos.",
-              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "based_on": "989a7d5a1f13640f6445b86cb92aa053784bbb8b50c3a57b3a1b43aaab3be54d",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "§2Saudações, viajante. Em algum lugar deste mundo cresce Lothlórien, uma floresta dourada onde vivem os elfos.",
-              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "based_on": "989a7d5a1f13640f6445b86cb92aa053784bbb8b50c3a57b3a1b43aaab3be54d",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "§2Willkommen! Irgendwo in dieser Welt wächst Lothlórien, ein goldener Wald, in dem Elben leben.",
-              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "based_on": "989a7d5a1f13640f6445b86cb92aa053784bbb8b50c3a57b3a1b43aaab3be54d",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "§2Bienvenue. Quelque part dans ce monde pousse Lothlórien, une forêt dorée où vivent les elfes.",
-              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "based_on": "989a7d5a1f13640f6445b86cb92aa053784bbb8b50c3a57b3a1b43aaab3be54d",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "§2Witaj. Gdzieś w tym świecie rośnie Lothlórien, złoty las, w którym żyją elfowie.",
-              "based_on": "ca5ce3e19883bd7187201588f1d7e4b1ba623f4e1cf7c6b74bba624b93aebe09",
+              "based_on": "989a7d5a1f13640f6445b86cb92aa053784bbb8b50c3a57b3a1b43aaab3be54d",
               "status": "ai-draft"
             }
           }
         },
-        "lothlorien.message.welcome.body": {
+        "tel_lothlorien.message.welcome.body": {
           "source": "§7Look for an elven village among its great trees (not every Lothlórien forest has one) and talk to the Loremaster. He will teach you everything about the forest and its people, if you treat them with respect.",
           "context": {
             "meaning": "Second line of the first-join welcome: where to go next. Villages generate only in some Lothlórien forests; the Loremaster is the elf who teaches the mod's mechanics through lessons, and how the player treats the forest (Harmony) decides whether the elves will talk.",
@@ -20753,7 +20753,7 @@
             "trigger": "Sent right after welcome.title, once per player per world, about 5 seconds after the first join.",
             "tone": "Warm, welcoming woodland narration; clear directions a young new player understands, not a riddle.",
             "grammar": "Complete sentences; address the player without assuming gender (no gendered 'welcome, traveller' forms).",
-            "constraints": "Preserve the color code at the start and the proper name Lothlórien. Use the mod's existing translation of Loremaster (lothlorien.elf.profession.loremaster). Elven village is a generated village of elves inside the Lothlórien forest biome.",
+            "constraints": "Preserve the color code at the start and the proper name Lothlórien. Use the mod's existing translation of Loremaster (tel_lothlorien.elf.profession.loremaster). Elven village is a generated village of elves inside the Lothlórien forest biome.",
             "source_paths": [
               "lothlorien_bp/scripts/welcome.js"
             ]
@@ -20762,47 +20762,47 @@
           "translations": {
             "cs_CZ": {
               "text": "§7Hledejte mezi jeho obrovskými stromy elfí vesnici (ne každý les Lothlórienu nějakou má) a promluvte si s Mudrcem. Naučí vás vše o lese a jeho obyvatelích, pokud se k nim budete chovat s úctou.",
-              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "based_on": "dce654c24ca8ae609cf48344db5c26a1905abdb617dd07082a0f2a1981b27ca4",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "§7Busca una aldea élfica entre sus grandes árboles (no todos los bosques de Lothlórien tienen una) y habla con el Maestro del saber. Te enseñará todo sobre el bosque y su gente si los tratas con respeto.",
-              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "based_on": "dce654c24ca8ae609cf48344db5c26a1905abdb617dd07082a0f2a1981b27ca4",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "§7Busca una aldea élfica entre sus grandes árboles (no todos los bosques de Lothlórien tienen una) y habla con el Maestro del saber. Te enseñará todo sobre el bosque y su gente si los tratas con respeto.",
-              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "based_on": "dce654c24ca8ae609cf48344db5c26a1905abdb617dd07082a0f2a1981b27ca4",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "§7Procura uma aldeia élfica entre as suas grandes árvores (nem todas as florestas de Lothlórien têm uma) e fala com o Mestre do Saber. Ele ensina-te tudo sobre a floresta e o seu povo, se os tratares com respeito.",
-              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "based_on": "dce654c24ca8ae609cf48344db5c26a1905abdb617dd07082a0f2a1981b27ca4",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "§7Procure uma vila élfica entre suas grandes árvores (nem toda floresta de Lothlórien tem uma) e converse com o Mestre do Saber. Ele vai ensinar a você tudo sobre a floresta e seu povo, se você os tratar com respeito.",
-              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "based_on": "dce654c24ca8ae609cf48344db5c26a1905abdb617dd07082a0f2a1981b27ca4",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "§7Suche zwischen seinen großen Bäumen nach einem Elbendorf (nicht jeder Lothlórien-Wald hat eines) und sprich mit dem Lehrmeister. Er lehrt dich alles über den Wald und sein Volk, wenn du ihnen mit Respekt begegnest.",
-              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "based_on": "dce654c24ca8ae609cf48344db5c26a1905abdb617dd07082a0f2a1981b27ca4",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "§7Cherchez un village elfique parmi ses grands arbres (toutes les forêts de Lothlórien n’en ont pas) et parlez au Maître du savoir. Il vous apprendra tout sur la forêt et son peuple, si vous les traitez avec respect.",
-              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "based_on": "dce654c24ca8ae609cf48344db5c26a1905abdb617dd07082a0f2a1981b27ca4",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "§7Poszukaj elfiej wioski wśród jego wielkich drzew (nie każdy las Lothlórien ją ma) i porozmawiaj z Mistrzem wiedzy. Nauczy cię wszystkiego o lesie i jego mieszkańcach, jeśli będziesz traktować ich z szacunkiem.",
-              "based_on": "fbf2af289f5badc87927dd53f2f8478233311aeca42b363d2eef99f9e26bf095",
+              "based_on": "dce654c24ca8ae609cf48344db5c26a1905abdb617dd07082a0f2a1981b27ca4",
               "status": "ai-draft"
             }
           }
         },
-        "action.hint.exit.lothlorien:unicorn": {
+        "action.hint.exit.tel_lothlorien:unicorn": {
           "source": "Tap sneak to dismount",
           "context": {
             "meaning": "Hint that tells the player how to get off the unicorn they ride.",
@@ -20856,7 +20856,7 @@
             }
           }
         },
-        "action.hint.exit.scheme.lothlorien:unicorn": {
+        "action.hint.exit.scheme.tel_lothlorien:unicorn": {
           "source": "Tap dismount to dismount",
           "context": {
             "meaning": "Hint that tells the player how to get off the unicorn they ride.",
@@ -20910,7 +20910,7 @@
             }
           }
         },
-        "action.hint.exit.console.lothlorien:unicorn": {
+        "action.hint.exit.console.tel_lothlorien:unicorn": {
           "source": "Press :_input_key.sneak: to dismount",
           "context": {
             "meaning": "Hint that tells the player how to get off the unicorn they ride.",
@@ -20964,7 +20964,7 @@
             }
           }
         },
-        "action.hint.exit.lothlorien:mallorn_boat": {
+        "action.hint.exit.tel_lothlorien:mallorn_boat": {
           "source": "Tap jump to exit the boat",
           "context": {
             "meaning": "Hint that tells the player how to get out of the Mallorn Boat they sit in.",
@@ -21018,7 +21018,7 @@
             }
           }
         },
-        "action.hint.exit.console.lothlorien:mallorn_boat": {
+        "action.hint.exit.console.tel_lothlorien:mallorn_boat": {
           "source": "Press :_input_key.jump: to exit the boat",
           "context": {
             "meaning": "Hint that tells the player how to get out of the Mallorn Boat they sit in.",
@@ -21072,7 +21072,7 @@
             }
           }
         },
-        "action.hint.exit.lothlorien:mallorn_heartwood_boat": {
+        "action.hint.exit.tel_lothlorien:mallorn_heartwood_boat": {
           "source": "Tap jump to exit the boat",
           "context": {
             "meaning": "Hint that tells the player how to get out of the Golden Mallorn Boat they sit in.",
@@ -21126,7 +21126,7 @@
             }
           }
         },
-        "action.hint.exit.console.lothlorien:mallorn_heartwood_boat": {
+        "action.hint.exit.console.tel_lothlorien:mallorn_heartwood_boat": {
           "source": "Press :_input_key.jump: to exit the boat",
           "context": {
             "meaning": "Hint that tells the player how to get out of the Golden Mallorn Boat they sit in.",
@@ -21180,7 +21180,7 @@
             }
           }
         },
-        "action.hint.exit.lothlorien:mallorn_chest_boat": {
+        "action.hint.exit.tel_lothlorien:mallorn_chest_boat": {
           "source": "Tap jump to exit the boat",
           "context": {
             "meaning": "Hint that tells the player how to get out of the Mallorn Boat with Chest they sit in.",
@@ -21234,7 +21234,7 @@
             }
           }
         },
-        "action.hint.exit.console.lothlorien:mallorn_chest_boat": {
+        "action.hint.exit.console.tel_lothlorien:mallorn_chest_boat": {
           "source": "Press :_input_key.jump: to exit the boat",
           "context": {
             "meaning": "Hint that tells the player how to get out of the Mallorn Boat with Chest they sit in.",
@@ -21288,7 +21288,7 @@
             }
           }
         },
-        "action.hint.exit.lothlorien:mallorn_heartwood_chest_boat": {
+        "action.hint.exit.tel_lothlorien:mallorn_heartwood_chest_boat": {
           "source": "Tap jump to exit the boat",
           "context": {
             "meaning": "Hint that tells the player how to get out of the Golden Mallorn Boat with Chest they sit in.",
@@ -21342,7 +21342,7 @@
             }
           }
         },
-        "action.hint.exit.console.lothlorien:mallorn_heartwood_chest_boat": {
+        "action.hint.exit.console.tel_lothlorien:mallorn_heartwood_chest_boat": {
           "source": "Press :_input_key.jump: to exit the boat",
           "context": {
             "meaning": "Hint that tells the player how to get out of the Golden Mallorn Boat with Chest they sit in.",

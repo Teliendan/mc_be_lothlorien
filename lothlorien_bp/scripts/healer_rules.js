@@ -10,7 +10,7 @@ export const EFFECT_TICKS = 60;
 export const ELF_CARE = { radius: 8, amplifier: 1 }; // Regeneration II
 export const FRIEND_CARE = { radius: 6, amplifier: 0 }; // Regeneration I; Harmony, not Renown
 export const BLESSING = {
-  animation: "animation.lothlorien.elf.bless",
+  animation: "animation.tel_lothlorien.elf.bless",
   seconds: 0.8,
   blendOutSeconds: 0.15,
   armDegrees: 75,

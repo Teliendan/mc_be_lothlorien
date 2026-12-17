@@ -122,7 +122,7 @@ test("round trunk: fits the box and keeps leaves in reach of a log", () => {
 test("giants: mixed pool retains CHOSEN and the root shrine, every piece ships, tree grid preserves spacing", () => {
   const pool = giantMallornPool()["minecraft:template_pool"];
   const giantJigsaw = GIANT_JIGSAW["minecraft:jigsaw"];
-  const GIANT_TREES = pool.elements.map((e) => e.element.location.replace("lothlorien/", ""));
+  const GIANT_TREES = pool.elements.map((e) => e.element.location.replace("tel_lothlorien/", ""));
   assert.equal(giantJigsaw.start_pool, pool.description.identifier);
   assert.equal(giantJigsaw.start_height.value.absolute, -ROOT_DEPTH);
   assert.ok(giantJigsaw.max_depth >= 1, "max_depth 0 never builds");
@@ -140,7 +140,7 @@ test("giants: mixed pool retains CHOSEN and the root shrine, every piece ships, 
   assert.deepEqual(pool.elements.map((e) => e.weight), [...CHOSEN.map(([, , w]) => w * 3), 16]);
   assert.deepEqual(GIANT_TREES, [...CHOSEN.map(([v, n]) => `mallorn_${v}_${String(n).padStart(2, "0")}`), "root_shrine_01"]);
   for (const name of GIANT_TREES) {
-    assert.ok(existsSync(new URL(`../lothlorien_bp/structures/lothlorien/${name}.mcstructure`, import.meta.url)), name);
+    assert.ok(existsSync(new URL(`../lothlorien_bp/structures/tel_lothlorien/${name}.mcstructure`, import.meta.url)), name);
   }
 });
 
@@ -154,10 +154,10 @@ test("great nut: tree box and anchor match the structure builder; the sprout sit
 });
 
 test("great nut: grows only plain giants, with no platform, furnishings or elves", () => {
-  const plains = CHOSEN.filter(([v]) => v === "roundplain").map(([v, n]) => `lothlorien:mallorn_${v}_${String(n).padStart(2, "0")}`);
+  const plains = CHOSEN.filter(([v]) => v === "roundplain").map(([v, n]) => `tel_lothlorien:mallorn_${v}_${String(n).padStart(2, "0")}`);
   assert.ok(plains.length > 0);
   assert.deepEqual([...N.PLAIN_TREES].sort(), plains.sort());
-  const naturalTreeBlocks = new Set(["lothlorien:mallorn_log", "lothlorien:mallorn_wood", "lothlorien:mallorn_leaves"]);
+  const naturalTreeBlocks = new Set(["tel_lothlorien:mallorn_log", "tel_lothlorien:mallorn_wood", "tel_lothlorien:mallorn_leaves"]);
   for (const id of N.PLAIN_TREES) {
     const bytes = readFileSync(new URL(`../lothlorien_bp/structures/${id.replace(":", "/")}.mcstructure`, import.meta.url));
     const tree = parseMcstructure(bytes, id);
@@ -168,10 +168,10 @@ test("great nut: grows only plain giants, with no platform, furnishings or elves
 
 test("great nut: terrain, plants, leaves and logs give way; anything built stops the tree", () => {
   for (const id of ["minecraft:air", "minecraft:grass_block", "minecraft:stone", "minecraft:iron_ore", "minecraft:oak_leaves", "minecraft:oak_log",
-    "minecraft:short_grass", "minecraft:red_tulip", "minecraft:water", "lothlorien:mallorn_leaves", "lothlorien:mallorn_log", "lothlorien:elanor",
+    "minecraft:short_grass", "minecraft:red_tulip", "minecraft:water", "tel_lothlorien:mallorn_leaves", "tel_lothlorien:mallorn_log", "tel_lothlorien:elanor",
     N.SPROUT_ID]) assert.ok(N.isNatural(id), id);
   for (const id of ["minecraft:oak_planks", "minecraft:stripped_oak_log", "minecraft:cobblestone", "minecraft:stone_bricks", "minecraft:glass",
-    "minecraft:chest", "minecraft:torch", "minecraft:farmland", "minecraft:oak_door", "lothlorien:mallorn_planks", "lothlorien:mallorn_stripped_log",
+    "minecraft:chest", "minecraft:torch", "minecraft:farmland", "minecraft:oak_door", "tel_lothlorien:mallorn_planks", "tel_lothlorien:mallorn_stripped_log",
     "minecraft:stone_slab", "minecraft:sandstone"]) assert.ok(!N.isNatural(id), id);
 });
 
@@ -187,17 +187,17 @@ test("great nut: unique rare item that is also the planted sprout; sprout grows 
   assert.equal(block.description.identifier, N.SPROUT_ID);
   assert.deepEqual(block.description.states, sapling.description.states);
   assert.deepEqual(block.components["minecraft:placement_filter"], sapling.components["minecraft:placement_filter"], "same soil as the sapling");
-  assert.ok(block.components["lothlorien:great_sprout"]);
+  assert.ok(block.components["tel_lothlorien:great_sprout"]);
   assert.ok(block.components["minecraft:destructible_by_explosion"].explosion_resistance >= 1200);
   assert.ok(!block.components["minecraft:flammable"]);
-  const loot = readJson("../lothlorien_bp/loot_tables/blocks/great_mallorn_sprout.json");
+  const loot = readJson("../lothlorien_bp/loot_tables/tel/lothlorien/blocks/great_mallorn_sprout.json");
   assert.deepEqual(loot.pools.flatMap((p) => p.entries.map((e) => e.name)), [N.NUT_ID]);
-  for (const f of ["loot_tables/chests/mallorn_flet.json"]) assert.ok(!readFileSync(new URL(`../lothlorien_bp/${f}`, import.meta.url), "utf8").includes(N.NUT_ID), "not in loot");
+  for (const f of ["loot_tables/tel/lothlorien/chests/mallorn_flet.json"]) assert.ok(!readFileSync(new URL(`../lothlorien_bp/${f}`, import.meta.url), "utf8").includes(N.NUT_ID), "not in loot");
   const src = readFileSync(new URL("../lothlorien_bp/scripts/great_mallorn.js", import.meta.url), "utf8");
   assert.ok(src.includes("event.cancel = true") && src.includes("repeatedUse"), "bone meal refused once per use");
   assert.ok(/playerPlaceBlock[\s\S]*message\("mallorn.planted"\)/.test(src), "planting sends a localized space warning");
   const catalog = readJson("../localization/catalog.json");
-  assert.match(catalog.packs.lothlorien_rp.entries["lothlorien.message.mallorn.planted"].source, /40 blocks wide and 50 high/);
+  assert.match(catalog.packs.lothlorien_rp.entries["tel_lothlorien.message.mallorn.planted"].source, /40 blocks wide and 50 high/);
   assert.ok(readFileSync(new URL("../lothlorien_bp/scripts/main.js", import.meta.url), "utf8").includes('import "./great_mallorn.js"'));
   // performance rule: the growth job reads at most 128 blocks per step (structure cells and the space check)
   const per = Number(/const READS_PER_STEP = (\d+);/.exec(src)?.[1]);
@@ -207,7 +207,7 @@ test("great nut: unique rare item that is also the planted sprout; sprout grows 
 
 test("giant structures: worldgen flet giants hold a chest, plain giants none; no leftover marker blocks", () => {
   for (const [v, n] of CHOSEN) {
-    const id = `lothlorien:mallorn_${v}_${String(n).padStart(2, "0")}`;
+    const id = `tel_lothlorien:mallorn_${v}_${String(n).padStart(2, "0")}`;
     const bytes = readFileSync(new URL(`../lothlorien_bp/structures/${id.replace(":", "/")}.mcstructure`, import.meta.url));
     assert.equal(bytes.includes(Buffer.from(CHEST_BLOCK)), v === "round", `${id}: chest only in the flet giants`);
     assert.ok(!bytes.includes(Buffer.from("structure_marker")), `${id}: marker removed (run node tools/build_structures.mjs)`);

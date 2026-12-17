@@ -12,7 +12,7 @@ import { addHiddenLights } from "./village_light.mjs";
 import { keepClearCells } from "./village_checks.mjs";
 import { dressBridge, dressBalcony, rotateFrame, relinkFences } from "./village_dress.mjs"; // bridge / balcony dressing and the pavilion frame (M7 WP3)
 
-const SLAB_NAME = "lothlorien:mallorn_slab";
+const SLAB_NAME = "tel_lothlorien:mallorn_slab";
 const ORDER = ["north", "east", "south", "west"]; // clockwise seen from above
 const ROT_ID = { 2: 5, 5: 3, 3: 4, 4: 2 }; // facing_direction after one clockwise quarter turn (N->E->S->W)
 const turn = (facing, k) => ORDER[(ORDER.indexOf(facing) + k) % 4];

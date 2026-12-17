@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:elven_rope"
+      "identifier": "tel_lothlorien:elven_rope"
     },
     "tags": [
       "crafting_table"
@@ -13,20 +13,20 @@
     ],
     "key": {
       "D": {
-        "item": "lothlorien:morning_dew"
+        "item": "tel_lothlorien:morning_dew"
       },
       "F": {
-        "item": "lothlorien:golden_fern"
+        "item": "tel_lothlorien:golden_fern"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:morning_dew"
+        "item": "tel_lothlorien:morning_dew"
       }
     ],
     "result": [
       {
-        "item": "lothlorien:elven_rope",
+        "item": "tel_lothlorien:elven_rope",
         "count": 1
       },
       {

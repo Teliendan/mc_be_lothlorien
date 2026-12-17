@@ -2,22 +2,22 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:songbird",
+      "identifier": "tel_lothlorien:songbird",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "blue": "textures/entity/songbird/songbird_blue",
-        "yellow": "textures/entity/songbird/songbird_yellow",
-        "pink": "textures/entity/songbird/songbird_pink"
+        "blue": "textures/tel/lothlorien/entity/songbird/songbird_blue",
+        "yellow": "textures/tel/lothlorien/entity/songbird/songbird_yellow",
+        "pink": "textures/tel/lothlorien/entity/songbird/songbird_pink"
       },
       "geometry": {
-        "default": "geometry.lothlorien.songbird"
+        "default": "geometry.tel_lothlorien.songbird"
       },
       "animations": {
-        "idle": "animation.lothlorien.songbird.idle",
-        "hop": "animation.lothlorien.songbird.hop",
-        "fly": "animation.lothlorien.songbird.fly",
+        "idle": "animation.tel_lothlorien.songbird.idle",
+        "hop": "animation.tel_lothlorien.songbird.hop",
+        "fly": "animation.tel_lothlorien.songbird.fly",
         "look_at_target": "animation.common.look_at_target"
       },
       "scripts": {
@@ -33,10 +33,10 @@
         ]
       },
       "render_controllers": [
-        "controller.render.lothlorien.songbird"
+        "controller.render.tel_lothlorien.songbird"
       ],
       "spawn_egg": {
-        "texture": "lothlorien:spawn_egg_songbird"
+        "texture": "tel_lothlorien:spawn_egg_songbird"
       }
     }
   }

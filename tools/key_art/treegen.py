@@ -5,7 +5,7 @@ re-implementation, not the engine's code. Output: {(x, y, z): (block name, state
 import math
 import random
 
-LOG, LEAF = 'lothlorien:mallorn_log', 'lothlorien:mallorn_leaves'
+LOG, LEAF = 'tel_lothlorien:mallorn_log', 'tel_lothlorien:mallorn_leaves'
 
 
 def _leaf(bl, x, y, z):

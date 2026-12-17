@@ -59,7 +59,7 @@ export function* planAndBuild(dimension, found, budget, stats, engine) {
       const block=dimension.getBlock({x,y,z});
       if(!block)return undefined;
       const id=block.typeId;
-      return id===PANEL_ID ? {name:id,states:{"lothlorien:open":block.permutation.getState("lothlorien:open"),"minecraft:cardinal_direction":block.permutation.getState("minecraft:cardinal_direction")}} : id;
+      return id===PANEL_ID ? {name:id,states:{"tel_lothlorien:open":block.permutation.getState("tel_lothlorien:open"),"minecraft:cardinal_direction":block.permutation.getState("minecraft:cardinal_direction")}} : id;
     } catch {return undefined;}
   };
   const get = planterWalkName(raw);
@@ -101,7 +101,7 @@ export function* planAndBuild(dimension, found, budget, stats, engine) {
     const y = (k % 1024) - 256, rest = Math.floor(k / 1024), z = (rest % 8192) - 2048 + r0.z0, x = Math.floor(rest / 8192) - 2048 + r0.x0, cur = at(x, y, z);
     mend.add(k);
     for (const l of LINKS) mend.add(mendKey(x + l.dx, y, z + l.dz));
-    if (!(cur === b.id && (b.id === "minecraft:air" || b.id === "lothlorien:mallorn_planks"))) { // else already right (air over air, planks over planks)
+    if (!(cur === b.id && (b.id === "minecraft:air" || b.id === "tel_lothlorien:mallorn_planks"))) { // else already right (air over air, planks over planks)
       try {
         nat();
         const block = dimension.getBlock({ x, y, z });

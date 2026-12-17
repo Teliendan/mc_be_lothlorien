@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:mallorn_stripped_wood_from_stripped_log"
+      "identifier": "tel_lothlorien:mallorn_stripped_wood_from_stripped_log"
     },
     "tags": [
       "crafting_table"
@@ -14,16 +14,16 @@
     ],
     "key": {
       "#": {
-        "item": "lothlorien:mallorn_stripped_log"
+        "item": "tel_lothlorien:mallorn_stripped_log"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:mallorn_stripped_log"
+        "item": "tel_lothlorien:mallorn_stripped_log"
       }
     ],
     "result": {
-      "item": "lothlorien:mallorn_stripped_wood",
+      "item": "tel_lothlorien:mallorn_stripped_wood",
       "count": 3
     }
   }

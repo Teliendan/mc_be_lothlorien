@@ -45,55 +45,55 @@ async function scenario(name, body) {
 }
 
 await scenario("button presses once and native release handler is powered-only, with no JS release timeout", e => {
-  const press = e.components.get("lothlorien:button"), release = e.components.get("lothlorien:button_release");
+  const press = e.components.get("tel_lothlorien:button"), release = e.components.get("tel_lothlorien:button_release");
   assert.equal(press.onTick, undefined);
   for (const wood of ["mallorn", "mallorn_heartwood"]) {
-    const b = e.block(`lothlorien:${wood}_button`, undefined, { "lothlorien:powered": false });
+    const b = e.block(`tel_lothlorien:${wood}_button`, undefined, { "tel_lothlorien:powered": false });
     press.onPlayerInteract({ block: b, dimension: e.dimension });
-    assert.equal(b.permutation.getState("lothlorien:powered"), true);
+    assert.equal(b.permutation.getState("tel_lothlorien:powered"), true);
     const n = e.sounds.length;
     press.onPlayerInteract({ block: b, dimension: e.dimension });
     assert.equal(e.sounds.length, n, "repeat click neither retriggers sound nor changes the pulse");
     assert.equal(e.timers.length, 0);
     e.advance(30); release.onTick({ block: b, dimension: e.dimension });
-    assert.equal(b.permutation.getState("lothlorien:powered"), false);
+    assert.equal(b.permutation.getState("tel_lothlorien:powered"), false);
     const data = read(`../lothlorien_bp/blocks/${wood}_button.json`)["minecraft:block"];
     assert.equal(data.components["minecraft:tick"], undefined);
-    const active = data.permutations.find(p => p.condition === "q.block_state('lothlorien:powered')").components;
+    const active = data.permutations.find(p => p.condition === "q.block_state('tel_lothlorien:powered')").components;
     assert.deepEqual(active["minecraft:tick"], { interval_range: [30, 30], looping: true });
-    assert.ok(active["lothlorien:button_release"]);
+    assert.ok(active["tel_lothlorien:button_release"]);
   }
 });
 
 await scenario("plate uses collision bounds, queries without spectators and holds through an early empty callback", e => {
-  const tick = e.components.get("lothlorien:pressure_plate").onTick;
-  const b = e.block("lothlorien:mallorn_pressure_plate", undefined, { "lothlorien:powered": false });
+  const tick = e.components.get("tel_lothlorien:pressure_plate").onTick;
+  const b = e.block("tel_lothlorien:mallorn_pressure_plate", undefined, { "tel_lothlorien:powered": false });
   const entity = (center, extent, extra = {}) => ({ typeId: "minecraft:item", getAABB: () => ({ center, extent }), ...extra });
   const side = entity({ x: 1.1, y: 64.1, z: 0.5 }, { x: 0.05, y: 0.1, z: 0.05 });
   const flying = entity({ x: 0.5, y: 64.7, z: 0.5 }, { x: 0.1, y: 0.1, z: 0.1 });
   e.candidates([side, flying]);
   tick({ block: b, dimension: e.dimension });
-  assert.equal(b.permutation.getState("lothlorien:powered"), false);
+  assert.equal(b.permutation.getState("tel_lothlorien:powered"), false);
   // Origin outside the plate is fine if the engine's local query returns this intersecting AABB.
   e.candidates([entity({ x: 1.1, y: 64.9, z: 0.5 }, { x: 0.3, y: 0.9, z: 0.3 })]);
   tick({ block: b, dimension: e.dimension });
-  assert.equal(b.permutation.getState("lothlorien:powered"), true);
+  assert.equal(b.permutation.getState("tel_lothlorien:powered"), true);
   assert.deepEqual(e.query(), { location: b.location, volume: { x: 1, y: 0.25, z: 1 }, excludeGameModes: ["Spectator"] });
   e.candidates([]); e.advance(4); tick({ block: b, dimension: e.dimension });
-  assert.equal(b.permutation.getState("lothlorien:powered"), true, "queued old four-tick callback cannot cut the pulse short");
+  assert.equal(b.permutation.getState("tel_lothlorien:powered"), true, "queued old four-tick callback cannot cut the pulse short");
   e.advance(15); tick({ block: b, dimension: e.dimension });
-  assert.equal(b.permutation.getState("lothlorien:powered"), true);
+  assert.equal(b.permutation.getState("tel_lothlorien:powered"), true);
   e.advance(1); tick({ block: b, dimension: e.dimension });
-  assert.equal(b.permutation.getState("lothlorien:powered"), false);
+  assert.equal(b.permutation.getState("tel_lothlorien:powered"), false);
   assert.equal(e.timers.length, 0);
 });
 
 await scenario("gates open away from either side, close without turning, and redstone preserves facing", e => {
-  const toggle = e.components.get("lothlorien:toggleable").onPlayerInteract;
-  const params = { block_state: "lothlorien:open", enable_sound: "open", disable_sound: "close" };
+  const toggle = e.components.get("tel_lothlorien:toggleable").onPlayerInteract;
+  const params = { block_state: "tel_lothlorien:open", enable_sound: "open", disable_sound: "close" };
   for (const wood of ["mallorn", "mallorn_heartwood"]) for (const [facing, vector] of Object.entries(rules.GATE_OPEN_VECTOR)) {
-    const b = e.block(`lothlorien:${wood}_fence_gate`, undefined,
-      { "lothlorien:open": false, "lothlorien:powered": false, "minecraft:cardinal_direction": facing });
+    const b = e.block(`tel_lothlorien:${wood}_fence_gate`, undefined,
+      { "tel_lothlorien:open": false, "tel_lothlorien:powered": false, "minecraft:cardinal_direction": facing });
     const center = b.center(), player = { location: { x: center.x + vector[0], y: 64, z: center.z + vector[1] } };
     toggle({ block: b, dimension: e.dimension, player }, { params });
     const changed = b.permutation.getState("minecraft:cardinal_direction");
@@ -102,50 +102,50 @@ await scenario("gates open away from either side, close without turning, and red
     assert.ok((player.location.x - center.x) * v[0] + (player.location.z - center.z) * v[1] < 0);
     toggle({ block: b, dimension: e.dimension, player }, { params });
     assert.equal(b.permutation.getState("minecraft:cardinal_direction"), changed);
-    e.components.get("lothlorien:redstone_toggle").onRedstoneUpdate({ block: b, dimension: e.dimension, powerLevel: 15 },
-      { params: { ...params, powered_state: "lothlorien:powered", open_state: "lothlorien:open" } });
+    e.components.get("tel_lothlorien:redstone_toggle").onRedstoneUpdate({ block: b, dimension: e.dimension, powerLevel: 15 },
+      { params: { ...params, powered_state: "tel_lothlorien:powered", open_state: "tel_lothlorien:open" } });
     assert.equal(b.permutation.getState("minecraft:cardinal_direction"), changed);
-    assert.equal(b.permutation.getState("lothlorien:open"), true);
+    assert.equal(b.permutation.getState("tel_lothlorien:open"), true);
   }
 });
 
 await scenario("wall edits reconcile neighboring gates; unloaded borders preserve state", e => {
-  const b = e.block("lothlorien:mallorn_fence_gate", undefined,
-    { "minecraft:cardinal_direction": "north", "lothlorien:in_wall": false });
+  const b = e.block("tel_lothlorien:mallorn_fence_gate", undefined,
+    { "minecraft:cardinal_direction": "north", "tel_lothlorien:in_wall": false });
   const wall = e.block("minecraft:cobblestone_wall", { x: -1, y: 64, z: 0 });
   const air = e.block("minecraft:air", { x: 1, y: 64, z: 0 });
   e.fire("playerPlaceBlock", { block: wall, dimension: e.dimension });
-  assert.equal(b.permutation.getState("lothlorien:in_wall"), true);
+  assert.equal(b.permutation.getState("tel_lothlorien:in_wall"), true);
   wall.typeId = "minecraft:air";
   e.fire("playerBreakBlock", { block: wall, dimension: e.dimension });
-  assert.equal(b.permutation.getState("lothlorien:in_wall"), false);
+  assert.equal(b.permutation.getState("tel_lothlorien:in_wall"), false);
   wall.typeId = "minecraft:stone_brick_wall";
-  e.components.get("lothlorien:gate_wall").onRandomTick({ block: b });
-  assert.equal(b.permutation.getState("lothlorien:in_wall"), true);
+  e.components.get("tel_lothlorien:gate_wall").onRandomTick({ block: b });
+  assert.equal(b.permutation.getState("tel_lothlorien:in_wall"), true);
   const read = e.dimension.getBlock;
   e.dimension.getBlock = p => p.x === 1 ? undefined : read(p);
   wall.typeId = "minecraft:air";
-  e.components.get("lothlorien:gate_wall").onRandomTick({ block: b });
-  assert.equal(b.permutation.getState("lothlorien:in_wall"), true, "absence of an unloaded neighbor is not proof of no wall");
+  e.components.get("tel_lothlorien:gate_wall").onRandomTick({ block: b });
+  assert.equal(b.permutation.getState("tel_lothlorien:in_wall"), true, "absence of an unloaded neighbor is not proof of no wall");
   e.dimension.getBlock = read;
   assert.equal(e.timers.length, 0, "no piston or explosion work: the gate's random tick catches those");
 });
 
 await scenario("door pairing filters perpendicular neighbors and keeps the approved synchronized pair", e => {
-  const id = "lothlorien:mallorn_door", states = { "minecraft:cardinal_direction": "north", "minecraft:multi_block_part": 0, "lothlorien:hinge_right": true, "lothlorien:open": false };
-  const left = e.block(id, { x: -1, y: 64, z: 0 }, { ...states, "lothlorien:hinge_right": false });
+  const id = "tel_lothlorien:mallorn_door", states = { "minecraft:cardinal_direction": "north", "minecraft:multi_block_part": 0, "tel_lothlorien:hinge_right": true, "tel_lothlorien:open": false };
+  const left = e.block(id, { x: -1, y: 64, z: 0 }, { ...states, "tel_lothlorien:hinge_right": false });
   const b = e.block(id, undefined, states);
   const top = e.block(id, { x: 0, y: 65, z: 0 }, states); b.parts = [b, top];
   assert.equal(rules.pairedDoorHinge("north", id, left, undefined), true);
   assert.equal(rules.pairedDoorHinge("south", id, left, undefined), false);
   assert.equal(rules.pairedDoorHinge("north", id, undefined, left), false);
   assert.equal(rules.pairedDoorHinge("north", id, b, undefined), false, "left neighbor must present its handle toward the new door");
-  const upper = { typeId: id, permutation: P(id, { ...states, "minecraft:multi_block_part": 1, "lothlorien:hinge_right": false }) };
+  const upper = { typeId: id, permutation: P(id, { ...states, "minecraft:multi_block_part": 1, "tel_lothlorien:hinge_right": false }) };
   assert.equal(rules.pairedDoorHinge("north", id, upper, undefined), false, "upper half of a lower door cannot form a pair");
   assert.equal(rules.pairedDoorHinge("north", id, left, b), false, "ambiguous triple row retains the default rather than claiming a unique pair");
-  e.components.get("lothlorien:door").onPlayerInteract({ block: b, dimension: e.dimension },
-    { params: { block_state: "lothlorien:open", enable_sound: "open", disable_sound: "close" } });
-  for (const part of [left, b, top]) assert.equal(part.permutation.getState("lothlorien:open"), true);
+  e.components.get("tel_lothlorien:door").onPlayerInteract({ block: b, dimension: e.dimension },
+    { params: { block_state: "tel_lothlorien:open", enable_sound: "open", disable_sound: "close" } });
+  for (const part of [left, b, top]) assert.equal(part.permutation.getState("tel_lothlorien:open"), true);
 });
 
 function effective(block, states) {
@@ -160,7 +160,7 @@ for (const wood of ["mallorn", "mallorn_heartwood"]) {
   const gate = read(`../lothlorien_bp/blocks/${wood}_fence_gate.json`)["minecraft:block"];
   for (const [facing, yaw] of [["north", 0], ["south", 180], ["east", 270], ["west", 90]]) {
     for (const open of [false, true]) for (const inWall of [false, true]) {
-      const c = effective(gate, { "minecraft:cardinal_direction": facing, "lothlorien:open": open, "lothlorien:in_wall": inWall });
+      const c = effective(gate, { "minecraft:cardinal_direction": facing, "tel_lothlorien:open": open, "tel_lothlorien:in_wall": inWall });
       assert.deepEqual(c["minecraft:transformation"].rotation, [0, yaw, 0]);
       const angle = yaw * Math.PI / 180;
       assert.deepEqual([Math.round(-Math.sin(angle)) || 0, Math.round(-Math.cos(angle)) || 0], rules.GATE_OPEN_VECTOR[facing],
@@ -201,12 +201,12 @@ for (const wood of ["mallorn", "mallorn_heartwood"]) {
   for (const facing of ["north", "south", "east", "west"]) for (const part of [0, 1]) for (const hinge of [false, true])
     for (const open of [false, true]) {
       const c = effective(door, { "minecraft:cardinal_direction": facing, "minecraft:multi_block_part": part,
-        "lothlorien:hinge_right": hinge, "lothlorien:open": open });
+        "tel_lothlorien:hinge_right": hinge, "tel_lothlorien:open": open });
       if (open) assert.equal(c["minecraft:collision_box"], false, `open ${wood} door ${facing} part ${part}`);
       else assert.deepEqual(collisionBoxes(c["minecraft:collision_box"])[0].size, [16, 16, 3], `closed ${wood} door stays a barrier`);
     }
   const plate = read(`../lothlorien_bp/blocks/${wood}_pressure_plate.json`)["minecraft:block"];
-  for (const pressed of [false, true]) assert.deepEqual(effective(plate, { "lothlorien:powered": pressed })["minecraft:tick"].interval_range,
+  for (const pressed of [false, true]) assert.deepEqual(effective(plate, { "tel_lothlorien:powered": pressed })["minecraft:tick"].interval_range,
     pressed ? [20, 20] : [4, 4]);
 }
 console.log("ok   controls: all gate and door poses preserve effective collision and both plate poll policies");

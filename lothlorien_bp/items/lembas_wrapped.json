@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:lembas_wrapped",
+      "identifier": "tel_lothlorien:lembas_wrapped",
       "menu_category": {
         "category": "equipment",
         "group": "minecraft:itemGroup.name.miscFood"
       }
     },
     "components": {
-      "minecraft:icon": "lothlorien:lembas_wrapped",
+      "minecraft:icon": "tel_lothlorien:lembas_wrapped",
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
         "use_duration": 1.0,
@@ -19,7 +19,7 @@
         "nutrition": 8,
         "saturation_modifier": 1.2
       },
-      "lothlorien:lembas": {},
+      "tel_lothlorien:lembas": {},
       "minecraft:compostable": {
         "composting_chance": 85
       },

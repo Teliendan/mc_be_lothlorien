@@ -5,12 +5,12 @@ import * as RP from "../lothlorien_bp/scripts/village_repair.js";
 import { spotAt } from "../lothlorien_bp/scripts/flora_table.js";
 
 const at = (t, x, y, z) => t.blocks.get(`${x},${y},${z}`)?.name;
-const PILLAR_LOG = "lothlorien:mallorn_log";
+const PILLAR_LOG = "tel_lothlorien:mallorn_log";
 function floorWorld({ ground = () => 0, water = () => false, extra = {} } = {}) { // trunk of 5x5 logs at 0,0 up to y 40; grass at ground(x, z), dirt below, air above; water(x, z): a pool instead of grass
   const at = (x, y, z) => {
     const k = `${x},${y},${z}`;
     if (extra[k] !== undefined) return extra[k] === "UNLOADED" ? undefined : extra[k];
-    if (Math.abs(x) <= 2 && Math.abs(z) <= 2 && y >= -10) return "lothlorien:mallorn_log";
+    if (Math.abs(x) <= 2 && Math.abs(z) <= 2 && y >= -10) return "tel_lothlorien:mallorn_log";
     const g = ground(x, z);
     if (y > g) return "minecraft:air";
     if (water(x, z) && y === g) return "minecraft:water";
@@ -29,7 +29,7 @@ test("forest floor: findTrunksGen finds the 5x5 trunk (a balcony plus of 5 cells
 
 test("forest floor: only on real ground, one cell above it, never at the rope foot's 3x3, deterministic, budgeted, density falls off", () => {
   const water = (x, z) => x >= 6 && x <= 9 && z >= -4 && z <= 4, ground = (x, z) => x >= 10 ? 3 : 0; // a pool and a step up of 3
-  const at = floorWorld({ ground, water, extra: { "5,1,5": "lothlorien:mallorn_log", "-6,0,-6": "minecraft:stone", "-7,1,-6": "UNLOADED", "-8,1,-6": "minecraft:short_grass" } });
+  const at = floorWorld({ ground, water, extra: { "5,1,5": "tel_lothlorien:mallorn_log", "-6,0,-6": "minecraft:stone", "-7,1,-6": "UNLOADED", "-8,1,-6": "minecraft:short_grass" } });
   const foot = [{ x: 3, z: 0 }], trunks = [{ x: 0, z: 0, r: 2.82, central: true }], run = (seed) => RP.planForestFloor(at, FLOOR_RECT, trunks, foot, seed, { y0: 30 });
   const a = run(7), b = run(7), c = run(8);
   assert.ok(a.blocks.length > 120 && a.blocks.length <= RP.FLOOR.maxBlocks, `${a.blocks.length} blocks`);
@@ -46,12 +46,12 @@ test("forest floor: only on real ground, one cell above it, never at the rope fo
     assert.ok(!water(p.x, p.z), `${k} is over water`);
     assert.ok(Math.hypot(p.x, p.z) <= RP.FLOOR.rCentral + 0.5 && Math.hypot(p.x, p.z) > 3, `${k} within the disc`);
     assert.ok(!(p.x === -6 && p.z === -6) && !(p.x === -7 && p.z === -6) && !(p.x === 5 && p.z === 5), `${k} on stone, unloaded or a root`);
-    if (p.id.startsWith("lothlorien:")) assert.equal(typeof (p.states["lothlorien:on_grass"]), "boolean");
-    if (/elanor|niphredil|golden_fern/.test(p.id)) assert.equal(p.states["lothlorien:spot"], spotAt(p.x, p.z), "a wild plant stands off-centre by its position");
-    else assert.ok(!("lothlorien:spot" in p.states), `${p.id} has no spot state`);
+    if (p.id.startsWith("tel_lothlorien:")) assert.equal(typeof (p.states["tel_lothlorien:on_grass"]), "boolean");
+    if (/elanor|niphredil|golden_fern/.test(p.id)) assert.equal(p.states["tel_lothlorien:spot"], spotAt(p.x, p.z), "a wild plant stands off-centre by its position");
+    else assert.ok(!("tel_lothlorien:spot" in p.states), `${p.id} has no spot state`);
   }
   const ids = new Set(a.blocks.map((p) => p.id));
-  for (const id of ["lothlorien:mallorn_leaf_carpet", "minecraft:fern", "minecraft:firefly_bush"]) assert.ok(ids.has(id), `${id} placed`);
+  for (const id of ["tel_lothlorien:mallorn_leaf_carpet", "minecraft:fern", "minecraft:firefly_bush"]) assert.ok(ids.has(id), `${id} placed`);
   assert.ok(!ids.has("minecraft:leaf_litter"), "no vanilla leaf litter under the village trees");
   assert.ok(a.blocks.filter((p) => /elanor|niphredil|wildflowers|golden_fern/.test(p.id)).length < a.blocks.length * 0.2, "few flowers");
   assert.ok(a.blocks.filter((p) => p.id === "minecraft:firefly_bush").length >= 2 && a.blocks.filter((p) => p.id === "minecraft:firefly_bush").length <= 5);

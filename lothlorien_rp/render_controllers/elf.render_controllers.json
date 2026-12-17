@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "render_controllers": {
-    "controller.render.lothlorien.elf": {
+    "controller.render.tel_lothlorien.elf": {
       "arrays": {
         "geometries": {
           "Array.geos": [

@@ -1,4 +1,4 @@
-# Unicorn (`lothlorien:unicorn`)
+# Unicorn (`tel_lothlorien:unicorn`)
 
 A rare, timid horse that only a Friend of Lothlorien can approach and bond with. Built from the vanilla horse (body, walk and look
 animations) and the deer's Harmony wariness. Care policy and decisions: [../parity/CREATURES.md](../parity/CREATURES.md).
@@ -12,10 +12,10 @@ texture (edit the generator, not the output; it imports the wariness table from 
 
 | Area | Decision |
 |---|---|
-| Identity | `lothlorien:unicorn`, "Unicorn", egg `#f3f1f7` / `#b9a6d6`; families `lothlorien_unicorn`, `mob` |
+| Identity | `tel_lothlorien:unicorn`, "Unicorn", egg `#f3f1f7` / `#b9a6d6`; families `tel_lothlorien_unicorn`, `mob` |
 | Body | Collision 1.4 x 1.6; **the best horse**: 30 HP, movement 0.3375, jump strength 1.0 (vanilla ranges 15-30, 0.1125-0.3375, 0.4-1.0). Placeholder-grade art, not yet judged against the forest |
 | Model | Vanilla `geometry.horse.v3` without saddle, bridle, bags and mule ears, plus a three-step horn; pearl coat (white horse tinted), lilac mane and tail, ivory horn |
-| Spawning | Biome tag `lothlorien`, grass or dirt, light 7-15, **weight 2 (deer 10)**, single animal, `density_limit.surface` 1, distance 24-44, pool `animal`. No depth filter; wild ones despawn normally |
+| Spawning | Biome tag `tel_lothlorien`, grass or dirt, light 7-15, **weight 2 (deer 10)**, single animal, `density_limit.surface` 1, distance 24-44, pool `animal`. No depth filter; wild ones despawn normally |
 | Lead, armor, breeding | Not leashable; no armor, equipment, inventory or saddle slot, no equip/shear/dispenser route (owner kept the equipment exclusion). No breeding or foals |
 | Persistence | Bonded = `minecraft:persistent`; a name tag keeps a wild one |
 | Drops | None, no XP |
@@ -27,20 +27,20 @@ texture (edit the generator, not the output; it imports the wariness table from 
   Friend 3 / 2, Shunned 20 / 10, Hated 30 / 15; alarmed 36 / 18 for 20 s; wolves at the goal radius (30), monsters not. Each band's
   distance is a `distance_to_nearest_player` gate (the engine ignores per-entry `max_dist`). Fast flight: walk x1.4-1.6, sprint
   x1.7-2.1. Animals saved before the flight existed stay fearless until the first alarm (owner: no migration).
-- **Lure:** group `lothlorien:lure` with vanilla `tempt` on Elanor (priority 4, `within_radius` 10), added at spawn and outside the
+- **Lure:** group `tel_lothlorien:lure` with vanilla `tempt` on Elanor (priority 4, `within_radius` 10), added at spawn and outside the
   offer pause. Only a Friend is exempt from the flight, so only a Friend can lure; a Guest or worse holding Elanor is fled from at
   the table distance. A Friend without Elanor keeps 3 blocks (2 sneaking) away; one holding it is not fled from (`has_equipment !=`).
-- **Offer pause:** native group `lothlorien:offer_wait` (a 10 s non-looping `minecraft:timer`) whose `lothlorien:offer_ready`
-  event ends the pause and re-adds the lure through `lure_on`. `unicorn.js` triggers `lothlorien:offer_taken` only after an accepted,
-  non-final offer and answers "wait" while property `lothlorien:offer_ready` is false. The pause counts loaded time. An alarm
+- **Offer pause:** native group `tel_lothlorien:offer_wait` (a 10 s non-looping `minecraft:timer`) whose `tel_lothlorien:offer_ready`
+  event ends the pause and re-adds the lure through `lure_on`. `unicorn.js` triggers `tel_lothlorien:offer_taken` only after an accepted,
+  non-final offer and answers "wait" while property `tel_lothlorien:offer_ready` is false. The pause counts loaded time. An alarm
   removes the pause and sets `offer_ready` true, because the alarm group owns the entity's one `minecraft:timer`.
 
 ## Taming and riding
 - **Bond in three offers:** right-click with Elanor as a Friend, three times, at least `OFFER_GAP_TICKS` 200 (10 s) apart; each
   takes one Elanor (not in Creative) with munching and crumbs; hearts only at the bond (7, like vanilla taming; owner). Each accepted offer heals 2 HP.
   Refusals (item kept): not a Friend ("does not trust you yet"), Harmony below 0 ("restless spirit"), alarmed, too soon. Trust
-  (`lothlorien:trust` 0-3) and the pause stay on the unicorn, so offers can be spread over visits.
-- `lothlorien:become_tame` adds group `lothlorien:bonded`, which the state events never remove. No `minecraft:tameable` or
+  (`tel_lothlorien:trust` 0-3) and the pause stay on the unicorn, so offers can be spread over visits.
+- `tel_lothlorien:become_tame` adds group `tel_lothlorien:bonded`, which the state events never remove. No `minecraft:tameable` or
   `tamemount` (both consume items or tame without the Friend check).
 - **Bonded group:** `is_tamed`, `persistent`, `healable` (Elanor 2 HP, `force_use: false`: full-health Elanor mounts),
   `rideable` (one seat), `player_ride_tamed`, `can_power_jump`, `input_ground_controlled`, `variable_max_auto_step` 1.0625 (it steps
@@ -68,8 +68,8 @@ texture (edit the generator, not the output; it imports the wariness table from 
   - **Grazing:** standing, unridden, on the ground: head down 85° for 9 of every 45 s, each unicorn at its own time (the horse's 110°
     buried the horn). Animation only: no `eat_block`, no grass turned to dirt (owner).
   - **Tail:** slow swish, an occasional flick, streams at speed and in a leap. `head_y_rotation(0)` stays clamped.
-- **Dismount hint:** the hint above the hotbar shows the raw key `action.hint.exit.lothlorien:unicorn` unless the lang file has it.
-  The plain key, `action.hint.exit.scheme.lothlorien:unicorn` and `action.hint.exit.console.lothlorien:unicorn` (the last two by
+- **Dismount hint:** the hint above the hotbar shows the raw key `action.hint.exit.tel_lothlorien:unicorn` unless the lang file has it.
+  The plain key, `action.hint.exit.scheme.tel_lothlorien:unicorn` and `action.hint.exit.console.tel_lothlorien:unicorn` (the last two by
   analogy with vanilla) are in all locales with the vanilla horse wording. Boats have no such key either; nobody reported them.
 - **Sounds:** the horse's idle, hit and death; `eat` = `mob.horse.eat`. Hooves by ground like the horse in `interactive_sounds`
   (wood or soft, heavy step, gallop) under the full id; the old `entity_sounds` step stays as fallback. `jump`, `land` (horse files at

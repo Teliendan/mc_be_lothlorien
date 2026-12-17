@@ -6,8 +6,8 @@ import * as R from "../lothlorien_bp/scripts/deer_rules.js";
 import * as SR from "../lothlorien_bp/scripts/swan_rules.js";
 import * as QR from "../lothlorien_bp/scripts/squirrel_rules.js";
 
-const L = "lothlorien:lothlorien", RIVER = "minecraft:river", FOREST = "minecraft:forest";
-const ACORN = "lothlorien:mallorn_acorn";
+const L = "tel_lothlorien:lothlorien", RIVER = "minecraft:river", FOREST = "minecraft:forest";
+const ACORN = "tel_lothlorien:mallorn_acorn";
 const swanEntity = () => readJson("../lothlorien_bp/entities/swan.json")["minecraft:entity"];
 const squirrelEntity = () => readJson("../lothlorien_bp/entities/squirrel.json")["minecraft:entity"];
 
@@ -23,33 +23,33 @@ test("a swan stays when Lothlorien is near (the spot or any ring up to 48 blocks
 test("swan spawn rule takes Lothlorien or river water, and the natural-spawn event", () => {
   const rule = readJson("../lothlorien_bp/spawn_rules/swan.json")["minecraft:spawn_rules"];
   const c = rule.conditions[0];
-  assert.deepEqual(c["minecraft:biome_filter"].any_of.map((t) => t.value).sort(), ["lothlorien", "river"]);
+  assert.deepEqual(c["minecraft:biome_filter"].any_of.map((t) => t.value).sort(), ["river", "tel_lothlorien"]);
   assert.ok("minecraft:spawns_underwater" in c && "minecraft:spawns_on_surface" in c);
-  assert.equal(c["minecraft:herd"].event, "lothlorien:spawn_natural");
-  assert.equal(swanEntity().events["lothlorien:spawn_natural"].sequence[0].set_property["lothlorien:natural"], true);
-  assert.ok("lothlorien:natural" in swanEntity().description.properties);
+  assert.equal(c["minecraft:herd"].event, "tel_lothlorien:spawn_natural");
+  assert.equal(swanEntity().events["tel_lothlorien:spawn_natural"].sequence[0].set_property["tel_lothlorien:natural"], true);
+  assert.ok("tel_lothlorien:natural" in swanEntity().description.properties);
 });
 
 test("swan and squirrel fly natively by band tag (state_wild, state_alarmed)", () => {
-  assert.deepEqual(R.WARY_TYPES, [R.DEER_ID, R.WHITE_DEER_ID, "lothlorien:swan", "lothlorien:squirrel", "lothlorien:unicorn"]);
+  assert.deepEqual(R.WARY_TYPES, [R.DEER_ID, R.WHITE_DEER_ID, "tel_lothlorien:swan", "tel_lothlorien:squirrel", "tel_lothlorien:unicorn"]);
   for (const [e, lures] of [[swanEntity(), ["minecraft:wheat", R.CORN_ID]], [squirrelEntity(), [ACORN]]]) {
     const id = e.description.identifier, g = e.component_groups;
-    const over = e.events["lothlorien:alarm_over"];
-    assert.deepEqual([over.set_property["lothlorien:alarmed"], over.add.component_groups, over.remove.component_groups], [false, ["lothlorien:state_wild"], ["lothlorien:state_wild", "lothlorien:state_alarmed"]], id);
-    assert.equal(e.events["lothlorien:alarm"].add.component_groups[0], "lothlorien:state_alarmed");
-    assert.equal(g["lothlorien:state_alarmed"]["minecraft:timer"].time_down_event.event, "lothlorien:alarm_over");
-    assert.ok(e.description.properties["lothlorien:alarmed"]);
-    const adds = (ev) => JSON.stringify(ev).includes("lothlorien:state_wild");
+    const over = e.events["tel_lothlorien:alarm_over"];
+    assert.deepEqual([over.set_property["tel_lothlorien:alarmed"], over.add.component_groups, over.remove.component_groups], [false, ["tel_lothlorien:state_wild"], ["tel_lothlorien:state_wild", "tel_lothlorien:state_alarmed"]], id);
+    assert.equal(e.events["tel_lothlorien:alarm"].add.component_groups[0], "tel_lothlorien:state_alarmed");
+    assert.equal(g["tel_lothlorien:state_alarmed"]["minecraft:timer"].time_down_event.event, "tel_lothlorien:alarm_over");
+    assert.ok(e.description.properties["tel_lothlorien:alarmed"]);
+    const adds = (ev) => JSON.stringify(ev).includes("tel_lothlorien:state_wild");
     assert.ok(adds(e.events["minecraft:entity_spawned"]), `${id}: a spawn is wild`);
   }
   const swan = swanEntity().events;
-  assert.ok(adds2(swan["lothlorien:spawn_natural"]) && adds2(swan["minecraft:entity_born"]), "swan: natural spawns and cygnets are wild");
+  assert.ok(adds2(swan["tel_lothlorien:spawn_natural"]) && adds2(swan["minecraft:entity_born"]), "swan: natural spawns and cygnets are wild");
   // a swan lure exemption is one flat `!=` test per item (no nested none_of)
-  const swanFriend = swanEntity().component_groups["lothlorien:state_wild"]["minecraft:behavior.avoid_mob_type"].entity_types[0].filters.all_of;
+  const swanFriend = swanEntity().component_groups["tel_lothlorien:state_wild"]["minecraft:behavior.avoid_mob_type"].entity_types[0].filters.all_of;
   assert.equal(swanFriend.filter((f) => f.test === "has_equipment" && f.operator === "!=").length, 2);
-  assert.ok(!JSON.stringify(swanEntity().component_groups["lothlorien:state_wild"]).includes("none_of"));
+  assert.ok(!JSON.stringify(swanEntity().component_groups["tel_lothlorien:state_wild"]).includes("none_of"));
 });
-function adds2(ev) { return JSON.stringify(ev).includes("lothlorien:state_wild"); }
+function adds2(ev) { return JSON.stringify(ev).includes("tel_lothlorien:state_wild"); }
 
 test("swan floats on the surface with horse-style buoyancy but no bobbing (path over water; no fish-style swimming) and drops a feather", () => {
   const e = swanEntity();
@@ -63,7 +63,7 @@ test("swan floats on the surface with horse-style buoyancy but no bobbing (path 
   assert.deepEqual(b.liquid_blocks, ["minecraft:water", "minecraft:flowing_water"]);
   for (const k of ["minecraft:behavior.random_swim", "minecraft:navigation.generic", "minecraft:movement.amphibious"]) assert.ok(!(k in e.components), `${k} makes it dive`);
   assert.deepEqual(e.components["minecraft:despawn"], { despawn_from_distance: {} });
-  const loot = readJson("../lothlorien_bp/loot_tables/entities/swan.json").pools[0].entries.map((x) => x.name);
+  const loot = readJson("../lothlorien_bp/loot_tables/tel/lothlorien/entities/swan.json").pools[0].entries.map((x) => x.name);
   assert.deepEqual(loot, ["minecraft:feather"]);
 });
 
@@ -99,13 +99,13 @@ test("squirrel errand: away point, phases, abort", () => {
 
 test("squirrel entity: errand group follows the beacon, wolves and monsters still scare it, three coats", () => {
   const e = squirrelEntity();
-  const g = e.component_groups["lothlorien:state_guiding"];
-  assert.equal(g["minecraft:behavior.follow_target_leader"].leader_filters.value, "lothlorien_guide_beacon");
+  const g = e.component_groups["tel_lothlorien:state_guiding"];
+  assert.equal(g["minecraft:behavior.follow_target_leader"].leader_filters.value, "tel_lothlorien_guide_beacon");
   assert.ok(g["minecraft:behavior.follow_target_leader"].priority < g["minecraft:behavior.avoid_mob_type"].priority);
   assert.ok(g["minecraft:behavior.avoid_mob_type"].entity_types.every((t) => ["wolf", "monster"].includes(t.filters.value)));
-  for (const ev of ["lothlorien:guide_start", "lothlorien:guide_end", "lothlorien:guide_abort"]) assert.ok(e.events[ev], ev);
-  assert.ok(e.component_groups["lothlorien:state_wild"]["minecraft:behavior.tempt"].items.includes(ACORN));
-  const coats = e.description.properties["lothlorien:coat"].values;
+  for (const ev of ["tel_lothlorien:guide_start", "tel_lothlorien:guide_end", "tel_lothlorien:guide_abort"]) assert.ok(e.events[ev], ev);
+  assert.ok(e.component_groups["tel_lothlorien:state_wild"]["minecraft:behavior.tempt"].items.includes(ACORN));
+  const coats = e.description.properties["tel_lothlorien:coat"].values;
   const client = readJson("../lothlorien_rp/entity/squirrel.entity.json")["minecraft:client_entity"].description;
   assert.deepEqual(Object.keys(client.textures).sort(), [...coats].sort());
   for (const t of Object.values(client.textures)) assert.ok(existsSync(new URL(`../lothlorien_rp/${t}.png`, import.meta.url)), t);
@@ -113,11 +113,11 @@ test("squirrel entity: errand group follows the beacon, wolves and monsters stil
 });
 
 test("squirrel gift items exist and the rules point at the table", () => {
-  const entries = readJson("../lothlorien_bp/loot_tables/gifts/squirrel.json").pools[0].entries;
+  const entries = readJson("../lothlorien_bp/loot_tables/tel/lothlorien/gifts/squirrel.json").pools[0].entries;
   const ids = entries.map((x) => x.name);
   for (const id of ids) assert.ok(existsSync(new URL(`../lothlorien_bp/items/${id.split(":")[1]}.json`, import.meta.url)), `item ${id}`);
   const weight = (n) => entries.find((x) => x.name === n).weight;
-  assert.ok(weight("lothlorien:chrysalis") > weight("lothlorien:nectar_bloom"), "the chrysalis is the main gift");
+  assert.ok(weight("tel_lothlorien:chrysalis") > weight("tel_lothlorien:nectar_bloom"), "the chrysalis is the main gift");
   assert.equal(QR.GIFT_TABLE, "gifts/squirrel");
 });
 
@@ -125,8 +125,8 @@ test("art, sounds and names are wired for both animals", () => {
   const sounds = readJson("../lothlorien_rp/sounds.json").entity_sounds.entities;
   const lang = readFileSync(new URL("../lothlorien_rp/texts/en_US.lang", import.meta.url), "utf8");
   for (const n of ["swan", "squirrel"]) {
-    assert.ok(sounds[`lothlorien:${n}`].events.ambient, `${n} sounds`);
-    assert.ok(lang.includes(`entity.lothlorien:${n}.name=`) && lang.includes(`item.spawn_egg.entity.lothlorien:${n}.name=`), `${n} lang`);
+    assert.ok(sounds[`tel_lothlorien:${n}`].events.ambient, `${n} sounds`);
+    assert.ok(lang.includes(`entity.tel_lothlorien:${n}.name=`) && lang.includes(`item.spawn_egg.entity.tel_lothlorien:${n}.name=`), `${n} lang`);
     assert.ok(existsSync(new URL(`../lothlorien_rp/models/entity/${n}.geo.json`, import.meta.url)), `${n} geometry`);
   }
 });
@@ -134,15 +134,15 @@ test("art, sounds and names are wired for both animals", () => {
 
 test("squirrel digging: synced bool property, cleared by every ending event, played by the client with sound and crumbs", () => {
   const e = squirrelEntity();
-  assert.deepEqual(e.description.properties["lothlorien:digging"], { type: "bool", default: false, client_sync: true });
-  for (const ev of ["lothlorien:alarm", "lothlorien:guide_end", "lothlorien:guide_abort", "lothlorien:dig_end", "lothlorien:dig_stopped"]) assert.equal(e.events[ev].set_property["lothlorien:digging"], false, ev);
-  assert.equal(e.events["lothlorien:dig_start"].set_property["lothlorien:digging"], true);
-  for (const ev of ["lothlorien:alarm", "lothlorien:guide_start", "lothlorien:guide_end", "lothlorien:guide_abort", "lothlorien:dig_end"])
-    assert.ok(e.events[ev].remove.component_groups.includes("lothlorien:state_digging"), `${ev} removes the digging state`);
+  assert.deepEqual(e.description.properties["tel_lothlorien:digging"], { type: "bool", default: false, client_sync: true });
+  for (const ev of ["tel_lothlorien:alarm", "tel_lothlorien:guide_end", "tel_lothlorien:guide_abort", "tel_lothlorien:dig_end", "tel_lothlorien:dig_stopped"]) assert.equal(e.events[ev].set_property["tel_lothlorien:digging"], false, ev);
+  assert.equal(e.events["tel_lothlorien:dig_start"].set_property["tel_lothlorien:digging"], true);
+  for (const ev of ["tel_lothlorien:alarm", "tel_lothlorien:guide_start", "tel_lothlorien:guide_end", "tel_lothlorien:guide_abort", "tel_lothlorien:dig_end"])
+    assert.ok(e.events[ev].remove.component_groups.includes("tel_lothlorien:state_digging"), `${ev} removes the digging state`);
   const d = readJson("../lothlorien_rp/entity/squirrel.entity.json")["minecraft:client_entity"].description;
   const ctrl = readJson("../lothlorien_rp/animation_controllers/squirrel.animation_controllers.json").animation_controllers[d.animations.dig_controller];
-  assert.ok(ctrl.states.default.transitions.some((t) => t.digging.includes("query.property('lothlorien:digging')")));
-  assert.ok(ctrl.states.digging.transitions.some((t) => t.default.startsWith("!query.property('lothlorien:digging')")));
+  assert.ok(ctrl.states.default.transitions.some((t) => t.digging.includes("query.property('tel_lothlorien:digging')")));
+  assert.ok(ctrl.states.digging.transitions.some((t) => t.default.startsWith("!query.property('tel_lothlorien:digging')")));
   const dig = readJson("../lothlorien_rp/animations/squirrel.animation.json").animations[d.animations.dig];
   assert.ok(Object.values(dig.sound_effects).every((s) => d.sound_effects[s.effect]));
   assert.ok(Object.values(dig.particle_effects).every((p) => d.particle_effects[p.effect]));
@@ -185,18 +185,18 @@ test("dig crumbs are vanilla block-crumb size, start above the floor and fly up 
 // (controller: modified_move_speed < 0.1), but the dig left the follow goal on (beacon at the feet: inside follow_distance it
 // hands over) and the base random_stroll free. The digging state must hold the move control above every walking goal.
 test("while it digs nothing walks the squirrel: no follow goal, a native hold on move and look above every walking goal", () => {
-  const e = squirrelEntity(), start = e.events["lothlorien:dig_start"];
-  assert.deepEqual(start.remove.component_groups, ["lothlorien:state_guiding"]);
-  assert.deepEqual(start.add.component_groups, ["lothlorien:state_digging"]);
-  assert.deepEqual(e.events["lothlorien:dig_end"].add.component_groups, ["lothlorien:state_guiding"]);
-  const active = { ...e.components, ...e.component_groups["lothlorien:state_digging"] };
+  const e = squirrelEntity(), start = e.events["tel_lothlorien:dig_start"];
+  assert.deepEqual(start.remove.component_groups, ["tel_lothlorien:state_guiding"]);
+  assert.deepEqual(start.add.component_groups, ["tel_lothlorien:state_digging"]);
+  assert.deepEqual(e.events["tel_lothlorien:dig_end"].add.component_groups, ["tel_lothlorien:state_guiding"]);
+  const active = { ...e.components, ...e.component_groups["tel_lothlorien:state_digging"] };
   const hold = active["minecraft:behavior.timer_flag_1"];
   assert.ok(hold, "the digging hold");
   assert.ok(hold.control_flags.includes("move") && hold.control_flags.includes("look"));
   assert.equal(hold.cooldown_range, undefined, "a cooldown would delay the first hold");
   const dig = QR.DIG_TICKS.max + QR.SQUIRREL_TICKS; // the script ends the dig by then
   assert.ok(hold.duration_range.min * 20 > dig, "the hold outlasts the longest dig");
-  assert.equal(hold.trigger_on_end_when_interrupted, true); assert.equal(hold.on_end.event, "lothlorien:dig_stopped");
+  assert.equal(hold.trigger_on_end_when_interrupted, true); assert.equal(hold.on_end.event, "tel_lothlorien:dig_stopped");
   // Only these may move a digging squirrel: water, a hit, a wolf or monster. Everything else that walks sits below the hold.
   const escapes = ["minecraft:behavior.float", "minecraft:behavior.panic", "minecraft:behavior.avoid_mob_type"];
   for (const [name, goal] of Object.entries(active)) {

@@ -24,7 +24,7 @@ import { isFence, missingLinks } from "../lothlorien_bp/scripts/rail_mender_rule
 import { finishDressing } from "./village_polish.mjs";
 import { isPlanterPanel, PANEL_AIR } from "../lothlorien_bp/scripts/planter_panels.js";
 
-const L = "lothlorien:", M = "minecraft:";
+const L = "tel_lothlorien:", M = "minecraft:";
 const key = (x, y, z) => `${x},${y},${z}`;
 const PLANKS = B.planks, HEART = `${L}mallorn_heartwood_planks`, SLAB = `${L}mallorn_slab`, RAIL = B.fence;
 const DIRV = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] };
@@ -46,9 +46,9 @@ const fence = (heart = false) => ({ name: `${L}mallorn_${heart ? "heartwood_" : 
 export const chain = () => ({ name: "minecraft:waxed_oxidized_copper_chain", states: { pillar_axis: "y" } });
 export const lantern = (hang = false, gold = false) => ({ name: `${L}elven_lantern${gold ? "_heartwood" : ""}`, states: { "minecraft:block_face": hang ? "down" : "up" } });
 // open mallorn trapdoor standing on edge: `facing` = the direction it faces (away from the block it is attached to; its panel is on the opposite edge)
-const trapOpen = (facing) => ({ name: `${L}mallorn_trapdoor`, states: { "minecraft:cardinal_direction": nameOfVec(facing), "minecraft:vertical_half": "bottom", "lothlorien:open": true } });
+const trapOpen = (facing) => ({ name: `${L}mallorn_trapdoor`, states: { "minecraft:cardinal_direction": nameOfVec(facing), "minecraft:vertical_half": "bottom", "tel_lothlorien:open": true } });
 const stairs = (facing, half = "bottom") => ({ name: `${L}mallorn_stairs`, states: { "minecraft:cardinal_direction": nameOfVec(facing), "minecraft:vertical_half": half } });
-const carpet = (n) => ({ name: `${L}mallorn_leaf_carpet`, states: { "lothlorien:amount": n, "lothlorien:on_grass": false, "lothlorien:dew": false, "minecraft:cardinal_direction": "north" } });
+const carpet = (n) => ({ name: `${L}mallorn_leaf_carpet`, states: { "tel_lothlorien:amount": n, "tel_lothlorien:on_grass": false, "tel_lothlorien:dew": false, "minecraft:cardinal_direction": "north" } });
 const jar = () => ({ name: `${L}firefly_jar`, states: { "minecraft:block_face": "up" } });
 const moss = (tip) => ({ name: `${M}pale_hanging_moss`, states: { tip } });
 const berries = (head) => ({ name: `${M}cave_vines_${head ? "head" : "body"}_with_berries`, states: { growing_plant_age: 25 } }); // age 25 = the maximum (0..25): a cave vine tip below that grows longer on random ticks

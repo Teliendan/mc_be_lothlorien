@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
-const readLoot = (name) => JSON.parse(readFileSync(new URL(`../lothlorien_bp/loot_tables/blocks/${name}.json`, import.meta.url)));
-const leaf = "lothlorien:mallorn_leaves", acorn = "lothlorien:mallorn_acorn", stick = "minecraft:stick";
+const readLoot = (name) => JSON.parse(readFileSync(new URL(`../lothlorien_bp/loot_tables/tel/lothlorien/blocks/${name}.json`, import.meta.url)));
+const leaf = "tel_lothlorien:mallorn_leaves", acorn = "tel_lothlorien:mallorn_acorn", stick = "minecraft:stick";
 const shears = { item: "minecraft:shears" };
 const silkHoe = { item: "minecraft:diamond_hoe", enchantments: { silk_touch: 1 } };
 
@@ -130,13 +130,13 @@ assert.throws(() => assertHarvest(broken), "duplicate auxiliary pools must not s
 // Owner exceptions are part of the contract, not collateral vanilla changes.
 const golden = readLoot("mallorn_golden_leaves");
 const nectar = readLoot("nectar_bloom");
-assert.deepEqual(dropExpectations(nectar, shears), { "lothlorien:nectar_bloom": 1 });
-assert.deepEqual(dropExpectations(nectar, silkHoe), { "lothlorien:nectar_bloom": 1 });
+assert.deepEqual(dropExpectations(nectar, shears), { "tel_lothlorien:nectar_bloom": 1 });
+assert.deepEqual(dropExpectations(nectar, silkHoe), { "tel_lothlorien:nectar_bloom": 1 });
 assert.deepEqual(dropExpectations(nectar, { item: "minecraft:shears", enchantments: { silk_touch: 1 } }),
-  { "lothlorien:nectar_bloom": 1 }, "Silk-enchanted shears must not stack the two pools");
+  { "tel_lothlorien:nectar_bloom": 1 }, "Silk-enchanted shears must not stack the two pools");
 for (const tool of [undefined, {}, { item: "minecraft:iron_hoe", enchantments: { fortune: 3 } }])
   assert.deepEqual(dropExpectations(nectar, tool), {});
-const goldenLeaf = "lothlorien:mallorn_golden_leaves";
+const goldenLeaf = "tel_lothlorien:mallorn_golden_leaves";
 for (const tool of [undefined, {}, shears, silkHoe])
   assert.equal(dropExpectations(golden, tool)[goldenLeaf], 1, "golden leaves always drop themselves");
 // Owner: golden leaves also drop sticks at the ordinary rate (same gates), no acorns.

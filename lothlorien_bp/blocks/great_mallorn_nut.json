@@ -2,12 +2,12 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:great_mallorn_nut",
+      "identifier": "tel_lothlorien:great_mallorn_nut",
       "menu_category": {
         "category": "none"
       },
       "states": {
-        "lothlorien:stage": [
+        "tel_lothlorien:stage": [
           0,
           1
         ]
@@ -26,10 +26,10 @@
         "sound": "grass"
       },
       "minecraft:map_color": "#007c00",
-      "minecraft:geometry": "geometry.lothlorien.mallorn_sapling",
+      "minecraft:geometry": "geometry.tel_lothlorien.mallorn_sapling",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:great_mallorn_sprout",
+          "texture": "tel_lothlorien:great_mallorn_sprout",
           "render_method": "alpha_test",
           "ambient_occlusion": 0
         }
@@ -69,14 +69,14 @@
           }
         ]
       },
-      "minecraft:loot": "loot_tables/blocks/great_mallorn_sprout.json",
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/great_mallorn_sprout.json",
       "minecraft:light_emission": 3,
-      "lothlorien:great_sprout": {},
+      "tel_lothlorien:great_sprout": {},
       "minecraft:flower_pottable": {},
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "down"

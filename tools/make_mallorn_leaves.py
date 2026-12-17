@@ -11,7 +11,7 @@ Golden twins (autumn / ground leaves, owner 2026-10-01): mallorn_golden_leaves (
 face) for the crafted golden block, and mallorn_leaf_carpet (the litter: loose gold leaves on an 8x8 quarter tile).
 Colours are never biome-tinted. Deterministic; the leaf layout is data (LEAVES).
 
-  python -B tools/make_mallorn_leaves.py [OUT_DIR]     (default lothlorien_rp/textures/blocks)
+  python -B tools/make_mallorn_leaves.py [OUT_DIR]     (default lothlorien_rp/textures/tel/lothlorien/blocks)
   python -B tools/make_mallorn_leaves.py --loot-only  (ordinary + golden leaf harvest tables only)
   python -B tools/make_mallorn_leaves.py --print-loot (print the ordinary table without writing files)
   python -B tools/make_mallorn_leaves.py --print-golden-loot (print the golden table without writing files)
@@ -74,15 +74,15 @@ def leaf_loot(golden=False):
         [{"function": "set_count", "count": {"min": 1, "max": 2}}])
     if golden:
         return {"pools": [
-            {"rolls": 1, "entries": [{"type": "item", "name": "lothlorien:mallorn_golden_leaves"}]},
+            {"rolls": 1, "entries": [{"type": "item", "name": "tel_lothlorien:mallorn_golden_leaves"}]},
             *sticks,
         ]}
 
     return {"pools": [
-        pool("lothlorien:mallorn_leaves", [shears]),
-        pool("lothlorien:mallorn_leaves", [silk, not_shears]),
+        pool("tel_lothlorien:mallorn_leaves", [shears]),
+        pool("tel_lothlorien:mallorn_leaves", [silk, not_shears]),
         *sticks,
-        *auxiliary("lothlorien:mallorn_acorn", (1/50, 1/40, 1/30, 1/25)),
+        *auxiliary("tel_lothlorien:mallorn_acorn", (1/50, 1/40, 1/30, 1/25)),
     ]}
 
 N = 16
@@ -210,7 +210,7 @@ def render_gold(shade):
 # Litter (owner, 2026-10-01): FLAT leaves (the block is a zero-thickness plane, no sides), the same bright gold as the
 # leaf block, bigger than vanilla's and free to overlap, ground showing between them. Every segment of the block
 # shows ITS OWN quarter of the 16x16 texture (1 top-left, 2 top-right, 3 bottom-right, 4 bottom-left;
-# geometry.lothlorien.ground_cover_N). Hand-drawn leaves (digits = GOLD ramp index: 1 outline, 2 shade,
+# geometry.tel_lothlorien.ground_cover_N). Hand-drawn leaves (digits = GOLD ramp index: 1 outline, 2 shade,
 # 3 light, 4 vein), two per quarter so no quarter reads as a square.
 # litter ramp: the vanilla gold ingot's own colours (owner, 2026-10-01: take the palette from the gold block / ingot);
 # digits 1 outline, 2 shade, 3 light, 4 vein; 0 is the ingot's dark brown, unused
@@ -294,11 +294,11 @@ def main():
             print(json.dumps(tables["mallorn_golden_leaves"], indent=2) + "\n", end="")
         else:
             for name, table in tables.items():
-                target = os.path.join(here, "..", "lothlorien_bp", "loot_tables", "blocks", name + ".json")
+                target = os.path.join(here, "..", "lothlorien_bp", "loot_tables", "tel/lothlorien/blocks", name + ".json")
                 with open(target, "w", encoding="utf-8", newline="\n") as f:
                     f.write(json.dumps(table, indent=2) + "\n")
         return
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "lothlorien_rp", "textures", "blocks")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "lothlorien_rp", "textures", "tel/lothlorien/blocks")
     os.makedirs(out, exist_ok=True)
     shade = build_shade()
     for kind in ("side", "top", "bottom"):

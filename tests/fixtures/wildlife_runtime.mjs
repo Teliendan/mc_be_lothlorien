@@ -56,7 +56,7 @@ function engine() {
     getEntities({ type, location, maxDistance } = {}) { return [...entities.values()].filter(e => e.isValid && (!type || e.typeId === type) &&
       (!location || Math.hypot(e.location.x - location.x, e.location.y - location.y, e.location.z - location.z) <= maxDistance)); },
     playSound(id, at) { if (id === "random.eat" || id === "mob.horse.eat") this.meals.push(at); },
-    spawnParticle(id, at) { if (id === "lothlorien:acorn_crumbs") this.crumbs = at; this.particles++; if (this.particleError) throw Error("particle"); },
+    spawnParticle(id, at) { if (id === "tel_lothlorien:acorn_crumbs") this.crumbs = at; this.particles++; if (this.particleError) throw Error("particle"); },
     spawnItem(item, at) { this.drops.push({ item, at }); return {}; },
     spawnEntity(typeId, at) { return entity(typeId, at); } };
   const world = { afterEvents: events, beforeEvents: events, players: [], getPlayers() { return this.players; },
@@ -71,8 +71,8 @@ function engine() {
       getDynamicProperty: key => dyn.get(key), setDynamicProperty: (key, value) => dyn.set(key, value),
       getComponent(key) { return key === "minecraft:health" ? health : key === "minecraft:leashable" ? { isLeashed: e.leashed } :
         key === "equippable" ? { getEquipmentSlot: () => e.slot } : undefined; },
-      triggerEvent(name) { this.events.push(name); if (name === "lothlorien:guide_start") props.set("lothlorien:guiding", true);
-        if (name === "lothlorien:guide_end") props.set("lothlorien:guiding", false); },
+      triggerEvent(name) { this.events.push(name); if (name === "tel_lothlorien:guide_start") props.set("tel_lothlorien:guiding", true);
+        if (name === "tel_lothlorien:guide_end") props.set("tel_lothlorien:guiding", false); },
       hasTag: () => false, sendMessage() {}, remove() { this.isValid = false; entities.delete(this.id); }, teleport(at) { this.location = at; } };
     entities.set(e.id, e); return e;
   }
@@ -93,7 +93,7 @@ async function setup({ realWalk = false } = {}) {
     ...(realWalk ? {} : { pickWaypoint: () => ({ x: 14, y: 65, z: 0, final: false }), hopStatus: () => "go" }) };
   const food = await load("animal_food", { ...base, SQUIRREL_ID, FOOD_HEALTH: 2, FLOWER_ITEMS: [], GRAIN_ITEMS: [] });
   h.base = { ...base, ...food }; h.depth = { level: 3, complete: true };
-  h.biome = { id: "lothlorien", transparent: new Set(), at: () => "lothlorien" };
+  h.biome = { id: "tel_lothlorien", transparent: new Set(), at: () => "tel_lothlorien" };
   h.mod = await load("white_deer", h.base, "\nexport { groundFeet, giveGift, sessions, tickSessions, judgeNaturalSpawn };\n");
   h.mod.startWhiteDeer(() => h.depth, () => h.depth.level > 0, h.biome);
   h.player = h.entity("minecraft:player"); h.world.players.push(h.player);

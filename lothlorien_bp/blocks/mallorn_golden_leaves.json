@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_golden_leaves",
+      "identifier": "tel_lothlorien:mallorn_golden_leaves",
       "menu_category": {
         "category": "nature",
         "group": "minecraft:itemGroup.name.leaves"
       }
     },
     "components": {
-      "lothlorien:tree_part": {},
+      "tel_lothlorien:tree_part": {},
       "minecraft:tags": [
         "minecraft:is_hoe_item_destructible",
         "leaves",
@@ -32,29 +32,29 @@
         "redstone_conductor": false
       },
       "minecraft:map_color": "#faee4d",
-      "minecraft:loot": "loot_tables/blocks/mallorn_golden_leaves.json",
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/mallorn_golden_leaves.json",
       "minecraft:sound": {
         "sound": "grass"
       },
       "minecraft:geometry": {
-        "identifier": "geometry.lothlorien.mallorn_leaf_cube",
-        "culling": "lothlorien:culling.mallorn_leaves",
-        "culling_layer": "lothlorien:culling_layer.leaves"
+        "identifier": "geometry.tel_lothlorien.mallorn_leaf_cube",
+        "culling": "tel_lothlorien:culling.mallorn_leaves",
+        "culling_layer": "tel_lothlorien:culling_layer.leaves"
       },
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_golden_leaves",
+          "texture": "tel_lothlorien:mallorn_golden_leaves",
           "render_method": "alpha_test_to_opaque",
           "ambient_occlusion": 0.0
         },
         "up": {
-          "texture": "lothlorien:mallorn_golden_leaves",
+          "texture": "tel_lothlorien:mallorn_golden_leaves",
           "render_method": "alpha_test_to_opaque",
           "ambient_occlusion": 0.0,
           "isotropic": true
         },
         "down": {
-          "texture": "lothlorien:mallorn_golden_leaves",
+          "texture": "tel_lothlorien:mallorn_golden_leaves",
           "render_method": "alpha_test_to_opaque",
           "ambient_occlusion": 0.0,
           "isotropic": true

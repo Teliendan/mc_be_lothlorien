@@ -1,8 +1,8 @@
 """Install the final Sindarin voice lines into the resource pack, or check them (--check).
 
 Source of truth: tools/audio/sindarin_voice/final/lines.json (owner-approved set, docs/SINDARIN_VOICE.md).
-- Copies final/<file>.ogg byte for byte to lothlorien_rp/sounds/voice/lothlorien/.
-- Writes one sound event per pool, lothlorien.voice.<pool>, into lothlorien_rp/sounds/sound_definitions.json.
+- Copies final/<file>.ogg byte for byte to lothlorien_rp/sounds/tel/lothlorien/voice/.
+- Writes one sound event per pool, tel_lothlorien.voice.<pool>, into lothlorien_rp/sounds/sound_definitions.json.
   Files of one text share its weight, so every text of a pool is equally likely.
 Standard library only. Run from the workspace root: python -B mods/lothlorien/tools/install_sindarin_voice.py [--check]
 """
@@ -16,9 +16,9 @@ import sys
 MOD = Path(__file__).absolute().parents[1]
 FINAL = MOD / "tools/audio/sindarin_voice/final"
 RP = MOD / "lothlorien_rp"
-TARGET = "sounds/voice/lothlorien"
+TARGET = "sounds/tel/lothlorien/voice"
 DEFS = RP / "sounds/sound_definitions.json"
-PREFIX = "lothlorien.voice."
+PREFIX = "tel_lothlorien.voice."
 POOLS = ("opening_neutral", "opening_warm", "trade_positive", "explain", "task_taken",
          "completion", "refuse_speak", "combat_start", "healing", "thanks", "thanks_warm")
 

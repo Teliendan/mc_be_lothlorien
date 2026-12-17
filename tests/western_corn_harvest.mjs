@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
-const read = (name) => JSON.parse(readFileSync(new URL(`../lothlorien_bp/loot_tables/blocks/${name}.json`, import.meta.url)));
-const seed = "lothlorien:western_corn_seeds", grain = "lothlorien:western_corn_grain";
+const read = (name) => JSON.parse(readFileSync(new URL(`../lothlorien_bp/loot_tables/tel/lothlorien/blocks/${name}.json`, import.meta.url)));
+const seed = "tel_lothlorien:western_corn_seeds", grain = "tel_lothlorien:western_corn_grain";
 const young = read("western_corn"), mature = read("western_corn_mature");
 
 function distribution(loot, item, tool) {
@@ -64,11 +64,11 @@ function checkHarvest(youngTable, matureTable) {
   assert.deepEqual([...new Set(matureTable.pools.map((p) => p.entries[0].name))].sort(), [grain, seed].sort());
   const block = readFileSync(new URL("../lothlorien_bp/blocks/western_corn.json", import.meta.url), "utf8");
   const body = JSON.parse(block)["minecraft:block"];
-  assert.equal(body.components["minecraft:loot"], "loot_tables/blocks/western_corn.json");
+  assert.equal(body.components["minecraft:loot"], "loot_tables/tel/lothlorien/blocks/western_corn.json");
   const matureRoute = body.permutations.filter((p) => p.components["minecraft:loot"]);
   assert.equal(matureRoute.length, 1);
   assert.match(matureRoute[0].condition, /growth'\) == 7$/);
-  assert.equal(matureRoute[0].components["minecraft:loot"], "loot_tables/blocks/western_corn_mature.json");
+  assert.equal(matureRoute[0].components["minecraft:loot"], "loot_tables/tel/lothlorien/blocks/western_corn_mature.json");
 }
 
 checkHarvest(young, mature);

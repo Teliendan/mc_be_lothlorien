@@ -21,7 +21,7 @@ const walk = checkWalk(get, { x0: -5, x1: 5, y0: -2, y1: 5, z0: -6, z1: 7 }, {
 assert.deepEqual(walk.violations.filter((v) => ["headroom", "disconnected"].includes(v.rule)), [],
   "approaches and bench access must connect without jumping or low ceilings");
 for (const [x, y, z] of memorial.flowers) assert.equal(get(x, y - 1, z)?.name, "minecraft:grass_block");
-for (const [x, y, z] of memorial.seats) assert.equal(get(x, y - 1, z)?.name, "lothlorien:mallorn_planks");
+for (const [x, y, z] of memorial.seats) assert.equal(get(x, y - 1, z)?.name, "tel_lothlorien:mallorn_planks");
 for (const k of memorial.leaf) {
   const [x, z] = k.split(",").map(Number);
   assert.equal(get(x, -1, z)?.name, "minecraft:grass_block", "every deck cell stands on ground");
@@ -34,7 +34,7 @@ for (const k of memorial.ground) if (!memorial.leaf.has(k)) {
 assert.deepEqual(memorial.entities, [], "a feature drops template entities (owner)");
 const [sx, sy, sz] = [MEMORIAL_FEATURE.seedAt[0] + 0.5, MEMORIAL_FEATURE.seedAt[1] + 1.6, MEMORIAL_FEATURE.seedAt[2] + 0.5]; // the sound source the seed log spawns
 const capCell = blocks.get(`${Math.floor(sx)},${Math.floor(sy)},${Math.floor(sz)}`);
-assert.equal(capCell?.name, "lothlorien:mallorn_heartwood_slab", "sound source sits on the pillar cap");
+assert.equal(capCell?.name, "tel_lothlorien:mallorn_heartwood_slab", "sound source sits on the pillar cap");
 assert.ok(capCell.states["minecraft:vertical_half"] === "bottom" && sy % 1 >= 0.5, "above the bottom slab, not inside it");
 const encoded = toMcstructure(blocks, MEMORIAL_FEATURE.size, MEMORIAL_FEATURE.offset, placeEntities(memorial.entities, MEMORIAL_FEATURE.offset));
 assert.equal(encoded.clipped, 0, "template must include the full deck, apron and cap");
@@ -45,7 +45,7 @@ const dataAt = (x, y, z) => {
 };
 for (const [z, facing] of [[2, 2], [4, 3]]) {
   assert.equal(get(0, 3, z).states.facing_direction, facing);
-  assert.equal(get(0, 3, 3).name, "lothlorien:mallorn_log", "banner is attached to the pillar");
+  assert.equal(get(0, 3, 3).name, "tel_lothlorien:mallorn_log", "banner is attached to the pillar");
   assert.equal(get(0, 2, z).name, "minecraft:air", "two-block cloth has hanging clearance");
   const banner = dataAt(0, 3, z);
   assert.equal(banner.id, "Banner");
@@ -60,7 +60,7 @@ assert.ok(![...blocks.values()].some((b) => /sapling|sprout/.test(b.name)), "no 
 assert.ok(![...blocks.values()].some((b) => b.name === "minecraft:jigsaw"), "feature copy has no jigsaw anchor");
 const asset = (path) => JSON.parse(readFileSync(new URL(`../lothlorien_bp/${path}`, import.meta.url)));
 const giantSet = asset("worldgen/structure_sets/giant_mallorn.json")["minecraft:structure_set"];
-assert.ok(giantSet.structures.every(e => e.structure !== "lothlorien:memorial"), "memorial stays off the village/tree grid");
+assert.ok(giantSet.structures.every(e => e.structure !== "tel_lothlorien:memorial"), "memorial stays off the village/tree grid");
 // owner: deep soil under the apron (soil.depth), 4 free cells above the deck
 for (const k of memorial.ground) {
   const [x, z] = k.split(",").map(Number);
@@ -75,7 +75,7 @@ const seedJs = readFileSync(new URL("../lothlorien_bp/scripts/memorial_seed.js",
 assert.match(seedJs, /offset: \{ x: 0\.5, y: 1\.6, z: 0\.5 \}/, "script offset matches the sound position checked above");
 const seedBlock = asset("blocks/memorial_seed.json")["minecraft:block"], logBlock = asset("blocks/mallorn_log.json")["minecraft:block"];
 for (const [k, v] of Object.entries(logBlock.components)) {
-  if (k === "lothlorien:tree_part") continue; // the log's leaf-decay hook: the seed does not carry leaves
+  if (k === "tel_lothlorien:tree_part") continue; // the log's leaf-decay hook: the seed does not carry leaves
   assert.deepEqual(seedBlock.components[k], v, `seed looks and behaves like the log: ${k}`);
 }
 assert.deepEqual(seedBlock.components["minecraft:tick"], { interval_range: [10, 20], looping: false });
@@ -86,7 +86,7 @@ for (const [k] of copy.blocks) {
   const [x, y, z] = k.split(",").map(Number);
   assert.ok(Math.abs(x) <= 5 && z >= -7 && z <= 7 && y >= -3 && y <= 5, `feature cell ${k} inside the box`);
 }
-const featureAsset = readFileSync(new URL("../lothlorien_bp/structures/lothlorien/memorial_leaf_feature_01.mcstructure", import.meta.url));
+const featureAsset = readFileSync(new URL("../lothlorien_bp/structures/tel_lothlorien/memorial_leaf_feature_01.mcstructure", import.meta.url));
 const enc = toMcstructure(copy.blocks, MEMORIAL_FEATURE.size, MEMORIAL_FEATURE.offset, placeEntities(copy.entities, MEMORIAL_FEATURE.offset));
 assert.equal(enc.clipped, 0);
 assert.deepEqual(enc.buffer, featureAsset);

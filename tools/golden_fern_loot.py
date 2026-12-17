@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 
-LOOT_PATH = Path(__file__).resolve().parent.parent / "lothlorien_bp/loot_tables/blocks/golden_fern.json"
+LOOT_PATH = Path(__file__).resolve().parent.parent / "lothlorien_bp/loot_tables/tel/lothlorien/blocks/golden_fern.json"
 
 
 def fern_loot():
@@ -20,7 +20,7 @@ def fern_loot():
             {"function": "explosion_decay"},
         ]}
     return {"pools": [
-        {"rolls": 1, "entries": [entry("lothlorien:golden_fern")]},
+        {"rolls": 1, "entries": [entry("tel_lothlorien:golden_fern")]},
     ]}
 
 

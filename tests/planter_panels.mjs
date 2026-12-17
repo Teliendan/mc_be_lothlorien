@@ -11,7 +11,7 @@ import { findHome,frameArea,frameCell,framePost,frameCu,planFurnish,frameLamp } 
 import { checkWalk } from "../../../.claude/skills/bedrock-worldgen/scripts/structure_walk.mjs";
 import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 
-const key=(x,y,z)=>`${x},${y},${z}`,PL="lothlorien:mallorn_planks";
+const key=(x,y,z)=>`${x},${y},${z}`,PL="tel_lothlorien:mallorn_planks";
 const blk=(name,states={})=>({name,states});
 const m=new Map();
 for(let x=-2;x<=2;x++)for(let z=-2;z<=2;z++)m.set(key(x,0,z),blk(PL));
@@ -39,7 +39,7 @@ console.log("ok   planter borders: thin path-side panels, actual collision width
 
 const joint=new Map();
 for(let x=-2;x<=2;x++)for(let z=0;z<=2;z++)joint.set(key(x,0,z),blk(PL));
-for(let x=-2;x<=2;x++)joint.set(key(x,1,0),blk("lothlorien:mallorn_fence"));
+for(let x=-2;x<=2;x++)joint.set(key(x,1,0),blk("tel_lothlorien:mallorn_fence"));
 joint.set(key(2,1,1),blk("minecraft:moss_block"));joint.set(key(1,1,1),panelBlock(PANEL_DIRS[1]));
 const jointGet=(x,y,z)=>joint.get(key(x,y,z))??blk("minecraft:air");
 assert.equal(sideTarget(planterWalkName(jointGet),0,0,0,[0,1]),true,"a thin skirt must not hide a real bridge start");
@@ -49,7 +49,7 @@ applyPlan(world,states,{cells:[{x:1,y:1,z:1,kind:"air"}],rails:[]});
 assert.equal(world.get(wkey(1,1,1)),PANEL_ID,"opening a bridge's center lane preserves its side skirt");
 console.log("ok   planter borders: bridge-start recognition and bridge air writes preserve moss-mounted borders");
 
-const dir=new URL("../lothlorien_bp/structures/lothlorien/village/",import.meta.url);
+const dir=new URL("../lothlorien_bp/structures/tel_lothlorien/village/",import.meta.url);
 let sides=0;
 for(const f of readdirSync(dir).filter(f=>f.endsWith(".mcstructure"))) {
   const p=parseMcstructure(readFileSync(new URL(f,dir)),f),map=new Map(p.blocks.map(b=>[key(b.x,b.y,b.z),b])),reserved=new Set();
@@ -57,7 +57,7 @@ for(const f of readdirSync(dir).filter(f=>f.endsWith(".mcstructure"))) {
   for(const e of p.entities) {
     const [x,y,z]=e.pos.map(Math.floor);
     if(e.id==="minecraft:cushion")reserved.add(key(x,y,z));
-    if(e.id==="lothlorien:elf_post"){
+    if(e.id==="tel_lothlorien:elf_post"){
       const frame=findHome(at,{x,y,z});
       if(frame)for(const [u,v] of frameArea(frame)){const [a,b]=frameCell(frame,u,v);reserved.add(key(a,frame.y+1,b));}
     }
@@ -93,8 +93,8 @@ register(new URL("../../../.claude/skills/bedrock-scripting/scripts/mock_loader.
 const {__mock:mock}=await import("@minecraft/server");mock.reset();
 const frame={x0:10,z0:20,du:[1,0],dv:[0,1],k:5,y:40},native=new Map();
 for(let u=-2;u<=7;u++)for(let v=-2;v<=7;v++){const [x,z]=frameCell(frame,u,v);native.set(key(x,40,z),PL);}
-for(const u of [0,4]){const [x,z]=frameCell(frame,u,4);for(const h of [1,2,3])native.set(key(x,40+h,z),"lothlorien:mallorn_stripped_log");}
-const [lx,lz]=frameCell(frame,...frameLamp(frame));native.set(key(lx,43,lz),"lothlorien:elven_lantern_heartwood");
+for(const u of [0,4]){const [x,z]=frameCell(frame,u,4);for(const h of [1,2,3])native.set(key(x,40+h,z),"tel_lothlorien:mallorn_stripped_log");}
+const [lx,lz]=frameCell(frame,...frameLamp(frame));native.set(key(lx,43,lz),"tel_lothlorien:elven_lantern_heartwood");
 mock.setBlocks((x,y,z)=>native.get(key(x,y,z))??"minecraft:air");
 const [px,pz]=frameCell(frame,...framePost(frame)),[cx,cz]=frameCell(frame,1,3);
 mock.addEntity("minecraft:cushion",{x:cx+0.5,y:41,z:cz+0.5});
@@ -126,7 +126,7 @@ for(const [id,written] of [["minecraft:light_block_0",true],["minecraft:light_bl
 console.log("ok   planter borders: the skirt writer overwrites light_block_0 and never a real light");
 
 {
-  const open = { name: PANEL_ID, states: { "lothlorien:open": true, "minecraft:cardinal_direction": "east" } };
+  const open = { name: PANEL_ID, states: { "tel_lothlorien:open": true, "minecraft:cardinal_direction": "east" } };
   const walk = planterWalkName((x) => (x === 1 ? open : x === 0 ? "minecraft:moss_block" : x === 2 ? "minecraft:air" : undefined));
   assert.equal(walk(1, 0, 0), "minecraft:air", "a moss-mounted skirt read beside a string neighbour");
   assert.equal(walk(0, 0, 0), "minecraft:moss_block");

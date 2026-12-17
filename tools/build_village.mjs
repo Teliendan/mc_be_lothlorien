@@ -1,12 +1,12 @@
 // Writes the Elven jigsaw village pieces, pools and structure (design: docs/design/lothlorien_jigsaw_settlement.md):
 //   node tools/build_village.mjs
-// -> lothlorien_bp/structures/lothlorien/village/<piece>.mcstructure   (id lothlorien:village/<piece>)
-//    lothlorien_bp/worldgen/template_pools/village_<pool>.json         (id lothlorien:village/<pool>)
+// -> lothlorien_bp/structures/tel_lothlorien/village/<piece>.mcstructure   (id tel_lothlorien:village/<piece>)
+//    lothlorien_bp/worldgen/template_pools/village_<pool>.json         (id tel_lothlorien:village/<pool>)
 //    lothlorien_bp/worldgen/structures/elven_village.json              (no structure set: /place structure only)
 // Pieces: tree nodes = platform piece (rim connectors, trunk to deck + 5) + crown piece on an upward jigsaw; two-level
 // towers with a slab spiral stair; slab-arched straight bridges; balcony / lookout / plug ends; central tree.
 // Connector standard: one jigsaw per connection in the deck layer, on the outer face of the piece box, in the middle of a
-// 3-wide walk opening (deck under 5 cells, rails at +-2), name = target = lothlorien:village_deck (upper-level connectors of
+// 3-wide walk opening (deck under 5 cells, rails at +-2), name = target = tel_lothlorien:village_deck (upper-level connectors of
 // towers: name village_deck_hi, parent role only), aligned joint, final state planks.
 import { writeFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -31,10 +31,10 @@ export const MAX_DEPTH = 2; // hops from the central tree (a combo = one hop; it
 // holds them as early ends (tuned with the sim so a village keeps ~8-10 trees at max_depth 2).
 const EXIT_WEIGHTS = { railing: 4, balcony: 2, lookout: 1 };
 const EARLY_END = { railing_end: 10, balcony_braced: 6, lookout_01: 2 };
-const MENDER = "lothlorien:rail_mender";
-const WARDEN = "lothlorien:elven_warden";
-const LOOP_MARKER = "lothlorien:loop_marker";
-// Village wardens (entities/elven_warden.json, group lothlorien:village_warden = persistent + home): placed as template
+const MENDER = "tel_lothlorien:rail_mender";
+const WARDEN = "tel_lothlorien:elven_warden";
+const LOOP_MARKER = "tel_lothlorien:loop_marker";
+// Village wardens (entities/elven_warden.json, group tel_lothlorien:village_warden = persistent + home): placed as template
 // entities on the lower deck of these pieces. Whether Bedrock places structure entities in jigsaw pieces is an open question
 // (same as the rail mender), to be seen in game.
 const WARDENS = { central_mallorn_01: 2, node_b: 1, node_c: 1, node_f: 1, tower_a: 1, tower_c: 1 };
@@ -46,13 +46,13 @@ const PREVIEW = process.env.PILLAR_PREVIEW ? process.env.PILLAR_PREVIEW : null;
 const AMOUNTS = { bare: 0, light: 1.1, full: 1.8 }; // (phase 3, owner: the balcony / lookout pillars "more alive": 3 and 5 bent branches with leaf blobs)
 const pillarAmount = (dflt) => (process.env.PILLARS ? AMOUNTS[process.env.PILLARS] ?? dflt : dflt);
 const bpOut = PREVIEW ? join(PREVIEW, "bp") : bp;
-const out = join(bpOut, "structures", "lothlorien", "village");
+const out = join(bpOut, "structures", "tel_lothlorien", "village");
 mkdirSync(out, { recursive: true });
 mkdirSync(join(bpOut, "worldgen", "template_pools"), { recursive: true });
 mkdirSync(join(bpOut, "worldgen", "structures"), { recursive: true });
 for (const f of readdirSync(out)) unlinkSync(join(out, f)); // pieces of earlier layouts must not linger
 
-const POOL = (n) => `lothlorien:village/${n}`;
+const POOL = (n) => `tel_lothlorien:village/${n}`;
 const summary = [];
 
 // Walkability (owner 2026-10-08, rules in .claude/skills/bedrock-worldgen/references/13-structure-walkability.md): every piece is checked
@@ -66,15 +66,15 @@ export function walkReport(blocks, { connectors = [], ring = [], must: extraMust
   // a stripped-log post standing right on the deck (pavilion / flag / Hall posts replace the rim fence under them) is the rail of its cell: the checker sees a fence there
   const FENCE_AS = { name: RAIL, states: {} };
   // a top-half slab roof on posts (the balcony arbour) is no floor: the checker would walk it
-  const ROOF = { name: "lothlorien:mallorn_log", states: {} }, roofSlabs = new Set(); // groups of top slabs (same layer, side by side) that stand on or between fence posts and rest on nothing else
-  { const topSlab = (k) => { const b = blocks.get(k); return b?.name === "lothlorien:mallorn_slab" && b.states?.["minecraft:vertical_half"] === "top"; }, seen = new Set();
+  const ROOF = { name: "tel_lothlorien:mallorn_log", states: {} }, roofSlabs = new Set(); // groups of top slabs (same layer, side by side) that stand on or between fence posts and rest on nothing else
+  { const topSlab = (k) => { const b = blocks.get(k); return b?.name === "tel_lothlorien:mallorn_slab" && b.states?.["minecraft:vertical_half"] === "top"; }, seen = new Set();
     for (const k0 of blocks.keys()) {
       if (seen.has(k0) || !topSlab(k0)) continue;
       const grp = [k0]; seen.add(k0); let post = false, solid = false;
       for (let i = 0; i < grp.length; i++) { const [x, y, z] = grp[i].split(",").map(Number), bn = blocks.get(key(x, y - 1, z))?.name ?? "minecraft:air"; if (/fence$/.test(bn)) post = true; else if (!/air$|pale_hanging_moss|cave_vines|light_block/.test(bn)) solid = true; for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { if (/fence$/.test(blocks.get(key(x + a, y, z + c))?.name ?? "")) post = true; const nk = key(x + a, y, z + c); if (!seen.has(nk) && topSlab(nk)) { seen.add(nk); grp.push(nk); } } }
       if (post && !solid) for (const k of grp) roofSlabs.add(k);
     } }
-  const get = (x, y, z) => { const b = blocks.get(key(x, y, z)); if (b?.name === "lothlorien:mallorn_slab" && b.states?.["minecraft:vertical_half"] === "top" && roofSlabs.has(key(x, y, z))) return ROOF; return b?.name === "lothlorien:mallorn_stripped_log" && /planks$|slab$/.test(blocks.get(key(x, y - 1, z))?.name ?? "") ? FENCE_AS : b; };
+  const get = (x, y, z) => { const b = blocks.get(key(x, y, z)); if (b?.name === "tel_lothlorien:mallorn_slab" && b.states?.["minecraft:vertical_half"] === "top" && roofSlabs.has(key(x, y, z))) return ROOF; return b?.name === "tel_lothlorien:mallorn_stripped_log" && /planks$|slab$/.test(blocks.get(key(x, y - 1, z))?.name ?? "") ? FENCE_AS : b; };
   const walkGet=(x,y,z)=>isPlanterPanel((a,b,c)=>blocks.get(key(a,b,c)),x,y,z) ? AIR : get(x,y,z);
   const r = checkWalk(walkGet, box, { must, ring });
   return r.violations;
@@ -147,7 +147,7 @@ export function wardenCells(name, blocks, count, want, avoid = new Set()) {
   }
   return picked.map(({ x, z }) => ({ x, z }));
 }
-// Civilian elf posts (invisible `lothlorien:elf_post` entities, rules and tunables in scripts/elf_rules.js; the village planner assigns the
+// Civilian elf posts (invisible `tel_lothlorien:elf_post` entities, rules and tunables in scripts/elf_rules.js; the village planner assigns the
 // professions at runtime, see elf_village.js): on the deck layer y = FLOOR_H, tree coordinates. `taken` = the piece's warden cells [{ x, z }].
 // Every post stands on an open deck cell (openDeckCells) at least POST_SPACING (Chebyshev) from the wardens and the earlier posts.
 //   central tree: one `loremaster` post at the reading circle (READING_POST, west rim; outside his home radius from the rope hole), then RESERVE_POSTS
@@ -273,7 +273,7 @@ function shieldHeadroom(blocks) {
 function writePiece(name, blocks, size, origin, connectors, extra = {}) {
   groundWoodPosts(blocks); // also covers bridge beams and later pillar decoration
   relinkFences(blocks);
-  for (const [k, b] of blocks) if (b.name === B.leaves) blocks.set(k, { ...b, states: { ...b.states, "lothlorien:persistent": true } }); // decorative village foliage never needs decay BFS
+  for (const [k, b] of blocks) if (b.name === B.leaves) blocks.set(k, { ...b, states: { ...b.states, "tel_lothlorien:persistent": true } }); // decorative village foliage never needs decay BFS
   checkConnectors(name, blocks, connectors);
   const bare = bareBranchEnds(blocks);
   if (bare.length) throw new Error(`${name}: bare branch end at ${bare.map((q) => `${q.x},${q.y},${q.z}`).join(" ")}`);
@@ -302,7 +302,7 @@ function writePiece(name, blocks, size, origin, connectors, extra = {}) {
   fail("keep-clear", keepClearViolations(blocks, keep));
   const wardens = cells.map((c) => ({
     id: WARDEN, x: c.x + origin[0] + 0.5, y: FLOOR_H + 1 + origin[1], z: c.z + origin[2] + 0.5,
-    definitions: [`+${WARDEN}`, "+lothlorien:village_warden"], mainhand: "minecraft:bow", invulnerable: false,
+    definitions: [`+${WARDEN}`, "+tel_lothlorien:village_warden"], mainhand: "minecraft:bow", invulnerable: false,
   }));
   // native cushions (persistent template actors like the M6 camps: the seats of the village; variant = dye id, 15 white, 12 light blue, 2 green)
   const cushionActors = (extra.cushions ?? []).map((c) => ({ id: "minecraft:cushion", x: c.x + origin[0] + 0.5, y: c.y + 1 + origin[1], z: c.z + origin[2] + 0.5, variant: c.variant, invulnerable: false }));
@@ -474,7 +474,7 @@ const pool = (name, elements, fallback) => {
   const node = {
     description: { identifier: POOL(name) },
     elements: elements.map(([piece, weight]) => ({
-      element: { element_type: "minecraft:single_pool_element", location: `lothlorien/village/${piece}`, projection: "rigid" },
+      element: { element_type: "minecraft:single_pool_element", location: `tel_lothlorien/village/${piece}`, projection: "rigid" },
       weight,
     })),
   };
@@ -499,12 +499,12 @@ for (const f of readdirSync(join(bpOut, "worldgen", "template_pools"))) if (f.st
 writeFileSync(join(bpOut, "worldgen", "structures", "elven_village.json"), JSON.stringify({
   format_version: "1.21.100",
   "minecraft:jigsaw": {
-    description: { identifier: "lothlorien:elven_village" },
-    biome_filters: [{ test: "has_biome_tag", value: "lothlorien" }],
+    description: { identifier: "tel_lothlorien:elven_village" },
+    biome_filters: [{ test: "has_biome_tag", value: "tel_lothlorien" }],
     step: "surface_structures",
     terrain_adaptation: "none",
     start_pool: POOL("start"),
-    start_jigsaw_name: "lothlorien:village_anchor",
+    start_jigsaw_name: "tel_lothlorien:village_anchor",
     max_depth: MAX_DEPTH,
     // Bedrock's world_surface is the TOP SOLID block (Java: the first free cell above it), so absolute N puts the start N blocks from the top solid block.
     // -(ROOTS - 1) puts tree y 0 on the first air cell: verified in the owner's flat world "ET" 2026-10-10 (grass at y -1, -ROOTS buried the rope's lowest piece).

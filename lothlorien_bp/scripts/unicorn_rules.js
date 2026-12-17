@@ -6,13 +6,13 @@
 
 import { UNICORN_ID } from "./ids.js";
 export { UNICORN_ID };
-export const ELANOR_ID = "lothlorien:elanor";
+export const ELANOR_ID = "tel_lothlorien:elanor";
 export const TRUST_OFFERS = 3; // offers until the bond
 export const OFFER_GAP_TICKS = 200; // 10 s between two offers: the unicorn takes its time. The pause itself is the native timer in
-// entities/unicorn.json (group lothlorien:offer_wait, written by tools/make_unicorn.py); a test keeps the two equal.
+// entities/unicorn.json (group tel_lothlorien:offer_wait, written by tools/make_unicorn.py); a test keeps the two equal.
 
 // Why an offer is refused: "tame" | "restless" (harmony below 0) | "untrusted" (Guest, not yet Friend) |
-// "wait" (the pause after the last offer still runs: `ready` is the entity property lothlorien:offer_ready) | undefined (go ahead).
+// "wait" (the pause after the last offer still runs: `ready` is the entity property tel_lothlorien:offer_ready) | undefined (go ahead).
 export function offerRefusal({ band, tame, ready }) {
   if (tame) return "tame";
   if (band !== "friend" && band !== "guest") return "restless"; // Uneasy, Shunned, Hated: harmony below 0

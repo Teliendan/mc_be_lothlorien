@@ -2,7 +2,7 @@
   "format_version": "1.21.80",
   "minecraft:lighting_settings": {
     "description": {
-      "identifier": "lothlorien:golden_grove_lighting"
+      "identifier": "tel_lothlorien:golden_grove_lighting"
     },
     "directional_lights": {
       "orbital": {

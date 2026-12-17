@@ -23,7 +23,7 @@ from make_mallorn_wood import BARK as MALLORN_BARK, recolour, to_gold
 
 MOD = Path(__file__).resolve().parents[1]
 BP, RP = MOD / "lothlorien_bp", MOD / "lothlorien_rp"
-NS = "lothlorien"
+NS = "tel_lothlorien"
 FRAMES = 6
 TICKS_PER_FRAME = 30
 
@@ -697,7 +697,7 @@ def lamp_block(ident, light, geometry, placement_faces, boxes, extra_perms=None,
     comps.update(boxes)
     # key order of the committed files; configure_support fills the values, liquid_detection follows
     comps["minecraft:movable"] = {"movement_type": "popped"}
-    comps["lothlorien:motion_support"] = {}
+    comps["tel_lothlorien:motion_support"] = {}
     block = {"description": {"identifier": f"{NS}:{ident}", "traits": {
         "minecraft:placement_position": {"enabled_states": ["minecraft:block_face"]}}},
         "components": comps}
@@ -757,7 +757,7 @@ def preview(out):
 
 
 def main():
-    tex = RP / "textures/blocks"
+    tex = RP / "textures/tel/lothlorien/blocks"
     tex.mkdir(parents=True, exist_ok=True)
 
     # ---- textures
@@ -773,7 +773,7 @@ def main():
     save_set(tex, "elven_jar_glass", *jar_glass_tile())
     save_set(tex, "elven_jar_inner", *jar_inner_tile())
     for name in ("elven_lantern_glow", "elven_jar_inner"):
-        flips.append({"flipbook_texture": f"textures/blocks/{name}", "atlas_tile": f"{NS}:{name}",
+        flips.append({"flipbook_texture": f"textures/tel/lothlorien/blocks/{name}", "atlas_tile": f"{NS}:{name}",
                       "ticks_per_frame": TICKS_PER_FRAME, "frames": list(range(FRAMES)), "blend_frames": True})
     for old in ("elven_jar_glow", "elven_lantern_core"):  # retired textures
         for suffix in (".png", "_mers.tga", ".texture_set.json"):
@@ -786,7 +786,7 @@ def main():
     d = json.loads(tt.read_text())
     d["texture_data"].pop(f"{NS}:elven_jar_glow", None)
     d["texture_data"].pop(f"{NS}:elven_lantern_core", None)
-    d["texture_data"].update({f"{NS}:{n}": {"textures": f"textures/blocks/{n}"} for n in (
+    d["texture_data"].update({f"{NS}:{n}": {"textures": f"textures/tel/lothlorien/blocks/{n}"} for n in (
         "elven_lamp", "elven_lamp_heartwood", "elven_lantern_glow",
         "elven_lantern_wood", "elven_lantern_wood_heartwood", "elven_jar_glass", "elven_jar_inner")})
     dump(tt, d)
@@ -833,7 +833,7 @@ def main():
         tile_glow="elven_lantern_glow"))
 
     # ---- icons
-    items = RP / "textures/items"
+    items = RP / "textures/tel/lothlorien/items"
     for ident, draw in (("elven_lantern", icon_lantern),
                         ("elven_lantern_heartwood", lambda: icon_lantern(heartwood=True)), ("firefly_jar", icon_jar),
                         ("elven_chandelier", icon_chandelier)):
@@ -844,7 +844,7 @@ def main():
     atlas_data["texture_data"].pop(f"{NS}:elven_lantern_arch", None)
     dump(atlas, atlas_data)
     merge_atlas(RP / "textures/item_texture.json", {
-        f"{NS}:{i}": {"textures": f"textures/items/{i}"} for i in
+        f"{NS}:{i}": {"textures": f"textures/tel/lothlorien/items/{i}"} for i in
         ("elven_lantern", "elven_lantern_heartwood", "firefly_jar", "elven_chandelier")})
 
     # ---- items and recipes

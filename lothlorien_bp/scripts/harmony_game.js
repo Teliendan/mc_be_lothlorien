@@ -7,7 +7,7 @@ import { familiesOf } from "./entity_util.js";
 import { PLAYER_ID } from "./ids.js";
 import { BAND_TAGS, EVERYWHERE_DEEDS, MAX_HARMONY, MIN_HARMONY, bandOf, markMount, wasMount, changeMessages, deedCounts, deedKindOf, entryDue, hintDue, parse, recordDeath, recordDeed, serialize, statusText, tick } from "./harmony.js";
 
-const PROPERTY = "lothlorien:harmony";
+const PROPERTY = "tel_lothlorien:harmony";
 export const HATED_TAG = BAND_TAGS.hated; // read by entities/elven_warden.json (wardens attack tagged players on sight)
 export const FRIEND_TAG = BAND_TAGS.friend; // the wildlife flight distances and the lures in entities/*.json read all four band tags (harmony.js BAND_TAGS)
 const TICK_SECONDS = 1;
@@ -124,9 +124,9 @@ export function recordElfFight(player, elf) {
   }
 }
 
-// `/scriptevent lothlorien:harmony [value]` shows harmony, or sets it (for testing).
+// `/scriptevent tel_lothlorien:harmony [value]` shows harmony, or sets it (for testing).
 export function handleHarmonyEvent(event, player) {
-  if (event.id !== "lothlorien:harmony") return false;
+  if (event.id !== "tel_lothlorien:harmony") return false;
   const state = harmonyOf(player);
   const value = Number.parseInt(event.message, 10);
   if (Number.isFinite(value)) {

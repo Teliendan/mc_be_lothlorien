@@ -5,419 +5,419 @@
   ],
   "coverage": [
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/animal_food.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/animal_food_rules.js"
     },
     {
-      "featureId": "lothlorien:deer_antler",
+      "featureId": "tel_lothlorien:deer_antler",
       "pattern": "lothlorien_bp/scripts/antler_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/archery.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/athelas.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/blocks.js"
     },
     {
-      "featureId": "lothlorien:mallorn_boat",
+      "featureId": "tel_lothlorien:mallorn_boat",
       "pattern": "lothlorien_bp/scripts/boat_drop.js"
     },
     {
-      "featureId": "lothlorien:mallorn_chest_boat",
+      "featureId": "tel_lothlorien:mallorn_chest_boat",
       "pattern": "lothlorien_bp/scripts/boat_drop.js"
     },
     {
-      "featureId": "lothlorien:mallorn_heartwood_boat",
+      "featureId": "tel_lothlorien:mallorn_heartwood_boat",
       "pattern": "lothlorien_bp/scripts/boat_drop.js"
     },
     {
-      "featureId": "lothlorien:mallorn_heartwood_chest_boat",
+      "featureId": "tel_lothlorien:mallorn_heartwood_chest_boat",
       "pattern": "lothlorien_bp/scripts/boat_drop.js"
     },
     {
-      "featureId": "lothlorien:mallorn_boat",
+      "featureId": "tel_lothlorien:mallorn_boat",
       "pattern": "lothlorien_bp/scripts/boat_drop_rules.js"
     },
     {
-      "featureId": "lothlorien:mallorn_chest_boat",
+      "featureId": "tel_lothlorien:mallorn_chest_boat",
       "pattern": "lothlorien_bp/scripts/boat_drop_rules.js"
     },
     {
-      "featureId": "lothlorien:mallorn_heartwood_boat",
+      "featureId": "tel_lothlorien:mallorn_heartwood_boat",
       "pattern": "lothlorien_bp/scripts/boat_drop_rules.js"
     },
     {
-      "featureId": "lothlorien:mallorn_heartwood_chest_boat",
+      "featureId": "tel_lothlorien:mallorn_heartwood_chest_boat",
       "pattern": "lothlorien_bp/scripts/boat_drop_rules.js"
     },
     {
-      "featureId": "lothlorien:mallorn_boat",
+      "featureId": "tel_lothlorien:mallorn_boat",
       "pattern": "lothlorien_bp/scripts/boat_wobble.js"
     },
     {
-      "featureId": "lothlorien:mallorn_chest_boat",
+      "featureId": "tel_lothlorien:mallorn_chest_boat",
       "pattern": "lothlorien_bp/scripts/boat_wobble.js"
     },
     {
-      "featureId": "lothlorien:mallorn_heartwood_boat",
+      "featureId": "tel_lothlorien:mallorn_heartwood_boat",
       "pattern": "lothlorien_bp/scripts/boat_wobble.js"
     },
     {
-      "featureId": "lothlorien:mallorn_heartwood_chest_boat",
+      "featureId": "tel_lothlorien:mallorn_heartwood_chest_boat",
       "pattern": "lothlorien_bp/scripts/boat_wobble.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/bonemeal.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/bottles.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/control_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/crop.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/crop_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/deeds.js"
     },
     {
-      "featureId": "lothlorien:deer",
+      "featureId": "tel_lothlorien:deer",
       "pattern": "lothlorien_bp/scripts/deer.js"
     },
     {
-      "featureId": "lothlorien:deer",
+      "featureId": "tel_lothlorien:deer",
       "pattern": "lothlorien_bp/scripts/deer_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/deferred_use.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/depth.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/swing.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/dew.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/dew_rules.js"
     },
     {
-      "featureId": "lothlorien:elf",
+      "featureId": "tel_lothlorien:elf",
       "pattern": "lothlorien_bp/scripts/elven_warden.js"
     },
     {
-      "featureId": "lothlorien:elf",
+      "featureId": "tel_lothlorien:elf",
       "pattern": "lothlorien_bp/scripts/elf_native_use.js"
     },
     {
-      "featureId": "lothlorien:elf",
+      "featureId": "tel_lothlorien:elf",
       "pattern": "lothlorien_bp/scripts/elf_rules.js"
     },
     {
-      "featureId": "lothlorien:elf",
+      "featureId": "tel_lothlorien:elf",
       "pattern": "lothlorien_bp/scripts/elf_village.js"
     },
     {
-      "featureId": "lothlorien:elf",
+      "featureId": "tel_lothlorien:elf",
       "pattern": "lothlorien_bp/scripts/village_populate.js"
     },
     {
-      "featureId": "lothlorien:elven_rope",
+      "featureId": "tel_lothlorien:elven_rope",
       "pattern": "lothlorien_bp/scripts/elven_rope.js"
     },
     {
-      "featureId": "lothlorien:elven_rope",
+      "featureId": "tel_lothlorien:elven_rope",
       "pattern": "lothlorien_bp/scripts/elven_rope_rules.js"
     },
     {
-      "featureId": "lothlorien:elven_warden",
+      "featureId": "tel_lothlorien:elven_warden",
       "pattern": "lothlorien_bp/scripts/elven_warden.js"
     },
     {
-      "featureId": "lothlorien:elven_warden",
+      "featureId": "tel_lothlorien:elven_warden",
       "pattern": "lothlorien_bp/scripts/elven_warden_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/fireflies.js"
     },
     {
-      "featureId": "lothlorien:firefly",
+      "featureId": "tel_lothlorien:firefly",
       "pattern": "lothlorien_bp/scripts/firefly_bottle.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/flora_table.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/gift_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/grass_overlay.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/great_mallorn.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/great_mallorn_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/ground_cover.js"
     },
     {
-      "featureId": "lothlorien:harmony",
+      "featureId": "tel_lothlorien:harmony",
       "pattern": "lothlorien_bp/scripts/harmony.js"
     },
     {
-      "featureId": "lothlorien:harmony",
+      "featureId": "tel_lothlorien:harmony",
       "pattern": "lothlorien_bp/scripts/harmony_game.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/healer.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/healer_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/home_furnish.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/leaf_decay.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/leaf_fall.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/lembas.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/loop_marker.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/loremaster.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/main.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/mallorn_tree.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/messages.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/message_helper.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/nectar.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/nectar_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/phial.js"
     },
     {
-      "featureId": "lothlorien:elven_rope",
+      "featureId": "tel_lothlorien:elven_rope",
       "pattern": "lothlorien_bp/scripts/pick_block.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/pick_block.js"
     },
     {
-      "featureId": "lothlorien:mallorn_heartwood_slab",
+      "featureId": "tel_lothlorien:mallorn_heartwood_slab",
       "pattern": "lothlorien_bp/scripts/pick_block.js"
     },
     {
-      "featureId": "lothlorien:mallorn_slab",
+      "featureId": "tel_lothlorien:mallorn_slab",
       "pattern": "lothlorien_bp/scripts/pick_block.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/planter_panels.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/rail_connections.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/rail_mender.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/rail_mender_rules.js"
     },
     {
-      "featureId": "lothlorien:renown",
+      "featureId": "tel_lothlorien:renown",
       "pattern": "lothlorien_bp/scripts/renown_game.js"
     },
     {
-      "featureId": "lothlorien:renown",
+      "featureId": "tel_lothlorien:renown",
       "pattern": "lothlorien_bp/scripts/renown_rules.js"
     },
     {
-      "featureId": "lothlorien:squirrel",
+      "featureId": "tel_lothlorien:squirrel",
       "pattern": "lothlorien_bp/scripts/squirrel.js"
     },
     {
-      "featureId": "lothlorien:squirrel",
+      "featureId": "tel_lothlorien:squirrel",
       "pattern": "lothlorien_bp/scripts/squirrel_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/cover_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/cover_support_data.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/support_motion.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/support_neighbor.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/support_policies.js"
     },
     {
-      "featureId": "lothlorien:swan",
+      "featureId": "tel_lothlorien:swan",
       "pattern": "lothlorien_bp/scripts/swan.js"
     },
     {
-      "featureId": "lothlorien:swan",
+      "featureId": "tel_lothlorien:swan",
       "pattern": "lothlorien_bp/scripts/swan_rules.js"
     },
     {
-      "featureId": "lothlorien:trading",
+      "featureId": "tel_lothlorien:trading",
       "pattern": "lothlorien_bp/scripts/trade.js"
     },
     {
-      "featureId": "lothlorien:trading",
+      "featureId": "tel_lothlorien:trading",
       "pattern": "lothlorien_bp/scripts/trade_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/tree_interaction_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/trees.js"
     },
     {
-      "featureId": "lothlorien:unicorn",
+      "featureId": "tel_lothlorien:unicorn",
       "pattern": "lothlorien_bp/scripts/unicorn.js"
     },
     {
-      "featureId": "lothlorien:unicorn",
+      "featureId": "tel_lothlorien:unicorn",
       "pattern": "lothlorien_bp/scripts/unicorn_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/use_guard.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_bridge.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_build.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_clear.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_geom.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_loop.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_planner.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_repair.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/warden_replace.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/warden_replace_rules.js"
     },
     {
-      "featureId": "lothlorien:quests",
+      "featureId": "tel_lothlorien:quests",
       "pattern": "lothlorien_bp/scripts/welcome.js"
     },
     {
-      "featureId": "lothlorien:white_deer",
+      "featureId": "tel_lothlorien:white_deer",
       "pattern": "lothlorien_bp/scripts/white_deer.js"
     },
     {
-      "featureId": "lothlorien:white_deer",
+      "featureId": "tel_lothlorien:white_deer",
       "pattern": "lothlorien_bp/scripts/white_deer_rules.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/worn_gifts.js"
     },
     {
@@ -441,394 +441,394 @@
       "reason": "Internal helpers shared by block scripts; no player feature of its own."
     },
     {
-      "featureId": "lothlorien:flower_garden",
-      "pattern": "lothlorien_bp/structures/lothlorien/flower_garden_01.mcstructure"
+      "featureId": "tel_lothlorien:flower_garden",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/flower_garden_01.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_east.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_east.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_north.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_north.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_south.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_south.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_west.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_west.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_east.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_east.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_north.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_north.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_south.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_south.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_west.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_west.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_east.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_east.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_north.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_north.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_south.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_south.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_west.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_west.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_white_east.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_east.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_white_north.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_north.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_white_south.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_south.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/banner_white_west.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_west.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/cushion_11.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_11.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/cushion_12.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_12.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/cushion_15.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_15.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/cushion_2.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_2.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/cushion_7.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_7.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_allium.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_allium.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_athelas.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_athelas.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_azure_bluet.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_azure_bluet.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_blue_orchid.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_blue_orchid.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_cornflower.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_cornflower.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_elanor.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_elanor.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_empty.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_empty.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_fern.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_fern.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_golden_fern.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_golden_fern.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_lily_of_the_valley.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_lily_of_the_valley.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_niphredil.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_niphredil.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_oxeye_daisy.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_oxeye_daisy.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_pink_tulip.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_pink_tulip.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/furnish/pot_white_tulip.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_white_tulip.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/mallorn_round_05.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/mallorn_round_05.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/mallorn_round_07.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/mallorn_round_07.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_02.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_02.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_03.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_03.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_06.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_06.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_08.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_08.mcstructure"
     },
     {
-      "featureId": "lothlorien:memorial",
-      "pattern": "lothlorien_bp/structures/lothlorien/memorial_leaf_feature_01.mcstructure"
+      "featureId": "tel_lothlorien:memorial",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/memorial_leaf_feature_01.mcstructure"
     },
     {
-      "featureId": "lothlorien:root_shrine",
-      "pattern": "lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure"
+      "featureId": "tel_lothlorien:root_shrine",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/root_shrine_01.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/balcony_braced.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/balcony_braced.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/central_mallorn_01.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/central_mallorn_01.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_a_north_bridge_7.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_a_north_bridge_7.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_a_south_bridge_9.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_a_south_bridge_9.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_b_east_bridge_13.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_b_east_bridge_13.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_b_south_bridge_15.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_b_south_bridge_15.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_b_west_bridge_11.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_b_west_bridge_11.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_c_east_bridge_9.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_east_bridge_9.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_c_north_bridge_7.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_north_bridge_7.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_c_south_bridge_11.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_south_bridge_11.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_c_west_bridge_13.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_west_bridge_13.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_d_east_bridge_15.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_d_east_bridge_15.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_d_north_bridge_9.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_d_north_bridge_9.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_d_west_bridge_7.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_d_west_bridge_7.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_e_east_bridge_13.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_e_east_bridge_13.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_e_north_bridge_11.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_e_north_bridge_11.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_f_east_bridge_7.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_f_east_bridge_7.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_f_south_bridge_9.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_f_south_bridge_9.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_node_f_west_bridge_15.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_f_west_bridge_15.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_tower_a_south_bridge_11.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_a_south_bridge_11.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_tower_a_west_bridge_13.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_a_west_bridge_13.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_tower_b_east_bridge_15.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_b_east_bridge_15.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_tower_b_north_bridge_7.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_b_north_bridge_7.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_tower_c_north_bridge_9.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_c_north_bridge_9.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/combo_tower_c_south_bridge_11.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_c_south_bridge_11.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/crown_central_a.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/crown_central_a.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/crown_central_b.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/crown_central_b.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/crown_large.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/crown_large.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/crown_medium.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/crown_medium.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/crown_nub.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/crown_nub.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/crown_small.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/crown_small.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/crown_tiny.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/crown_tiny.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/lookout_01.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/lookout_01.mcstructure"
     },
     {
-      "featureId": "lothlorien:great_mallorn",
-      "pattern": "lothlorien_bp/structures/lothlorien/village/railing_end.mcstructure"
+      "featureId": "tel_lothlorien:great_mallorn",
+      "pattern": "lothlorien_bp/structures/tel_lothlorien/village/railing_end.mcstructure"
     },
     {
-      "featureId": "lothlorien:harmony",
+      "featureId": "tel_lothlorien:harmony",
       "pattern": "lothlorien_bp/scripts/village_area.js"
     },
     {
-      "featureId": "lothlorien:elf",
+      "featureId": "tel_lothlorien:elf",
       "pattern": "lothlorien_bp/scripts/voice.js"
     },
     {
-      "featureId": "lothlorien:elven_warden",
+      "featureId": "tel_lothlorien:elven_warden",
       "pattern": "lothlorien_bp/scripts/voice.js"
     },
     {
-      "featureId": "lothlorien:elf",
+      "featureId": "tel_lothlorien:elf",
       "pattern": "lothlorien_bp/scripts/voice_rules.js"
     },
     {
-      "featureId": "lothlorien:elven_warden",
+      "featureId": "tel_lothlorien:elven_warden",
       "pattern": "lothlorien_bp/scripts/voice_rules.js"
     },
     {
-      "featureId": "lothlorien:memorial",
+      "featureId": "tel_lothlorien:memorial",
       "pattern": "lothlorien_bp/entities/memorial_sound.json"
     },
     {
-      "featureId": "lothlorien:memorial",
+      "featureId": "tel_lothlorien:memorial",
       "pattern": "lothlorien_rp/entity/memorial_sound.entity.json"
     },
     {
-      "featureId": "lothlorien:memorial",
+      "featureId": "tel_lothlorien:memorial",
       "pattern": "lothlorien_bp/scripts/memorial_seed.js"
     },
     {
-      "featureId": "lothlorien:root_shrine",
+      "featureId": "tel_lothlorien:root_shrine",
       "pattern": "lothlorien_bp/entities/shrine_sound.json"
     },
     {
-      "featureId": "lothlorien:root_shrine",
+      "featureId": "tel_lothlorien:root_shrine",
       "pattern": "lothlorien_rp/entity/shrine_sound.entity.json"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_debug.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_music.js"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_music_rules.js"
     },
     {
-      "featureId": "lothlorien:chrysalis",
+      "featureId": "tel_lothlorien:chrysalis",
       "pattern": "lothlorien_bp/scripts/chrysalis.js"
     },
     {
-      "featureId": "lothlorien:chrysalis",
+      "featureId": "tel_lothlorien:chrysalis",
       "pattern": "lothlorien_bp/scripts/chrysalis_rules.js"
     }
   ],
   "defaultSelfDrops": [
-    "lothlorien:mallorn_slab",
-    "lothlorien:mallorn_heartwood_slab"
+    "tel_lothlorien:mallorn_slab",
+    "tel_lothlorien:mallorn_heartwood_slab"
   ],
   "id": "lothlorien",
   "locale": "en_US",
   "name": "Lothlórien",
   "nativeForms": {
-    "lothlorien:elven_rope_hanging": "Hanging rope",
-    "lothlorien:great_mallorn_nut": "Planted Great Mallorn sprout",
-    "lothlorien:mallorn_acorn": "Mallorn sapling",
-    "lothlorien:mallorn_double_slab": "Double slab",
-    "lothlorien:mallorn_heartwood_double_slab": "Double slab",
-    "lothlorien:mallorn_heartwood_slab": "Single slab",
-    "lothlorien:mallorn_slab": "Single slab",
-    "lothlorien:western_corn": "Growing corn crop"
+    "tel_lothlorien:elven_rope_hanging": "Hanging rope",
+    "tel_lothlorien:great_mallorn_nut": "Planted Great Mallorn sprout",
+    "tel_lothlorien:mallorn_acorn": "Mallorn sapling",
+    "tel_lothlorien:mallorn_double_slab": "Double slab",
+    "tel_lothlorien:mallorn_heartwood_double_slab": "Double slab",
+    "tel_lothlorien:mallorn_heartwood_slab": "Single slab",
+    "tel_lothlorien:mallorn_slab": "Single slab",
+    "tel_lothlorien:western_corn": "Growing corn crop"
   },
   "phrasebooks": [
     {
@@ -836,70 +836,70 @@
         "combat_start": {
           "label": "Warden going into battle",
           "speakers": [
-            "lothlorien:elven_warden"
+            "tel_lothlorien:elven_warden"
           ]
         },
         "completion": {
           "label": "Accepting a finished task",
           "speakers": [
-            "lothlorien:elf"
+            "tel_lothlorien:elf"
           ]
         },
         "explain": {
           "label": "Loremaster explaining a lesson or request",
           "speakers": [
-            "lothlorien:elf"
+            "tel_lothlorien:elf"
           ]
         },
         "healing": {
           "label": "Healer giving a blessing",
           "speakers": [
-            "lothlorien:elf"
+            "tel_lothlorien:elf"
           ]
         },
         "opening_neutral": {
           "label": "Greeting a visitor",
           "speakers": [
-            "lothlorien:elf",
-            "lothlorien:elven_warden"
+            "tel_lothlorien:elf",
+            "tel_lothlorien:elven_warden"
           ]
         },
         "opening_warm": {
           "label": "Greeting a friend",
           "speakers": [
-            "lothlorien:elf",
-            "lothlorien:elven_warden"
+            "tel_lothlorien:elf",
+            "tel_lothlorien:elven_warden"
           ]
         },
         "refuse_speak": {
           "label": "Refusing a shunned visitor",
           "speakers": [
-            "lothlorien:elf",
-            "lothlorien:elven_warden"
+            "tel_lothlorien:elf",
+            "tel_lothlorien:elven_warden"
           ]
         },
         "task_taken": {
           "label": "Loremaster, when you take on a task",
           "speakers": [
-            "lothlorien:elf"
+            "tel_lothlorien:elf"
           ]
         },
         "thanks": {
           "label": "Warden thanking a visitor who slew its foe",
           "speakers": [
-            "lothlorien:elven_warden"
+            "tel_lothlorien:elven_warden"
           ]
         },
         "thanks_warm": {
           "label": "Warden thanking a friend who slew its foe",
           "speakers": [
-            "lothlorien:elven_warden"
+            "tel_lothlorien:elven_warden"
           ]
         },
         "trade_positive": {
           "label": "Accepting a trade",
           "speakers": [
-            "lothlorien:elf"
+            "tel_lothlorien:elf"
           ]
         }
       },
@@ -916,11 +916,11 @@
           "text": "Attested words and phrases from The Lord of the Rings, Unfinished Tales, The Letters of J.R.R. Tolkien, Sauron Defeated, The War of the Jewels, Parma Eldalamberon 17 and Vinyar Tengwar 44, as cited by Eldamo."
         }
       ],
-      "id": "lothlorien:sindarin",
+      "id": "tel_lothlorien:sindarin",
       "language": "Sindarin",
       "note": "Elves speak these lines aloud. Translations follow published scholarship on Tolkien's Elvish; the Neo-Sindarin lines are modern compositions and have not been reviewed by a Sindarin specialist.",
       "soundDefinitions": "lothlorien_rp/sounds/sound_definitions.json",
-      "soundEventPrefix": "lothlorien.voice.",
+      "soundEventPrefix": "tel_lothlorien.voice.",
       "source": "tools/audio/sindarin_voice/final/lines.json",
       "title": "Sindarin phrasebook",
       "translationLanguage": "English"
@@ -932,9 +932,9 @@
   "ruleValues": [
     {
       "constant": "FOOD_HEALTH",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/animal_food_rules.js",
-      "id": "lothlorien:rule/food-health",
+      "id": "tel_lothlorien:rule/food-health",
       "label": "Food Health",
       "member": "",
       "scale": 1,
@@ -942,9 +942,9 @@
     },
     {
       "constant": "FRIEND_FROM",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/harmony.js",
-      "id": "lothlorien:rule/friend-harmony",
+      "id": "tel_lothlorien:rule/friend-harmony",
       "label": "Friend Harmony",
       "member": "",
       "scale": 1,
@@ -952,9 +952,9 @@
     },
     {
       "constant": "THRESHOLDS",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/renown_rules.js",
-      "id": "lothlorien:rule/final-renown",
+      "id": "tel_lothlorien:rule/final-renown",
       "label": "Final Renown",
       "member": "/3",
       "scale": 1,
@@ -962,9 +962,9 @@
     },
     {
       "constant": "THRESHOLDS",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/renown_rules.js",
-      "id": "lothlorien:rule/trusted-renown",
+      "id": "tel_lothlorien:rule/trusted-renown",
       "label": "Trusted Renown",
       "member": "/2",
       "scale": 1,
@@ -972,9 +972,9 @@
     },
     {
       "constant": "COOLDOWN_TICKS",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/squirrel_rules.js",
-      "id": "lothlorien:rule/errand-cooldown",
+      "id": "tel_lothlorien:rule/errand-cooldown",
       "label": "Errand Cooldown",
       "member": "",
       "scale": 0.05,
@@ -982,9 +982,9 @@
     },
     {
       "constant": "MAX_TICKS",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/squirrel_rules.js",
-      "id": "lothlorien:rule/errand-timeout",
+      "id": "tel_lothlorien:rule/errand-timeout",
       "label": "Errand Timeout",
       "member": "",
       "scale": 0.05,
@@ -992,9 +992,9 @@
     },
     {
       "constant": "DEW_DROPS",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/dew_rules.js",
-      "id": "lothlorien:rule/dew-drops",
+      "id": "tel_lothlorien:rule/dew-drops",
       "label": "Dew Drops",
       "member": "",
       "scale": 1,
@@ -1002,9 +1002,9 @@
     },
     {
       "constant": "DEW_START",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/dew_rules.js",
-      "id": "lothlorien:rule/dew-start",
+      "id": "tel_lothlorien:rule/dew-start",
       "label": "Dew Start",
       "member": "",
       "scale": 1,
@@ -1012,9 +1012,9 @@
     },
     {
       "constant": "DEW_END",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/dew_rules.js",
-      "id": "lothlorien:rule/dew-end",
+      "id": "tel_lothlorien:rule/dew-end",
       "label": "Dew End",
       "member": "",
       "scale": 1,
@@ -1022,9 +1022,9 @@
     },
     {
       "constant": "CLOAK",
-      "featureId": "lothlorien:elven_cloak",
+      "featureId": "tel_lothlorien:elven_cloak",
       "file": "lothlorien_bp/scripts/gift_rules.js",
-      "id": "lothlorien:rule/cloak-still-seconds",
+      "id": "tel_lothlorien:rule/cloak-still-seconds",
       "label": "Stillness time",
       "member": "/stillTicks",
       "scale": 0.05,
@@ -1032,9 +1032,9 @@
     },
     {
       "constant": "BELT",
-      "featureId": "lothlorien:silver_belt",
+      "featureId": "tel_lothlorien:silver_belt",
       "file": "lothlorien_bp/scripts/gift_rules.js",
-      "id": "lothlorien:rule/belt-health-fraction",
+      "id": "tel_lothlorien:rule/belt-health-fraction",
       "label": "Health threshold",
       "member": "/healthFraction",
       "scale": 1,
@@ -1042,9 +1042,9 @@
     },
     {
       "constant": "PHIAL_LIGHT_LEVEL",
-      "featureId": "lothlorien:phial_of_galadriel",
+      "featureId": "tel_lothlorien:phial_of_galadriel",
       "file": "lothlorien_bp/scripts/gift_rules.js",
-      "id": "lothlorien:rule/phial-light",
+      "id": "tel_lothlorien:rule/phial-light",
       "label": "Light level",
       "member": "",
       "scale": 1,
@@ -1052,9 +1052,9 @@
     },
     {
       "constant": "PHIAL_SPIDER_RADIUS",
-      "featureId": "lothlorien:phial_of_galadriel",
+      "featureId": "tel_lothlorien:phial_of_galadriel",
       "file": "lothlorien_bp/scripts/gift_rules.js",
-      "id": "lothlorien:rule/phial-radius",
+      "id": "tel_lothlorien:rule/phial-radius",
       "label": "Spider radius",
       "member": "",
       "scale": 1,
@@ -1062,9 +1062,9 @@
     },
     {
       "constant": "MIRUVOR_COOLDOWN_TICKS",
-      "featureId": "lothlorien:miruvor",
+      "featureId": "tel_lothlorien:miruvor",
       "file": "lothlorien_bp/scripts/athelas.js",
-      "id": "lothlorien:rule/miruvor-cooldown",
+      "id": "tel_lothlorien:rule/miruvor-cooldown",
       "label": "Completed-sip cooldown",
       "member": "",
       "scale": 0.05,
@@ -1072,101 +1072,101 @@
     },
     {
       "constant": "EFFECTS",
-      "featureId": "lothlorien:athelas_salve",
+      "featureId": "tel_lothlorien:athelas_salve",
       "file": "lothlorien_bp/scripts/athelas.js",
-      "id": "lothlorien:rule/salve-regen",
+      "id": "tel_lothlorien:rule/salve-regen",
       "label": "Regeneration duration",
-      "member": "/lothlorien:salve/0/1",
+      "member": "/tel_lothlorien:salve/0/1",
       "scale": 0.05,
       "unit": "seconds"
     },
     {
       "constant": "EFFECTS",
-      "featureId": "lothlorien:miruvor",
+      "featureId": "tel_lothlorien:miruvor",
       "file": "lothlorien_bp/scripts/athelas.js",
-      "id": "lothlorien:rule/miruvor-regen",
+      "id": "tel_lothlorien:rule/miruvor-regen",
       "label": "Regeneration duration",
-      "member": "/lothlorien:miruvor/1/1",
+      "member": "/tel_lothlorien:miruvor/1/1",
       "scale": 0.05,
       "unit": "seconds"
     },
     {
       "constant": "EFFECTS",
-      "featureId": "lothlorien:miruvor",
+      "featureId": "tel_lothlorien:miruvor",
       "file": "lothlorien_bp/scripts/athelas.js",
-      "id": "lothlorien:rule/miruvor-speed",
+      "id": "tel_lothlorien:rule/miruvor-speed",
       "label": "Speed duration",
-      "member": "/lothlorien:miruvor/2/1",
+      "member": "/tel_lothlorien:miruvor/2/1",
       "scale": 0.05,
       "unit": "seconds"
     },
     {
-      "featureId": "lothlorien:bow",
+      "featureId": "tel_lothlorien:bow",
       "file": "lothlorien_bp/items/bow.json",
-      "id": "lothlorien:rule/bow-draw",
+      "id": "tel_lothlorien:rule/bow-draw",
       "label": "Full draw",
       "pointer": "/minecraft:item/components/minecraft:shooter/max_draw_duration",
       "scale": 1,
       "unit": "seconds"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/items/bow.json",
-      "id": "lothlorien:rule/bow-durability",
+      "id": "tel_lothlorien:rule/bow-durability",
       "label": "Bow Durability",
       "pointer": "/minecraft:item/components/minecraft:durability/max_durability",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/items/bow.json",
-      "id": "lothlorien:rule/bow-fuel",
+      "id": "tel_lothlorien:rule/bow-fuel",
       "label": "Bow Fuel",
       "pointer": "/minecraft:item/components/minecraft:fuel/duration",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/items/elven_cloak.json",
-      "id": "lothlorien:rule/cloak-durability",
+      "id": "tel_lothlorien:rule/cloak-durability",
       "label": "Cloak Durability",
       "pointer": "/minecraft:item/components/minecraft:durability/max_durability",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/items/elven_cloak.json",
-      "id": "lothlorien:rule/cloak-armor",
+      "id": "tel_lothlorien:rule/cloak-armor",
       "label": "Cloak Armor",
       "pointer": "/minecraft:item/components/minecraft:wearable/protection",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/items/miruvor.json",
-      "id": "lothlorien:rule/miruvor-sips",
+      "id": "tel_lothlorien:rule/miruvor-sips",
       "label": "Miruvor Sips",
       "pointer": "/minecraft:item/components/minecraft:durability/max_durability",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/items/lembas_wrapped.json",
-      "id": "lothlorien:rule/lembas-food",
+      "id": "tel_lothlorien:rule/lembas-food",
       "label": "Lembas Food",
       "pointer": "/minecraft:item/components/minecraft:food/nutrition",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/items/galadhrim_arrow.json",
-      "id": "lothlorien:rule/arrow-stack",
+      "id": "tel_lothlorien:rule/arrow-stack",
       "label": "Arrow Stack",
       "pointer": "/minecraft:item/components/minecraft:max_stack_size",
       "scale": 1,
@@ -1174,9 +1174,9 @@
     },
     {
       "constant": "TRUST_OFFERS",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/unicorn_rules.js",
-      "id": "lothlorien:rule/unicorn-offers",
+      "id": "tel_lothlorien:rule/unicorn-offers",
       "label": "Unicorn Offers",
       "member": "",
       "scale": 1,
@@ -1184,9 +1184,9 @@
     },
     {
       "constant": "OFFER_GAP_TICKS",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/unicorn_rules.js",
-      "id": "lothlorien:rule/unicorn-gap",
+      "id": "tel_lothlorien:rule/unicorn-gap",
       "label": "Unicorn Gap",
       "member": "",
       "scale": 0.05,
@@ -1194,102 +1194,102 @@
     },
     {
       "constant": "MAX_NECTAR",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/nectar_rules.js",
-      "id": "lothlorien:rule/nectar-stage",
+      "id": "tel_lothlorien:rule/nectar-stage",
       "label": "Nectar Stage",
       "member": "",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/entities/swan.json",
-      "id": "lothlorien:rule/swan-shed-min",
+      "id": "tel_lothlorien:rule/swan-shed-min",
       "label": "Swan Shed Min",
-      "pointer": "/minecraft:entity/component_groups/lothlorien:adult/minecraft:spawn_entity/entities/min_wait_time",
+      "pointer": "/minecraft:entity/component_groups/tel_lothlorien:adult/minecraft:spawn_entity/entities/min_wait_time",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/entities/swan.json",
-      "id": "lothlorien:rule/swan-shed-max",
+      "id": "tel_lothlorien:rule/swan-shed-max",
       "label": "Swan Shed Max",
-      "pointer": "/minecraft:entity/component_groups/lothlorien:adult/minecraft:spawn_entity/entities/max_wait_time",
+      "pointer": "/minecraft:entity/component_groups/tel_lothlorien:adult/minecraft:spawn_entity/entities/max_wait_time",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/entities/swan.json",
-      "id": "lothlorien:rule/swan-shed-count",
+      "id": "tel_lothlorien:rule/swan-shed-count",
       "label": "Swan Shed Count",
-      "pointer": "/minecraft:entity/component_groups/lothlorien:adult/minecraft:spawn_entity/entities/num_to_spawn",
+      "pointer": "/minecraft:entity/component_groups/tel_lothlorien:adult/minecraft:spawn_entity/entities/num_to_spawn",
       "scale": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:deer",
+      "featureId": "tel_lothlorien:deer",
       "file": "lothlorien_bp/entities/deer.json",
-      "id": "lothlorien:rule/deer-maturity",
+      "id": "tel_lothlorien:rule/deer-maturity",
       "label": "Maturity",
-      "pointer": "/minecraft:entity/component_groups/lothlorien:baby/minecraft:ageable/duration",
+      "pointer": "/minecraft:entity/component_groups/tel_lothlorien:baby/minecraft:ageable/duration",
       "scale": 1,
       "unit": "seconds"
     },
     {
-      "featureId": "lothlorien:swan",
+      "featureId": "tel_lothlorien:swan",
       "file": "lothlorien_bp/entities/swan.json",
-      "id": "lothlorien:rule/swan-maturity",
+      "id": "tel_lothlorien:rule/swan-maturity",
       "label": "Maturity",
-      "pointer": "/minecraft:entity/component_groups/lothlorien:baby/minecraft:ageable/duration",
+      "pointer": "/minecraft:entity/component_groups/tel_lothlorien:baby/minecraft:ageable/duration",
       "scale": 1,
       "unit": "seconds"
     },
     {
       "constant": "MIN_OPEN_WATER",
-      "featureId": "lothlorien:swan",
+      "featureId": "tel_lothlorien:swan",
       "file": "lothlorien_bp/scripts/swan_rules.js",
-      "id": "lothlorien:rule/swan-open-water",
+      "id": "tel_lothlorien:rule/swan-open-water",
       "label": "Swan Open Water",
       "unit": "units"
     },
     {
       "constant": "EFFECTS",
-      "featureId": "lothlorien:athelas_salve",
+      "featureId": "tel_lothlorien:athelas_salve",
       "file": "lothlorien_bp/scripts/athelas.js",
-      "id": "lothlorien:rule/salve-level",
+      "id": "tel_lothlorien:rule/salve-level",
       "label": "Salve Level",
-      "member": "/lothlorien:salve/0/2",
+      "member": "/tel_lothlorien:salve/0/2",
       "offset": 1,
       "unit": "effect level"
     },
     {
       "constant": "EFFECTS",
-      "featureId": "lothlorien:miruvor",
+      "featureId": "tel_lothlorien:miruvor",
       "file": "lothlorien_bp/scripts/athelas.js",
-      "id": "lothlorien:rule/miruvor-regen-level",
+      "id": "tel_lothlorien:rule/miruvor-regen-level",
       "label": "Miruvor Regen Level",
-      "member": "/lothlorien:miruvor/1/2",
+      "member": "/tel_lothlorien:miruvor/1/2",
       "offset": 1,
       "unit": "effect level"
     },
     {
       "constant": "EFFECTS",
-      "featureId": "lothlorien:miruvor",
+      "featureId": "tel_lothlorien:miruvor",
       "file": "lothlorien_bp/scripts/athelas.js",
-      "id": "lothlorien:rule/miruvor-speed-level",
+      "id": "tel_lothlorien:rule/miruvor-speed-level",
       "label": "Miruvor Speed Level",
-      "member": "/lothlorien:miruvor/2/2",
+      "member": "/tel_lothlorien:miruvor/2/2",
       "offset": 1,
       "unit": "effect level"
     },
     {
       "constant": "BELT",
-      "featureId": "lothlorien:silver_belt",
+      "featureId": "tel_lothlorien:silver_belt",
       "file": "lothlorien_bp/scripts/gift_rules.js",
-      "id": "lothlorien:rule/belt-level",
+      "id": "tel_lothlorien:rule/belt-level",
       "label": "Belt Level",
       "member": "/amplifier",
       "offset": 1,
@@ -1297,65 +1297,65 @@
     },
     {
       "constant": "SIZE",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/great_mallorn_rules.js",
-      "id": "lothlorien:rule/tree-width",
+      "id": "tel_lothlorien:rule/tree-width",
       "label": "Tree Width",
       "unit": "units"
     },
     {
       "constant": "SIZE_Y",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/great_mallorn_rules.js",
-      "id": "lothlorien:rule/tree-height",
+      "id": "tel_lothlorien:rule/tree-height",
       "label": "Tree Height",
       "unit": "units"
     },
     {
       "constant": "ROOT_DEPTH",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/great_mallorn_rules.js",
-      "id": "lothlorien:rule/tree-roots",
+      "id": "tel_lothlorien:rule/tree-roots",
       "label": "Tree Roots",
       "unit": "units"
     },
     {
       "constant": "MIN_LIGHT",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/great_mallorn_rules.js",
-      "id": "lothlorien:rule/tree-growth-light",
+      "id": "tel_lothlorien:rule/tree-growth-light",
       "label": "Tree Growth Light",
       "unit": "units"
     },
     {
       "constant": "MAX_GROWTH",
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/crop_rules.js",
-      "id": "lothlorien:rule/corn-stages",
+      "id": "tel_lothlorien:rule/corn-stages",
       "label": "Corn Stages",
       "offset": 1,
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/crop_rules.js",
-      "id": "lothlorien:rule/corn-min-light",
+      "id": "tel_lothlorien:rule/corn-min-light",
       "label": "Corn Min Light",
       "pattern": "if \\(light >= (\\d+)\\) return base \\* 0\\.3;",
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/crop_rules.js",
-      "id": "lothlorien:rule/corn-bonemeal-min",
+      "id": "tel_lothlorien:rule/corn-bonemeal-min",
       "label": "Corn Bonemeal Min",
       "pattern": "return (\\d+) \\+ Math\\.floor\\(r \\* 4\\);",
       "unit": "units"
     },
     {
-      "featureId": "lothlorien:growing",
+      "featureId": "tel_lothlorien:growing",
       "file": "lothlorien_bp/scripts/crop_rules.js",
-      "id": "lothlorien:rule/corn-bonemeal-max",
+      "id": "tel_lothlorien:rule/corn-bonemeal-max",
       "label": "Corn Bonemeal Max",
       "offset": 1,
       "pattern": "return 2 \\+ Math\\.floor\\(r \\* (\\d+)\\);",
@@ -1363,18 +1363,18 @@
     },
     {
       "constant": "THRESHOLDS",
-      "featureId": "lothlorien:renown",
+      "featureId": "tel_lothlorien:renown",
       "file": "lothlorien_bp/scripts/renown_rules.js",
-      "id": "lothlorien:rule/welcome-renown",
+      "id": "tel_lothlorien:rule/welcome-renown",
       "label": "Welcome threshold",
       "member": "/1",
       "unit": "Renown"
     },
     {
       "constant": "HOME_RADIUS",
-      "featureId": "lothlorien:chrysalis",
+      "featureId": "tel_lothlorien:chrysalis",
       "file": "lothlorien_bp/scripts/chrysalis_rules.js",
-      "id": "lothlorien:rule/chrysalis-home",
+      "id": "tel_lothlorien:rule/chrysalis-home",
       "label": "Chrysalis Butterfly Home Radius",
       "member": "",
       "scale": 1,
@@ -1384,15 +1384,15 @@
   "schemaVersion": 2,
   "settingBindings": [
     {
-      "behaviorId": "lothlorien:mallorn_boat/setting",
-      "featureId": "lothlorien:mallorn_boat",
-      "name": "lothlorien:pretty_boats"
+      "behaviorId": "tel_lothlorien:mallorn_boat/setting",
+      "featureId": "tel_lothlorien:mallorn_boat",
+      "name": "tel_lothlorien:pretty_boats"
     }
   ],
   "structureBindings": [
     {
-      "featureId": "lothlorien:root_shrine",
-      "file": "lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure",
+      "featureId": "tel_lothlorien:root_shrine",
+      "file": "lothlorien_bp/structures/tel_lothlorien/root_shrine_01.mcstructure",
       "id": "root-shrine",
       "location": "Among the roots beside the shrine.",
       "name": "Root-shrine container"
@@ -1402,357 +1402,357 @@
     {
       "evidence": [
         {
-          "path": "lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure",
-          "sha256": "899333fd5462971eecd809b6f0b999241f8d68c7dac4359ead5d044bf1a54d80"
+          "path": "lothlorien_bp/structures/tel_lothlorien/root_shrine_01.mcstructure",
+          "sha256": "d54feeb052304069741f88e8f463afe2bf31e0a607f848f1c431349144d281c1"
         }
       ],
-      "featureId": "lothlorien:root_shrine",
+      "featureId": "tel_lothlorien:root_shrine",
       "purpose": "container",
-      "table": "lothlorien_bp/loot_tables/chests/root_shrine.json",
+      "table": "lothlorien_bp/loot_tables/tel/lothlorien/chests/root_shrine.json",
       "variant": "chest"
     },
     {
       "evidence": [
         {
-          "path": "lothlorien_bp/structures/lothlorien/flower_garden_01.mcstructure",
-          "sha256": "23ba904472c55d54490fae37fa6134ec72309382318ceadb87599c1426a09f65"
+          "path": "lothlorien_bp/structures/tel_lothlorien/flower_garden_01.mcstructure",
+          "sha256": "c39a384a7d2187d0872941b774e3305ee7502d8b84d2d0c00838d303c06a7ec0"
         }
       ],
-      "featureId": "lothlorien:flower_garden",
+      "featureId": "tel_lothlorien:flower_garden",
       "purpose": "container",
-      "table": "lothlorien_bp/loot_tables/chests/flower_garden.json",
+      "table": "lothlorien_bp/loot_tables/tel/lothlorien/chests/flower_garden.json",
       "variant": "barrel"
     },
     {
       "evidence": [
         {
-          "path": "lothlorien_bp/loot_tables/chests/mallorn_flet.json",
-          "sha256": "522d47014f3c0b665d290cb98e6f9befceb0e2d755808041c3e8c6c0cd00d5c8"
+          "path": "lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json",
+          "sha256": "5e928adb5e10d6ccd4e2955cb8ca5395c030caca3234072c3a103034506af7cf"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_east.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_east.mcstructure",
           "sha256": "ff22b55884c4e7e21eb2edff269440e6a90d4e393d98941936128cba2b9ad788"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_north.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_north.mcstructure",
           "sha256": "c38bde7ed4d98aefbf92cbcdb0a500b8054969fa9aa04c39a9723876b643b1ee"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_south.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_south.mcstructure",
           "sha256": "28901ca5ae4780c5ca8e1dd4cbd5cc547172e604ab12a1532822c25d8d00890a"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_healer_west.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_healer_west.mcstructure",
           "sha256": "c891d490dffae8e51e97a60fabb9cc3aefb93de689b132564fcf9e15be316dae"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_east.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_east.mcstructure",
           "sha256": "274a7f55479667b59d70b35171827a3d0e2015ef804162abd5b31d2fa30ffc76"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_north.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_north.mcstructure",
           "sha256": "fd679398ac340b747c09b260c61eb0695270b41c6df8f4deecb30a67ea9647d0"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_south.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_south.mcstructure",
           "sha256": "947e48518a5350fbf875e5643d5216c9203aa99680045fa2a28c650e1e2b3c7b"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_lightblue_west.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_lightblue_west.mcstructure",
           "sha256": "c5afb5f0ccf53f94937d46881fcff27bbb9d8bf514e830fb34c8c363afb281d7"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_east.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_east.mcstructure",
           "sha256": "6ec20c1b35619198c696fb5fddd2261e8b7b6209b5f0def10c3f20f73e18c883"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_north.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_north.mcstructure",
           "sha256": "4275a12d40a51df183be23b0b5291d8979ccef6baa2f9f0e7d0ebc0515284792"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_south.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_south.mcstructure",
           "sha256": "b758242ac2a40bdf1cf8b06ca38e88c624574ebebcd37d651d724d08fe524b22"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_watch_west.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_watch_west.mcstructure",
           "sha256": "feb685852591876216e63c2572ce06d04bb21f85318f1465a1f44fe1e58cdecf"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_white_east.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_east.mcstructure",
           "sha256": "f39695a25592c4b5b2839f62d407e57f675378e2014340405a314d2d7747aa7d"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_white_north.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_north.mcstructure",
           "sha256": "86d89da2bbb60f5bcfd911f6d7c8307ce06d1babca1b2ba65d7b1aa10094f74a"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_white_south.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_south.mcstructure",
           "sha256": "9de6d81bcd819dcc775514f6c2788b8d5be1b747495dd55288a9ea08b0b528d7"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/banner_white_west.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/banner_white_west.mcstructure",
           "sha256": "b2687b71eb6bf9cca1eaece2187dca1ede09ff60222913083cd7444d7befed29"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_11.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_11.mcstructure",
           "sha256": "acb3b5fd2e44ec2b91e51dc75e1549b3e646bb24f4678068a36ba11d71d4e2d5"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_12.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_12.mcstructure",
           "sha256": "36d4b157eb22cce816647a229dcb5b73845c3140935f4974203433572c4b037f"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_15.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_15.mcstructure",
           "sha256": "d8fbbea944120be2ec429ad1c778fcaa66322ea006b61299021829f5fd6a1434"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_2.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_2.mcstructure",
           "sha256": "a0e1498e5e7b76007e3644c9daee47ccbc135ddb6881906ae6e3974a1868d324"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/cushion_7.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/cushion_7.mcstructure",
           "sha256": "4ec3bb6ebfcbc825339126d08c3a6810a89012f29d33783ac394e01e23213414"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_allium.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_allium.mcstructure",
           "sha256": "3ad26b65649d5fa542b74ac4742838de2aff8c0d34f5429f45d7ebd0fc501c62"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_athelas.mcstructure",
-          "sha256": "70370ef28477f15ac817c2a8a79f61bc25f6c620c5f1057e3426b5265717f50d"
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_athelas.mcstructure",
+          "sha256": "3094b81d23bb39e31b299bbfcb68d06d95a6437eff0b883f527fdcedb20ae413"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_azure_bluet.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_azure_bluet.mcstructure",
           "sha256": "30f3132e38e8e25d7dd89bd08f0503697b5c5d7eadfa09315b3659f5b37b97f9"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_blue_orchid.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_blue_orchid.mcstructure",
           "sha256": "9b4f758cf2f37c9ac9fc69601d5aa71a2a6dc3c9d23fd4f485b905e1c8319163"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_cornflower.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_cornflower.mcstructure",
           "sha256": "b7bc5cc0451acb8b0eaf58fe8af65c1216b990fc8359bc3af37be782f20543d8"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_elanor.mcstructure",
-          "sha256": "50b9afaaa2548a98fbfed5f7b29f674db3cf9b1e870c7b05d5e3731e0c70bc80"
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_elanor.mcstructure",
+          "sha256": "ff4dd1380507c8d89565336e01f001b9ccb286f2d56eb111cc72f137f1655145"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_empty.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_empty.mcstructure",
           "sha256": "a55d542058852d47d5f2f8d3fc05e3c6d85510302ea11441817f9123f2a76538"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_fern.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_fern.mcstructure",
           "sha256": "294e420dc7432f6fa1b51276f0b9d1355dbb23a707570d9e9e446b43e0cbfdea"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_golden_fern.mcstructure",
-          "sha256": "076d7b47203cb57df1b32d477802cf02053a0a38beb5a0137881b3e85b1f52ec"
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_golden_fern.mcstructure",
+          "sha256": "e50e74f926a570cb59ad738732fd479a906a9a0528a541c4070dbeb350d94b82"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_lily_of_the_valley.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_lily_of_the_valley.mcstructure",
           "sha256": "fd947dcea8dff0264da50ca698fb6772f64fe8b0264aa08ca08237c1e85781bb"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_niphredil.mcstructure",
-          "sha256": "b14dd433d5a213f62611fd3bbd6397c3a360dc65bada598c8992c1bff1b21293"
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_niphredil.mcstructure",
+          "sha256": "a310ec458cc281a4ff1714b444272a0c50bd644c60445367a68a73241ae735a3"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_oxeye_daisy.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_oxeye_daisy.mcstructure",
           "sha256": "34debdaf16546215cd796dd16b3bcf440bd660dde816b804aaaff2c8e7daf6fb"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_pink_tulip.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_pink_tulip.mcstructure",
           "sha256": "d0ccafad711cf9669042ed85ea17abf9d0beb24bdc1e112334ae62c7e291454e"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/furnish/pot_white_tulip.mcstructure",
+          "path": "lothlorien_bp/structures/tel_lothlorien/furnish/pot_white_tulip.mcstructure",
           "sha256": "f7253a1c6e5c53939f98a69b3cd0985c4305a456cb686607f3f2a09a74ac82d8"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_round_05.mcstructure",
-          "sha256": "7b84c9d5ce5dd0998bbfcb407e55b2aaf3e3a4745013c0ffec60538f9c74f3f2"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_round_05.mcstructure",
+          "sha256": "4199e3bd7f7916f3f5331823632217659405c635d2e189f92c2cf45ed999afea"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_round_07.mcstructure",
-          "sha256": "f5e258eff57712c65e568a67d286d3f2698e85f6547adc61b58737acc6879628"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_round_07.mcstructure",
+          "sha256": "cb9931d9aecf8f02971a7d089c5897d770b92464eb791ecdefaf62cae6922a14"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_02.mcstructure",
-          "sha256": "c6d3c7f72acd5e7bc2b8f1b522ea547296817a03d02d9cb15a25d97795ae2716"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_02.mcstructure",
+          "sha256": "589de7a3741e20a9ffbfc7d3a00bf430727f40bb21cc11aaec60b0f79d4a8028"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_03.mcstructure",
-          "sha256": "0ae39be24e5915655d8413a90302d60361d18d66a0ee793e50396fdc11fe4275"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_03.mcstructure",
+          "sha256": "a86119d3479fc40a8bd36c016bba89612a9cd34d19b26cfc82261427ea1b54f3"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_06.mcstructure",
-          "sha256": "520939173b9ac63152d36531899145c3c0d51e246fe89f56514e215165bf51c9"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_06.mcstructure",
+          "sha256": "329532ad58f5b90bed1407761d987689d7160907449e5cf95bdaaa73b5df62c7"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/mallorn_roundplain_08.mcstructure",
-          "sha256": "28aff41294a05a319bd0a23fb83b7ef52cbc567f67032711638d76b138f9d3a5"
+          "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_08.mcstructure",
+          "sha256": "c58dff8fba82998569b0282bf78e2c06cf9f941ccd6395e84c7229865f44e18c"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/balcony_braced.mcstructure",
-          "sha256": "364f377f36f30f91bf2869f9211b1e0eb6597a93114c0b116cd6b055802e87dc"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/balcony_braced.mcstructure",
+          "sha256": "bc7c8fb2a3b84da540107cf67e087b9a2492d499e73f8db90a2c82ebdfda8168"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/central_mallorn_01.mcstructure",
-          "sha256": "e41aed87b4095079b67254c8dc13e24429667b9e9c6a3f1a5dadbc794eb94706"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/central_mallorn_01.mcstructure",
+          "sha256": "8a86d418338b9ee3ede3f6ee4dd4efa9ac32b55a11e84b5d49cfcfaef2a63b50"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_a_north_bridge_7.mcstructure",
-          "sha256": "07a0f11389f0843ffc67a584fb8a05ebca1bdbd58db98468b1ddb6da0ed16ee5"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_a_north_bridge_7.mcstructure",
+          "sha256": "59bb457bb35204cfb207096cbc233a81e7f326cef685b028aa41c83b349d9a69"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_a_south_bridge_9.mcstructure",
-          "sha256": "67e897733bbe01d4e476ed8da720bad68102cde06b56e186b2795738103f2303"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_a_south_bridge_9.mcstructure",
+          "sha256": "c2d312082a7f67871d80a6ddd6d6c9c96d139cb326895651882a80c0381f9271"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_b_east_bridge_13.mcstructure",
-          "sha256": "344c3bf9563371150d9a370c1e368120e974a3139f550f90b678368b07e29e02"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_b_east_bridge_13.mcstructure",
+          "sha256": "1266cc97910bc149cb106440396765ef96ebfb7dcd058b0ddf3a34a33d3269b5"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_b_south_bridge_15.mcstructure",
-          "sha256": "0270d3f05a0906c5a24c9186535a378d4df9fc8520358ac5744f10e433d91520"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_b_south_bridge_15.mcstructure",
+          "sha256": "8ff8fed7d75d21e0d05ed8d497b60fc67cac9353d83474c7d6179f83751763af"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_b_west_bridge_11.mcstructure",
-          "sha256": "fab54afd61d353376555460ad45e4182ea3c0f6413d8410b6c6656cc578ad9b9"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_b_west_bridge_11.mcstructure",
+          "sha256": "fe877529b531ec3dd80c0aed4301c7b367f5b7e590742871835e124ea207a65c"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_c_east_bridge_9.mcstructure",
-          "sha256": "f651c4671277f040aa67a9fa26f4d041a2ac127537b090a6b3af191516e8fbb6"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_east_bridge_9.mcstructure",
+          "sha256": "39777b390d6a614194cf7fdfd185bdcbd4542899ed1188a6b9e95622cef44be3"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_c_north_bridge_7.mcstructure",
-          "sha256": "75a7a6e684b4480b2ff9fed65dd75bdc0f03d9f6f5f79c195ac80d4c0bd98590"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_north_bridge_7.mcstructure",
+          "sha256": "dc5f33fe8a1a662c5d1790e3cb1d0cbe4f4858c95572f38dc0a643e355b81ca4"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_c_south_bridge_11.mcstructure",
-          "sha256": "5ec5e3bcb8da9b87fcdf0a89a408c2ca89be470ffe5fd6e772507c7de51a9c68"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_south_bridge_11.mcstructure",
+          "sha256": "eb96e55507fafabb4084e1c9ce13aad01df817f14d546dafa9c616fa8f9a7c8e"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_c_west_bridge_13.mcstructure",
-          "sha256": "678576c8f4c846c8ee13b2bca1b4595f4ce0f6ab13aeb06847b35222c23c9686"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_c_west_bridge_13.mcstructure",
+          "sha256": "8ea259959d8705ad2d784903e8f8f8c9ec98b450e0c303ba4837f13738a919e0"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_d_east_bridge_15.mcstructure",
-          "sha256": "2f24b4b84564ce00b2762ed9c5f439a9883aefe1856a303e123b7e1da64b74e0"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_d_east_bridge_15.mcstructure",
+          "sha256": "529eee6888a5710bda8cbe600ddbf316dc994ca6be1150417875f37b00bcfab1"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_d_north_bridge_9.mcstructure",
-          "sha256": "cc9f80eebb35119cec075ce1363e70948a6adde5065597b8d8cd1e2cad5d8cf8"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_d_north_bridge_9.mcstructure",
+          "sha256": "f2b898d1921f201711c15820aecfa4c54433c1037285096a9daa6fc762cdc4af"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_d_west_bridge_7.mcstructure",
-          "sha256": "6ae37bcb0614062243070746b832e7654ba455d842e61de4e0e5cfd45a879745"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_d_west_bridge_7.mcstructure",
+          "sha256": "5341ce6e5d59c83824fcf2d37684609f90ea8afd757f472ca7c1bdd1f2239f6e"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_e_east_bridge_13.mcstructure",
-          "sha256": "c7b6845bf0cd610effc2ef576655c524e5046bc44a482b1652e019d8b9267b16"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_e_east_bridge_13.mcstructure",
+          "sha256": "2a6929a96951e2183278fbe124ec70d36bc14ccc6e8b85d4086ab182591243c8"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_e_north_bridge_11.mcstructure",
-          "sha256": "b3ac8a0519e35891af72afc21e793cfe25b15829bc42c57ad5c61c73e7db234e"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_e_north_bridge_11.mcstructure",
+          "sha256": "6924a7670f6d9092102c727bb243bf0f8edab19e85fa877bb1c42573c02af064"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_f_east_bridge_7.mcstructure",
-          "sha256": "09d51013f7e08f6af6e70f408a2179e6c8ca711b4a1af6c9d166bf936239d078"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_f_east_bridge_7.mcstructure",
+          "sha256": "97bf1ebdab876109735c21d9c4b2fb92bb6ea0057975385efee9a58ca19b99dc"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_f_south_bridge_9.mcstructure",
-          "sha256": "c019383e4ee18d4d7ba2cfe9be9c03c05c284045b84920c0947e21cde8f3b999"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_f_south_bridge_9.mcstructure",
+          "sha256": "53e12165e863e527d5b71c11ff4957cc6d6179b80b4b56a0c92cd1376fe6a6c8"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_node_f_west_bridge_15.mcstructure",
-          "sha256": "8b05ab2af850c78f60885554a1f5bf70110437106b0873cdfd71dea959cfca7e"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_node_f_west_bridge_15.mcstructure",
+          "sha256": "74c1dad5f96f807d8c7fb2a8357b0651b4752d9a037856f4a37d39b1aab28b76"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_a_south_bridge_11.mcstructure",
-          "sha256": "e3d2c0ad7a6ecf8e6070e0129a8d3840c2935d41f40e480ba8ab29383e7f931d"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_a_south_bridge_11.mcstructure",
+          "sha256": "0852e09cfd8bf5e12a4d26637fe3f225921ec815b651b917ca2e5043acb6a9fb"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_a_west_bridge_13.mcstructure",
-          "sha256": "d70fe6590e1b9e4f71b6da93d16e3cbaf015ee567a9b4527dd2582e12b3f3db8"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_a_west_bridge_13.mcstructure",
+          "sha256": "4fd8a42e6372991e070e62ac60ff9aeb2a1df3cfcc1963260baf300d0b78aae7"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_b_east_bridge_15.mcstructure",
-          "sha256": "592a6e9bd51a62ce27b50605fe1fced8ee47cea6656b666c93b0f0f2a44c05f6"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_b_east_bridge_15.mcstructure",
+          "sha256": "ece7cbb4c3aea94b7555bfa6797ac22f1cbddc5128c85d3061b4e31640b9596d"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_b_north_bridge_7.mcstructure",
-          "sha256": "b11bdd43b81aabf7f5f87a37268f7fb2458e34399318820729f00de09f248a58"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_b_north_bridge_7.mcstructure",
+          "sha256": "e00c47fae9a706ba95fd10897a629df7ab20c508109797cce4b51b25f908115c"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_c_north_bridge_9.mcstructure",
-          "sha256": "212d20bef5729f02ca41ca54f505cc5a4850adff1e3e4a52c2f1046e38aab121"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_c_north_bridge_9.mcstructure",
+          "sha256": "6ea882d137e58679d8593c772dcfbffc97ca59b2d0aa844aa4cb4a50c4a6ab23"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/combo_tower_c_south_bridge_11.mcstructure",
-          "sha256": "8b54df1b2d69906a454242721132640c6f74aed0e335aa933941f95c2b8a4eba"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/combo_tower_c_south_bridge_11.mcstructure",
+          "sha256": "9803d30363a4d19eda942faaf6aa0f6e86e5c1cfeea3a3d93b2bcaa8af7d838d"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_central_a.mcstructure",
-          "sha256": "20b4520d7e394be044397d6321f8d7af18bb48f0da0763db4336dbd399b3d992"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_central_a.mcstructure",
+          "sha256": "dc59dd59bd24067be8eb8a331e13e98126d0a4f8713547ef5481ee25030e8c90"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_central_b.mcstructure",
-          "sha256": "4f8de8e895f5ae50e40330cf7120f4956bc5bdbd69d59b7a49a10fecc647bd56"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_central_b.mcstructure",
+          "sha256": "46e6929e4ac3335106996ef0b0bbff007f5c2644dedb3eb2d4fc1b834556ad72"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_large.mcstructure",
-          "sha256": "cfd12ad7f7f01cd280cf98a4edb8e206f2ce7207163f77ca23b665c82db53bbe"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_large.mcstructure",
+          "sha256": "026b2f83797f938cf8bc7fb9c9430f763799f6b8b2154e53e62fb1ad4997aa10"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_medium.mcstructure",
-          "sha256": "b0a651caed2dff283dbad6c729a06fea11666f16821a40e70de224aa51e62229"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_medium.mcstructure",
+          "sha256": "0892f84bee02978e990381d83ea7e879e7b3fb5461cec1ce89f20fda2e212589"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_nub.mcstructure",
-          "sha256": "e923d840a04029eecf7592480487ea149e0311d675df2e7324bf17c5a2876169"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_nub.mcstructure",
+          "sha256": "b61c9fd3a347c0f86f308b8c968660b898d825df4419854899190d96fff2bcab"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_small.mcstructure",
-          "sha256": "f774c6273549b4682cfb2665ae9c871e7ad1ca9091cf49b515e8354c643b803c"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_small.mcstructure",
+          "sha256": "eea930d7f22f13c04a39bdf4f7a3091e51997c2d3efc0cfa8af90015612452a4"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/crown_tiny.mcstructure",
-          "sha256": "ec82c037bb1d57afa1356f623c3b7b5647f047357f4bf003fae444b04f8720b4"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/crown_tiny.mcstructure",
+          "sha256": "6d205f0e60e2a734f737fa69791950cd6a2c70e67d22370aaf40ed7c73e22e34"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/lookout_01.mcstructure",
-          "sha256": "2476b7e5c97012a532b78286f47d5cd3a38a4f90f2235f8a2e6269750660d4af"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/lookout_01.mcstructure",
+          "sha256": "03308ff793a956429a3cd2e240e1733c0f892856a3477a3feff8df93e3b0176e"
         },
         {
-          "path": "lothlorien_bp/structures/lothlorien/village/railing_end.mcstructure",
-          "sha256": "da548628a00772238a7dbd30298a8c1535b3227dbc69f1cdf1e126f361499f45"
+          "path": "lothlorien_bp/structures/tel_lothlorien/village/railing_end.mcstructure",
+          "sha256": "8dc5fa0eec651c6ac51e2fa80fae6aebe3065800c0c1c11b0c56e370dc6b9e05"
         }
       ],
-      "featureId": "lothlorien:great_mallorn",
+      "featureId": "tel_lothlorien:great_mallorn",
       "purpose": "container",
-      "table": "lothlorien_bp/loot_tables/chests/mallorn_flet.json",
+      "table": "lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json",
       "variant": "flet chest"
     },
     {
       "evidence": [
         {
           "path": "lothlorien_bp/entities/squirrel.json",
-          "sha256": "762ecf3afa19df135c12197718347f03b841bf2eb2963536b798b3acbed65367"
+          "sha256": "c993291c31e724f8f2e8dbc18b8c7b08de762a729a720710cc9667029a7a3171"
         },
         {
           "path": "lothlorien_bp/scripts/squirrel.js",
-          "sha256": "07c061325f7fa35cca7786e98a95e03eb093a0c8af92172b272f68993da33812"
+          "sha256": "f6b4ea2348108323d5b7cbdbde2b180faf0214e8306f4d91e85e6eb1ab626102"
         },
         {
           "path": "lothlorien_bp/scripts/squirrel_rules.js",
-          "sha256": "37f9c52465942869f3d2df4e9bfc76419c4f8d717fbd185d0d0731ed1ee0fb24"
+          "sha256": "def6b6e544fd9543379fef5ad006584ca1abe198ddf20d38b8d4f83d36639384"
         }
       ],
-      "featureId": "lothlorien:squirrel",
+      "featureId": "tel_lothlorien:squirrel",
       "purpose": "production",
-      "table": "lothlorien_bp/loot_tables/gifts/squirrel.json",
+      "table": "lothlorien_bp/loot_tables/tel/lothlorien/gifts/squirrel.json",
       "variant": "errand gift"
     }
   ]

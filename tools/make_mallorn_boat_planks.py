@@ -9,7 +9,7 @@ midship (bottom + two side planks), and a bow and a stern section, each a child 
 two side planks turned in to meet at a stem post, a bottom turned 45 degrees, and at the bow a swan neck of three
 elements. Same palette, same paddles, same box-UV packer as the stepped model; painted in each cube's LOCAL
 coordinates (the cubes are rotated). The owner chose this as the default (2026-10-01); the stepped model is the
-opt-in "Prettier boats" pack setting (render controller `controller.render.lothlorien.mallorn_boat`).
+opt-in "Prettier boats" pack setting (render controller `controller.render.tel_lothlorien.mallorn_boat`).
 """
 import argparse
 import json
@@ -146,7 +146,7 @@ def paint(kind, face, l, size, cube):
 
 
 # ---------------------------------------------------------------- outputs
-def build(stern_mid=MID, ident="geometry.lothlorien.mallorn_boat"):
+def build(stern_mid=MID, ident="geometry.tel_lothlorien.mallorn_boat"):
     """stern_mid > MID: the chest-boat hull, its straight midship 2 longer towards the stern so the chest sits further
     back (owner's choice, 2026-10-01)."""
     bones = [("hull", c) for c in mid_section(stern_mid)]
@@ -201,7 +201,7 @@ def main():
         paths = [os.path.join(out, f) for f in ("mallorn_boat.geo.json", "mallorn_boat.png")]
     else:
         paths = [os.path.join(stepped.RP, "models", "entity", "mallorn_boat.geo.json"),
-                 os.path.join(stepped.RP, "textures", "entity", "mallorn_boat.png")]
+                 os.path.join(stepped.RP, "textures", "tel/lothlorien/entity", "mallorn_boat.png")]
     with open(paths[0], "w", encoding="utf-8", newline="\n") as f:
         json.dump(geo, f, indent=2)
         f.write("\n")

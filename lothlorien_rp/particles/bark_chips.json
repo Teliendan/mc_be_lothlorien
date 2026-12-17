@@ -2,10 +2,10 @@
   "format_version": "1.10.0",
   "particle_effect": {
     "description": {
-      "identifier": "lothlorien:bark_chips",
+      "identifier": "tel_lothlorien:bark_chips",
       "basic_render_parameters": {
         "material": "particles_alpha",
-        "texture": "textures/blocks/mallorn_log_side"
+        "texture": "textures/tel/lothlorien/blocks/mallorn_log_side"
       }
     },
     "components": {

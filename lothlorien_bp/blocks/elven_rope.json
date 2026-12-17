@@ -2,12 +2,12 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:elven_rope",
+      "identifier": "tel_lothlorien:elven_rope",
       "menu_category": {
         "category": "none"
       },
       "states": {
-        "lothlorien:face": [
+        "tel_lothlorien:face": [
           "north",
           "south",
           "east",
@@ -47,10 +47,10 @@
       "minecraft:sound": {
         "sound": "grass"
       },
-      "minecraft:geometry": "geometry.lothlorien.elven_rope",
+      "minecraft:geometry": "geometry.tel_lothlorien.elven_rope",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:elven_rope",
+          "texture": "tel_lothlorien:elven_rope",
           "render_method": "alpha_test",
           "ambient_occlusion": 0.0
         }
@@ -58,13 +58,13 @@
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "all"
         ]
       },
-      "minecraft:loot": "loot_tables/blocks/elven_rope.json",
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/elven_rope.json",
       "minecraft:liquid_detection": {
         "detection_rules": [
           {
@@ -82,7 +82,7 @@
     },
     "permutations": [
       {
-        "condition": "q.block_state('lothlorien:face') == 'north'",
+        "condition": "q.block_state('tel_lothlorien:face') == 'north'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -94,7 +94,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:face') == 'west'",
+        "condition": "q.block_state('tel_lothlorien:face') == 'west'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -106,7 +106,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:face') == 'south'",
+        "condition": "q.block_state('tel_lothlorien:face') == 'south'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -118,7 +118,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:face') == 'east'",
+        "condition": "q.block_state('tel_lothlorien:face') == 'east'",
         "components": {
           "minecraft:transformation": {
             "rotation": [

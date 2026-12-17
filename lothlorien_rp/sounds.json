@@ -1,22 +1,22 @@
 {
   "entity_sounds": {
     "entities": {
-      "lothlorien:shrine_sound": {
+      "tel_lothlorien:shrine_sound": {
         "events": {
-          "ambient": { "sound": "ambient.lothlorien.shrine", "volume": 0.5, "pitch": 1.0 }
+          "ambient": { "sound": "ambient.tel_lothlorien.shrine", "volume": 0.5, "pitch": 1.0 }
         }
       },
-      "lothlorien:memorial_sound": {
+      "tel_lothlorien:memorial_sound": {
         "events": {
-          "ambient": { "sound": "ambient.lothlorien.memorial", "volume": 0.5, "pitch": 1.0 }
+          "ambient": { "sound": "ambient.tel_lothlorien.memorial", "volume": 0.5, "pitch": 1.0 }
         }
       },
-      "lothlorien:butterfly": {
+      "tel_lothlorien:butterfly": {
         "events": {
           "eat": ""
         }
       },
-      "lothlorien:deer": {
+      "tel_lothlorien:deer": {
         "volume": 1.0,
         "pitch": [
           0.9,
@@ -25,7 +25,7 @@
         "events": {
           "eat": "mob.horse.eat",
           "ambient": {
-            "sound": "mob.lothlorien.deer.ambient",
+            "sound": "mob.tel_lothlorien.deer.ambient",
             "volume": 0.6,
             "pitch": [0.95, 1.05]
           },
@@ -66,7 +66,7 @@
           }
         }
       },
-      "lothlorien:white_deer": {
+      "tel_lothlorien:white_deer": {
         "volume": 1.0,
         "pitch": [
           0.9,
@@ -75,7 +75,7 @@
         "events": {
           "eat": "mob.horse.eat",
           "ambient": {
-            "sound": "mob.lothlorien.deer.ambient",
+            "sound": "mob.tel_lothlorien.deer.ambient",
             "volume": 0.6,
             "pitch": [0.95, 1.05]
           },
@@ -91,7 +91,7 @@
           }
         }
       },
-      "lothlorien:songbird": {
+      "tel_lothlorien:songbird": {
         "volume": 0.8,
         "pitch": [
           1.3,
@@ -100,7 +100,7 @@
         "events": {
           "eat": "mob.parrot.eat",
           "ambient": {
-            "sound": "mob.lothlorien.songbird.ambient",
+            "sound": "mob.tel_lothlorien.songbird.ambient",
             "volume": 0.45,
             "pitch": [0.96, 1.04]
           },
@@ -116,7 +116,7 @@
           }
         }
       },
-      "lothlorien:swan": {
+      "tel_lothlorien:swan": {
         "volume": 0.9,
         "pitch": [
           0.7,
@@ -125,7 +125,7 @@
         "events": {
           "eat": "",
           "ambient": {
-            "sound": "mob.lothlorien.swan.ambient",
+            "sound": "mob.tel_lothlorien.swan.ambient",
             "volume": 0.5,
             "pitch": [0.95, 1.05]
           },
@@ -137,7 +137,7 @@
           }
         }
       },
-      "lothlorien:squirrel": {
+      "tel_lothlorien:squirrel": {
         "volume": 0.7,
         "pitch": [
           1.5,
@@ -158,7 +158,7 @@
           }
         }
       },
-      "lothlorien:unicorn": {
+      "tel_lothlorien:unicorn": {
         "volume": 1.0,
         "pitch": [
           1.0,
@@ -185,10 +185,10 @@
           }
         }
       },
-      "lothlorien:elf": {
+      "tel_lothlorien:elf": {
         "events": {
           "haggle.yes": {
-            "sound": "lothlorien.voice.trade_positive",
+            "sound": "tel_lothlorien.voice.trade_positive",
             "volume": 0.7,
             "pitch": 1.0
           }
@@ -199,7 +199,7 @@
   "interactive_sounds": {
     "entity_sounds": {
       "entities": {
-        "lothlorien:unicorn": {
+        "tel_lothlorien:unicorn": {
           "volume": 0.45,
           "pitch": [
             1.0,
@@ -223,7 +223,7 @@
   },
   "individual_named_sounds": {
     "sounds": {
-      "ambient.lothlorien.forest.additions": { "sound": "ambient.lothlorien.forest.additions", "volume": 1, "pitch": 1.0 }
+      "ambient.tel_lothlorien.forest.additions": { "sound": "ambient.tel_lothlorien.forest.additions", "volume": 1, "pitch": 1.0 }
     }
   }
 }

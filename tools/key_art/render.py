@@ -5,7 +5,7 @@ import numpy as np, soft3d
 import scene as scene2
 from PIL import Image
 
-S = 'mods/lothlorien/lothlorien_bp/structures/lothlorien/'
+S = 'mods/lothlorien/lothlorien_bp/structures/tel_lothlorien/'
 W = os.environ.get('KEY_ART_DIR', 'temp/key_art')
 
 
@@ -37,7 +37,7 @@ def shoot(cfg):
     for layer, kind, x, y, z in cfg.get('plants', []):
         scene2.cross(layer, x, y, z, kind)
     for layer, x, y, z, amount, facing in cfg.get('litter', []):
-        scene2.add_blocks(layer, {(0, 0, 0): ('lothlorien:mallorn_leaf_carpet', {'lothlorien:amount': amount,
+        scene2.add_blocks(layer, {(0, 0, 0): ('tel_lothlorien:mallorn_leaf_carpet', {'tel_lothlorien:amount': amount,
                           'minecraft:cardinal_direction': facing})}, x, y, z)
     geo = scene2.write()
     atlas = soft3d.load(f'{W}/atlas2.png')

@@ -13,12 +13,12 @@ test("antler block: a permutation for every floor, ceiling and wall placement; n
     assert.ok(conds.some((c) => c.includes(`block_face') == '${d}'`) && !c.includes("'up'") && !c.includes("'down'")), `wall ${d}`);
   }
   const geo = (frag) => b.permutations.filter((p) => p.condition.includes(frag)).map((p) => p.components["minecraft:geometry"]);
-  assert.ok(geo("'down'").every((g) => g === "geometry.lothlorien.deer_antler_ceiling"));
+  assert.ok(geo("'down'").every((g) => g === "geometry.tel_lothlorien.deer_antler_ceiling"));
   assert.ok(b.permutations.filter((p) => !p.condition.includes("'up'") && !p.condition.includes("'down'"))
-    .every((p) => p.components["minecraft:geometry"] === "geometry.lothlorien.deer_antler_wall"));
+    .every((p) => p.components["minecraft:geometry"] === "geometry.tel_lothlorien.deer_antler_wall"));
   assert.ok(!b.components["minecraft:placement_filter"], "placeable on any block, like an item frame");
   assert.equal(b.components["minecraft:tick"], undefined, "support uses events without scheduled polling");
-  assert.ok(b.components["lothlorien:motion_support"], "production motion tracking is installed");
+  assert.ok(b.components["tel_lothlorien:motion_support"], "production motion tracking is installed");
 });
 
 test("antler support: opposite side of the clicked face", () => {
@@ -45,11 +45,11 @@ test("antler drop: only on ground blocks, never on litter; one list feature with
 test("antler drop: one solo placement attempt per site; about 1 in 16 chunks", () => {
   const f = (n) => readJson(`../lothlorien_bp/features/${n}.json`);
   const rule = readJson("../lothlorien_bp/feature_rules/deer_antler_drop_feature_rules.json")["minecraft:feature_rules"];
-  assert.equal(rule.description.places_feature, "lothlorien:deer_antler_drop_feature");
+  assert.equal(rule.description.places_feature, "tel_lothlorien:deer_antler_drop_feature");
   const scatter = f("deer_antler_drop_feature")["minecraft:scatter_feature"];
   assert.equal(rule.distribution.iterations, 1, "one site attempt per selected chunk");
   assert.equal(scatter.iterations, 1, "one antler attempt per site, never a batch");
-  assert.equal(scatter.places_feature, "lothlorien:deer_antler_feature");
+  assert.equal(scatter.places_feature, "tel_lothlorien:deer_antler_feature");
   assert.ok(f("deer_antler_feature")["minecraft:single_block_feature"], "the scatter places the list feature");
   // 1/64 was too rare to find (owner: none seen in several forests)
   const perChunk = rule.distribution.scatter_chance.numerator / rule.distribution.scatter_chance.denominator;
@@ -58,9 +58,9 @@ test("antler drop: one solo placement attempt per site; about 1 in 16 chunks", (
 
 test("antler: bucks' item is a block placer and flet chests can hold exactly one", () => {
   const item = readJson("../lothlorien_bp/items/deer_antler.json")["minecraft:item"].components;
-  assert.equal(item["minecraft:block_placer"].block, "lothlorien:deer_antler");
-  const chest = readJson("../lothlorien_bp/loot_tables/chests/mallorn_flet.json");
-  const e = chest.pools.flatMap((p) => p.entries).find((x) => x.name === "lothlorien:deer_antler");
+  assert.equal(item["minecraft:block_placer"].block, "tel_lothlorien:deer_antler");
+  const chest = readJson("../lothlorien_bp/loot_tables/tel/lothlorien/chests/mallorn_flet.json");
+  const e = chest.pools.flatMap((p) => p.entries).find((x) => x.name === "tel_lothlorien:deer_antler");
   assert.ok(e, "antler in chest");
   assert.equal(e.functions[0].count, 1);
 });

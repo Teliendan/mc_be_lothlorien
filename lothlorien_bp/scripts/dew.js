@@ -6,15 +6,15 @@ import { noteDeed } from "./deeds.js";
 import { captureUse, liveUse, readBlock } from "./deferred_use.js";
 import { swingArm } from "./swing.js";
 
-// Morning dew (TECHNICAL_NOTES.md "Nectar, morning dew and Star canopy") on the Mallorn ground covers (leaf litter, blossoms). The bool state `lothlorien:dew` is set
+// Morning dew (TECHNICAL_NOTES.md "Nectar, morning dew and Star canopy") on the Mallorn ground covers (leaf litter, blossoms). The bool state `tel_lothlorien:dew` is set
 // by random tick in the morning window under Mallorn leaves (appear chance falls, dry chance rises across the window) and
 // dried with certainty by the first random tick outside it (leftover dew vanishes during the day; a visible dewy
 // patch can always be collected, at any time). A glass bottle on dewy cover
 // starts a Dew bottle (durability item, damage = missing drops); each further use adds a drop; at 8 drops it becomes a
 // Bottle of morning dew. Rules: dew_rules.js.
-const DEW = "lothlorien:dew";
-const DEW_BOTTLE = "lothlorien:dew_bottle";
-const MORNING_DEW = "lothlorien:morning_dew";
+const DEW = "tel_lothlorien:dew";
+const DEW_BOTTLE = "tel_lothlorien:dew_bottle";
+const MORNING_DEW = "tel_lothlorien:morning_dew";
 
 let dayTick, dayTime;
 function timeOfDayNow() {
@@ -23,7 +23,7 @@ function timeOfDayNow() {
 }
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("lothlorien:dew_cover", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:dew_cover", {
     onRandomTick({ block, dimension }) {
       const dewy = block.permutation.getState(DEW) === true;
       const time = timeOfDayNow();
@@ -59,7 +59,7 @@ function collect(player, block, slot) {
   if (completed) noteDeed(player, "dew"); // the recipes' JSON `unlock` fires on the new bottle by itself
   block.dimension.playSound("bucket.fill_water", block.center(), { pitch: 1.8 });
   const { x, y, z } = block.location;
-  block.dimension.spawnParticle("lothlorien:dew_drops", { x: x + 0.5, y: y + 0.1, z: z + 0.5 });
+  block.dimension.spawnParticle("tel_lothlorien:dew_drops", { x: x + 0.5, y: y + 0.1, z: z + 0.5 });
 }
 
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {

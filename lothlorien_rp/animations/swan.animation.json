@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.lothlorien.swan.idle": {
+    "animation.tel_lothlorien.swan.idle": {
       "loop": true,
       "bones": {
         "neck": {
@@ -27,7 +27,7 @@
         }
       }
     },
-    "animation.lothlorien.swan.walk": {
+    "animation.tel_lothlorien.swan.walk": {
       "loop": true,
       "anim_time_update": "query.modified_distance_moved",
       "bones": {
@@ -54,7 +54,7 @@
         }
       }
     },
-    "animation.lothlorien.swan.swim": {
+    "animation.tel_lothlorien.swan.swim": {
       "loop": true,
       "bones": {
         "body": {
@@ -80,7 +80,7 @@
         }
       }
     },
-    "animation.lothlorien.swan.shake": {
+    "animation.tel_lothlorien.swan.shake": {
       "animation_length": 1.35,
       "bones": {
         "body": {

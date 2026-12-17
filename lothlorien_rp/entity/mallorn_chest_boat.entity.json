@@ -2,26 +2,26 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:mallorn_chest_boat",
+      "identifier": "tel_lothlorien:mallorn_chest_boat",
       "materials": {
         "default": "entity"
       },
       "textures": {
-        "default": "textures/entity/mallorn_chest_boat",
-        "pretty": "textures/entity/mallorn_boat_pretty",
+        "default": "textures/tel/lothlorien/entity/mallorn_chest_boat",
+        "pretty": "textures/tel/lothlorien/entity/mallorn_boat_pretty",
         "chest": "textures/entity/boat/chest_boat_oak"
       },
       "geometry": {
-        "default": "geometry.lothlorien.mallorn_chest_boat",
-        "pretty": "geometry.lothlorien.mallorn_boat_pretty",
-        "chest": "geometry.lothlorien.mallorn_boat_chest",
-        "chest_pretty": "geometry.lothlorien.mallorn_boat_chest_pretty"
+        "default": "geometry.tel_lothlorien.mallorn_chest_boat",
+        "pretty": "geometry.tel_lothlorien.mallorn_boat_pretty",
+        "chest": "geometry.tel_lothlorien.mallorn_boat_chest",
+        "chest_pretty": "geometry.tel_lothlorien.mallorn_boat_chest_pretty"
       },
       "scripts": {
         "pre_animation": [
           "variable.row = math.lerp(variable.row ?? 0, (query.has_rider && query.ground_speed > 0.3) ? 1 : 0, math.min(1, query.delta_time * 4));",
           "variable.paddle = (variable.paddle ?? 0) + query.delta_time * variable.row * 330;",
-          "variable.hits = query.property('lothlorien:hits');",
+          "variable.hits = query.property('tel_lothlorien:hits');",
           "variable.wobble_t = (variable.hits != (variable.hits_seen ?? variable.hits)) ? 0 : (variable.wobble_t ?? 1) + query.delta_time;",
           "variable.hits_seen = variable.hits;"
         ],
@@ -32,13 +32,13 @@
         ]
       },
       "animations": {
-        "turn": "animation.lothlorien.mallorn_boat.turn",
-        "row": "animation.lothlorien.mallorn_boat.row",
-        "wobble": "animation.lothlorien.mallorn_boat.wobble"
+        "turn": "animation.tel_lothlorien.mallorn_boat.turn",
+        "row": "animation.tel_lothlorien.mallorn_boat.row",
+        "wobble": "animation.tel_lothlorien.mallorn_boat.wobble"
       },
       "render_controllers": [
-        "controller.render.lothlorien.mallorn_boat",
-        "controller.render.lothlorien.mallorn_boat_chest"
+        "controller.render.tel_lothlorien.mallorn_boat",
+        "controller.render.tel_lothlorien.mallorn_boat_chest"
       ]
     }
   }

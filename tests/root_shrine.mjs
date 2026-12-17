@@ -14,7 +14,7 @@ const get = (x, y, z) => blocks.get(key(x, y, z));
 const room = { x0: -1, x1: 3, y0: -1, y1: 5, z0: -7, z1: -1 };
 const walk = checkWalk(get, room, {
   walkable: (n) => ["minecraft:moss_block", "minecraft:grass_block"].includes(n),
-  collision: (b) => ["lothlorien:niphredil", "lothlorien:elanor"].includes(b?.name) ? null : defaultCollision(b),
+  collision: (b) => ["tel_lothlorien:niphredil", "tel_lothlorien:elanor"].includes(b?.name) ? null : defaultCollision(b),
   must: [SHRINE.entrance, SHRINE.offering, SHRINE.cacheStand].map(([x, y, z]) => ({ x, y, z })),
 });
 assert.deepEqual(walk.violations.filter((v) => ["headroom", "disconnected"].includes(v.rule)), [], "standing entrance → offering → cache route");
@@ -32,7 +32,7 @@ for (const x of [0, 2]) {
 }
 assert.equal(get(3, 2, -2)?.name, "minecraft:wall_banner");
 assert.equal(get(3, 2, -2)?.states.facing_direction, 4, "banner faces west into the shrine");
-assert.equal(get(4, 2, -2)?.name, "lothlorien:mallorn_wood", "banner is fixed to the inner root wall behind it");
+assert.equal(get(4, 2, -2)?.name, "tel_lothlorien:mallorn_wood", "banner is fixed to the inner root wall behind it");
 assert.equal(get(3, 1, -2)?.name, "minecraft:air", "banner's lower cloth hangs freely");
 assert.equal(get(3, -1, -2)?.name, "minecraft:moss_block", "floor candle group has soil support beside the mat");
 assert.equal(get(-2, 1, -2)?.name, "minecraft:air", "chest lid opens");
@@ -40,7 +40,7 @@ assert.equal(get(-1, 0, -2)?.name, "minecraft:air", "standing access beside cach
 assert.equal(get(-1, 1, -2)?.name, "minecraft:air", "standing headroom beside cache");
 
 // Every new above-ground root is continuously connected to the original trunk (face adjacency).
-const isWood = (b) => ["lothlorien:mallorn_log", "lothlorien:mallorn_wood"].includes(b?.name);
+const isWood = (b) => ["tel_lothlorien:mallorn_log", "tel_lothlorien:mallorn_wood"].includes(b?.name);
 const lowestRoot = Math.min(...[...blocks].filter(([, b]) => isWood(b)).map(([k]) => Number(k.split(",")[1])));
 for (const [k, b] of blocks) {
   const [x, y, z] = k.split(",").map(Number);
@@ -55,7 +55,7 @@ for (const [k, b] of blocks) {
       "foundation stays beneath the existing floor footprint");
   }
 }
-assert.equal(get(-3, lowestRoot, -2)?.name, "lothlorien:mallorn_log", "buried buttress roots remain wood");
+assert.equal(get(-3, lowestRoot, -2)?.name, "tel_lothlorien:mallorn_log", "buried buttress roots remain wood");
 const seen = new Set([key(1, 7, 1)]), queue = [[1, 7, 1]];
 for (let i = 0; i < queue.length; i++) {
   const [x, y, z] = queue[i];
@@ -68,11 +68,11 @@ for (const [k, b] of blocks) {
   const [x, y, z] = k.split(",").map(Number);
   if (isWood(b) && x >= -3 && x <= 5 && z >= -7 && z <= 0 && y >= 3 && y <= 6)
     assert.ok(seen.has(k), `root/shoulder is attached to trunk: ${k}`);
-  if (b.name === "lothlorien:mallorn_leaves") assert.equal(b.states["lothlorien:persistent"], true);
+  if (b.name === "tel_lothlorien:mallorn_leaves") assert.equal(b.states["tel_lothlorien:persistent"], true);
   if (b.name === "minecraft:air") assert.ok(y >= 0 && y <= 3 && z >= -7 && z <= 0 && x >= -2 && x <= 4, `only recess/approach, altar niche and banner pocket carved: ${k}`);
 }
-assert.ok([...blocks].some(([k, b]) => Number(k.split(",")[1]) >= 30 && b.name === "lothlorien:mallorn_leaves"), "complete crown ships");
-assert.deepEqual(shrine.entities.map((e) => e.id), ["lothlorien:shrine_sound"], "uninhabited: only the invisible sound source");
+assert.ok([...blocks].some(([k, b]) => Number(k.split(",")[1]) >= 30 && b.name === "tel_lothlorien:mallorn_leaves"), "complete crown ships");
+assert.deepEqual(shrine.entities.map((e) => e.id), ["tel_lothlorien:shrine_sound"], "uninhabited: only the invisible sound source");
 const voice = shrine.entities[0], cell = (dy) => shrine.blocks.get(`${Math.floor(voice.x)},${Math.floor(voice.y) + dy},${Math.floor(voice.z)}`)?.name;
 assert.equal(cell(0), "minecraft:air", "sound source hangs in the open room");
 assert.ok(cell(1) && cell(1) !== "minecraft:air", "sound source sits right under the root ceiling");
@@ -87,19 +87,19 @@ const anchorIndex = (anchorPos[0] * SHRINE.size[1] + anchorPos[1]) * SHRINE.size
 assert.equal(pal.block_palette[nbt.structure.block_indices[0][anchorIndex]].name, "minecraft:jigsaw");
 const anchorData = pal.block_position_data[String(anchorIndex)].block_entity_data;
 assert.equal(anchorData.name, TRUNK_ANCHOR, "shrine uses the same rotation/ground anchor as the other giants");
-assert.equal(anchorData.final_state, "lothlorien:mallorn_log", "worldgen replaces the buried connector with a root");
+assert.equal(anchorData.final_state, "tel_lothlorien:mallorn_log", "worldgen replaces the buried connector with a root");
 assert.equal(anchorData.target_pool, "minecraft:empty", "shrine is a complete single piece");
 assert.deepEqual([anchorData.x, anchorData.y, anchorData.z], anchorPos);
 const potPos = [1, 2, 0].map((v, i) => v + SHRINE.offset[i]);
 const potIndex = (potPos[0] * SHRINE.size[1] + potPos[1]) * SHRINE.size[2] + potPos[2];
 const potData = pal.block_position_data[String(potIndex)].block_entity_data;
 assert.equal(potData.id, "DecoratedPot", "offering uses native pot data, not a chest");
-assert.deepEqual(potData.item, { Count: 1, Damage: 0, Name: "lothlorien:morning_dew", WasPickedUp: 0 }, "one full dew bottle is inside the vase");
+assert.deepEqual(potData.item, { Count: 1, Damage: 0, Name: "tel_lothlorien:morning_dew", WasPickedUp: 0 }, "one full dew bottle is inside the vase");
 assert.deepEqual([potData.x, potData.y, potData.z], potPos, "pot data uses template-local coordinates");
 assert.equal(potData.Items, undefined, "native pot stores a single item compound rather than chest slots");
 assert.equal(potData.LootTable, undefined, "fixed offering cannot roll some other loot");
 const stackPot = toMcstructure(new Map([["0,0,0", {
-  name: "minecraft:decorated_pot", states: {}, potItem: { name: "lothlorien:morning_dew", count: 4 },
+  name: "minecraft:decorated_pot", states: {}, potItem: { name: "tel_lothlorien:morning_dew", count: 4 },
 }]]), [1, 1, 1], [0, 0, 0]);
 assert.equal(readNbt(stackPot.buffer).structure.palette.default.block_position_data["0"].block_entity_data.item.Count, 4,
   "native item Count is a numeric byte, not a boolean");
@@ -129,8 +129,8 @@ assert.deepEqual(books[0].entries[0].functions, [
   { function: "set_count", count: 1 },
   { function: "specific_enchants", enchants: [{ id: "mending", level: 1 }] },
 ], "exactly one Mending I book");
-assert.deepEqual(encoded.buffer, readFileSync(new URL("../lothlorien_bp/structures/lothlorien/root_shrine_01.mcstructure", import.meta.url)), "shipped file matches generator");
-assert.deepEqual(rootShrineLoot(), JSON.parse(readFileSync(new URL("../lothlorien_bp/loot_tables/chests/root_shrine.json", import.meta.url), "utf8")));
+assert.deepEqual(encoded.buffer, readFileSync(new URL("../lothlorien_bp/structures/tel_lothlorien/root_shrine_01.mcstructure", import.meta.url)), "shipped file matches generator");
+assert.deepEqual(rootShrineLoot(), JSON.parse(readFileSync(new URL("../lothlorien_bp/loot_tables/tel/lothlorien/chests/root_shrine.json", import.meta.url), "utf8")));
 const worldgen = (kind) => JSON.parse(readFileSync(new URL(`../lothlorien_bp/worldgen/${kind}/tree_grid_shrine.json`, import.meta.url), "utf8"));
 const pool = worldgen("template_pools")["minecraft:template_pool"];
 assert.deepEqual(pool.elements, giantMallornPool()["minecraft:template_pool"].elements.filter((e) => e.element.location === SHRINE.id.replace(":", "/")), "the shrine pool holds the shrine element of the mixed pool");
@@ -138,6 +138,6 @@ const structure = worldgen("structures")["minecraft:jigsaw"];
 assert.equal(structure.start_pool, pool.description.identifier);
 assert.equal(structure.start_jigsaw_name, anchorData.name);
 assert.equal(structure.start_height.value.absolute, -SHRINE.offset[1], "shrine floor shares the existing ground alignment");
-assert.deepEqual(structure.biome_filters, [{ test: "has_biome_tag", value: "lothlorien" }]);
+assert.deepEqual(structure.biome_filters, [{ test: "has_biome_tag", value: "tel_lothlorien" }]);
 assert.deepEqual(toMcstructure(buildRootShrine().blocks, SHRINE.size, SHRINE.offset, placeEntities(shrine.entities, SHRINE.offset)).buffer, encoded.buffer, "deterministic prototype");
 console.log("ok   root shrine: walkable ground-level room, supported decor/rewards, deterministic full tree; legacy mixed-pool weight retained, dense selection covered by the tree-grid test");

@@ -16,12 +16,12 @@ export const FLOOR_H = 16; // lower deck above the nominal ground
 export const LEVEL_H = 8; // upper deck of a two-level node above its lower deck
 export const CROWN_AT = 5; // the crown jigsaw sits CROWN_AT layers above the highest deck: crown box starts at deck + 6,
 //                            above the headroom (3) and the top of the highest arch box (rise 2: deck + 5)
-export const DECK_NAME = "lothlorien:village_deck";
-export const DECK_HI_NAME = "lothlorien:village_deck_hi"; // upper-level connectors of two-level nodes: parent role only
-export const CROWN_NAME = "lothlorien:village_crown";
-export const ANCHOR_NAME = "lothlorien:village_anchor";
-export const LANTERN = "lothlorien:elven_lantern";
-export const SLAB = "lothlorien:mallorn_slab";
+export const DECK_NAME = "tel_lothlorien:village_deck";
+export const DECK_HI_NAME = "tel_lothlorien:village_deck_hi"; // upper-level connectors of two-level nodes: parent role only
+export const CROWN_NAME = "tel_lothlorien:village_crown";
+export const ANCHOR_NAME = "tel_lothlorien:village_anchor";
+export const LANTERN = "tel_lothlorien:elven_lantern";
+export const SLAB = "tel_lothlorien:mallorn_slab";
 // THE rail block of every walkway, platform, balcony and plug. The engine drops some fence links when it places a
 // structure (cause: engine, not the templates), so the owner may pick another rail block: change it here only.
 // writeRails() stores `minecraft:connection_*` states, which only fence-like blocks have.
@@ -166,7 +166,7 @@ const PLUS = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 const ROUND5 = (() => { const c = []; for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) if (!(Math.abs(x) === 2 && Math.abs(z) === 2)) c.push([x, z]); return c; })();
 const SQUARE3 = (() => { const c = []; for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) c.push([x, z]); return c; })();
 const TRUNKS = { plus: { cells: PLUS, r: 1 }, square3: { cells: SQUARE3, r: 1 }, round5: { cells: ROUND5, r: 2 } };
-const leafBlock = () => ({ name: B.leaves, states: { "lothlorien:persistent": false } });
+const leafBlock = () => ({ name: B.leaves, states: { "tel_lothlorien:persistent": false } });
 export const RING = (() => { // the 16 cells around the 3x3 trunk, clockwise from the NW corner
   const r = [];
   for (let x = -2; x <= 2; x++) r.push([x, -2]);
@@ -380,7 +380,7 @@ export function buildTree({ levels, trunk = "plus", seed, pool, upPool, rope = f
   hooks.late?.({ ...ctx, dressed });
   // the leaf cap (phase 3, no stub trees): the trunk top is a rounded cap of leaves round the jigsaw cell (layers +4 ring, +5 section and ring). With a crown placed on top it is the
   // collar of the crown; where the crown jigsaw is refused (a neighbour's crown box is in the way, nothing fits) the tree still ends in a cap, at most deck + 5 high.
-  { const rC = central ? 2 : 1, capLeaf = { name: B.leaves, states: { "lothlorien:persistent": true } };
+  { const rC = central ? 2 : 1, capLeaf = { name: B.leaves, states: { "tel_lothlorien:persistent": true } };
     for (let x = -rC - 1; x <= rC + 1; x++) for (let z = -rC - 1; z <= rC + 1; z++) {
       const d = Math.max(Math.abs(x), Math.abs(z)), corner = Math.abs(x) === rC + 1 && Math.abs(z) === rC + 1;
       for (const y of [topY + 4, topY + 5]) {

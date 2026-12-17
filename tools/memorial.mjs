@@ -9,9 +9,9 @@ import { siteFeature } from "./site_feature.mjs";
 // The feature drops template entities, so the top pillar log is the look-alike `memorial_seed` (scripts/memorial_seed.js).
 // /place feature found no memorial_feature while nothing placed it (owner, 2026-10-28); the site rule makes it known.
 export const MEMORIAL_FEATURE = Object.freeze({
-  id: "lothlorien:memorial_leaf_feature_01", size: [11, 9, 15], offset: [5, 3, 7], groundLevel: 3, clear: 4,
-  feature: "lothlorien:memorial_feature", adjustmentRadius: 0,
-  seed: "lothlorien:memorial_seed", seedAt: [0, 4, 3],
+  id: "tel_lothlorien:memorial_leaf_feature_01", size: [11, 9, 15], offset: [5, 3, 7], groundLevel: 3, clear: 4,
+  feature: "tel_lothlorien:memorial_feature", adjustmentRadius: 0,
+  seed: "tel_lothlorien:memorial_seed", seedAt: [0, 4, 3],
   soil: { depth: 3, ring1: 0, ring2: false, seed: 23 },
 });
 export function memorialFeature() {
@@ -24,7 +24,7 @@ export const MEMORIAL_FILES = Object.freeze({
   feature: "features/memorial_feature.json",
 });
 
-const L = "lothlorien:", M = "minecraft:";
+const L = "tel_lothlorien:", M = "minecraft:";
 const key = (x, y, z) => `${x},${y},${z}`;
 
 export function buildMemorial() {
@@ -69,7 +69,7 @@ export function buildMemorial() {
   ]) for (const [i, [x, z]] of patch.entries()) {
     put(x, 0, z, M + "grass_block");
     put(x, 1, z, i === 1 ? M + "lily_of_the_valley" : L + "niphredil",
-      i === 1 ? {} : { "lothlorien:on_grass": false });
+      i === 1 ? {} : { "tel_lothlorien:on_grass": false });
     flowers.push([x, 1, z]);
   }
   // Straight silver marker with a small golden cap. The owner rejected

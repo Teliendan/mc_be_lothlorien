@@ -57,14 +57,14 @@ SINGLE_WOOD_SHAPES = {prefix + part for prefix in ("mallorn_", "mallorn_heartwoo
                      for part in ("slab", "stairs")}
 
 
-SUPPORT = "lothlorien:motion_support"
+SUPPORT = "tel_lothlorien:motion_support"
 # Where each mount looks for its support (minecraft:neighbor_change). The component without this JSON would be told
 # about all six directions, so every supported block declares its own. Doors: the upper half's support is two cells
 # down and never matches; the engine's multiblock handles it.
 NEIGHBOR_DIRECTIONS = {"floor": ["down"], "door": ["down"], "ceiling": ["up"], "face": ["all"], "rope": ["all"]}
 
 
-LEGACY = "lothlorien:motion_support_native"  # before 1.26.70: list-filtered plants had a component without random tick
+LEGACY = "tel_lothlorien:motion_support_native"  # before 1.26.70: list-filtered plants had a component without random tick
 
 
 def set_support_component(components, mount):
@@ -117,7 +117,7 @@ def keep_base_custom_components(block):
     """A permutation that lists custom components REPLACES the base list in its states (Microsoft Learn, custom
     components; seen in game on the Starstone Spike Trap, Bedrock 1.26.65, 2026-11-29). Repeat every base custom
     component there, with its parameters, so it keeps running: the growing chrysalis kept only its growth
-    component (no Golden Dandelion pause, no support check), decaying leaves lost lothlorien:leaves (no frontier
+    component (no Golden Dandelion pause, no support check), decaying leaves lost tel_lothlorien:leaves (no frontier
     re-search on break), a pressed button lost motion_support. Verifier: check_permutation_custom_components."""
     b = block["minecraft:block"]
     custom = lambda comps: [k for k in comps if ":" in k and not k.startswith(("minecraft:", "tag:"))]
@@ -149,8 +149,8 @@ def configure_block(block):
         c["minecraft:precipitation_interactions"] = {"precipitation_behavior": "snowlogging"}
     if name in {"elanor", "niphredil", "athelas", "nectar_bloom", "mallorn_blossom", "golden_fern"}:
         tags = c.setdefault("minecraft:tags", [])
-        if "lothlorien:flower" not in tags:
-            tags.append("lothlorien:flower")
+        if "tel_lothlorien:flower" not in tags:
+            tags.append("tel_lothlorien:flower")
     if name == "deer_antler":
         c["minecraft:destructible_by_mining"] = mining(0, FMT)
     # Owner 2026-10-10 requests vanilla: retain custom default100/full,48/partial
@@ -159,9 +159,9 @@ def configure_block(block):
         c.setdefault("minecraft:destruction_particles", {})["particle_count"] = 100 if name in FULL_WOOD else 48
     if name == "golden_fern":
         c.pop("minecraft:replaceable", None)  # Owner: break it before replacement.
-        c["minecraft:loot"] = "loot_tables/blocks/golden_fern.json"
+        c["minecraft:loot"] = "loot_tables/tel/lothlorien/blocks/golden_fern.json"
     if name == "star_canopy":
-        c["minecraft:loot"] = "loot_tables/blocks/star_canopy.json"
+        c["minecraft:loot"] = "loot_tables/tel/lothlorien/blocks/star_canopy.json"
     if name in NO_SUPPORT:
         c["minecraft:support"] = {"shape": "stair"}
         for permutation in b.get("permutations", []):
@@ -188,27 +188,27 @@ def configure_block(block):
         c.pop("minecraft:tick", None)
     if name in COVERS:
         # Native segment merging (owner 2026-11-08): replaceable like vanilla leaf litter, so a same-item click on
-        # any face lands in the cover's own cell and lothlorien:cover_stack raises the amount there (engine swing).
+        # any face lands in the cover's own cell and tel_lothlorien:cover_stack raises the amount there (engine swing).
         # A cover never rests on a cover: its own id leaves the support list (the old place-above-and-fold route).
         c["minecraft:replaceable"] = {}
-        c["lothlorien:cover_stack"] = {}
+        c["tel_lothlorien:cover_stack"] = {}
         # D3: the filter is face-only; beforeOnPlayerPlace and neighbor_change check the block below (never a cover:
         # its id is not in the list). World generation keeps its own exact list in features/mallorn_*_feature.json.
         placement = {"conditions": [{"allowed_faces": ["up"]}]}
         c["minecraft:placement_filter"] = placement
-        c["minecraft:loot"] = f"loot_tables/blocks/{name}.json"
+        c["minecraft:loot"] = f"loot_tables/tel/lothlorien/blocks/{name}.json"
         permutations = b.setdefault("permutations", [])
-        permutations[:] = [p for p in permutations if not p.get("components", {}).get("minecraft:loot", "").startswith(f"loot_tables/blocks/{name}_")]
+        permutations[:] = [p for p in permutations if not p.get("components", {}).get("minecraft:loot", "").startswith(f"loot_tables/tel/lothlorien/blocks/{name}_")]
         for count in range(2, 5):
-            permutations.append({"condition": f"q.block_state('lothlorien:amount') == {count}",
-                "components": {"minecraft:loot": f"loot_tables/blocks/{name}_{count}.json"}})
+            permutations.append({"condition": f"q.block_state('tel_lothlorien:amount') == {count}",
+                "components": {"minecraft:loot": f"loot_tables/tel/lothlorien/blocks/{name}_{count}.json"}})
     elif name.startswith("elven_rope"):
-        c["minecraft:loot"] = "loot_tables/blocks/elven_rope.json"
+        c["minecraft:loot"] = "loot_tables/tel/lothlorien/blocks/elven_rope.json"
     condition = placement["conditions"][0] if placement else {}
     allowed = list(COVER_SUPPORT) if name in COVERS else condition.get("block_filter")
     policy = {"mount": mount, "allowed": allowed}
     if name in COVERS:
-        policy["foreign"] = "collision"  # any other namespace than minecraft: and lothlorien: needs collision below
+        policy["foreign"] = "collision"  # any other namespace than minecraft: and tel_lothlorien: needs collision below
     return policy
 
 
@@ -218,8 +218,8 @@ def main():
         path = BP / f"items/{name}.json"
         item = json.loads(path.read_text(encoding="utf8"))
         tags = item["minecraft:item"]["components"].setdefault("minecraft:tags", {"tags": []})["tags"]
-        if "lothlorien:flower" not in tags:
-            tags.append("lothlorien:flower")
+        if "tel_lothlorien:flower" not in tags:
+            tags.append("tel_lothlorien:flower")
             newline = "\r\n" if b"\r\n" in path.read_bytes() else "\n"
             path.write_bytes((json.dumps(item, indent=2) + "\n").replace("\n", newline).encode("utf8"))
     for path in sorted((BP / "blocks").glob("*.json")):
@@ -242,17 +242,17 @@ def main():
         "export const VANILLA_COVER_RULES = " + json.dumps(VANILLA_RULES, indent=1) + ";\n", encoding="utf8", newline="\n")
     for name in COVERS:
         for count in range(1, 5):
-            loot = {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"lothlorien:{name}",
+            loot = {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"tel_lothlorien:{name}",
                 "functions": [{"function": "set_count", "count": count}]}]}]}
             suffix = "" if count == 1 else f"_{count}"
-            write_json(BP / f"loot_tables/blocks/{name}{suffix}.json", loot)
-    write_json(BP / "loot_tables/blocks/elven_rope.json", {"pools": [{"rolls": 1,
-        "entries": [{"type": "item", "name": "lothlorien:elven_rope"}]}]})
+            write_json(BP / f"loot_tables/tel/lothlorien/blocks/{name}{suffix}.json", loot)
+    write_json(BP / "loot_tables/tel/lothlorien/blocks/elven_rope.json", {"pools": [{"rolls": 1,
+        "entries": [{"type": "item", "name": "tel_lothlorien:elven_rope"}]}]})
     fern_loot = runpy.run_path(str(ROOT / "tools/golden_fern_loot.py"))["fern_loot"]
-    write_json(BP / "loot_tables/blocks/golden_fern.json", fern_loot())
+    write_json(BP / "loot_tables/tel/lothlorien/blocks/golden_fern.json", fern_loot())
     corn_loot = runpy.run_path(str(ROOT / "tools/western_corn_loot.py"))["corn_loot"]
     for mature, name in [(False, "western_corn"), (True, "western_corn_mature")]:
-        write_json(BP / f"loot_tables/blocks/{name}.json", corn_loot(mature))
+        write_json(BP / f"loot_tables/tel/lothlorien/blocks/{name}.json", corn_loot(mature))
     print(f"Configured piston support for {len(policies)} block definitions.")
 
 

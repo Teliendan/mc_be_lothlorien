@@ -4,7 +4,7 @@
 import { world, system } from "@minecraft/server";
 import { message } from "./messages.js";
 
-export const WELCOMED_PROPERTY = "lothlorien:welcomed";
+export const WELCOMED_PROPERTY = "tel_lothlorien:welcomed";
 export const WELCOME_DELAY_TICKS = 100;
 export const WELCOME_KEYS = ["welcome.title", "welcome.body"];
 

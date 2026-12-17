@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:deer_antler",
+      "identifier": "tel_lothlorien:deer_antler",
       "traits": {
         "minecraft:placement_direction": {
           "enabled_states": [
@@ -48,17 +48,17 @@
         "up": "note.xylophone"
       },
       "minecraft:map_color": "#f7e9a3",
-      "minecraft:geometry": "geometry.lothlorien.deer_antler_floor",
+      "minecraft:geometry": "geometry.tel_lothlorien.deer_antler_floor",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:deer_antler",
+          "texture": "tel_lothlorien:deer_antler",
           "render_method": "opaque"
         }
       },
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "all"
@@ -131,7 +131,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'north'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.deer_antler_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.deer_antler_wall",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -156,7 +156,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'west'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.deer_antler_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.deer_antler_wall",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -181,7 +181,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'south'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.deer_antler_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.deer_antler_wall",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -206,7 +206,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'east'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.deer_antler_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.deer_antler_wall",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -231,7 +231,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('minecraft:cardinal_direction') == 'north'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.deer_antler_ceiling",
+          "minecraft:geometry": "geometry.tel_lothlorien.deer_antler_ceiling",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -256,7 +256,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('minecraft:cardinal_direction') == 'west'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.deer_antler_ceiling",
+          "minecraft:geometry": "geometry.tel_lothlorien.deer_antler_ceiling",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -281,7 +281,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('minecraft:cardinal_direction') == 'south'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.deer_antler_ceiling",
+          "minecraft:geometry": "geometry.tel_lothlorien.deer_antler_ceiling",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -306,7 +306,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('minecraft:cardinal_direction') == 'east'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.deer_antler_ceiling",
+          "minecraft:geometry": "geometry.tel_lothlorien.deer_antler_ceiling",
           "minecraft:transformation": {
             "rotation": [
               0,

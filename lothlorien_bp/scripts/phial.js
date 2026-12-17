@@ -5,7 +5,7 @@ import {
     PHIAL_TICK_NAME, PHIAL_TICK_DELAY,
 } from "./gift_rules.js";
 
-// The light follows a holder as the hidden block `lothlorien:phial_light`. Each light carries a named block tick
+// The light follows a holder as the hidden block `tel_lothlorien:phial_light`. Each light carries a named block tick
 // ("phial", persisted with the block, 1.26.70): when it fires, the light stays only while its cell is one a holder wants
 // right now, otherwise it removes itself. So nothing is listed in a world property: a light left behind (the holder quit,
 // the chunk unloaded, a crash) goes out by itself once its chunk is loaded, a block a player placed over it is never touched
@@ -34,7 +34,7 @@ function onNamedTick(event) {
     block.setType("minecraft:air");
 }
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-    blockComponentRegistry.registerCustomComponent("lothlorien:phial_light", { onNamedTick });
+    blockComponentRegistry.registerCustomComponent("tel_lothlorien:phial_light", { onNamedTick });
 });
 
 // A light without its tick (the tick was lost) gets one; a failed schedule takes the

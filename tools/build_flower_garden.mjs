@@ -12,7 +12,7 @@ export function writeFlowerGarden() {
   const { buffer, clipped } = toMcstructure(garden.blocks, GARDEN.size, GARDEN.offset);
   if (clipped) throw new Error(`flower garden clips ${clipped} blocks`);
   const write = (path, data) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, data); };
-  write(join(bp, "structures", "lothlorien", "flower_garden_01.mcstructure"), buffer);
+  write(join(bp, "structures", "tel_lothlorien", "flower_garden_01.mcstructure"), buffer);
   write(join(bp, GARDEN.loot), JSON.stringify(flowerGardenLoot(), null, 2) + "\n");
   // Natural feature, plus the shared garden/memorial site pick and rule.
   write(join(bp, GARDEN_FILES.feature), JSON.stringify(flowerGardenFeature(), null, 2) + "\n");

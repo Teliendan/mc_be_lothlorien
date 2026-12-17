@@ -14,10 +14,10 @@ assert.deepEqual(set.placement, { type: "minecraft:random_spread", salt: 5182047
 assert.deepEqual(set.placement, TREE_GRID_PLACEMENT);
 for (const [path, definition] of Object.entries(definitions)) assert.deepEqual(json(path), definition, path);
 assert.deepEqual(set.structures, [
-  { structure: "lothlorien:elven_village", weight: 10 },
-  { structure: "lothlorien:tree_grid_platform", weight: 19 },
-  { structure: "lothlorien:tree_grid_plain", weight: 33 },
-  { structure: "lothlorien:tree_grid_shrine", weight: 18 },
+  { structure: "tel_lothlorien:elven_village", weight: 10 },
+  { structure: "tel_lothlorien:tree_grid_platform", weight: 19 },
+  { structure: "tel_lothlorien:tree_grid_plain", weight: 33 },
+  { structure: "tel_lothlorien:tree_grid_shrine", weight: 18 },
 ]);
 assert.equal(set.structures.reduce((s, e) => s + e.weight, 0), 80);
 assert.ok(Object.keys(definitions).every(path => !/garden|memorial|elven_village|\.mcstructure/.test(path)),
@@ -33,7 +33,7 @@ const pools = new Map(readdirSync(new URL("worldgen/template_pools/", bp)).map(f
 for (const kind of TREE_GRID_KINDS) {
   const name = kind.structure.split(":")[1];
   const structure = json(`worldgen/structures/${name}.json`)["minecraft:jigsaw"];
-  assert.deepEqual(structure.biome_filters, [{ test: "has_biome_tag", value: "lothlorien" }]);
+  assert.deepEqual(structure.biome_filters, [{ test: "has_biome_tag", value: "tel_lothlorien" }]);
   // Giants measure from the lake bed (ocean_floor) so a trunk on a water site does not hover; villages keep world_surface.
   assert.equal(structure.heightmap_projection, kind.id === "village" ? "world_surface" : "ocean_floor",
     "use terrain rather than sky fixture height");
@@ -42,8 +42,8 @@ for (const kind of TREE_GRID_KINDS) {
   if (kind.id === "village") {
     assert.equal(structure.max_depth, 2);
     assert.equal(structure.start_height.value.absolute, -17);
-    assert.equal(structure.start_jigsaw_name, "lothlorien:village_anchor");
-    assert.equal(structure.start_pool, "lothlorien:village/start");
+    assert.equal(structure.start_jigsaw_name, "tel_lothlorien:village_anchor");
+    assert.equal(structure.start_pool, "tel_lothlorien:village/start");
   } else {
     const clone = structuredClone(structure);
     clone.description.identifier = original.description.identifier;
@@ -67,7 +67,7 @@ assert.equal(allSets.length, 1, "one shared tree grid (gardens and memorials are
 for (const kind of TREE_GRID_KINDS)
   assert.equal(allSets.flatMap(s => s.structures).filter(e => e.structure === kind.structure).length, 1,
     `no extra set duplicates ${kind.structure}`);
-assert.equal(allSets.flatMap(s => s.structures).filter(e => e.structure === "lothlorien:giant_mallorn").length, 0,
+assert.equal(allSets.flatMap(s => s.structures).filter(e => e.structure === "tel_lothlorien:giant_mallorn").length, 0,
   "legacy mixed structure remains command-only");
 console.log("ok   natural tree grid: 10/19/33/18 weights (village 1 in 8), original spacing/salt, single grid, exact variant partition and per-type anchors/heights");
 }

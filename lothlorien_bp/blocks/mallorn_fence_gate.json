@@ -2,17 +2,17 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_fence_gate",
+      "identifier": "tel_lothlorien:mallorn_fence_gate",
       "states": {
-        "lothlorien:open": [
+        "tel_lothlorien:open": [
           false,
           true
         ],
-        "lothlorien:powered": [
+        "tel_lothlorien:powered": [
           false,
           true
         ],
-        "lothlorien:in_wall": [
+        "tel_lothlorien:in_wall": [
           false,
           true
         ]
@@ -53,18 +53,18 @@
         "particle_count": 48
       },
       "minecraft:map_color": "#c7c7c7",
-      "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_closed",
+      "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_closed",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_fence_post",
+          "texture": "tel_lothlorien:mallorn_fence_post",
           "render_method": "opaque"
         }
       },
       "minecraft:item_visual": {
-        "geometry": "geometry.lothlorien.mallorn_fence_gate_closed",
+        "geometry": "geometry.tel_lothlorien.mallorn_fence_gate_closed",
         "material_instances": {
           "*": {
-            "texture": "lothlorien:mallorn_fence_post",
+            "texture": "tel_lothlorien:mallorn_fence_post",
             "render_method": "opaque"
           }
         }
@@ -98,17 +98,17 @@
       "minecraft:precipitation_interactions": {
         "precipitation_behavior": "obstruct_rain"
       },
-      "lothlorien:toggleable": {
-        "block_state": "lothlorien:open",
+      "tel_lothlorien:toggleable": {
+        "block_state": "tel_lothlorien:open",
         "enable_sound": "open.fence_gate",
         "disable_sound": "close.fence_gate"
       },
       "minecraft:redstone_consumer": {
         "min_power": 0
       },
-      "lothlorien:redstone_toggle": {
-        "open_state": "lothlorien:open",
-        "powered_state": "lothlorien:powered",
+      "tel_lothlorien:redstone_toggle": {
+        "open_state": "tel_lothlorien:open",
+        "powered_state": "tel_lothlorien:powered",
         "enable_sound": "open.fence_gate",
         "disable_sound": "close.fence_gate"
       },
@@ -123,14 +123,14 @@
           }
         ]
       },
-      "lothlorien:gate_wall": {},
+      "tel_lothlorien:gate_wall": {},
       "minecraft:support": {
         "shape": "stair"
       }
     },
     "permutations": [
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && !q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:connection_rule": {
             "accepts_connections_from": "only_fences",
@@ -149,7 +149,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:connection_rule": {
             "accepts_connections_from": "only_fences",
@@ -158,7 +158,7 @@
               "west"
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_open",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_open",
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
             "origin": [
@@ -182,7 +182,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && !q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:connection_rule": {
             "accepts_connections_from": "only_fences",
@@ -201,7 +201,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:connection_rule": {
             "accepts_connections_from": "only_fences",
@@ -210,7 +210,7 @@
               "west"
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_open",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_open",
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
             "origin": [
@@ -234,7 +234,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && !q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:connection_rule": {
             "accepts_connections_from": "only_fences",
@@ -253,7 +253,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:connection_rule": {
             "accepts_connections_from": "only_fences",
@@ -269,7 +269,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_open",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_open",
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
             "origin": [
@@ -286,7 +286,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && !q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:connection_rule": {
             "accepts_connections_from": "only_fences",
@@ -305,7 +305,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:connection_rule": {
             "accepts_connections_from": "only_fences",
@@ -321,7 +321,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_open",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_open",
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
             "origin": [
@@ -338,7 +338,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'north' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('tel_lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'north' && !q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -347,7 +347,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_closed_in_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_closed_in_wall",
           "minecraft:collision_box": [
             {
               "min": [
@@ -377,7 +377,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('lothlorien:open')",
+        "condition": "q.block_state('tel_lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -386,7 +386,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_open_in_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_open_in_wall",
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
             "origin": [
@@ -403,7 +403,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'south' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('tel_lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'south' && !q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -412,7 +412,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_closed_in_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_closed_in_wall",
           "minecraft:collision_box": [
             {
               "min": [
@@ -442,7 +442,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('lothlorien:open')",
+        "condition": "q.block_state('tel_lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -451,7 +451,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_open_in_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_open_in_wall",
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
             "origin": [
@@ -468,7 +468,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'east' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('tel_lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'east' && !q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -477,7 +477,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_closed_in_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_closed_in_wall",
           "minecraft:collision_box": [
             {
               "min": [
@@ -507,7 +507,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('lothlorien:open')",
+        "condition": "q.block_state('tel_lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -516,7 +516,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_open_in_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_open_in_wall",
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
             "origin": [
@@ -533,7 +533,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'west' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('tel_lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'west' && !q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -542,7 +542,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_closed_in_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_closed_in_wall",
           "minecraft:collision_box": [
             {
               "min": [
@@ -572,7 +572,7 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('lothlorien:open')",
+        "condition": "q.block_state('tel_lothlorien:in_wall') && q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -581,7 +581,7 @@
               0
             ]
           },
-          "minecraft:geometry": "geometry.lothlorien.mallorn_fence_gate_open_in_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_fence_gate_open_in_wall",
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
             "origin": [

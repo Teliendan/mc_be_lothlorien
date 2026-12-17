@@ -1,5 +1,5 @@
 // Food lists for wildlife interactions.
-export const GRAIN_ITEMS = ["minecraft:wheat", "lothlorien:western_corn_grain"];
+export const GRAIN_ITEMS = ["minecraft:wheat", "tel_lothlorien:western_corn_grain"];
 export const FLOWER_ITEMS = [
   "minecraft:dandelion",
   "minecraft:poppy",
@@ -28,9 +28,9 @@ export const FLOWER_ITEMS = [
   "minecraft:chorus_flower",
   "minecraft:spore_blossom",
   "minecraft:golden_dandelion",
-  "lothlorien:elanor",
-  "lothlorien:niphredil",
-  "lothlorien:mallorn_blossom",
-  "lothlorien:nectar_bloom"
+  "tel_lothlorien:elanor",
+  "tel_lothlorien:niphredil",
+  "tel_lothlorien:mallorn_blossom",
+  "tel_lothlorien:nectar_bloom"
 ];
 export const FOOD_HEALTH = 2;

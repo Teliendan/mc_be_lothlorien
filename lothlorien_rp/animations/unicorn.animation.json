@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.lothlorien.unicorn.walk": {
+    "animation.tel_lothlorien.unicorn.walk": {
       "loop": true,
       "bones": {
         "legbl": {
@@ -34,7 +34,7 @@
         }
       }
     },
-    "animation.lothlorien.unicorn.look_at_player": {
+    "animation.tel_lothlorien.unicorn.look_at_player": {
       "loop": true,
       "bones": {
         "neck": {
@@ -46,7 +46,7 @@
         }
       }
     },
-    "animation.lothlorien.unicorn.eat": {
+    "animation.tel_lothlorien.unicorn.eat": {
       "loop": true,
       "bones": {
         "neck": {
@@ -58,7 +58,7 @@
         }
       }
     },
-    "animation.lothlorien.unicorn.leap": {
+    "animation.tel_lothlorien.unicorn.leap": {
       "loop": true,
       "bones": {
         "body": {
@@ -110,7 +110,7 @@
         }
       }
     },
-    "animation.lothlorien.unicorn.tail": {
+    "animation.tel_lothlorien.unicorn.tail": {
       "loop": true,
       "bones": {
         "tail": {
@@ -122,7 +122,7 @@
         }
       }
     },
-    "animation.lothlorien.unicorn.gallop_breath": {
+    "animation.tel_lothlorien.unicorn.gallop_breath": {
       "loop": true,
       "animation_length": 5.0,
       "sound_effects": {

@@ -2,18 +2,18 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:chrysalis",
+      "identifier": "tel_lothlorien:chrysalis",
       "menu_category": {
         "category": "none"
       },
       "states": {
-        "lothlorien:stage": [
+        "tel_lothlorien:stage": [
           0,
           1,
           2,
           3
         ],
-        "lothlorien:paused": [
+        "tel_lothlorien:paused": [
           false,
           true
         ]
@@ -56,14 +56,14 @@
         "sound": "grass"
       },
       "minecraft:map_color": "#667f33",
-      "minecraft:geometry": "geometry.lothlorien.chrysalis_floor",
+      "minecraft:geometry": "geometry.tel_lothlorien.chrysalis_floor",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:chrysalis_0",
+          "texture": "tel_lothlorien:chrysalis_0",
           "render_method": "opaque"
         }
       },
-      "lothlorien:chrysalis": {},
+      "tel_lothlorien:chrysalis": {},
       "minecraft:support": {
         "shape": "stair"
       },
@@ -79,7 +79,7 @@
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "all"
@@ -90,7 +90,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'down'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.chrysalis_ceiling",
+          "minecraft:geometry": "geometry.tel_lothlorien.chrysalis_ceiling",
           "minecraft:selection_box": {
             "origin": [
               -3,
@@ -108,7 +108,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'north'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.chrysalis_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.chrysalis_wall",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -133,7 +133,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'west'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.chrysalis_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.chrysalis_wall",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -158,7 +158,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'south'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.chrysalis_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.chrysalis_wall",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -183,7 +183,7 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'east'",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.chrysalis_wall",
+          "minecraft:geometry": "geometry.tel_lothlorien.chrysalis_wall",
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -206,40 +206,40 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:stage') == 1",
+        "condition": "q.block_state('tel_lothlorien:stage') == 1",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:chrysalis_1",
+              "texture": "tel_lothlorien:chrysalis_1",
               "render_method": "opaque"
             }
           }
         }
       },
       {
-        "condition": "q.block_state('lothlorien:stage') == 2",
+        "condition": "q.block_state('tel_lothlorien:stage') == 2",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:chrysalis_2",
+              "texture": "tel_lothlorien:chrysalis_2",
               "render_method": "opaque"
             }
           }
         }
       },
       {
-        "condition": "q.block_state('lothlorien:stage') == 3",
+        "condition": "q.block_state('tel_lothlorien:stage') == 3",
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:chrysalis_3",
+              "texture": "tel_lothlorien:chrysalis_3",
               "render_method": "opaque"
             }
           }
         }
       },
       {
-        "condition": "!q.block_state('lothlorien:paused')",
+        "condition": "!q.block_state('tel_lothlorien:paused')",
         "components": {
           "minecraft:tick": {
             "interval_range": [
@@ -248,9 +248,9 @@
             ],
             "looping": true
           },
-          "lothlorien:chrysalis_growth": {},
-          "lothlorien:chrysalis": {},
-          "lothlorien:motion_support": {}
+          "tel_lothlorien:chrysalis_growth": {},
+          "tel_lothlorien:chrysalis": {},
+          "tel_lothlorien:motion_support": {}
         }
       }
     ]

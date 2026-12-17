@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:mallorn_wood_from_log"
+      "identifier": "tel_lothlorien:mallorn_wood_from_log"
     },
     "tags": [
       "crafting_table"
@@ -14,16 +14,16 @@
     ],
     "key": {
       "#": {
-        "item": "lothlorien:mallorn_log"
+        "item": "tel_lothlorien:mallorn_log"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:mallorn_log"
+        "item": "tel_lothlorien:mallorn_log"
       }
     ],
     "result": {
-      "item": "lothlorien:mallorn_wood",
+      "item": "tel_lothlorien:mallorn_wood",
       "count": 3
     }
   }

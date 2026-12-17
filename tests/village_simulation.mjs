@@ -17,13 +17,13 @@ import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scrip
 
 const at = (t, x, y, z) => t.blocks.get(`${x},${y},${z}`)?.name;
 const flat = () => 64;
-const VILLAGE = "../lothlorien_bp/structures/lothlorien/village";
+const VILLAGE = "../lothlorien_bp/structures/tel_lothlorien/village";
 const villageData = loadVillageData();
 const villagePieces = () => readdirSync(new URL(`${VILLAGE}/`, import.meta.url)).filter((f) => f.endsWith(".mcstructure")).map((f) =>
   parseMcstructure(readFileSync(new URL(`${VILLAGE}/${f}`, import.meta.url)), f.replace(".mcstructure", "")));
 let villageRows = null;
 const villages = () => (villageRows ??= runSeeds(villageData, 30, 1));
-const SLAB_ID = "lothlorien:mallorn_slab", LEAVES_ID = "lothlorien:mallorn_leaves";
+const SLAB_ID = "tel_lothlorien:mallorn_slab", LEAVES_ID = "tel_lothlorien:mallorn_leaves";
 const halfOf = (p) => { const up = p.jigsaws.find((j) => j.dirId === 1); return up ? [up.x, up.z] : [(p.size[0] - 1) / 2, (p.size[2] - 1) / 2]; };
 const LEG = (() => {
   const same = (a, b) => a.x === b.x && a.y === b.y && a.z === b.z, rank = { exit: 0, side: 1, sideside: 1, plaza: 2, L: 3 };
@@ -204,7 +204,7 @@ test("furnishing in the simulator: 12 villages furnish and skirt homes without a
 });
 
 test("furnishing in the simulator: with skirts as obstacles no home skirt stands in the door lane and every home post still leads out (elves hop over open panels and a hop fails without headroom, owner)", () => {
-  const PASS = /^minecraft:(air|cave_air|void_air|wall_banner|pale_hanging_moss|moss_carpet|leaf_litter)$|^minecraft:light_block|carpet$|^lothlorien:elven_rope/;
+  const PASS = /^minecraft:(air|cave_air|void_air|wall_banner|pale_hanging_moss|moss_carpet|leaf_litter)$|^minecraft:light_block|carpet$|^tel_lothlorien:elven_rope/;
   let homes = 0, lane = 0;
   for (const row of villages().slice(0, 30)) {
     const world = new Map(row.ck.world), states = new Map(row.ck.states);

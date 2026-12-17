@@ -4,11 +4,11 @@
 
 Output (overwritten every run): lothlorien_bp/blocks/chrysalis.json, items/chrysalis.json,
 lothlorien_rp/models/blocks/chrysalis_{floor,wall,ceiling}.geo.json, textures/blocks/chrysalis_0..3.png and
-textures/items/chrysalis.png. The atlas lines (terrain_texture.json, item_texture.json) are written once by hand.
+textures/tel/lothlorien/items/chrysalis.png. The atlas lines (terrain_texture.json, item_texture.json) are written once by hand.
 
 A small twig with a hanging chrysalis (a slim teardrop pod, 7 units tall and at most 3 wide: stalk, neck, gold band, body, lower, tip), standing on a block, sticking out of a wall
-or hanging under a block. `lothlorien:stage` 0-3 = fresh green, gold-green, bronze, ready (dark, wing veins);
-`lothlorien:paused` removes the growth tick (a Golden Dandelion). Behaviour: scripts/chrysalis.js.
+or hanging under a block. `tel_lothlorien:stage` 0-3 = fresh green, gold-green, bronze, ready (dark, wing veins);
+`tel_lothlorien:paused` removes the growth tick (a Golden Dandelion). Behaviour: scripts/chrysalis.js.
 
 Texture layout (16x16, one layout for all four stages; only the chrysalis colours change):
   cols 0-3, rows 0-9    twig, vertical strips (down, south/west, north/east, up), stretched along a vertical face
@@ -26,7 +26,7 @@ from artkit import hexc
 
 MOD = Path(__file__).resolve().parents[1]
 BP, RP = MOD / "lothlorien_bp", MOD / "lothlorien_rp"
-NS = "lothlorien"
+NS = "tel_lothlorien"
 STAGES = 4
 
 # Twig: silver-brown with a warm shadow; per face shade (down, south/west, north/east, up).
@@ -246,13 +246,13 @@ def dump(path, obj):
 
 
 def main():
-    (RP / "textures/blocks").mkdir(parents=True, exist_ok=True)
+    (RP / "textures/tel/lothlorien/blocks").mkdir(parents=True, exist_ok=True)
     for s in range(STAGES):
         img = texture(s)
         check_painted(img)
-        img.save(RP / f"textures/blocks/chrysalis_{s}.png")
-    (RP / "textures/items").mkdir(parents=True, exist_ok=True)
-    icon().save(RP / "textures/items/chrysalis.png")
+        img.save(RP / f"textures/tel/lothlorien/blocks/chrysalis_{s}.png")
+    (RP / "textures/tel/lothlorien/items").mkdir(parents=True, exist_ok=True)
+    icon().save(RP / "textures/tel/lothlorien/items/chrysalis.png")
     for name in MODELS:
         write_json(RP / f"models/blocks/chrysalis_{name}.geo.json", geo(name))
     dump(BP / "blocks/chrysalis.json", block())

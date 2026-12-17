@@ -3,12 +3,12 @@
 //
 // An elf is a persistent village inhabitant (entities/elf.json). Every village gets all five professions: the Loremaster on the central
 // tree, each other profession on a tree of its own. A jigsaw piece cannot know which profession it gets, so the tree pieces carry neutral
-// `lothlorien:elf_post` marker entities and the village planner run assigns the professions once per village (assignHomes).
+// `tel_lothlorien:elf_post` marker entities and the village planner run assigns the professions once per village (assignHomes).
 
 import { ELF_ID } from "./ids.js";
 export { ELF_ID };
-export const POST_ID = "lothlorien:elf_post";
-export const ELF_FAMILY = "lothlorien_elf";
+export const POST_ID = "tel_lothlorien:elf_post";
+export const ELF_FAMILY = "tel_lothlorien_elf";
 // The index is `minecraft:variant` and must equal tools/make_elves.py PROFESSIONS (a test checks it).
 export const PROFESSIONS = ["gardener", "healer", "woodwright", "lamplighter", "loremaster"];
 // The four professions that trade and accept requests: variants 0..3 (the Loremaster is the last). trade_rules.js, renown_rules.js and
@@ -16,17 +16,17 @@ export const PROFESSIONS = ["gardener", "healer", "woodwright", "lamplighter", "
 export const TRADERS = PROFESSIONS.filter((p) => p !== "loremaster");
 // Professions that stand on trees of their own, in the order they get the trees nearest to the Loremaster.
 export const HOME_ORDER = ["healer", "gardener", "woodwright", "lamplighter"];
-export const spawnEventOf = (profession) => `lothlorien:as_${profession}`;
+export const spawnEventOf = (profession) => `tel_lothlorien:as_${profession}`;
 
-// Post kinds: entity definitions groups `lothlorien:post_<kind>` (entities/elf_post.json) put the kind into the post's type families.
+// Post kinds: entity definitions groups `tel_lothlorien:post_<kind>` (entities/elf_post.json) put the kind into the post's type families.
 export const POST_KINDS = ["loremaster", "reserve", "home"];
-export const POST_GROUP_PREFIX = "lothlorien:post_";
+export const POST_GROUP_PREFIX = "tel_lothlorien:post_";
 
 // Blocks the elves and the Elven Wardens never step on or over (`minecraft:navigation.walk.blocks_to_avoid` by `name` in entities/elf.json and
 // entities/elven_warden.json; tests/elves.mjs checks both files carry exactly this list, in this order). A block beside a fence or wall is a
 // 1-high step over it; lanterns, the firefly jar and the pots are the same kind of step (they get at the railing block that way). No documented block tag covers fences or walls, so each id is listed. Not gates, doors or trapdoors.
 export const AVOID_BLOCKS = [
-  "lothlorien:elven_rope", "lothlorien:elven_rope_hanging", "lothlorien:mallorn_fence", "lothlorien:mallorn_heartwood_fence",
+  "tel_lothlorien:elven_rope", "tel_lothlorien:elven_rope_hanging", "tel_lothlorien:mallorn_fence", "tel_lothlorien:mallorn_heartwood_fence",
   "minecraft:oak_fence", "minecraft:spruce_fence", "minecraft:birch_fence",
   "minecraft:jungle_fence", "minecraft:acacia_fence", "minecraft:dark_oak_fence",
   "minecraft:mangrove_fence", "minecraft:cherry_fence", "minecraft:pale_oak_fence",
@@ -44,10 +44,10 @@ export const AVOID_BLOCKS = [
   "minecraft:cinnabar_brick_wall", "minecraft:sulfur_wall", "minecraft:polished_sulfur_wall",
   "minecraft:sulfur_brick_wall", "minecraft:calcite_wall", "minecraft:polished_calcite_wall",
   "minecraft:polished_calcite_brick_wall", "minecraft:packed_ice_brick_wall", "minecraft:snow_brick_wall",
-  "lothlorien:elven_lantern", "lothlorien:elven_lantern_heartwood", "minecraft:lantern", "minecraft:soul_lantern",
+  "tel_lothlorien:elven_lantern", "tel_lothlorien:elven_lantern_heartwood", "minecraft:lantern", "minecraft:soul_lantern",
   "minecraft:copper_lantern", "minecraft:exposed_copper_lantern", "minecraft:weathered_copper_lantern", "minecraft:oxidized_copper_lantern",
   "minecraft:waxed_copper_lantern", "minecraft:waxed_exposed_copper_lantern", "minecraft:waxed_weathered_copper_lantern", "minecraft:waxed_oxidized_copper_lantern",
-  "lothlorien:firefly_jar", "minecraft:decorated_pot", "minecraft:flower_pot",
+  "tel_lothlorien:firefly_jar", "minecraft:decorated_pot", "minecraft:flower_pot",
 ];
 
 // ---- Entity values (entities/elf.json): THE place to tune how the elves behave. ----
@@ -58,15 +58,15 @@ export const STATS = { health: 20, movement: 0.3, stroll: 0.6, panic: 1.25, avoi
 // loremaster 6 and near 10 stay around the own tree (bridges are 7..15 long); the healer roams the village by day (64, like the vanilla happy
 // ghast) and comes back to its tree from dusk (10): one entity has one home position, so the day roam is a big radius around the own tree.
 export const HOME_RADIUS = { loremaster: 6, near: 10, healerDay: 64, healerNight: 10 };
-export const HOME_NEAR_GROUP = "lothlorien:home_near";
-export const HOME_LORE_GROUP = "lothlorien:home_lore";
-export const HEALER_DAY_GROUP = "lothlorien:healer_day";
-export const HEALER_NIGHT_GROUP = "lothlorien:healer_night";
+export const HOME_NEAR_GROUP = "tel_lothlorien:home_near";
+export const HOME_LORE_GROUP = "tel_lothlorien:home_lore";
+export const HEALER_DAY_GROUP = "tel_lothlorien:healer_day";
+export const HEALER_NIGHT_GROUP = "tel_lothlorien:healer_night";
 export const RADIUS_GROUPS = [HOME_NEAR_GROUP, HOME_LORE_GROUP, HEALER_DAY_GROUP, HEALER_NIGHT_GROUP];
 // The radius group a profession starts with.
 export const radiusGroupOf = (profession) => (profession === "loremaster" ? HOME_LORE_GROUP : profession === "healer" ? HEALER_DAY_GROUP : HOME_NEAR_GROUP);
-export const HEALER_DUSK_EVENT = "lothlorien:healer_dusk";
-export const HEALER_DAWN_EVENT = "lothlorien:healer_dawn";
+export const HEALER_DUSK_EVENT = "tel_lothlorien:healer_dusk";
+export const HEALER_DAWN_EVENT = "tel_lothlorien:healer_dawn";
 // Stroll (entities/elf.json `random_stroll`, target picked within xz / y of where the elf stands). The base stroll (8 / 3) moves an elf a few blocks a
 // time, so it stays round its own tree. The radius is only a fence, not a drive: with that stroll a 64 radius barely shows (healers seemed to stay on their platform), because a deck is left only through a 3-wide bridge mouth and a short random walk rarely crosses a 7..15
 // bridge (docs/mobs/elves.md "Homes, radii and leads": 0-80 % of healers reach another tree in 40 strolls). So the healer's day group strolls far (HEALER_ROAM, 89-100 %),
@@ -82,8 +82,8 @@ export const RADIUS_MARK = { [HOME_NEAR_GROUP]: 1, [HOME_LORE_GROUP]: 2, [HEALER
 // Leads (entities/elf.json `minecraft:leashable`): the elf is led freely (no radius while leashed); a release of any kind (untie, cut, break by
 // distance) fires REHOME_EVENT, which sets the engine home to where the elf stands and gives the radius group back.
 export const LEASH = { soft: 4, hard: 6, max: 10 };
-export const LEASHED_EVENT = "lothlorien:leashed";
-export const REHOME_EVENT = "lothlorien:rehome";
+export const LEASHED_EVENT = "tel_lothlorien:leashed";
+export const REHOME_EVENT = "tel_lothlorien:rehome";
 
 // ---- Generator tunables (tools/build_village.mjs) ----
 export const POST_SPACING = 3; // Chebyshev cells between a post and every warden / other post of its piece
@@ -95,10 +95,10 @@ export const HEALER2_MIN_TREES = 6; // a village with at least this many outer t
 export const HOME_MIN_SQUARE = 3; // homeSite looks for squares down to this size
 
 // ---- Wardens defend elves (60 s tag on the attacker) ----
-export const FOE_TAG = "lothlorien_elf_foe";
+export const FOE_TAG = "tel_lothlorien_elf_foe";
 export const FOE_MS = 60000;
 
-// Retired keys, still in older worlds and never read: do not reuse `lothlorien:home`, `lothlorien:moved`, `lothlorien:village_homes` (docs/mobs/elves.md).
+// Retired keys, still in older worlds and never read: do not reuse `tel_lothlorien:home`, `tel_lothlorien:moved`, `tel_lothlorien:village_homes` (docs/mobs/elves.md).
 
 // One planner run can cover two neighbouring villages (their markers lie within one discovery rectangle), so a run may find several Loremaster posts.
 // Every other post joins its nearest Loremaster post. -> [{ lore, others }]; lore is null when the run found none. Posts carry x, y, z and kind.
@@ -117,7 +117,7 @@ export function groupPosts(posts) {
 
 // ---- Home sites ----
 const AIR_IDS = { has: (n) => n === "minecraft:air" || n === "minecraft:cave_air" || n === "minecraft:void_air" || /^minecraft:light_block_\d+$/.test(n) }; // hidden light blocks (village generator, style guide section 5) count as air
-const PLANKS = "lothlorien:mallorn_planks", HEART_PLANKS = "lothlorien:mallorn_heartwood_planks"; // the heartwood ring round a trunk is deck too; a fence (or anything else) in the three cells above fails the air test
+const PLANKS = "tel_lothlorien:mallorn_planks", HEART_PLANKS = "tel_lothlorien:mallorn_heartwood_planks"; // the heartwood ring round a trunk is deck too; a fence (or anything else) in the three cells above fails the air test
 
 // Free square of open deck that contains the deck cell (x, y, z): `at(x, y, z)` -> block type id (the cell under the post's feet is y).
 // Open deck cell = planks at y, three cells of air above, no fence in those cells (trunks are logs, never planks). Returns the largest

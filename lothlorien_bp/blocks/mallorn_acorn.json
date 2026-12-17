@@ -2,12 +2,12 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_acorn",
+      "identifier": "tel_lothlorien:mallorn_acorn",
       "menu_category": {
         "category": "none"
       },
       "states": {
-        "lothlorien:stage": [
+        "tel_lothlorien:stage": [
           0,
           1
         ]
@@ -26,10 +26,10 @@
         "sound": "grass"
       },
       "minecraft:map_color": "#007c00",
-      "minecraft:geometry": "geometry.lothlorien.mallorn_sapling",
+      "minecraft:geometry": "geometry.tel_lothlorien.mallorn_sapling",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_sapling",
+          "texture": "tel_lothlorien:mallorn_sapling",
           "render_method": "alpha_test",
           "ambient_occlusion": 0
         }
@@ -69,13 +69,13 @@
           }
         ]
       },
-      "minecraft:loot": "loot_tables/blocks/mallorn_sapling.json",
-      "lothlorien:sapling": {},
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/mallorn_sapling.json",
+      "tel_lothlorien:sapling": {},
       "minecraft:flower_pottable": {},
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "down"

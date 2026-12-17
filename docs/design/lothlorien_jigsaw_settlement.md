@@ -1,7 +1,7 @@
 # Elven village: pieces, connector standard, pools, toolkit
 
 How the jigsaw village is built and how to change it. The village itself was accepted by the owner [in game] ("I think it is finally working!").
-Generator: `node tools/build_village.mjs` (deletes and rewrites `structures/lothlorien/village/*`, the pools and the structure; byte-stable), then `.\mods verify lothlorien`. Modules, adding a piece type, previews: `village_toolkit.md`.
+Generator: `node tools/build_village.mjs` (deletes and rewrites `structures/tel_lothlorien/village/*`, the pools and the structure; byte-stable), then `.\mods verify lothlorien`. Modules, adding a piece type, previews: `village_toolkit.md`.
 Engine facts: `bedrock-worldgen` `10-jigsaw-pieces.md`. What the scripts do afterwards (planner, repairs, population): `../VILLAGES.md`. Where it generates: `../WORLDGEN.md`. Look: `village_style.md`.
 
 ## 1. Design
@@ -31,13 +31,13 @@ Engine facts: `bedrock-worldgen` `10-jigsaw-pieces.md`. What the scripts do afte
 
 Checked by the generator (`checkConnectors`) and `tests/village_structures.mjs`.
 
-- One `minecraft:jigsaw` per connection in the deck layer on the outer face of the piece box, in the middle of a 3-wide walk opening, facing outward. `name` `lothlorien:village_deck` (tower upper-level connectors `village_deck_hi`, parent only), `target` `village_deck`, joint `aligned`, `final_state` planks.
-- Cross-section: deck under 5 cells, walk cells -1..+1 with 3 air above, rails (`lothlorien:mallorn_fence`) at +-2; `writeRails` stores `minecraft:connection_*` states. Heights: `FLOOR_H` 16, `LEVEL_H` 8, `ROOTS` 18. Pieces are `rigid`. The box is the collision shape: nothing sticks out.
-- A tree is a platform piece plus a crown piece: the platform has an upward jigsaw (joint `rollable`, name = target `lothlorien:village_crown`, final state plain mallorn log) on its trunk axis 5 above the highest deck; the crown box starts 6 above the deck.
-- Only vanilla-namespace states (`minecraft:block_face`, `minecraft:connection_*`) turn with a rotated piece; `lothlorien:*` states do not (the rope uses the structure-only twin `elven_rope_hanging`).
+- One `minecraft:jigsaw` per connection in the deck layer on the outer face of the piece box, in the middle of a 3-wide walk opening, facing outward. `name` `tel_lothlorien:village_deck` (tower upper-level connectors `village_deck_hi`, parent only), `target` `village_deck`, joint `aligned`, `final_state` planks.
+- Cross-section: deck under 5 cells, walk cells -1..+1 with 3 air above, rails (`tel_lothlorien:mallorn_fence`) at +-2; `writeRails` stores `minecraft:connection_*` states. Heights: `FLOOR_H` 16, `LEVEL_H` 8, `ROOTS` 18. Pieces are `rigid`. The box is the collision shape: nothing sticks out.
+- A tree is a platform piece plus a crown piece: the platform has an upward jigsaw (joint `rollable`, name = target `tel_lothlorien:village_crown`, final state plain mallorn log) on its trunk axis 5 above the highest deck; the crown box starts 6 above the deck.
+- Only vanilla-namespace states (`minecraft:block_face`, `minecraft:connection_*`) turn with a rotated piece; `tel_lothlorien:*` states do not (the rope uses the structure-only twin `elven_rope_hanging`).
   Bedrock may drop a fence link toward the later-placed neighbour: `rail_mender` repairs it once on load (own fences only).
 
-## 4. Pieces (`lothlorien:village/<name>`, 34 files)
+## 4. Pieces (`tel_lothlorien:village/<name>`, 34 files)
 
 | Piece | Box x * y * z | Connectors |
 |---|---|---|
@@ -66,7 +66,7 @@ Checked by the generator (`checkConnectors`) and `tests/village_structures.mjs`.
 | `crowns_small` | small 24, tiny 1, nub 1 | none |
 | `crowns_central` | central a 2, b 1 | `crowns_small` |
 
-- **Structure** `lothlorien:elven_village`: `max_depth` 2, `start_height` -17 (Bedrock's `world_surface` is the top solid block, so -17 puts tree y 0 on the first air cell), `terrain_adaptation` none, `max_distance_from_center` 116, start anchor `lothlorien:village_anchor`.
+- **Structure** `tel_lothlorien:elven_village`: `max_depth` 2, `start_height` -17 (Bedrock's `world_surface` is the top solid block, so -17 puts tree y 0 on the first air cell), `terrain_adaptation` none, `max_distance_from_center` 116, start anchor `tel_lothlorien:village_anchor`.
 - Wardens per piece (`WARDENS`): central 2, nodes b, c, f and towers a, c 1 each.
 
 ### Crown stars and the end of stub trees

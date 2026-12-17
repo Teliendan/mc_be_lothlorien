@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_double_slab",
+      "identifier": "tel_lothlorien:mallorn_double_slab",
       "menu_category": {
         "category": "none",
         "is_hidden_in_commands": true
@@ -37,14 +37,14 @@
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_planks",
+          "texture": "tel_lothlorien:mallorn_planks",
           "render_method": "opaque"
         }
       },
       "minecraft:redstone_conductivity": {
         "redstone_conductor": true
       },
-      "minecraft:loot": "loot_tables/blocks/mallorn_double_slab.json",
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/mallorn_double_slab.json",
       "minecraft:liquid_detection": {
         "detection_rules": [
           {

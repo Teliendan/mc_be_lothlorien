@@ -1,7 +1,7 @@
 {
   "format_version": "1.10.0",
   "animation_controllers": {
-    "controller.animation.lothlorien.elven_warden.bow": {
+    "controller.animation.tel_lothlorien.elven_warden.bow": {
       "initial_state": "default",
       "states": {
         "default": {

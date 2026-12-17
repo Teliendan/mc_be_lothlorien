@@ -2,7 +2,7 @@
   "format_version": "1.13.0",
   "minecraft:tree_feature": {
     "description": {
-      "identifier": "lothlorien:mallorn_fancy_tree_feature"
+      "identifier": "tel_lothlorien:mallorn_fancy_tree_feature"
     },
     "fancy_trunk": {
       "trunk_height": {
@@ -12,7 +12,7 @@
       },
       "trunk_width": 1,
       "trunk_block": {
-        "name": "lothlorien:mallorn_log"
+        "name": "tel_lothlorien:mallorn_log"
       },
       "branches": {
         "slope": 0.381,
@@ -26,7 +26,7 @@
       "height": 4,
       "radius": 3,
       "leaf_block": {
-        "name": "lothlorien:mallorn_leaves"
+        "name": "tel_lothlorien:mallorn_leaves"
       }
     },
     "may_grow_on": [

@@ -2,23 +2,23 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:swan",
+      "identifier": "tel_lothlorien:swan",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/swan/swan"
+        "default": "textures/tel/lothlorien/entity/swan/swan"
       },
       "geometry": {
-        "default": "geometry.lothlorien.swan"
+        "default": "geometry.tel_lothlorien.swan"
       },
       "animations": {
-        "idle": "animation.lothlorien.swan.idle",
-        "walk": "animation.lothlorien.swan.walk",
-        "swim": "animation.lothlorien.swan.swim",
+        "idle": "animation.tel_lothlorien.swan.idle",
+        "walk": "animation.tel_lothlorien.swan.walk",
+        "swim": "animation.tel_lothlorien.swan.swim",
         "look_at_target": "animation.common.look_at_target",
-        "shake": "animation.lothlorien.swan.shake",
-        "shedding": "controller.animation.lothlorien.swan.shedding"
+        "shake": "animation.tel_lothlorien.swan.shake",
+        "shedding": "controller.animation.tel_lothlorien.swan.shedding"
       },
       "scripts": {
         "animate": [
@@ -34,10 +34,10 @@
         ]
       },
       "render_controllers": [
-        "controller.render.lothlorien.swan"
+        "controller.render.tel_lothlorien.swan"
       ],
       "spawn_egg": {
-        "texture": "lothlorien:spawn_egg_swan"
+        "texture": "tel_lothlorien:spawn_egg_swan"
       }
     }
   }

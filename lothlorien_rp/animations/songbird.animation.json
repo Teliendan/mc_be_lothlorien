@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.lothlorien.songbird.idle": {
+    "animation.tel_lothlorien.songbird.idle": {
       "loop": true,
       "bones": {
         "tail": {
@@ -20,7 +20,7 @@
         }
       }
     },
-    "animation.lothlorien.songbird.hop": {
+    "animation.tel_lothlorien.songbird.hop": {
       "loop": true,
       "anim_time_update": "query.modified_distance_moved",
       "bones": {
@@ -54,7 +54,7 @@
         }
       }
     },
-    "animation.lothlorien.songbird.fly": {
+    "animation.tel_lothlorien.songbird.fly": {
       "loop": true,
       "bones": {
         "body": {

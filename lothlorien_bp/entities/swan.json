@@ -2,22 +2,22 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:swan",
+      "identifier": "tel_lothlorien:swan",
       "spawn_category": "water_creature",
       "is_spawnable": true,
       "is_summonable": true,
       "properties": {
-        "lothlorien:alarmed": {
+        "tel_lothlorien:alarmed": {
           "type": "bool",
           "default": false,
           "client_sync": false
         },
-        "lothlorien:natural": {
+        "tel_lothlorien:natural": {
           "type": "bool",
           "default": false,
           "client_sync": false
         },
-        "lothlorien:shed_phase": {
+        "tel_lothlorien:shed_phase": {
           "type": "bool",
           "default": false,
           "client_sync": true
@@ -25,7 +25,7 @@
       }
     },
     "component_groups": {
-      "lothlorien:state_wild": {
+      "tel_lothlorien:state_wild": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 3,
           "max_dist": 30,
@@ -47,7 +47,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_equipment",
@@ -61,7 +61,7 @@
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:western_corn_grain"
+                    "value": "tel_lothlorien:western_corn_grain"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -92,7 +92,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_equipment",
@@ -106,7 +106,7 @@
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:western_corn_grain"
+                    "value": "tel_lothlorien:western_corn_grain"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -138,25 +138,25 @@
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "has_equipment",
@@ -170,7 +170,7 @@
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:western_corn_grain"
+                    "value": "tel_lothlorien:western_corn_grain"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -202,25 +202,25 @@
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_friend"
+                    "value": "tel_lothlorien_friend"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "has_tag",
                     "subject": "other",
                     "operator": "!=",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "has_equipment",
@@ -234,7 +234,7 @@
                     "subject": "other",
                     "domain": "hand",
                     "operator": "!=",
-                    "value": "lothlorien:western_corn_grain"
+                    "value": "tel_lothlorien:western_corn_grain"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -265,7 +265,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -296,7 +296,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_uneasy"
+                    "value": "tel_lothlorien_uneasy"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -327,7 +327,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -358,7 +358,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_shunned"
+                    "value": "tel_lothlorien_shunned"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -389,7 +389,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -420,7 +420,7 @@
                   {
                     "test": "has_tag",
                     "subject": "other",
-                    "value": "lothlorien_hated"
+                    "value": "tel_lothlorien_hated"
                   },
                   {
                     "test": "distance_to_nearest_player",
@@ -451,13 +451,13 @@
           "speed_multiplier": 1.0,
           "items": [
             "minecraft:wheat",
-            "lothlorien:western_corn_grain"
+            "tel_lothlorien:western_corn_grain"
           ],
           "within_radius": 10,
           "can_get_scared": false
         }
       },
-      "lothlorien:state_alarmed": {
+      "tel_lothlorien:state_alarmed": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 3,
           "max_dist": 36,
@@ -533,23 +533,23 @@
           },
           "looping": false,
           "time_down_event": {
-            "event": "lothlorien:alarm_over",
+            "event": "tel_lothlorien:alarm_over",
             "target": "self"
           }
         }
       },
-      "lothlorien:kept": {
+      "tel_lothlorien:kept": {
         "minecraft:persistent": {}
       },
-      "lothlorien:adult": {
+      "tel_lothlorien:adult": {
         "minecraft:breedable": {
           "require_tame": false,
           "breed_items": [
             "minecraft:wheat",
-            "lothlorien:western_corn_grain"
+            "tel_lothlorien:western_corn_grain"
           ],
           "breeds_with": {
-            "lothlorien:swan": {}
+            "tel_lothlorien:swan": {}
           }
         },
         "minecraft:behavior.breed": {
@@ -558,7 +558,7 @@
         },
         "minecraft:leashable_to": {},
         "minecraft:loot": {
-          "table": "loot_tables/entities/swan.json"
+          "table": "loot_tables/tel/lothlorien/entities/swan.json"
         },
         "minecraft:experience_reward": {
           "on_death": "query.last_hit_by_player ? Math.Random(1,3) : 0",
@@ -573,13 +573,13 @@
             "spawn_item": "minecraft:feather",
             "spawn_sound": "",
             "spawn_item_event": {
-              "event": "lothlorien:shed_feather",
+              "event": "tel_lothlorien:shed_feather",
               "target": "self"
             }
           }
         }
       },
-      "lothlorien:baby": {
+      "tel_lothlorien:baby": {
         "minecraft:is_baby": {},
         "minecraft:scale": {
           "value": 0.45
@@ -588,7 +588,7 @@
           "duration": 1200,
           "feed_items": [
             "minecraft:wheat",
-            "lothlorien:western_corn_grain"
+            "tel_lothlorien:western_corn_grain"
           ],
           "pause_growth_items": [
             "golden_dandelion"
@@ -610,7 +610,7 @@
     "components": {
       "minecraft:type_family": {
         "family": [
-          "lothlorien_swan",
+          "tel_lothlorien_swan",
           "mob"
         ]
       },
@@ -708,7 +708,7 @@
       },
       "minecraft:offspring": {
         "offspring_pairs": {
-          "lothlorien:swan": "lothlorien:swan"
+          "tel_lothlorien:swan": "tel_lothlorien:swan"
         }
       },
       "minecraft:spawn_egg_interaction": {}
@@ -722,17 +722,17 @@
           {
             "add": {
               "component_groups": [
-                "lothlorien:state_wild"
+                "tel_lothlorien:state_wild"
               ]
             }
           }
         ]
       },
-      "lothlorien:spawn_natural": {
+      "tel_lothlorien:spawn_natural": {
         "sequence": [
           {
             "set_property": {
-              "lothlorien:natural": true
+              "tel_lothlorien:natural": true
             }
           },
           {
@@ -743,102 +743,102 @@
               },
               {
                 "weight": 10,
-                "trigger": "lothlorien:spawn_cygnet"
+                "trigger": "tel_lothlorien:spawn_cygnet"
               }
             ]
           },
           {
             "add": {
               "component_groups": [
-                "lothlorien:state_wild"
+                "tel_lothlorien:state_wild"
               ]
             }
           }
         ]
       },
-      "lothlorien:alarm": {
+      "tel_lothlorien:alarm": {
         "set_property": {
-          "lothlorien:alarmed": true
+          "tel_lothlorien:alarmed": true
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_wild",
-            "lothlorien:state_alarmed"
+            "tel_lothlorien:state_wild",
+            "tel_lothlorien:state_alarmed"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:state_alarmed"
+            "tel_lothlorien:state_alarmed"
           ]
         }
       },
-      "lothlorien:alarm_over": {
+      "tel_lothlorien:alarm_over": {
         "set_property": {
-          "lothlorien:alarmed": false
+          "tel_lothlorien:alarmed": false
         },
         "remove": {
           "component_groups": [
-            "lothlorien:state_wild",
-            "lothlorien:state_alarmed"
+            "tel_lothlorien:state_wild",
+            "tel_lothlorien:state_alarmed"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:state_wild"
+            "tel_lothlorien:state_wild"
           ]
         }
       },
-      "lothlorien:fed": {
+      "tel_lothlorien:fed": {
         "add": {
           "component_groups": [
-            "lothlorien:kept"
+            "tel_lothlorien:kept"
           ]
         }
       },
       "minecraft:ageable_grow_up": {
         "remove": {
           "component_groups": [
-            "lothlorien:baby"
+            "tel_lothlorien:baby"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:adult"
+            "tel_lothlorien:adult"
           ]
         }
       },
-      "lothlorien:spawn_cygnet": {
+      "tel_lothlorien:spawn_cygnet": {
         "remove": {
           "component_groups": [
-            "lothlorien:adult"
+            "tel_lothlorien:adult"
           ]
         },
         "add": {
           "component_groups": [
-            "lothlorien:baby"
+            "tel_lothlorien:baby"
           ]
         }
       },
       "minecraft:entity_born": {
         "sequence": [
           {
-            "trigger": "lothlorien:spawn_cygnet"
+            "trigger": "tel_lothlorien:spawn_cygnet"
           },
           {
             "add": {
               "component_groups": [
-                "lothlorien:state_wild"
+                "tel_lothlorien:state_wild"
               ]
             }
           },
           {
-            "trigger": "lothlorien:fed"
+            "trigger": "tel_lothlorien:fed"
           }
         ]
       },
-      "lothlorien:shed_feather": {
+      "tel_lothlorien:shed_feather": {
         "set_property": {
-          "lothlorien:shed_phase": "!query.property('lothlorien:shed_phase')"
+          "tel_lothlorien:shed_phase": "!query.property('tel_lothlorien:shed_phase')"
         }
       }
     }

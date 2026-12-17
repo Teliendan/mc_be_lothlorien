@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import * as ropeRules from '../lothlorien_bp/scripts/elven_rope_rules.js';
 import { createWorld, stack } from './fixtures/bottle_runtime.mjs';
-const GLASS='minecraft:glass_bottle', BOTTLE='lothlorien:bottle_of_fireflies', FLY='lothlorien:firefly';
-const ROPE='lothlorien:elven_rope', HANGING='lothlorien:elven_rope_hanging', DEW='lothlorien:dew_bottle';
+const GLASS='minecraft:glass_bottle', BOTTLE='tel_lothlorien:bottle_of_fireflies', FLY='tel_lothlorien:firefly';
+const ROPE='tel_lothlorien:elven_rope', HANGING='tel_lothlorien:elven_rope_hanging', DEW='tel_lothlorien:dew_bottle';
 const read=path=>JSON.parse(readFileSync(new URL('../lothlorien_bp/'+path,import.meta.url)));
 let cases=0;
 async function scenario(name,fn) { await fn(await createWorld()); cases++; console.log('ok   decor/rope interactions: '+name); }
@@ -37,7 +37,7 @@ await scenario('release consumes filled source once per hand snapshot, returns g
   e.click(other,b); e.flush(); assert.equal(e.spawned.length, 2); assert.equal(other.held.typeId, GLASS);
   const creative = e.player(BOTTLE), c = e.block('minecraft:stone', {}, { x: 1,y: 64,z: 0 }); creative.mode = 'creative'; creative.full = true;
   e.click(creative,c); e.flush(); assert.equal(creative.held.typeId, BOTTLE); assert.equal(e.drops.at(-1).item.typeId, GLASS);
-  assert.equal(e.spawned[0].options.spawnEvent, 'lothlorien:released');
+  assert.equal(e.spawned[0].options.spawnEvent, 'tel_lothlorien:released');
 });
 await scenario('release rejects a changed hand item, changed clicked block, blocked air and unload', e => {
   for (const change of [p => p.held = stack('minecraft:diamond'), p => p.isValid = false,
@@ -47,26 +47,26 @@ await scenario('release rejects a changed hand item, changed clicked block, bloc
   const b = e.block('minecraft:stone'), p = e.player(BOTTLE); e.click(p,b); e.unreadable(() => true); e.flush(); assert.equal(p.held.typeId, BOTTLE);
 });
 await scenario('nectar/dew callers still accept glass, reject filled firefly source and progress guarded partial dew', e => {
-  e.block('lothlorien:mallorn_leaves', {}, { x: 0,y: 65,z: 0 });
-  const bloom = e.block('lothlorien:nectar_bloom', { 'lothlorien:nectar': 3 }), p = e.player(GLASS);
-  e.click(p,bloom); e.flush(); assert.equal(p.held.typeId, 'lothlorien:mallorn_nectar'); assert.equal(bloom.permutation.getState('lothlorien:nectar'),0);
-  assert.deepEqual(e.particles, [{ id: 'lothlorien:nectar_drops', at: bloom.center() }]);
+  e.block('tel_lothlorien:mallorn_leaves', {}, { x: 0,y: 65,z: 0 });
+  const bloom = e.block('tel_lothlorien:nectar_bloom', { 'tel_lothlorien:nectar': 3 }), p = e.player(GLASS);
+  e.click(p,bloom); e.flush(); assert.equal(p.held.typeId, 'tel_lothlorien:mallorn_nectar'); assert.equal(bloom.permutation.getState('tel_lothlorien:nectar'),0);
+  assert.deepEqual(e.particles, [{ id: 'tel_lothlorien:nectar_drops', at: bloom.center() }]);
   e.block('minecraft:stone', {}, { x: 1,y: 63,z: 0 });
-  const cover = e.block('lothlorien:mallorn_leaf_carpet', { 'lothlorien:dew': true, 'lothlorien:amount': 1 }, { x: 1,y: 64,z: 0 });
+  const cover = e.block('tel_lothlorien:mallorn_leaf_carpet', { 'tel_lothlorien:dew': true, 'tel_lothlorien:amount': 1 }, { x: 1,y: 64,z: 0 });
   const dew = e.player(GLASS); e.click(dew,cover); e.flush(); assert.equal(dew.held.typeId, DEW); assert.equal(dew.held.getComponent('durability').damage,7);
-  assert.deepEqual(e.particles.slice(1), [{ id: 'lothlorien:dew_drops', at: { x: 1.5, y: 64.1, z: .5 } }]);
-  cover.setPermutation(cover.permutation.withState('lothlorien:dew', true)); e.click(dew,cover); e.flush(); assert.equal(dew.held.getComponent('durability').damage,6);
-  bloom.setPermutation(bloom.permutation.withState('lothlorien:nectar',3)); const filled = e.player(BOTTLE); e.click(filled,bloom); e.flush();
-  assert.equal(bloom.permutation.getState('lothlorien:nectar'),3);
-  assert.deepEqual(e.particles.map(p => p.id), ['lothlorien:nectar_drops', 'lothlorien:dew_drops', 'lothlorien:dew_drops'], 'one burst per collection, none for a refused bottle');
+  assert.deepEqual(e.particles.slice(1), [{ id: 'tel_lothlorien:dew_drops', at: { x: 1.5, y: 64.1, z: .5 } }]);
+  cover.setPermutation(cover.permutation.withState('tel_lothlorien:dew', true)); e.click(dew,cover); e.flush(); assert.equal(dew.held.getComponent('durability').damage,6);
+  bloom.setPermutation(bloom.permutation.withState('tel_lothlorien:nectar',3)); const filled = e.player(BOTTLE); e.click(filled,bloom); e.flush();
+  assert.equal(bloom.permutation.getState('tel_lothlorien:nectar'),3);
+  assert.deepEqual(e.particles.map(p => p.id), ['tel_lothlorien:nectar_drops', 'tel_lothlorien:dew_drops', 'tel_lothlorien:dew_drops'], 'one burst per collection, none for a refused bottle');
 });
 await scenario('completing the eighth dew drop makes Morning Dew and runs no command (the JSON unlock grants the recipes)', e => {
   e.block('minecraft:stone', {}, { x: 1,y: 63,z: 0 });
-  const cover = e.block('lothlorien:mallorn_leaf_carpet', { 'lothlorien:dew': true, 'lothlorien:amount': 1 }, { x: 1,y: 64,z: 0 });
+  const cover = e.block('tel_lothlorien:mallorn_leaf_carpet', { 'tel_lothlorien:dew': true, 'tel_lothlorien:amount': 1 }, { x: 1,y: 64,z: 0 });
   const p = e.player(DEW, 1, { durability: { damage: 2, maxDurability: 8 } }); e.click(p,cover); e.flush();
   assert.equal(p.held.typeId, DEW); assert.deepEqual(p.commands, []);
-  cover.setPermutation(cover.permutation.withState('lothlorien:dew', true)); p.held = e.player(DEW, 1, { durability: { damage: 1, maxDurability: 8 } }).held; e.click(p,cover); e.flush();
-  assert.equal(p.held.typeId, 'lothlorien:morning_dew');
+  cover.setPermutation(cover.permutation.withState('tel_lothlorien:dew', true)); p.held = e.player(DEW, 1, { durability: { damage: 1, maxDurability: 8 } }).held; e.click(p,cover); e.flush();
+  assert.equal(p.held.typeId, 'tel_lothlorien:morning_dew');
   assert.deepEqual(p.commands, []);
 });
 await scenario('rope unroll/extension uses dimension bounds and charges once for the placed pieces', e => {
@@ -93,12 +93,12 @@ await scenario('inclusive top bound remains usable and hanging-rope extensions p
     e.block('minecraft:stone',{}, {x:origin.x+offset.x,y:63,z:origin.z+offset.z});
     e.block('minecraft:air',{}, {...origin,y:63}); const r=e.player(ROPE,2); r.location={...origin}; e.useRope(r,hanging);
     assert.equal(hanging.typeId,HANGING); const extra=e.dimension.getBlock({...origin,y:63}); assert.equal(extra.typeId,ROPE);
-    assert.equal(extra.permutation.getState('lothlorien:face'),face); assert.equal(r.held.amount,1);
+    assert.equal(extra.permutation.getState('tel_lothlorien:face'),face); assert.equal(r.held.amount,1);
   }
 });
 await scenario('all column teardown adapters respect doTileDrops, canonical IDs, bounded reads and exactly-once loot', e => {
   for (const id of [ROPE,HANGING]) for (const face of ropeRules.FACES) for (const drops of [true,false]) {
-    const state = id === ROPE ? 'lothlorien:face' : 'minecraft:cardinal_direction';
+    const state = id === ROPE ? 'tel_lothlorien:face' : 'minecraft:cardinal_direction';
     for (const y of [63,64,65]) e.block(id, {[state]:face}, {x:0,y,z:0});
     e.context.world.gameRules.doTileDrops=drops; const count=e.drops.length;
     e.rope.dropWholeRope(e.dimension,{x:0,y:64,z:0},face); e.rope.dropWholeRope(e.dimension,{x:0,y:64,z:0},face);
@@ -106,24 +106,24 @@ await scenario('all column teardown adapters respect doTileDrops, canonical IDs,
     for (const y of [63,64,65]) assert.equal(e.dimension.getBlock({x:0,y,z:0}).isAir,true);
   }
   for (const list of [e.subscribers.breaks,e.subscribers.explosions]) {
-    const center=e.block(ROPE,{'lothlorien:face':'north'}), before=center.permutation;
-    e.block(ROPE,{'lothlorien:face':'north'},{x:0,y:63,z:0}); center.setType('minecraft:air');
+    const center=e.block(ROPE,{'tel_lothlorien:face':'north'}), before=center.permutation;
+    e.block(ROPE,{'tel_lothlorien:face':'north'},{x:0,y:63,z:0}); center.setType('minecraft:air');
     const n=e.drops.length; for(const fn of list) fn({block:center,dimension:e.dimension,brokenBlockPermutation:before,explodedBlockPermutation:before,player:e.player()});
     assert.equal(e.drops.length,n,'gamerule suppresses scripted event remainder');
   }
 });
 await scenario('both rope IDs/all facings stop climbing when waterlogged and reject gliding/flying/vehicle/spectator', e => {
   const p=e.player(); for(const id of [ROPE,HANGING]) for(const face of ropeRules.FACES) {
-    const b=e.block(id,{[id===ROPE?'lothlorien:face':'minecraft:cardinal_direction']:face});
+    const b=e.block(id,{[id===ROPE?'tel_lothlorien:face':'minecraft:cardinal_direction']:face});
     assert.equal(e.rope.inRope(p),true); b.isWaterlogged=true; assert.equal(e.rope.inRope(p),false);
   }
-  e.block(ROPE,{'lothlorien:face':'north'});
+  e.block(ROPE,{'tel_lothlorien:face':'north'});
   for(const field of ['isGliding','isFlying','vehicle']) { p[field]=true; assert.equal(e.rope.inRope(p),false); p[field]=false; }
   p.mode='spectator'; assert.equal(e.rope.inRope(p),false);
   p.mode='survival';
   for(const id of [ROPE,HANGING]) {
-    const feet=e.block(id,{[id===ROPE?'lothlorien:face':'minecraft:cardinal_direction']:'north'});
-    const head=e.block(id,{[id===ROPE?'lothlorien:face':'minecraft:cardinal_direction']:'north'}, {x:0,y:65,z:0});
+    const feet=e.block(id,{[id===ROPE?'tel_lothlorien:face':'minecraft:cardinal_direction']:'north'});
+    const head=e.block(id,{[id===ROPE?'tel_lothlorien:face':'minecraft:cardinal_direction']:'north'}, {x:0,y:65,z:0});
     feet.isWaterlogged=true; assert.equal(e.rope.inRope(p),false,'wet feet cannot borrow dry rope above');
     feet.isWaterlogged=false; head.isWaterlogged=true; assert.equal(e.rope.inRope(p),true,'dry feet rope is actual lower contact');
     feet.setType('minecraft:air'); assert.equal(e.rope.inRope(p),false); head.isWaterlogged=false; assert.equal(e.rope.inRope(p),true,'prior head-only entry is preserved');
@@ -135,7 +135,7 @@ await scenario('a player away from any rope is rejected before any player query'
   assert.equal(e.rope.inRope(p),false);
 });
 await scenario('foreign levitation survives entry, sneak and leaving; our own 4-tick grants are replaced and removed', e => {
-  const p=e.player(); e.block(ROPE,{'lothlorien:face':'north'}); e.rope.startRopeClimbing();
+  const p=e.player(); e.block(ROPE,{'tel_lothlorien:face':'north'}); e.rope.startRopeClimbing();
   for(const id of ['levitation']) {
     p.effects.clear(); const potion={amplifier:3,duration:200}; p.effects.set(id,potion); p.isSneaking=true; e.tick(4,false); e.tick(1,false);
     assert.equal(p.effects.get(id),potion); assert.equal(potion.duration,200); assert.equal(p.grants.length,0); assert.equal(p.removals.length,0); assert.equal(p.teleports.length,0);
@@ -148,7 +148,7 @@ await scenario('foreign levitation survives entry, sneak and leaving; our own 4-
   p.location.x=10; p.removals.length=0; e.tick(1,false); assert.ok(p.removals.includes('levitation'),'leaving removes our grant');
 });
 await scenario('Slow Falling potions keep their remaining duration while rope climb, slide, crouch and exit work', e => {
-  const p=e.player(); e.block(ROPE,{'lothlorien:face':'north'}); e.rope.startRopeClimbing();
+  const p=e.player(); e.block(ROPE,{'tel_lothlorien:face':'north'}); e.rope.startRopeClimbing();
   const potion={amplifier:0,duration:200}; p.effects.set('slow_falling',potion);
   p.jump=true; e.tick(4,false);
   assert.equal(p.effects.get('slow_falling'),potion);
@@ -166,14 +166,14 @@ await scenario('Slow Falling potions keep their remaining duration while rope cl
   assert.equal(p.removals.includes('slow_falling'),false);
 });
 await scenario('the climb timer stays bounded and stops when nobody climbs', e => {
-  const p=e.player(); e.block(ROPE,{'lothlorien:face':'north'}); p.jump=true; e.rope.startRopeClimbing(); e.tick(4,false);
+  const p=e.player(); e.block(ROPE,{'tel_lothlorien:face':'north'}); p.jump=true; e.rope.startRopeClimbing(); e.tick(4,false);
   assert.equal([...e.intervals.values()].filter(i=>i.ticks===4).length,1); assert.equal([...e.intervals.values()].filter(i=>i.ticks===1).length,1);
   p.location.x=10; e.tick(1); assert.equal([...e.intervals.values()].filter(i=>i.ticks===1).length,0);
 });
 
 await scenario('climbing sounds like a vine while the player moves up or down, and is silent while holding on or away from a rope', e => {
   const p=e.player(), steps=[]; e.dimension.playSound=(id,at,options)=>steps.push({id,y:at.y,...options});
-  for(let y=60;y<90;y++) e.block(ROPE,{'lothlorien:face':'north'},{x:0,y,z:0});
+  for(let y=60;y<90;y++) e.block(ROPE,{'tel_lothlorien:face':'north'},{x:0,y,z:0});
   const move=(dy,ticks)=>{ for(let i=0;i<ticks;i++) { p.location={...p.location,y:p.location.y+dy}; e.tick(1); } };
   p.jump=true; e.rope.startRopeClimbing(); e.tick(4); move(.2,41);
   assert.equal(steps.length,4,'41 ticks at 4 blocks/s: 8.2 blocks, a step every 1.67'); assert.ok(steps.every(s=>s.id==='step.vines'&&s.volume===.3));
@@ -188,19 +188,19 @@ await scenario('climbing sounds like a vine while the player moves up or down, a
 // Recipe descriptor tests exercise every choice of the four independently
 // tagged ingredient slots. Actual crafting/unlock is still native acceptance.
 const recipe=read('recipes/elven_chandelier.json')['minecraft:recipe_shaped'];
-assert.deepEqual(recipe.pattern,['L L',' A ','L L']); assert.deepEqual(recipe.unlock,[{item:'lothlorien:deer_antler'}]);
-assert.deepEqual(recipe.result,{item:'lothlorien:elven_chandelier',count:1});
+assert.deepEqual(recipe.pattern,['L L',' A ','L L']); assert.deepEqual(recipe.unlock,[{item:'tel_lothlorien:deer_antler'}]);
+assert.deepEqual(recipe.result,{item:'tel_lothlorien:elven_chandelier',count:1});
 const members=readdirSync(new URL('../lothlorien_bp/items',import.meta.url)).filter(f=>f.endsWith('.json'))
-  .map(f=>read('items/'+f)['minecraft:item']).filter(i=>i.components['minecraft:tags']?.tags.includes('lothlorien:elven_lantern'));
-assert.deepEqual(members.map(i=>i.description.identifier).sort(),['lothlorien:elven_lantern','lothlorien:elven_lantern_heartwood']);
+  .map(f=>read('items/'+f)['minecraft:item']).filter(i=>i.components['minecraft:tags']?.tags.includes('tel_lothlorien:elven_lantern'));
+assert.deepEqual(members.map(i=>i.description.identifier).sort(),['tel_lothlorien:elven_lantern','tel_lothlorien:elven_lantern_heartwood']);
 const accepts=(entry,id)=>entry.item===id || (entry.tag && members.some(i=>i.description.identifier===id && i.components['minecraft:tags'].tags.includes(entry.tag)));
 for(let bits=0;bits<16;bits++) {
   const grid=['L L',' A ','L L'].map(row=>[...row]); let slot=0;
   for(const row of grid) for(let i=0;i<row.length;i++) if(row[i]==='L') row[i]=members[(bits>>slot++)&1].description.identifier;
-  let count=0; for(let y=0;y<3;y++) for(let x=0;x<3;x++) { const symbol=recipe.pattern[y][x]; if(symbol!==' ') { count++; assert.ok(accepts(recipe.key[symbol],symbol==='A'?'lothlorien:deer_antler':grid[y][x])); } }
+  let count=0; for(let y=0;y<3;y++) for(let x=0;x<3;x++) { const symbol=recipe.pattern[y][x]; if(symbol!==' ') { count++; assert.ok(accepts(recipe.key[symbol],symbol==='A'?'tel_lothlorien:deer_antler':grid[y][x])); } }
   assert.equal(count,5);
 }
-assert.equal(accepts(recipe.key.L,'minecraft:lantern'),false); assert.equal(accepts(recipe.key.L,'lothlorien:firefly_jar'),false);
+assert.equal(accepts(recipe.key.L,'minecraft:lantern'),false); assert.equal(accepts(recipe.key.L,'tel_lothlorien:firefly_jar'),false);
 assert.equal(read('items/elven_chandelier.json')['minecraft:item'].components['minecraft:max_stack_size'],64);
 assert.deepEqual(read('items/elven_rope.json')['minecraft:item'].components['minecraft:fuel'],{duration:15});
 console.log(`ok   decor/rope production scenarios: ${cases}; all 16 silver/gold recipe combinations, exact tag membership, stack and fuel`);

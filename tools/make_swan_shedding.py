@@ -20,8 +20,8 @@ from bb_render import js, tool
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     geo = json.loads((RP / 'models/entity/swan.geo.json').read_text())
-    geo['minecraft:geometry'][0]['description']['identifier'] = 'geometry.lothlorien.swan_shake_author'
-    texture = base64.b64encode((RP / 'textures/entity/swan/swan.png').read_bytes()).decode()
+    geo['minecraft:geometry'][0]['description']['identifier'] = 'geometry.tel_lothlorien.swan_shake_author'
+    texture = base64.b64encode((RP / 'textures/tel/lothlorien/entity/swan/swan.png').read_bytes()).decode()
     project = js('(() => { const before = Project ? Project.uuid : null; '
                  'loadModelFile({path:"C:/mcmods/temp/swan-shedding/swan_shake_author.geo.json",content:' +
                  json.dumps(json.dumps(geo)) + '}); '
@@ -49,7 +49,7 @@ def main():
             }
             for name, rotation in poses.items():
                 bones[name].append({'time': t, 'rotation': rotation})
-        tool('create_animation', {'name': 'animation.lothlorien.swan.shake',
+        tool('create_animation', {'name': 'animation.tel_lothlorien.swan.shake',
                                  'loop': False, 'animation_length': 1.35, 'bones': bones})
         for name in bones:
             tool('animation_graph_editor', {'bone_name': name, 'channel': 'rotation', 'action': 'smooth'})
@@ -60,7 +60,7 @@ def main():
         path = RP / 'animations/swan.animation.json'
         newline = '\r\n' if b'\r\n' in path.read_bytes() else '\n'
         content = json.loads(path.read_text())
-        content['animations']['animation.lothlorien.swan.shake'] = compiled
+        content['animations']['animation.tel_lothlorien.swan.shake'] = compiled
         path.write_text(json.dumps(content, indent=2) + '\n', encoding='utf-8', newline=newline)
         editable = js('Codecs.project.compile()')
         (OUT / 'swan_shake.bbmodel').write_text(

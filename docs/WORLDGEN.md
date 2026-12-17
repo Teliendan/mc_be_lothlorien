@@ -17,7 +17,7 @@ Giant tree shapes and builders: `GIANT_MALLORN.md`. Villages: `VILLAGES.md`. Shr
 |---|---|
 | `lothlorien_bp/biomes/lothlorien.biome.json` | server biome: climate, surface, replacement, tags, map tints |
 | `lothlorien_rp/biomes/lothlorien.client_biome.json` | grass/foliage/dry-foliage/water/sky colours, fog, music, ambient sounds |
-| `lothlorien_rp/fogs/lothlorien_fog_setting.json` | fog `lothlorien:fog_lothlorien` (values: `ATMOSPHERE.md`) |
+| `lothlorien_rp/fogs/lothlorien_fog_setting.json` | fog `tel_lothlorien:fog_lothlorien` (values: `ATMOSPHERE.md`) |
 
 - **Shipped replacement:** `minecraft:replace_biomes` targets `minecraft:forest`, `birch_forest`, `birch_forest_mutated`, `flower_forest`; `amount` 0.4, `noise_frequency_scale` 1.25.
   It re-labels part of vanilla forests and **cannot change terrain**: forest terrain is why it replaces forests. Tuning result (several seeds, owner in game):
@@ -31,7 +31,7 @@ Giant tree shapes and builders: `GIANT_MALLORN.md`. Villages: `VILLAGES.md`. Shr
 
 ### Tags decide almost everything (no `monster` tag)
 
-Spawn and feature rules find biomes only by tag. The biome has `overworld` (vanilla ores, caves, structures, spawns), `bee_habitat` and `lothlorien` (our rules).
+Spawn and feature rules find biomes only by tag. The biome has `overworld` (vanilla ores, caves, structures, spawns), `bee_habitat` and `tel_lothlorien` (our rules).
 
 - No `monster` tag, so vanilla hostile surface spawn rules do not match. Not covered: phantoms, patrols and raids, spawners, mobs walking in, other add-ons' mobs.
 - The `forest` tag was removed once Mallorns existed (vanilla forest trees stopped). Ferns, forest flowers and forest grass belong to other tags and do not apply.
@@ -46,16 +46,16 @@ the first ring with a foreign biome bounds the border distance.
 - Levels: edge (border <= 16), inner (<= 40), heart (farther); `minecraft:river` counts as inside. "Heart" means far from any border, not a designed centre.
 - Runs every 3 s per player (`DEPTH_INTERVAL_TICKS` 60), never per tick. It can read as lag when crossing a border; accepted.
 - `getBiome` throws in unloaded chunks: an unreadable probe stops the search and the level is the lowest one still certain (`?` in the debug bar). Probes sample at the surface.
-- The cost per estimate was never recorded; it matters for natural warden and white deer spawns (`/scriptevent lothlorien:depth`).
+- The cost per estimate was never recorded; it matters for natural warden and white deer spawns (`/scriptevent tel_lothlorien:depth`).
 - "Deeper is richer" in flora is approximated by world-position noise zones in the feature rules (`FLORA_DENSITY.md`), independent of the border. A scripted pass keyed to `estimateDepth` is the fallback that was never needed.
 
 ## Ordinary Mallorn trees
 
-`feature_rules/mallorn_trees_feature_rules.json`: surface pass, tag `lothlorien`, 5 tries per chunk, y = heightmap. It places `select_mallorn_tree_with_litter_feature`, an aggregate:
+`feature_rules/mallorn_trees_feature_rules.json`: surface pass, tag `tel_lothlorien`, 5 tries per chunk, y = heightmap. It places `select_mallorn_tree_with_litter_feature`, an aggregate:
 
 - Tree: weighted 25 simple, 60 fancy (fancy trunk with branches), 15 mega (2 x 2 trunk), vanilla `minecraft:tree_feature` shapes with our blocks.
 - Then scatters: leaf carpet (90 tries, gaussian +-5), blossoms (5), nectar blooms (8, y 2..18 above). Each cover feature is one weighted `places_block` list (amounts 4:3:2:1 and 6:3:1:1 in four directions).
-- Worldgen leaves have `persistent` false and decay. Test: `/place feature lothlorien:select_mallorn_tree_feature ~ ~ ~`.
+- Worldgen leaves have `persistent` false and decay. Test: `/place feature tel_lothlorien:select_mallorn_tree_feature ~ ~ ~`.
 - Feature rules cannot call script, so generator archetypes and platform branches exist only for saplings (`MALLORN_TREES.md`); large builds are structures.
 
 ## The tree grid
@@ -64,18 +64,18 @@ the first ring with a foreign biome bounds the border distance.
 
 | Kind | Structure | Weight | Chance |
 |---|---|---|---|
-| Village | `lothlorien:elven_village` | 10 | 12.5 % |
-| Platform Mallorn (watch camp) | `lothlorien:tree_grid_platform` | 19 | 23.75 % |
-| Plain Great Mallorn | `lothlorien:tree_grid_plain` | 33 | 41.25 % |
-| Root shrine | `lothlorien:tree_grid_shrine` | 18 | 22.5 % |
+| Village | `tel_lothlorien:elven_village` | 10 | 12.5 % |
+| Platform Mallorn (watch camp) | `tel_lothlorien:tree_grid_platform` | 19 | 23.75 % |
+| Plain Great Mallorn | `tel_lothlorien:tree_grid_plain` | 33 | 41.25 % |
+| Root shrine | `tel_lothlorien:tree_grid_shrine` | 18 | 22.5 % |
 
 Per village expect 1.9 platform : 3.3 plain : 1.8 shrines. These are ratios over many attempts, not a quota per biome patch; no village-per-biome guarantee.
 
 - `tools/build_tree_grid.mjs` writes the set and the three tree structures and pools from the element list of `giantMallornPool()` (`build_structures.mjs`, kept in memory only): platform 2 variants (weight 6 each), plain 4 (9 each), shrine 1.
   `tests/tree_grid.mjs` checks weights, placement, the exact partition of the assets, per-category anchors and heights, and that no other set duplicates a kind. The set file name `giant_mallorn.json` is historical and stays.
-- **Giants** (`tree_grid_*`): start height -5, `heightmap_projection ocean_floor`, `max_depth` 1, terrain adaptation `none`, biome tag `lothlorien`, reach 116.
+- **Giants** (`tree_grid_*`): start height -5, `heightmap_projection ocean_floor`, `max_depth` 1, terrain adaptation `none`, biome tag `tel_lothlorien`, reach 116.
   `ocean_floor` measures from the lake bed: on land it equals `world_surface` (structures run before trees exist), on water the trunk stands on the bed (owner, after a tester found a giant hovering over a river).
-  A lone giant in a small all-water patch still happens, and a deep lake can submerge the lower crown (wiki limitation `lothlorien:great_mallorn/lake-sites`).
+  A lone giant in a small all-water patch still happens, and a deep lake can submerge the lower crown (wiki limitation `tel_lothlorien:great_mallorn/lake-sites`).
 - **Village**: start height -17, `world_surface`, `max_depth` 2, horizontal and vertical limit 116, one rigid build at one height. A runtime script repairs what the rigid jigsaw cannot (`VILLAGES.md`).
 - Gardens and memorials are not in this set: `SITES` in `tools/site_feature.mjs`.
 

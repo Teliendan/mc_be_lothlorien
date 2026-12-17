@@ -14,7 +14,7 @@ import { checkWalk, defaultCollision } from "../../../.claude/skills/bedrock-wor
 let failed = 0;
 function test(name, fn) { try { fn(); console.log(`ok   ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.message}`); } }
 const key = (x, y, z) => `${x},${y},${z}`;
-const PL = "lothlorien:mallorn_planks", LOG = "lothlorien:mallorn_log", LANT = "lothlorien:elven_lantern";
+const PL = "tel_lothlorien:mallorn_planks", LOG = "tel_lothlorien:mallorn_log", LANT = "tel_lothlorien:elven_lantern";
 const blk = (name, states = {}) => ({ name, states });
 const readJson = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 // a flat deck of planks (size x size, centre at 0,0, deck layer y 0), 3 cells of air above it
@@ -28,8 +28,8 @@ const nameAtOf = (b) => (x, y, z) => b.get(key(x, y, z))?.name;
 
 // ---- light model and the walk checker -------------------------------------------------------------------------------------
 test("hidden light: ids, levels and the one emitter table (mod emitters equal their block JSON, vanilla by the style guide)", () => {
-  for (const [id, level] of Object.entries(EMITTERS)) if (id.startsWith("lothlorien:")) {
-    assert.equal(readJson(`../lothlorien_bp/blocks/${id.slice(11)}.json`)["minecraft:block"].components["minecraft:light_emission"], level, id);
+  for (const [id, level] of Object.entries(EMITTERS)) if (id.startsWith("tel_lothlorien:")) {
+    assert.equal(readJson(`../lothlorien_bp/blocks/${id.split(":")[1]}.json`)["minecraft:block"].components["minecraft:light_emission"], level, id);
   }
   for (let n = 0; n <= 15; n++) assert.equal(emission(`minecraft:light_block_${n}`), n);
   assert.deepEqual([0, 1, 2, 3].map((c) => emission("minecraft:sea_pickle", { cluster_count: c })), [6, 9, 12, 15]);
@@ -37,7 +37,7 @@ test("hidden light: ids, levels and the one emitter table (mod emitters equal th
   assert.equal(emission("minecraft:white_candle", { candles: 2, lit: true }), 9, "lit candles: 3 per candle");
   assert.equal(emission("minecraft:white_candle", { candles: 2, lit: false }), 0);
   assert.equal(emission("minecraft:white_candle"), 0, "no state reader: the safe value (unlit)");
-  assert.equal(emission("lothlorien:mallorn_planks"), 0);
+  assert.equal(emission("tel_lothlorien:mallorn_planks"), 0);
   assert.ok(isLightBlock("minecraft:light_block_8") && !isLightBlock("minecraft:light_block") && !isLightBlock(LANT));
   assert.ok(emission("minecraft:verdant_froglight") === 15 && emission("minecraft:end_rod") === 14 && emission("minecraft:cave_vines_body_with_berries") === 14);
 });
@@ -62,7 +62,7 @@ test("hidden light: a light block lights a walk cell, passes through light-trans
   const withLight = flatDeck(); withLight.set(key(1, 2, 0), lightBlock(15)); withLight.set(key(1, 3, 0), lightBlock(15)); withLight.set(key(1, 1, 0), lightBlock(15));
   assert.equal(walkOf(withLight).length, 0, "light blocks in the body cells do not make a violation");
   // a step (planks, then a bottom slab one cell on: +0.5) with a blocker at +3 over the slab: a log gives a headroom violation, a light block none
-  const step = (blocker) => { const m = flatDeck(); m.set(key(0, 1, 0), blk("lothlorien:mallorn_slab", { "minecraft:vertical_half": "bottom" })); for (let h = 2; h <= 3; h++) m.set(key(0, h, 0), blk("minecraft:air")); m.set(key(0, 3, 0), blocker); return m; };
+  const step = (blocker) => { const m = flatDeck(); m.set(key(0, 1, 0), blk("tel_lothlorien:mallorn_slab", { "minecraft:vertical_half": "bottom" })); for (let h = 2; h <= 3; h++) m.set(key(0, h, 0), blk("minecraft:air")); m.set(key(0, 3, 0), blocker); return m; };
   assert.ok(walkOf(step(blk(LOG))).some((v) => v.rule === "headroom"), "a log over the step is a headroom violation");
   assert.equal(walkOf(step(lightBlock(15))).length, 0, "a light block over the step is not");
   assert.equal(walkCells(nameAtOf(withLight), boxOf()).length, walkCells(nameAtOf(b), boxOf()).length, "a light block in the feet or head cell leaves the walk cell a walk cell");
@@ -90,7 +90,7 @@ test("addHiddenLights: lights every walk cell to the target with hidden blocks o
   assert.ok(l[0].level < 15 && l[0].level >= 11, `lowered to ${l[0].level}`);
 });
 test("village pieces: real lamps plus hidden gap-fill keep every walk cell >= 8", () => {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   let withLights = 0;
   for (const f of readdirSync(dir).filter((q) => q.endsWith(".mcstructure"))) {
     const p = parseMcstructure(readFileSync(new URL(f, dir)), f.replace(".mcstructure", ""));
@@ -114,7 +114,7 @@ test("light grid equals the shared flood fill (every shipped piece and one gener
       assert.equal(L[bi(x, y, z)], ref.get(key(x, y, z)) ?? 0, `${name}: ${x},${y},${z}`);
     }
   };
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   let n = 0;
   for (const f of readdirSync(dir).filter((q) => q.endsWith(".mcstructure"))) {
     const p = parseMcstructure(readFileSync(new URL(f, dir)), f), grid = new Map(p.blocks.map((b) => [key(b.x, b.y, b.z), b]));
@@ -165,7 +165,7 @@ test("deco(): put refuses keep-clear cells and non-air targets, can() agrees; ke
   d.put(5, 1, 5, blk(LANT)); // void target outside the deck: allowed (nothing there)
   const bad = flatDeck(3); bad.set(key(0, 1, 0), blk(LANT));
   assert.equal(keepClearViolations(bad, keep).length, 1, "a lantern in the corridor");
-  bad.set(key(0, 1, 0), blk("lothlorien:mallorn_leaf_carpet")); assert.equal(keepClearViolations(bad, keep).length, 0);
+  bad.set(key(0, 1, 0), blk("tel_lothlorien:mallorn_leaf_carpet")); assert.equal(keepClearViolations(bad, keep).length, 0);
   bad.set(key(0, 1, 0), lightBlock(9)); assert.equal(keepClearViolations(bad, keep).length, 0);
 });
 
@@ -182,19 +182,19 @@ test("supportCheck: lanterns - standing on a rail post or the deck is fine, floa
   assert.deepEqual(why(b).sort(), [`${LANT}@-1,3,1`, `${LANT}@-2,3,0`].sort());
   const c = flatDeck(3);
   c.set(key(0, 4, 0), blk(PL)); c.set(key(0, 3, 0), blk(LANT, { "minecraft:block_face": "down" })); // under a plank
-  c.set(key(1, 4, 0), blk(PL)); c.set(key(1, 3, 0), blk("lothlorien:elven_rope_hanging", { "minecraft:cardinal_direction": "north" })); c.set(key(1, 2, 0), blk(LANT, { "minecraft:block_face": "down" })); // under a cord under a plank
-  c.set(key(2, 4, 0), blk("lothlorien:mallorn_leaves")); c.set(key(2, 3, 0), blk("lothlorien:elven_chandelier", { "minecraft:block_face": "down" })); // chandelier from a leaf blob
+  c.set(key(1, 4, 0), blk(PL)); c.set(key(1, 3, 0), blk("tel_lothlorien:elven_rope_hanging", { "minecraft:cardinal_direction": "north" })); c.set(key(1, 2, 0), blk(LANT, { "minecraft:block_face": "down" })); // under a cord under a plank
+  c.set(key(2, 4, 0), blk("tel_lothlorien:mallorn_leaves")); c.set(key(2, 3, 0), blk("tel_lothlorien:elven_chandelier", { "minecraft:block_face": "down" })); // chandelier from a leaf blob
   assert.deepEqual(why(c), []);
   c.set(key(2, 4, 0), blk("minecraft:air")); // the leaf is gone
-  assert.deepEqual(why(c), [`lothlorien:elven_chandelier@2,3,0`]);
+  assert.deepEqual(why(c), [`tel_lothlorien:elven_chandelier@2,3,0`]);
 });
 test("supportCheck: glow berries, spore blossoms and pale hanging moss need a full bottom face above (Mallorn leaves give none since 0.9.3)", () => {
-  const b = flatDeck(3), LEAF = "lothlorien:mallorn_leaves", vine = (head) => blk(`minecraft:cave_vines_${head ? "head" : "body"}_with_berries`, { growing_plant_age: 25 });
+  const b = flatDeck(3), LEAF = "tel_lothlorien:mallorn_leaves", vine = (head) => blk(`minecraft:cave_vines_${head ? "head" : "body"}_with_berries`, { growing_plant_age: 25 });
   b.set(key(0, 5, 0), blk(LEAF)); b.set(key(0, 4, 0), vine(false)); b.set(key(0, 3, 0), vine(true)); // berries from a leaf
   b.set(key(1, 5, 0), blk(LEAF)); b.set(key(1, 4, 0), blk("minecraft:spore_blossom")); // spore blossom from a leaf
   b.set(key(2, 5, 0), blk(LEAF)); b.set(key(2, 4, 0), blk("minecraft:pale_hanging_moss", { tip: false })); b.set(key(2, 3, 0), blk("minecraft:pale_hanging_moss", { tip: true })); // moss from a leaf
   assert.deepEqual(why(b).sort(), ["minecraft:cave_vines_body_with_berries@0,4,0", "minecraft:cave_vines_head_with_berries@0,3,0", "minecraft:spore_blossom@1,4,0", "minecraft:pale_hanging_moss@2,4,0", "minecraft:pale_hanging_moss@2,3,0"].sort());
-  b.set(key(0, 5, 0), blk("lothlorien:mallorn_stripped_log", { "minecraft:block_face": "east" })); b.set(key(1, 5, 0), blk(LOG)); b.set(key(2, 5, 0), blk(PL)); // a rafter tail, crown wood, a plank
+  b.set(key(0, 5, 0), blk("tel_lothlorien:mallorn_stripped_log", { "minecraft:block_face": "east" })); b.set(key(1, 5, 0), blk(LOG)); b.set(key(2, 5, 0), blk(PL)); // a rafter tail, crown wood, a plank
   assert.deepEqual(why(b), []);
 });
 test("supportCheck: wall things (banner, rope, open trapdoor, lichen), hanging plants, soil plants and the placement_filter of mod blocks", () => {
@@ -204,43 +204,43 @@ test("supportCheck: wall things (banner, rope, open trapdoor, lichen), hanging p
   b.set(key(3, 5, 2), blk("minecraft:air"));
   assert.deepEqual(why(b), [], "banner on a log");
   b.set(key(0, 3, 3), blk("minecraft:wall_banner", { facing_direction: 4 })); // nothing behind
-  b.set(key(-1, 2, -3), blk("lothlorien:mallorn_trapdoor", { "lothlorien:open": true, "minecraft:cardinal_direction": "north" })); // attached south: nothing
-  assert.deepEqual(why(b).sort(), [`lothlorien:mallorn_trapdoor@-1,2,-3`, `minecraft:wall_banner@0,3,3`].sort());
+  b.set(key(-1, 2, -3), blk("tel_lothlorien:mallorn_trapdoor", { "tel_lothlorien:open": true, "minecraft:cardinal_direction": "north" })); // attached south: nothing
+  assert.deepEqual(why(b).sort(), [`tel_lothlorien:mallorn_trapdoor@-1,2,-3`, `minecraft:wall_banner@0,3,3`].sort());
   const m = flatDeck(3);
   m.set(key(0, 4, 0), blk(PL)); m.set(key(0, 3, 0), blk("minecraft:pale_hanging_moss")); m.set(key(0, 2, 0), blk("minecraft:pale_hanging_moss")); // a strand of two
   m.set(key(1, 3, 0), blk("minecraft:pale_hanging_moss")); // from air
   assert.deepEqual(why(m), [`minecraft:pale_hanging_moss@1,3,0`]);
   // a flower pot on a rail post and a plant in a moss planter are fine; a fern or an elanor on planks is not (plants need soil; the mod blocks' placement_filter says so too)
   const f = flatDeck(3);
-  f.set(key(0, 1, 0), blk("minecraft:moss_block")); f.set(key(0, 2, 0), blk("minecraft:fern")); f.set(key(0, 3, 0), blk("lothlorien:elanor")); // elanor on a fern: bad
-  f.set(key(1, 1, 0), blk("minecraft:moss_block")); f.set(key(1, 2, 0), blk("lothlorien:elanor", { "lothlorien:on_grass": false }));
+  f.set(key(0, 1, 0), blk("minecraft:moss_block")); f.set(key(0, 2, 0), blk("minecraft:fern")); f.set(key(0, 3, 0), blk("tel_lothlorien:elanor")); // elanor on a fern: bad
+  f.set(key(1, 1, 0), blk("minecraft:moss_block")); f.set(key(1, 2, 0), blk("tel_lothlorien:elanor", { "tel_lothlorien:on_grass": false }));
   f.set(key(2, 1, 0), blk("minecraft:fern")); // on planks
-  f.set(key(-1, 1, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // leaf drifts on planks are fine (the filter lists planks and heartwood planks)
-  f.set(key(-3, 1, -3), blk("minecraft:oak_slab")); f.set(key(-3, 2, -3), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // a slab: not a full top, not in the cover list
-  f.set(key(-2, 1, 0), blk("minecraft:moss_block")); f.set(key(-2, 2, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 2 })); // on moss: fine
-  assert.deepEqual(why(f).sort(), [`lothlorien:elanor@0,3,0`, `lothlorien:mallorn_leaf_carpet@-3,2,-3`, `minecraft:fern@2,1,0`].sort());
-  assert.deepEqual(supportCheck(f, { filters: false }).map((v) => v.name).sort(), ["lothlorien:elanor", "minecraft:fern"], "the leaf carpet on a slab is flagged by the filter only");
-  assert.ok(placementFilter("lothlorien:mallorn_leaf_carpet") && !placementFilter("lothlorien:mallorn_planks"));
-  const carpetOn = new Set(placementFilter("lothlorien:mallorn_leaf_carpet").flatMap((c) => [...(c.blocks ?? [])])); // the generated script list (the native filter of a cover is face-only)
-  assert.ok(carpetOn.has("lothlorien:mallorn_planks") && carpetOn.has("lothlorien:mallorn_heartwood_planks"), "leaf drifts stand on planks and heartwood planks");
-  const hw = flatDeck(2); hw.set(key(0, 0, 0), blk("lothlorien:mallorn_heartwood_planks")); hw.set(key(0, 1, 0), blk("lothlorien:mallorn_leaf_carpet", { "lothlorien:amount": 3 }));
+  f.set(key(-1, 1, 0), blk("tel_lothlorien:mallorn_leaf_carpet", { "tel_lothlorien:amount": 2 })); // leaf drifts on planks are fine (the filter lists planks and heartwood planks)
+  f.set(key(-3, 1, -3), blk("minecraft:oak_slab")); f.set(key(-3, 2, -3), blk("tel_lothlorien:mallorn_leaf_carpet", { "tel_lothlorien:amount": 2 })); // a slab: not a full top, not in the cover list
+  f.set(key(-2, 1, 0), blk("minecraft:moss_block")); f.set(key(-2, 2, 0), blk("tel_lothlorien:mallorn_leaf_carpet", { "tel_lothlorien:amount": 2 })); // on moss: fine
+  assert.deepEqual(why(f).sort(), [`tel_lothlorien:elanor@0,3,0`, `tel_lothlorien:mallorn_leaf_carpet@-3,2,-3`, `minecraft:fern@2,1,0`].sort());
+  assert.deepEqual(supportCheck(f, { filters: false }).map((v) => v.name).sort(), ["minecraft:fern", "tel_lothlorien:elanor"], "the leaf carpet on a slab is flagged by the filter only");
+  assert.ok(placementFilter("tel_lothlorien:mallorn_leaf_carpet") && !placementFilter("tel_lothlorien:mallorn_planks"));
+  const carpetOn = new Set(placementFilter("tel_lothlorien:mallorn_leaf_carpet").flatMap((c) => [...(c.blocks ?? [])])); // the generated script list (the native filter of a cover is face-only)
+  assert.ok(carpetOn.has("tel_lothlorien:mallorn_planks") && carpetOn.has("tel_lothlorien:mallorn_heartwood_planks"), "leaf drifts stand on planks and heartwood planks");
+  const hw = flatDeck(2); hw.set(key(0, 0, 0), blk("tel_lothlorien:mallorn_heartwood_planks")); hw.set(key(0, 1, 0), blk("tel_lothlorien:mallorn_leaf_carpet", { "tel_lothlorien:amount": 3 }));
   assert.deepEqual(why(hw), [], "a leaf drift on a heartwood ring cell");
   // an open trapdoor stands on edge on the block below it (a screen panel on a deck, a planter box) or on the block it is attached to; in the air it is flagged
   const td = flatDeck(2);
-  td.set(key(0, 1, 0), blk("lothlorien:mallorn_trapdoor", { "lothlorien:open": true, "minecraft:cardinal_direction": "north" })); td.set(key(0, 2, 0), blk("lothlorien:mallorn_trapdoor", { "lothlorien:open": true, "minecraft:cardinal_direction": "north" })); // a stacked screen
-  td.set(key(2, 3, 2), blk("lothlorien:mallorn_trapdoor", { "lothlorien:open": true, "minecraft:cardinal_direction": "north" })); // floating
-  assert.deepEqual(why(td), [`lothlorien:mallorn_trapdoor@2,3,2`]);
+  td.set(key(0, 1, 0), blk("tel_lothlorien:mallorn_trapdoor", { "tel_lothlorien:open": true, "minecraft:cardinal_direction": "north" })); td.set(key(0, 2, 0), blk("tel_lothlorien:mallorn_trapdoor", { "tel_lothlorien:open": true, "minecraft:cardinal_direction": "north" })); // a stacked screen
+  td.set(key(2, 3, 2), blk("tel_lothlorien:mallorn_trapdoor", { "tel_lothlorien:open": true, "minecraft:cardinal_direction": "north" })); // floating
+  assert.deepEqual(why(td), [`tel_lothlorien:mallorn_trapdoor@2,3,2`]);
   // unknown blocks are STAND; tree blocks and structure blocks are skipped
-  const u = flatDeck(2); u.set(key(0, 3, 0), blk("minecraft:barrel")); u.set(key(1, 9, 1), blk(LOG)); u.set(key(2, 9, 2), blk("lothlorien:mallorn_leaves")); u.set(key(0, 7, 0), lightBlock(5));
+  const u = flatDeck(2); u.set(key(0, 3, 0), blk("minecraft:barrel")); u.set(key(1, 9, 1), blk(LOG)); u.set(key(2, 9, 2), blk("tel_lothlorien:mallorn_leaves")); u.set(key(0, 7, 0), lightBlock(5));
   assert.deepEqual(why(u), [`minecraft:barrel@0,3,0`]);
   assert.ok(supportCheck(new Map([[key(0, 0, 0), blk("minecraft:air")]])).length === 0);
 });
 test("supportCheck: the village rope hangs on the trunk behind it (cardinal_direction) and the rope fixture with nothing behind is flagged", () => {
   const b = new Map();
   for (let y = 0; y <= 5; y++) b.set(key(0, y, 1), blk(LOG));
-  for (let y = 0; y <= 5; y++) b.set(key(0, y, 0), blk("lothlorien:elven_rope_hanging", { "minecraft:cardinal_direction": "north" })); // the log is south of it: behind a rope facing north
+  for (let y = 0; y <= 5; y++) b.set(key(0, y, 0), blk("tel_lothlorien:elven_rope_hanging", { "minecraft:cardinal_direction": "north" })); // the log is south of it: behind a rope facing north
   assert.deepEqual(why(b), []);
-  b.set(key(3, 2, 0), blk("lothlorien:elven_rope_hanging", { "minecraft:cardinal_direction": "north" }));
+  b.set(key(3, 2, 0), blk("tel_lothlorien:elven_rope_hanging", { "minecraft:cardinal_direction": "north" }));
   assert.equal(why(b).length, 1);
 });
 
@@ -252,7 +252,7 @@ test("waterCheck: a source on an open floor, a source with an open side and a st
   assert.ok(waterCheck(floor).some((v) => /without a wall/.test(v.detail)) && waterCheck(floor).some((v) => /flows into/.test(v.detail)));
   const vessel = flatDeck(3); // 1-cell basin: planks on the four sides
   vessel.set(key(0, 1, 0), water());
-  for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) vessel.set(key(x, 1, z), blk("lothlorien:mallorn_heartwood_planks"));
+  for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) vessel.set(key(x, 1, z), blk("tel_lothlorien:mallorn_heartwood_planks"));
   assert.deepEqual(waterCheck(vessel), []);
   const open = flatDeck(3); open.set(key(0, 1, 0), water());
   for (const [x, z] of [[1, 0], [-1, 0], [0, 1]]) open.set(key(x, 1, z), blk(PL)); // the fourth side (0, -1) is open
@@ -282,7 +282,7 @@ test("waterCheck: a source on an open floor, a source with an open side and a st
   assert.equal(okd.filter((v) => /without a wall/.test(v.detail)).length, 1, "the source's open side is still a vessel-rule violation");
 });
 test("shipped pieces: support, water and keep-clear checks pass on every piece (the generator throws otherwise); the sim check() reports a floating lantern and a source on a floor in an assembled village", () => {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   for (const f of readdirSync(dir).filter((q) => q.endsWith(".mcstructure"))) {
     const p = parseMcstructure(readFileSync(new URL(f, dir)), f);
     const m = new Map(p.blocks.map((q) => [key(q.x, q.y, q.z), { name: q.name, states: q.states }]));
@@ -316,7 +316,7 @@ test("rotateStates: facing_direction (2..5 turn N -> E -> S -> W, 0 and 1 stay),
     const st = n.endsWith("stairs") ? { weirdo_direction: d } : { direction: d };
     assert.deepEqual(turn(n, st, 4), st, `${n} ${d}: four turns`);
   }
-  assert.deepEqual(turn("lothlorien:something", { facing_direction: 2, direction: 0, weirdo_direction: 1, "lothlorien:face": "north" }), { facing_direction: 5, direction: 0, weirdo_direction: 1, "lothlorien:face": "north" }, "custom states and non-minecraft integer states stay");
+  assert.deepEqual(turn("tel_lothlorien:something", { facing_direction: 2, direction: 0, weirdo_direction: 1, "tel_lothlorien:face": "north" }), { facing_direction: 5, direction: 0, weirdo_direction: 1, "tel_lothlorien:face": "north" }, "custom states and non-minecraft integer states stay");
   assert.deepEqual(turn("minecraft:oak_log", { "minecraft:block_face": "north", "minecraft:cardinal_direction": "east" }), { "minecraft:block_face": "east", "minecraft:cardinal_direction": "south" }, "the existing string states still turn");
   // the combo's jigsaw path and rotateStates agree
   const jig = new Map([[key(1, 0, 0), { name: "minecraft:jigsaw", states: { facing_direction: 2, rotation: 0 } }], [key(0, 1, 0), { name: "minecraft:wall_banner", states: { facing_direction: 3 } }]]);
@@ -339,7 +339,7 @@ test("homeFrame: a pavilion square on open deck against a trunk face; frame help
   assert.ok(frameInterior(f).some(([u, v]) => frameCell(f, u, v).join() === `${px},${pz}`), "the post is an interior cell");
   assert.ok(!frameDoorLane(f).some(([u, v]) => frameCell(f, u, v).join() === `${px},${pz}`) && !frameArea(f).some(([u, v]) => frameCell(f, u, v).join() === `${px},${pz}`));
   const [lu, lv] = frameLamp(f), [lx, lz] = frameCell(f, lu, lv);
-  assert.equal(t.blocks.get(key(lx, f.y + 3, lz))?.name, "lothlorien:elven_lantern_heartwood", "the marker lantern hangs at +3");
+  assert.equal(t.blocks.get(key(lx, f.y + 3, lz))?.name, "tel_lothlorien:elven_lantern_heartwood", "the marker lantern hangs at +3");
   for (const [u, v] of frameArea(f)) for (const h of [1, 2]) { const [x, z] = frameCell(f, u, v); assert.ok(["minecraft:air"].includes(t.blocks.get(key(x, f.y + h, z))?.name) || /light_block/.test(t.blocks.get(key(x, f.y + h, z))?.name), "furnishing area is free"); assert.ok(t.keep.has(key(x, f.y + h, z)), "and kept clear"); }
   const r = rotateFrame(f, 1, 5, 7), [rx, rz] = frameCell(r, 1, 2), [ox, oz] = frameCell(f, 1, 2);
   assert.deepEqual([rx, rz], [-oz + 5, ox + 7], "a quarter turn clockwise (x, z) -> (-z, x), then moved");
@@ -352,11 +352,11 @@ test("dressTree: every connector has lamp posts within the budget, banners hang 
   assert.ok(lanterns.length >= 3 && lanterns.length <= 6, `${lanterns.length} standing lamps`);
   assert.ok([...t.blocks.values()].some((b) => b.name === "minecraft:wall_banner" && b.banner), "banners carry their pattern data");
   for (const k of t.blocks.keys()) { const [x, y, z] = k.split(",").map(Number); assert.ok(Math.abs(x) <= t.box.hx && Math.abs(z) <= t.box.hz, `${k} inside the box`); }
-  for (const [k, b] of t.blocks) if (b.name === "lothlorien:mallorn_leaves") { const [x, y, z] = k.split(",").map(Number); for (let h = 1; h <= 3; h++) assert.notEqual(t.blocks.get(key(x, y - h, z))?.name, PL, `leaf ${h} above a deck at ${k}`); }
+  for (const [k, b] of t.blocks) if (b.name === "tel_lothlorien:mallorn_leaves") { const [x, y, z] = k.split(",").map(Number); for (let h = 1; h <= 3; h++) assert.notEqual(t.blocks.get(key(x, y - h, z))?.name, PL, `leaf ${h} above a deck at ${k}`); }
   assert.deepEqual(supportCheck(t.blocks), []);
 });
 test("relinkFences: fences side by side link both ways without touching a shared block object", () => {
-  const F = "lothlorien:mallorn_fence", st = () => ({ "minecraft:connection_north": false, "minecraft:connection_south": false, "minecraft:connection_west": false, "minecraft:connection_east": false });
+  const F = "tel_lothlorien:mallorn_fence", st = () => ({ "minecraft:connection_north": false, "minecraft:connection_south": false, "minecraft:connection_west": false, "minecraft:connection_east": false });
   const shared = { name: F, states: st() }, m = new Map([[key(0, 5, 0), shared], [key(0, 5, 1), blk(F, st())]]);
   relinkFences(m);
   assert.equal(m.get(key(0, 5, 0)).states["minecraft:connection_south"], true);
@@ -366,17 +366,17 @@ test("relinkFences: fences side by side link both ways without touching a shared
 
 test("supportCheck: a wall banner needs a full block behind it (log, stripped log, planks), not a fence; upside-down eave stairs lean on the roof beside them", () => {
   const b = flatDeck(3);
-  b.set(key(0, 1, 0), blk("lothlorien:mallorn_stripped_log", { "minecraft:block_face": "up" })); b.set(key(1, 1, 0), blk("minecraft:wall_banner", { facing_direction: 5 })); // faces east, hangs on the log at x 0
-  b.set(key(0, 1, 2), blk("lothlorien:mallorn_fence")); b.set(key(1, 1, 2), blk("minecraft:wall_banner", { facing_direction: 5 })); // on a fence
+  b.set(key(0, 1, 0), blk("tel_lothlorien:mallorn_stripped_log", { "minecraft:block_face": "up" })); b.set(key(1, 1, 0), blk("minecraft:wall_banner", { facing_direction: 5 })); // faces east, hangs on the log at x 0
+  b.set(key(0, 1, 2), blk("tel_lothlorien:mallorn_fence")); b.set(key(1, 1, 2), blk("minecraft:wall_banner", { facing_direction: 5 })); // on a fence
   assert.deepEqual(why(b), [`minecraft:wall_banner@1,1,2`]);
   const e = new Map(); // an eave: stairs at +4 beside a roof log and a leaf, one far from any roof
-  e.set(key(0, 4, 0), blk(LOG, { "minecraft:block_face": "east" })); e.set(key(-1, 4, 0), blk("lothlorien:mallorn_stairs", { "minecraft:cardinal_direction": "east", "minecraft:vertical_half": "top" }));
-  e.set(key(5, 4, 5), blk("lothlorien:mallorn_stairs", { "minecraft:cardinal_direction": "east", "minecraft:vertical_half": "top" }));
-  assert.deepEqual(why(e), [`lothlorien:mallorn_stairs@5,4,5`]);
+  e.set(key(0, 4, 0), blk(LOG, { "minecraft:block_face": "east" })); e.set(key(-1, 4, 0), blk("tel_lothlorien:mallorn_stairs", { "minecraft:cardinal_direction": "east", "minecraft:vertical_half": "top" }));
+  e.set(key(5, 4, 5), blk("tel_lothlorien:mallorn_stairs", { "minecraft:cardinal_direction": "east", "minecraft:vertical_half": "top" }));
+  assert.deepEqual(why(e), [`tel_lothlorien:mallorn_stairs@5,4,5`]);
 });
 
 test("shipped pieces: no leaf drifts, every wall banner on a full block, standing banners on fences, no lantern hangs lower than deck + 3, stair seats are gone", () => {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   let standing = 0, cushions = 0;
   for (const f of readdirSync(dir).filter((q) => q.endsWith(".mcstructure"))) {
     const p = parseMcstructure(readFileSync(new URL(f, dir)), f.replace(".mcstructure", ""));
@@ -397,7 +397,7 @@ test("shipped pieces: no leaf drifts, every wall banner on a full block, standin
 });
 
 test("spawn-proof (owner): no spawnable surface (full solid top, two clear cells above) with block light 0 in any shipped piece (from deck - 6 up, crowns entirely: ground and root mobs are fine)", () => {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   const { darkSpawnCells } = spawnApi;
   for (const f of readdirSync(dir).filter((q) => q.endsWith(".mcstructure") && !q.startsWith("railing_end"))) {
     const p = parseMcstructure(readFileSync(new URL(f, dir)), f.replace(".mcstructure", ""));
@@ -411,14 +411,14 @@ test("spawn-proof (owner): no spawnable surface (full solid top, two clear cells
 
 test("supportCheck (rev4): a standing banner needs its cell and the cell above free; a decorated pot (vase) never stands on a fence; shipped pieces keep to it, lamps keep off fences", () => {
   const b = flatDeck(3);
-  b.set(key(0, 1, 0), blk("lothlorien:mallorn_fence")); b.set(key(0, 2, 0), blk("lothlorien:mallorn_fence")); b.set(key(0, 3, 0), blk("minecraft:standing_banner", { ground_sign_direction: 4 }));
+  b.set(key(0, 1, 0), blk("tel_lothlorien:mallorn_fence")); b.set(key(0, 2, 0), blk("tel_lothlorien:mallorn_fence")); b.set(key(0, 3, 0), blk("minecraft:standing_banner", { ground_sign_direction: 4 }));
   assert.deepEqual(why(b), [], "a standing banner on a 2-high fence post with air above");
-  b.set(key(0, 4, 0), blk("lothlorien:mallorn_planks")); // a ceiling right over it
+  b.set(key(0, 4, 0), blk("tel_lothlorien:mallorn_planks")); // a ceiling right over it
   assert.deepEqual(why(b), [`minecraft:standing_banner@0,3,0`]);
   const v = flatDeck(3);
-  v.set(key(1, 1, 1), blk("lothlorien:mallorn_fence")); v.set(key(1, 2, 1), blk("minecraft:decorated_pot")); v.set(key(2, 1, 2), blk("minecraft:decorated_pot"));
+  v.set(key(1, 1, 1), blk("tel_lothlorien:mallorn_fence")); v.set(key(1, 2, 1), blk("minecraft:decorated_pot")); v.set(key(2, 1, 2), blk("minecraft:decorated_pot"));
   assert.deepEqual(why(v), [`minecraft:decorated_pot@1,2,1`], "the vase on the fence is flagged, the one on the deck is fine");
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   for (const f of readdirSync(dir).filter((q) => q.endsWith(".mcstructure"))) {
     const p = parseMcstructure(readFileSync(new URL(f, dir)), f.replace(".mcstructure", ""));
     for (const q of p.blocks) {
@@ -429,7 +429,7 @@ test("supportCheck (rev4): a standing banner needs its cell and the cell above f
 });
 
 test("waterCheck (stair basin): four mallorn stairs with their tall backs to the water hold a source; a stair turned the wrong way is caught", () => {
-  const stair = (facing, half = "bottom") => blk("lothlorien:mallorn_stairs", { "minecraft:cardinal_direction": facing, "minecraft:vertical_half": half });
+  const stair = (facing, half = "bottom") => blk("tel_lothlorien:mallorn_stairs", { "minecraft:cardinal_direction": facing, "minecraft:vertical_half": half });
   const mk = (f) => { const b = flatDeck(3); b.set(key(0, 1, 0), water()); b.set(key(0, 1, -1), stair(f.n)); b.set(key(0, 1, 1), stair(f.s)); b.set(key(1, 1, 0), stair(f.e)); b.set(key(-1, 1, 0), stair(f.w)); return b; };
   assert.deepEqual(waterCheck(mk({ n: "south", s: "north", e: "west", w: "east" })), [], "tall backs toward the water: a closed basin");
   const bad = waterCheck(mk({ n: "north", s: "north", e: "west", w: "east" }));
@@ -438,7 +438,7 @@ test("waterCheck (stair basin): four mallorn stairs with their tall backs to the
 });
 
 test("phase 3 dressing in the shipped pieces: lamp cords are green waxed copper chains (vertical, carrying a lantern or a crown lamp), stair basins hold their water with the tall backs inward, towers have a lookout bay, lookouts a seat roof", () => {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   const CHAIN = "minecraft:waxed_oxidized_copper_chain";
   let chains = 0, basins = 0, bays = 0;
   for (const f of readdirSync(dir).filter((q) => q.endsWith(".mcstructure"))) {

@@ -19,7 +19,7 @@ export function dawnShare(timeOfDay) {
 }
 
 // Chance that one random tick makes a dry cover dewy at the start of the window; it falls linearly to 0 at the end.
-export const DEW_APPEAR = { "lothlorien:mallorn_leaf_carpet": 1 / 8, "lothlorien:mallorn_blossom": 1 / 4 };
+export const DEW_APPEAR = { "tel_lothlorien:mallorn_leaf_carpet": 1 / 8, "tel_lothlorien:mallorn_blossom": 1 / 4 };
 // Chance that one random tick dries a dewy cover at the end of the window (0 at the start); 1 outside the window.
 export const DEW_DRY_MAX = 1 / 2;
 

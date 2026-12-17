@@ -32,7 +32,7 @@ export function patchElf(source) {
   entity.description.properties ??= {};
   entity.description.properties[TABLE_PROPERTY] = { type: "enum", values: [...PROPERTY_VALUES], default: NO_TABLE, client_sync: false };
   for (const section of [entity.component_groups, entity.events]) {
-    for (const key of Object.keys(section)) if (key.startsWith("lothlorien:trade_")) delete section[key];
+    for (const key of Object.keys(section)) if (key.startsWith("tel_lothlorien:trade_")) delete section[key];
   }
   for (const profession of TRADERS) for (const key of TABLE_KEYS) {
     entity.component_groups[groupOf(profession, key)] = { "minecraft:economy_trade_table": {

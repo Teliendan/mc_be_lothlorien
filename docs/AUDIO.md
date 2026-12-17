@@ -17,11 +17,11 @@ Owner taste from the listening rounds:
 
 | Layer | Wiring (`lothlorien_rp/biomes/lothlorien.client_biome.json`, `sounds/sound_definitions.json`) | Takes |
 | --- | --- | --- |
-| Forest | client biome `ambient_sounds.addition` = `ambient.lothlorien.forest.additions`, `chance` 0.0111 (the engine's fixed value before format 1.21.120, so as frequent as before), non-3D, volume 1.0. A silent entry of weight 168 (against 55 for the 24 rustles, so about 3 picks in 4 are silence) thins it out | Vanilla Dappled Forest poplar leaf rustles `sounds/block/poplar_leaves/ambient1-24` with vanilla weights (its wind1-3 left out). No shipped files. A generated loop, rustles and gusts were dropped |
+| Forest | client biome `ambient_sounds.addition` = `ambient.tel_lothlorien.forest.additions`, `chance` 0.0111 (the engine's fixed value before format 1.21.120, so as frequent as before), non-3D, volume 1.0. A silent entry of weight 168 (against 55 for the 24 rustles, so about 3 picks in 4 are silence) thins it out | Vanilla Dappled Forest poplar leaf rustles `sounds/block/poplar_leaves/ambient1-24` with vanilla weights (its wind1-3 left out). No shipped files. A generated loop, rustles and gusts were dropped |
 | Underwater | same component: `underwater_loop` `ambient.underwater.loop`, `underwater_addition` `ambient.underwater.additions` at 0.01, as in every vanilla biome | Vanilla, bound in vanilla's own `sounds.json`. Below format 1.21.120 water inherits the dry-land sounds and the hum is missing (owner heard splashes, no hum); the format was raised, **not yet heard in game** |
-| Root shrine | invisible `lothlorien:shrine_sound` under the root ceiling, `minecraft:ambient_sound_interval` 10 + 0-15 s, distance 3-24 | tones s321, s322 (cut to 8 s), s323 (cut to 10 s), 22 s s322 (cut to 17.5 s), bell s322 |
-| Leaf memorial | invisible `lothlorien:memorial_sound` on the pillar cap, 12 + 0-18 s, distance 3-24 | tones s321, s322; harp s321, s322 |
-| Village | `scripts/village_music.js` with `village_music_rules.js`: `playMusic` a piece, then a looped silent rest track (`music.lothlorien.village_rest`, 10-30 s); leaving fades after `LEAVE_TICKS` 200 (10 s) outside | six pieces: 1 harp_flute s411 (cut at 86 s), 2 harp_solo s402, 3 harp_flute s431, 4 s432, 5 s433, 6 harp_solo s451; 2-6 end with an 8 s fade-out |
+| Root shrine | invisible `tel_lothlorien:shrine_sound` under the root ceiling, `minecraft:ambient_sound_interval` 10 + 0-15 s, distance 3-24 | tones s321, s322 (cut to 8 s), s323 (cut to 10 s), 22 s s322 (cut to 17.5 s), bell s322 |
+| Leaf memorial | invisible `tel_lothlorien:memorial_sound` on the pillar cap, 12 + 0-18 s, distance 3-24 | tones s321, s322; harp s321, s322 |
+| Village | `scripts/village_music.js` with `village_music_rules.js`: `playMusic` a piece, then a looped silent rest track (`music.tel_lothlorien.village_rest`, 10-30 s); leaving fades after `LEAVE_TICKS` 200 (10 s) outside | six pieces: 1 harp_flute s411 (cut at 86 s), 2 harp_solo s402, 3 harp_flute s431, 4 s432, 5 s433, 6 harp_solo s451; 2-6 end with an 8 s fade-out |
 
 Only newly generated shrines and memorials carry the sound entities (new world). The memorial carries its entity through a
 look-alike seed log (`PLACES.md`).
@@ -77,7 +77,7 @@ Native entity timers play them (no script). Neutral category, mono 48 kHz Vorbis
 Base entity gains stay deer 1.0 / swan 0.9; the horse/chicken hurt, death and movement bindings stay. The fawn's breathing is its
 baby override and shares the deer timer; cygnets share the swan calls.
 
-| Asset under `lothlorien_rp/sounds/mob/lothlorien/` | Seed | Raw window | Duration | Peak |
+| Asset under `lothlorien_rp/sounds/tel/lothlorien/mob/` | Seed | Raw window | Duration | Peak |
 | --- | --- | --- | --- | --- |
 | `deer/ambient1.ogg` | 122 | 1.42-2.54 s | 1.12 s | -6.0 dBFS |
 | `deer/ambient2.ogg` | 123 | 2.88-4.10 s | 1.22 s | -6.1 dBFS |
@@ -106,7 +106,7 @@ Masters: lossless DOUBLE WAV `tools/audio/ambient/{deer,swan}_ambient{1,2}.wav`.
 Owner accepted **versions 2 and 3**, rejected version 1 as weak. Playback was [in game] confirmed and liked (overall acceptance,
 not a timing or fade measurement). Original version numbers stay in asset and master names; version 1 is removed.
 
-| Asset under `lothlorien_rp/sounds/mob/lothlorien/songbird/` | Source | Raw crop | Duration | Peak |
+| Asset under `lothlorien_rp/sounds/tel/lothlorien/mob/songbird/` | Source | Raw crop | Duration | Peak |
 | --- | --- | --- | --- | --- |
 | `ambient2.ogg` | robin-style, seed 233 | 4.22-5.66 s | 1.44 s | -6.1 dBFS |
 | `ambient3.ogg` | blackbird-style, seed 231 | 1.82-2.80 s | 0.98 s | -6.4 dBFS |

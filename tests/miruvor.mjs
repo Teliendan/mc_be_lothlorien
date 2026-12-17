@@ -18,7 +18,7 @@ async function load(name) {
   finally { delete globalThis.__medicine; }
 }
 await load('athelas.js');
-function skin(damage = 0, typeId = 'lothlorien:miruvor') {
+function skin(damage = 0, typeId = 'tel_lothlorien:miruvor') {
   const d = { damage, maxDurability: 4, unbreakable: false };
   return { typeId, getComponent: () => d };
 }
@@ -35,7 +35,7 @@ function player(damage = 0) {
     startItemCooldown(id, ticks) { p.cooldowns.set(id, ticks); p.calls.push('cooldown'); },
   }; return p;
 }
-const miruvor = callbacks.get('lothlorien:miruvor');
+const miruvor = callbacks.get('tel_lothlorien:miruvor');
 const damage = p => p.held?.getComponent()?.damage;
 let cases = 0;
 function check(name, fn) { fn(); cases++; console.log('ok   miruvor: ' + name); }
@@ -51,7 +51,7 @@ check('four sips return the empty reusable skin', () => {
   for (let sip = 0; sip < 4; sip++) {
     miruvor.onCompleteUse({ source: p });
     assert.equal(damage(p), sip < 3 ? sip + 1 : undefined); assert.equal(p.cooldowns.get(category), 600);
-    if (sip === 3) assert.equal(p.held.typeId, 'lothlorien:empty_miruvor_skin');
+    if (sip === 3) assert.equal(p.held.typeId, 'tel_lothlorien:empty_miruvor_skin');
   }
 });
 check('Creative keeps the skin and still cools down', () => {
@@ -72,7 +72,7 @@ check('stronger or longer effects are not downgraded', () => {
 });
 check('salve: effect and poison cure only, no Miruvor cooldown', () => {
   const p = player(); p.existing.set('regeneration', { amplifier: 0, duration: 1000 });
-  callbacks.get('lothlorien:salve').onConsume({ source: p });
+  callbacks.get('tel_lothlorien:salve').onConsume({ source: p });
   assert.equal(p.effects.length, 0); assert.deepEqual(p.calls, ['cure']); assert.equal(p.cooldowns.size, 0);
 });
 console.log(`ok   ${cases} medicine production scenarios`);

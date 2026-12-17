@@ -4,8 +4,8 @@
 // runtime repair share this explicit village target policy. Runtime also repairs
 // local edits and furnishing, clears known empty/thin targets, and preserves unknown
 // native behavior. Half-slab links are an intentional extension.
-export const MENDER_ID = "lothlorien:rail_mender";
-export const FENCE_IDS = ["lothlorien:mallorn_fence", "lothlorien:mallorn_heartwood_fence"];
+export const MENDER_ID = "tel_lothlorien:rail_mender";
+export const FENCE_IDS = ["tel_lothlorien:mallorn_fence", "tel_lothlorien:mallorn_heartwood_fence"];
 export const LINKS = [
   { state: "minecraft:connection_north", dx: 0, dz: -1 },
   { state: "minecraft:connection_south", dx: 0, dz: 1 },
@@ -18,13 +18,13 @@ export const MAX_WAIT_TICKS = 600; // give up after 30 s of unloaded corners; th
 export const RETRY_TICKS = 40;
 export const START_DELAY_TICKS = 40;
 
-export const POST_IDS = ["lothlorien:mallorn_stripped_log", "lothlorien:mallorn_log", "lothlorien:mallorn_wood", "lothlorien:mallorn_stripped_wood"];
+export const POST_IDS = ["tel_lothlorien:mallorn_stripped_log", "tel_lothlorien:mallorn_log", "tel_lothlorien:mallorn_wood", "tel_lothlorien:mallorn_stripped_wood"];
 export const isFence = (typeId) => FENCE_IDS.includes(typeId);
 // Shared village policy. Half slabs intentionally join too.
 // Thin decoration and leaves are excluded. Unknown targets retain the native result.
 export const SOLID_TARGETS = ["minecraft:moss_block", "minecraft:grass_block", "minecraft:dirt", "minecraft:stone", "minecraft:bookshelf", "minecraft:chiseled_bookshelf", "minecraft:barrel"];
 export const isLinkTarget = (typeId) => FENCE_IDS.includes(typeId) || POST_IDS.includes(typeId)
-  || /^lothlorien:mallorn_(heartwood_)?(planks|slab|double_slab)$/.test(typeId ?? "")
+  || /^tel_lothlorien:mallorn_(heartwood_)?(planks|slab|double_slab)$/.test(typeId ?? "")
   || SOLID_TARGETS.includes(typeId);
 
 // States to switch on for the fence at `pos`. `typeAt(x, y, z)` gives the block type id or undefined when unloaded;

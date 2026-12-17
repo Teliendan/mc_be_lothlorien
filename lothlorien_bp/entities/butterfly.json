@@ -2,12 +2,12 @@
   "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
-      "identifier": "lothlorien:butterfly",
+      "identifier": "tel_lothlorien:butterfly",
       "spawn_category": "creature",
       "is_spawnable": true,
       "is_summonable": true,
       "properties": {
-        "lothlorien:wing": {
+        "tel_lothlorien:wing": {
           "type": "int",
           "range": [
             0,
@@ -16,7 +16,7 @@
           "default": 0,
           "client_sync": true
         },
-        "lothlorien:hatched": {
+        "tel_lothlorien:hatched": {
           "type": "bool",
           "default": false
         }
@@ -25,7 +25,7 @@
     "components": {
       "minecraft:type_family": {
         "family": [
-          "lothlorien_butterfly",
+          "tel_lothlorien_butterfly",
           "mob",
           "arthropod"
         ]
@@ -110,11 +110,11 @@
       "minecraft:pushable_by_block": {},
       "minecraft:leashable": {
         "on_leash": {
-          "event": "lothlorien:leashed",
+          "event": "tel_lothlorien:leashed",
           "target": "self"
         },
         "on_unleash": {
-          "event": "lothlorien:rehome",
+          "event": "tel_lothlorien:rehome",
           "target": "self"
         }
       },
@@ -153,10 +153,10 @@
           "minecraft:chorus_flower",
           "minecraft:spore_blossom",
           "minecraft:golden_dandelion",
-          "lothlorien:elanor",
-          "lothlorien:niphredil",
-          "lothlorien:mallorn_blossom",
-          "lothlorien:nectar_bloom"
+          "tel_lothlorien:elanor",
+          "tel_lothlorien:niphredil",
+          "tel_lothlorien:mallorn_blossom",
+          "tel_lothlorien:nectar_bloom"
         ],
         "can_get_scared": false,
         "can_tempt_vertically": true,
@@ -274,19 +274,19 @@
             "heal_amount": 2
           },
           {
-            "item": "lothlorien:elanor",
+            "item": "tel_lothlorien:elanor",
             "heal_amount": 2
           },
           {
-            "item": "lothlorien:niphredil",
+            "item": "tel_lothlorien:niphredil",
             "heal_amount": 2
           },
           {
-            "item": "lothlorien:mallorn_blossom",
+            "item": "tel_lothlorien:mallorn_blossom",
             "heal_amount": 2
           },
           {
-            "item": "lothlorien:nectar_bloom",
+            "item": "tel_lothlorien:nectar_bloom",
             "heal_amount": 2
           }
         ]
@@ -294,104 +294,104 @@
     },
     "events": {
       "minecraft:entity_spawned": {
-        "trigger": "lothlorien:pick_wing"
+        "trigger": "tel_lothlorien:pick_wing"
       },
-      "lothlorien:pick_wing": {
+      "tel_lothlorien:pick_wing": {
         "randomize": [
           {
             "weight": 1,
             "set_property": {
-              "lothlorien:wing": 0
+              "tel_lothlorien:wing": 0
             }
           },
           {
             "weight": 1,
             "set_property": {
-              "lothlorien:wing": 1
+              "tel_lothlorien:wing": 1
             }
           },
           {
             "weight": 1,
             "set_property": {
-              "lothlorien:wing": 2
+              "tel_lothlorien:wing": 2
             }
           },
           {
             "weight": 1,
             "set_property": {
-              "lothlorien:wing": 3
+              "tel_lothlorien:wing": 3
             }
           },
           {
             "weight": 1,
             "set_property": {
-              "lothlorien:wing": 4
+              "tel_lothlorien:wing": 4
             }
           },
           {
             "weight": 1,
             "set_property": {
-              "lothlorien:wing": 5
+              "tel_lothlorien:wing": 5
             }
           },
           {
             "weight": 1,
             "set_property": {
-              "lothlorien:wing": 6
+              "tel_lothlorien:wing": 6
             }
           },
           {
             "weight": 1,
             "set_property": {
-              "lothlorien:wing": 7
+              "tel_lothlorien:wing": 7
             }
           }
         ]
       },
-      "lothlorien:hatched": {
+      "tel_lothlorien:hatched": {
         "sequence": [
           {
-            "trigger": "lothlorien:pick_wing"
+            "trigger": "tel_lothlorien:pick_wing"
           },
           {
             "set_property": {
-              "lothlorien:hatched": true
+              "tel_lothlorien:hatched": true
             },
             "add": {
               "component_groups": [
-                "lothlorien:kept",
-                "lothlorien:home_birth"
+                "tel_lothlorien:kept",
+                "tel_lothlorien:home_birth"
               ]
             },
             "set_home_position": {}
           }
         ]
       },
-      "lothlorien:fed": {
+      "tel_lothlorien:fed": {
         "add": {
           "component_groups": [
-            "lothlorien:kept"
+            "tel_lothlorien:kept"
           ]
         }
       },
-      "lothlorien:leashed": {
+      "tel_lothlorien:leashed": {
         "remove": {
           "component_groups": [
-            "lothlorien:home_birth"
+            "tel_lothlorien:home_birth"
           ]
         }
       },
-      "lothlorien:rehome": {
+      "tel_lothlorien:rehome": {
         "sequence": [
           {
             "filters": {
               "test": "bool_property",
-              "domain": "lothlorien:hatched"
+              "domain": "tel_lothlorien:hatched"
             },
             "set_home_position": {},
             "add": {
               "component_groups": [
-                "lothlorien:home_birth"
+                "tel_lothlorien:home_birth"
               ]
             }
           }
@@ -399,10 +399,10 @@
       }
     },
     "component_groups": {
-      "lothlorien:kept": {
+      "tel_lothlorien:kept": {
         "minecraft:persistent": {}
       },
-      "lothlorien:home_birth": {
+      "tel_lothlorien:home_birth": {
         "minecraft:home": {
           "restriction_type": "random_movement",
           "restriction_radius": 12

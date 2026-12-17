@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:lembas_dough",
+      "identifier": "tel_lothlorien:lembas_dough",
       "menu_category": {
         "category": "equipment",
         "group": "minecraft:itemGroup.name.miscFood"
       }
     },
     "components": {
-      "minecraft:icon": "lothlorien:lembas_dough",
+      "minecraft:icon": "tel_lothlorien:lembas_dough",
       "minecraft:compostable": {
         "composting_chance": 85
       }

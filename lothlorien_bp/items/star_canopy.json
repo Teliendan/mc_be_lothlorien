@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:star_canopy",
+      "identifier": "tel_lothlorien:star_canopy",
       "menu_category": {
         "category": "construction"
       }
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:star_canopy",
+        "block": "tel_lothlorien:star_canopy",
         "aligned_placement": true,
         "replace_block_item": true
       }

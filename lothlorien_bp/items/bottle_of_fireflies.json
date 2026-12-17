@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:bottle_of_fireflies",
+      "identifier": "tel_lothlorien:bottle_of_fireflies",
       "menu_category": {
         "category": "equipment",
-        "group": "lothlorien:itemGroup.name.flasks"
+        "group": "tel_lothlorien:itemGroup.name.flasks"
       }
     },
     "components": {
-      "minecraft:icon": "lothlorien:bottle_of_fireflies",
+      "minecraft:icon": "tel_lothlorien:bottle_of_fireflies",
       "minecraft:max_stack_size": 16
     }
   }

@@ -25,15 +25,15 @@ def make(tag, o):
         keep.append(pl)
     c['plants'] = keep
     wx, wz = b.ground_at(*o['warden_at'])
-    c['entities'].append([RPE + 'models/entity/elven_warden.geo.json', 'geometry.lothlorien.elven_warden',
-                          RPE + 'textures/entity/elven_warden/elven_warden.png', [wx * 16 + 8, 0, wz * 16 + 8], o['warden_yaw'],
+    c['entities'].append([RPE + 'models/entity/elven_warden.geo.json', 'geometry.tel_lothlorien.elven_warden',
+                          RPE + 'textures/tel/lothlorien/entity/elven_warden/elven_warden.png', [wx * 16 + 8, 0, wz * 16 + 8], o['warden_yaw'],
                           {'rightArm': [-18, 0, 3], 'leftArm': [0, 0, -3], 'head': o.get('warden_head', [0, 0, 0])},
-                          {'tex': RPE + 'textures/items/galadhrim_bow.png', 'bone': 'rightItem', 'pos': [0, 0, 0],
+                          {'tex': RPE + 'textures/tel/lothlorien/items/galadhrim_bow.png', 'bone': 'rightItem', 'pos': [0, 0, 0],
                            'grip': [0, -1, -1], 'local_pivot': [6, 7, 0], 'rot': [0, 90, 45]}])
     for e in o['elves']:
         kind, (x, y, z), yaw = e[:3]
-        c['entities'].append([RPE + 'models/entity/elf.geo.json', f'geometry.lothlorien.elf_{kind}',
-                              RPE + f'textures/entity/elf/{kind}.png', [x * 16 + 8, y * 16, z * 16 + 8], yaw,
+        c['entities'].append([RPE + 'models/entity/elf.geo.json', f'geometry.tel_lothlorien.elf_{kind}',
+                              RPE + f'textures/tel/lothlorien/entity/elf/{kind}.png', [x * 16 + 8, y * 16, z * 16 + 8], yaw,
                               e[3] if len(e) > 3 else {}])
     # keep generated trees away from the warden
     c['trees'] = [t for t in c['trees'] if math.hypot(t[3] - wx, t[4] - wz) > 8]

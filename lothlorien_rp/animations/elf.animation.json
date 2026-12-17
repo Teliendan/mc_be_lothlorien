@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.lothlorien.elf.bless": {
+    "animation.tel_lothlorien.elf.bless": {
       "loop": false,
       "animation_length": 0.8,
       "bones": {
@@ -21,7 +21,7 @@
         }
       }
     },
-    "animation.lothlorien.elf.walk_sway": {
+    "animation.tel_lothlorien.elf.walk_sway": {
       "loop": true,
       "bones": {
         "robe": {
@@ -47,7 +47,7 @@
         }
       }
     },
-    "animation.lothlorien.elf.idle_sway": {
+    "animation.tel_lothlorien.elf.idle_sway": {
       "loop": true,
       "bones": {
         "robe": {
@@ -73,7 +73,7 @@
         }
       }
     },
-    "animation.lothlorien.elf.riding_garments": {
+    "animation.tel_lothlorien.elf.riding_garments": {
       "loop": true,
       "bones": {
         "robe": {

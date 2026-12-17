@@ -152,8 +152,8 @@ test("the Harmony lesson: ready is computed at talk time (Harmony >= +3), paid b
 test("request status is computed from the inventory or the planted saplings", () => {
   const s = R.newState();
   s.task = { kind: "request", id: "h_nectar", spots: [] };
-  assert.equal(R.taskStatus(s, { counts: { "lothlorien:mallorn_nectar": 1 } }), "active");
-  assert.equal(R.taskStatus(s, { counts: { "lothlorien:mallorn_nectar": 2 } }), "ready");
+  assert.equal(R.taskStatus(s, { counts: { "tel_lothlorien:mallorn_nectar": 1 } }), "active");
+  assert.equal(R.taskStatus(s, { counts: { "tel_lothlorien:mallorn_nectar": 2 } }), "ready");
   s.task = { kind: "request", id: "g_acorns", spots: [] };
   assert.equal(R.taskStatus(s, { saplings: 4 }), "active");
   assert.equal(R.taskStatus(s, { saplings: 5 }), "ready");
@@ -254,8 +254,8 @@ test("delivery: any-of log count (birch + cherry), all or nothing", () => {
   assert.equal(short.ok, false); assert.deepEqual(short.take, [], "nothing is taken when short");
   assert.equal(short.have, 31); assert.equal(short.need, 32);
   const flowers = R.requestById("h_flowers");
-  assert.equal(R.deliveryPlan(flowers, { "lothlorien:elanor": 4 }).ok, false, "both entries are needed");
-  assert.equal(R.deliveryPlan(flowers, { "lothlorien:elanor": 5, "lothlorien:niphredil": 4 }).ok, true);
+  assert.equal(R.deliveryPlan(flowers, { "tel_lothlorien:elanor": 4 }).ok, false, "both entries are needed");
+  assert.equal(R.deliveryPlan(flowers, { "tel_lothlorien:elanor": 5, "tel_lothlorien:niphredil": 4 }).ok, true);
   const coal = R.requestById("l_coal");
   assert.deepEqual(R.deliveryPlan(coal, { "minecraft:charcoal": 10, "minecraft:coal": 10 }).take, [{ id: "minecraft:coal", count: 10 }, { id: "minecraft:charcoal", count: 6 }]);
 });
@@ -304,7 +304,7 @@ test("every request item id exists (vanilla catalog or this mod's items/blocks)"
     if (id.startsWith("minecraft:")) assert.ok(catalog.has(id) || [...catalog].some((l) => l.split(/\s/).includes(id) || l.endsWith(id)), `${id} in the vanilla catalog`);
     else assert.ok(existsSync(new URL(`../lothlorien_bp/items/${id.split(":")[1]}.json`, import.meta.url)), `${id} has an item file`);
   }
-  assert.equal(R.SAPLING_BLOCK, "lothlorien:mallorn_acorn"); assert.ok(existsSync(new URL("../lothlorien_bp/blocks/mallorn_acorn.json", import.meta.url)));
+  assert.equal(R.SAPLING_BLOCK, "tel_lothlorien:mallorn_acorn"); assert.ok(existsSync(new URL("../lothlorien_bp/blocks/mallorn_acorn.json", import.meta.url)));
 });
 
 test("every translation key the dialog uses exists in the resource catalog", () => {
@@ -327,17 +327,17 @@ test("every translation key the dialog uses exists in the resource catalog", () 
       "btn.keep", "remind.body", "result.renown", "result.learned", "too_far", "busy", "harmony.not_yet", "abandon.ask", "abandon.done", "lesson.task",
       "deliver.ok", "deliver.missing", "saplings.counted", "saplings.outside", "saplings.missing", "req.have", "done.lesson", "chapter.opened", "shunned", "debug.state"].map((k) => `lore.${k}`),
   ];
-  for (const k of need) assert.ok(keys.has(`lothlorien.message.${k}`), `catalog has lothlorien.message.${k}`);
-  assert.ok(keys.has("action.interact.lothlorien.speak"));
-  assert.ok(keys.has("action.interact.lothlorien.hand_over"));
+  for (const k of need) assert.ok(keys.has(`tel_lothlorien.message.${k}`), `catalog has tel_lothlorien.message.${k}`);
+  assert.ok(keys.has("action.interact.tel_lothlorien.speak"));
+  assert.ok(keys.has("action.interact.tel_lothlorien.hand_over"));
   // keys used in the scripts as literals also exist
-  for (const f of ["loremaster.js", "renown_game.js"]) for (const m of text(`../lothlorien_bp/scripts/${f}`).matchAll(/\bt?\(?message\(\s*"(lore\.[\w.]+)"|\bt\(\s*"(lore\.[\w.]+)"/g)) assert.ok(keys.has(`lothlorien.message.${m[1] ?? m[2]}`), `${f}: ${m[1] ?? m[2]}`);
+  for (const f of ["loremaster.js", "renown_game.js"]) for (const m of text(`../lothlorien_bp/scripts/${f}`).matchAll(/\bt?\(?message\(\s*"(lore\.[\w.]+)"|\bt\(\s*"(lore\.[\w.]+)"/g)) assert.ok(keys.has(`tel_lothlorien.message.${m[1] ?? m[2]}`), `${f}: ${m[1] ?? m[2]}`);
 });
 
 test("lesson texts are short (2-5 sentences) in English", () => {
   const cat = JSON.parse(text("../localization/catalog.json")).packs.lothlorien_rp.entries;
   for (const l of R.LESSONS) {
-    const src = cat[`lothlorien.message.lore.lesson.${l.id}.text`].source;
+    const src = cat[`tel_lothlorien.message.lore.lesson.${l.id}.text`].source;
     const sentences = src.split(/[.!?]+(?:\s|$)/).filter((x) => x.trim()).length;
     assert.ok(sentences >= 2 && sentences <= 5, `${l.id}: ${sentences} sentences`);
   }
@@ -346,13 +346,13 @@ test("lesson texts are short (2-5 sentences) in English", () => {
 test("goal lines: one sentence each, deed lesson texts end without the goal sentence", () => {
   const cat = JSON.parse(text("../localization/catalog.json")).packs.lothlorien_rp.entries;
   for (const l of R.LESSONS.filter(R.isTaskLesson)) {
-    const goal = cat[`lothlorien.message.lore.lesson.${l.id}.goal`].source;
+    const goal = cat[`tel_lothlorien.message.lore.lesson.${l.id}.goal`].source;
     const sentences = goal.split(/[.!?]+(?:\s|$)/).filter((x) => x.trim()).length;
     assert.equal(sentences, 1, `${l.id} goal: ${sentences} sentences`);
   }
-  assert.equal(cat["lothlorien.message.lore.lesson.nectar.goal"].source, "Fill a glass bottle from a full bloom.");
-  assert.ok(cat["lothlorien.message.lore.lesson.nectar.text"].source.includes("Fill a glass bottle from a full bloom: the bloom empties and begins to fill again."));
-  assert.ok(cat["lothlorien.message.lore.lesson.dew.text"].source.includes("Fill a glass bottle from each dewy patch"));
+  assert.equal(cat["tel_lothlorien.message.lore.lesson.nectar.goal"].source, "Fill a glass bottle from a full bloom.");
+  assert.ok(cat["tel_lothlorien.message.lore.lesson.nectar.text"].source.includes("Fill a glass bottle from a full bloom: the bloom empties and begins to fill again."));
+  assert.ok(cat["tel_lothlorien.message.lore.lesson.dew.text"].source.includes("Fill a glass bottle from each dewy patch"));
 });
 
 test("script glue: the Loremaster form does not use header / label / divider (selection maps through actions[] of button() calls)", () => {
@@ -400,23 +400,23 @@ test("nearestOf / deliveryPlace: the nearest elf of the profession within 96 blo
 });
 
 test("delivery tag: exactly the tag of the current request's profession, set / cleared with the state", () => {
-  assert.deepEqual(R.DELIVER_TAGS, ["lothlorien_deliver_gardener", "lothlorien_deliver_healer", "lothlorien_deliver_woodwright", "lothlorien_deliver_lamplighter"]);
+  assert.deepEqual(R.DELIVER_TAGS, ["tel_lothlorien_deliver_gardener", "tel_lothlorien_deliver_healer", "tel_lothlorien_deliver_woodwright", "tel_lothlorien_deliver_lamplighter"]);
   const s = R.newState();
   assert.equal(R.requestProfession(s), null);
   assert.deepEqual(R.tagSync(s, []), { add: [], remove: [] });
-  assert.deepEqual(R.tagSync(s, ["other", "lothlorien_deliver_healer"]), { add: [], remove: ["lothlorien_deliver_healer"] }, "no request: stale tag removed, others kept");
+  assert.deepEqual(R.tagSync(s, ["other", "tel_lothlorien_deliver_healer"]), { add: [], remove: ["tel_lothlorien_deliver_healer"] }, "no request: stale tag removed, others kept");
   s.offer = "h_nectar";
   assert.deepEqual(R.tagSync(s, []), { add: [], remove: [] }, "an offer is not a request");
   assert.equal(R.accept(s), true);
   assert.equal(R.requestProfession(s), "healer");
-  assert.deepEqual(R.tagSync(s, []), { add: ["lothlorien_deliver_healer"], remove: [] });
-  assert.deepEqual(R.tagSync(s, ["lothlorien_deliver_healer"]), { add: [], remove: [] }, "in step: nothing to do");
-  assert.deepEqual(R.tagSync(s, ["lothlorien_deliver_gardener", "x"]), { add: ["lothlorien_deliver_healer"], remove: ["lothlorien_deliver_gardener"] });
+  assert.deepEqual(R.tagSync(s, []), { add: ["tel_lothlorien_deliver_healer"], remove: [] });
+  assert.deepEqual(R.tagSync(s, ["tel_lothlorien_deliver_healer"]), { add: [], remove: [] }, "in step: nothing to do");
+  assert.deepEqual(R.tagSync(s, ["tel_lothlorien_deliver_gardener", "x"]), { add: ["tel_lothlorien_deliver_healer"], remove: ["tel_lothlorien_deliver_gardener"] });
   assert.equal(R.elfAccepts(s, "healer"), true);
   assert.equal(R.elfAccepts(s, "gardener"), false);
   assert.equal(R.elfAccepts(s, "loremaster"), false);
   R.deliver(s);
-  assert.deepEqual(R.tagSync(s, ["lothlorien_deliver_healer"]), { add: [], remove: ["lothlorien_deliver_healer"] }, "delivered: tag cleared");
+  assert.deepEqual(R.tagSync(s, ["tel_lothlorien_deliver_healer"]), { add: [], remove: ["tel_lothlorien_deliver_healer"] }, "delivered: tag cleared");
   // a lesson task is not a request
   const t = R.newState();
   R.takeLesson(t, "harmony", 1);
@@ -424,26 +424,26 @@ test("delivery tag: exactly the tag of the current request's profession, set / c
   assert.equal(R.elfAccepts(t, "gardener"), false);
   // abandon clears the tag of a request task
   const u = R.parse(JSON.stringify({ v: 2, points: 3, done: {}, task: { kind: "request", id: "w_iron", spots: [] } }));
-  assert.deepEqual(R.tagSync(u, []).add, ["lothlorien_deliver_woodwright"]);
+  assert.deepEqual(R.tagSync(u, []).add, ["tel_lothlorien_deliver_woodwright"]);
   R.abandonTask(u);
-  assert.deepEqual(R.tagSync(u, ["lothlorien_deliver_woodwright"]).remove, ["lothlorien_deliver_woodwright"]);
+  assert.deepEqual(R.tagSync(u, ["tel_lothlorien_deliver_woodwright"]).remove, ["tel_lothlorien_deliver_woodwright"]);
 });
 
 test("elf entity: delivery prompts yield to native leads, names and leash cutting", () => {
   const elf = JSON.parse(text("../lothlorien_bp/entities/elf.json"))["minecraft:entity"].component_groups;
   for (const p of R.PROFESSIONS) {
-    const entry = elf[`lothlorien:${p}`]["minecraft:interact"].interactions[0];
+    const entry = elf[`tel_lothlorien:${p}`]["minecraft:interact"].interactions[0];
     const all = entry.on_interact.filters.all_of;
     assert.ok(all.some((f) => f.test === "has_tag" && f.subject === "other" && f.value === R.deliverTagOf(p)), `${p}: has_tag on the player`);
     assert.ok(all.some((f) => f.test === "is_family" && f.subject === "other" && f.value === "player"), `${p}: players only`);
     const exclusions = all.find((f) => f.none_of).none_of;
     const none = exclusions.filter((f) => !f.all_of).map((f) => f.value).sort();
-    assert.deepEqual(none, ["lothlorien_trade_pass", "minecraft:lead", "minecraft:name_tag"], `${p}: lead and name tag keep working; trade pass skips delivery prompt`);
+    assert.deepEqual(none, ["minecraft:lead", "minecraft:name_tag", "tel_lothlorien_trade_pass"], `${p}: lead and name tag keep working; trade pass skips delivery prompt`);
     assert.deepEqual(exclusions.find((f) => f.all_of), { all_of: [
       { test: "has_equipment", domain: "hand", subject: "other", value: "minecraft:shears" },
       { test: "is_leashed", subject: "self", value: true },
     ] }, `${p}: a native leash-cut use takes precedence`);
-    assert.equal(entry.interact_text, "action.interact.lothlorien.hand_over");
+    assert.equal(entry.interact_text, "action.interact.tel_lothlorien.hand_over");
     assert.equal(entry.use_item, false);
   }
 });

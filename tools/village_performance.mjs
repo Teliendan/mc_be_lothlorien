@@ -8,7 +8,7 @@ import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scrip
 let benchmarkRun = 0;
 
 export async function benchmark() {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   const pieces = readdirSync(dir).filter(f => f.endsWith(".mcstructure")).map(f => parseMcstructure(readFileSync(new URL(f,dir)),f));
   const inventory = {pieces:pieces.length,hiddenLights:0,visibleLights:0,leaves:0,decayLeaves:0,cushions:0};
   for(const p of pieces) {
@@ -16,7 +16,7 @@ export async function benchmark() {
     for(const b of p.blocks) {
       if(/light_block/.test(b.name)) inventory.hiddenLights++;
       if(/elven_lantern|chandelier|firefly_jar|cave_vines.*berries|froglight/.test(b.name)) inventory.visibleLights++;
-      if(b.name==="lothlorien:mallorn_leaves") { inventory.leaves++; if(!b.states["lothlorien:persistent"]) inventory.decayLeaves++; }
+      if(b.name==="tel_lothlorien:mallorn_leaves") { inventory.leaves++; if(!b.states["tel_lothlorien:persistent"]) inventory.decayLeaves++; }
     }
   }
   // Load the production trees.js (same source-loading approach as tests/script_performance.mjs). Leaves have no random
@@ -32,9 +32,9 @@ export async function benchmark() {
   const transformed=inline("world_util.js")+"\n"+inline("tree_interaction_rules.js")+"\n"+inline("leaf_decay.js")+"\n"+source.replace(/^import .*;\r?$/gm,"");
   try { await import(`data:text/javascript;base64,${Buffer.from('const {system,world,BlockPermutation,GameMode,EquipmentSlot}=globalThis.__villagePerf;\n'+transformed).toString('base64')}#${benchmarkRun++}`); }
   finally { delete globalThis.__villagePerf; }
-  const leafComponent=components.get("lothlorien:leaves");
+  const leafComponent=components.get("tel_lothlorien:leaves");
   const crown=pieces.find(p=>p.name==="crown_central_a.mcstructure"), map=new Map(crown.blocks.map(b=>[`${b.x},${b.y},${b.z}`,b]));
-  const leaf=crown.blocks.find(b=>b.name==="lothlorien:mallorn_leaves");
+  const leaf=crown.blocks.find(b=>b.name==="tel_lothlorien:mallorn_leaves");
   map.delete(`${leaf.x},${leaf.y},${leaf.z}`);
   let reads=0, decayed=0;
   const dimension={id:"offline",getBlock(p){reads++;const b=map.get(`${p.x},${p.y},${p.z}`);

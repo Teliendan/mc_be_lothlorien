@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:elven_lantern"
+      "identifier": "tel_lothlorien:elven_lantern"
     },
     "tags": [
       "crafting_table"
@@ -14,19 +14,19 @@
     ],
     "key": {
       "T": {
-        "item": "lothlorien:mallorn_trapdoor"
+        "item": "tel_lothlorien:mallorn_trapdoor"
       },
       "B": {
-        "item": "lothlorien:bottle_of_fireflies"
+        "item": "tel_lothlorien:bottle_of_fireflies"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:bottle_of_fireflies"
+        "item": "tel_lothlorien:bottle_of_fireflies"
       }
     ],
     "result": {
-      "item": "lothlorien:elven_lantern",
+      "item": "tel_lothlorien:elven_lantern",
       "count": 1
     }
   }

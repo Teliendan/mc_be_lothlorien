@@ -51,6 +51,6 @@ const fixed = (v) => () => v;
 {
   assert.deepEqual(step(undefined, true, 0, fixed(0), []).actions, [], "no pool: nothing");
   assert.equal(pick([{ id: "a", ticks: 1 }], "a").id, "a", "a single piece may repeat");
-  for (const p of PIECES) assert.ok(p.id.startsWith("music.lothlorien.village.") && p.ticks > 0, p.id);
+  for (const p of PIECES) assert.ok(p.id.startsWith("music.tel_lothlorien.village.") && p.ticks > 0, p.id);
   ok("edge cases and the shipped pool");
 }

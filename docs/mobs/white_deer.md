@@ -1,25 +1,25 @@
-# White deer (`lothlorien:white_deer`)
+# White deer (`tel_lothlorien:white_deer`)
 
 A rare, shy loner and guide, always an antlered **white hart**, built from the deer ([deer.md](deer.md)). Guidance, the gift and
 the nut work [in game]. Care policy and the gift-spot rules: [../parity/CREATURES.md](../parity/CREATURES.md).
 
-**Files:** BP `entities/white_deer.json`, `spawn_rules/white_deer.json`, `loot_tables/entities/white_deer.json`,
+**Files:** BP `entities/white_deer.json`, `spawn_rules/white_deer.json`, `loot_tables/tel/lothlorien/entities/white_deer.json`,
 `entities/guide_beacon.json` (helper), `scripts/white_deer.js` + `white_deer_rules.js`; the alarm in `scripts/deer.js`. RP
-`entity/white_deer.entity.json`, `render_controllers/white_deer.render_controllers.json`, `textures/entity/deer/deer_white.png`,
+`entity/white_deer.entity.json`, `render_controllers/white_deer.render_controllers.json`, `textures/tel/lothlorien/entity/deer/deer_white.png`,
 `sounds.json`.
 
 ## Entity
 | Area | Decision |
 |---|---|
-| Identity | `lothlorien:white_deer`, "White Deer", egg `#e3e7ee` / `#a6adbb`; families `lothlorien_white_deer`, `mob` (not `lothlorien_deer`) |
+| Identity | `tel_lothlorien:white_deer`, "White Deer", egg `#e3e7ee` / `#a6adbb`; families `tel_lothlorien_white_deer`, `mob` (not `tel_lothlorien_deer`) |
 | Body | As the deer: collision 0.9 x 1.4, 14 HP, movement 0.24, walks, floats, avoids water and damage blocks, lava damage |
-| Sex | None: **always an antlered hart** (geometry `geometry.lothlorien.deer_buck` only; no `lothlorien:sex`, no doe groups) |
+| Sex | None: **always an antlered hart** (geometry `geometry.tel_lothlorien.deer_buck` only; no `tel_lothlorien:sex`, no doe groups) |
 | Model, texture | Deer buck geometry and the deer's procedural animations; texture `deer_white.png` (placeholder palette swap) |
 | Group life | **Loner:** no herd, following, breeding, babies or fawn texture; a spawn egg on it does nothing |
 | Taming, riding | Not tamable, no riding; no balloon (`minecraft:balloonable` is Education only) |
 | Lead | **Leashable** (`on_leash`/`on_unleash` events for persistence; not a lead anchor itself). **A lead always wins:** a leashed white deer refuses the acorn ("will not lead while it is held on a lead", acorn kept); leashing it during a guidance ends the guidance at once |
 | Wariness | The deer's native per-player flight table (Guest 10 ... Hated 30, alarmed 36 for 20 s; see deer.md), groups `state_wild` and `state_tame`. **Only the Mallorn acorn lures it**, in calm and Friend states; holding it stops the flight from that player, `can_get_scared` false |
-| Tame | A deer that accepts the acorn is tamed like the deer (`lothlorien:tame` -> `state_tame` after guiding); hurting clears it. Tame or leashed = persistent (`lothlorien:kept`, same events as the deer) |
+| Tame | A deer that accepts the acorn is tamed like the deer (`tel_lothlorien:tame` -> `state_tame` after guiding); hurting clears it. Tame or leashed = persistent (`tel_lothlorien:kept`, same events as the deer) |
 | Panic, alarm | Panics when hurt; a player hurting it, or a deer within 20 blocks, alarms it and ends any guidance |
 | Despawn | Standard `despawn_from_distance`; a name tag keeps it |
 | Drops | Own table: leather 0-2 and venison 1-3 (as a buck, Looting +0-1) and **one deer antler on any death**, with no player-kill or chance condition (it cannot breed, so nothing is farmable; a hart killed by a wolf still leaves its antlers). XP 1-3 on a player kill |
@@ -27,13 +27,13 @@ the nut work [in game]. Care policy and the gift-spot rules: [../parity/CREATURE
 | Sounds | The adult deer's MOSS calls (interval 45 + 55 = 45-100 s), horse hurt, death and step. `eat` = `random.eat` records the acorn munch the script plays (`animal_food.js` `munch`; the engine never feeds it, so nothing plays twice). Native playback check pending ([../AUDIO.md](../AUDIO.md)) |
 
 ## Spawning
-- Biome tag `lothlorien`, surface grass or dirt, light 7-15, **weight 3 (deer 10), herd 1,** `density_limit.surface` 1, distance
-  24-44, pool `animal`. The herd event `lothlorien:spawn_natural` sets property `lothlorien:natural`.
+- Biome tag `tel_lothlorien`, surface grass or dirt, light 7-15, **weight 3 (deer 10), herd 1,** `density_limit.surface` 1, distance
+  24-44, pool `animal`. The herd event `tel_lothlorien:spawn_natural` sets property `tel_lothlorien:natural`.
 - **Thinned by depth** (owner: fewer near edges): `white_deer.js` on `entitySpawn` (cause not `Loaded`) reads the property one tick
   later, estimates depth at the spot (`scripts/depth.js`) and keeps the deer with `SPAWN_KEEP_BY_DEPTH` outside 0 / edge 0.15 /
   inner 0.5 / heart 1, else `entity.remove()` (no loot, Harmony or alarm; fails open if the event never arrives). `SPAWN_WEIGHT` in
   `white_deer_rules.js` is pinned to the spawn rule by a test. `/summon` and the egg are never filtered;
-  `/summon ... lothlorien:spawn_natural` goes through the filter.
+  `/summon ... tel_lothlorien:spawn_natural` goes through the filter.
 
 ## The offer
 Right-click an adult white deer with a Mallorn acorn as a **Friend** (owner; luring stays open to calm players). The entity has a
@@ -60,19 +60,19 @@ throw in unloaded chunks. The deer picks the destination itself:
 - **Do not read `Block.isSolid`:** it is beta-only and absent from `@minecraft/server`; every column then has no ground and every
   offer says "nowhere to lead you". The search's own probe is also reused for the kept-spot re-check (`giftSpace`): a separate short
   ray missed thin ground such as a leaf carpet, so the deer walked to the spot and then refused it. Arrival checks nothing.
-- **Dynamic properties on the deer:** `lothlorien:gift_spot` (kept until the gift is laid, so another acorn resumes a broken
-  guidance) and `lothlorien:gifted`.
+- **Dynamic properties on the deer:** `tel_lothlorien:gift_spot` (kept until the gift is laid, so another acorn resumes a broken
+  guidance) and `tel_lothlorien:gifted`.
 - **Arrival** (`ARRIVE_DIST` 3, horizontal): `giveGift` spawns the Great Mallorn nut **at the deer's own feet** (`deer.location`,
   y + 0.3, as the squirrel does), with lore set by script and totem particles; the message `deer.gift` always plays. The spot's own
   height may differ, so the nut is not laid there.
-- Debug lines: `/scriptevent lothlorien:debug`; one per phase change or exit (offer, search summary with counts of built, water and
+- Debug lines: `/scriptevent tel_lothlorien:debug`; one per phase change or exit (offer, search summary with counts of built, water and
   headroom columns, lead, hop, arrive, end), never per tick.
 
 ## Walking: pathfinding towards a moving helper
-Teleport-walking was rejected (jerky). `lothlorien:guide_beacon` has no gravity, collision or pushability (`minecraft:pushable` made
+Teleport-walking was rejected (jerky). `tel_lothlorien:guide_beacon` has no gravity, collision or pushability (`minecraft:pushable` made
 the entity fail to load), is invulnerable and fire immune, carries `minecraft:transient` and a 330 s `minecraft:timer` ->
 `instant_despawn`, and is a zero-size cube with a transparent texture. One beacon per session is spawned at the first waypoint.
-`state_guiding` adds `behavior.follow_target_leader` (priority 2, `leader_filters` family `lothlorien_guide_beacon`,
+`state_guiding` adds `behavior.follow_target_leader` (priority 2, `leader_filters` family `tel_lothlorien_guide_beacon`,
 `follow_distance` 1, `within_radius` 24, `search_cooldown` 5) and a wolf avoid goal (priority 4); panic 1 stays above.
 `tests/white_deer.mjs` asserts the group holds `follow_target_leader`. Alternatives (`follow_mob`, `target`) were removed.
 Pathfinding comparison and fallbacks: `.claude/skills/bedrock-mobs/references/pathfinding.md` (dolphin treasure goals cannot target

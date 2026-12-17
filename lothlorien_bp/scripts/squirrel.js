@@ -1,12 +1,12 @@
 import { message } from "./messages.js";
 // Ground squirrel errands in the running game (mobs/squirrel.md; rules in squirrel_rules.js). A Friend of Lothlorien offers a
 // Mallorn acorn: the squirrel takes it, runs off to a spot 10-14 blocks away, digs a moment, comes back and drops a small
-// gift (loot_tables/gifts/squirrel.json) at the player's feet. Not a Friend: it sniffs the acorn and keeps it.
+// gift (loot_tables/tel/lothlorien/gifts/squirrel.json) at the player's feet. Not a Friend: it sniffs the acorn and keeps it.
 //
 // Like the white deer (white_deer.js) the squirrel is never moved by script. During the errand it sits in the component
-// group `lothlorien:state_guiding` (entities/squirrel.json), whose follow goal makes the engine's navigator walk it to the
+// group `tel_lothlorien:state_guiding` (entities/squirrel.json), whose follow goal makes the engine's navigator walk it to the
 // nearest guide beacon; this script moves the beacon: to the away point, then onto the player. While it digs the squirrel is
-// in `lothlorien:state_digging` instead (events dig_start / dig_end): no follow goal, and a native hold (timer_flag_1 with the
+// in `tel_lothlorien:state_digging` instead (events dig_start / dig_end): no follow goal, and a native hold (timer_flag_1 with the
 // move and look controls, as the vanilla sniffer stands still) keeps random_stroll off, so it stands and the client plays the
 // dig. A beacon at its feet did not hold it: inside follow_distance the follow goal hands over and it ran in circles round
 // the spot ([in game] 1.26.70). The beacon is the white deer's invisible helper entity (`minecraft:transient`, so
@@ -25,12 +25,12 @@ import {
   GIFT_TABLE, SQUIRREL_ID, SQUIRREL_TICKS, cooldownLeft, digTicks, horizontal, nextPhase, offerRefusal, pickAway, COOLDOWN_TICKS, GIFT_HEIGHT, MAX_TICKS,
 } from "./squirrel_rules.js";
 
-const READY_AT = "lothlorien:gift_ready_at"; // dynamic property on the squirrel: world time (ticks) of its next errand
+const READY_AT = "tel_lothlorien:gift_ready_at"; // dynamic property on the squirrel: world time (ticks) of its next errand
 // Client-synced: the resource pack shows the digging (animation, crumbs, sound). Set and cleared by the events dig_start and
 // dig_end; the engine clears it when the dig hold is interrupted (dig_stopped: a hit, a wolf), and every other way an errand
 // ends clears it with the digging state in entities/squirrel.json: guide_end (also on load after a reload, deer.js),
 // guide_abort and alarm.
-const DIGGING = "lothlorien:digging";
+const DIGGING = "tel_lothlorien:digging";
 const sessions = new Map(); // squirrel id -> { playerId, beaconId, away, born, phase, phaseStart, digFor }
 let insideAt; // (dimension, location) -> boolean, from main.js
 let sessionTimer;
@@ -39,7 +39,7 @@ function syncSessionTimer() {
   else if (!sessions.size && sessionTimer !== undefined) { system.clearRun(sessionTimer); sessionTimer = undefined; }
 }
 
-// Debug lines (content log, only while `/scriptevent lothlorien:debug` is on): one per offer outcome, phase change or exit,
+// Debug lines (content log, only while `/scriptevent tel_lothlorien:debug` is on): one per offer outcome, phase change or exit,
 // never per tick. `line` is a thunk, so no string is built while the switch is off.
 const dlog = (line) => { if (villageDebug()) console.warn(`[lothlorien] squirrel: (debug) ${line()}`); };
 const fmt = (p) => p ? `${(+p.x).toFixed(1)},${(+p.y).toFixed(1)},${(+p.z).toFixed(1)}` : "none";
@@ -57,11 +57,11 @@ function offer(player, squirrel) {
     say(player, message("squirrel.busy"));
     return;
   }
-  if (squirrel.getProperty("lothlorien:guiding")) {
+  if (squirrel.getProperty("tel_lothlorien:guiding")) {
     dlog(() => `offer ${squirrel.id}: refused (guiding flag without a session)`);
     return;
   }
-  if (squirrel.getProperty("lothlorien:alarmed")) { // a player hit a wary animal nearby: the acorn is kept
+  if (squirrel.getProperty("tel_lothlorien:alarmed")) { // a player hit a wary animal nearby: the acorn is kept
     dlog(() => `offer ${squirrel.id}: refused (alarmed)`);
     say(player, message("squirrel.startled"));
     return;
@@ -69,7 +69,7 @@ function offer(player, squirrel) {
   // A lead wins over errands. It is still possible to feed a squirrel on a lead.
   if (squirrel.getComponent("minecraft:leashable")?.isLeashed) {
     const fed = eatHeldFood(player, squirrel, ACORN_ID);
-    if (fed) squirrel.triggerEvent("lothlorien:fed");
+    if (fed) squirrel.triggerEvent("tel_lothlorien:fed");
     dlog(() => `offer ${squirrel.id}: ${fed ? "fed (leashed)" : "nothing eaten (leashed)"}`);
     return;
   }
@@ -104,7 +104,7 @@ function offer(player, squirrel) {
   let beaconId;
   try {
     beaconId = dimension.spawnEntity(BEACON_ID, { x: away.x, y: away.y, z: away.z }).id;
-    squirrel.triggerEvent("lothlorien:guide_start");
+    squirrel.triggerEvent("tel_lothlorien:guide_start");
     sessions.set(squirrel.id, { playerId: player.id, dimensionId: dimension.id, actor: squirrel, beaconId, away, born: system.currentTick, phase: "away", phaseStart: system.currentTick, digFor: 0 });
     syncSessionTimer();
     consumeHeld(player, ACORN_ID); // only now: the errand really starts (a failed start keeps the acorn)
@@ -127,8 +127,8 @@ function end(squirrelId, squirrel, player, key, reason = "ended") {
   syncSessionTimer();
   removeBeacon(s?.beaconId);
   try {
-    if (squirrel?.isValid && squirrel.getProperty("lothlorien:guiding")) {
-      squirrel.triggerEvent(squirrel.getProperty("lothlorien:alarmed") ? "lothlorien:guide_abort" : "lothlorien:guide_end");
+    if (squirrel?.isValid && squirrel.getProperty("tel_lothlorien:guiding")) {
+      squirrel.triggerEvent(squirrel.getProperty("tel_lothlorien:alarmed") ? "tel_lothlorien:guide_abort" : "tel_lothlorien:guide_end");
     }
   } catch {
     // squirrel unloaded
@@ -144,7 +144,7 @@ function ineligible(squirrel, player, s) {
   if (!eligiblePlayer(player)) return "player dead or Spectator";
   if (squirrel.dimension.id !== s.dimensionId || player.dimension.id !== s.dimensionId) return "dimension";
   if (bandOf(harmonyOf(player).harmony) !== "friend") return "player below Friend";
-  if (!squirrel.getProperty("lothlorien:guiding")) return "guiding state cleared";
+  if (!squirrel.getProperty("tel_lothlorien:guiding")) return "guiding state cleared";
   return undefined;
 }
 function giveGift(squirrelId, squirrel, player) {
@@ -164,7 +164,7 @@ function tickSession(squirrelId, s) {
   if (!squirrel?.isValid) return end(squirrelId, squirrel, player, "squirrel.abort", "squirrel gone");
   if (!living(squirrel)) return end(squirrelId, squirrel, undefined, undefined, "squirrel dead"); // a dead squirrel is silent
   if (squirrel.getComponent("minecraft:leashable")?.isLeashed) return end(squirrelId, squirrel, player, "squirrel.stop_leashed", "leashed");
-  if (squirrel.getProperty("lothlorien:alarmed")) return end(squirrelId, squirrel, player, "squirrel.alarmed", "alarmed");
+  if (squirrel.getProperty("tel_lothlorien:alarmed")) return end(squirrelId, squirrel, player, "squirrel.alarmed", "alarmed");
   const why = ineligible(squirrel, player, s);
   if (why) return end(squirrelId, squirrel, player, "squirrel.abort", why);
   const now = system.currentTick;
@@ -193,8 +193,8 @@ function tickSession(squirrelId, s) {
     s.phaseStart = now;
     if (next === "dig") {
       s.digFor = digTicks(Math.random());
-      squirrel.triggerEvent("lothlorien:dig_start"); // stands still and digs; the beacon waits where it is
-    } else if (was === "dig") squirrel.triggerEvent("lothlorien:dig_end"); // follows the beacon again, now onto the player
+      squirrel.triggerEvent("tel_lothlorien:dig_start"); // stands still and digs; the beacon waits where it is
+    } else if (was === "dig") squirrel.triggerEvent("tel_lothlorien:dig_end"); // follows the beacon again, now onto the player
   }
   if (s.phase === "return") moveBeacon(beacon, player.location);
 }
@@ -230,7 +230,7 @@ export function startSquirrels(depth = () => ({ level: 1 }), inside = (dimension
         end(target.id, target, player, had ? "squirrel.abort" : undefined, "outside");
         const fed = eatHeldFood(player, target, ACORN_ID);
         if (fed) {
-          target.triggerEvent("lothlorien:fed");
+          target.triggerEvent("tel_lothlorien:fed");
           say(player, message("squirrel.outside"));
         }
         dlog(() => `offer ${target.id}: ${fed ? "fed" : "nothing eaten"} (outside)`);

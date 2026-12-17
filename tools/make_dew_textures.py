@@ -2,14 +2,14 @@
 
     python -B mods/lothlorien/tools/make_dew_textures.py
 
-Needs textures/blocks/mallorn_leaf_carpet.png and mallorn_blossom.png (tools/make_mallorn_leaves.py,
+Needs textures/tel/lothlorien/blocks/mallorn_leaf_carpet.png and mallorn_blossom.png (tools/make_mallorn_leaves.py,
 tools/make_mallorn_blossoms.py). Output (overwritten every run): <name>_dew.png. Its texture set and MERS (dry cover plus glass-like drops) come from tools/pbr_spec.json
 (pbr_mers.py, make_pbr row). Glints sit on a fixed spaced pattern of the opaque pixels.
 """
 from pathlib import Path
 from PIL import Image
 
-BLOCKS = Path(__file__).resolve().parents[1] / "lothlorien_rp/textures/blocks"
+BLOCKS = Path(__file__).resolve().parents[1] / "lothlorien_rp/textures/tel/lothlorien/blocks"
 GLINT = (226, 246, 255, 255)
 GLINT_EDGE = (160, 208, 232, 255)
 # (name, glint positions on the 16x16 sheet); each must land on an opaque pixel of the dry texture

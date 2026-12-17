@@ -7,9 +7,9 @@ import { siteFeature } from "./site_feature.mjs";
 // Encoded y 0 is local -3, so the grass row is encoded y 2 = ground_level. The rule puts the top terrain block (q.heightmap - 1)
 // at ground_level, so the grass replaces the terrain top block (owner, 2026-10-24).
 export const GARDEN = Object.freeze({
-  id: "lothlorien:flower_garden_01", size: [13, 7, 13], offset: [6, 3, 6], groundLevel: 2, clear: 4,
-  loot: "loot_tables/chests/flower_garden.json", barrel: [4, 0, 5],
-  feature: "lothlorien:flower_garden_feature",
+  id: "tel_lothlorien:flower_garden_01", size: [13, 7, 13], offset: [6, 3, 6], groundLevel: 2, clear: 4,
+  loot: "loot_tables/tel/lothlorien/chests/flower_garden.json", barrel: [4, 0, 5],
+  feature: "tel_lothlorien:flower_garden_feature",
   adjustmentRadius: 1, soil: { depth: 3, ring2: false, seed: 11 },
 });
 
@@ -31,24 +31,24 @@ export function buildFlowerGarden() {
     // Six flowers in each bed, with half-height silver edging and cut corners.
     for (let x = x0; x < x0 + 3; x++) for (let z = z0; z < z0 + 2; z++) {
       const name = species[(x - x0 + z - z0) % species.length];
-      put(x, 0, z, name, name.startsWith("lothlorien:") ? { "lothlorien:on_grass": false } : {});
+      put(x, 0, z, name, name.startsWith("tel_lothlorien:") ? { "tel_lothlorien:on_grass": false } : {});
       flowers.push([x, 0, z]);
     }
-    const slab = (x, z) => put(x, 0, z, "lothlorien:mallorn_slab", { "minecraft:vertical_half": "bottom" });
+    const slab = (x, z) => put(x, 0, z, "tel_lothlorien:mallorn_slab", { "minecraft:vertical_half": "bottom" });
     for (let x = x0; x < x0 + 3; x++) { slab(x, z0 - 1); slab(x, z0 + 2); }
     for (let z = z0; z < z0 + 2; z++) { slab(x0 - 1, z); slab(x0 + 3, z); }
   };
-  bed(-4, -4, ["lothlorien:niphredil", "minecraft:lily_of_the_valley"]);
-  bed(2, -4, ["minecraft:allium", "lothlorien:niphredil"]);
-  bed(-4, 2, ["lothlorien:elanor", "minecraft:orange_tulip"]);
+  bed(-4, -4, ["tel_lothlorien:niphredil", "minecraft:lily_of_the_valley"]);
+  bed(2, -4, ["minecraft:allium", "tel_lothlorien:niphredil"]);
+  bed(-4, 2, ["tel_lothlorien:elanor", "minecraft:orange_tulip"]);
   bed(2, 2, ["minecraft:blue_orchid", "minecraft:cornflower"]);
   // Bench at the south rim, facing the broad central grass aisle.
-  for (let x = -1; x <= 1; x++) put(x, 0, 5, "lothlorien:mallorn_stairs", {
+  for (let x = -1; x <= 1; x++) put(x, 0, 5, "tel_lothlorien:mallorn_stairs", {
     "minecraft:cardinal_direction": "south", "minecraft:vertical_half": "bottom", "minecraft:corner": "none",
   });
   // Arms: an open panel stands on the edge opposite its direction, so each arm faces away from the seat it touches.
-  for (const [x, facing] of [[-2, "west"], [2, "east"]]) put(x, 0, 5, "lothlorien:mallorn_trapdoor", {
-    "minecraft:cardinal_direction": facing, "minecraft:vertical_half": "bottom", "lothlorien:open": true,
+  for (const [x, facing] of [[-2, "west"], [2, "east"]]) put(x, 0, 5, "tel_lothlorien:mallorn_trapdoor", {
+    "minecraft:cardinal_direction": facing, "minecraft:vertical_half": "bottom", "tel_lothlorien:open": true,
   });
   // An upright barrel beside the planting: lid exposed, reachable from the east
   // or the open bench side. No saplings are planted in the composition.
@@ -66,10 +66,10 @@ export function flowerGardenLoot() {
   const item = (name, min = 1, max = min) => ({ type: "item", name, weight: 1,
     functions: [{ function: "set_count", count: min === max ? min : { min, max } }] });
   return { pools: [
-    { rolls: 1, entries: [item("lothlorien:mallorn_acorn", 2, 5)] },
+    { rolls: 1, entries: [item("tel_lothlorien:mallorn_acorn", 2, 5)] },
     { rolls: 1, entries: [item("minecraft:bone_meal", 4, 8)] },
     { rolls: 2, entries: ["minecraft:allium", "minecraft:blue_orchid", "minecraft:cornflower",
-      "minecraft:lily_of_the_valley", "lothlorien:elanor", "lothlorien:niphredil"].map((name) => item(name, 1, 3)) },
+      "minecraft:lily_of_the_valley", "tel_lothlorien:elanor", "tel_lothlorien:niphredil"].map((name) => item(name, 1, 3)) },
     { rolls: 1, entries: [item("minecraft:wooden_hoe")] },
     { rolls: 1, entries: [item("minecraft:shears")] },
   ] };

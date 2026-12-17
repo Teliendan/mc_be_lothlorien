@@ -1,16 +1,16 @@
-# Swan (`lothlorien:swan`)
+# Swan (`tel_lothlorien:swan`)
 
 Final design, accepted by the owner. Care policy, breeding and spawn thinning: [../parity/CREATURES.md](../parity/CREATURES.md).
 Sounds: [../AUDIO.md](../AUDIO.md).
 
-**Source:** BP `entities/swan.json`, `spawn_rules/swan.json`, `loot_tables/entities/swan.json`, `scripts/swan.js` + `swan_rules.js`
+**Source:** BP `entities/swan.json`, `spawn_rules/swan.json`, `loot_tables/tel/lothlorien/entities/swan.json`, `scripts/swan.js` + `swan_rules.js`
 (the alarm lives in `scripts/deer.js`; flight is the native `state_wild` group of the entity). RP `entity/swan.entity.json`, model,
 animations and controller, texture, sounds. **Art:** `tools/make_swan_squirrel.py`, `make_swan_shedding.py` (Blockbench),
 `make_swan_meat.py`. Regression tests: `tests/swan_squirrel_interactions.mjs`.
 
 | Area | Decision |
 |---|---|
-| Identity | Plain white swan, orange beak, dark knob and lore, black legs; no gold or silver on animals. Families `lothlorien_swan`, `mob`; spawn category `water_creature` |
+| Identity | Plain white swan, orange beak, dark knob and lore, black legs; no gold or silver on animals. Families `tel_lothlorien_swan`, `mob`; spawn category `water_creature` |
 | Body | Collision 0.8 x 1.2, 10 HP, speed 0.18, no attack, taming or riding. Leashable, nameable. Native fall immunity, explicit air + water breathing, no flight |
 | Care | Wheat or Western Corn grain lure calm and Friend swans and breed adults. No food healing (swans breed). Cygnets: scale 0.45, follow parents, grow in 20 min (grain speeds it); born babies are persistent |
 | Despawn | Standard `despawn_from_distance`; names, leads and born persistence use the common lifecycle |
@@ -19,7 +19,7 @@ animations and controller, texture, sounds. **Art:** `tools/make_swan_squirrel.p
 
 ## Spawning
 - **Rule:** Lothlorien or river water (`any_of` biome tags), water-animal pool, weight 10, herd 1-2, `density_limit.surface` 3,
-  distance 12-40. The herd event `lothlorien:spawn_natural` sets `lothlorien:natural`; **10 % of natural spawns are cygnets.**
+  distance 12-40. The herd event `tel_lothlorien:spawn_natural` sets `tel_lothlorien:natural`; **10 % of natural spawns are cygnets.**
 - **Near-Lothlorien check** (once per spawn, `judgeNaturalSpawn` in `swan.js`): a natural swan stays only where Lothlorien is
   positively read within 48 blocks (radii 16, 32, 48; 25 samples). Missing-only samples remove it (owner). Eggs, summons and born
   animals without the natural flag stay.
@@ -32,7 +32,7 @@ animations and controller, texture, sounds. **Art:** `tools/make_swan_squirrel.p
   and breeding are unaffected). Rejected: a floor-material rule (depended on the pool's material), an elevation rule (hits domes
   under lakes and caves under thin beds; lakes lie at many heights). Weight unchanged.
 - **Untested in game:** the surface fix assumes `floor(location.y)` of a swimming swan is the top water block or the air just above
-  it, and that teleporting to the top water block leaves it floating. Check with `/summon lothlorien:swan ~ ~ ~ ~ ~ lothlorien:spawn_natural`
+  it, and that teleporting to the top water block leaves it floating. Check with `/summon tel_lothlorien:swan ~ ~ ~ ~ ~ tel_lothlorien:spawn_natural`
   in deep water, under a bank, at the surface and on land near Lothlorien.
 
 ## Movement and floating
@@ -56,7 +56,7 @@ first alarm (owner: no migration). Rules: `.claude/skills/bedrock-mobs/reference
 ## Feathers, drops, food
 - **Passive feathers:** one ordinary feather per living adult every random 1-5 minutes, the native `minecraft:spawn_entity`; no script
   polling. 10-20 minutes was too rare to discover (chicken eggs: 5-10 minutes). Cygnets shed nothing and have no death loot.
-- **Shake animation:** the native item-spawn event toggles the client-synced `lothlorien:shed_phase`; the RP controller plays one
+- **Shake animation:** the native item-spawn event toggles the client-synced `tel_lothlorien:shed_phase`; the RP controller plays one
   1.35 s shake (body roll, neck counter-sway, tail ruffle, slight wing lift) on either edge, then returns to idle. The feather
   appears as the shake starts. Walk and swim animations stay active. Controller initialization avoids replaying old drops.
 - **Death drops:** exactly one swan meat (also with Looting), plus 1-2 feathers with their Looting bonus. XP 1-3 on a player kill.

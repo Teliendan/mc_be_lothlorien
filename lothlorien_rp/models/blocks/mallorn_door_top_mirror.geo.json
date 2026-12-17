@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.mallorn_door_top_mirror",
+        "identifier": "geometry.tel_lothlorien.mallorn_door_top_mirror",
         "texture_width": 16,
         "texture_height": 16
       },

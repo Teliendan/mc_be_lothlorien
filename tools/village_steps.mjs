@@ -42,7 +42,7 @@ export function makeDimension() {
   return {
     id: "minecraft:overworld",
     getBlock(l) { c.getBlock++; return block(l.x, l.y, l.z); },
-    getEntities(q) { c.query++; return q.type === "lothlorien:elf_post" ? posts.filter((p) => !p.gone).map(ent) : cushions.filter((u) => Math.hypot(u.x + 0.5 - q.location.x, u.z + 0.5 - q.location.z) <= q.maxDistance).map((u) => ({ location: { x: u.x + 0.5, y: u.y, z: u.z + 0.5 } })); },
+    getEntities(q) { c.query++; return q.type === "tel_lothlorien:elf_post" ? posts.filter((p) => !p.gone).map(ent) : cushions.filter((u) => Math.hypot(u.x + 0.5 - q.location.x, u.z + 0.5 - q.location.z) <= q.maxDistance).map((u) => ({ location: { x: u.x + 0.5, y: u.y, z: u.z + 0.5 } })); },
     spawnEntity() { c.spawn++; return { setDynamicProperty() {} }; },
     getBlocks(v, f) { c.getBlocks++; const xs = JSON.parse(__layer(v.from.x, v.from.z, v.to.x, v.to.z, v.from.y, f.includeTypes.join("|")));
       return { getBlockLocationIterator: () => xs.map(([x, z]) => ({ x, y: v.from.y, z })) }; },

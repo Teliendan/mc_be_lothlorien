@@ -78,7 +78,7 @@ async function scenario(name, body) {
 await scenario("self, civilians, both warden kinds and Friends get the planned potency", async () => {
   const h = healer(), elf = entity(ELF_ID, 8, 70, 4), warden = entity(WARDEN_ID, -8);
   const natural = entity(WARDEN_ID, 2), friend = player(6);
-  const animal = entity("lothlorien:deer", 1), stranger = player(2); stranger.band = "guest";
+  const animal = entity("tel_lothlorien:deer", 1), stranger = player(2); stranger.band = "guest";
   await start(); await mock.advance(R.CHECK_TICKS);
   for (const e of [h, elf, warden, natural]) {
     assert.equal(latest(e).options.amplifier, 1);
@@ -101,7 +101,7 @@ await scenario("the healer speaks only when it blessed someone other than itself
   await mock.advance(R.CHECK_TICKS);
   assert.equal(patient.applications.length, 1);
   assert.equal(sounds.length, 1);
-  assert.equal(sounds[0].id, "lothlorien.voice.healing");
+  assert.equal(sounds[0].id, "tel_lothlorien.voice.healing");
   patient.effect = undefined; patient.health.currentValue = 10;
   await mock.advance(R.CHECK_TICKS * 3);
   assert.equal(patient.applications.length, 2);
@@ -215,15 +215,15 @@ await scenario("profession changes, death and cosmetic failures cannot leave str
   const h = entity(ELF_ID, 0, 70, 0), p = player(2);
   await start();
   h.components["minecraft:variant"].value = R.HEALER_VARIANT;
-  mock.fire("dataDrivenEntityTrigger", { entity: h, eventId: "lothlorien:as_healer" });
+  mock.fire("dataDrivenEntityTrigger", { entity: h, eventId: "tel_lothlorien:as_healer" });
   dimension().spawnParticle = () => { throw Error("cosmetic"); };
   h.playAnimation = () => { throw Error("cosmetic"); };
   await mock.advance(R.CHECK_TICKS + 1); assert.equal(p.applications.length, 1);
   h.components["minecraft:variant"].value = 0;
-  mock.fire("dataDrivenEntityTrigger", { entity: h, eventId: "lothlorien:as_gardener" });
+  mock.fire("dataDrivenEntityTrigger", { entity: h, eventId: "tel_lothlorien:as_gardener" });
   await mock.advance(100); assert.equal(p.applications.length, 1);
   h.components["minecraft:variant"].value = R.HEALER_VARIANT;
-  mock.fire("dataDrivenEntityTrigger", { entity: h, eventId: "lothlorien:as_healer" });
+  mock.fire("dataDrivenEntityTrigger", { entity: h, eventId: "tel_lothlorien:as_healer" });
   await mock.advance(R.CHECK_TICKS + 1); assert.equal(p.applications.length, 2);
   mock.fire("entityDie", { deadEntity: h });
   const before = queries.length; await mock.advance(100); assert.equal(queries.length, before);

@@ -6,7 +6,7 @@ import { PLAYER_ID } from "./ids.js";
 // items/lembas_wrapped.json; this component adds what a bigger golden carrot lacks: eating it lifts
 // Hunger, so it is the food to carry on a long trek.
 system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
-  itemComponentRegistry.registerCustomComponent("lothlorien:lembas", {
+  itemComponentRegistry.registerCustomComponent("tel_lothlorien:lembas", {
     onConsume({ source }) {
       source.removeEffect("minecraft:hunger");
       if (source.typeId === PLAYER_ID) noteDeed(source, "lembas");

@@ -2,25 +2,25 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:butterfly",
+      "identifier": "tel_lothlorien:butterfly",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "red": "textures/entity/butterfly/butterfly_red",
-        "orange": "textures/entity/butterfly/butterfly_orange",
-        "yellow": "textures/entity/butterfly/butterfly_yellow",
-        "lime": "textures/entity/butterfly/butterfly_lime",
-        "turquoise": "textures/entity/butterfly/butterfly_turquoise",
-        "blue": "textures/entity/butterfly/butterfly_blue",
-        "violet": "textures/entity/butterfly/butterfly_violet",
-        "pink": "textures/entity/butterfly/butterfly_pink"
+        "red": "textures/tel/lothlorien/entity/butterfly/butterfly_red",
+        "orange": "textures/tel/lothlorien/entity/butterfly/butterfly_orange",
+        "yellow": "textures/tel/lothlorien/entity/butterfly/butterfly_yellow",
+        "lime": "textures/tel/lothlorien/entity/butterfly/butterfly_lime",
+        "turquoise": "textures/tel/lothlorien/entity/butterfly/butterfly_turquoise",
+        "blue": "textures/tel/lothlorien/entity/butterfly/butterfly_blue",
+        "violet": "textures/tel/lothlorien/entity/butterfly/butterfly_violet",
+        "pink": "textures/tel/lothlorien/entity/butterfly/butterfly_pink"
       },
       "geometry": {
-        "default": "geometry.lothlorien.butterfly"
+        "default": "geometry.tel_lothlorien.butterfly"
       },
       "animations": {
-        "flutter": "animation.lothlorien.butterfly.flutter"
+        "flutter": "animation.tel_lothlorien.butterfly.flutter"
       },
       "scripts": {
         "animate": [
@@ -28,10 +28,10 @@
         ]
       },
       "render_controllers": [
-        "controller.render.lothlorien.butterfly"
+        "controller.render.tel_lothlorien.butterfly"
       ],
       "spawn_egg": {
-        "texture": "lothlorien:spawn_egg_butterfly"
+        "texture": "tel_lothlorien:spawn_egg_butterfly"
       }
     }
   }

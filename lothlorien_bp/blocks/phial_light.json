@@ -2,13 +2,13 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:phial_light"
+      "identifier": "tel_lothlorien:phial_light"
     },
     "components": {
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:phial_light",
+          "texture": "tel_lothlorien:phial_light",
           "render_method": "blend"
         }
       },
@@ -39,7 +39,7 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 0
       },
-      "minecraft:loot": "loot_tables/blocks/phial_light.json",
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/phial_light.json",
       "minecraft:liquid_detection": {
         "detection_rules": [
           {
@@ -52,7 +52,7 @@
       "minecraft:support": {
         "shape": "stair"
       },
-      "lothlorien:phial_light": {}
+      "tel_lothlorien:phial_light": {}
     }
   }
 }

@@ -4,7 +4,7 @@
 // real placement IS the Java algorithm (adjacent connector cells, box collision, depth rule, fallback = plugs). What
 // differs is block-state handling, which the sim now models: vanilla-namespace states `minecraft:block_face`
 // (horizontal logs) and `minecraft:connection_*` (fences) rotate with the piece, custom-namespace states
-// (`lothlorien:face` on the rope) do NOT. check() also reports (info, not failures) rope/trunk mismatch, leaves that
+// (`tel_lothlorien:face` on the rope) do NOT. check() also reports (info, not failures) rope/trunk mismatch, leaves that
 // will decay (no leaf path <= 10 to wood) and near-miss dead ends (two open decks a few blocks apart).
 //   node tools/village_sim.mjs [seeds=20] [firstSeed=1]     (run from mods/lothlorien; PNGs go to temp/village_sim/)
 // Also imported by tests/run.mjs.
@@ -26,7 +26,7 @@ import { PLAN, planVillage, discoverSync, boundedReader, chunksIn, inRect } from
 import { POST_ID, PROFESSIONS, HOME_MIN, HEALER2_MIN_TREES, RESERVE_POSTS, assignHomes, groupPosts } from "../lothlorien_bp/scripts/elf_rules.js";
 import { SHIELD_ID, clearBand, clearSlices } from "../lothlorien_bp/scripts/village_clear.js"; // the runtime's final shield clear (loop_marker.js clearShield)
 import { siteOf, findHome, isFree, planFurnish, hasLayout, frameArea, frameCell } from "../lothlorien_bp/scripts/home_furnish.js"; // the home pavilion and its furnishing (M7 WP4b), the very same pure code as elf_village.js
-export const PLANKS = "lothlorien:mallorn_planks", HEART_PLANKS = "lothlorien:mallorn_heartwood_planks", FENCE = RAIL, LANTERN_ID = "lothlorien:elven_lantern";
+export const PLANKS = "tel_lothlorien:mallorn_planks", HEART_PLANKS = "tel_lothlorien:mallorn_heartwood_planks", FENCE = RAIL, LANTERN_ID = "tel_lothlorien:elven_lantern";
 import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 const EMPTY = "minecraft:empty", AIR = "minecraft:air", JIGSAW = "minecraft:jigsaw";
 
@@ -41,7 +41,7 @@ const FACING_TURN = { 2: 5, 5: 3, 3: 4, 4: 2 };
 const WEIRDO_TURN = { 0: 2, 2: 1, 1: 3, 3: 0 };
 const DIRECTION_TURN = { 0: 1, 1: 2, 2: 3, 3: 0 };
 // One quarter turn clockwise (seen from above), the way Bedrock rotates states (verified from a world save):
-// only vanilla-namespace states move; `lothlorien:*` states stay as written.
+// only vanilla-namespace states move; `tel_lothlorien:*` states stay as written.
 export function rotateStates(name, st) {
   if (!st) return st;
   const out = { ...st };
@@ -55,7 +55,7 @@ export function rotateStates(name, st) {
     out["minecraft:facing_direction"] = SIDES[(SIDES.indexOf(st["minecraft:facing_direction"]) + 1) % 4];
   if (typeof st["minecraft:block_face"] === "string" && SIDES.includes(st["minecraft:block_face"]))
     out["minecraft:block_face"] = SIDES[(SIDES.indexOf(st["minecraft:block_face"]) + 1) % 4];
-  // trait state of `lothlorien:elven_rope_hanging` (placement_direction); assumed to turn like block_face, test in game
+  // trait state of `tel_lothlorien:elven_rope_hanging` (placement_direction); assumed to turn like block_face, test in game
   if (typeof st["minecraft:cardinal_direction"] === "string" && SIDES.includes(st["minecraft:cardinal_direction"]))
     out["minecraft:cardinal_direction"] = SIDES[(SIDES.indexOf(st["minecraft:cardinal_direction"]) + 1) % 4];
   for (let i = 0; i < 4; i++) {
@@ -97,7 +97,7 @@ export function loadVillageData() {
   };
   // load every piece the pools reference (throws on a missing pool or file)
   for (const [id, p] of pools) {
-    if (!id.startsWith("lothlorien:village/")) continue;
+    if (!id.startsWith("tel_lothlorien:village/")) continue;
     for (const e of p.elements) getPiece(e.element.location);
     if (p.fallback && p.fallback !== EMPTY && !pools.has(p.fallback)) throw new Error(`pool ${p.fallback} (fallback of ${id}) not found`);
   }
@@ -232,7 +232,7 @@ export const bridgeKindOf = (name) => (name.startsWith("combo_") ? "straight" : 
 // the 2 blocks above the surface; a step is allowed between 4-neighbour cells whose surfaces differ by <= 1 (0.5 block).
 const NO_COLLIDE = /light_block|pale_hanging_moss|cave_vines|glow_lichen|wall_banner|standing_banner|spore_blossom|carpet/; // hidden lights and thin / hanging decor do not stop a walker
 const extent = (n, st, y) => {
-  if (n === undefined || n === AIR || n === JIGSAW || (n && (n.startsWith("lothlorien:elven_rope") || NO_COLLIDE.test(n)))) return null;
+  if (n === undefined || n === AIR || n === JIGSAW || (n && (n.startsWith("tel_lothlorien:elven_rope") || NO_COLLIDE.test(n)))) return null;
   if (n === SLAB) return st?.["minecraft:vertical_half"] === "top" ? [2 * y + 1, 2 * y + 2] : [2 * y, 2 * y + 1];
   if (n === FENCE) return [2 * y, 2 * y + 3];
   return [2 * y, 2 * y + 2];
@@ -294,7 +294,7 @@ export function check(data, res) {
   const hasLogAtBottom = (p) => p.piece.blocks.some((b) => b.y === 0 && /_(log|wood)$/.test(b.name)) || p.piece.jigsaws.some((j) => j.y === 0);
   kinds.bridgesNoDest = res.placed.filter((p) => p.name.startsWith("bridge_") || (p.name.startsWith("combo_") && !(hasLogAtBottom(p) && p.piece.jigsaws.some((j) => j.dirId === 1)))).length;
   kinds.unsupported = res.placed.filter((p) => (p.name.startsWith("balcony_") || p.name === "lookout_01") && !(hasLogAtBottom(p) && p.piece.size[1] >= 38)).length;
-  kinds.wardens = res.placed.reduce((n, p) => n + p.piece.entities.filter((e) => e.id === "lothlorien:elven_warden").length, 0); // template entities (placed if Bedrock keeps them)
+  kinds.wardens = res.placed.reduce((n, p) => n + p.piece.entities.filter((e) => e.id === "tel_lothlorien:elven_warden").length, 0); // template entities (placed if Bedrock keeps them)
   const startLoc = data.pools.get(data.structure.start_pool).elements.map((e) => data.getPiece(e.element.location).name);
   if (!startLoc.includes(res.start.name) || res.placed[0] !== res.start) fail.push("start piece missing");
   if (res.capped) fail.push("generation did not terminate (piece cap)");
@@ -338,7 +338,7 @@ export function check(data, res) {
   { // a refused crown jigsaw (a neighbour's crown box is in the way) leaves the tree with the leaf cap of its own piece (buildTree): a stub is a refused crown whose trunk top has no cap
     const refused = res.unfilled.filter((u) => u.vertical);
     kinds.capped = refused.length;
-    const bare = refused.filter((u) => world.get(wkey(u.at[0] + 1, u.at[1], u.at[2])) !== "lothlorien:mallorn_leaves" && world.get(wkey(u.at[0], u.at[1], u.at[2] + 1)) !== "lothlorien:mallorn_leaves");
+    const bare = refused.filter((u) => world.get(wkey(u.at[0] + 1, u.at[1], u.at[2])) !== "tel_lothlorien:mallorn_leaves" && world.get(wkey(u.at[0], u.at[1], u.at[2] + 1)) !== "tel_lothlorien:mallorn_leaves");
     if (bare.length) fail.push(`${bare.length} stub tree(s): a crown jigsaw found no piece and the trunk top has no leaf cap`);
   }
   if (kinds.unsupported) fail.push(`${kinds.unsupported} unsupported balcony / lookout`);
@@ -379,13 +379,13 @@ export function check(data, res) {
   const SIDE_VEC = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] };
   for (const [k, n] of world) {
     const [x, y, z] = wdecode(k);
-    if (n === "lothlorien:elven_rope" || n === "lothlorien:elven_rope_hanging") {
+    if (n === "tel_lothlorien:elven_rope" || n === "tel_lothlorien:elven_rope_hanging") {
       info.ropes++;
-      const hanging = n === "lothlorien:elven_rope_hanging";
+      const hanging = n === "tel_lothlorien:elven_rope_hanging";
       if (hanging) info.hangingRopes++;
-      const f = SIDE_VEC[states.get(k)?.[hanging ? "minecraft:cardinal_direction" : "lothlorien:face"]];
+      const f = SIDE_VEC[states.get(k)?.[hanging ? "minecraft:cardinal_direction" : "tel_lothlorien:face"]];
       const nb = f && world.get(wkey(x - f[0], y, z - f[1]));
-      if (!(nb === "lothlorien:mallorn_log" || nb === "lothlorien:mallorn_wood")) info.ropeWrong++;
+      if (!(nb === "tel_lothlorien:mallorn_log" || nb === "tel_lothlorien:mallorn_wood")) info.ropeWrong++;
     } else if (n === FENCE) {
       for (const [side, v] of Object.entries(SIDE_VEC)) {
         const stored = states.get(k)?.[`minecraft:connection_${side}`];
@@ -394,13 +394,13 @@ export function check(data, res) {
         // a link to nothing is an open stub end
         const back = states.get(wkey(x + v[0], y, z + v[1]))?.[`minecraft:connection_${{ north: "south", south: "north", west: "east", east: "west" }[side]}`];
         if (nbFence && stored && !back) info.fenceOneWay++;
-        if (!nbFence && stored && world.get(wkey(x + v[0], y, z + v[1])) !== "lothlorien:mallorn_stripped_log") info.fenceDangling++; // (a fence links to a full block: a log post in the next rim cell is a valid end)
+        if (!nbFence && stored && world.get(wkey(x + v[0], y, z + v[1])) !== "tel_lothlorien:mallorn_stripped_log") info.fenceDangling++; // (a fence links to a full block: a log post in the next rim cell is a valid end)
       }
     }
   }
   // leaf decay (trees.js): a non-persistent leaf breaks unless wood is within 10 steps through leaves
-  const persistent = (k) => [true, 1].includes(states.get(k)?.["lothlorien:persistent"]); // placed by the dressing (village_dress.mjs): never decays
-  const LEAF = "lothlorien:mallorn_leaves", WOODS = new Set(["log", "wood", "stripped_log", "stripped_wood"].map((n) => `lothlorien:mallorn_${n}`)); // = trees.js WOOD (stripped wood counts)
+  const persistent = (k) => [true, 1].includes(states.get(k)?.["tel_lothlorien:persistent"]); // placed by the dressing (village_dress.mjs): never decays
+  const LEAF = "tel_lothlorien:mallorn_leaves", WOODS = new Set(["log", "wood", "stripped_log", "stripped_wood"].map((n) => `tel_lothlorien:mallorn_${n}`)); // = trees.js WOOD (stripped wood counts)
   const dist = new Map(), queue = [];
   for (const [k, n] of world) if (WOODS.has(n)) { dist.set(k, 0); queue.push(k); }
   for (let qi = 0; qi < queue.length; qi++) {
@@ -447,13 +447,13 @@ export function nearMisses(res, max = 8) {
 // ---- loop planner (owner 2026-10-09): the same pure functions as scripts/loop_marker.js, run on the simulated village ------------------------
 // Cells of the template entities `id` of a placed piece (railing_end, balcony_braced, lookout_01 carry loop markers; tree pieces carry elf posts):
 // the entity positions turned with the piece (continuous quarter turns, x' = sz - z, z' = x). -> [{ cell: [x, y, z], kind }] deck cells under the
-// entities; kind = the `lothlorien:post_<kind>` group of the definitions list (posts), else undefined
+// entities; kind = the `tel_lothlorien:post_<kind>` group of the definitions list (posts), else undefined
 export function entityCells(p, id) {
   return p.piece.entities.filter((q) => q.id === id).map((e) => {
     let [x, y, z] = e.pos, [sx, , sz] = p.piece.size;
     for (let i = 0; i < p.rot; i++) { [x, z] = [sz - z, x]; [sx, sz] = [sz, sx]; }
-    const def = (e.defs ?? []).find((d) => d.startsWith("+lothlorien:post_"));
-    return { cell: [p.o[0] + Math.floor(x), p.o[1] + Math.floor(y) - 1, p.o[2] + Math.floor(z)], kind: def ? def.slice("+lothlorien:post_".length) : undefined };
+    const def = (e.defs ?? []).find((d) => d.startsWith("+tel_lothlorien:post_"));
+    return { cell: [p.o[0] + Math.floor(x), p.o[1] + Math.floor(y) - 1, p.o[2] + Math.floor(z)], kind: def ? def.slice("+tel_lothlorien:post_".length) : undefined };
   });
 }
 // deck cells under the loop markers of a placed piece -> [[x, y, z]]
@@ -613,7 +613,7 @@ export function floorCheck(blocks, rawAt, feet) {
 // After the repairs: for every rope column (a rope piece with no rope above it... the top piece), where does the bottom piece stand? -> [{ x, z, ground: bool }]
 // ground = the cell under the bottom piece is solid terrain/log (the rope reaches the ground) and the bottom piece is not inside the terrain (the cell in front is not ground).
 export function ropeFeet(world, states, rawAt, rect) {
-  const out = [], ROPE = "lothlorien:elven_rope_hanging";
+  const out = [], ROPE = "tel_lothlorien:elven_rope_hanging";
   for (const [k, n] of world) {
     if (n !== ROPE) continue;
     const [x, y, z] = wdecode(k);

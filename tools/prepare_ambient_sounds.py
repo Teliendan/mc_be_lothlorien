@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="compare decoded assets to the source masters' encoding")
     parser.add_argument("--animal", choices=("deer", "swan", "songbird"), help="limit encoding/checks to one animal")
     parser.add_argument("--output", type=Path,
-                        default=MOD / "lothlorien_rp/sounds/mob/lothlorien")
+                        default=MOD / "lothlorien_rp/sounds/tel/lothlorien/mob")
     args = parser.parse_args()
     encoded = []
     for animal, name in TAKES:

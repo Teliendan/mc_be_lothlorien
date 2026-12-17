@@ -8,12 +8,12 @@ import { EquipmentSlot, system, GameMode, ItemStack } from "@minecraft/server";
 // It is not food, so the sip comes from onCompleteUse (use_modifiers duration) and the item survives.
 // The JSON cooldown duration is zero: native use-start must not penalize an interrupted drink.
 // Keep its category for native blocking/display; start the real cooldown only after the effects.
-const MIRUVOR_COOLDOWN_CATEGORY = "lothlorien_miruvor";
+const MIRUVOR_COOLDOWN_CATEGORY = "tel_lothlorien_miruvor";
 const MIRUVOR_COOLDOWN_TICKS = 30 * 20;
-const MIRUVOR = "lothlorien:miruvor";
+const MIRUVOR = "tel_lothlorien:miruvor";
 const EFFECTS = {
-  "lothlorien:salve": [["regeneration", 120, 1]],
-  "lothlorien:miruvor": [
+  "tel_lothlorien:salve": [["regeneration", 120, 1]],
+  "tel_lothlorien:miruvor": [
     ["instant_health", 1, 0],
     ["regeneration", 160, 1],
     ["speed", 600, 0],
@@ -37,7 +37,7 @@ function sip(player, slot) {
   if (player.getGameMode() === GameMode.Creative) return;
   const item = slot.getItem(), durability = item.getComponent("minecraft:durability");
   if (durability.damage + 1 >= durability.maxDurability) {
-    slot.setItem(new ItemStack("lothlorien:empty_miruvor_skin", 1));
+    slot.setItem(new ItemStack("tel_lothlorien:empty_miruvor_skin", 1));
   } else {
     durability.damage += 1;
     slot.setItem(item);
@@ -45,15 +45,15 @@ function sip(player, slot) {
 }
 
 system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
-  itemComponentRegistry.registerCustomComponent("lothlorien:salve", {
-    onConsume({ source }) { apply(source, EFFECTS["lothlorien:salve"]); },
+  itemComponentRegistry.registerCustomComponent("tel_lothlorien:salve", {
+    onConsume({ source }) { apply(source, EFFECTS["tel_lothlorien:salve"]); },
   });
-  itemComponentRegistry.registerCustomComponent("lothlorien:miruvor", {
+  itemComponentRegistry.registerCustomComponent("tel_lothlorien:miruvor", {
     // The native completion callback (mainhand only; the JSON category cooldown blocks use during the cooldown).
     onCompleteUse({ source }) {
       const slot = source.getComponent("equippable").getEquipmentSlot(EquipmentSlot.Mainhand);
       if (slot.getItem()?.typeId !== MIRUVOR) return;
-      apply(source, EFFECTS["lothlorien:miruvor"]);
+      apply(source, EFFECTS["tel_lothlorien:miruvor"]);
       sip(source, slot);
       source.startItemCooldown(MIRUVOR_COOLDOWN_CATEGORY, MIRUVOR_COOLDOWN_TICKS);
     },

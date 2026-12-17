@@ -29,7 +29,7 @@ Every animal needs an explicit decision for transport, food, healing, persistenc
 
 ## Shared decisions
 - **Wary types** (deer, white deer, swan, squirrel, unicorn): native per-player flight. One `avoid_mob_type` in `state_wild`
-  reads the player's band tag (`lothlorien_friend|uneasy|shunned|hated`; no tag = Guest), so each player is judged by their own
+  reads the player's band tag (`tel_lothlorien_friend|uneasy|shunned|hated`; no tag = Guest), so each player is judged by their own
   Harmony, instantly, with no script polling. Generator and rules: `tools/wildlife_wariness.py`,
   `.claude/skills/bedrock-mobs/references/skittish-prey.md`.
   - The goal's `max_dist`/`max_flee` (largest entry) apply to every entry; the per-band distance is a
@@ -65,7 +65,7 @@ Every animal needs an explicit decision for transport, food, healing, persistenc
   eggs, summons and born cygnets are exempt). Adult feather shedding, wheat/corn breeding, fall `damage_sensor` like a chicken.
   Breeders do not heal. 10 % of natural spawns are cygnets, using the same near-Lothlorien river test.
 - **Squirrels:** an acorn from a Friend inside Lothlorien starts an errand: 10-14 blocks away, dig 3-5 s, return, drop a gift
-  rolled from `loot_tables/gifts/squirrel.json` (weights Chrysalis 50, Nectar Bloom 25, corn seeds 15, athelas 10; every rolled
+  rolled from `loot_tables/tel/lothlorien/gifts/squirrel.json` (weights Chrysalis 50, Nectar Bloom 25, corn seeds 15, athelas 10; every rolled
   stack is spawned). Cooldown 12000 ticks in the `gift_ready_at` dynamic property.
   - Not a Friend: refusal messages. Outside Lothlorien and when leashed, a squirrel is fed and becomes domesticated (persistent;
     `squirrel.outside` says it runs no errands there). Inside, feeding does not domesticate.
@@ -83,7 +83,7 @@ Every animal needs an explicit decision for transport, food, healing, persistenc
 - **Bonded healing** is the native `minecraft:healable` (Elanor, 2 HP, `force_use: false`) in the bonded group; no script queue.
   Elanor at full health mounts normally. A wild alarmed unicorn has no interact entry, so there is no alarmed message.
 - **Friend-only lure:** vanilla `tempt` on Elanor in the group `lure` (present from spawn, priority 4 below the flight at 3). The
-  no-flight exemption is `has_tag lothlorien_friend` plus `has_equipment != Elanor` on the Friend entries only. A Guest holding
+  no-flight exemption is `has_tag tel_lothlorien_friend` plus `has_equipment != Elanor` on the Friend entries only. A Guest holding
   Elanor is fled from at 13/6.
 - Swimming copies the horse float/buoyant data; no water breathing; lava damage kept.
 - The owner is told when a bonded unicorn dies (`unicorn.died`, `entityDie` filtered to the unicorn), like a tamed wolf.
@@ -115,7 +115,7 @@ Every animal needs an explicit decision for transport, food, healing, persistenc
 
 ## Elves and wardens
 - **Elves:** five fixed professions (gardener, healer, woodwright, lamplighter, loremaster), nonrenewable village residents,
-  native shops with custom prices and Renown, lead and rehome (any unleash sets the new home). Families are `lothlorien_elf`,
+  native shops with custom prices and Renown, lead and rehome (any unleash sets the new home). Families are `tel_lothlorien_elf`,
   `wandering_trader`, `mob`; the simple custom NPC roles keep no villager POI/job/restock/breeding/raid systems.
 - Native shears cutting wins over dialogs and shops (`scripts/elf_native_use.js`; prompt filters exclude the cut case).
 - **Owner awareness:** the `wandering_trader` family makes zombies and illagers hunt elves, and elves are not replaced after

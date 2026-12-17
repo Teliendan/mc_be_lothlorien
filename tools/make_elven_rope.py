@@ -3,7 +3,7 @@
     python -B mods/lothlorien/tools/make_elven_rope.py
 
 Output (overwritten every run): lothlorien_rp/models/blocks/elven_rope.geo.json,
-lothlorien_rp/textures/blocks/elven_rope.png, lothlorien_rp/textures/items/elven_rope.png.
+lothlorien_rp/textures/tel/lothlorien/blocks/elven_rope.png, lothlorien_rp/textures/tel/lothlorien/items/elven_rope.png.
 
 Model: a two-strand rope 2 units thick hanging flat against the wall (back at +z, like the antler wall model; the block
 permutations turn it for the other three walls), with one knot in the middle of each block. The rope is dark grey with a cool shadow
@@ -88,7 +88,7 @@ def geometry():
     return {
         "format_version": "1.21.0",
         "minecraft:geometry": [{
-            "description": {"identifier": "geometry.lothlorien.elven_rope", "texture_width": 16, "texture_height": 16,
+            "description": {"identifier": "geometry.tel_lothlorien.elven_rope", "texture_width": 16, "texture_height": 16,
                             "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
             "bones": [{"name": "rope", "pivot": [0, 0, 0], "cubes": cubes}],
         }],
@@ -157,8 +157,8 @@ def paint_icon():
 def main():
     (RP / "models/blocks").mkdir(parents=True, exist_ok=True)
     write_json(RP / "models/blocks/elven_rope.geo.json", geometry())
-    paint_block().save(RP / "textures/blocks/elven_rope.png")
-    paint_icon().save(RP / "textures/items/elven_rope.png")
+    paint_block().save(RP / "textures/tel/lothlorien/blocks/elven_rope.png")
+    paint_icon().save(RP / "textures/tel/lothlorien/items/elven_rope.png")
     print("elven rope: geometry, block texture, item icon written")
 
 

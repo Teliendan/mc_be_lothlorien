@@ -3,8 +3,8 @@
     python -B mods/lothlorien/tools/make_firefly.py
 
 Output (overwritten every run): lothlorien_rp/models/entity/firefly.geo.json,
-lothlorien_rp/textures/entity/firefly.png (+ firefly_mers.tga, firefly.texture_set.json),
-lothlorien_rp/textures/items/bottle_of_fireflies.png
+lothlorien_rp/textures/tel/lothlorien/entity/firefly.png (+ firefly_mers.tga, firefly.texture_set.json),
+lothlorien_rp/textures/tel/lothlorien/items/bottle_of_fireflies.png
 (vanilla empty bottle plus glowing fireflies; needs reference/vanilla, see tools/refresh_vanilla_ref.ps1).
 Glow under Vibrant Visuals: a PBR texture set whose emissive channel (green of the MERS map) lights the whole
 green abdomen, the way vanilla glow squid and allay do (verified in game 2026-10-02). ignore_lighting and alpha-mask
@@ -56,7 +56,7 @@ def geometry():
         b["cubes"] = [{"origin": o, "size": s, "uv": list(uv)} for n, bn, o, s, _r, uv in CUBES if bn == name]
         bones.append(b)
     return {"format_version": "1.12.0", "minecraft:geometry": [{
-        "description": {"identifier": "geometry.lothlorien.firefly", "texture_width": W, "texture_height": H,
+        "description": {"identifier": "geometry.tel_lothlorien.firefly", "texture_width": W, "texture_height": H,
                         "visible_bounds_width": 1, "visible_bounds_height": 1, "visible_bounds_offset": [0, 0.3, 0]},
         "bones": bones}]}
 
@@ -131,13 +131,13 @@ def icon():
 
 def main():
     (RP / "models/entity").mkdir(parents=True, exist_ok=True)
-    (RP / "textures/entity").mkdir(parents=True, exist_ok=True)
-    (RP / "textures/items").mkdir(parents=True, exist_ok=True)
+    (RP / "textures/tel/lothlorien/entity").mkdir(parents=True, exist_ok=True)
+    (RP / "textures/tel/lothlorien/items").mkdir(parents=True, exist_ok=True)
     write_json(RP / "models/entity/firefly.geo.json", geometry())
-    paint().save(RP / "textures/entity/firefly.png")
-    mers().save(RP / "textures/entity/firefly_mers.tga")
-    write_json(RP / "textures/entity/firefly.texture_set.json", texture_set("firefly", "firefly_mers"))
-    icon().save(RP / "textures/items/bottle_of_fireflies.png")
+    paint().save(RP / "textures/tel/lothlorien/entity/firefly.png")
+    mers().save(RP / "textures/tel/lothlorien/entity/firefly_mers.tga")
+    write_json(RP / "textures/tel/lothlorien/entity/firefly.texture_set.json", texture_set("firefly", "firefly_mers"))
+    icon().save(RP / "textures/tel/lothlorien/items/bottle_of_fireflies.png")
     print("firefly art written")
 
 

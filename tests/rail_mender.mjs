@@ -7,7 +7,7 @@ import * as EL from "../lothlorien_bp/scripts/elf_rules.js";
 import * as MEND from "../lothlorien_bp/scripts/rail_mender_rules.js";
 import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 
-const VILLAGE = "../lothlorien_bp/structures/lothlorien/village";
+const VILLAGE = "../lothlorien_bp/structures/tel_lothlorien/village";
 const villagePieces = () => readdirSync(new URL(`${VILLAGE}/`, import.meta.url)).filter((f) => f.endsWith(".mcstructure")).map((f) =>
   parseMcstructure(readFileSync(new URL(`${VILLAGE}/${f}`, import.meta.url)), f.replace(".mcstructure", "")));
 const railJs = readFileSync(new URL("../lothlorien_bp/scripts/rail_mender.js", import.meta.url), "utf8");
@@ -16,7 +16,7 @@ test("rail mender: markers inside the box, and every rail of every village piece
   for (const p of villagePieces()) {
     const rails = p.blocks.filter((b) => b.name === FENCE);
     const m = p.entities.filter((e) => e.id === MEND.MENDER_ID);
-    assert.equal(p.entities.length - p.entities.filter((e) => e.id === "lothlorien:elven_warden" || e.id === "lothlorien:loop_marker" || e.id === EL.POST_ID || e.id === "minecraft:cushion").length, m.length, `${p.name}: only markers (and village wardens, loop markers, elf posts, native cushions)`);
+    assert.equal(p.entities.length - p.entities.filter((e) => e.id === "tel_lothlorien:elven_warden" || e.id === "tel_lothlorien:loop_marker" || e.id === EL.POST_ID || e.id === "minecraft:cushion").length, m.length, `${p.name}: only markers (and village wardens, loop markers, elf posts, native cushions)`);
     assert.equal(m.length, !rails.length ? 0 : p.name.startsWith("combo_") ? 2 : 1, `${p.name}: ${rails.length} rails, ${m.length} markers`);
     for (const e of m) {
       const [x, y, z] = e.pos;
@@ -40,7 +40,7 @@ test("rail mender: marker entity files exist and the scan box is centred on the 
 });
 
 test("rail mender: only switches links on, only toward our own fences, never toward loaded other blocks or unloaded cells", () => {
-  const world = new Map([["1,0,0", "lothlorien:mallorn_fence"], ["-1,0,0", "lothlorien:mallorn_heartwood_fence"], ["0,0,1", "minecraft:oak_fence"], ["0,0,-1", undefined]]);
+  const world = new Map([["1,0,0", "tel_lothlorien:mallorn_fence"], ["-1,0,0", "tel_lothlorien:mallorn_heartwood_fence"], ["0,0,1", "minecraft:oak_fence"], ["0,0,-1", undefined]]);
   const typeAt = (x, y, z) => world.get(`${x},${y},${z}`);
   const none = () => false;
   assert.deepEqual(MEND.missingLinks({ x: 0, y: 0, z: 0 }, typeAt, none).sort(), ["minecraft:connection_east", "minecraft:connection_west"]);
@@ -49,7 +49,7 @@ test("rail mender: only switches links on, only toward our own fences, never tow
 });
 
 test("rail mender: also links a fence toward a full-block post of ours (log, stripped log, wood), never toward other blocks", () => {
-  const world = new Map([["1,0,0", "lothlorien:mallorn_stripped_log"], ["-1,0,0", "lothlorien:mallorn_log"], ["0,0,1", "minecraft:oak_log"], ["0,0,-1", "lothlorien:mallorn_leaves"]]);
+  const world = new Map([["1,0,0", "tel_lothlorien:mallorn_stripped_log"], ["-1,0,0", "tel_lothlorien:mallorn_log"], ["0,0,1", "minecraft:oak_log"], ["0,0,-1", "tel_lothlorien:mallorn_leaves"]]);
   const typeAt = (x, y, z) => world.get(`${x},${y},${z}`);
   assert.deepEqual(MEND.missingLinks({ x: 0, y: 0, z: 0 }, typeAt, () => false).sort(), ["minecraft:connection_east", "minecraft:connection_west"]);
   assert.deepEqual(MEND.missingLinks({ x: 0, y: 0, z: 0 }, typeAt, (s) => s === "minecraft:connection_east"), ["minecraft:connection_west"], "only switches links on");

@@ -2,17 +2,17 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_leaves",
+      "identifier": "tel_lothlorien:mallorn_leaves",
       "menu_category": {
         "category": "nature",
         "group": "minecraft:itemGroup.name.leaves"
       },
       "states": {
-        "lothlorien:persistent": [
+        "tel_lothlorien:persistent": [
           false,
           true
         ],
-        "lothlorien:decay": [
+        "tel_lothlorien:decay": [
           0,
           1,
           2
@@ -42,35 +42,35 @@
         "redstone_conductor": false
       },
       "minecraft:map_color": "#7fb238",
-      "minecraft:loot": "loot_tables/blocks/mallorn_leaves.json",
+      "minecraft:loot": "loot_tables/tel/lothlorien/blocks/mallorn_leaves.json",
       "minecraft:sound": {
         "sound": "grass"
       },
       "minecraft:geometry": {
-        "identifier": "geometry.lothlorien.mallorn_leaf_cube",
-        "culling": "lothlorien:culling.mallorn_leaves",
-        "culling_layer": "lothlorien:culling_layer.leaves"
+        "identifier": "geometry.tel_lothlorien.mallorn_leaf_cube",
+        "culling": "tel_lothlorien:culling.mallorn_leaves",
+        "culling_layer": "tel_lothlorien:culling_layer.leaves"
       },
       "minecraft:material_instances": {
         "up": {
-          "texture": "lothlorien:mallorn_leaves_top",
+          "texture": "tel_lothlorien:mallorn_leaves_top",
           "render_method": "alpha_test_to_opaque",
           "ambient_occlusion": 0.0,
           "isotropic": true
         },
         "down": {
-          "texture": "lothlorien:mallorn_leaves_bottom",
+          "texture": "tel_lothlorien:mallorn_leaves_bottom",
           "render_method": "alpha_test_to_opaque",
           "ambient_occlusion": 0.0,
           "isotropic": true
         },
         "*": {
-          "texture": "lothlorien:mallorn_leaves_side",
+          "texture": "tel_lothlorien:mallorn_leaves_side",
           "render_method": "alpha_test_to_opaque",
           "ambient_occlusion": 0.0
         }
       },
-      "lothlorien:leaves": {},
+      "tel_lothlorien:leaves": {},
       "minecraft:liquid_detection": {
         "detection_rules": [
           {
@@ -94,10 +94,10 @@
     },
     "permutations": [
       {
-        "condition": "q.block_state('lothlorien:decay') > 0",
+        "condition": "q.block_state('tel_lothlorien:decay') > 0",
         "components": {
-          "lothlorien:leaf_decaying": {},
-          "lothlorien:leaves": {}
+          "tel_lothlorien:leaf_decaying": {},
+          "tel_lothlorien:leaves": {}
         }
       }
     ]

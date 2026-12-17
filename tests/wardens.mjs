@@ -8,7 +8,7 @@ import { PLANKS, FENCE } from "../tools/village_sim.mjs";
 import * as EW from "../lothlorien_bp/scripts/elven_warden_rules.js";
 import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scripts/mcstructure.mjs";
 
-const VILLAGE = "../lothlorien_bp/structures/lothlorien/village";
+const VILLAGE = "../lothlorien_bp/structures/tel_lothlorien/village";
 const villagePieces = () => readdirSync(new URL(`${VILLAGE}/`, import.meta.url)).filter((f) => f.endsWith(".mcstructure")).map((f) =>
   parseMcstructure(readFileSync(new URL(`${VILLAGE}/${f}`, import.meta.url)), f.replace(".mcstructure", "")));
 const isTree = (n) => /^(combo_|central_)/.test(n);
@@ -21,7 +21,7 @@ const deck = (w, d, extra = {}) => (x, y, z) => { // a hand-made deck: planks at
 
 test("elven warden: family has mob + irongolem (monsters hunt it, arrows get the mob group), never monster", () => {
   const fam = wardenEntity().components["minecraft:type_family"].family;
-  for (const f of ["lothlorien_warden", "irongolem", "mob"]) assert.ok(fam.includes(f), f);
+  for (const f of ["tel_lothlorien_warden", "irongolem", "mob"]) assert.ok(fam.includes(f), f);
   assert.ok(!fam.includes("monster") && !fam.includes("player"));
 });
 
@@ -48,12 +48,12 @@ test("elven warden: shoots monsters (spiders and creepers included), never playe
   const hurt = c["minecraft:behavior.hurt_by_target"];
   assert.ok(!("alert_same_type" in hurt) && hurt.entity_types.max_dist >= 64, "alert_same_type fails to load at format 1.26.50 (content log, 1.26.52)");
   // nearby wardens join through the wolf / zombie pigman pattern: target acquired -> angry group -> broadcast_anger
-  assert.equal(c["minecraft:on_target_acquired"].event, "lothlorien:become_angry");
+  assert.equal(c["minecraft:on_target_acquired"].event, "tel_lothlorien:become_angry");
   const e = wardenEntity();
-  assert.equal(e.component_groups["lothlorien:angry"]["minecraft:angry"].broadcast_anger, true);
-  assert.equal(e.component_groups["lothlorien:angry"]["minecraft:angry"].calm_event.event, "lothlorien:on_calm");
-  assert.deepEqual(e.events["lothlorien:become_angry"].add.component_groups, ["lothlorien:angry"]);
-  assert.deepEqual(e.events["lothlorien:on_calm"].remove.component_groups, ["lothlorien:angry"]);
+  assert.equal(e.component_groups["tel_lothlorien:angry"]["minecraft:angry"].broadcast_anger, true);
+  assert.equal(e.component_groups["tel_lothlorien:angry"]["minecraft:angry"].calm_event.event, "tel_lothlorien:on_calm");
+  assert.deepEqual(e.events["tel_lothlorien:become_angry"].add.component_groups, ["tel_lothlorien:angry"]);
+  assert.deepEqual(e.events["tel_lothlorien:on_calm"].remove.component_groups, ["tel_lothlorien:angry"]);
   assert.equal(c["minecraft:shooter"].def, "minecraft:arrow");
   const ra = c["minecraft:behavior.ranged_attack"];
   assert.equal(ra.attack_range.max, 18); assert.ok(!("attack_radius" in ra) && !("attack_radius_min" in ra), "not in the schema at format 1.26.50: the entity fails to load"); assert.ok(ra.speed_multiplier <= 1, "closes in no faster than a skeleton"); const av = c["minecraft:behavior.avoid_mob_type"].entity_types[0]; assert.ok(av.walk_speed_multiplier > 1 && av.sprint_speed_multiplier > av.walk_speed_multiplier, "retreats faster than a chasing zombie (owner)");
@@ -62,10 +62,10 @@ test("elven warden: shoots monsters (spiders and creepers included), never playe
   assert.ok(!("set_persistent" in c["minecraft:behavior.ranged_attack"]) && !("set_persistent" in c["minecraft:behavior.nearest_attackable_target"]));
   assert.deepEqual(c["minecraft:equipment"].slot_drop_chance, [{ slot: "slot.weapon.mainhand", drop_chance: 0 }]);
   assert.ok(!c["minecraft:experience_reward"], "no XP");
-  assert.equal(c["minecraft:loot"].table, "loot_tables/entities/elven_warden.json");
-  const loot = readJson("../lothlorien_bp/loot_tables/entities/elven_warden.json");
+  assert.equal(c["minecraft:loot"].table, "loot_tables/tel/lothlorien/entities/elven_warden.json");
+  const loot = readJson("../lothlorien_bp/loot_tables/tel/lothlorien/entities/elven_warden.json");
   assert.deepEqual(loot.pools.flatMap((p) => p.entries.map((e) => e.name)), ["minecraft:arrow"], "arrows only, like a skeleton (0-2, looting +1)");
-  const gear = JSON.stringify(readJson("../lothlorien_bp/loot_tables/entities/elven_warden_gear.json"));
+  const gear = JSON.stringify(readJson("../lothlorien_bp/loot_tables/tel/lothlorien/entities/elven_warden_gear.json"));
   assert.ok(gear.includes('"minecraft:bow"'));
 });
 
@@ -74,13 +74,13 @@ test("elven warden: untouched natural wardens use standard despawn; village and 
   assert.deepEqual(e.components["minecraft:despawn"], { despawn_from_distance: {} }, "standard rules, no filters");
   assert.ok(!e.components["minecraft:persistent"]);
   assert.deepEqual(e.components["minecraft:home"], {}, "an untouched natural guard has no home restriction");
-  assert.deepEqual(e.component_groups["lothlorien:kept_warden"], { "minecraft:persistent": {} }, "leading retains the guard without a home tugging against the lead");
+  assert.deepEqual(e.component_groups["tel_lothlorien:kept_warden"], { "minecraft:persistent": {} }, "leading retains the guard without a home tugging against the lead");
   const g = e.component_groups[EW.VILLAGE_GROUP];
   assert.ok(g["minecraft:persistent"] && g["minecraft:home"].restriction_radius <= 20 && g["minecraft:behavior.move_towards_home_restriction"]);
-  assert.deepEqual(e.events["lothlorien:village_warden"].add.component_groups, [EW.VILLAGE_GROUP], "summon hook for tests");
-  assert.equal(e.events["lothlorien:spawn_natural"].set_property["lothlorien:natural"], true);
+  assert.deepEqual(e.events["tel_lothlorien:village_warden"].add.component_groups, [EW.VILLAGE_GROUP], "summon hook for tests");
+  assert.equal(e.events["tel_lothlorien:spawn_natural"].set_property["tel_lothlorien:natural"], true);
   assert.ok(!e.events["minecraft:entity_spawned"], "nothing to set up at spawn");
-  assert.deepEqual(e.description.properties["lothlorien:natural"], { type: "bool", default: false, client_sync: false });
+  assert.deepEqual(e.description.properties["tel_lothlorien:natural"], { type: "bool", default: false, client_sync: false });
 });
 
 test("elven warden: spawn rule has a ground and a deck condition with the weights of elven_warden_rules.js", () => {
@@ -93,8 +93,8 @@ test("elven warden: spawn rule has a ground and a deck condition with the weight
   assert.equal(deck["minecraft:weight"].default, EW.SPAWN_WEIGHT_DECK);
   assert.deepEqual([...EW.DECK_BLOCKS].sort(), [...deck["minecraft:spawns_on_block_filter"]].sort());
   for (const c of r.conditions) {
-    assert.equal(c["minecraft:herd"].event, "lothlorien:spawn_natural");
-    assert.equal(c["minecraft:biome_filter"].value, "lothlorien");
+    assert.equal(c["minecraft:herd"].event, "tel_lothlorien:spawn_natural");
+    assert.equal(c["minecraft:biome_filter"].value, "tel_lothlorien");
     assert.ok(!c["minecraft:brightness_filter"], "day and night guard");
   }
 });
@@ -119,14 +119,14 @@ test("elven warden: natural spawns - always at the edge and on decks, 30 % elsew
 test("elven warden: friendly fire - never on wardens, own creatures, animals; players only after hitting a warden", () => {
   const v = (typeId, families = []) => ({ typeId, families });
   const ff = (victim, sinceProvokedMs, hated) => EW.isFriendlyFire({ victim, sinceProvokedMs, hated });
-  assert.ok(ff(v(EW.WARDEN_ID, ["lothlorien_warden", "irongolem", "mob"])));
-  assert.ok(ff(v("lothlorien:deer", ["mob"])) && ff(v("lothlorien:unicorn")) && ff(v("lothlorien:swan")));
+  assert.ok(ff(v(EW.WARDEN_ID, ["tel_lothlorien_warden", "irongolem", "mob"])));
+  assert.ok(ff(v("tel_lothlorien:deer", ["mob"])) && ff(v("tel_lothlorien:unicorn")) && ff(v("tel_lothlorien:swan")));
   assert.ok(ff(v("minecraft:cow", ["cow", "animal", "mob"])));
   assert.ok(ff(v("minecraft:player"), undefined), "unprovoked player is shielded");
   assert.ok(ff(v("minecraft:player"), EW.PROVOKE_MS + 1), "provocation expires");
   assert.ok(!ff(v("minecraft:player"), 0) && !ff(v("minecraft:player"), EW.PROVOKE_MS), "a player who hit a warden is fair game");
   assert.ok(!ff(v("minecraft:player"), undefined, true) && !ff(v("minecraft:player"), EW.PROVOKE_MS + 1, true), "a Hated player is never shielded");
-  assert.ok(ff(v("minecraft:player"), undefined, false) && ff(v("lothlorien:deer"), undefined, true), "the hated flag only concerns players");
+  assert.ok(ff(v("minecraft:player"), undefined, false) && ff(v("tel_lothlorien:deer"), undefined, true), "the hated flag only concerns players");
   assert.ok(!ff(v("minecraft:zombie", ["zombie", "monster", "mob"])), "monsters take arrows");
   assert.ok(!ff(v("minecraft:villager_v2", ["villager"])), "villagers in the line of fire are accepted");
   const src = readFileSync(new URL("../lothlorien_bp/scripts/elven_warden.js", import.meta.url), "utf8");
@@ -146,8 +146,8 @@ test("elven warden: Harmony - a fight costs 1 (first hit after 60 s), a kill 6; 
   assert.ok(hatedEntry, "the warden targets players carrying the hated tag");
   assert.deepEqual(hatedEntry.filters.all_of.map((f) => [f.test, f.subject, f.value]), [["is_family", "other", "player"], ["has_tag", "other", tag]]);
   const lang = readFileSync(new URL("../lothlorien_rp/texts/en_US.lang", import.meta.url), "utf8");
-  assert.ok(/entity\.lothlorien:elven_warden\.name=Elven Warden\r?\n/.test(lang));
-  assert.ok(/item\.spawn_egg\.entity\.lothlorien:elven_warden\.name=Elven Warden Spawn Egg\r?\n/.test(lang));
+  assert.ok(/entity\.tel_lothlorien:elven_warden\.name=Elven Warden\r?\n/.test(lang));
+  assert.ok(/item\.spawn_egg\.entity\.tel_lothlorien:elven_warden\.name=Elven Warden Spawn Egg\r?\n/.test(lang));
 });
 
 test("elven warden: village wardens - 2 on the central tree, 1 on some nodes/towers, persistent, mortal, armed, on open deck", () => {
@@ -166,7 +166,7 @@ test("elven warden: village wardens - 2 on the central tree, 1 on some nodes/tow
       const [cx, cy, cz] = [Math.floor(x), Math.floor(y), Math.floor(z)];
       assert.equal(p.at(cx, cy - 1, cz), PLANKS, `${p.name}: deck under the warden`);
       for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
-        assert.ok([PLANKS, "lothlorien:mallorn_heartwood_planks"].includes(p.at(cx + dx, cy - 1, cz + dz)), `${p.name}: open deck around`); // the heartwood ring round a trunk is deck
+        assert.ok([PLANKS, "tel_lothlorien:mallorn_heartwood_planks"].includes(p.at(cx + dx, cy - 1, cz + dz)), `${p.name}: open deck around`); // the heartwood ring round a trunk is deck
         for (const h of [0, 1, 2]) assert.ok([undefined, null, "minecraft:air"].includes(p.at(cx + dx, cy + h, cz + dz)) || /^minecraft:light_block_\d+$/.test(p.at(cx + dx, cy + h, cz + dz)), `${p.name}: headroom ${dx},${h},${dz}`); // a hidden light block is air to stand in
       }
       for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) assert.notEqual(p.at(cx + dx, cy, cz + dz), FENCE, `${p.name}: away from rails`);
@@ -182,7 +182,7 @@ test("elven warden: village wardens - 2 on the central tree, 1 on some nodes/tow
 test("elven warden: village group is applied through the structure's definitions list and exists in the entity file", () => {
   assert.ok(Object.keys(wardenEntity().component_groups).includes(EW.VILLAGE_GROUP));
   const src = readFileSync(new URL("../tools/build_village.mjs", import.meta.url), "utf8");
-  assert.ok(src.includes('"+lothlorien:village_warden"') && src.includes("invulnerable: false"));
+  assert.ok(src.includes('"+tel_lothlorien:village_warden"') && src.includes("invulnerable: false"));
 });
 
 test("warden replace: only engine-default movement is replaced", () => {
@@ -194,7 +194,7 @@ test("warden replace: only engine-default movement is replaced", () => {
   const json = JSON.parse(readFileSync(new URL("../lothlorien_bp/entities/elven_warden.json", import.meta.url), "utf8"));
   const groups = json["minecraft:entity"].component_groups;
   assert.equal(json["minecraft:entity"].components["minecraft:movement"].value, WR.JSON_MOVEMENT);
-  assert.ok(groups["lothlorien:village_warden"], "spawn event group exists");
+  assert.ok(groups["tel_lothlorien:village_warden"], "spawn event group exists");
 });
 
 
@@ -207,7 +207,7 @@ test("elven warden riding: vanilla riding pose before the bow pose; the cloak ed
   const bones = readJson("../lothlorien_rp/models/entity/elven_warden.geo.json")["minecraft:geometry"][0].bones;
   assert.equal(bones.find((b) => b.name === "edge_low").cubes.length, 2);
   assert.ok(bones.find((b) => b.name === "body").cubes.every((c) => c.origin[1] >= 12), "nothing hangs below the waist on body");
-  const cloak = readJson("../lothlorien_rp/animations/elven_warden.animation.json").animations["animation.lothlorien.elven_warden.riding_cloak"].bones;
+  const cloak = readJson("../lothlorien_rp/animations/elven_warden.animation.json").animations["animation.tel_lothlorien.elven_warden.riding_cloak"].bones;
   assert.ok(cloak.cloak.position[1] > 0 && cloak.edge_low.rotation[0] < -60);
 });
 

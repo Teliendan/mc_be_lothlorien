@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:mallorn_trapdoor",
+      "identifier": "tel_lothlorien:mallorn_trapdoor",
       "menu_category": {
         "category": "construction",
         "group": "minecraft:itemGroup.name.trapdoor"
@@ -10,7 +10,7 @@
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:mallorn_trapdoor",
+        "block": "tel_lothlorien:mallorn_trapdoor",
         "aligned_placement": true,
         "replace_block_item": true
       },

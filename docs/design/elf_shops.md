@@ -15,7 +15,7 @@ makes**. Exceptions: the elven lanterns and the final items. Currency: **emerald
 | Healer | Athelas, Elanor, Niphredil, nectar, glistering melon | Healing, Regeneration, Slow Falling potions; 3 Miruvor | Silver belt |
 | Lamplighter | glass, amethyst, glowstone | 0 **both elven lanterns**; 1 morning dew; 2 **deer antlers** (no killing deer for the chandelier); no loose fireflies | Phial of Galadriel |
 
-- **Prices and stock:** `scripts/trade_rules.js` (single source); `node tools/build_trades.mjs` writes the 36 `trading/lothlorien/*.json`
+- **Prices and stock:** `scripts/trade_rules.js` (single source); `node tools/build_trades.mjs` writes the 36 `trading/tel/lothlorien/*.json`
   and only the generated trade property, groups and events in `entities/elf.json` (`--check` detects drift). Guest is the base, Friend
   about 20 % better, Uneasy about 50 % worse with Stranger stock only. Four professions x nine keys (`uneasy`, `guest_0..3`,
   `friend_0..3`; `none` removes trading). One tier, one deterministic trade per group, 9,999,999 uses, zero trader XP, explicit zero
@@ -25,14 +25,14 @@ makes**. Exceptions: the elven lanterns and the final items. Currency: **emerald
   (our uses are unlimited). `tests/trade.mjs` checks both and the absence of cross-shop and cross-band arbitrage. Unlimited uses:
   script cannot see trades and restock of a custom trader is unreliable, so balance is by price only. **No elf asks for what it sells**
   (the lamplighter sells no loose firefly bottles; his request asks for 3); buying from one elf to hand over to another is allowed.
-- **Entity:** enum property `lothlorien:trade` (default `none`, persisted, not client synced); ten events swap the group by profession;
+- **Entity:** enum property `tel_lothlorien:trade` (default `none`, persisted, not client synced); ten events swap the group by profession;
   the Loremaster has no table. `trade_with_player` stops the elf and `look_at_trading_player` faces the customer.
 - **Runtime** (`scripts/trade.js`): the nearest player within `SWAP_RADIUS` 6 sets the table, checked every `SWAP_INTERVAL_TICKS` 10
   (one bounded query, lazy band and rank reads, swaps only when the property changes). A player who opened the trade screen pins
   the elf's table for up to `PIN_TICKS` 600 while within range; another player's mismatched click swaps and says "use again".
 - **Click flow:** Shunned and Hated are refused first. While the player's current request is of that profession, a click opens the
   request form (progress, "Hand over" when ready, "Trade", close); "Trade" grants a one-use pass (`TRADE_PASS_TICKS` 200, tag
-  `lothlorien_trade_pass`, repeat events covered for `PASS_REPEAT_TICKS` 10) so the next click opens the native screen. Otherwise
+  `tel_lothlorien_trade_pass`, repeat events covered for `PASS_REPEAT_TICKS` 10) so the next click opens the native screen. Otherwise
   a click opens the trade screen. A stale table cancels, swaps and asks for another click. Before-handlers only read, cancel and touch
   JS maps; tags, swaps, chat and forms are deferred. Pass tokens protect replacements from stale timers; leave and join clear state.
 - Not used: Bedrock cure discounts (global, not per player) and Hero of the Village (it leaks to vanilla villagers). Tests:
@@ -52,5 +52,5 @@ Values: `scripts/healer_rules.js`; tests `tests/healer.mjs`. Roaming, groups and
   (`make_elves.py` animation). There is no script "walk to that entity" call, so the healer does not walk to the patient.
 - Event-based discovery and unload cleanup, one startup reconciliation, two local patient queries per healer and check; no timer when
   no healer is loaded.
-- Test: `/summon lothlorien:elf ~ ~ ~ ~ ~ lothlorien:as_healer`; fall damage is off for elves, so injure one with
-  `/damage @e[type=lothlorien:elf,c=1] 6 magic` (no Harmony penalty).
+- Test: `/summon tel_lothlorien:elf ~ ~ ~ ~ ~ tel_lothlorien:as_healer`; fall damage is off for elves, so injure one with
+  `/damage @e[type=tel_lothlorien:elf,c=1] 6 magic` (no Harmony penalty).

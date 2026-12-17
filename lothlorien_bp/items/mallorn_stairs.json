@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:mallorn_stairs",
+      "identifier": "tel_lothlorien:mallorn_stairs",
       "menu_category": {
         "category": "construction",
         "group": "minecraft:itemGroup.name.stairs"
@@ -10,7 +10,7 @@
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:mallorn_stairs",
+        "block": "tel_lothlorien:mallorn_stairs",
         "aligned_placement": true,
         "replace_block_item": true
       },

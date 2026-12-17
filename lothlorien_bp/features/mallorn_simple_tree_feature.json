@@ -2,7 +2,7 @@
   "format_version": "1.13.0",
   "minecraft:tree_feature": {
     "description": {
-      "identifier": "lothlorien:mallorn_simple_tree_feature"
+      "identifier": "tel_lothlorien:mallorn_simple_tree_feature"
     },
     "trunk": {
       "trunk_height": {
@@ -10,7 +10,7 @@
         "range_max": 10
       },
       "trunk_block": {
-        "name": "lothlorien:mallorn_log"
+        "name": "tel_lothlorien:mallorn_log"
       }
     },
     "canopy": {
@@ -37,7 +37,7 @@
         }
       ],
       "leaf_block": {
-        "name": "lothlorien:mallorn_leaves"
+        "name": "tel_lothlorien:mallorn_leaves"
       }
     },
     "may_grow_on": [

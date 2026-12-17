@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.mallorn_chest_boat",
+        "identifier": "geometry.tel_lothlorien.mallorn_chest_boat",
         "texture_width": 128,
         "texture_height": 64,
         "visible_bounds_width": 4,

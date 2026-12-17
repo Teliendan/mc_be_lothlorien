@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "render_controllers": {
-    "controller.render.lothlorien.swan": {
+    "controller.render.tel_lothlorien.swan": {
       "geometry": "Geometry.default",
       "materials": [
         {

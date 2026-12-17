@@ -9,23 +9,23 @@ import { coverSurface, hasCollisionBelow } from "./cover_rules.js";
 import { TERRAIN } from "./village_repair.js";
 
 // Support survival by native neighbour change (Minecraft 1.26.70, minecraft:neighbor_change + onNeighborChanged;
-// docs/BLOCK_SUPPORT.md). Every definition in support_policies.js carries `lothlorien:motion_support` and declares the
+// docs/BLOCK_SUPPORT.md). Every definition in support_policies.js carries `tel_lothlorien:motion_support` and declares the
 // directions it listens to (tools/configure_support.py). The shared support_neighbor.js decides: the support cell
 // became a moving block or piston head (even when a valid block replaces it) or is no longer valid -> remove.
 // Named support lists as sets (covers: only Lothlorien's own full blocks; the vanilla list is one shared module, cover_rules.js).
 const ALLOWED = new Map(Object.entries(SUPPORT_POLICIES).filter(([, p]) => p.allowed).map(([id, p]) => [id, new Set(p.allowed)]));
-const isRope = typeId => typeId.startsWith("lothlorien:elven_rope");
+const isRope = typeId => typeId.startsWith("tel_lothlorien:elven_rope");
 export function describeSupport(block) {
   const policy = SUPPORT_POLICIES[block.typeId];
   if (!policy) return undefined;
   const p = block.permutation, part = p.getState("minecraft:multi_block_part") || 0;
   const face = policy.mount === "rope" ? p.getState(block.typeId.endsWith("_hanging") ?
-    "minecraft:cardinal_direction" : "lothlorien:face") : p.getState("minecraft:block_face");
+    "minecraft:cardinal_direction" : "tel_lothlorien:face") : p.getState("minecraft:block_face");
   const offset = policy.mount === "face" || policy.mount === "rope" ? supportOffset(face) :
     { x: 0, y: policy.mount === "ceiling" ? 1 : -1 - (policy.mount === "door" ? part : 0), z: 0 };
   if (!offset) return undefined;
   const { x, y, z } = block.location;
-  const cropOrigin = block.typeId === "lothlorien:western_corn" ? p.getState(CORN_ORIGIN) === true : undefined;
+  const cropOrigin = block.typeId === "tel_lothlorien:western_corn" ? p.getState(CORN_ORIGIN) === true : undefined;
   const covers = policy.foreign === "collision";
   return { identity: `${block.typeId}|${face || policy.mount}|${part}${cropOrigin === undefined ? "" : `|wild=${cropOrigin}`}`,
     supports: [{ position: { x: x + offset.x, y: y + offset.y, z: z + offset.z },
@@ -35,7 +35,7 @@ export function describeSupport(block) {
 }
 function remove(block) {
   if (isRope(block.typeId)) {
-    const face = block.permutation.getState(block.typeId.endsWith("_hanging") ? "minecraft:cardinal_direction" : "lothlorien:face");
+    const face = block.permutation.getState(block.typeId.endsWith("_hanging") ? "minecraft:cardinal_direction" : "tel_lothlorien:face");
     queueRopeRemoval(block.dimension, block.location, face); // one job walks the rope; the other pieces' entries find it gone
     return;
   }
@@ -64,7 +64,7 @@ function ropeRemainder(event) {
 }
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("lothlorien:motion_support", {
+  blockComponentRegistry.registerCustomComponent("tel_lothlorien:motion_support", {
     beforeOnPlayerPlace(event) {
       const policy = SUPPORT_POLICIES[event.permutationToPlace.type.id];
       if (policy?.foreign === "collision") { // covers: the block below must be a listed surface or another add-on's solid block

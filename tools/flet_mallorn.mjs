@@ -14,7 +14,7 @@ export const ROUND_LADDER = { x: 1, z: -1 }; // round trunk: the corner cell (0,
 // leaves farther than this are dropped, keeping a margin, so no crown thins out after generation.
 export const LEAF_KEEP = 8;
 
-const NS = "lothlorien";
+const NS = "tel_lothlorien";
 export const B = {
   log: `${NS}:mallorn_log`,
   wood: `${NS}:mallorn_wood`, // bark on every face: the round trunk's foot above ground
@@ -23,11 +23,11 @@ export const B = {
   fence: `${NS}:mallorn_fence`,
   rope: `${NS}:elven_rope`, // Elven rope replaced the vanilla ladder; players place this one
   // structure-only twin: same look and use, but its side is `minecraft:cardinal_direction`, which Bedrock turns with a
-  // rotated piece (the custom `lothlorien:face` of `rope` stays put, so the rope would hang on the empty side)
+  // rotated piece (the custom `tel_lothlorien:face` of `rope` stays put, so the rope would hang on the empty side)
   ropeHanging: `${NS}:elven_rope_hanging`,
   chest: "minecraft:chest",
 };
-export const FLET_LOOT = "loot_tables/chests/mallorn_flet.json";
+export const FLET_LOOT = "loot_tables/tel/lothlorien/chests/mallorn_flet.json";
 
 const key = (x, y, z) => `${x},${y},${z}`;
 // The trunk's four corner cells; a round trunk leaves them out (12 cells instead of 16).

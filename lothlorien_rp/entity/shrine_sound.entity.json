@@ -2,15 +2,15 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:shrine_sound",
+      "identifier": "tel_lothlorien:shrine_sound",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/guide_beacon"
+        "default": "textures/tel/lothlorien/entity/guide_beacon"
       },
       "geometry": {
-        "default": "geometry.lothlorien.loop_marker"
+        "default": "geometry.tel_lothlorien.loop_marker"
       },
       "render_controllers": [
         "controller.render.default"

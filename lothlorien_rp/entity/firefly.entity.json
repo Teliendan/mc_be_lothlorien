@@ -2,18 +2,18 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "lothlorien:firefly",
+      "identifier": "tel_lothlorien:firefly",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/firefly"
+        "default": "textures/tel/lothlorien/entity/firefly"
       },
       "geometry": {
-        "default": "geometry.lothlorien.firefly"
+        "default": "geometry.tel_lothlorien.firefly"
       },
       "animations": {
-        "flutter": "animation.lothlorien.firefly.flutter"
+        "flutter": "animation.tel_lothlorien.firefly.flutter"
       },
       "scripts": {
         "animate": [
@@ -21,10 +21,10 @@
         ]
       },
       "render_controllers": [
-        "controller.render.lothlorien.firefly"
+        "controller.render.tel_lothlorien.firefly"
       ],
       "spawn_egg": {
-        "texture": "lothlorien:spawn_egg_firefly"
+        "texture": "tel_lothlorien:spawn_egg_firefly"
       }
     }
   }

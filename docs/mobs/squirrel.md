@@ -1,4 +1,4 @@
-# Ground squirrel (`lothlorien:squirrel`)
+# Ground squirrel (`tel_lothlorien:squirrel`)
 
 A small shy ground animal with a gift errand. Analogue: rabbit and chicken for the body, the white deer for the errand (guide
 beacon + `follow_target_leader`). Owner brief: brown (no gold or silver); give it a nut and, **as a Friend of Lothlorien only**, it
@@ -6,23 +6,23 @@ runs off and brings back a small gift. The gifts make ground petals renewable an
 seeds; **a squirrel gift is the only source of a Chrysalis** (owner: leaf litter is no longer a gift). Spawn, wariness, the Friend
 errand and gifts work [in game]. Care policy, offers, sessions and limits: [../parity/CREATURES.md](../parity/CREATURES.md).
 
-**Files:** BP `entities/squirrel.json`, `spawn_rules/squirrel.json`, `loot_tables/gifts/squirrel.json`, `scripts/squirrel.js` +
+**Files:** BP `entities/squirrel.json`, `spawn_rules/squirrel.json`, `loot_tables/tel/lothlorien/gifts/squirrel.json`, `scripts/squirrel.js` +
 `squirrel_rules.js`; the alarm in `scripts/deer.js`; flight in the entity's `state_wild` group. RP `entity/squirrel.entity.json`,
 `models/entity/squirrel.geo.json`, `animations/squirrel.animation.json`, `render_controllers/squirrel.render_controllers.json`,
-`textures/entity/squirrel/squirrel_{brown,russet,dark}.png`, `particles/dig_crumbs.json`, `sounds.json`, `.lang`.
+`textures/tel/lothlorien/entity/squirrel/squirrel_{brown,russet,dark}.png`, `particles/dig_crumbs.json`, `sounds.json`, `.lang`.
 **Art:** `tools/make_swan_squirrel.py`. Tests: `tests/swan_squirrel.mjs`, `tests/swan_squirrel_interactions.mjs`.
 
 | Area | Decision |
 |---|---|
-| Identity | "Ground Squirrel", egg brown `#7c5232` / cream `#ecdcb4`; families `lothlorien_squirrel`, `mob`. A ground species with no climbing behaviour: a design choice, not a claim that Bedrock animals cannot climb |
+| Identity | "Ground Squirrel", egg brown `#7c5232` / cream `#ecdcb4`; families `tel_lothlorien_squirrel`, `mob`. A ground species with no climbing behaviour: a design choice, not a claim that Bedrock animals cannot climb |
 | Body | Collision 0.4 x 0.5, 4 HP, speed 0.28, no attack, no baby, breeding, taming or riding. Nameable, leashable, native `leashable_to` anchor, `can_stand_on_powder_snow` (no freezing immunity). A lead interrupts an errand |
-| Coat | Property `lothlorien:coat`: brown 55 % / russet 25 % / dark brown 20 %, random on spawn, client synced. Pale and dark flank stripes, cream belly, banded plume tail |
-| Spawn | Surface on grass or dirt, biome tag `lothlorien`, light 7-15, herd 1-2, weight 12, `density_limit.surface` 6, distance 12-40, pool `animal` |
+| Coat | Property `tel_lothlorien:coat`: brown 55 % / russet 25 % / dark brown 20 %, random on spawn, client synced. Pale and dark flank stripes, cream belly, banded plume tail |
+| Spawn | Surface on grass or dirt, biome tag `tel_lothlorien`, light 7-15, herd 1-2, weight 12, `density_limit.surface` 6, distance 12-40, pool `animal` |
 | Despawn | Standard `despawn_from_distance`. A name tag or outside/leashed feeding keeps it (group `kept`); inside, wild healing and errands add no persistence (owner) |
 | Behaviour | float 0, panic 1 (x1.5), avoid 3 (native band-tag flight in `state_wild`), acorn `tempt` 4, stroll 6, look at player 7, look around 8 |
 | Harmony | The deer's table by band ([swan.md](swan.md), `tools/wildlife_wariness.py`); a Guest or Friend holding a Mallorn acorn does not scare it. A player kill costs 3 Harmony (an animal) |
-| Cooldown | `COOLDOWN_TICKS` 12000 (10 min world time) after delivery, in dynamic property `lothlorien:gift_ready_at`, set when the gift is spawned |
-| Gift table | `loot_tables/gifts/squirrel.json`, one roll, weights summing to 100: Chrysalis 50 x1, Nectar Bloom 25 x1, Western Corn seeds 15 x1-3, athelas 10 x1-2. Mallorn blossom was removed (Gardeners sell it; the owner wanted the chrysalis at 50 %). The table is the balance source |
+| Cooldown | `COOLDOWN_TICKS` 12000 (10 min world time) after delivery, in dynamic property `tel_lothlorien:gift_ready_at`, set when the gift is spawned |
+| Gift table | `loot_tables/tel/lothlorien/gifts/squirrel.json`, one roll, weights summing to 100: Chrysalis 50 x1, Nectar Bloom 25 x1, Western Corn seeds 15 x1-3, athelas 10 x1-2. Mallorn blossom was removed (Gardeners sell it; the owner wanted the chrysalis at 50 %). The table is the balance source |
 | Drops | None; XP 1-2 on a player kill |
 | Sounds | **Placeholders:** vanilla rabbit sounds at pitch 1.5-1.9, a faint chicken step. `eat` = `random.eat` records the acorn munch the script plays (`scripts/animal_food.js`; the engine never feeds it, so nothing plays twice) |
 | Animations | Procedural Molang: `idle` (tail and head sway), `walk` (diagonal legs, body bob, tail), vanilla `look_at_target`; digging below |
@@ -53,12 +53,12 @@ the errand has started; a Creative Friend pays no food charge.
   check ended errands whose away point lay outside with "loses its way" and cost two native calls per tick.) Nothing per player or
   global survives an abort.
 - An errand that cannot finish (the player stands on an unreachable platform) ends at the 2-minute cap with the abort message.
-- Debug lines: `/scriptevent lothlorien:debug`, prefix `squirrel:`; one per offer outcome, accept, phase change, gift and end;
+- Debug lines: `/scriptevent tel_lothlorien:debug`, prefix `squirrel:`; one per offer outcome, accept, phase change, gift and end;
   never per tick.
 
 ## Digging (animation, particles, sound)
-- **State machine:** `squirrel.js` fires `lothlorien:dig_start` / `dig_end` when the errand enters and leaves the dig phase. They set
-  the client-synced property `lothlorien:digging` and swap `state_guiding` for `state_digging`: no follow goal, and a native hold
+- **State machine:** `squirrel.js` fires `tel_lothlorien:dig_start` / `dig_end` when the errand enters and leaves the dig phase. They set
+  the client-synced property `tel_lothlorien:digging` and swap `state_guiding` for `state_digging`: no follow goal, and a native hold
   `behavior.timer_flag_1` (priority 3, 10 s, controls move and look, as the vanilla sniffer's stand-up), with wolf and monster flight
   at priority 2 above it. The hold's `on_end` (`trigger_on_end_when_interrupted`, event `dig_stopped`) clears the property when a
   hit (panic) or a wolf breaks the dig, and the squirrel comes back early. The script reads the property once per check while
@@ -69,9 +69,9 @@ the errand has started; a Creative Friend pays no food charge.
   ran free; the client plays the dig only while it stands (`query.modified_move_speed < 0.1`), so nothing ever showed
   [in game: "runs in circles, no particles" before the hold, works after]. Tests: `while it digs nothing walks the squirrel`
   (`swan_squirrel.mjs`) and three dig scenarios in `swan_squirrel_interactions.mjs`.
-- **Client:** controller `squirrel.dig` plays `dig` (head down, front paws scratching in 1.2 s bursts), six `lothlorien:dig_crumbs`
+- **Client:** controller `squirrel.dig` plays `dig` (head down, front paws scratching in 1.2 s bursts), six `tel_lothlorien:dig_crumbs`
   per scratch at locator `dig` (an own root bone, the vanilla allay/camel pattern; between the front paws, 1.5 px up) and a quiet
-  gravel scrape (`mob.lothlorien.squirrel.dig`, vanilla `sounds/step/gravel1-4`, volume 0.2: quieter than a vanilla gravel step).
+  gravel scrape (`mob.tel_lothlorien.squirrel.dig`, vanilla `sounds/step/gravel1-4`, volume 0.2: quieter than a vanilla gravel step).
 - **Crumbs must be visible:** the first version (half-size 0.02-0.04, 2x2 px patches, spawned 0.03 above the floor with collision
   radius 0.04, rising 0.08 blocks, gone in 0.3-0.6 s, brown on brown) could not be seen. Now: vanilla block-crumb size
   0.075-0.15 blocks cut as 4x4 px patches (as `block_destruct`), gravity 9.8, drag 0.5, collision radius 0.01, speed 1.5-3 (the

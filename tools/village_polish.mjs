@@ -6,13 +6,13 @@ import { planPlanterPanels } from "../lothlorien_bp/scripts/planter_panels.js";
 
 const key = (x, y, z) => `${x},${y},${z}`;
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-const deck = (n) => /^lothlorien:mallorn_(heartwood_)?planks$/.test(n ?? "");
+const deck = (n) => /^tel_lothlorien:mallorn_(heartwood_)?planks$/.test(n ?? "");
 
 export function groundWoodPosts(blocks) {
   for (const [k, b] of [...blocks]) {
-    if (!/^lothlorien:mallorn_(stripped_)?(log|wood)$/.test(b.name)) continue;
+    if (!/^tel_lothlorien:mallorn_(stripped_)?(log|wood)$/.test(b.name)) continue;
     const [x, y, z] = k.split(",").map(Number);
-    const post = { name: `lothlorien:mallorn_${b.name.includes("stripped") ? "stripped_" : ""}log`, states: { "minecraft:block_face": "up" } };
+    const post = { name: `tel_lothlorien:mallorn_${b.name.includes("stripped") ? "stripped_" : ""}log`, states: { "minecraft:block_face": "up" } };
     for (let yy = y - 1; isFence(blocks.get(key(x, yy, z))?.name); yy--) blocks.set(key(x, yy, z), post);
   }
 }

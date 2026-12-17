@@ -3,12 +3,12 @@
 // Timing: three advances and then the hatch tick = four intervals of U(3600, 8400) ticks: 14400-33600 ticks (12-28 min),
 // mean 24000 ticks = 20 min = one in-game day, standard deviation about 1.6 min. A ready chrysalis at night waits and
 // re-checks every 3-7 min, so it hatches within 7 min after sunrise.
-export const BUTTERFLY_ID = "lothlorien:butterfly";
-export const HATCH_EVENT = "lothlorien:hatched";
+export const BUTTERFLY_ID = "tel_lothlorien:butterfly";
+export const HATCH_EVENT = "tel_lothlorien:hatched";
 export const GOLDEN_DANDELION = "minecraft:golden_dandelion";
 
-export const STAGE = "lothlorien:stage";
-export const PAUSED = "lothlorien:paused";
+export const STAGE = "tel_lothlorien:stage";
+export const PAUSED = "tel_lothlorien:paused";
 export const LAST_STAGE = 3;
 
 // Must equal the block's `minecraft:tick` interval_range in the unpaused permutation (tested).
@@ -21,7 +21,7 @@ export function isDaylight(timeOfDay) {
   return timeOfDay >= DAY_START || timeOfDay < DAY_END;
 }
 
-// Must equal the butterfly's `lothlorien:home_birth` restriction_radius (tested).
+// Must equal the butterfly's `tel_lothlorien:home_birth` restriction_radius (tested).
 export const HOME_RADIUS = 12;
 
 export function growthStep(stage, timeOfDay) {

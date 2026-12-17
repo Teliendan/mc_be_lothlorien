@@ -11,8 +11,8 @@ const SOURCE = readFileSync(new URL('../lothlorien_bp/scripts/trees.js', import.
   .replace(/^import \{([^}]+)\} from "[^"]+";/gm, 'const {$1} = globalThis.__tree;');
 const DEFERRED = readFileSync(new URL('../lothlorien_bp/scripts/deferred_use.js', import.meta.url), 'utf8')
   .replace(/^import \{([^}]+)\} from "[^"]+";/gm, 'const {$1} = globalThis.__tree;');
-const SAPLING = 'lothlorien:mallorn_acorn', LEAF = 'lothlorien:mallorn_leaves', PERSISTENT = 'lothlorien:persistent', STAGE = 'lothlorien:stage';
-const DECAY = 'lothlorien:decay';
+const SAPLING = 'tel_lothlorien:mallorn_acorn', LEAF = 'tel_lothlorien:mallorn_leaves', PERSISTENT = 'tel_lothlorien:persistent', STAGE = 'tel_lothlorien:stage';
+const DECAY = 'tel_lothlorien:decay';
 let count = 0;
 const perm = (id, states = {}) => ({ type: { id }, getState: k => states[k], getAllStates: () => ({ ...states }),
   matches: (other, values) => other === id && JSON.stringify(values) === JSON.stringify(states),
@@ -50,7 +50,7 @@ async function scenario(name, body, file = 'trees.js') {
     afterEvents: { playerPlaceBlock: { subscribe(fn, options) { events.playerPlace = { fn, options }; } },
       playerBreakBlock: { subscribe(fn, options) { events.playerBreak = { fn, options }; } },
       blockExplode: { subscribe(fn) { events.explode = fn; } } }, structureManager: {
-      get: () => ({ getBlockPermutation: p => perm(p.x < 11 && p.y === 0 ? 'lothlorien:mallorn_log' : 'minecraft:structure_void') }),
+      get: () => ({ getBlockPermutation: p => perm(p.x < 11 && p.y === 0 ? 'tel_lothlorien:mallorn_log' : 'minecraft:structure_void') }),
       place: (...args) => placements.push(args),
     } },
     BlockPermutation: { resolve: perm }, EquipmentSlot: { Mainhand: 'main' }, GameMode: { Creative: 'creative' },
@@ -70,17 +70,17 @@ async function scenario(name, body, file = 'trees.js') {
   const click = (b, p, first = true) => { const e = { block: b, player: p, itemStack: p.held.clone(), isFirstEvent: first }; handlers[0](e); return e; };
   const random = Math.random; Math.random = () => 0;
   try { await body({ block, plant, player, click, dim, system, runtime, commands, particles, sounds, jobs, tree, placements,
-    tick: b => components.get('lothlorien:sapling').onRandomTick({ block: b }),
-    greatTick: b => components.get('lothlorien:great_sprout').onRandomTick({ block: b }),
-    place: p => components.get('lothlorien:leaves').beforeOnPlayerPlace(p),
+    tick: b => components.get('tel_lothlorien:sapling').onRandomTick({ block: b }),
+    greatTick: b => components.get('tel_lothlorien:great_sprout').onRandomTick({ block: b }),
+    place: p => components.get('tel_lothlorien:leaves').beforeOnPlayerPlace(p),
     // the engine destroyed a block: Mallorn leaves / Mallorn wood report through onBreak, vanilla parts through events
-    leafBroken: (location, decay = 0) => components.get('lothlorien:leaves').onBreak({ block: { location }, dimension: dim,
+    leafBroken: (location, decay = 0) => components.get('tel_lothlorien:leaves').onBreak({ block: { location }, dimension: dim,
       brokenBlockPermutation: perm(LEAF, { [PERSISTENT]: false, [DECAY]: decay }) }),
     placed: location => events.playerPlace.fn({ block: { location }, dimension: dim }),
-    // the native random tick of a marked leaf (lothlorien:leaf_decaying lives only in DECAY 1/2 permutations)
-    decayTick: b => components.get('lothlorien:leaf_decaying').onRandomTick({ block: b, dimension: dim }),
+    // the native random tick of a marked leaf (tel_lothlorien:leaf_decaying lives only in DECAY 1/2 permutations)
+    decayTick: b => components.get('tel_lothlorien:leaf_decaying').onRandomTick({ block: b, dimension: dim }),
     decayOf: location => dim.getBlock(location).permutation.getState(DECAY) ?? 0,
-    woodBroken: location => components.get('lothlorien:tree_part').onBreak({ block: { location }, dimension: dim }),
+    woodBroken: location => components.get('tel_lothlorien:tree_part').onBreak({ block: { location }, dimension: dim }),
     vanillaBroken: location => events.playerBreak.fn({ block: { location }, dimension: dim }),
     exploded: (location, id) => events.explode({ block: { location }, dimension: dim, explodedBlockPermutation: perm(id) }),
     events, intervals, components,
@@ -143,7 +143,7 @@ await scenario('2x2 overlap and invalid member soil abort safely and release eve
 await scenario('growth accepts other species leaves, converts grass, protects later canopy construction', e => {
   const b = e.plant(1); e.block('minecraft:oak_leaves', {}, { x: 0, y: 67, z: 0 });
   assert.equal(e.runtime.growTree(b, 1), true); assert.equal(e.jobs[0].next().done, false);
-  assert.equal(b.typeId, 'lothlorien:mallorn_log'); assert.equal(e.dim.getBlock({ x: 0, y: 63, z: 0 }).typeId, 'minecraft:dirt');
+  assert.equal(b.typeId, 'tel_lothlorien:mallorn_log'); assert.equal(e.dim.getBlock({ x: 0, y: 63, z: 0 }).typeId, 'minecraft:dirt');
   const house = e.block('minecraft:glass', {}, { x: 220, y: 70, z: 0 }); e.finish(); assert.equal(house.writes, undefined);
 });
 {
@@ -227,11 +227,11 @@ await scenario('1,000-block blast: the explosion callbacks only note positions (
 });
 await scenario('mixed species bridge and stripped vanilla wood keep a leaf; breaking that wood marks it', e => {
   e.block(LEAF, { [PERSISTENT]: false });
-  e.block('minecraft:oak_leaves', {}, at(1)); e.block('lothlorien:mallorn_golden_leaves', {}, at(2));
+  e.block('minecraft:oak_leaves', {}, at(1)); e.block('tel_lothlorien:mallorn_golden_leaves', {}, at(2));
   e.block('minecraft:stripped_birch_wood', {}, at(3));
   e.leafBroken(at(-1)); e.finish(); assert.equal(e.decayOf(at(0)), 0);
   assert.ok(e.events.playerBreak.options.blockTypes.includes('minecraft:stripped_birch_wood'), 'vanilla wood is filtered in');
-  assert.ok(!e.events.playerBreak.options.blockTypes.some(id => id.startsWith('lothlorien:')), 'Mallorn parts use onBreak');
+  assert.ok(!e.events.playerBreak.options.blockTypes.some(id => id.startsWith('tel_lothlorien:')), 'Mallorn parts use onBreak');
   e.block('minecraft:air', {}, at(3)); e.vanillaBroken(at(3)); e.finish();
   assert.equal(e.decayOf(at(0)), 1, 'marked only: the native random tick breaks it later');
   assert.deepEqual(e.commands, []); assert.equal(e.intervals.size, 0, 'no script timer');
@@ -267,7 +267,7 @@ await scenario('a placed log clears the marks over the whole reach; a placed lea
   for (let x = 1; x <= 14; x++) e.block(LEAF, { [PERSISTENT]: false }, at(x));
   e.woodBroken(at(0)); e.finish();
   assert.ok([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].every(x => e.decayOf(at(x)) > 0));
-  e.block('lothlorien:mallorn_log', {}, at(15)); e.placed(at(15)); e.finish();
+  e.block('tel_lothlorien:mallorn_log', {}, at(15)); e.placed(at(15)); e.finish();
   assert.deepEqual(Array.from({ length: 14 }, (_, i) => e.decayOf(at(i + 1))), [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     'leaves 5..14 are within 10 steps of the new log: all unmarked, through still-marked leaves');
   // a placed persistent leaf next to wood carries the connection one step shorter
@@ -275,7 +275,7 @@ await scenario('a placed log clears the marks over the whole reach; a placed lea
   e.placed(at(-1)); e.finish();
   assert.deepEqual([0, 1, 2, 3, 4].map(x => e.decayOf(at(x))), [0, 0, 0, 0, 0]);
   const types = e.events.playerPlace.options.blockTypes;
-  assert.ok(types.includes('lothlorien:mallorn_log') && types.includes('minecraft:oak_leaves') && !types.includes('minecraft:stone'));
+  assert.ok(types.includes('tel_lothlorien:mallorn_log') && types.includes('minecraft:oak_leaves') && !types.includes('minecraft:stone'));
 });
 await scenario('Great sprout checks above-light and soil and preserves its no-bone-meal rule', e => {
   e.plant(); const b = e.block(greatRules.SPROUT_ID, { [STAGE]: 0 });
@@ -295,7 +295,7 @@ await scenario('Great placement rechecks soil, light and target after yielded st
 }, 'great_mallorn.js');
 
 for (const name of ['mallorn_leaves', 'mallorn_golden_leaves']) {
-  const id = 'lothlorien:' + name, item = read('items/' + name + '.json')['minecraft:item'], block = read('blocks/' + name + '.json')['minecraft:block'];
+  const id = 'tel_lothlorien:' + name, item = read('items/' + name + '.json')['minecraft:item'], block = read('blocks/' + name + '.json')['minecraft:block'];
   assert.equal(item.description.identifier, id); assert.equal(item.components['minecraft:block_placer'].replace_block_item, true);
   assert.equal(item.components['minecraft:block_placer'].block, id); assert.equal(item.components['minecraft:icon'], undefined, 'retain cube rendering');
   assert.equal(item.components['minecraft:display_name'].value, 'tile.' + id + '.name');
@@ -303,7 +303,7 @@ for (const name of ['mallorn_leaves', 'mallorn_golden_leaves']) {
   assert.deepEqual(item.description.menu_category, block.description.menu_category);
   assert.equal(block.components['minecraft:chest_obstruction'].obstruction_rule, 'never');
   const recipe = read('recipes/furnace_' + name + '.json')['minecraft:recipe_furnace'];
-  assert.equal(recipe.input, id); assert.equal(recipe.output, 'lothlorien:mallorn_leaf_carpet'); assert.deepEqual(recipe.tags, ['furnace']);
+  assert.equal(recipe.input, id); assert.equal(recipe.output, 'tel_lothlorien:mallorn_leaf_carpet'); assert.deepEqual(recipe.tags, ['furnace']);
   for (const locale of ['en_US', 'cs_CZ', 'es_ES', 'es_MX', 'pt_PT', 'pt_BR', 'de_DE', 'fr_FR', 'pl_PL']) {
     assert.ok(readFileSync(new URL('../lothlorien_rp/texts/' + locale + '.lang', import.meta.url), 'utf8').includes('tile.' + id + '.name='));
   }
@@ -313,27 +313,27 @@ const nut = read('items/great_mallorn_nut.json')['minecraft:item'].components;
 assert.equal(nut['minecraft:fuel'], undefined); assert.equal(nut['minecraft:compostable'], undefined);
 for (const name of ['mallorn_acorn', 'great_mallorn_nut']) {
   const soils = read('blocks/' + name + '.json')['minecraft:block'].components['minecraft:placement_filter'].conditions[0].block_filter;
-  assert.deepEqual(new Set(soils), rules.SAPLING_SOILS); assert.deepEqual(SUPPORT_POLICIES['lothlorien:' + name].allowed, soils);
+  assert.deepEqual(new Set(soils), rules.SAPLING_SOILS); assert.deepEqual(SUPPORT_POLICIES['tel_lothlorien:' + name].allowed, soils);
 }
 // Pottable, and the seed item is the block's own item: a pot, a break or a pick-block gives the acorn or nut back.
 for (const name of ['mallorn_acorn', 'great_mallorn_nut']) {
   assert.ok(read('blocks/' + name + '.json')['minecraft:block'].components['minecraft:flower_pottable'], name);
-  assert.deepEqual(read('items/' + name + '.json')['minecraft:item'].components['minecraft:block_placer'], { block: 'lothlorien:' + name, replace_block_item: true });
+  assert.deepEqual(read('items/' + name + '.json')['minecraft:item'].components['minecraft:block_placer'], { block: 'tel_lothlorien:' + name, replace_block_item: true });
 }
-assert.equal(read('blocks/mallorn_golden_leaves.json')['minecraft:block'].components['lothlorien:leaves'], undefined);
+assert.equal(read('blocks/mallorn_golden_leaves.json')['minecraft:block'].components['tel_lothlorien:leaves'], undefined);
 // Event-driven decay: leaves have no random tick; every Mallorn wood form and golden leaves report destruction.
 for (const name of ['mallorn_log', 'mallorn_wood', 'mallorn_stripped_log', 'mallorn_stripped_wood', 'mallorn_golden_leaves']) {
-  assert.deepEqual(read('blocks/' + name + '.json')['minecraft:block'].components['lothlorien:tree_part'], {}, name);
+  assert.deepEqual(read('blocks/' + name + '.json')['minecraft:block'].components['tel_lothlorien:tree_part'], {}, name);
 }
-assert.deepEqual(read('blocks/mallorn_leaves.json')['minecraft:block'].components['lothlorien:leaves'], {});
+assert.deepEqual(read('blocks/mallorn_leaves.json')['minecraft:block'].components['tel_lothlorien:leaves'], {});
 {
   const leaves = read('blocks/mallorn_leaves.json')['minecraft:block'];
   assert.deepEqual(leaves.description.states[DECAY], [0, 1, 2]);
-  assert.equal(leaves.components['lothlorien:leaf_decaying'], undefined, 'ordinary leaves have no random tick');
-  // A permutation's custom components replace the base list: the marked states repeat lothlorien:leaves, or its
+  assert.equal(leaves.components['tel_lothlorien:leaf_decaying'], undefined, 'ordinary leaves have no random tick');
+  // A permutation's custom components replace the base list: the marked states repeat tel_lothlorien:leaves, or its
   // onBreak (frontier continuation) never runs for a decaying leaf (configure_support.py).
-  assert.deepEqual(leaves.permutations, [{ condition: "q.block_state('lothlorien:decay') > 0",
-    components: { 'lothlorien:leaf_decaying': {}, 'lothlorien:leaves': {} } }]);
+  assert.deepEqual(leaves.permutations, [{ condition: "q.block_state('tel_lothlorien:decay') > 0",
+    components: { 'tel_lothlorien:leaf_decaying': {}, 'tel_lothlorien:leaves': {} } }]);
 }
-assert.equal(read('blocks/mallorn_leaves.json')['minecraft:block'].components['lothlorien:tree_part'], undefined);
+assert.equal(read('blocks/mallorn_leaves.json')['minecraft:block'].components['tel_lothlorien:tree_part'], undefined);
 console.log(`ok   leaf/tree interactions: native item/data/render/localization contracts (${++count} groups)`);

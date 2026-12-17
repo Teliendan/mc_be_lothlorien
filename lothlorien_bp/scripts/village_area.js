@@ -3,13 +3,13 @@
 import { BlockVolume, world } from "@minecraft/server";
 import { VILLAGE_PLANS, addDone, parseDone, villageAreaTest } from "./village_planner.js";
 
-export const VILLAGE_AREAS = "lothlorien:village_areas";
+export const VILLAGE_AREAS = "tel_lothlorien:village_areas";
 const knownArea = villageAreaTest(() => world.getDynamicProperty(VILLAGE_AREAS));
 const plannedArea = villageAreaTest(() => world.getDynamicProperty(VILLAGE_PLANS));
 // Discovery boxes include loading padding and sometimes empty corners between
 // branches. Use them only as an index; territory follows the built deck columns.
 // The two-block horizontal fringe includes tree feet and ground beside a deck.
-const DECK_IDS = ["mallorn_planks", "mallorn_heartwood_planks", "mallorn_slab", "mallorn_heartwood_slab", "mallorn_double_slab", "mallorn_heartwood_double_slab", "mallorn_stairs", "mallorn_heartwood_stairs"].map((id) => `lothlorien:${id}`);
+const DECK_IDS = ["mallorn_planks", "mallorn_heartwood_planks", "mallorn_slab", "mallorn_heartwood_slab", "mallorn_double_slab", "mallorn_heartwood_double_slab", "mallorn_stairs", "mallorn_heartwood_stairs"].map((id) => `tel_lothlorien:${id}`);
 export const isKnownVillageCell = (x, z) => knownArea(x, z) || plannedArea(x, z);
 export function inVillageArea(dimension, location) {
   const x = Math.floor(location.x), z = Math.floor(location.z);

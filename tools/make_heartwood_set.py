@@ -22,9 +22,9 @@ RP = os.path.join(HERE, "..", "lothlorien_rp")
 FAMILY = ["planks", "stairs", "slab", "double_slab", "fence", "fence_gate", "door", "trapdoor", "button",
           "pressure_plate"]
 # identifiers and texture keys (namespace ':'); geometry ids use '.' and are not touched
-ID_RE = re.compile(r"lothlorien:mallorn_(double_slab|fence_gate|fence_post|pressure_plate|door_bottom|door_top|planks|stairs|"
+ID_RE = re.compile(r"tel_lothlorien:mallorn_(double_slab|fence_gate|fence_post|pressure_plate|door_bottom|door_top|planks|stairs|"
                    r"slab|fence|door|trapdoor|button)\b")
-LOOT_RE = re.compile(r"loot_tables/blocks/mallorn_(\w+)\.json")
+LOOT_RE = re.compile(r"loot_tables/tel/lothlorien/blocks/mallorn_(\w+)\.json")
 SILVER_RECIPES = ["button", "door", "fence", "fence_gate", "pressure_plate", "slab", "stairs", "trapdoor"]
 NAMES = {  # English names
     "planks": "Mallorn Heartwood Planks", "stairs": "Mallorn Heartwood Stairs", "slab": "Mallorn Heartwood Slab",
@@ -47,8 +47,8 @@ def write(path, text):
 
 
 def clone(text, silver_map, gold_map):
-    text = ID_RE.sub(r"lothlorien:mallorn_heartwood_\1", text)
-    text = LOOT_RE.sub(r"loot_tables/blocks/mallorn_heartwood_\1.json", text)
+    text = ID_RE.sub(r"tel_lothlorien:mallorn_heartwood_\1", text)
+    text = LOOT_RE.sub(r"loot_tables/tel/lothlorien/blocks/mallorn_heartwood_\1.json", text)
     return text.replace(f'"minecraft:map_color": "{silver_map}"', f'"minecraft:map_color": "{gold_map}"')
 
 
@@ -74,8 +74,8 @@ def main():
         dst = os.path.join(BP, "recipes", f"mallorn_heartwood_{part}.json")
         write(dst, clone(read(os.path.join(BP, "recipes", f"mallorn_{part}.json")), silver_map, gold_map))
         written.append(dst)
-    dst = os.path.join(BP, "loot_tables", "blocks", "mallorn_heartwood_double_slab.json")
-    write(dst, clone(read(os.path.join(BP, "loot_tables", "blocks", "mallorn_double_slab.json")), silver_map, gold_map))
+    dst = os.path.join(BP, "loot_tables", "tel/lothlorien/blocks", "mallorn_heartwood_double_slab.json")
+    write(dst, clone(read(os.path.join(BP, "loot_tables", "tel/lothlorien/blocks", "mallorn_double_slab.json")), silver_map, gold_map))
     written.append(dst)
 
     # atlases: add heartwood entries after their silver twins' data (json order is not significant)
@@ -85,8 +85,8 @@ def main():
         nl = "\r\n" if "\r\n" in text else "\n"
         data = json.loads(text)
         for k in keys:
-            data["texture_data"][f"lothlorien:mallorn_heartwood_{k}"] = {
-                "textures": f"textures/{folder}/mallorn_heartwood_{k}"}
+            data["texture_data"][f"tel_lothlorien:mallorn_heartwood_{k}"] = {
+                "textures": f"textures/tel/lothlorien/{folder}/mallorn_heartwood_{k}"}
         write(path, json.dumps(data, indent=2).replace("\n", nl) + nl)
         written.append(path)
 
@@ -94,9 +94,9 @@ def main():
     path = os.path.join(RP, "texts", "en_US.lang")
     new = []
     for part in FAMILY:
-        new.append(f"tile.lothlorien:mallorn_heartwood_{part}.name={NAMES[part]}")
+        new.append(f"tile.tel_lothlorien:mallorn_heartwood_{part}.name={NAMES[part]}")
         if part != "double_slab":  # a double slab is placed as two slabs: it has no item
-            new.append(f"item.lothlorien:mallorn_heartwood_{part}={NAMES[part]}")
+            new.append(f"item.tel_lothlorien:mallorn_heartwood_{part}={NAMES[part]}")
     from localization_support import merge_localized_names
     merge_localized_names(new)
     written.append(path)

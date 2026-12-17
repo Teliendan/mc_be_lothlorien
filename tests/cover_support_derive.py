@@ -45,7 +45,7 @@ assert derive(arm)["rules"] == {"minecraft:piston_arm_collision": [{"facing_dire
 # all allow -> list; none allow -> absent; duplicates are fine; foreign namespaces, other face bits and unclean bits are ignored
 mixed = rows("minecraft:stone", [({}, True), ({}, True)]) + rows("minecraft:farmland", [({"moisturized_amount": 0}, False)]) \
     + rows("minecraft:oak_double_slab", [({"minecraft:vertical_half": "bottom"}, True), ({"minecraft:vertical_half": "top"}, True)]) \
-    + rows("lothlorien:mallorn_log", [({}, True)]) + ["[Sweep] R minecraft:bad {} U:000e0/0/0/0/0 D:0 N:0 S:0 W:0 E:0", "noise"]
+    + rows("tel_lothlorien:mallorn_log", [({}, True)]) + ["[Sweep] R minecraft:bad {} U:000e0/0/0/0/0 D:0 N:0 S:0 W:0 E:0", "noise"]
 out = derive(mixed)
 assert out["allow"] == ["minecraft:oak_double_slab", "minecraft:stone"] and out["rules"] == {}, out
 # a conflicting answer for the same restricted states is an error, not a guess

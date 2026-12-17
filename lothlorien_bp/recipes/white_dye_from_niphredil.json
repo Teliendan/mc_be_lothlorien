@@ -2,7 +2,7 @@
   "format_version": "1.26.50",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:white_dye_from_niphredil"
+      "identifier": "tel_lothlorien:white_dye_from_niphredil"
     },
     "tags": [
       "crafting_table"
@@ -12,12 +12,12 @@
     ],
     "key": {
       "F": {
-        "item": "lothlorien:niphredil"
+        "item": "tel_lothlorien:niphredil"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:niphredil"
+        "item": "tel_lothlorien:niphredil"
       }
     ],
     "result": {

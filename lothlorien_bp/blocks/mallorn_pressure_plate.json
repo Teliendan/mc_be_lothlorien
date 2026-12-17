@@ -2,9 +2,9 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_pressure_plate",
+      "identifier": "tel_lothlorien:mallorn_pressure_plate",
       "states": {
-        "lothlorien:powered": [
+        "tel_lothlorien:powered": [
           false,
           true
         ]
@@ -32,18 +32,18 @@
         "particle_count": 48
       },
       "minecraft:map_color": "#c7c7c7",
-      "minecraft:geometry": "geometry.lothlorien.mallorn_pressure_plate",
+      "minecraft:geometry": "geometry.tel_lothlorien.mallorn_pressure_plate",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_planks",
+          "texture": "tel_lothlorien:mallorn_planks",
           "render_method": "opaque"
         }
       },
       "minecraft:item_visual": {
-        "geometry": "geometry.lothlorien.mallorn_pressure_plate",
+        "geometry": "geometry.tel_lothlorien.mallorn_pressure_plate",
         "material_instances": {
           "*": {
-            "texture": "lothlorien:mallorn_planks",
+            "texture": "tel_lothlorien:mallorn_planks",
             "render_method": "opaque"
           }
         }
@@ -72,7 +72,7 @@
         ],
         "looping": true
       },
-      "lothlorien:pressure_plate": {},
+      "tel_lothlorien:pressure_plate": {},
       "minecraft:placement_filter": {
         "conditions": [
           {
@@ -85,7 +85,7 @@
       "minecraft:movable": {
         "movement_type": "popped"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "down"
@@ -108,9 +108,9 @@
     },
     "permutations": [
       {
-        "condition": "q.block_state('lothlorien:powered')",
+        "condition": "q.block_state('tel_lothlorien:powered')",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_pressure_plate_pressed",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_pressure_plate_pressed",
           "minecraft:selection_box": {
             "origin": [
               -7,

@@ -37,8 +37,8 @@ VANILLA = os.path.join(MOD, "..", "..", "reference", "vanilla", "current", "beha
 CHEST_TEXTURE = "textures/entity/boat/chest_boat_oak"
 
 WOODS = [  # (id prefix, planks item, display name)
-    ("mallorn", "lothlorien:mallorn_planks", "Mallorn"),
-    ("mallorn_heartwood", "lothlorien:mallorn_heartwood_planks", "Mallorn Heartwood"),
+    ("mallorn", "tel_lothlorien:mallorn_planks", "Mallorn"),
+    ("mallorn_heartwood", "tel_lothlorien:mallorn_heartwood_planks", "Mallorn Heartwood"),
 ]
 CHEST_X = (-10, 2)         # chest footprint along the boat (behind the rider; owner: as far back as it fits)
 CHEST_STERN_MID = 10       # simple chest-boat hull: straight midship to x -10 (plain boats: -8), so the chest fits
@@ -46,7 +46,7 @@ CHEST_SEAT_X = 0.35        # the chest boat's single seat, forward of the chest 
 FLOOR_Y = {"default": 2, "pretty": 3}
 # Hit wobble (vanilla boats rock when hit; their renderer is hard-coded): scripts/boat_wobble.js counts player hits
 # in this synced property and the client `wobble` animation rocks the hull when the count changes.
-HIT_PROPERTY = "lothlorien:hits"
+HIT_PROPERTY = "tel_lothlorien:hits"
 # Waterline (owner screenshot 2026-11-08): our boat floats as deep as vanilla (water ~3 px up the hull), but vanilla's
 # 3 px floor stays dry and ours (2 px) was under water, so the boat looked full of water. The `turn` animation lifts
 # the hull bone by this many px (animations/mallorn_boat.animation.json; tests check they agree) and the seats rise
@@ -72,8 +72,8 @@ def chest_geometry():
     geos = []
     x0, x1 = CHEST_X
     cx = (x0 + x1) / 2
-    for model, ident in (("default", "geometry.lothlorien.mallorn_boat_chest"),
-                         ("pretty", "geometry.lothlorien.mallorn_boat_chest_pretty")):
+    for model, ident in (("default", "geometry.tel_lothlorien.mallorn_boat_chest"),
+                         ("pretty", "geometry.tel_lothlorien.mallorn_boat_chest_pretty")):
         y = FLOOR_Y[model]
         rot, piv = [0, -90, 0], [cx, y, 0]  # lock towards the stern (checked in a render)
         cubes = [
@@ -117,7 +117,7 @@ def chest_icon(boat_icon):
 
 def build_art():
     geo_d, tex_d, _ = planks.build()
-    geo_c, tex_c, _ = planks.build(CHEST_STERN_MID, "geometry.lothlorien.mallorn_chest_boat")
+    geo_c, tex_c, _ = planks.build(CHEST_STERN_MID, "geometry.tel_lothlorien.mallorn_chest_boat")
     write_json(os.path.join(RP, "models", "entity", "mallorn_chest_boat.geo.json"), geo_c)
     geo_p, tex_p, _ = stepped.build()
     write_json(os.path.join(RP, "models", "entity", "mallorn_boat.geo.json"), geo_d)
@@ -127,12 +127,12 @@ def build_art():
     for prefix, _, _ in WOODS:
         gold = prefix != "mallorn"
         f = recolour if gold else (lambda im: im)
-        tex = os.path.join(RP, "textures", "entity")
+        tex = os.path.join(RP, "textures", "tel/lothlorien/entity")
         f(tex_d).save(os.path.join(tex, f"{prefix}_boat.png"))
         f(tex_c).save(os.path.join(tex, f"{prefix}_chest_boat.png"))
         f(tex_p).save(os.path.join(tex, f"{prefix}_boat_pretty.png"))
         boat_icon = f(icon)
-        items = os.path.join(RP, "textures", "items")
+        items = os.path.join(RP, "textures", "tel/lothlorien/items")
         boat_icon.save(os.path.join(items, f"{prefix}_boat.png"))
         chest_icon(boat_icon).save(os.path.join(items, f"{prefix}_chest_boat.png"))
 
@@ -144,7 +144,7 @@ def entity(kind, ident):
     e["description"] = {"identifier": ident, "runtime_identifier": f"minecraft:{kind}",
                         "is_summonable": True, "is_spawnable": False,
                         "properties": {HIT_PROPERTY: {"type": "int", "range": HIT_RANGE, "default": 0, "client_sync": True}}}
-    e["components"]["minecraft:loot"] = {"table": f"loot_tables/entities/{ident.split(':')[1]}.json"}
+    e["components"]["minecraft:loot"] = {"table": f"loot_tables/tel/lothlorien/entities/{ident.split(':')[1]}.json"}
     groups = e["component_groups"]
     groups.pop("minecraft:can_ride_bamboo", None)
     e["events"]["minecraft:add_can_ride"] = {"add": {"component_groups": ["minecraft:can_ride_default"]}}
@@ -193,8 +193,8 @@ def client_entity(ident, prefix, chest):
     d = {
         "identifier": ident,
         "materials": {"default": "entity"},
-        "textures": {"default": f"textures/entity/{prefix}_boat", "pretty": f"textures/entity/{prefix}_boat_pretty"},
-        "geometry": {"default": "geometry.lothlorien.mallorn_boat", "pretty": "geometry.lothlorien.mallorn_boat_pretty"},
+        "textures": {"default": f"textures/tel/lothlorien/entity/{prefix}_boat", "pretty": f"textures/tel/lothlorien/entity/{prefix}_boat_pretty"},
+        "geometry": {"default": "geometry.tel_lothlorien.mallorn_boat", "pretty": "geometry.tel_lothlorien.mallorn_boat_pretty"},
         "scripts": {
             "pre_animation": [
                 "variable.row = math.lerp(variable.row ?? 0, (query.has_rider && query.ground_speed > 0.3) ? 1 : 0, "
@@ -208,23 +208,23 @@ def client_entity(ident, prefix, chest):
             ],
             "animate": ["turn", "row", "wobble"],
         },
-        "animations": {"turn": "animation.lothlorien.mallorn_boat.turn", "row": "animation.lothlorien.mallorn_boat.row",
-                       "wobble": "animation.lothlorien.mallorn_boat.wobble"},
-        "render_controllers": ["controller.render.lothlorien.mallorn_boat"],
+        "animations": {"turn": "animation.tel_lothlorien.mallorn_boat.turn", "row": "animation.tel_lothlorien.mallorn_boat.row",
+                       "wobble": "animation.tel_lothlorien.mallorn_boat.wobble"},
+        "render_controllers": ["controller.render.tel_lothlorien.mallorn_boat"],
     }
     if chest:  # simple model: the chest-boat hull; the prettier hull has room as it is
-        d["textures"]["default"] = f"textures/entity/{prefix}_chest_boat"
-        d["geometry"]["default"] = "geometry.lothlorien.mallorn_chest_boat"
+        d["textures"]["default"] = f"textures/tel/lothlorien/entity/{prefix}_chest_boat"
+        d["geometry"]["default"] = "geometry.tel_lothlorien.mallorn_chest_boat"
         d["textures"]["chest"] = CHEST_TEXTURE
-        d["geometry"]["chest"] = "geometry.lothlorien.mallorn_boat_chest"
-        d["geometry"]["chest_pretty"] = "geometry.lothlorien.mallorn_boat_chest_pretty"
-        d["render_controllers"].append("controller.render.lothlorien.mallorn_boat_chest")
+        d["geometry"]["chest"] = "geometry.tel_lothlorien.mallorn_boat_chest"
+        d["geometry"]["chest_pretty"] = "geometry.tel_lothlorien.mallorn_boat_chest_pretty"
+        d["render_controllers"].append("controller.render.tel_lothlorien.mallorn_boat_chest")
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": d}}
 
 
 CHEST_CONTROLLER = {"format_version": "1.8.0", "render_controllers": {
-    "controller.render.lothlorien.mallorn_boat_chest": {
-        "geometry": "query.is_pack_setting_enabled('lothlorien:pretty_boats') ? Geometry.chest_pretty : Geometry.chest",
+    "controller.render.tel_lothlorien.mallorn_boat_chest": {
+        "geometry": "query.is_pack_setting_enabled('tel_lothlorien:pretty_boats') ? Geometry.chest_pretty : Geometry.chest",
         "materials": [{"*": "Material.default"}],
         "textures": ["Texture.chest"]}}}
 
@@ -246,17 +246,17 @@ def main():
     build_art()
     textures, lang = {}, {}
     for prefix, planks_item, name in WOODS:
-        boat = f"lothlorien:{prefix}_boat"
+        boat = f"tel_lothlorien:{prefix}_boat"
         for kind, ident, label in (("boat", boat, f"{name} Boat"),
-                                   ("chest_boat", f"lothlorien:{prefix}_chest_boat", f"{name} Boat with Chest")):
+                                   ("chest_boat", f"tel_lothlorien:{prefix}_chest_boat", f"{name} Boat with Chest")):
             short = ident.split(":")[1]
             write_json(os.path.join(BP, "entities", f"{short}.json"), entity(kind, ident))
             write_json(os.path.join(BP, "items", f"{short}.json"), item(ident))
             write_json(os.path.join(BP, "recipes", f"{short}.json"),
                        recipe(ident, planks_item, boat if kind == "chest_boat" else None))
-            write_json(os.path.join(BP, "loot_tables", "entities", f"{short}.json"), loot(ident))
+            write_json(os.path.join(BP, "loot_tables", "tel/lothlorien/entities", f"{short}.json"), loot(ident))
             write_json(os.path.join(RP, "entity", f"{short}.entity.json"), client_entity(ident, prefix, kind == "chest_boat"))
-            textures[ident] = f"textures/items/{short}"
+            textures[ident] = f"textures/tel/lothlorien/items/{short}"
             lang[f"item.{ident}"] = label
             lang[f"entity.{ident}.name"] = label
     write_json(os.path.join(RP, "render_controllers", "mallorn_boat_chest.render_controllers.json"), CHEST_CONTROLLER)

@@ -9,7 +9,7 @@ import * as worldUtil from '../lothlorien_bp/scripts/world_util.js';
 const R = (path) => new URL(`../lothlorien_rp/${path}`, import.meta.url);
 const block = () => bp('blocks/chrysalis.json')['minecraft:block'];
 const butterfly = () => bp('entities/butterfly.json')['minecraft:entity'];
-const ID = 'lothlorien:chrysalis';
+const ID = 'tel_lothlorien:chrysalis';
 let failed = 0;
 async function test(name, body) {
   try { await body(); console.log(`ok   ${name}`); }
@@ -41,7 +41,7 @@ async function scenario(body) {
   Object.assign(context, await load('deferred_use.js', context));
   Object.assign(context, await load('use_guard.js', context));
   await load('chrysalis.js', context);
-  const makeBlock = (states = { 'lothlorien:stage': 0, 'lothlorien:paused': false, 'minecraft:block_face': 'up' }) => {
+  const makeBlock = (states = { 'tel_lothlorien:stage': 0, 'tel_lothlorien:paused': false, 'minecraft:block_face': 'up' }) => {
     const b = { typeId: ID, permutation: perm(ID, states), location: { x: 1, y: 64, z: 2 }, dimension: dim, writes: 0,
       setPermutation(p) { this.permutation = p; this.typeId = p.type.id; this.writes++; },
       setType(id) { this.permutation = perm(id); this.typeId = id; this.writes++; },
@@ -59,30 +59,30 @@ async function scenario(body) {
   await body({ components, spawns, sounds, particles, makeBlock, player, dim,
     setTime: t => { timeOfDay = t; }, advance: n => { tick += n; }, breakSound: () => { badSound = true; }, breakParticle: () => { badParticle = true; } });
 }
-const state = (b, key) => b.permutation.getState(`lothlorien:${key}`);
+const state = (b, key) => b.permutation.getState(`tel_lothlorien:${key}`);
 
 // ---- 1. block JSON ----
 await test('block JSON: states, trait, one growth tick in the unpaused permutation, placements, drops', () => {
   const b = block();
-  assert.deepEqual(b.description.states, { 'lothlorien:stage': [0, 1, 2, 3], 'lothlorien:paused': [false, true] });
+  assert.deepEqual(b.description.states, { 'tel_lothlorien:stage': [0, 1, 2, 3], 'tel_lothlorien:paused': [false, true] });
   assert.deepEqual(b.description.traits, { 'minecraft:placement_position': { enabled_states: ['minecraft:block_face'] } });
   assert.equal(b.components['minecraft:tick'], undefined, 'no base tick: the timer lives in a permutation');
   const ticking = b.permutations.filter(p => p.components['minecraft:tick']);
   assert.equal(ticking.length, 1);
-  assert.equal(ticking[0].condition, "!q.block_state('lothlorien:paused')");
+  assert.equal(ticking[0].condition, "!q.block_state('tel_lothlorien:paused')");
   assert.deepEqual(ticking[0].components['minecraft:tick'], { interval_range: rules.STAGE_TICKS, looping: true });
-  assert.deepEqual(ticking[0].components['lothlorien:chrysalis_growth'], {});
+  assert.deepEqual(ticking[0].components['tel_lothlorien:chrysalis_growth'], {});
   const geo = (cond) => b.permutations.find(p => p.condition.includes(cond)).components;
-  assert.equal(geo("== 'down'")['minecraft:geometry'], 'geometry.lothlorien.chrysalis_ceiling');
+  assert.equal(geo("== 'down'")['minecraft:geometry'], 'geometry.tel_lothlorien.chrysalis_ceiling');
   for (const [face, rot] of [['north', 0], ['west', 90], ['south', 180], ['east', 270]]) {
     const c = geo(`== '${face}'`);
-    assert.equal(c['minecraft:geometry'], 'geometry.lothlorien.chrysalis_wall');
+    assert.equal(c['minecraft:geometry'], 'geometry.tel_lothlorien.chrysalis_wall');
     assert.deepEqual(c['minecraft:transformation'].rotation, [0, rot, 0]);
   }
-  assert.equal(b.components['minecraft:geometry'], 'geometry.lothlorien.chrysalis_floor');
+  assert.equal(b.components['minecraft:geometry'], 'geometry.tel_lothlorien.chrysalis_floor');
   for (const s of [1, 2, 3])
-    assert.equal(geo(`stage') == ${s}`)['minecraft:material_instances']['*'].texture, `lothlorien:chrysalis_${s}`);
-  assert.ok(b.components['lothlorien:chrysalis'] && b.components['lothlorien:motion_support']);
+    assert.equal(geo(`stage') == ${s}`)['minecraft:material_instances']['*'].texture, `tel_lothlorien:chrysalis_${s}`);
+  assert.ok(b.components['tel_lothlorien:chrysalis'] && b.components['tel_lothlorien:motion_support']);
   assert.deepEqual(b.components['minecraft:neighbor_change'], { neighbor_directions: ['all'] });
   assert.equal(b.components['minecraft:movable'].movement_type, 'popped');
   assert.equal(b.components['minecraft:liquid_detection'].detection_rules[0].on_liquid_touches, 'popped');
@@ -90,7 +90,7 @@ await test('block JSON: states, trait, one growth tick in the unpaused permutati
   assert.equal(b.components['minecraft:tags'], undefined, 'no flower tag: bone meal leaves it alone');
   for (const n of ['ceiling', 'floor', 'wall']) assert.ok(existsSync(R(`models/blocks/chrysalis_${n}.geo.json`)), n);
   for (const n of ['blocks/chrysalis_0', 'blocks/chrysalis_1', 'blocks/chrysalis_2', 'blocks/chrysalis_3', 'items/chrysalis'])
-    assert.ok(existsSync(R(`textures/${n}.png`)), n);
+    assert.ok(existsSync(R(`textures/tel/lothlorien/${n}.png`)), n);
   const item = bp('items/chrysalis.json')['minecraft:item'];
   assert.deepEqual(item.components['minecraft:block_placer'], { block: ID, replace_block_item: true });
   assert.equal(item.description.menu_category.category, 'nature');
@@ -110,23 +110,23 @@ await test('rules: daylight window, growth steps, Golden Dandelion pause and res
 // ---- 3. onTick ----
 await test('onTick: advance keeps face and paused; hatch removes the block and spawns one butterfly; night waits', async () => {
   await scenario(async e => {
-    const grow = e.components.get('lothlorien:chrysalis_growth');
-    const b = e.makeBlock({ 'lothlorien:stage': 1, 'lothlorien:paused': false, 'minecraft:block_face': 'north' });
+    const grow = e.components.get('tel_lothlorien:chrysalis_growth');
+    const b = e.makeBlock({ 'tel_lothlorien:stage': 1, 'tel_lothlorien:paused': false, 'minecraft:block_face': 'north' });
     grow.onTick({ block: b });
     assert.equal(state(b, 'stage'), 2); assert.equal(state(b, 'paused'), false); assert.equal(b.permutation.getState('minecraft:block_face'), 'north');
-    const ready = e.makeBlock({ 'lothlorien:stage': 3, 'lothlorien:paused': false, 'minecraft:block_face': 'up' });
+    const ready = e.makeBlock({ 'tel_lothlorien:stage': 3, 'tel_lothlorien:paused': false, 'minecraft:block_face': 'up' });
     e.setTime(18000); grow.onTick({ block: ready });
     assert.equal(ready.writes, 0); assert.equal(e.spawns.length, 0);
     e.setTime(6000); grow.onTick({ block: ready });
     assert.equal(ready.typeId, 'minecraft:air');
     assert.equal(e.spawns.length, 1);
-    assert.deepEqual(e.spawns[0], { id: 'lothlorien:butterfly', at: { x: 1.5, y: 64.5, z: 2.5 }, options: { spawnEvent: 'lothlorien:hatched' } });
+    assert.deepEqual(e.spawns[0], { id: 'tel_lothlorien:butterfly', at: { x: 1.5, y: 64.5, z: 2.5 }, options: { spawnEvent: 'tel_lothlorien:hatched' } });
     assert.equal(e.sounds.length, 1); assert.equal(e.sounds[0][0], rules.HATCH_SOUND.id);
   });
   await scenario(async e => {
     e.breakSound();
-    const ready = e.makeBlock({ 'lothlorien:stage': 3, 'lothlorien:paused': false, 'minecraft:block_face': 'up' });
-    e.components.get('lothlorien:chrysalis_growth').onTick({ block: ready });
+    const ready = e.makeBlock({ 'tel_lothlorien:stage': 3, 'tel_lothlorien:paused': false, 'minecraft:block_face': 'up' });
+    e.components.get('tel_lothlorien:chrysalis_growth').onTick({ block: ready });
     assert.equal(ready.typeId, 'minecraft:air'); assert.equal(e.spawns.length, 1, 'a throwing sound leaves the butterfly');
   });
 });
@@ -135,7 +135,7 @@ await test('onTick: advance keeps face and paused; hatch removes the block and s
 await test('onPlayerInteract: pause then reset, Creative keeps the stack, other items do nothing, same-tick repeat once', async () => {
   await scenario(async e => {
     const use = e.components.get(ID);
-    const b = e.makeBlock({ 'lothlorien:stage': 2, 'lothlorien:paused': false, 'minecraft:block_face': 'up' });
+    const b = e.makeBlock({ 'tel_lothlorien:stage': 2, 'tel_lothlorien:paused': false, 'minecraft:block_face': 'up' });
     const p = e.player();
     use.onPlayerInteract({ block: b, player: p });
     assert.equal(state(b, 'paused'), true); assert.equal(state(b, 'stage'), 2); assert.equal(p.held.amount, 2);
@@ -170,28 +170,28 @@ await test('onPlayerInteract: pause then reset, Creative keeps the stack, other 
 // ---- 5. butterfly ----
 await test('butterfly: hatched variant with a home, re-homing on release, wild butterflies unchanged', () => {
   const e = butterfly();
-  assert.deepEqual(e.description.properties['lothlorien:hatched'], { type: 'bool', default: false });
-  const home = e.component_groups['lothlorien:home_birth'];
+  assert.deepEqual(e.description.properties['tel_lothlorien:hatched'], { type: 'bool', default: false });
+  const home = e.component_groups['tel_lothlorien:home_birth'];
   assert.equal(home['minecraft:home'].restriction_radius, rules.HOME_RADIUS);
   assert.equal(home['minecraft:home'].restriction_type, 'random_movement');
   assert.ok(home['minecraft:behavior.move_towards_home_restriction']);
   assert.equal(e.components['minecraft:home'], undefined); assert.equal(e.components['minecraft:behavior.move_towards_home_restriction'], undefined);
-  assert.deepEqual(e.events['minecraft:entity_spawned'], { trigger: 'lothlorien:pick_wing' });
-  const [pick, set] = e.events['lothlorien:hatched'].sequence;
-  assert.deepEqual(pick, { trigger: 'lothlorien:pick_wing' });
-  assert.deepEqual(set.set_property, { 'lothlorien:hatched': true }); assert.deepEqual(set.set_home_position, {});
-  assert.deepEqual(set.add.component_groups, ['lothlorien:kept', 'lothlorien:home_birth']);
-  const wings = e.events['lothlorien:pick_wing'].randomize;
+  assert.deepEqual(e.events['minecraft:entity_spawned'], { trigger: 'tel_lothlorien:pick_wing' });
+  const [pick, set] = e.events['tel_lothlorien:hatched'].sequence;
+  assert.deepEqual(pick, { trigger: 'tel_lothlorien:pick_wing' });
+  assert.deepEqual(set.set_property, { 'tel_lothlorien:hatched': true }); assert.deepEqual(set.set_home_position, {});
+  assert.deepEqual(set.add.component_groups, ['tel_lothlorien:kept', 'tel_lothlorien:home_birth']);
+  const wings = e.events['tel_lothlorien:pick_wing'].randomize;
   assert.equal(wings.length, 8);
-  wings.forEach((w, i) => { assert.equal(w.weight, 1); assert.equal(w.set_property['lothlorien:wing'], i); });
-  assert.deepEqual(e.components['minecraft:leashable'], { on_leash: { event: 'lothlorien:leashed', target: 'self' },
-    on_unleash: { event: 'lothlorien:rehome', target: 'self' } });
-  assert.deepEqual(e.events['lothlorien:leashed'], { remove: { component_groups: ['lothlorien:home_birth'] } });
-  const rehome = e.events['lothlorien:rehome'].sequence[0];
-  assert.deepEqual(rehome.filters, { test: 'bool_property', domain: 'lothlorien:hatched' });
-  assert.ok(rehome.set_home_position && rehome.add.component_groups.includes('lothlorien:home_birth'));
+  wings.forEach((w, i) => { assert.equal(w.weight, 1); assert.equal(w.set_property['tel_lothlorien:wing'], i); });
+  assert.deepEqual(e.components['minecraft:leashable'], { on_leash: { event: 'tel_lothlorien:leashed', target: 'self' },
+    on_unleash: { event: 'tel_lothlorien:rehome', target: 'self' } });
+  assert.deepEqual(e.events['tel_lothlorien:leashed'], { remove: { component_groups: ['tel_lothlorien:home_birth'] } });
+  const rehome = e.events['tel_lothlorien:rehome'].sequence[0];
+  assert.deepEqual(rehome.filters, { test: 'bool_property', domain: 'tel_lothlorien:hatched' });
+  assert.ok(rehome.set_home_position && rehome.add.component_groups.includes('tel_lothlorien:home_birth'));
   assert.deepEqual(e.components['minecraft:behavior.tempt'].items, e.components['minecraft:healable'].items.map(i => i.item ?? i), 'tempt and healable list the same flowers');
-  assert.ok(e.events['lothlorien:fed']);
+  assert.ok(e.events['tel_lothlorien:fed']);
 });
 
 if (failed) { console.log(`${failed} test(s) failed`); process.exitCode = 1; } else console.log('all tests passed');

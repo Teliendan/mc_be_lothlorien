@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.loop_marker",
+        "identifier": "geometry.tel_lothlorien.loop_marker",
         "texture_width": 16,
         "texture_height": 16
       },

@@ -28,7 +28,7 @@ test("native callbacks retain wild and village guards freely while led, then giv
   assert.equal(leash.can_be_cut, true); assert.equal(leash.can_be_stolen, false);
   assert.deepEqual(warden.components["minecraft:leashable_to"], {});
   assert.equal(leash.on_leash.target, "self"); assert.equal(leash.on_unleash.target, "self");
-  for (const initial of [[], ["lothlorien:village_warden"]]) {
+  for (const initial of [[], ["tel_lothlorien:village_warden"]]) {
     const a = actor(initial);
     assert.equal(Boolean(a.components()["minecraft:persistent"]), initial.length > 0);
     for (const destination of ["new clearing", "another clearing"]) {
@@ -45,7 +45,7 @@ test("native callbacks retain wild and village guards freely while led, then giv
       assert.equal(c["minecraft:home"].restriction_radius, 20);
       assert.ok(c["minecraft:behavior.move_towards_home_restriction"]);
       assert.equal(a.state.homeAt, destination);
-      assert.deepEqual([...a.groups], ["lothlorien:village_warden"]);
+      assert.deepEqual([...a.groups], ["tel_lothlorien:village_warden"]);
     }
   }
 });
@@ -62,7 +62,7 @@ test("elf native-use gate leaves unattached shears available for normal dialog",
 
 test("all profession prompt filters agree with native leash-cut eligibility", () => {
   for (const profession of ["gardener", "healer", "woodwright", "lamplighter", "loremaster"]) {
-    const filters = elf.component_groups[`lothlorien:${profession}`]["minecraft:interact"].interactions[0].on_interact.filters.all_of;
+    const filters = elf.component_groups[`tel_lothlorien:${profession}`]["minecraft:interact"].interactions[0].on_interact.filters.all_of;
     const cut = filters.find(f => f.none_of).none_of.find(f => f.all_of);
     assert.deepEqual(cut, { all_of: [
       { test: "has_equipment", domain: "hand", subject: "other", value: "minecraft:shears" },
@@ -72,8 +72,8 @@ test("all profession prompt filters agree with native leash-cut eligibility", ()
 });
 
 test("civilian target classification keeps custom identity and excludes golem hostility", () => {
-  assert.deepEqual(elf.components["minecraft:type_family"].family, ["lothlorien_elf", "wandering_trader", "mob"]);
-  assert.deepEqual(warden.components["minecraft:type_family"].family, ["lothlorien_warden", "irongolem", "mob", "magmacube"]); // magmacube: boat seats (wardens.mjs)
+  assert.deepEqual(elf.components["minecraft:type_family"].family, ["tel_lothlorien_elf", "wandering_trader", "mob"]);
+  assert.deepEqual(warden.components["minecraft:type_family"].family, ["tel_lothlorien_warden", "irongolem", "mob", "magmacube"]); // magmacube: boat seats (wardens.mjs)
   for (const key of ["minecraft:dweller", "minecraft:transformation", "minecraft:breedable", "minecraft:inventory"]) {
     assert.equal(elf.components[key], undefined);
     assert.ok(Object.values(elf.component_groups).every(group => !group[key]));

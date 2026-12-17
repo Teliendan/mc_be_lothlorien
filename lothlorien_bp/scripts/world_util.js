@@ -8,7 +8,7 @@ export const FACE_OFFSET = {
 
 export const cellKey = (dimension, { x, y, z }) => `${dimension.id}|${x},${y},${z}`;
 
-export const BIOME_ID = "lothlorien:lothlorien";
+export const BIOME_ID = "tel_lothlorien:lothlorien";
 
 // The block at `location`, or undefined when its chunk is unloaded or the position is outside the world.
 export function readBlock(dimension, location) {

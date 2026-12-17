@@ -25,25 +25,25 @@ test("corn: bone meal advances 2-5 stages and stops at maturity", () => {
 
 test("corn: block states, stage textures and loot agree with the script", () => {
   const b = bp("blocks/western_corn.json")["minecraft:block"];
-  assert.deepEqual(b.description.states["lothlorien:growth"], [...Array(MAX_GROWTH + 1).keys()]);
+  assert.deepEqual(b.description.states["tel_lothlorien:growth"], [...Array(MAX_GROWTH + 1).keys()]);
   for (let n = 1; n <= MAX_GROWTH; n++) {
     assert.ok(b.permutations.some((p) => p.condition.endsWith(`== ${n}`) && p.components["minecraft:material_instances"]), `stage ${n}`);
   }
   assert.ok(b.permutations.some((p) => p.condition.endsWith(`== ${MAX_GROWTH}`) && p.components["minecraft:loot"]), "mature loot");
   assert.ok(b.components["minecraft:placement_filter"].conditions[0].block_filter.includes("minecraft:farmland"));
-  const mature = bp("loot_tables/blocks/western_corn_mature.json");
+  const mature = bp("loot_tables/tel/lothlorien/blocks/western_corn_mature.json");
   const names = mature.pools.flatMap((p) => p.entries.map((e) => e.name));
-  assert.deepEqual([...new Set(names)].sort(), ["lothlorien:western_corn_grain", "lothlorien:western_corn_seeds"]);
-  assert.equal(bp("features/western_corn_feature.json")["minecraft:single_block_feature"].places_block.states["lothlorien:growth"], MAX_GROWTH);
+  assert.deepEqual([...new Set(names)].sort(), ["tel_lothlorien:western_corn_grain", "tel_lothlorien:western_corn_seeds"]);
+  assert.equal(bp("features/western_corn_feature.json")["minecraft:single_block_feature"].places_block.states["tel_lothlorien:growth"], MAX_GROWTH);
 });
 
 test("seeds only plant on farmland; Lembas chain is dough -> cake -> wrapped", () => {
   assert.deepEqual(bp("items/western_corn_seeds.json")["minecraft:item"].components["minecraft:block_placer"].use_on, ["minecraft:farmland"]);
-  assert.equal(bp("recipes/lembas_dough.json")["minecraft:recipe_shaped"].result.item, "lothlorien:lembas_dough");
-  assert.equal(bp("recipes/furnace_lembas_cake.json")["minecraft:recipe_furnace"].input, "lothlorien:lembas_dough");
-  assert.equal(bp("recipes/furnace_lembas_cake.json")["minecraft:recipe_furnace"].output, "lothlorien:lembas_cake");
+  assert.equal(bp("recipes/lembas_dough.json")["minecraft:recipe_shaped"].result.item, "tel_lothlorien:lembas_dough");
+  assert.equal(bp("recipes/furnace_lembas_cake.json")["minecraft:recipe_furnace"].input, "tel_lothlorien:lembas_dough");
+  assert.equal(bp("recipes/furnace_lembas_cake.json")["minecraft:recipe_furnace"].output, "tel_lothlorien:lembas_cake");
   const wrap = bp("recipes/lembas_wrapped.json")["minecraft:recipe_shaped"];
-  assert.deepEqual(Object.values(wrap.key).map((k) => k.item).sort(), ["lothlorien:lembas_cake", "lothlorien:mallorn_leaves"]);
+  assert.deepEqual(Object.values(wrap.key).map((k) => k.item).sort(), ["tel_lothlorien:lembas_cake", "tel_lothlorien:mallorn_leaves"]);
 });
 
 test("wrapped Lembas: more nutrition than the cake, eaten faster", () => {

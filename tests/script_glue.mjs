@@ -12,7 +12,7 @@ const { resetEntityEvents } = await import("../lothlorien_bp/scripts/entity_even
 const PL = await import("../lothlorien_bp/scripts/village_planner.js");
 const DBG = await import("../lothlorien_bp/scripts/village_debug.js"); // shared switch: not re-imported per scenario, so reset below
 const SRC = new URL("../lothlorien_bp/scripts/", import.meta.url).href;
-const MARKER = "lothlorien:loop_marker";
+const MARKER = "tel_lothlorien:loop_marker";
 
 // the owner's real village V2 as block map + live marker positions
 const f = JSON.parse(gunzipSync(readFileSync(new URL("./fixtures/village_v2.json.gz", import.meta.url)))), [ox, oy, oz] = f.origin, [sx, sy, sz] = f.size, blocks = new Int16Array(sx * sy * sz);
@@ -75,10 +75,10 @@ await scenario("an automatic entityLoad plans the village once, removes the mark
   for (const i of [0, 7, 30]) mock.fire("entityLoad", { entity: markers[i] }); // several trees of one village load in the same moment
   mock.fire("entitySpawn", { entity: markers[1] });
   await mock.advance(20);
-  const territory = PL.parseDone(world.getDynamicProperty("lothlorien:village_areas"));
+  const territory = PL.parseDone(world.getDynamicProperty("tel_lothlorien:village_areas"));
   assert.equal(territory.length, 1, "discovery saves the full area before repair planning completes");
   assert.ok(markers.every((m) => PL.inRect(territory[0], m.location.x, m.location.z)), "the discovered area covers every village marker");
-  assert.equal(world.getDynamicProperty("lothlorien:village_plans"), undefined, "territory is available during the settle delay");
+  assert.equal(world.getDynamicProperty("tel_lothlorien:village_plans"), undefined, "territory is available during the settle delay");
   await mock.settle();
   assert.equal(grep(/planner: start for village/).length, 1, "exactly one planner run per village");
   assert.match(grep(/planner: start for village/)[0], /trigger entityLoad/);
@@ -92,8 +92,8 @@ await scenario("an automatic entityLoad plans the village once, removes the mark
   assert.ok(fills.length >= 1 && fills.every((c) => c.options.blockFilter.includeTypes.join() === "minecraft:light_block_0" && c.options.ignoreChunkBoundErrors === true && (c.from.x >> 4) === (c.to.x >> 4) && (c.from.z >> 4) === (c.to.z >> 4)), "fillBlocks: only light_block_0, one chunk column per call");
   const clearLine = grep(/planner: clear \d+ ms wall, \d+ ticks, y -?\d+\.\.-?\d+, \d+ slices \(0 failed\), \d+ inner steps, \d+ ms inside them, 3 light_block_0 cells cleared/);
   assert.equal(clearLine.length, 1, "one debug line for the clear step: " + grep(/planner: clear/).join("|"));
-  const done = PL.parseDone(world.getDynamicProperty("lothlorien:village_plans"));
-  assert.equal(done.length, 1, "done-list holds the village"); assert.equal(mock.propWrites.filter((k) => k === "lothlorien:village_plans").length, 1);
+  const done = PL.parseDone(world.getDynamicProperty("tel_lothlorien:village_plans"));
+  assert.equal(done.length, 1, "done-list holds the village"); assert.equal(mock.propWrites.filter((k) => k === "tel_lothlorien:village_plans").length, 1);
   assert.ok(mock.areaLog.created.length >= 2 && mock.areaLog.created.length === mock.areaLog.removed.length && mock.tickingAreas.areas.size === 0, "ticking areas created round by round and all removed again");
   assert.match(grep(/planner: village at/)[0], new RegExp(`${direct.picks.length} link\\(s\\)`), "the same number of links as the pure planner picks on the fixture");
   const ropeFix = direct.repairs.filter((p) => p.kind === "rope"), flares = direct.repairs.filter((p) => p.kind === "flare");
@@ -165,8 +165,8 @@ await scenario("a quota that is too small gives up cleanly: markers stay, tries 
   await mock.settle();
   assert.equal(grep(/gave up: over chunk limit/).length, 1);
   assert.equal(markersLeft(), f.markers.length, "nothing removed");
-  assert.equal(markers[0].getDynamicProperty("lothlorien:loop_tries"), 1);
-  assert.equal(mock.tickingAreas.areas.size, 0); assert.equal(mock.propWrites.includes("lothlorien:village_plans"), false);
+  assert.equal(markers[0].getDynamicProperty("tel_lothlorien:loop_tries"), 1);
+  assert.equal(mock.tickingAreas.areas.size, 0); assert.equal(mock.propWrites.includes("tel_lothlorien:village_plans"), false);
   // a failed run knows no village extent: its marker +-40 blocks count as failed; a neighbour inside that square is skipped this session
   const near = markers.find((m) => m !== markers[0] && Math.hypot(m.location.x - markers[0].location.x, m.location.z - markers[0].location.z) < 30);
   assert.ok(near);
@@ -186,7 +186,7 @@ await scenario("planner timeout releases an already registered area before its l
   assert.equal(grep(/gave up: ticking area .* timed out/).length, 1);
   assert.equal(mock.tickingAreas.areas.size, 0, "registered area removed at timeout");
   assert.equal(markersLeft(), markers.length);
-  assert.equal(world.getDynamicProperty("lothlorien:village_plans"), undefined);
+  assert.equal(world.getDynamicProperty("tel_lothlorien:village_plans"), undefined);
   await mock.settle();
   assert.equal(mock.areaLog.created.length, 1);
   assert.equal(mock.areaLog.removed.length, 1, "late resolution tolerates an already removed area");
@@ -202,7 +202,7 @@ await scenario("late area creation cleans its ended attempt without resuming the
   mock.fire("entityLoad", { entity: markers[0] });
   await mock.advance(610);
   assert.equal(pending.length, 1);
-  assert.equal(markers[0].getDynamicProperty("lothlorien:loop_tries"), 1);
+  assert.equal(markers[0].getDynamicProperty("tel_lothlorien:loop_tries"), 1);
   assert.equal(tam.areas.size, 0);
   const [old] = pending;
   const ready = create(old.id, old.options);
@@ -229,7 +229,7 @@ await scenario("a pending creation rejection after timeout is consumed without r
   assert.equal(grep(/gave up:/).length, 1);
   assert.equal(grep(/could not remove ticking area/).length, 0);
   assert.equal(markersLeft(), markers.length);
-  assert.equal(world.getDynamicProperty("lothlorien:village_plans"), undefined);
+  assert.equal(world.getDynamicProperty("tel_lothlorien:village_plans"), undefined);
 });
 
 await scenario("cleanup failure is reported and pending completion retries only that owned area", async () => {
@@ -253,7 +253,7 @@ await scenario("cleanup failure is reported and pending completion retries only 
 });
 
 await scenario("rail_mender: waits for loaded corners, switches on the dropped fence links, removes itself; stays when the box never loads", async () => {
-  const FENCE = "lothlorien:mallorn_fence", MENDER = "lothlorien:rail_mender";
+  const FENCE = "tel_lothlorien:mallorn_fence", MENDER = "tel_lothlorien:rail_mender";
   mock.setBlocks((x, y, z) => (y === 70 && z === 0 && x >= 0 && x <= 2 ? FENCE : "minecraft:air"));
   const dim = mock.dimension();
   const e = mock.addEntity(MENDER, { x: 1.5, y: 70.5, z: 0.5 });
@@ -274,7 +274,7 @@ await scenario("rail_mender: waits for loaded corners, switches on the dropped f
 });
 
 await scenario("warden_replace: a template warden with engine movement is replaced once, a correct one is left", async () => {
-  const W = "lothlorien:elven_warden";
+  const W = "tel_lothlorien:elven_warden";
   const wrong = mock.addEntity(W, { x: 5.5, y: 70, z: 5.5 }, { components: { "minecraft:movement": { currentValue: 0.7 } }, nameTag: "Haldir" });
   const right = mock.addEntity(W, { x: 9.5, y: 70, z: 5.5 }, { components: { "minecraft:movement": { currentValue: 0.25 } } });
   mock.onSpawn = (e) => { e.components = { "minecraft:movement": { currentValue: 0.25 } }; };
@@ -285,7 +285,7 @@ await scenario("warden_replace: a template warden with engine movement is replac
   await mock.settle();
   assert.equal(wrong.isValid, false); assert.equal(right.isValid, true);
   assert.equal(mock.spawned.length, 1, "exactly one replacement (idempotent for the second event, and the fresh one is not replaced again)");
-  assert.equal(mock.spawned[0].entity.nameTag, "Haldir"); assert.equal(mock.spawned[0].opts.spawnEvent, "lothlorien:village_warden");
+  assert.equal(mock.spawned[0].entity.nameTag, "Haldir"); assert.equal(mock.spawned[0].opts.spawnEvent, "tel_lothlorien:village_warden");
 });
 // ---- civilian elves elf_village.js inside the planner run, the elf hurt handling in elven_warden.js ----
 const EL = await import(`${SRC}elf_rules.js`);
@@ -296,7 +296,7 @@ const cellKey = (loc) => `${Math.floor(loc.x)},${Math.floor(loc.y)},${Math.floor
 // synthetic posts at real deck cells of V2: the Loremaster and the reserves beside one marker, a home post beside each of `homes` other markers
 function addPosts(homes) {
   const n = f.markers.length, at = (i) => { const m = f.markers[Math.floor(i * n / 7)]; return { x: Math.floor(m[0]) + 0.5, y: Math.floor(m[1]), z: Math.floor(m[2]) + 0.5 }; };
-  const post = (kind, l) => mock.addEntity(POST, l, { components: { "minecraft:type_family": { getTypeFamilies: () => ["lothlorien_elf_post", `elf_post_${kind}`, "inanimate"] } } });
+  const post = (kind, l) => mock.addEntity(POST, l, { components: { "minecraft:type_family": { getTypeFamilies: () => ["tel_lothlorien_elf_post", `elf_post_${kind}`, "inanimate"] } } });
   const l0 = at(0), lore = post("loremaster", l0);
   const reserves = [1, 2, 3, 4].map((d) => post("reserve", { ...l0, x: l0.x + d }));
   const home = Array.from({ length: homes }, (_, i) => post("home", at(i + 1)));
@@ -321,7 +321,7 @@ await scenario("elves: the planner run turns the posts into the five professions
 });
 
 await scenario("elves: two neighbouring villages in one planner run each get a Loremaster and their own professions", async () => {
-  mock.setBlocks((x, y) => (y === 79 ? "lothlorien:mallorn_planks" : "minecraft:air"));
+  mock.setBlocks((x, y) => (y === 79 ? "tel_lothlorien:mallorn_planks" : "minecraft:air"));
   const mod = await loadScript("elf_village.js");
   const post = (kind, x, z) => mock.addEntity(POST, { x: x + 0.5, y: 80, z: z + 0.5 }, { components: { "minecraft:type_family": { getTypeFamilies: () => [`elf_post_${kind}`] } } });
   post("loremaster", 0, 0); post("loremaster", 120, 0);
@@ -334,11 +334,11 @@ await scenario("elves: two neighbouring villages in one planner run each get a L
 
 await scenario("harmony: elf and warden deeds count outside the forest, a deer outside costs nothing", async () => {
   const H = await import(`${SRC}harmony.js`), HG = await import(`${SRC}harmony_game.js`);
-  const player = mock.addEntity("minecraft:player", { x: 0, y: 70, z: 0 }), elf = mock.addEntity(ELF, { x: 1, y: 70, z: 1 }, { components: { "minecraft:type_family": { getTypeFamilies: () => [EL.ELF_FAMILY, "mob"] } } }), deer = mock.addEntity("lothlorien:deer", { x: 2, y: 70, z: 2 });
+  const player = mock.addEntity("minecraft:player", { x: 0, y: 70, z: 0 }), elf = mock.addEntity(ELF, { x: 1, y: 70, z: 1 }, { components: { "minecraft:type_family": { getTypeFamilies: () => [EL.ELF_FAMILY, "mob"] } } }), deer = mock.addEntity("tel_lothlorien:deer", { x: 2, y: 70, z: 2 });
   mock.players.push(player); const said = []; player.sendMessage = (m) => said.push(m); player.onScreenDisplay = { setActionBar() {} };
-  assert.equal(H.deedKindOf("lothlorien:deer", []), "animal", "sanity: a deer would be charged inside the forest");
+  assert.equal(H.deedKindOf("tel_lothlorien:deer", []), "animal", "sanity: a deer would be charged inside the forest");
   HG.startHarmony(() => false, "dbg");
-  const harmony = () => H.parse(player.getDynamicProperty("lothlorien:harmony")).harmony;
+  const harmony = () => H.parse(player.getDynamicProperty("tel_lothlorien:harmony")).harmony;
   const base = harmony();
   mock.fire("entityDie", { deadEntity: deer, damageSource: { damagingEntity: player } });
   assert.equal(harmony(), base, "a deer outside the forest: unchanged");
@@ -353,7 +353,7 @@ await scenario("harmony: inside the forest monsters and players the wardens hunt
   const fam = (list) => ({ components: { "minecraft:type_family": { getTypeFamilies: () => list } } });
   const player = mock.addEntity("minecraft:player", { x: 0, y: 70, z: 0 }), zombie = mock.addEntity("minecraft:zombie", { x: 1, y: 70, z: 1 }, fam(["zombie", "monster", "mob"]));
   const hated = mock.addEntity("minecraft:player", { x: 2, y: 70, z: 2 }, fam(["player"])), foe = mock.addEntity("minecraft:player", { x: 3, y: 70, z: 3 }, fam(["player"])), other = mock.addEntity("minecraft:player", { x: 4, y: 70, z: 4 }, fam(["player"]));
-  hated.setDynamicProperty("lothlorien:harmony", H.serialize({ harmony: -40, timer: 0 })); hated.addTag(HG.HATED_TAG); foe.addTag("lothlorien_elf_foe");
+  hated.setDynamicProperty("tel_lothlorien:harmony", H.serialize({ harmony: -40, timer: 0 })); hated.addTag(HG.HATED_TAG); foe.addTag("tel_lothlorien_elf_foe");
   for (const p of [player, hated, foe, other]) { p.sendMessage = () => {}; p.onScreenDisplay = { setActionBar() {} }; }
   HG.startHarmony(() => true, "dbg");
   const harmony = () => HG.harmonyOf(player).harmony;
@@ -391,7 +391,7 @@ await scenario("harmony: the status shows on triggers only (entering after 10 s 
   assert.equal(bars.length, 1, "back after a few seconds outside: not again");
   here = false; await mock.advance(240); here = true; await mock.advance(20);
   assert.equal(bars.length, 2, "back after more than 10 s outside");
-  const kill = () => mock.fire("entityDie", { deadEntity: mock.addEntity("lothlorien:deer", { x: 1, y: 70, z: 1 }), damageSource: { damagingEntity: player } });
+  const kill = () => mock.fire("entityDie", { deadEntity: mock.addEntity("tel_lothlorien:deer", { x: 1, y: 70, z: 1 }), damageSource: { damagingEntity: player } });
   kill();
   assert.equal(bars.length, 3, "a band change shows it"); assert.equal(band(), "uneasy");
   kill();
@@ -399,7 +399,7 @@ await scenario("harmony: the status shows on triggers only (entering after 10 s 
   kill();
   assert.equal(bars.length, 4, "the next deed within the hint gap: neither hint nor status");
   player.addTag("dbg");
-  HG.handleHarmonyEvent({ id: "lothlorien:harmony", message: "5" }, player);
+  HG.handleHarmonyEvent({ id: "tel_lothlorien:harmony", message: "5" }, player);
   assert.equal(bars.length, 4, "the debug readout keeps the action bar"); player.removeTag("dbg");
   mock.fire("playerSpawn", { player, initialSpawn: false }); await mock.advance(20);
   assert.equal(bars.length, 5, "a respawn in the forest shows it"); assert.equal(band(), "guest");
@@ -410,7 +410,7 @@ await scenario("harmony: the status shows on triggers only (entering after 10 s 
 await scenario("harmony: recovering into a better band over time shows the status, also outside the forest", async () => {
   const HG = await loadScript("harmony_game.js");
   const player = mock.addEntity("minecraft:player", { x: 0, y: 70, z: 0 });
-  player.setDynamicProperty("lothlorien:harmony", '{"harmony":-1,"timer":0}');
+  player.setDynamicProperty("tel_lothlorien:harmony", '{"harmony":-1,"timer":0}');
   mock.players.push(player); const said = []; player.sendMessage = (m) => said.push(m);
   const bars = []; player.onScreenDisplay = { setActionBar: (text) => bars.push(text) };
   HG.startHarmony(() => false, "dbg");
@@ -419,7 +419,7 @@ await scenario("harmony: recovering into a better band over time shows the statu
   await mock.advance(4 * 20);
   assert.equal(HG.harmonyOf(player).harmony, 0, "+1 after 120 s outside");
   assert.equal(bars.length, 1, "Uneasy -> Guest by time shows the status");
-  assert.equal(bars[0].rawtext[1].translate, "lothlorien.message.status.guest");
+  assert.equal(bars[0].rawtext[1].translate, "tel_lothlorien.message.status.guest");
   assert.ok(said.some((m) => JSON.stringify(m).includes("harmony.better.guest")), "with its chat line");
 });
 
@@ -437,7 +437,7 @@ await scenario("loop_marker.js: sliced() runs many inner steps per engine step, 
   await loadScript("loop_marker.js");
   mock.fire("entityLoad", { entity: markers[0] });
   await mock.settle();
-  for (const re of [/\(debug\) discovery lothlorien_village_-?\d+_-?\d+_\d+_1: \d+ chunks in \d+ ms/, /\(debug\) settle \d+ ms/, /\(debug\) plan\+build \d+ ms wall, \d+ ticks, \d+ inner steps, \d+ ms inside them, \d+ distinct reads, \d+ cells written/, /\(debug\) populate \d+ ms/]) assert.equal(grep(re).length, 1, String(re));
+  for (const re of [/\(debug\) discovery tel_lothlorien_village_-?\d+_-?\d+_\d+_1: \d+ chunks in \d+ ms/, /\(debug\) settle \d+ ms/, /\(debug\) plan\+build \d+ ms wall, \d+ ticks, \d+ inner steps, \d+ ms inside them, \d+ distinct reads, \d+ cells written/, /\(debug\) populate \d+ ms/]) assert.equal(grep(re).length, 1, String(re));
 });
 
 await scenario("loop_marker.js: sliced() records the slowest step's label, the most native reads in a step and the steps over the budget; each slice yields its slowest label", async () => {
@@ -459,12 +459,12 @@ await scenario("loop_marker.js: sliced() records the slowest step's label, the m
 });
 
 await scenario("rail connections: deferred player edits link moss and slabs, clear removed targets, and finish with no timer", async () => {
-  const F="lothlorien:mallorn_fence";
+  const F="tel_lothlorien:mallorn_fence";
   mock.setBlocks((x,y,z)=>y===70 && x===0 && z===0 ? F : "minecraft:air");
   const dim=mock.dimension();
   await loadScript("rail_mender.js");
   const put=(x,z,id)=>{const b=dim.getBlock({x,y:70,z});b.setType(id);mock.fire("playerPlaceBlock",{block:b,dimension:dim});};
-  put(1,0,"minecraft:moss_block"); put(0,1,"lothlorien:mallorn_slab");
+  put(1,0,"minecraft:moss_block"); put(0,1,"tel_lothlorien:mallorn_slab");
   await mock.settle();
   let st=dim.overrides.get("0,70,0").states;
   assert.equal(st["minecraft:connection_east"],true); assert.equal(st["minecraft:connection_south"],true);
@@ -477,8 +477,8 @@ await scenario("rail connections: deferred player edits link moss and slabs, cle
 
 await scenario("rail mender: duplicate marker events during a running scan do not launch a second scan", async () => {
   mock.stepsPerTick=1;
-  mock.setBlocks((x,y,z)=>y===70 && z===0 && x>=0 && x<20 ? "lothlorien:mallorn_fence" : "minecraft:air");
-  const e=mock.addEntity("lothlorien:rail_mender",{x:1,y:70,z:0});
+  mock.setBlocks((x,y,z)=>y===70 && z===0 && x>=0 && x<20 ? "tel_lothlorien:mallorn_fence" : "minecraft:air");
+  const e=mock.addEntity("tel_lothlorien:rail_mender",{x:1,y:70,z:0});
   const dim=mock.dimension(), get=dim.getBlocks.bind(dim);let scans=0;
   dim.getBlocks=(...args)=>{scans++;return get(...args);};
   await loadScript("rail_mender.js");mock.fire("entityLoad",{entity:e});
@@ -490,16 +490,16 @@ await scenario("rail mender: loaded corners do not hide an unloaded interior chu
   mock.strictLoading=true;
   const dim=mock.dimension();
   for(let x=-2;x<=1;x++)for(let z=-2;z<=1;z++)if(x!==0||z!==0)dim.alwaysLoaded.add(`${x},${z}`);
-  mock.setBlocks((x,y,z)=>x===0&&y===70&&z===0?"lothlorien:mallorn_fence":"minecraft:air");
+  mock.setBlocks((x,y,z)=>x===0&&y===70&&z===0?"tel_lothlorien:mallorn_fence":"minecraft:air");
   let scans=0;const get=dim.getBlocks.bind(dim);dim.getBlocks=(...args)=>{scans++;return get(...args);};
-  const e=mock.addEntity("lothlorien:rail_mender",{x:0,y:70,z:0});
+  const e=mock.addEntity("tel_lothlorien:rail_mender",{x:0,y:70,z:0});
   await loadScript("rail_mender.js");mock.fire("entityLoad",{entity:e});
   await mock.advance(40);assert.equal(scans,0);assert.equal(e.isValid,true);
   dim.alwaysLoaded.add("0,0");await mock.settle();assert.equal(scans,1);assert.equal(e.isValid,false);
 });
 
 await scenario("rail mender: edits in one tick share one repair timer and still mend the neighbours", async () => {
-  mock.setBlocks((x, y, z) => y === 70 && z === 0 && x >= 0 && x < 6 ? "lothlorien:mallorn_fence" : "minecraft:air");
+  mock.setBlocks((x, y, z) => y === 70 && z === 0 && x >= 0 && x < 6 ? "tel_lothlorien:mallorn_fence" : "minecraft:air");
   const dim = mock.dimension();
   await loadScript("rail_mender.js");
   const edit = x => mock.fire("playerPlaceBlock", { block: { location: { x, y: 70, z: 0 } }, dimension: dim });
@@ -533,7 +533,7 @@ await scenario("renown: the Harmony nudge comes from a Harmony change (no poll),
   system.runInterval = (...args) => { intervals++; return runInterval.apply(system, args); };
   try { HG.startHarmony(() => true, "dbg"); RG.startRenown(() => true); } finally { system.runInterval = runInterval; }
   assert.equal(intervals, 1, "one interval (the Harmony second tick); the Renown nudge no longer polls");
-  const setHarmony = (n) => HG.handleHarmonyEvent({ id: "lothlorien:harmony", message: String(n) }, player);
+  const setHarmony = (n) => HG.handleHarmonyEvent({ id: "tel_lothlorien:harmony", message: String(n) }, player);
   const nudges = () => said.filter((m) => m.includes("lore.harmony.ready_chat")).length;
   RG.renownOf(player).task = { kind: "lesson", id: "harmony", ready: false, since: 0 };
   setHarmony(1); RG.baselineHarmonyNudge(player); // the lesson was just taken at Harmony 1
@@ -551,8 +551,8 @@ await scenario("debug switch follows the debug tag after a reload: tagged player
   const getPlayers = world.getPlayers; world.getPlayers = (o) => mock.players.filter((p) => (o?.tags ?? []).every((t) => p.hasTag(t))); // the mock ignores the tag filter
   try {
     DBG.setVillageDebug(false); // a fresh script load: the module variable starts off
-    DBG.syncVillageDebug(world, "lothlorien_debug"); assert.equal(DBG.villageDebug(), false, "no tagged player: off");
-    player.addTag("lothlorien_debug"); DBG.syncVillageDebug(world, "lothlorien_debug");
+    DBG.syncVillageDebug(world, "tel_lothlorien_debug"); assert.equal(DBG.villageDebug(), false, "no tagged player: off");
+    player.addTag("tel_lothlorien_debug"); DBG.syncVillageDebug(world, "tel_lothlorien_debug");
     assert.equal(DBG.villageDebug(), true, "tagged player after a reload: planner debug lines on");
     const markers = setupV2(); await loadScript("loop_marker.js");
     mock.fire("entityLoad", { entity: markers[0] }); mock.fire("entityLoad", { entity: markers[0] }); await mock.settle();

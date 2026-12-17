@@ -263,7 +263,7 @@ PLANTS = {"elanor": elanor, "niphredil": niphredil, "athelas": athelas, "golden_
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "lothlorien_rp", "textures")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "lothlorien_rp", "textures", "tel", "lothlorien")
     os.makedirs(os.path.join(out, "blocks"), exist_ok=True)
     os.makedirs(os.path.join(out, "items"), exist_ok=True)
     for name, fn in PLANTS.items():

@@ -2,7 +2,7 @@
   "format_version": "1.12",
   "minecraft:recipe_furnace": {
     "description": {
-      "identifier": "lothlorien:furnace_venison"
+      "identifier": "tel_lothlorien:furnace_venison"
     },
     "tags": [
       "furnace",
@@ -10,7 +10,7 @@
       "campfire",
       "soul_campfire"
     ],
-    "input": "lothlorien:venison_raw",
-    "output": "lothlorien:venison_cooked"
+    "input": "tel_lothlorien:venison_raw",
+    "output": "tel_lothlorien:venison_cooked"
   }
 }

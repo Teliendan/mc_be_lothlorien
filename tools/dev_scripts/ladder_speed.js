@@ -1,11 +1,11 @@
-// DEV ONLY, not part of the pack. `/scriptevent lothlorien:ladder_speed` toggles an actionbar
+// DEV ONLY, not part of the pack. `/scriptevent tel_lothlorien:ladder_speed` toggles an actionbar
 // readout of the real vertical speed (blocks/s, mean of the last 40 ticks) while the player climbs a vanilla ladder
 // (isClimbing) or stands in an Elven rope, split by what the player holds: jump, forward, sneak or nothing.
 // Wire up: copy into lothlorien_bp/scripts/ and add `import "./ladder_speed.js";` to main.js (it subscribes itself).
 import { system, world } from "@minecraft/server";
 import { inRope } from "./elven_rope.js";
 
-const TAG = "lothlorien_ladder_speed";
+const TAG = "tel_lothlorien_ladder_speed";
 const WINDOW = 40;
 const samples = new Map(); // "player|source|input" -> last speeds
 const last = new Map(); // player id -> { y, active }
@@ -20,7 +20,7 @@ function input(player) {
 }
 
 system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
-  if (id !== "lothlorien:ladder_speed" || !sourceEntity) return;
+  if (id !== "tel_lothlorien:ladder_speed" || !sourceEntity) return;
   if (sourceEntity.hasTag(TAG)) sourceEntity.removeTag(TAG);
   else sourceEntity.addTag(TAG);
 });

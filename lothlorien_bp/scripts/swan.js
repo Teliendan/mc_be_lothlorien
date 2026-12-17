@@ -7,7 +7,7 @@ import { onEntity } from "./entity_events.js";
 import { judgeNatural } from "./entity_util.js";
 import { MIN_OPEN_WATER, SWAN_ID, WATER_TYPES, nearBiome, openWaterArea, surfaceAction } from "./swan_rules.js";
 
-// The spawn rule's herd event sets lothlorien:natural (/summon and eggs do not, so they always stay). The flag is cleared
+// The spawn rule's herd event sets tel_lothlorien:natural (/summon and eggs do not, so they always stay). The flag is cleared
 // after the roll, so a swan is judged once and not again on every chunk load.
 function judgeNaturalSpawn(swan, biome) {
   judgeNatural(swan, () => {

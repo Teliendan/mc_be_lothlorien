@@ -1,7 +1,7 @@
 // Elven rope (TECHNICAL_NOTES.md "Elven rope"): a stackable item that unrolls a rope on the side of a block, and the script that makes it
-// climbable. Rope pieces are the block `lothlorien:elven_rope` (state `lothlorien:face`) and its structure-only twin
-// `lothlorien:elven_rope_hanging` (state `minecraft:cardinal_direction`, same values: Bedrock rotates that state with a
-// rotated structure piece, but not the custom `lothlorien:face`). Both are one rope to every rule below.
+// climbable. Rope pieces are the block `tel_lothlorien:elven_rope` (state `tel_lothlorien:face`) and its structure-only twin
+// `tel_lothlorien:elven_rope_hanging` (state `minecraft:cardinal_direction`, same values: Bedrock rotates that state with a
+// rotated structure piece, but not the custom `tel_lothlorien:face`). Both are one rope to every rule below.
 //   - Using the rope on the side of a block hangs pieces in the clicked cell, downwards first, then upwards, one per
 //     item up to the stack. Using it on a piece extends that rope the same way (down from its bottom, then up).
 //   - Breaking any piece breaks the whole rope: every piece drops where it was broken. Losing the wall behind any
@@ -14,9 +14,9 @@ import { noteDeed } from "./deeds.js";
 import { readBlock } from "./deferred_use.js";
 import { swingArm } from "./swing.js";
 
-const ROPE_ID = "lothlorien:elven_rope";
-const FACE_STATE = "lothlorien:face";
-const HANGING_ID = "lothlorien:elven_rope_hanging";
+const ROPE_ID = "tel_lothlorien:elven_rope";
+const FACE_STATE = "tel_lothlorien:face";
+const HANGING_ID = "tel_lothlorien:elven_rope_hanging";
 const HANGING_STATE = "minecraft:cardinal_direction";
 const ROPE_IDS = new Set([ROPE_ID, HANGING_ID]);
 
@@ -241,7 +241,7 @@ function noteExplodedRope(dimension, { x, y, z }, face) {
 }
 
 system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
-  itemComponentRegistry.registerCustomComponent("lothlorien:rope", {
+  itemComponentRegistry.registerCustomComponent("tel_lothlorien:rope", {
     onUseOn({ source, block, blockFace, itemStack }) {
       if (repeatedUse(source, "elven_rope")) return;
       useRope(source, block, blockFace, itemStack);

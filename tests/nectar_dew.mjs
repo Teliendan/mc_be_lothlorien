@@ -10,7 +10,7 @@ test("nectar bloom fills only under Mallorn leaves, 1/7 per stage", () => {
   assert.equal(NR.nectarAfterTick(0, true, 0.2), 0, "dice fail");
   assert.equal(NR.nectarAfterTick(0, false, 0), 0, "no leaves above: stays dry");
   assert.equal(NR.nectarAfterTick(NR.MAX_NECTAR, true, 0), NR.MAX_NECTAR, "full stays full");
-  assert.ok(NR.MALLORN_LEAVES.has("lothlorien:mallorn_golden_leaves") && NR.MALLORN_LEAVES.has("lothlorien:mallorn_leaves"));
+  assert.ok(NR.MALLORN_LEAVES.has("tel_lothlorien:mallorn_golden_leaves") && NR.MALLORN_LEAVES.has("tel_lothlorien:mallorn_leaves"));
   assert.deepEqual([0.39, 0.4, 0.84, 0.85].map(NR.treeBloomCount), [0, 1, 1, 2]);
 });
 
@@ -28,8 +28,8 @@ test("morning dew window, chances and leaves-above scan", () => {
   assert.equal(DR.dewAfterTick(true, 500, 0, 0.18, no), false, "dew dries inside the window (r < 1/2 * f)");
   assert.equal(DR.dewAfterTick(true, 8000, 1, 0.99, yes), false, "dew dries outside the window");
   assert.equal(DR.dewAfterTick(false, 8000, 1, 0, yes), false, "no new dew by day");
-  assert.equal(DR.DEW_APPEAR["lothlorien:mallorn_leaf_carpet"], 1 / 8);
-  assert.equal(DR.DEW_APPEAR["lothlorien:mallorn_blossom"], 1 / 4);
+  assert.equal(DR.DEW_APPEAR["tel_lothlorien:mallorn_leaf_carpet"], 1 / 8);
+  assert.equal(DR.DEW_APPEAR["tel_lothlorien:mallorn_blossom"], 1 / 4);
   assert.equal(DR.DEW_DRY_MAX, 1 / 2);
   assert.equal(DR.DEW_LENGTH, 4000);
   assert.equal(DR.dawnShare(23000), 0);
@@ -74,25 +74,25 @@ test("Dew bottle fills drop by drop into a Bottle of morning dew", () => {
 
 test("nectar and dew content is wired (pack JSON)", () => {
   const bloom = readJson("../lothlorien_bp/blocks/nectar_bloom.json")["minecraft:block"];
-  assert.deepEqual(bloom.description.states["lothlorien:nectar"], [0, 1, 2, 3]);
+  assert.deepEqual(bloom.description.states["tel_lothlorien:nectar"], [0, 1, 2, 3]);
   assert.deepEqual(bloom.components["minecraft:placement_filter"].conditions[0].allowed_faces, ["down"]);
   const atlas = readJson("../lothlorien_rp/textures/terrain_texture.json").texture_data;
-  for (const s of [0, 1, 2, 3]) assert.ok(atlas[`lothlorien:nectar_bloom_${s}`], `bloom stage ${s} in the atlas`);
+  for (const s of [0, 1, 2, 3]) assert.ok(atlas[`tel_lothlorien:nectar_bloom_${s}`], `bloom stage ${s} in the atlas`);
   for (const name of ["mallorn_leaf_carpet", "mallorn_blossom"]) {
     const b = readJson(`../lothlorien_bp/blocks/${name}.json`)["minecraft:block"];
-    assert.deepEqual(b.description.states["lothlorien:dew"], [false, true]);
-    assert.ok("lothlorien:dew_cover" in b.components);
-    const dewy = b.permutations.find((p) => p.condition === "q.block_state('lothlorien:dew')");
+    assert.deepEqual(b.description.states["tel_lothlorien:dew"], [false, true]);
+    assert.ok("tel_lothlorien:dew_cover" in b.components);
+    const dewy = b.permutations.find((p) => p.condition === "q.block_state('tel_lothlorien:dew')");
     const tex = dewy.components["minecraft:material_instances"]["*"].texture;
-    assert.equal(tex, `lothlorien:${name}_dew`);
+    assert.equal(tex, `tel_lothlorien:${name}_dew`);
     assert.ok(atlas[tex], "dew texture in the atlas");
   }
   const recipe = readJson("../lothlorien_bp/recipes/miruvor.json")["minecraft:recipe_shaped"];
-  assert.equal(recipe.key.H.item, "lothlorien:mallorn_nectar", "Miruvor takes nectar, not honey");
+  assert.equal(recipe.key.H.item, "tel_lothlorien:mallorn_nectar", "Miruvor takes nectar, not honey");
   assert.equal(readJson("../lothlorien_bp/items/dew_bottle.json")["minecraft:item"].components["minecraft:durability"].max_durability, DR.DEW_DROPS);
   const agg = readJson("../lothlorien_bp/features/select_mallorn_tree_with_litter_feature.json")["minecraft:aggregate_feature"].features;
-  assert.ok(agg.indexOf("lothlorien:mallorn_blossom_scatter_feature") < agg.indexOf("lothlorien:mallorn_leaf_carpet_scatter_feature"), "blossoms before litter");
-  assert.ok(agg.includes("lothlorien:nectar_bloom_scatter_feature"));
+  assert.ok(agg.indexOf("tel_lothlorien:mallorn_blossom_scatter_feature") < agg.indexOf("tel_lothlorien:mallorn_leaf_carpet_scatter_feature"), "blossoms before litter");
+  assert.ok(agg.includes("tel_lothlorien:nectar_bloom_scatter_feature"));
 });
 
 finish();

@@ -6,8 +6,8 @@ import * as nectarRules from '../../lothlorien_bp/scripts/nectar_rules.js';
 import * as worldUtil from '../../lothlorien_bp/scripts/world_util.js';
 import { SUPPORT_POLICIES } from '../../lothlorien_bp/scripts/support_policies.js';
 import { message } from '../../lothlorien_bp/scripts/messages.js';
-const GLASS = 'minecraft:glass_bottle', BOTTLE = 'lothlorien:bottle_of_fireflies', FLY = 'lothlorien:firefly';
-const ROPE = 'lothlorien:elven_rope', HANGING = 'lothlorien:elven_rope_hanging', DEW = 'lothlorien:dew_bottle';
+const GLASS = 'minecraft:glass_bottle', BOTTLE = 'tel_lothlorien:bottle_of_fireflies', FLY = 'tel_lothlorien:firefly';
+const ROPE = 'tel_lothlorien:elven_rope', HANGING = 'tel_lothlorien:elven_rope_hanging', DEW = 'tel_lothlorien:dew_bottle';
 let serial = 0;
 const read = path => JSON.parse(readFileSync(new URL('../../lothlorien_bp/' + path, import.meta.url)));
 const permutation = (id, states = {}) => ({ type: { id }, getState: k => states[k], getAllStates: () => ({ ...states }),
@@ -117,7 +117,7 @@ async function createWorld() {
     // The native interaction succeeded (glass bottle, use_item false): the after event sees the unchanged hand.
     catch(p, target) { const event = { player: p, beforeItemStack: p.held.clone(), itemStack: p.held.clone(), target };
       subscribers.entity.forEach(fn => fn(event)); subscribers.afterEntity.forEach(fn => fn(event)); return event; },
-    useRope(p, target, face = 'North', item = p.held.clone()) { components.get('lothlorien:rope').onUseOn({ source: p, block: target, blockFace: face, itemStack: item }); },
+    useRope(p, target, face = 'North', item = p.held.clone()) { components.get('tel_lothlorien:rope').onUseOn({ source: p, block: target, blockFace: face, itemStack: item }); },
     flush() { repeats.clear(); while (queue.length) queue.shift()(); },
     unreadable(fn) { unreadable = fn; }, failWrite(fn) { failWrite = fn; }, badSound() { soundFails = true; }, badDeed() { deedFails = true; },
     afterWrite(fn) { afterWrite = fn; },

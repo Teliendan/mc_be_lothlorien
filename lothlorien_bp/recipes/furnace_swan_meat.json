@@ -2,7 +2,7 @@
   "format_version": "1.12",
   "minecraft:recipe_furnace": {
     "description": {
-      "identifier": "lothlorien:furnace_swan_meat"
+      "identifier": "tel_lothlorien:furnace_swan_meat"
     },
     "tags": [
       "furnace",
@@ -10,7 +10,7 @@
       "campfire",
       "soul_campfire"
     ],
-    "input": "lothlorien:swan_meat_raw",
-    "output": "lothlorien:swan_meat_cooked"
+    "input": "tel_lothlorien:swan_meat_raw",
+    "output": "tel_lothlorien:swan_meat_cooked"
   }
 }

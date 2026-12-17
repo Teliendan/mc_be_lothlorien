@@ -2,95 +2,95 @@
   "format_version": "1.21.40",
   "minecraft:single_block_feature": {
     "description": {
-      "identifier": "lothlorien:niphredil_feature"
+      "identifier": "tel_lothlorien:niphredil_feature"
     },
     "places_block": [
       {
         "block": {
-          "name": "lothlorien:niphredil",
+          "name": "tel_lothlorien:niphredil",
           "states": {
-            "lothlorien:on_grass": true,
-            "lothlorien:spot": 0
+            "tel_lothlorien:on_grass": true,
+            "tel_lothlorien:spot": 0
           }
         },
         "weight": 1
       },
       {
         "block": {
-          "name": "lothlorien:niphredil",
+          "name": "tel_lothlorien:niphredil",
           "states": {
-            "lothlorien:on_grass": true,
-            "lothlorien:spot": 1
+            "tel_lothlorien:on_grass": true,
+            "tel_lothlorien:spot": 1
           }
         },
         "weight": 1
       },
       {
         "block": {
-          "name": "lothlorien:niphredil",
+          "name": "tel_lothlorien:niphredil",
           "states": {
-            "lothlorien:on_grass": true,
-            "lothlorien:spot": 2
+            "tel_lothlorien:on_grass": true,
+            "tel_lothlorien:spot": 2
           }
         },
         "weight": 1
       },
       {
         "block": {
-          "name": "lothlorien:niphredil",
+          "name": "tel_lothlorien:niphredil",
           "states": {
-            "lothlorien:on_grass": true,
-            "lothlorien:spot": 3
+            "tel_lothlorien:on_grass": true,
+            "tel_lothlorien:spot": 3
           }
         },
         "weight": 1
       },
       {
         "block": {
-          "name": "lothlorien:niphredil",
+          "name": "tel_lothlorien:niphredil",
           "states": {
-            "lothlorien:on_grass": true,
-            "lothlorien:spot": 4
+            "tel_lothlorien:on_grass": true,
+            "tel_lothlorien:spot": 4
           }
         },
         "weight": 1
       },
       {
         "block": {
-          "name": "lothlorien:niphredil",
+          "name": "tel_lothlorien:niphredil",
           "states": {
-            "lothlorien:on_grass": true,
-            "lothlorien:spot": 5
+            "tel_lothlorien:on_grass": true,
+            "tel_lothlorien:spot": 5
           }
         },
         "weight": 1
       },
       {
         "block": {
-          "name": "lothlorien:niphredil",
+          "name": "tel_lothlorien:niphredil",
           "states": {
-            "lothlorien:on_grass": true,
-            "lothlorien:spot": 6
+            "tel_lothlorien:on_grass": true,
+            "tel_lothlorien:spot": 6
           }
         },
         "weight": 1
       },
       {
         "block": {
-          "name": "lothlorien:niphredil",
+          "name": "tel_lothlorien:niphredil",
           "states": {
-            "lothlorien:on_grass": true,
-            "lothlorien:spot": 7
+            "tel_lothlorien:on_grass": true,
+            "tel_lothlorien:spot": 7
           }
         },
         "weight": 1
       },
       {
         "block": {
-          "name": "lothlorien:niphredil",
+          "name": "tel_lothlorien:niphredil",
           "states": {
-            "lothlorien:on_grass": true,
-            "lothlorien:spot": 8
+            "tel_lothlorien:on_grass": true,
+            "tel_lothlorien:spot": 8
           }
         },
         "weight": 1

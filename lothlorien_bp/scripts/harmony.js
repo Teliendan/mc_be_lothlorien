@@ -21,7 +21,7 @@ export const BANDS = ["hated", "shunned", "uneasy", "guest", "friend"]; // worst
 // Runtime player tag of each band (harmony_game.js keeps exactly the current band's tag on the player; Guest has none).
 // Entity filters read them: wildlife flight distances (entities/*.json), the wardens, the unicorn's lure. A tag string is
 // also written into the generated entity files (tools/wildlife_wariness.py), and tests compare the two.
-export const BAND_TAGS = { friend: "lothlorien_friend", uneasy: "lothlorien_uneasy", shunned: "lothlorien_shunned", hated: "lothlorien_hated" };
+export const BAND_TAGS = { friend: "tel_lothlorien_friend", uneasy: "tel_lothlorien_uneasy", shunned: "tel_lothlorien_shunned", hated: "tel_lothlorien_hated" };
 
 // Recovery: +1 per this many seconds without a deed; outside the forest slower and only up to 0.
 export const RECOVER_SECONDS_INSIDE = 60;
@@ -134,7 +134,7 @@ export function tick(state, inside, dt) {
   if (state.harmony >= limit) state.timer = 0; // nothing to recover: no credit piles up
 }
 
-// Chat keys (without the "lothlorien.message." prefix) for a harmony change, in the order they are sent.
+// Chat keys (without the "tel_lothlorien.message." prefix) for a harmony change, in the order they are sent.
 // Friend gained / lost are their own lines; every other band change has one line per direction.
 export function changeMessages(from, to) {
   const a = bandOf(from), b = bandOf(to);

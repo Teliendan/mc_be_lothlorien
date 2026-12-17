@@ -12,7 +12,7 @@ function player() {
   mock.players.push(p);
   return p;
 }
-const expected = WELCOME_KEYS.map((key) => `lothlorien.message.${key}`);
+const expected = WELCOME_KEYS.map((key) => `tel_lothlorien.message.${key}`);
 
 let failures = 0;
 async function scenario(name, fn) {

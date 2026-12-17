@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.lothlorien.deer.walk": {
+    "animation.tel_lothlorien.deer.walk": {
       "loop": true,
       "anim_time_update": "query.modified_distance_moved",
       "bones": {
@@ -42,7 +42,7 @@
         }
       }
     },
-    "animation.lothlorien.deer.run": {
+    "animation.tel_lothlorien.deer.run": {
       "loop": true,
       "anim_time_update": "query.modified_distance_moved",
       "bones": {
@@ -102,7 +102,7 @@
         }
       }
     },
-    "animation.lothlorien.deer.idle": {
+    "animation.tel_lothlorien.deer.idle": {
       "loop": true,
       "bones": {
         "ear_l": {
@@ -135,7 +135,7 @@
         }
       }
     },
-    "animation.lothlorien.deer.look_at_target": {
+    "animation.tel_lothlorien.deer.look_at_target": {
       "loop": true,
       "bones": {
         "head_joint": {

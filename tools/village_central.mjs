@@ -16,7 +16,7 @@ import {
 } from "./village_dress.mjs";
 import { makeRandom } from "../lothlorien_bp/scripts/mallorn_tree.js";
 
-const L = "lothlorien:", M = "minecraft:";
+const L = "tel_lothlorien:", M = "minecraft:";
 export const HALL_ROWS = [7, 7, 7, 7, 7, 6, 6, 4]; // |z| -> half width in x: 15 x 15, corners cut in 2-cell steps (the walk ring at Chebyshev 5 needs all its 8-neighbours: Chebyshev 6 square stays)
 export const HALL_BAY = (x, z) => x >= 8 && x <= 9 && Math.abs(z) <= 2; // the lookout bay, 5 wide, 2 deep, on the east side (over the east bridgehead)
 export const COURT_ROWS = SHAPES.octagon23;
@@ -149,7 +149,7 @@ export function buildHall(ctx) {
   const candles = [[0, -6], [-6, 0], [2, 6], [6, -2], [6, 2]];
   for (const [x, z] of candles) if (isFloor(x, z) && can(x, Y(1), z)) put(x, Y(1), z, candle(3));
   // golden leaf knots on three ribs of the crest (review 2026-10-15: froglights here read as bare white cubes on top of the dome), banners on four posts looking inward
-  for (const [x, z] of [[0, -4], [-4, 0], [4, 0]]) blocks.set(key(x, Y(5), z), { name: "lothlorien:mallorn_golden_leaves", states: {} });
+  for (const [x, z] of [[0, -4], [-4, 0], [4, 0]]) blocks.set(key(x, Y(5), z), { name: "tel_lothlorien:mallorn_golden_leaves", states: {} });
   // four banners on Hall rim posts looking inward (review 2026-10-16: a little more on the upper floor): the original design on three, one light blue
   [[-4, -7, [0, 1], BANNERS.watch], [4, -7, [0, 1], minorBanner(rnd)], [-4, 7, [0, -1], BANNERS.watch], [4, 7, [0, -1], BANNERS.watch]].forEach(([px, pz, d, spec]) => { if (soft(px + d[0], Y(3), pz + d[1], wallBanner(d, spec))) info.banners++; });
   for (const [x, z] of [[-2, -7], [2, -7], [-7, -2], [-7, 2]]) if (nameAt(x, Y(1), z) === RAIL && can(x, Y(2), z)) put(x, Y(2), z, jar()); // firefly jars on the rim rails

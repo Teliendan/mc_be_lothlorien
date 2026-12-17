@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.mallorn_button_ew",
+        "identifier": "geometry.tel_lothlorien.mallorn_button_ew",
         "texture_width": 16,
         "texture_height": 16
       },

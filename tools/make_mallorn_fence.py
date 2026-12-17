@@ -116,7 +116,7 @@ def main():
     bones = [{"name": "post", "pivot": [0, 0, 0], "cubes": post_cubes()}]
     for name, k in SIDES.items():
         bones.append({"name": name, "pivot": [0, 0, 0], "cubes": [turn(c, k) for c in north_rails()]})
-    fence = geometry("geometry.lothlorien.mallorn_fence", bones)
+    fence = geometry("geometry.tel_lothlorien.mallorn_fence", bones)
     # sanity: each side's rails lie on its own side of the post (geo x is mirrored: world east = geo -x)
     expect = {"north_rails": (None, -1), "south_rails": (None, 1), "west_rails": (1, None), "east_rails": (-1, None)}
     for b in bones[1:]:
@@ -141,7 +141,7 @@ def main():
     for y in RAIL_Y:
         rise = 4 * T22
         icon_rails += [seg(-4, y + 1, 0, y + 1 + rise), seg(4, y + 1, 0, y + 1 + rise)]
-    carried = geometry("geometry.lothlorien.mallorn_fence_carried",
+    carried = geometry("geometry.tel_lothlorien.mallorn_fence_carried",
                        [{"name": "posts", "pivot": [0, 0, 0], "cubes": icon_posts},
                         {"name": "rails", "pivot": [0, 0, 0], "cubes": icon_rails}], transforms)
 

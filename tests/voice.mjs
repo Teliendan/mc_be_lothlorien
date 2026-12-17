@@ -23,13 +23,13 @@ test("voice: one neutral sound event per pool, every text equally likely, files 
     assert.ok(def, pool);
     assert.equal(def.category, "neutral");
     const members = lines.filter((l) => l.pools.includes(pool));
-    assert.deepEqual(def.sounds.map((s) => s.name), members.map((l) => `sounds/voice/lothlorien/${l.file}`));
+    assert.deepEqual(def.sounds.map((s) => s.name), members.map((l) => `sounds/tel/lothlorien/voice/${l.file}`));
     const perText = {};
     def.sounds.forEach((s, i) => { perText[members[i].sindarin] = (perText[members[i].sindarin] ?? 0) + s.weight; });
     assert.equal(new Set(Object.values(perText)).size, 1, `${pool}: ${JSON.stringify(perText)}`);
   }
-  assert.equal(Object.keys(defs).filter((k) => k.startsWith("lothlorien.voice.")).length, V.POOLS.length);
-  const dir = new URL("../lothlorien_rp/sounds/voice/lothlorien/", import.meta.url);
+  assert.equal(Object.keys(defs).filter((k) => k.startsWith("tel_lothlorien.voice.")).length, V.POOLS.length);
+  const dir = new URL("../lothlorien_rp/sounds/tel/lothlorien/voice/", import.meta.url);
   assert.deepEqual(readdirSync(dir).sort(), lines.map((l) => `${l.file}.ogg`).sort());
   for (const l of lines) {
     const shipped = readFileSync(new URL(`${l.file}.ogg`, dir));
@@ -38,7 +38,7 @@ test("voice: one neutral sound event per pool, every text equally likely, files 
 });
 
 test("voice: native haggle.yes on the elf plays trade_positive at natural pitch; script never plays it", () => {
-  const elf = readJson("../lothlorien_rp/sounds.json").entity_sounds.entities["lothlorien:elf"];
+  const elf = readJson("../lothlorien_rp/sounds.json").entity_sounds.entities["tel_lothlorien:elf"];
   assert.equal(elf.events["haggle.yes"].sound, V.soundIdOf("trade_positive"));
   assert.equal(elf.events["haggle.yes"].pitch, 1.0);
   assert.equal(elf.events.haggle, undefined);

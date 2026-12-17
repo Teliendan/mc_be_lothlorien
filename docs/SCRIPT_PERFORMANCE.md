@@ -60,13 +60,13 @@ Callback load is light and bounded (about 20 timer callbacks per second per play
 
 ### Random-tick callbacks (counts are estimates: callbacks per second = blocks of that kind in range / mean random-tick interval)
 
-Dew cover (`dew.js`), corn (`crop.js`), saplings (`trees.js`), Great Mallorn sprout (`great_mallorn.js`), nectar bloom (`nectar.js`), fence gate (`lothlorien:gate_wall`, `blocks.js`), decaying Mallorn leaf (`trees.js`, only the two short-lived decay permutations).
+Dew cover (`dew.js`), corn (`crop.js`), saplings (`trees.js`), Great Mallorn sprout (`great_mallorn.js`), nectar bloom (`nectar.js`), fence gate (`tel_lothlorien:gate_wall`, `blocks.js`), decaying Mallorn leaf (`trees.js`, only the two short-lived decay permutations).
 Chrysalis: one native `minecraft:tick` every 3-7 minutes per unpaused chrysalis (one callback, no loop); paused ones have no timer. Leaves have no random tick (decay is event-driven, with no memo on leaves). The next DIAG build should report callbacks per minute per component id to replace the estimates.
 
 ## Owner decisions
 
 - **No thinning of ambient creatures.** Density limits allow 10 butterflies + 10 songbirds + 6 fireflies + 8 deer + 6 squirrels + 4 wardens + 3 swans near one player (26 flying pathfinders, all despawn by distance). Rejected route: lower the three flier limits.
-- **Dew waits for numbers.** `lothlorien:dew_cover` random ticks flip the `dew` state on leaf litter and blossoms in every ticking forest chunk; each flip is a block update (client mesh rebuild, chunk saved). At most 26 flips a minute were seen on the tablet in the second half of a dawn;
+- **Dew waits for numbers.** `tel_lothlorien:dew_cover` random ticks flip the `dew` state on leaf litter and blossoms in every ticking forest chunk; each flip is a block update (client mesh rebuild, chunk saved). At most 26 flips a minute were seen on the tablet in the second half of a dawn;
   a full dawn after a night is unmeasured. Candidate fix: dew formed only near players via a fixed daily pattern revealed near them (a plain radius would leave ground ahead of a walking player without dew, because dew builds up over minutes).
 - **Plates keep the 4-tick query**, the action bar is left as it is (the vanilla HUD screen fades it over 3 s with no hold time, so a 2 s resend could show a dip; only an in-game measurement would justify a change).
 - **The mender must also repair jigsaw seams**, so fence repair is not limited to changed cells; smaller discovery areas not done.

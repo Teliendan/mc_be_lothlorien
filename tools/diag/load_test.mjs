@@ -19,21 +19,21 @@ for (const cb of subs["after.worldLoad"] ?? []) cb({});
 let tod = 12000;
 world.getTimeOfDay = () => tod;
 const fakePlayers = () => [{ name: "T", location: { x: 1, y: 64, z: 2 }, dimension: { getBiome: () => ({ id: "minecraft:forest" }), getEntities: () => Array.from({ length: 38 }, () => ({ typeId: "x" })) } }];
-const dewBlock = { typeId: "lothlorien:leaf_litter", location: { x: 0, y: 64, z: 0 }, setPermutation() {}, permutation: { getState: () => true, withState: () => ({}) } };
-for (let i = 0; i < 3; i++) comps["lothlorien:dew_cover"].onRandomTick({ block: dewBlock, dimension: {} });
-for (let i = 0; i < 4; i++) for (const cb of subs["after.entitySpawn"] ?? []) cb({ entity: { typeId: i < 3 ? "minecraft:bee" : "lothlorien:firefly" } });
+const dewBlock = { typeId: "tel_lothlorien:leaf_litter", location: { x: 0, y: 64, z: 0 }, setPermutation() {}, permutation: { getState: () => true, withState: () => ({}) } };
+for (let i = 0; i < 3; i++) comps["tel_lothlorien:dew_cover"].onRandomTick({ block: dewBlock, dimension: {} });
+for (let i = 0; i < 4; i++) for (const cb of subs["after.entitySpawn"] ?? []) cb({ entity: { typeId: i < 3 ? "minecraft:bee" : "tel_lothlorien:firefly" } });
 for (const cb of subs["before.entityRemove"] ?? []) cb({ removedEntity: {} });
 const tick = () => { system.currentTick++; clock += 50; for (const [fn, n] of intervals) if (system.currentTick % n === 0) { try { fn(); } catch (e) { errors.push("interval: " + e); } } };
 for (let i = 0; i < 5; i++) tick();
 // a leaf break whose decay bookkeeping "takes" 3 s: must be timed and named as the slowest call
-const leaf = comps["lothlorien:leaves"];
+const leaf = comps["tel_lothlorien:leaves"];
 let touched = false;
 const dim = new Proxy({}, { get: (t, k) => { touched = true; if (k === "id") { clock += 3000; return "minecraft:overworld"; } return undefined; } });
 try { leaf.onBreak({ block: { location: { x: 0, y: 64, z: 0 } }, dimension: dim }); } catch (e) { errors.push("onBreak: " + e); }
 tick(); tick();
 // script freeze: a crop random tick that "takes" 3 s
 const slow = new Proxy({}, { get: () => { clock += 3000; throw new Error("x"); } });
-try { comps["lothlorien:crop"].onRandomTick({ block: slow, dimension: slow }); } catch {}
+try { comps["tel_lothlorien:crop"].onRandomTick({ block: slow, dimension: slow }); } catch {}
 tick(); tick(); tick();
 // engine freeze: 2.5 s with no script work
 clock += 2500; tick(); tick(); tick();

@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:mallorn_heartwood_button",
+      "identifier": "tel_lothlorien:mallorn_heartwood_button",
       "menu_category": {
         "category": "items",
         "group": "minecraft:itemGroup.name.buttons"
@@ -10,7 +10,7 @@
     },
     "components": {
       "minecraft:block_placer": {
-        "block": "lothlorien:mallorn_heartwood_button",
+        "block": "tel_lothlorien:mallorn_heartwood_button",
         "aligned_placement": false,
         "replace_block_item": true
       },

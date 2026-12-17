@@ -12,7 +12,7 @@ Deterministic: every feature is data below. Re-running overwrites the output fil
 
   python -B tools/make_mallorn_wood.py [OUT_DIR]
 
-OUT_DIR defaults to lothlorien_rp/textures/blocks (installs); pass a temp folder to try changes.
+OUT_DIR defaults to lothlorien_rp/textures/tel/lothlorien/blocks (installs); pass a temp folder to try changes.
 """
 import argparse
 import math
@@ -315,7 +315,7 @@ def main():
     ap.add_argument("out", nargs="?", help="textures folder (default: the pack's lothlorien_rp/textures)")
     a = ap.parse_args()
     here = os.path.dirname(os.path.abspath(__file__))
-    pack = os.path.join(here, "..", "lothlorien_rp", "textures")
+    pack = os.path.join(here, "..", "lothlorien_rp", "textures", "tel", "lothlorien")
     out = a.out or pack
     for sub in ("blocks", "items"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)

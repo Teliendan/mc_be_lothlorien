@@ -2,20 +2,20 @@
 // Grass stays (the design keeps plain grass); flowers are ours. Athelas is scarce on purpose.
 export const BONEMEAL_TABLE = [
   ["minecraft:short_grass", 58],
-  ["lothlorien:elanor", 14],
-  ["lothlorien:niphredil", 12],
+  ["tel_lothlorien:elanor", 14],
+  ["tel_lothlorien:niphredil", 12],
   ["minecraft:fern", 6],
-  ["lothlorien:golden_fern", 8],
-  ["lothlorien:athelas", 4],
+  ["tel_lothlorien:golden_fern", 8],
+  ["tel_lothlorien:athelas", 4],
 ];
 
 // Bone meal on one of our plants grows more of the same, like vanilla flowers: this many placement tries
 // around it (a try fails on anything but grass with air above). Athelas gets fewer on purpose.
 export const SPREAD_TRIES = {
-  "lothlorien:elanor": 4,
-  "lothlorien:niphredil": 4,
-  "lothlorien:golden_fern": 4,
-  "lothlorien:athelas": 2,
+  "tel_lothlorien:elanor": 4,
+  "tel_lothlorien:niphredil": 4,
+  "tel_lothlorien:golden_fern": 4,
+  "tel_lothlorien:athelas": 2,
 };
 
 // r in [0, 1)
@@ -31,7 +31,7 @@ export function pickWeighted(table, r) {
 
 // Where a plant stands in its cell, like vanilla's per-position flower offset: 0 = centre, 1-8 = moved (the shifts are
 // in tools/make_flower_spots.py, the same count). From x and z only, so a plant broken and set again stands as before.
-export const SPOT = "lothlorien:spot";
+export const SPOT = "tel_lothlorien:spot";
 export const SPOTS = 9;
 export function spotAt(x, z) {
   let h = Math.imul(x, 73856093) ^ Math.imul(z, 19349663);

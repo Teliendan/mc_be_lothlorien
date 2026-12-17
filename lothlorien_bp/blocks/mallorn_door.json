@@ -2,17 +2,17 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "lothlorien:mallorn_door",
+      "identifier": "tel_lothlorien:mallorn_door",
       "states": {
-        "lothlorien:open": [
+        "tel_lothlorien:open": [
           false,
           true
         ],
-        "lothlorien:hinge_right": [
+        "tel_lothlorien:hinge_right": [
           false,
           true
         ],
-        "lothlorien:powered": [
+        "tel_lothlorien:powered": [
           false,
           true
         ]
@@ -55,10 +55,10 @@
         "particle_count": 48
       },
       "minecraft:map_color": "#c7c7c7",
-      "minecraft:geometry": "geometry.lothlorien.mallorn_door_bottom",
+      "minecraft:geometry": "geometry.tel_lothlorien.mallorn_door_bottom",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lothlorien:mallorn_door_bottom",
+          "texture": "tel_lothlorien:mallorn_door_bottom",
           "render_method": "alpha_test_single_sided"
         }
       },
@@ -97,21 +97,21 @@
       "minecraft:precipitation_interactions": {
         "precipitation_behavior": "obstruct_rain"
       },
-      "lothlorien:door": {
-        "block_state": "lothlorien:open",
+      "tel_lothlorien:door": {
+        "block_state": "tel_lothlorien:open",
         "enable_sound": "open.wooden_door",
         "disable_sound": "close.wooden_door"
       },
       "minecraft:redstone_consumer": {
         "min_power": 0
       },
-      "lothlorien:redstone_toggle": {
-        "open_state": "lothlorien:open",
-        "powered_state": "lothlorien:powered",
+      "tel_lothlorien:redstone_toggle": {
+        "open_state": "tel_lothlorien:open",
+        "powered_state": "tel_lothlorien:powered",
         "enable_sound": "open.wooden_door",
         "disable_sound": "close.wooden_door"
       },
-      "lothlorien:motion_support": {},
+      "tel_lothlorien:motion_support": {},
       "minecraft:neighbor_change": {
         "neighbor_directions": [
           "down"
@@ -136,77 +136,29 @@
       {
         "condition": "q.block_state('minecraft:multi_block_part') == 1",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_door_top",
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_door_top",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lothlorien:mallorn_door_top",
+              "texture": "tel_lothlorien:mallorn_door_top",
               "render_method": "alpha_test_single_sided"
             }
           }
         }
       },
       {
-        "condition": "q.block_state('minecraft:multi_block_part') == 0 && q.block_state('lothlorien:hinge_right')",
+        "condition": "q.block_state('minecraft:multi_block_part') == 0 && q.block_state('tel_lothlorien:hinge_right')",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_door_bottom_mirror"
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_door_bottom_mirror"
         }
       },
       {
-        "condition": "q.block_state('minecraft:multi_block_part') == 1 && q.block_state('lothlorien:hinge_right')",
+        "condition": "q.block_state('minecraft:multi_block_part') == 1 && q.block_state('tel_lothlorien:hinge_right')",
         "components": {
-          "minecraft:geometry": "geometry.lothlorien.mallorn_door_top_mirror"
+          "minecraft:geometry": "geometry.tel_lothlorien.mallorn_door_top_mirror"
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('lothlorien:open') && !q.block_state('lothlorien:hinge_right')",
-        "components": {
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              270,
-              0
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('lothlorien:open') && q.block_state('lothlorien:hinge_right')",
-        "components": {
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              90,
-              0
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && !q.block_state('lothlorien:open')",
-        "components": {
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              180,
-              0
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('lothlorien:open') && !q.block_state('lothlorien:hinge_right')",
-        "components": {
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              90,
-              0
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('lothlorien:open') && q.block_state('lothlorien:hinge_right')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('tel_lothlorien:open') && !q.block_state('tel_lothlorien:hinge_right')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -218,7 +170,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('tel_lothlorien:open') && q.block_state('tel_lothlorien:hinge_right')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -230,7 +182,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('lothlorien:open') && q.block_state('lothlorien:hinge_right')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && !q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -242,7 +194,19 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && !q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('tel_lothlorien:open') && !q.block_state('tel_lothlorien:hinge_right')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('tel_lothlorien:open') && q.block_state('tel_lothlorien:hinge_right')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -254,7 +218,19 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('lothlorien:open') && !q.block_state('lothlorien:hinge_right')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && !q.block_state('tel_lothlorien:open')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('tel_lothlorien:open') && q.block_state('tel_lothlorien:hinge_right')",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -266,7 +242,31 @@
         }
       },
       {
-        "condition": "q.block_state('lothlorien:open')",
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && !q.block_state('tel_lothlorien:open')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('tel_lothlorien:open') && !q.block_state('tel_lothlorien:hinge_right')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tel_lothlorien:open')",
         "components": {
           "minecraft:collision_box": false
         }

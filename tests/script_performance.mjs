@@ -39,7 +39,7 @@ function engine() {
     const dimension = { id, getEntities({ type }) {
       queries++;
       return [...entities.values()].filter(e => e.isValid && e.dimension === dimension && e.typeId === type);
-    }, getBlock(p) { reads++; return { typeId: dimension.rope ? "lothlorien:elven_rope" : p.y < 0 ? "minecraft:stone" : "minecraft:air",
+    }, getBlock(p) { reads++; return { typeId: dimension.rope ? "tel_lothlorien:elven_rope" : p.y < 0 ? "minecraft:stone" : "minecraft:air",
       isAir: p.y >= 0, isLiquid: false, isWaterlogged: false, y: Math.floor(p.y) }; },
     getTopmostBlock(p) { return this.getBlock({ x: p.x, y: -1, z: p.z }); }, // the stone floor ends at y -1
     getBlockFromRay(from, direction, { maxDistance = 64 } = {}) { // vertical rays only: stone below y 0 (Block members of server 2.8.0, no isSolid)
@@ -69,8 +69,8 @@ function engine() {
       }, hasTag: tag => e.tag === tag, sendMessage() {}, getGameMode: () => "survival",
       triggerEvent(name) {
         e.events.push(name);
-        if (name === "lothlorien:guide_start") properties.set("lothlorien:guiding", true);
-        if (name === "lothlorien:guide_end") properties.set("lothlorien:guiding", false);
+        if (name === "tel_lothlorien:guide_start") properties.set("tel_lothlorien:guiding", true);
+        if (name === "tel_lothlorien:guide_end") properties.set("tel_lothlorien:guiding", false);
       }, remove() { e.isValid = false; entities.delete(e.id); }, teleport(p) { e.location = p; } };
     entities.set(e.id, e); return e;
   }
@@ -123,14 +123,14 @@ const common = h => ({ system: h.system, world: h.world, onEntity: (h.onEntity ?
   h.advance(400);
   assert.deepEqual(deer.events, [], "a band never reaches the animal through script");
   assert.equal(h.queries, 6, "no recurring entity queries");
-  deer.setProperty("lothlorien:guiding", true); h.advance(40);
-  assert.ok(!deer.events.includes("lothlorien:guide_end"), "only the types that guide are released, and only when they load");
+  deer.setProperty("tel_lothlorien:guiding", true); h.advance(40);
+  assert.ok(!deer.events.includes("tel_lothlorien:guide_end"), "only the types that guide are released, and only when they load");
   for (const type of [guideRules.WHITE_DEER_ID, deerRules.SQUIRREL_ID]) {
-    const orphan = h.entity(type, dim); orphan.setProperty("lothlorien:guiding", true);
+    const orphan = h.entity(type, dim); orphan.setProperty("tel_lothlorien:guiding", true);
     h.fire("entityLoad", { entity: orphan });
-    assert.ok(orphan.events.includes("lothlorien:guide_end"), `${type}: an orphaned guide is released when it loads`);
+    assert.ok(orphan.events.includes("tel_lothlorien:guide_end"), `${type}: an orphaned guide is released when it loads`);
     const idle = h.entity(type, dim); h.fire("entityLoad", { entity: idle });
-    assert.ok(!idle.events.includes("lothlorien:guide_end"), `${type}: a loaded animal that is not guiding is left alone`);
+    assert.ok(!idle.events.includes("tel_lothlorien:guide_end"), `${type}: a loaded animal that is not guiding is left alone`);
   }
 }
 
@@ -139,11 +139,11 @@ const common = h => ({ system: h.system, world: h.world, onEntity: (h.onEntity ?
   const mod = await load("white_deer", { ...common(h), ...guideRules, ...giftRules,
     EntityInitializationCause: { Loaded: "Loaded" }, ItemStack: TestItem,
     pickWaypoint: () => ({ x: 10, y: 0, z: 0 }), hopStatus: () => "go" });
-  mod.startWhiteDeer(() => ({ level: 3, complete: true }), () => true, { id: "lothlorien", at: () => "lothlorien" });
+  mod.startWhiteDeer(() => ({ level: 3, complete: true }), () => true, { id: "tel_lothlorien", at: () => "tel_lothlorien" });
   assert.equal(h.intervals(5), 0);
   const player = h.entity("minecraft:player"); h.world.players = [player];
   const deer = h.entity(guideRules.WHITE_DEER_ID);
-  deer.setDynamicProperty("lothlorien:gift_spot", JSON.stringify({ x: 40, y: 0, z: 0, dim: dim.id }));
+  deer.setDynamicProperty("tel_lothlorien:gift_spot", JSON.stringify({ x: 40, y: 0, z: 0, dim: dim.id }));
   h.fire("playerInteractWithEntity", { player, target: deer, itemStack: { typeId: guideRules.ACORN_ID } });
   assert.ok(mod.isGuiding(deer.id)); assert.equal(h.intervals(5), 1);
   h.advance(1);
@@ -169,7 +169,7 @@ const common = h => ({ system: h.system, world: h.world, onEntity: (h.onEntity ?
   assert.equal(mod.isErrand(first.id), false); assert.equal(h.intervals(10), 1, "other session survives");
   h.world.players = []; player.isValid = false; h.advance(10); assert.equal(h.intervals(10), 0);
   h.world.players = [player]; player.isValid = true; offer(second); assert.equal(h.intervals(10), 1, "later offer restarts timer");
-  second.setProperty("lothlorien:alarmed", true); h.advance(10); assert.equal(h.intervals(10), 0);
+  second.setProperty("tel_lothlorien:alarmed", true); h.advance(10); assert.equal(h.intervals(10), 0);
 }
 
 {

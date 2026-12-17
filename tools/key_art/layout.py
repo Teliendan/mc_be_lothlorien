@@ -3,7 +3,7 @@ import json, math, sys
 import numpy as np
 sys.path[:0] = ['mods/lothlorien/tools/key_art', '.claude/skills/bedrock-art/scripts']  # run from the workspace root
 import mcs
-S = 'mods/lothlorien/lothlorien_bp/structures/lothlorien/'
+S = 'mods/lothlorien/lothlorien_bp/structures/tel_lothlorien/'
 B = 16
 FRAME = None
 GIANTS = [("mallorn_roundplain_02.mcstructure", 0.05, 120), ("mallorn_roundplain_06.mcstructure", 0.45, 150),
@@ -137,8 +137,8 @@ def config(tag, size=512, extra=None):
         plants.append(["ground", kind, x, 0, z])
     cfg = {"tag": tag, "eye": list(EYE), "dir": [YAW, PITCH], "fov": FOV, "size": size, "structures": st, "trees": trees,
            "ground": GROUND, "plants": plants, "litter": [],
-           "entities": [["mods/lothlorien/lothlorien_rp/models/entity/deer.geo.json", "geometry.lothlorien.deer_buck",
-                         "mods/lothlorien/lothlorien_rp/textures/entity/deer/deer_white.png", deer, 0]]}
+           "entities": [["mods/lothlorien/lothlorien_rp/models/entity/deer.geo.json", "geometry.tel_lothlorien.deer_buck",
+                         "mods/lothlorien/lothlorien_rp/textures/tel/lothlorien/entity/deer/deer_white.png", deer, 0]]}
     if extra:
         cfg.update(extra)
     return with_litter(cfg, LITTER) if LITTER else cfg
@@ -164,8 +164,8 @@ if __name__ == '__main__':
         for kind, tex, sx, sy, dist, yaw, pose in o.get('critters', []):
             r = fwd + (sx - 0.5) * ASPECT / f * right - (sy - 0.5) / f * up
             p = EYE + r / np.linalg.norm(r) * dist * B
-            c['entities'].append([RPE + f'models/entity/{kind}.geo.json', f'geometry.lothlorien.{kind}',
-                                  RPE + f'textures/entity/{kind}/{kind}_{tex}.png', [round(v, 1) for v in p], yaw, pose])
+            c['entities'].append([RPE + f'models/entity/{kind}.geo.json', f'geometry.tel_lothlorien.{kind}',
+                                  RPE + f'textures/tel/lothlorien/entity/{kind}/{kind}_{tex}.png', [round(v, 1) for v in p], yaw, pose])
         print(json.dumps(c))
     else:
         print(json.dumps(config(tag)))

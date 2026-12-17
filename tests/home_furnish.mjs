@@ -11,7 +11,7 @@ import { parseMcstructure } from "../../../.claude/skills/bedrock-worldgen/scrip
 let failed = 0;
 function test(name, fn) { try { fn(); console.log(`ok   ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.stack.split("\n").slice(0, 4).join("\n     ")}`); } }
 const key = (x, y, z) => `${x},${y},${z}`;
-const PL = "lothlorien:mallorn_planks", STRIPPED = "lothlorien:mallorn_stripped_log";
+const PL = "tel_lothlorien:mallorn_planks", STRIPPED = "tel_lothlorien:mallorn_stripped_log";
 const DECK_NAMES = [PL];
 const DVS = [[0, -1], [0, 1], [-1, 0], [1, 0]];
 const FACING = { 2: [0, -1], 3: [0, 1], 4: [-1, 0], 5: [1, 0] };
@@ -81,12 +81,12 @@ test("home_furnish: k 5, 6, 7 carry at least six kinds of objects (cauldron with
   for (const k of [5, 6, 7]) {
     const p = pavilion(k, [1, 0]), plan = planFurnish("healer", p.f, p.at), m = applied(p, plan);
     const names = new Set([...m.values()].map((b) => b.name));
-    const kinds = ["minecraft:cauldron", "minecraft:brewing_stand", "minecraft:straw_bed", "minecraft:white_candle", "lothlorien:athelas", "minecraft:white_carpet", "minecraft:decorated_pot", "lothlorien:niphredil", "minecraft:wall_banner"].filter((n) => names.has(n));
+    const kinds = ["minecraft:cauldron", "minecraft:brewing_stand", "minecraft:straw_bed", "minecraft:white_candle", "tel_lothlorien:athelas", "minecraft:white_carpet", "minecraft:decorated_pot", "tel_lothlorien:niphredil", "minecraft:wall_banner"].filter((n) => names.has(n));
     assert.ok(kinds.length >= (k === 5 ? 6 : 8), `k ${k}: ${kinds.join(" ")}`);
     const cauldron = plan.writes.find((w) => w.name === "minecraft:cauldron");
     assert.deepEqual(cauldron.states, { cauldron_liquid: "water", fill_level: 6 });
     assert.ok(plan.writes.some((w) => w.name === "minecraft:white_candle" && w.states.lit === true), "lit candles: the healer works at night");
-    if (k > 5) { assert.equal(plan.banners.length, 1); assert.equal(plan.banners[0].structure, bannerStructure("healer", "east")); assert.ok(names.has("lothlorien:niphredil")); }
+    if (k > 5) { assert.equal(plan.banners.length, 1); assert.equal(plan.banners[0].structure, bannerStructure("healer", "east")); assert.ok(names.has("tel_lothlorien:niphredil")); }
     assert.equal(plan.skipped.length, 0, `k ${k} on a free deck fits whole`);
   }
   const small = pavilion(4, [0, -1]), sp = planFurnish("healer", small.f, small.at);
@@ -121,7 +121,7 @@ test("home_furnish: everything placed is supported (supportScan), the wall banne
 });
 test("home_furnish: planFurnish never replaces a block, never writes outside the area, keeps the aisle walkable, and drops a group instead of walling in a cell", () => {
   const p = pavilion(6, [1, 0]);
-  const [bx, bz] = frameCell(p.f, 1, 0), busy = new Map(p.m); busy.set(key(bx, p.f.y + 1, bz), { name: "lothlorien:mallorn_trapdoor", states: {} });
+  const [bx, bz] = frameCell(p.f, 1, 0), busy = new Map(p.m); busy.set(key(bx, p.f.y + 1, bz), { name: "tel_lothlorien:mallorn_trapdoor", states: {} });
   const plan = planFurnish("healer", p.f, (x, y, z) => busy.get(key(x, y, z))?.name ?? "minecraft:air");
   const area = new Set(frameArea(p.f).flatMap(([u, v]) => { const [x, z] = frameCell(p.f, u, v); return [key(x, p.f.y + 1, z), key(x, p.f.y + 2, z)]; }));
   for (const w of [...plan.writes, ...plan.banners]) { assert.ok(area.has(key(w.x, w.y, w.z)), "inside the area"); assert.ok(!busy.has(key(w.x, w.y, w.z)), "no replace"); }
@@ -131,8 +131,8 @@ test("home_furnish: planFurnish never replaces a block, never writes outside the
   for (let v = 0; v <= p.f.k - 3; v++) { const [x, z] = frameCell(p.f, cu, v); assert.ok(!cells.has(`${x},${z}`), "aisle free"); }
   // a pocket: an edge cell whose only way in is through the interior cell the layout wants: the furniture goes elsewhere or is dropped, the cell stays reachable
   const pk = pavilion(5, [0, 1]), wall = new Map(pk.m);
-  for (const v of [0, 2]) { const [x, z] = frameCell(pk.f, 4, v); wall.set(key(x, pk.f.y + 1, z), { name: "lothlorien:mallorn_trapdoor", states: {} }); }
-  for (const v of [-1, 0, 1, 2, 3]) { const [x, z] = frameCell(pk.f, 5, v); wall.set(key(x, pk.f.y + 1, z), { name: "lothlorien:mallorn_fence", states: {} }); } // the rim beyond the gap
+  for (const v of [0, 2]) { const [x, z] = frameCell(pk.f, 4, v); wall.set(key(x, pk.f.y + 1, z), { name: "tel_lothlorien:mallorn_trapdoor", states: {} }); }
+  for (const v of [-1, 0, 1, 2, 3]) { const [x, z] = frameCell(pk.f, 5, v); wall.set(key(x, pk.f.y + 1, z), { name: "tel_lothlorien:mallorn_fence", states: {} }); } // the rim beyond the gap
   const atW = (x, y, z) => wall.get(key(x, y, z))?.name ?? "minecraft:air", plan2 = planFurnish("healer", pk.f, atW);
   const [gx, gz] = frameCell(pk.f, 4, 1);
   for (const w of plan2.writes) assert.ok(!(w.x === gx && w.z === gz), "the gap cell is not written");
@@ -148,13 +148,13 @@ test("home_furnish: a second run on the furnished pavilion places nothing (idemp
 });
 
 test("home_furnish: on every real village piece with a pavilion the healer set fits, writes only into air inside the area, nothing floats, no walkable cell is walled in", () => {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   let homes = 0;
   for (const f of readdirSync(dir)) {
     const piece = parseMcstructure(readFileSync(new URL(f, dir)), f), map = new Map();
     for (const b of piece.blocks) map.set(key(b.x, b.y, b.z), { name: b.name, states: b.states });
     const at = (x, y, z) => map.get(key(x, y, z))?.name ?? "minecraft:air";
-    for (const post of entityCells({ piece, rot: 0, o: [0, 0, 0] }, "lothlorien:elf_post").filter((c) => c.kind === "home")) {
+    for (const post of entityCells({ piece, rot: 0, o: [0, 0, 0] }, "tel_lothlorien:elf_post").filter((c) => c.kind === "home")) {
       const fr = findHome(at, { x: post.cell[0], y: post.cell[1] + 1, z: post.cell[2] });
       if (!fr) continue;
       homes++;
@@ -170,7 +170,7 @@ test("home_furnish: on every real village piece with a pavilion the healer set f
   assert.ok(homes >= 4, `${homes} pavilions found in the pieces`);
 });
 test("home_furnish: the furnishing structures on disk are the generated ones (banners, planted pots, cushions), one cell each; the watch design is the owner's SILVER_WATCH", () => {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/furnish/", import.meta.url), want = furnishStructures();
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/furnish/", import.meta.url), want = furnishStructures();
   assert.equal(want.length, Object.keys(BANNER_DESIGNS).length * 4 + POT_PLANTS.length + CUSHION_VARIANTS.length);
   assert.equal(readdirSync(dir).length, want.length, "no stale file");
   for (const s of want) {
@@ -189,7 +189,7 @@ test("home_furnish: the furnishing structures on disk are the generated ones (ba
 const PROFS = ["gardener", "woodwright", "lamplighter"];
 const roofed = (p) => {
   const m = new Map(p.m);
-  for (let u = -1; u <= p.f.k; u++) for (let v = -1; v <= p.f.k; v++) { const [x, z] = frameCell(p.f, u, v); m.set(key(x, p.f.y + 4, z), { name: "lothlorien:mallorn_leaves", states: {} }); }
+  for (let u = -1; u <= p.f.k; u++) for (let v = -1; v <= p.f.k; v++) { const [x, z] = frameCell(p.f, u, v); m.set(key(x, p.f.y + 4, z), { name: "tel_lothlorien:mallorn_leaves", states: {} }); }
   return { ...p, m, at: (x, y, z) => m.get(key(x, y, z))?.name ?? "minecraft:air" };
 };
 const applyAll = (p, plan) => {
@@ -220,8 +220,8 @@ test("home_furnish: gardener, woodwright and lamplighter have layouts for k 4 to
 test("home_furnish: every profession's set at k 5, 6, 7 is complete (>= 6 items), supported, in air; the signature objects are there at k 6 and 7", () => {
   const sig = {
     gardener: ["minecraft:composter", "minecraft:cauldron", "minecraft:moss_block", "minecraft:flowering_azalea", "minecraft:flower_pot"],
-    woodwright: ["minecraft:fletching_table", "lothlorien:mallorn_heartwood_slab", "lothlorien:mallorn_stripped_log", "minecraft:barrel", "lothlorien:elven_rope"],
-    lamplighter: ["lothlorien:firefly_jar", "lothlorien:elven_lantern", "lothlorien:elven_lantern_heartwood", "minecraft:waxed_oxidized_copper_chain", "minecraft:white_candle"],
+    woodwright: ["minecraft:fletching_table", "tel_lothlorien:mallorn_heartwood_slab", "tel_lothlorien:mallorn_stripped_log", "minecraft:barrel", "tel_lothlorien:elven_rope"],
+    lamplighter: ["tel_lothlorien:firefly_jar", "tel_lothlorien:elven_lantern", "tel_lothlorien:elven_lantern_heartwood", "minecraft:waxed_oxidized_copper_chain", "minecraft:white_candle"],
   };
   for (const prof of PROFS) for (const k of [5, 6, 7]) for (const dv of DVS) {
     const p = roofed(pavilion(k, dv)), plan = planFurnish(prof, p.f, p.at), m = applyAll(p, plan);
@@ -239,7 +239,7 @@ test("home_furnish: the lamplighter's lanterns hang on green copper chains from 
   assert.ok(hung.length >= 2, "a bough of at least two lamps");
   for (const w of hung) {
     assert.equal(m.get(key(w.x, w.y + 1, w.z)).name, "minecraft:waxed_oxidized_copper_chain");
-    assert.equal(m.get(key(w.x, w.y + 2, w.z)).name, "lothlorien:mallorn_leaves");
+    assert.equal(m.get(key(w.x, w.y + 2, w.z)).name, "tel_lothlorien:mallorn_leaves");
     assert.equal(m.get(key(w.x, w.y - 1, w.z)).name, "minecraft:barrel", "a solid thing below, not a walk cell");
     assert.equal(w.y, p.f.y + 2);
   }
@@ -250,13 +250,13 @@ test("home_furnish: the lamplighter's lanterns hang on green copper chains from 
 });
 test("home_furnish: about a quarter of the flowers are pretty vanilla ones, flower pots are mostly planted, no lantern beside a fence, cushions and pots are structures", () => {
   let flowers = 0, vanilla = 0, pots = 0, empty = 0;
-  const FLOWER = /^(lothlorien:(elanor|niphredil|golden_fern)|minecraft:(lily_of_the_valley|cornflower|blue_orchid|allium|azure_bluet|white_tulip|pink_tulip|oxeye_daisy))$/;
+  const FLOWER = /^(tel_lothlorien:(elanor|niphredil|golden_fern)|minecraft:(lily_of_the_valley|cornflower|blue_orchid|allium|azure_bluet|white_tulip|pink_tulip|oxeye_daisy))$/;
   for (let i = 0; i < 80; i++) for (const prof of ["gardener", "woodwright"]) {
     const p = pavilion(7, DVS[i % 4], [i * 5, i * 3 + 1]), lay = furnishLayout(prof, p.f);
     for (const it of lay) {
       if (it.h === 2 && FLOWER.test(it.name)) { flowers++; if (it.name.startsWith("minecraft:")) vanilla++; }
       if (it.kind === "pot") { pots++; if (it.structure.endsWith("pot_empty")) empty++; assert.ok(POT_PLANTS.includes(it.structure.replace(/^.*pot_/, ""))); }
-      if (it.kind === "cushion") assert.ok(it.structure.startsWith("lothlorien:furnish/cushion_") && it.soft);
+      if (it.kind === "cushion") assert.ok(it.structure.startsWith("tel_lothlorien:furnish/cushion_") && it.soft);
     }
   }
   assert.ok(flowers > 200 && vanilla / flowers > 0.15 && vanilla / flowers < 0.4, `vanilla share ${vanilla}/${flowers}`);
@@ -267,13 +267,13 @@ test("home_furnish: about a quarter of the flowers are pretty vanilla ones, flow
   }
 });
 test("home_furnish: the other professions on the real village pieces: every set fits, in air inside the area, supported, no walkable cell walled in", () => {
-  const dir = new URL("../lothlorien_bp/structures/lothlorien/village/", import.meta.url);
+  const dir = new URL("../lothlorien_bp/structures/tel_lothlorien/village/", import.meta.url);
   let homes = 0;
   for (const f of readdirSync(dir)) {
     const piece = parseMcstructure(readFileSync(new URL(f, dir)), f), map = new Map();
     for (const b of piece.blocks) map.set(key(b.x, b.y, b.z), { name: b.name, states: b.states });
     const at = (x, y, z) => map.get(key(x, y, z))?.name ?? "minecraft:air";
-    for (const post of entityCells({ piece, rot: 0, o: [0, 0, 0] }, "lothlorien:elf_post").filter((c) => c.kind === "home")) {
+    for (const post of entityCells({ piece, rot: 0, o: [0, 0, 0] }, "tel_lothlorien:elf_post").filter((c) => c.kind === "home")) {
       const fr = findHome(at, { x: post.cell[0], y: post.cell[1] + 1, z: post.cell[2] });
       if (!fr) continue;
       for (const prof of PROFS) {

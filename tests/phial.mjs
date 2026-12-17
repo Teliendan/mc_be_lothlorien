@@ -240,9 +240,9 @@ assert.deepEqual(block.components["minecraft:chest_obstruction"], { obstruction_
 assert.deepEqual(block.components["minecraft:precipitation_interactions"], { precipitation_behavior: "none" });
 assert.deepEqual(block.components["minecraft:redstone_conductivity"], { redstone_conductor: false });
 assert.deepEqual(block.components["minecraft:movable"], { movement_type: "popped" });
-assert.deepEqual(block.components["lothlorien:phial_light"], {}, "the component that receives the named tick");
+assert.deepEqual(block.components["tel_lothlorien:phial_light"], {}, "the component that receives the named tick");
 assert.equal(block.components["minecraft:tick"], undefined, "no timer: the named tick is the only one");
 assert.ok(R.PHIAL_TICK_NAME.length <= 31 && R.PHIAL_TICK_DELAY >= 1, "named tick limits (name <= 31 characters, delay >= 1)");
 assert.deepEqual(block.components["minecraft:liquid_detection"].detection_rules, [{ liquid_type: "water", can_contain_liquid: false, on_liquid_touches: "broken" }]);
-assert.deepEqual(JSON.parse(readFileSync(new URL("../lothlorien_bp/loot_tables/blocks/phial_light.json", import.meta.url))).pools, []);
+assert.deepEqual(JSON.parse(readFileSync(new URL("../lothlorien_bp/loot_tables/tel/lothlorien/blocks/phial_light.json", import.meta.url))).pools, []);
 console.log("ok   phial: hidden helper has configured light, no collision or drops, and yields to water");

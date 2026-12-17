@@ -3,7 +3,7 @@
     python -B mods/lothlorien/tools/make_deer.py
 
 Output (overwritten every run): lothlorien_rp/models/entity/deer.geo.json,
-lothlorien_rp/textures/entity/deer/{deer,deer_baby,deer_white}.png, lothlorien_rp/textures/items/{venison_raw,
+lothlorien_rp/textures/tel/lothlorien/entity/deer/{deer,deer_baby,deer_white}.png, lothlorien_rp/textures/tel/lothlorien/items/{venison_raw,
 venison_cooked,deer_antler}.png. Boxes are laid out by a shelf packer (Bedrock box UV); every face is
 painted by hand-placed rules (colour ramps with hue shift, no noise), following
 `.claude/skills/bedrock-art/references/style.md`.
@@ -29,7 +29,7 @@ BONE = [hexc(c) for c in ("#6e5a3e", "#9a8459", "#c4ae80", "#e0cfa4")]
 EYE = hexc("#120b09")
 CLEAR = (0, 0, 0, 0)
 
-# White deer (white deer, entity lothlorien:white_deer, adults only): same model and UV layout, its own palette. Cool blue-violet shadows on a white coat, faint silver
+# White deer (white deer, entity tel_lothlorien:white_deer, adults only): same model and UV layout, its own palette. Cool blue-violet shadows on a white coat, faint silver
 # spots, pale pink nose, hooves and inner ears. Swapped in for the second texture pass in main().
 WHITE_PALETTE = {
     "COAT": [hexc(c) for c in ("#7f8798", "#a6adbb", "#c9cfd9", "#e3e7ee", "#f7f8fb")],
@@ -482,22 +482,22 @@ def preview(img, path, scale=8):
 
 def main():
     (RP / "models/entity").mkdir(parents=True, exist_ok=True)
-    (RP / "textures/entity/deer").mkdir(parents=True, exist_ok=True)
-    adult_geo, adult_tex = build("geometry.lothlorien.deer", False, None, None)
-    baby_geo, baby_tex = build("geometry.lothlorien.deer_baby", True, None, None)
+    (RP / "textures/tel/lothlorien/entity/deer").mkdir(parents=True, exist_ok=True)
+    adult_geo, adult_tex = build("geometry.tel_lothlorien.deer", False, None, None)
+    baby_geo, baby_tex = build("geometry.tel_lothlorien.deer_baby", True, None, None)
     # one geo file may hold several geometries
     merged = {"format_version": "1.12.0", "minecraft:geometry": adult_geo + baby_geo}
     write_json(RP / "models/entity/deer.geo.json", merged)
-    adult_tex.save(RP / "textures/entity/deer/deer.png")
-    baby_tex.save(RP / "textures/entity/deer/deer_baby.png")
+    adult_tex.save(RP / "textures/tel/lothlorien/entity/deer/deer.png")
+    baby_tex.save(RP / "textures/tel/lothlorien/entity/deer/deer_baby.png")
     tawny = {k: globals()[k] for k in WHITE_PALETTE}
     globals().update(WHITE_PALETTE)
-    white_adult = build("geometry.lothlorien.deer", False, None, None)[1]
+    white_adult = build("geometry.tel_lothlorien.deer", False, None, None)[1]
     globals().update(tawny)
-    white_adult.save(RP / "textures/entity/deer/deer_white.png")
-    venison_raw().save(RP / "textures/items/venison_raw.png")
-    venison_cooked().save(RP / "textures/items/venison_cooked.png")
-    deer_antler().save(RP / "textures/items/deer_antler.png")
+    white_adult.save(RP / "textures/tel/lothlorien/entity/deer/deer_white.png")
+    venison_raw().save(RP / "textures/tel/lothlorien/items/venison_raw.png")
+    venison_cooked().save(RP / "textures/tel/lothlorien/items/venison_cooked.png")
+    deer_antler().save(RP / "textures/tel/lothlorien/items/deer_antler.png")
     if "--preview" in sys.argv:
         out = Path(sys.argv[sys.argv.index("--preview") + 1])
         out.mkdir(parents=True, exist_ok=True)
@@ -505,7 +505,7 @@ def main():
         preview(baby_tex, out / "deer_baby.png")
         preview(white_adult, out / "deer_white.png")
         for n in ("venison_raw", "venison_cooked", "deer_antler"):
-            preview(Image.open(RP / f"textures/items/{n}.png"), out / f"{n}.png", 16)
+            preview(Image.open(RP / f"textures/tel/lothlorien/items/{n}.png"), out / f"{n}.png", 16)
     print("deer art written")
 
 

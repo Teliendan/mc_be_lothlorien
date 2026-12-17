@@ -1,12 +1,12 @@
 import { message } from "./messages.js";
 // White deer guidance in the running game (mobs/white_deer.md; rules in white_deer_rules.js). Offer a Mallorn acorn to a white
-// deer (lothlorien:white_deer) as a Friend of Lothlorien: once in its life it leads you to its gift, a Great Mallorn nut
+// deer (tel_lothlorien:white_deer) as a Friend of Lothlorien: once in its life it leads you to its gift, a Great Mallorn nut
 // (great_mallorn.js), at a spot inside Lothlorien 36-56 blocks away, waiting for the player to keep up, and lays the nut
 // at its feet on arrival. The spot is kept on the deer (dynamic property) until the gift is given, so a broken-off guidance
 // can be taken up again with another acorn. A leashed white deer does not lead (white_deer_rules.js, offerRefusal).
 // Natural spawns are thinned by depth.
 //
-// The deer is never moved by script. While it guides, it sits in the component group `lothlorien:state_guiding`
+// The deer is never moved by script. While it guides, it sits in the component group `tel_lothlorien:state_guiding`
 // (entities/white_deer.json), whose follow goal makes the engine's navigator walk it to the nearest guide beacon: an
 // invisible helper entity (entities/guide_beacon.json), one per session, that this script spawns and moves ahead in
 // hops of 8-14 blocks. Several guiding deer close together may follow each other's beacon (accepted).
@@ -27,8 +27,8 @@ import { NUT_ID, borderGrid, giftCandidates, isNatural, pickGiftSpot } from "./g
 // session: { playerId, beaconId, target, bestDist, stuck, born, phase, hop, skip, bias, waiting }
 const sessions = new Map(); // deer id -> session
 const searching = new Set(); // deer ids with a gift spot search in progress
-const GIFT_SPOT = "lothlorien:gift_spot"; // dynamic property on the deer: JSON {x, y, z, dim} until the gift is given
-const GIFTED = "lothlorien:gifted"; // dynamic property on the deer: true once the nut was laid
+const GIFT_SPOT = "tel_lothlorien:gift_spot"; // dynamic property on the deer: JSON {x, y, z, dim} until the gift is given
+const GIFTED = "tel_lothlorien:gifted"; // dynamic property on the deer: true once the nut was laid
 let depthAt; // (dimension, location) -> { level }, from main.js (natural-spawn rolls need the level)
 let insideAt; // (dimension, location) -> boolean, from main.js
 let biome; // { id, transparent: Set, at(dimension, x, z) -> surface biome id or undefined (unloaded) }, from main.js
@@ -107,7 +107,7 @@ function clearBody(dimension, x, y, z, tally = { n: 0 }) {
 const giftSpace = (dimension, spot) => groundFeet(dimension, spot.x, spot.z) === spot.y;
 const insideGift = (dimension, spot) => biome.at(dimension, spot.x, spot.z) === biome.id;
 
-// Debug lines (content log, only while `/scriptevent lothlorien:debug` is on): one per phase change or exit, never per tick.
+// Debug lines (content log, only while `/scriptevent tel_lothlorien:debug` is on): one per phase change or exit, never per tick.
 // `line` is a thunk, so no string is built while the switch is off.
 const dlog = (line) => { if (villageDebug()) console.warn(`[lothlorien] white deer: (debug) ${line()}`); };
 const fmt = (p) => p ? `${(+p.x).toFixed(1)},${(+p.y).toFixed(1)},${(+p.z).toFixed(1)}` : "none";
@@ -303,8 +303,8 @@ function lead(player, deer, spot) {
     deer.setDynamicProperty(GIFT_SPOT, JSON.stringify({ ...spot, dim: dimension.id }));
     const beacon = dimension.spawnEntity(BEACON_ID, { x: wp.x, y: wp.y, z: wp.z });
     beaconId = beacon.id;
-    deer.triggerEvent("lothlorien:become_tame"); // fed: persistent, and after guiding alarm_over brings it back as state_tame
-    deer.triggerEvent("lothlorien:guide_start");
+    deer.triggerEvent("tel_lothlorien:become_tame"); // fed: persistent, and after guiding alarm_over brings it back as state_tame
+    deer.triggerEvent("tel_lothlorien:guide_start");
     consumeHeld(player, ACORN_ID); // only now: guidance really starts
     ateFromHand(deer);
     sessions.set(deer.id, {
@@ -330,7 +330,7 @@ function lead(player, deer, spot) {
     syncSessionTimer();
     removeBeacon(beaconId);
     try {
-      if (deer.getProperty("lothlorien:guiding")) deer.triggerEvent("lothlorien:guide_end");
+      if (deer.getProperty("tel_lothlorien:guiding")) deer.triggerEvent("tel_lothlorien:guide_end");
     } catch { /* deer unloaded */ }
     say(player, message("deer.abort"));
   }
@@ -344,7 +344,7 @@ function end(deerId, deer, player, key, reason = "ended") {
   syncSessionTimer();
   removeBeacon(s?.beaconId);
   try {
-    if (deer?.isValid && deer.getProperty("lothlorien:guiding")) deer.triggerEvent("lothlorien:guide_end");
+    if (deer?.isValid && deer.getProperty("tel_lothlorien:guiding")) deer.triggerEvent("tel_lothlorien:guide_end");
   } catch {
     // deer unloaded
   }
@@ -409,7 +409,7 @@ function tickSession(deerId, s) {
   }
   const playerCalm = canBeGuided(bandOf(harmonyOf(player).harmony));
   if (!playerCalm) return end(deerId, deer, player, "deer.abort", "player below Friend");
-  if (!deer.getProperty("lothlorien:guiding")) return end(deerId, deer, player, "deer.abort", "alarm cleared the guiding state"); // hurt
+  if (!deer.getProperty("tel_lothlorien:guiding")) return end(deerId, deer, player, "deer.abort", "alarm cleared the guiding state"); // hurt
   const toTarget = horizontal(deer.location, s.target);
   const toPlayer = horizontal(deer.location, player.location);
   trackProgress(s, toTarget, s.phase === "walk", GUIDE_TICKS);
@@ -458,7 +458,7 @@ function tickSessions() {
   }
 }
 
-// Natural spawns only (the spawn rule's herd event sets lothlorien:natural; /summon and eggs do not): keep the white deer
+// Natural spawns only (the spawn rule's herd event sets tel_lothlorien:natural; /summon and eggs do not): keep the white deer
 // with the depth chance of its spot (white_deer_rules.js), otherwise remove it before anyone sees it (distance_filter
 // 24-44 from the player). The flag is cleared after the roll, so a deer is judged once, not again on every chunk load.
 function judgeNaturalSpawn(deer, depthAt) {
@@ -486,13 +486,13 @@ export function startWhiteDeer(depth, inside, biomeInfo) {
         end(target.id, target);
         const fed = eatHeldFood(player, target, ACORN_ID);
         if (fed) {
-          target.triggerEvent("lothlorien:become_tame");
+          target.triggerEvent("tel_lothlorien:become_tame");
           say(player, message("deer.outside"));
         }
         dlog(() => `offer ${target.id}: ${fed ? "fed" : "nothing eaten"} (outside)`);
         return;
       }
-      if (target.getProperty("lothlorien:alarmed")) { // hurt by a player a moment ago: the acorn is kept
+      if (target.getProperty("tel_lothlorien:alarmed")) { // hurt by a player a moment ago: the acorn is kept
         dlog(() => `offer ${target.id}: refused (alarmed), answered deer.startled`);
         say(player, message("deer.startled"));
         return;

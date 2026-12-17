@@ -9,7 +9,7 @@ import * as EL from "../lothlorien_bp/scripts/elf_rules.js";
 import * as EW from "../lothlorien_bp/scripts/elven_warden_rules.js";
 
 const elfEntity = () => readJson("../lothlorien_bp/entities/elf.json")["minecraft:entity"];
-const GROUP = (p) => `lothlorien:${p}`;
+const GROUP = (p) => `tel_lothlorien:${p}`;
 const GROUP_NAMES = (g) => Object.keys(g);
 const deck = (w, d, extra = {}) => (x, y, z) => { // a hand-made deck: planks at y 0, air at y 1..3, anything else unloaded
   if (x < 0 || z < 0 || x >= w || z >= d) return undefined;
@@ -46,7 +46,7 @@ test("elf: entity values come from elf_rules STATS / HOME_RADIUS; persistent, no
   assert.deepEqual(nav.blocks_to_avoid.map((b) => b.name), EL.AVOID_BLOCKS, "avoids exactly elf_rules AVOID_BLOCKS: rope cells, every fence and wall, every lantern, the jar and the pots");
   assert.deepEqual(avoidOf(readJson("../lothlorien_bp/entities/elven_warden.json")), EL.AVOID_BLOCKS, "the Elven Warden carries the same list in the same order");
   assert.equal(new Set(EL.AVOID_BLOCKS).size, EL.AVOID_BLOCKS.length, "no duplicates");
-  for (const n of EL.AVOID_BLOCKS) assert.ok(/^lothlorien:elven_rope(_hanging)?$|_(fence|wall)$|(^|:)(elven_|soul_|copper_|waxed_|exposed_|weathered_|oxidized_)*lantern(_heartwood)?$|^lothlorien:firefly_jar$|^minecraft:(decorated|flower)_pot$/.test(n), `${n}: only the rope, fences, walls, lanterns, the jar and the pots`);
+  for (const n of EL.AVOID_BLOCKS) assert.ok(/^tel_lothlorien:elven_rope(_hanging)?$|_(fence|wall)$|(^|:)(elven_|soul_|copper_|waxed_|exposed_|weathered_|oxidized_)*lantern(_heartwood)?$|^tel_lothlorien:firefly_jar$|^minecraft:(decorated|flower)_pot$/.test(n), `${n}: only the rope, fences, walls, lanterns, the jar and the pots`);
   assert.ok(!EL.AVOID_BLOCKS.some((n) => /gate|door|trapdoor/.test(n)), "never gates, doors or trapdoors");
   // Guards the next release: every vanilla fence and wall (no block tag covers them) must be listed.
   const vanillaIds = readFileSync(new URL("../../../.claude/skills/bedrock-lookup/reference/vanilla_item_ids.txt", import.meta.url), "utf8").split(/\r?\n/);
@@ -65,12 +65,12 @@ test("elf: native shops and profession dialogs only; no inventory, breeding, rid
   const e = elfEntity();
   assert.ok(!e.components["minecraft:economy_trade_table"], "no default shop before table selection");
   for (const [key, group] of Object.entries(e.component_groups)) {
-    if ("minecraft:economy_trade_table" in group) assert.ok(key.startsWith("lothlorien:trade_"), "trade tables only in generated groups");
+    if ("minecraft:economy_trade_table" in group) assert.ok(key.startsWith("tel_lothlorien:trade_"), "trade tables only in generated groups");
   }
-  assert.deepEqual(Object.keys(e.component_groups["lothlorien:loremaster"]), ["minecraft:variant", "minecraft:interact"], "only in the Loremaster group");
-  const inter = e.component_groups["lothlorien:loremaster"]["minecraft:interact"].interactions;
+  assert.deepEqual(Object.keys(e.component_groups["tel_lothlorien:loremaster"]), ["minecraft:variant", "minecraft:interact"], "only in the Loremaster group");
+  const inter = e.component_groups["tel_lothlorien:loremaster"]["minecraft:interact"].interactions;
   assert.equal(inter.length, 1);
-  assert.equal(inter[0].use_item, false); assert.equal(inter[0].swing, true); assert.equal(inter[0].interact_text, "action.interact.lothlorien.speak");
+  assert.equal(inter[0].use_item, false); assert.equal(inter[0].swing, true); assert.equal(inter[0].interact_text, "action.interact.tel_lothlorien.speak");
   assert.equal(inter[0].on_interact.event, undefined, "no event: the dialog is script (loremaster.js)");
   const none = JSON.stringify(inter[0].on_interact.filters.all_of.find((f) => f.none_of));
   assert.ok(none.includes("minecraft:lead") && none.includes("minecraft:name_tag"), "leads and name tags keep working on him");
@@ -78,7 +78,7 @@ test("elf: native shops and profession dialogs only; no inventory, breeding, rid
 
 test("elf: every profession group has its variant index and its interact entry; radius groups carry the home radius; each as_<p> event swaps professions and radius", () => {
   const e = elfEntity();
-  assert.deepEqual(Object.keys(e.component_groups).filter((key) => !key.startsWith("lothlorien:trade_")), [...EL.PROFESSIONS.map(GROUP), ...EL.RADIUS_GROUPS]);
+  assert.deepEqual(Object.keys(e.component_groups).filter((key) => !key.startsWith("tel_lothlorien:trade_")), [...EL.PROFESSIONS.map(GROUP), ...EL.RADIUS_GROUPS]);
   EL.PROFESSIONS.forEach((p, i) => {
     const g = e.component_groups[GROUP(p)];
     assert.deepEqual(Object.keys(g), ["minecraft:variant", "minecraft:interact"], `${p}: the Loremaster speaks, traders take deliveries (interact; details in tests/renown.mjs)`);
@@ -194,7 +194,7 @@ test("elf geometry: no visible coplanar same-facing faces (accessory cubes are i
 test("elf: client entity and render controller are in step with the professions (index = minecraft:variant); post entities are registered on both sides", () => {
   const d = readJson("../lothlorien_rp/entity/elf.entity.json")["minecraft:client_entity"].description;
   assert.deepEqual(Object.keys(d.geometry), EL.PROFESSIONS); assert.deepEqual(Object.keys(d.textures), EL.PROFESSIONS);
-  const rc = readJson("../lothlorien_rp/render_controllers/elf.render_controllers.json").render_controllers["controller.render.lothlorien.elf"];
+  const rc = readJson("../lothlorien_rp/render_controllers/elf.render_controllers.json").render_controllers["controller.render.tel_lothlorien.elf"];
   assert.deepEqual(rc.arrays.geometries["Array.geos"], EL.PROFESSIONS.map((p) => `Geometry.${p}`));
   assert.deepEqual(rc.arrays.textures["Array.skins"], EL.PROFESSIONS.map((p) => `Texture.${p}`));
   const py = readFileSync(new URL("../tools/make_elves.py", import.meta.url), "utf8").match(/^PROFESSIONS = (\[.*?\])/m)[1];
@@ -203,17 +203,17 @@ test("elf: client entity and render controller are in step with the professions 
   assert.equal(post.description.identifier, EL.POST_ID); assert.equal(post.description.is_spawnable, false);
   assert.ok(!("minecraft:type_family" in post.components), "the family comes with the kind group");
   assert.deepEqual(Object.keys(post.component_groups), EL.POST_KINDS.map((k) => `${EL.POST_GROUP_PREFIX}${k}`));
-  for (const k of EL.POST_KINDS) assert.deepEqual(post.component_groups[`${EL.POST_GROUP_PREFIX}${k}`]["minecraft:type_family"].family, ["lothlorien_elf_post", `elf_post_${k}`, "inanimate"]);
+  for (const k of EL.POST_KINDS) assert.deepEqual(post.component_groups[`${EL.POST_GROUP_PREFIX}${k}`]["minecraft:type_family"].family, ["tel_lothlorien_elf_post", `elf_post_${k}`, "inanimate"]);
   assert.equal(readJson("../lothlorien_rp/entity/elf_post.entity.json")["minecraft:client_entity"].description.identifier, EL.POST_ID);
 });
 
 test("elf: names are lang-only (no name tag), entity and egg names exist in every locale", () => {
   const entries = catalogEntries();
-  for (const k of ["entity.lothlorien:elf.name", "item.spawn_egg.entity.lothlorien:elf.name", ...EL.TRADERS.map((p) => `lothlorien.elf.profession.${p}`)]) {
+  for (const k of ["entity.tel_lothlorien:elf.name", "item.spawn_egg.entity.tel_lothlorien:elf.name", ...EL.TRADERS.map((p) => `tel_lothlorien.elf.profession.${p}`)]) {
     assert.ok(entries[k], k); assert.equal(Object.keys(entries[k].translations).length, 8, `${k}: eight target locales`);
   }
   const lang = readFileSync(new URL("../lothlorien_rp/texts/en_US.lang", import.meta.url), "utf8");
-  assert.ok(/entity\.lothlorien:elf\.name=Elf\r?\n/.test(lang)); assert.ok(/item\.spawn_egg\.entity\.lothlorien:elf\.name=Elf Spawn Egg\r?\n/.test(lang));
+  assert.ok(/entity\.tel_lothlorien:elf\.name=Elf\r?\n/.test(lang)); assert.ok(/item\.spawn_egg\.entity\.tel_lothlorien:elf\.name=Elf Spawn Egg\r?\n/.test(lang));
   assert.ok(!/nameTag/.test(readFileSync(new URL("../lothlorien_bp/scripts/elf_village.js", import.meta.url), "utf8")), "the village spawns no name tags");
 });
 
@@ -308,8 +308,8 @@ test("elf riding: vanilla riding controller, garments fold, nothing below the hi
   for (const k of ["riding.body", "riding.arms", "riding.legs"]) assert.equal(d.animations[k], `animation.humanoid.${k}`);
   assert.ok(d.scripts.animate.includes("riding"));
   assert.ok(d.scripts.animate.some((a) => a.riding_garments === "query.is_riding"));
-  assert.ok(d.scripts.pre_animation.some((s) => s.startsWith("variable.riding_y_offset") && s.includes("lothlorien:mallorn_boat")));
-  const garments = readJson("../lothlorien_rp/animations/elf.animation.json").animations["animation.lothlorien.elf.riding_garments"].bones;
+  assert.ok(d.scripts.pre_animation.some((s) => s.startsWith("variable.riding_y_offset") && s.includes("tel_lothlorien:mallorn_boat")));
+  const garments = readJson("../lothlorien_rp/animations/elf.animation.json").animations["animation.tel_lothlorien.elf.riding_garments"].bones;
   for (const b of ["robe", "lap"]) assert.match(garments[b].rotation[0], /^-81(\.0)? - this$/, `${b} folds with the thighs`);
   for (const g of readJson("../lothlorien_rp/models/entity/elf.geo.json")["minecraft:geometry"]) {
     const body = g.bones.find((b) => b.name === "body");

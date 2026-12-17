@@ -288,7 +288,7 @@ export function* planGen(at0, markers, opts = {}) {
 export const parseDone = (s) => { try { const v = JSON.parse(s); return Array.isArray(v) ? v : []; } catch { return []; } };
 export const addDone = (list, r) => [...list, { x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1 }].slice(-AREA.maxDone);
 export const isDone = (list, x, z) => list.some((r) => inRect(r, x, z));
-export const VILLAGE_PLANS = "lothlorien:village_plans"; // the world property that holds the done-list (loop_marker.js writes it)
+export const VILLAGE_PLANS = "tel_lothlorien:village_plans"; // the world property that holds the done-list (loop_marker.js writes it)
 // A village on the biome edge counts as Lothlorien for gameplay. read() -> the done-list JSON; -> (x, z) => inside a planned
 // village area. Parses again only when the property changed.
 export function villageAreaTest(read) {

@@ -2,18 +2,18 @@
   "format_version": "1.21.50",
   "minecraft:recipe_furnace": {
     "description": {
-      "identifier": "lothlorien:furnace_mallorn_leaves"
+      "identifier": "tel_lothlorien:furnace_mallorn_leaves"
     },
     "unlock": [
       {
-        "item": "lothlorien:mallorn_leaves"
+        "item": "tel_lothlorien:mallorn_leaves"
       }
     ],
     "tags": [
       "furnace"
     ],
-    "input": "lothlorien:mallorn_leaves",
-    "output": "lothlorien:mallorn_leaf_carpet",
+    "input": "tel_lothlorien:mallorn_leaves",
+    "output": "tel_lothlorien:mallorn_leaf_carpet",
     "priority": 240
   }
 }

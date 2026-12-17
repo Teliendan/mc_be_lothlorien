@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.rail_mender",
+        "identifier": "geometry.tel_lothlorien.rail_mender",
         "texture_width": 16,
         "texture_height": 16
       },

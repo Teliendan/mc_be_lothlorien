@@ -55,7 +55,7 @@ await scenario("Hated, a lead, a name tag, other mobs and a fought player stay s
   await click(player("hated"), w);
   await click(friend, w, "minecraft:lead");
   await click(friend, w, "minecraft:name_tag");
-  await click(friend, mock.addEntity("lothlorien:deer", { x: 0, y: 70, z: 0 }));
+  await click(friend, mock.addEntity("tel_lothlorien:deer", { x: 0, y: 70, z: 0 }));
   const foe = player("friend"); foe.addTag(FOE_TAG);
   await click(foe, w);
   const hitter = player("friend");
@@ -70,7 +70,7 @@ await scenario("acquiring a target shouts once per fight; other events do not", 
   const a = warden(), b = warden(4), far = warden(40);
   mock.fire("dataDrivenEntityTrigger", { entity: a, eventId: ANGRY_EVENT });
   mock.fire("dataDrivenEntityTrigger", { entity: b, eventId: ANGRY_EVENT });
-  mock.fire("dataDrivenEntityTrigger", { entity: far, eventId: "lothlorien:on_calm" });
+  mock.fire("dataDrivenEntityTrigger", { entity: far, eventId: "tel_lothlorien:on_calm" });
   assert.equal(sounds.length, 1, "neighbour stays quiet, calming is not a shout");
   assert.equal(sounds[0].id, soundIdOf("combat_start"));
   assert.deepEqual(sounds[0].options, { volume: 1.0 });

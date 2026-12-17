@@ -2,7 +2,7 @@
   "format_version": "1.26.50",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:yellow_dye_from_mallorn_blossom"
+      "identifier": "tel_lothlorien:yellow_dye_from_mallorn_blossom"
     },
     "tags": [
       "crafting_table"
@@ -12,12 +12,12 @@
     ],
     "key": {
       "F": {
-        "item": "lothlorien:mallorn_blossom"
+        "item": "tel_lothlorien:mallorn_blossom"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:mallorn_blossom"
+        "item": "tel_lothlorien:mallorn_blossom"
       }
     ],
     "result": {

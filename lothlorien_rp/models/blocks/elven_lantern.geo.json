@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.lothlorien.elven_lantern",
+        "identifier": "geometry.tel_lothlorien.elven_lantern",
         "texture_width": 16,
         "texture_height": 16
       },

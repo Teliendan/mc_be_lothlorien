@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
-const table = JSON.parse(readFileSync(new URL("../lothlorien_bp/loot_tables/blocks/golden_fern.json", import.meta.url)));
-const fern = "lothlorien:golden_fern";
+const table = JSON.parse(readFileSync(new URL("../lothlorien_bp/loot_tables/tel/lothlorien/blocks/golden_fern.json", import.meta.url)));
+const fern = "tel_lothlorien:golden_fern";
 function assertCollectible(loot) {
   assert.equal(loot.pools.length, 1, "one drop route, no extra seeds or enchantment pools");
   const pool = loot.pools[0];

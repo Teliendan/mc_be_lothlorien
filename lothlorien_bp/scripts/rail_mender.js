@@ -1,4 +1,4 @@
-// Rail mender: village pieces carry one invisible `lothlorien:rail_mender` entity. When the entity loads (the piece's
+// Rail mender: village pieces carry one invisible `tel_lothlorien:rail_mender` entity. When the entity loads (the piece's
 // chunk loads next to a player) it waits until the whole box is loaded and repairs known fence connections
 // (rail_mender_rules.js) and removes itself, so each piece is mended once. If the box never loads in 30 s the marker stays
 // and tries again the next time it loads. Known gaps into air/thin decor are cleared too; unloaded targets are preserved.

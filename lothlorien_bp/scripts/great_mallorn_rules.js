@@ -5,14 +5,14 @@
 // (no bone meal) into one of the plain giants (tree only), placed from the same .mcstructure files as
 // the worldgen giants. It will not grow while anything built stands where the tree would put a block.
 
-export const NUT_ID = "lothlorien:great_mallorn_nut";
-export const SPROUT_ID = "lothlorien:great_mallorn_nut";
+export const NUT_ID = "tel_lothlorien:great_mallorn_nut";
+export const SPROUT_ID = "tel_lothlorien:great_mallorn_nut";
 // The plain giants (tools/build_structures.mjs, CHOSEN roundplain trees; no platform, furnishings or elves).
 // Structure ids follow the file path
-// structures/lothlorien/<name>.mcstructure.
+// structures/tel_lothlorien/<name>.mcstructure.
 export const PLAIN_TREES = [
-  "lothlorien:mallorn_roundplain_02", "lothlorien:mallorn_roundplain_03",
-  "lothlorien:mallorn_roundplain_06", "lothlorien:mallorn_roundplain_08",
+  "tel_lothlorien:mallorn_roundplain_02", "tel_lothlorien:mallorn_roundplain_03",
+  "tel_lothlorien:mallorn_roundplain_06", "tel_lothlorien:mallorn_roundplain_08",
 ];
 
 // Structure box (keep in step with tools/build_structures.mjs SIZE / SIZE_Y / TRUNK_AT and tools/flet_mallorn.mjs
@@ -48,7 +48,7 @@ const NATURAL = new RegExp(
     "cactus_flower", "seagrass", "kelp", "waterlily", "azalea", "flowering_azalea",
     "[a-z_]+_leaves", "[a-z_]+_sapling", "oak_log", "spruce_log", "birch_log", "jungle_log", "acacia_log", "dark_oak_log",
     "mangrove_log", "mangrove_roots", "muddy_mangrove_roots", "cherry_log", "pale_oak_log",
-  ].join("|") + ")$|^lothlorien:(" + [
+  ].join("|") + ")$|^tel_lothlorien:(" + [
     "mallorn_leaves", "mallorn_log", "mallorn_wood", "mallorn_leaf_carpet", "mallorn_blossom", "mallorn_acorn", "athelas", "elanor",
     "niphredil", "golden_fern", "deer_antler", "great_mallorn_nut",
   ].join("|") + ")$"

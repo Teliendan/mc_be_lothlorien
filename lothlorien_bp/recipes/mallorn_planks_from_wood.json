@@ -2,7 +2,7 @@
   "format_version": "1.20.30",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "lothlorien:mallorn_planks_from_wood"
+      "identifier": "tel_lothlorien:mallorn_planks_from_wood"
     },
     "tags": [
       "crafting_table"
@@ -13,16 +13,16 @@
     ],
     "key": {
       "#": {
-        "item": "lothlorien:mallorn_wood"
+        "item": "tel_lothlorien:mallorn_wood"
       }
     },
     "unlock": [
       {
-        "item": "lothlorien:mallorn_wood"
+        "item": "tel_lothlorien:mallorn_wood"
       }
     ],
     "result": {
-      "item": "lothlorien:mallorn_planks",
+      "item": "tel_lothlorien:mallorn_planks",
       "count": 4
     }
   }

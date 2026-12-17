@@ -1,10 +1,10 @@
 import { world, system, BlockPermutation, StructureRotation } from "@minecraft/server";
 
-// Giant Mallorn curation instrument. `/scriptevent lothlorien:showcase [variant]` lays out the giant Mallorn
-// structures (lothlorien:mallorn_<variant>_NN, made by tools/build_structures.mjs; no variant = all of
+// Giant Mallorn curation instrument. `/scriptevent tel_lothlorien:showcase [variant]` lays out the giant Mallorn
+// structures (tel_lothlorien:mallorn_<variant>_NN, made by tools/build_structures.mjs; no variant = all of
 // them, one block of rows per variant) on a grid of 4 columns east and south of the player, with a sign
 // in front of each ladder. Trees in unloaded chunks are retried every 2 s for 3 minutes, so fly along the
-// grid and they appear. `/scriptevent lothlorien:showcase round 3` places only woven 3, next to the player
+// grid and they appear. `/scriptevent tel_lothlorien:showcase round 3` places only woven 3, next to the player
 // (a bare number means round). A third word 90, 180 or 270 rotates it, to check how rotation treats the
 // custom log and fence states (jigsaw worldgen may rotate pieces).
 // Structure layout (keep in step with tools/build_structures.mjs): trunk NW cell at x/z TRUNK_AT, the
@@ -18,7 +18,7 @@ const PASSABLE = /leaves|_log$|_wood$|grass$|fern|flower|sapling|carpet|bush|lil
 // keep in step with VARIANTS in tools/build_structures.mjs
 const VARIANTS = ["round", "roundplain"];
 
-const structureId = (v, n) => `lothlorien:mallorn_${v}_${String(n).padStart(2, "0")}`;
+const structureId = (v, n) => `tel_lothlorien:mallorn_${v}_${String(n).padStart(2, "0")}`;
 
 function groundAbove(dimension, x, z) {
   let b = dimension.getTopmostBlock({ x, z });
@@ -43,7 +43,7 @@ function placeTree(dimension, v, n, x, z, rotation = StructureRotation.None) {
 }
 
 export function handleShowcaseEvent(event, player) {
-  if (event.id !== "lothlorien:showcase") return false;
+  if (event.id !== "tel_lothlorien:showcase") return false;
   const dimension = player.dimension;
   const px = Math.floor(player.location.x), pz = Math.floor(player.location.z);
   const words = event.message.trim().split(/\s+/).filter(Boolean);

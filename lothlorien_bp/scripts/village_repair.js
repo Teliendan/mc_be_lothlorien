@@ -20,18 +20,18 @@ import { hullOf, growRect, drive, layerCells, pace } from "./village_geom.js";
 import { FENCE_IDS, LINKS, POST_IDS } from "./rail_mender_rules.js";
 import { SPOT, spotAt } from "./flora_table.js";
 
-export const ROPE_ID = "lothlorien:elven_rope_hanging";
+export const ROPE_ID = "tel_lothlorien:elven_rope_hanging";
 // rootReach / flareScan: the whole overworld height (-64..320), so a village on a hilltop still reaches the foot of the hill (a 48-block reach left a pillar hanging at the far edge of a hilltop village).
 export const WORLD_HEIGHT = 384;
 export const REPAIR = { maxHang: 24, minAbove: 2, scanChunk: 512, flareScan: WORLD_HEIGHT, flareStep: 1, PILLAR_LEAF_CLEAR: 4, rootReach: WORLD_HEIGHT, rootScan: 40 };
-const LEAF_ID = "lothlorien:mallorn_leaves";
-const LOGS = new Set(["lothlorien:mallorn_log", "lothlorien:mallorn_wood"]);
+const LEAF_ID = "tel_lothlorien:mallorn_leaves";
+const LOGS = new Set(["tel_lothlorien:mallorn_log", "tel_lothlorien:mallorn_wood"]);
 const FACE_OF = { "1,0": "west", "-1,0": "east", "0,1": "north", "0,-1": "south" }; // wall offset from the piece -> rope face (the wall lies opposite)
 const OFFSETS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const AIRS = new Set(["minecraft:air", "minecraft:cave_air", "minecraft:void_air"]);
 const WET = (n) => n === "minecraft:water" || n === "minecraft:flowing_water" || n === "minecraft:lava" || n === "minecraft:flowing_lava" || /seagrass|kelp|bubble_column/.test(n ?? "");
 const SOFT = /short_grass|tall_grass|fern|flower|tulip|poppy|dandelion|daisy|orchid|allium|bluet|cornflower|lily|bush|sapling|snow_layer|leaf_litter|petals|vine|mushroom|dead_bush|sweet_berry|azalea/;
-const VILLAGE = /^lothlorien:(mallorn_((heartwood_)?(planks|slab|fence|stairs|trapdoor)|log|wood|stripped_log|stripped_wood|leaves|golden_leaves)|elven_)/;
+const VILLAGE = /^tel_lothlorien:(mallorn_((heartwood_)?(planks|slab|fence|stairs|trapdoor)|log|wood|stripped_log|stripped_wood|leaves|golden_leaves)|elven_)/;
 // What the rope fit writes in place of a buried rope piece; support_motion.js (ropeRemainder) lets the rope above such a cell hang.
 export const TERRAIN = /^minecraft:(grass_block|dirt|coarse_dirt|podzol|rooted_dirt|mycelium|stone|sand|red_sand|gravel|moss_block|mud|clay|sandstone|red_sandstone|snow|dirt_path|deepslate|andesite|diorite|granite|terracotta|.*_terracotta)$/;
 const isAir = (n) => AIRS.has(n) || /^minecraft:light_block_\d+$/.test(n ?? ""); // a hidden light block (village generator: lights, headroom shield) is air
@@ -140,7 +140,7 @@ export function* planFlareGen(at, pillar) {
     if (c1 === undefined) return { error: `unloaded cell at ${s.sx},${y1},${s.sz}` };
     if (isLog(c1)) { roots++; continue; } // already there (a second run)
     if (!freeForRoot(c1) || !isGround(at(s.sx, s.ground, s.sz))) continue;
-    const face = s.dx ? "east" : "south", put = (x, y, z) => blocks.push({ x, y, z, id: "lothlorien:mallorn_log", states: LOG_FACE[face] ??= { "minecraft:block_face": face } });
+    const face = s.dx ? "east" : "south", put = (x, y, z) => blocks.push({ x, y, z, id: "tel_lothlorien:mallorn_log", states: LOG_FACE[face] ??= { "minecraft:block_face": face } });
     put(s.sx, y1, s.sz);
     if (hash(cx, cz, 9 + i) % 2) { // a second cell further out, on the ground of its own column when that is within a step of the first
       const tx = s.sx + s.dx, tz = s.sz + s.dz, g2 = yield* surfaceBelowGen(at, tx, tz, y1 + REPAIR.flareStep + 1, due);
@@ -212,7 +212,7 @@ export function* planPillarClearGen(at, pillar, ground) {
 // A column that meets a village block stays as it is; no ground down to the world floor (REPAIR.rootReach) leaves the whole tree as it is.
 // cells: [[x, z]] log cells of the layer y0. -> { blocks, columns, roots, drop, wet, flare (blocks it moved down, 0 = not moved), branches (planBareTrunkGen), x, z } | { error } | { skip: reason }
 const LOG_FACE = {};
-const WOOD_ID = "lothlorien:mallorn_wood", FLARE_MIN_DROP = 2, FLARE_REACH = 9, FLARE_HANG = 4, PROP_DEPTH = 3;
+const WOOD_ID = "tel_lothlorien:mallorn_wood", FLARE_MIN_DROP = 2, FLARE_REACH = 9, FLARE_HANG = 4, PROP_DEPTH = 3;
 const ROOT_FREE = (n) => isAir(n) || WET(n) || SOFT.test(n ?? "") || /leaves/.test(n ?? "");
 export const planRootDown = (at, cells, y0, o = {}) => drive(planRootDownGen(at, cells, y0, o));
 export function* planRootDownGen(at, cells, y0, o = {}) {
@@ -243,7 +243,7 @@ export function* planRootDownGen(at, cells, y0, o = {}) {
   const flare = o.roots === false ? null : yield* planFlareDownGen(at, trunk, cx, cz, y0);
   if (flare?.error) return flare;
   if (!hang.length && !flare) return { blocks: [], columns: 0, roots: 0, drop: 0, wet: false, flare: 0, x: cx, z: cz };
-  const blocks = [], put = (x, y, z, face = "up") => blocks.push({ x, y, z, id: "lothlorien:mallorn_log", states: LOG_FACE[face] ??= { "minecraft:block_face": face } }); // one states object per face, shared by all blocks (heap)
+  const blocks = [], put = (x, y, z, face = "up") => blocks.push({ x, y, z, id: "tel_lothlorien:mallorn_log", states: LOG_FACE[face] ??= { "minecraft:block_face": face } }); // one states object per face, shared by all blocks (heap)
   let made = 0;
   for (const c of hang) for (let y = c.low - 1; y >= c.g - 1; y--) { put(c.x, y, c.z); if (++made % 128 === 0) yield "rootDown"; } // a 60-deep valley makes thousands of blocks: a step per 128; two blocks into the ground: planted, no seam (the pillar flare wants its log under the ground)
   const drop = Math.max(0, ...hang.map((c) => c.low - 1 - c.g)), moved = new Map();
@@ -318,7 +318,7 @@ function* planFlareDownGen(at, trunk, cx, cz, y0) {
     const n = at(c.x, y, c.z);
     if (due()) yield "flareDown";
     if (n === undefined) return { error: `unloaded cell at ${c.x},${y},${c.z}` };
-    if (isGround(n) && !n.startsWith("lothlorien:")) { c.g = y; break; } // (our own plants and the rope are no ground)
+    if (isGround(n) && !n.startsWith("tel_lothlorien:")) { c.g = y; break; } // (our own plants and the rope are no ground)
     if (c.water === null && WET(n)) c.water = y;
   }
   const read = [...ring.values()].filter((c) => c.g !== null), gs = read.map((c) => c.g).sort((a, b) => a - b);
@@ -409,14 +409,14 @@ function* planBareTrunkGen(at, now, trunk, cx, cz, y0, flare) {
     return plan;
   }
 }
-const LOG_ID = "lothlorien:mallorn_log", NO_STATES = {};
+const LOG_ID = "tel_lothlorien:mallorn_log", NO_STATES = {};
 
 // Tunables. rCentral / rTree: disc radius round the trunk axis; pCentral / pTree: density at the trunk edge (falls to pEdge at the disc edge);
 // blob: size of a theme patch; clear: Chebyshev radius round the rope foot that stays bare (the landing); maxBlocks: budget per village.
 export const FLOOR = { rCentral: 14, rTree: 9, pCentral: 0.62, pTree: 0.5, pEdge: 0.08, blob: 5, clear: 1, minTrunk: 9, maxBlocks: 1500, fireflies: [2, 4], mossCentral: 3, mossTree: [1, 2] };
 const FLOOR_GROUND = /^minecraft:(grass_block|dirt|podzol|moss_block|coarse_dirt|rooted_dirt)$/;
 // blocks the downward ground scan looks through: air, plants, leaves, anything of the mod (decks, roots, our own plants), hanging bits
-const SEE_THROUGH = (n) => isAir(n) || SOFT.test(n) || /leaves|light_block|moss_carpet|hanging_moss|hanging_roots|glow_lichen|cave_vines/.test(n) || n.startsWith("lothlorien:");
+const SEE_THROUGH = (n) => isAir(n) || SOFT.test(n) || /leaves|light_block|moss_carpet|hanging_moss|hanging_roots|glow_lichen|cave_vines/.test(n) || n.startsWith("tel_lothlorien:");
 const FLOOR_OPEN = new Set(["minecraft:short_grass", "minecraft:tallgrass", "minecraft:fern"]); // the cell above the ground may hold these (replaced)
 const DIRS4 = ["north", "east", "south", "west"];
 const U = (x, z, k) => hash(x, z, k) / 4294967296;
@@ -514,9 +514,9 @@ export function* planForestFloorGen(at, rect, trunks, ropeFoot, seed, o = {}) {
     switch (kind) {
       case "litter": return { id: "minecraft:leaf_litter", states: { growth: grow, "minecraft:cardinal_direction": dirOf(c, S + 8) } };
       case "wild": return { id: "minecraft:wildflowers", states: { growth: grow, "minecraft:cardinal_direction": dirOf(c, S + 8) } };
-      case "carpet": return { id: "lothlorien:mallorn_leaf_carpet", states: { "lothlorien:amount": Math.min(4, 1 + Math.floor(U(c.x, c.z, S + 9) * 3 + (c.t < 0.4 ? 1 : 0))), "lothlorien:on_grass": onGrass(g), "minecraft:cardinal_direction": dirOf(c, S + 8) } };
+      case "carpet": return { id: "tel_lothlorien:mallorn_leaf_carpet", states: { "tel_lothlorien:amount": Math.min(4, 1 + Math.floor(U(c.x, c.z, S + 9) * 3 + (c.t < 0.4 ? 1 : 0))), "tel_lothlorien:on_grass": onGrass(g), "minecraft:cardinal_direction": dirOf(c, S + 8) } };
       case "fern": return { id: "minecraft:fern", states: {} };
-      default: return { id: `lothlorien:${kind}`, states: { "lothlorien:on_grass": onGrass(g), [SPOT]: spotAt(c.x, c.z) } };
+      default: return { id: `tel_lothlorien:${kind}`, states: { "tel_lothlorien:on_grass": onGrass(g), [SPOT]: spotAt(c.x, c.z) } };
     }
   };
   // themes: a jittered grid of blobs; the nearest blob point of a cell gives its theme and its fill. Flowers round the trunk feet, litter and ferns outside.
@@ -613,8 +613,8 @@ export const planForestFloor = (at, rect, trunks, ropeFoot, seed, o) => drive(pl
 // and no onward surface. A rising arch starts with a bottom slab one block above
 // this deck cell; falling half-steps use the layer below. Keep both joins open.
 export function* closeUnusedExitsGen(at, rect, levels) {
-  const out = [], plank = n => /^lothlorien:mallorn_(heartwood_)?planks$/.test(n ?? "");
-  const surface = n => plank(n) || /^lothlorien:mallorn_(heartwood_)?(slab|stairs)$/.test(n ?? "");
+  const out = [], plank = n => /^tel_lothlorien:mallorn_(heartwood_)?planks$/.test(n ?? "");
+  const surface = n => plank(n) || /^tel_lothlorien:mallorn_(heartwood_)?(slab|stairs)$/.test(n ?? "");
   const shoulder = n => FENCE_IDS.includes(n) || POST_IDS.includes(n);
   for (const y of new Set(levels)) {
     // A mouth centre has a shoulder two cells to each side along one axis, so only such cells are visited, in the order of a plain x-then-z loop.

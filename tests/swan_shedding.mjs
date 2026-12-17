@@ -8,26 +8,26 @@ const client = read("../lothlorien_rp/entity/swan.entity.json")["minecraft:clien
 const controller = read("../lothlorien_rp/animation_controllers/swan.animation_controllers.json")
   .animation_controllers[client.animations.shedding];
 const animation = read("../lothlorien_rp/animations/swan.animation.json").animations[client.animations.shake];
-const spawn = entity.component_groups["lothlorien:adult"]["minecraft:spawn_entity"].entities;
+const spawn = entity.component_groups["tel_lothlorien:adult"]["minecraft:spawn_entity"].entities;
 assert.equal(spawn.spawn_item, "minecraft:feather");
 assert.equal(spawn.num_to_spawn, 1);
 assert.equal(spawn.single_use, false);
 assert.deepEqual([spawn.min_wait_time, spawn.max_wait_time], [60, 300]);
-assert.equal(entity.component_groups["lothlorien:baby"]["minecraft:spawn_entity"], undefined);
+assert.equal(entity.component_groups["tel_lothlorien:baby"]["minecraft:spawn_entity"], undefined);
 assert.equal(entity.components["minecraft:spawn_entity"], undefined);
 assert.ok(client.scripts.animate.includes("shedding"));
-assert.equal(entity.description.properties["lothlorien:shed_phase"].client_sync, true);
+assert.equal(entity.description.properties["tel_lothlorien:shed_phase"].client_sync, true);
 assert.equal(spawn.spawn_item_event.target, "self");
 const dropEvent = entity.events[spawn.spawn_item_event.event];
 assert.ok(dropEvent, "the native item spawn must fire the animation signal");
 // Development diagnostics must not ship in the production entity.
 assert.ok(!Object.keys(entity.component_groups).some(name => /test|debug/.test(name)));
 assert.ok(!Object.keys(entity.events).some(name => /test|debug/.test(name)));
-assert.deepEqual(entity.events["lothlorien:spawn_cygnet"].remove.component_groups, ["lothlorien:adult"]);
+assert.deepEqual(entity.events["tel_lothlorien:spawn_cygnet"].remove.component_groups, ["tel_lothlorien:adult"]);
 // Death drops and the cooking path must agree; keep the existing feather pool.
-const loot = read("../lothlorien_bp/loot_tables/entities/swan.json").pools;
+const loot = read("../lothlorien_bp/loot_tables/tel/lothlorien/entities/swan.json").pools;
 assert.equal(loot[0].entries[0].name, "minecraft:feather");
-const meat = loot.flatMap(pool => pool.entries).find(entry => entry.name === "lothlorien:swan_meat_raw");
+const meat = loot.flatMap(pool => pool.entries).find(entry => entry.name === "tel_lothlorien:swan_meat_raw");
 assert.ok(meat, "adult swans must actually drop their new meat");
 assert.equal(meat.functions.find(f => f.function === "set_count").count, 1);
 assert.ok(!meat.functions.some(f => f.function === "looting_enchant"), "owner requested exactly one meat");
@@ -35,7 +35,7 @@ assert.deepEqual(meat.functions.find(f => f.function === "furnace_smelt").condit
   [{ condition: "entity_properties", entity: "this", properties: { on_fire: true } }]);
 const recipe = read("../lothlorien_bp/recipes/furnace_swan_meat.json")["minecraft:recipe_furnace"];
 assert.equal(recipe.input, meat.name);
-assert.equal(recipe.output, "lothlorien:swan_meat_cooked");
+assert.equal(recipe.output, "tel_lothlorien:swan_meat_cooked");
 assert.deepEqual(recipe.tags, ["furnace", "smoker", "campfire", "soul_campfire"]);
 for (const kind of ["raw", "cooked"]) {
   const item = read(`../lothlorien_bp/items/swan_meat_${kind}.json`)["minecraft:item"];
@@ -56,7 +56,7 @@ for (const [bone, channels] of Object.entries(animation.bones)) {
 }
 
 for (const initial of [false, true]) {
-  const properties = new Map([["lothlorien:shed_phase", initial]]);
+  const properties = new Map([["tel_lothlorien:shed_phase", initial]]);
   const query = { property: key => properties.get(key), all_animations_finished: false };
   const evaluate = expression => Function("query", `return (${expression});`)(query);
   let state = controller.initial_state, shakes = 0;

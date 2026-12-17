@@ -1,8 +1,8 @@
 {
   "format_version": "1.8.0",
   "render_controllers": {
-    "controller.render.lothlorien.deer": {
-      "geometry": "query.is_baby ? Geometry.baby : (query.property('lothlorien:sex') == 'buck' ? Geometry.buck : Geometry.default)",
+    "controller.render.tel_lothlorien.deer": {
+      "geometry": "query.is_baby ? Geometry.baby : (query.property('tel_lothlorien:sex') == 'buck' ? Geometry.buck : Geometry.default)",
       "materials": [
         {
           "*": "Material.default"

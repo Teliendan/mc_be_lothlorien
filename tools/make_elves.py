@@ -3,7 +3,7 @@
     python -B mods/lothlorien/tools/make_elves.py [--sheet]
 
 Output (overwritten every run): lothlorien_rp/models/entity/elf.geo.json (one geometry per profession),
-lothlorien_rp/textures/entity/elf/<profession>.png, lothlorien_rp/animations/elf.animation.json,
+lothlorien_rp/textures/tel/lothlorien/entity/elf/<profession>.png, lothlorien_rp/animations/elf.animation.json,
 lothlorien_rp/render_controllers/elf.render_controllers.json, lothlorien_rp/entity/elf.entity.json.
 --sheet also writes review sheets to temp/elves/ (software preview from the bedrock-mobs skill, not the game renderer).
 
@@ -28,12 +28,12 @@ R, ramp, fill, faces, mottle, seed_for = W.R, W.ramp, W.fill, W.faces, W.mottle,
 FL, CLEAR, SKIN, SILVER, LEATHER = W.FACE_LIGHT, W.CLEAR, W.SKIN, W.SILVER, W.LEATHER
 MOD, RP, WS = W.MOD, W.RP, W.WS
 TEX_W = 64
-ID = "lothlorien:elf"
+ID = "tel_lothlorien:elf"
 PROFESSIONS = ["gardener", "healer", "woodwright", "lamplighter", "loremaster"]  # index = query.variant
 
 
 def geo_id(p):
-    return f"geometry.lothlorien.elf_{p}"
+    return f"geometry.tel_lothlorien.elf_{p}"
 
 
 # ---------------------------------------------------------------- shared bones
@@ -1047,7 +1047,7 @@ def animations(cubes_of):
         "import { BLESSING } from './lothlorien_bp/scripts/healer_rules.js'; console.log(JSON.stringify(BLESSING));",
     ], cwd=MOD, text=True))
     raise_arm = f"math.sin(math.clamp(query.anim_time / {blessing['seconds']}, 0.0, 1.0) * 180.0)"
-    p = "animation.lothlorien.elf"
+    p = "animation.tel_lothlorien.elf"
     mv = "math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed"
     return {
         "format_version": "1.8.0",
@@ -1102,7 +1102,7 @@ def render_controller():
     return {
         "format_version": "1.8.0",
         "render_controllers": {
-            "controller.render.lothlorien.elf": {
+            "controller.render.tel_lothlorien.elf": {
                 "arrays": {
                     "geometries": {"Array.geos": [f"Geometry.{p}" for p in PROFESSIONS]},
                     "textures": {"Array.skins": [f"Texture.{p}" for p in PROFESSIONS]},
@@ -1121,15 +1121,15 @@ def client_entity():
         "minecraft:client_entity": {"description": {
             "identifier": ID,
             "materials": {"default": "entity_alphatest"},
-            "textures": {p: f"textures/entity/elf/{p}" for p in PROFESSIONS},
+            "textures": {p: f"textures/tel/lothlorien/entity/elf/{p}" for p in PROFESSIONS},
             "geometry": {p: geo_id(p) for p in PROFESSIONS},
             "animations": {
                 "look_at_target": "animation.humanoid.look_at_target.default",
                 "move": "animation.humanoid.move",
-                "walk_sway": "animation.lothlorien.elf.walk_sway",
-                "idle_sway": "animation.lothlorien.elf.idle_sway",
-                "bless": "animation.lothlorien.elf.bless",
-                "riding_garments": "animation.lothlorien.elf.riding_garments",
+                "walk_sway": "animation.tel_lothlorien.elf.walk_sway",
+                "idle_sway": "animation.tel_lothlorien.elf.idle_sway",
+                "bless": "animation.tel_lothlorien.elf.bless",
+                "riding_garments": "animation.tel_lothlorien.elf.riding_garments",
                 **W.RIDING,
             },
             "scripts": {
@@ -1137,9 +1137,9 @@ def client_entity():
                 # script plays `bless` on top of these, so the blessing raises the arms of a seated healer too
                 "animate": ["look_at_target", "move", "riding", "walk_sway", "idle_sway", {"riding_garments": "query.is_riding"}],
             },
-            "render_controllers": ["controller.render.lothlorien.elf"],
+            "render_controllers": ["controller.render.tel_lothlorien.elf"],
             "enable_attachables": True,
-            "spawn_egg": {"texture": "lothlorien:spawn_egg_elf"},  # icon drawn by make_spawn_eggs.py
+            "spawn_egg": {"texture": "tel_lothlorien:spawn_egg_elf"},  # icon drawn by make_spawn_eggs.py
         }},
     }
 
@@ -1150,7 +1150,7 @@ def review_sheet(geos, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     bg = (150, 190, 220, 255)
     for p in PROFESSIONS:
-        tex = Image.open(RP / f"textures/entity/elf/{p}.png").convert("RGBA")
+        tex = Image.open(RP / f"textures/tel/lothlorien/entity/elf/{p}.png").convert("RGBA")
         sheet = Image.new("RGBA", (420 * 4, 420), bg)
         for n, yaw in enumerate((180, 90, 0, 145)):
             sheet.alpha_composite(pe.render(geos[p], tex, yaw, pitch=8, scale=11), (420 * n, 0))
@@ -1159,7 +1159,7 @@ def review_sheet(geos, out_dir):
 
 def main():
     geos, cubes_of = {}, {}
-    tex_dir = RP / "textures/entity/elf"
+    tex_dir = RP / "textures/tel/lothlorien/entity/elf"
     tex_dir.mkdir(parents=True, exist_ok=True)
     for p in PROFESSIONS:
         P, cubes = BUILDERS[p]()

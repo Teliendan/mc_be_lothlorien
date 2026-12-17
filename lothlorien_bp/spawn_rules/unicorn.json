@@ -2,7 +2,7 @@
   "format_version": "1.8.0",
   "minecraft:spawn_rules": {
     "description": {
-      "identifier": "lothlorien:unicorn",
+      "identifier": "tel_lothlorien:unicorn",
       "population_control": "animal"
     },
     "conditions": [
@@ -14,7 +14,7 @@
         "minecraft:herd": { "min_size": 1, "max_size": 1 },
         "minecraft:density_limit": { "surface": 1 },
         "minecraft:distance_filter": { "min": 24, "max": 44 },
-        "minecraft:biome_filter": { "test": "has_biome_tag", "operator": "==", "value": "lothlorien" }
+        "minecraft:biome_filter": { "test": "has_biome_tag", "operator": "==", "value": "tel_lothlorien" }
       }
     ]
   }

@@ -9,10 +9,10 @@ export const SEARCH_RADIUS = 2.5;
 
 // removed boat entity -> the vanilla item the engine drops for it and the item it should drop
 export const BOAT_DROPS = Object.freeze({
-  "lothlorien:mallorn_boat": { vanilla: "minecraft:oak_boat", own: "lothlorien:mallorn_boat" },
-  "lothlorien:mallorn_heartwood_boat": { vanilla: "minecraft:oak_boat", own: "lothlorien:mallorn_heartwood_boat" },
-  "lothlorien:mallorn_chest_boat": { vanilla: "minecraft:oak_chest_boat", own: "lothlorien:mallorn_chest_boat" },
-  "lothlorien:mallorn_heartwood_chest_boat": { vanilla: "minecraft:oak_chest_boat", own: "lothlorien:mallorn_heartwood_chest_boat" },
+  "tel_lothlorien:mallorn_boat": { vanilla: "minecraft:oak_boat", own: "tel_lothlorien:mallorn_boat" },
+  "tel_lothlorien:mallorn_heartwood_boat": { vanilla: "minecraft:oak_boat", own: "tel_lothlorien:mallorn_heartwood_boat" },
+  "tel_lothlorien:mallorn_chest_boat": { vanilla: "minecraft:oak_chest_boat", own: "tel_lothlorien:mallorn_chest_boat" },
+  "tel_lothlorien:mallorn_heartwood_chest_boat": { vanilla: "minecraft:oak_chest_boat", own: "tel_lothlorien:mallorn_heartwood_chest_boat" },
 });
 
 // The engine drops exactly one boat item. A chest boat can also hold vanilla boat items that spill beside it; those stay.

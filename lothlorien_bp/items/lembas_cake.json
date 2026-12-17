@@ -2,14 +2,14 @@
   "format_version": "1.26.70",
   "minecraft:item": {
     "description": {
-      "identifier": "lothlorien:lembas_cake",
+      "identifier": "tel_lothlorien:lembas_cake",
       "menu_category": {
         "category": "equipment",
         "group": "minecraft:itemGroup.name.miscFood"
       }
     },
     "components": {
-      "minecraft:icon": "lothlorien:lembas_cake",
+      "minecraft:icon": "tel_lothlorien:lembas_cake",
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
         "use_duration": 1.6,

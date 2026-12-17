@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "render_controllers": {
-    "controller.render.lothlorien.butterfly": {
+    "controller.render.tel_lothlorien.butterfly": {
       "arrays": {
         "textures": {
           "Array.wings": [
@@ -23,7 +23,7 @@
         }
       ],
       "textures": [
-        "Array.wings[query.property('lothlorien:wing')]"
+        "Array.wings[query.property('tel_lothlorien:wing')]"
       ]
     }
   }

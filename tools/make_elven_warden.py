@@ -3,7 +3,7 @@
     python -B mods/lothlorien/tools/make_elven_warden.py [--sheet]
 
 Output (overwritten every run): lothlorien_rp/models/entity/elven_warden.geo.json,
-lothlorien_rp/textures/entity/elven_warden/elven_warden.png, lothlorien_rp/animations/elven_warden.animation.json,
+lothlorien_rp/textures/tel/lothlorien/entity/elven_warden/elven_warden.png, lothlorien_rp/animations/elven_warden.animation.json,
 lothlorien_rp/animation_controllers/elven_warden.animation_controllers.json,
 lothlorien_rp/render_controllers/elven_warden.render_controllers.json, lothlorien_rp/entity/elven_warden.entity.json.
 --sheet also writes the review sheet to temp/elven_warden/ (software preview from the bedrock-mobs skill, not the game renderer).
@@ -25,8 +25,8 @@ MOD = Path(__file__).resolve().parents[1]
 RP = MOD / "lothlorien_rp"
 WS = MOD.parents[1]
 TEX = 64
-ID = "lothlorien:elven_warden"
-GEO_ID = "geometry.lothlorien.elven_warden"
+ID = "tel_lothlorien:elven_warden"
+GEO_ID = "geometry.tel_lothlorien.elven_warden"
 
 
 def R(names):
@@ -477,13 +477,13 @@ RIDING = {
     "riding.legs": "animation.humanoid.riding.legs",
     "riding": "controller.animation.humanoid.riding",
 }
-BOATS = ["minecraft:minecart", "minecraft:boat", "minecraft:chest_boat", "lothlorien:mallorn_boat", "lothlorien:mallorn_chest_boat",
-         "lothlorien:mallorn_heartwood_boat", "lothlorien:mallorn_heartwood_chest_boat"]
+BOATS = ["minecraft:minecart", "minecraft:boat", "minecraft:chest_boat", "tel_lothlorien:mallorn_boat", "tel_lothlorien:mallorn_chest_boat",
+         "tel_lothlorien:mallorn_heartwood_boat", "tel_lothlorien:mallorn_heartwood_chest_boat"]
 RIDING_PRE_ANIMATION = [f"variable.riding_y_offset = {RIDER_DROP} + (query.is_riding_any_entity_of_type(" + ", ".join(f"'{b}'" for b in BOATS) + ") ? -3.0 : 0.0);"]
 
 
 def animations():
-    p = "animation.lothlorien.elven_warden"
+    p = "animation.tel_lothlorien.elven_warden"
     cloak_bottom = min(o[1] for _n, bone, o, _s, _r in CUBES if bone == "cloak")
     return {
         "format_version": "1.8.0",
@@ -514,7 +514,7 @@ def animations():
 
 
 def controllers():
-    c = "controller.animation.lothlorien.elven_warden"
+    c = "controller.animation.tel_lothlorien.elven_warden"
     return {
         "format_version": "1.10.0",
         "animation_controllers": {
@@ -534,7 +534,7 @@ def render_controller():
     return {
         "format_version": "1.8.0",
         "render_controllers": {
-            "controller.render.lothlorien.elven_warden": {
+            "controller.render.tel_lothlorien.elven_warden": {
                 "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"],
             }
         },
@@ -547,17 +547,17 @@ def client_entity():
         "minecraft:client_entity": {"description": {
             "identifier": ID,
             "materials": {"default": "entity_alphatest"},
-            "textures": {"default": "textures/entity/elven_warden/elven_warden"},
+            "textures": {"default": "textures/tel/lothlorien/entity/elven_warden/elven_warden"},
             "geometry": {"default": GEO_ID},
             "animations": {
                 "look_at_target": "animation.humanoid.look_at_target.default",
                 "move": "animation.humanoid.move",
                 "holding": "animation.humanoid.holding",
                 "bow_and_arrow": "animation.humanoid.bow_and_arrow",
-                "bow": "controller.animation.lothlorien.elven_warden.bow",
-                "walk_cloak": "animation.lothlorien.elven_warden.walk_cloak",
-                "idle_sway": "animation.lothlorien.elven_warden.idle_sway",
-                "riding_cloak": "animation.lothlorien.elven_warden.riding_cloak",
+                "bow": "controller.animation.tel_lothlorien.elven_warden.bow",
+                "walk_cloak": "animation.tel_lothlorien.elven_warden.walk_cloak",
+                "idle_sway": "animation.tel_lothlorien.elven_warden.idle_sway",
+                "riding_cloak": "animation.tel_lothlorien.elven_warden.riding_cloak",
                 **RIDING,
             },
             "scripts": {
@@ -565,9 +565,9 @@ def client_entity():
                 # riding before holding and bow, as on the skeleton: the bow pose replaces the riding arms
                 "animate": ["look_at_target", "move", "riding", "holding", "bow", "walk_cloak", "idle_sway", {"riding_cloak": "query.is_riding"}],
             },
-            "render_controllers": ["controller.render.lothlorien.elven_warden"],
+            "render_controllers": ["controller.render.tel_lothlorien.elven_warden"],
             "enable_attachables": True,
-            "spawn_egg": {"texture": "lothlorien:spawn_egg_elven_warden"},  # icon drawn by make_spawn_eggs.py
+            "spawn_egg": {"texture": "tel_lothlorien:spawn_egg_elven_warden"},  # icon drawn by make_spawn_eggs.py
         }},
     }
 
@@ -595,7 +595,7 @@ def review_sheet(geo_path, tex_path, out_dir):
 def main():
     uvs = pack(CUBES)
     write(RP / "models/entity/elven_warden.geo.json", geometry(uvs))
-    tex_path = RP / "textures/entity/elven_warden/elven_warden.png"
+    tex_path = RP / "textures/tel/lothlorien/entity/elven_warden/elven_warden.png"
     tex_path.parent.mkdir(parents=True, exist_ok=True)
     paint_texture(uvs).save(tex_path)
     write(RP / "animations/elven_warden.animation.json", animations())

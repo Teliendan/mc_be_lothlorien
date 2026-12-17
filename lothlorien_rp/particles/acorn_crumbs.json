@@ -2,10 +2,10 @@
   "format_version": "1.10.0",
   "particle_effect": {
     "description": {
-      "identifier": "lothlorien:acorn_crumbs",
+      "identifier": "tel_lothlorien:acorn_crumbs",
       "basic_render_parameters": {
         "material": "particles_alpha",
-        "texture": "textures/items/mallorn_acorn"
+        "texture": "textures/tel/lothlorien/items/mallorn_acorn"
       }
     },
     "components": {

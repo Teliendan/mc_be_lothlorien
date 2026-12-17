@@ -1,23 +1,23 @@
 {
   "format_version": "1.10.0",
   "animation_controllers": {
-    "controller.animation.lothlorien.swan.shedding": {
+    "controller.animation.tel_lothlorien.swan.shedding": {
       "initial_state": "default",
       "states": {
         "default": {
           "transitions": [
             {
-              "idle_1": "query.property('lothlorien:shed_phase')"
+              "idle_1": "query.property('tel_lothlorien:shed_phase')"
             },
             {
-              "idle_0": "!query.property('lothlorien:shed_phase')"
+              "idle_0": "!query.property('tel_lothlorien:shed_phase')"
             }
           ]
         },
         "idle_0": {
           "transitions": [
             {
-              "shake_1": "query.property('lothlorien:shed_phase')"
+              "shake_1": "query.property('tel_lothlorien:shed_phase')"
             }
           ]
         },
@@ -35,7 +35,7 @@
         "idle_1": {
           "transitions": [
             {
-              "shake_0": "!query.property('lothlorien:shed_phase')"
+              "shake_0": "!query.property('tel_lothlorien:shed_phase')"
             }
           ]
         },

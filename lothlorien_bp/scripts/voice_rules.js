@@ -1,7 +1,7 @@
 // Sindarin voice: which pool, and whether an elf may speak now (pure; voice.js plays it). Design: docs/SINDARIN_VOICE_EVENTS.md.
 // One line per accepted interaction, no queue: a line that may not play now is dropped. Cooldowns are tuning values, in game ticks.
 export const POOLS = ["opening_neutral", "opening_warm", "trade_positive", "explain", "task_taken", "completion", "refuse_speak", "combat_start", "healing", "thanks", "thanks_warm"];
-export const soundIdOf = (pool) => `lothlorien.voice.${pool}`;
+export const soundIdOf = (pool) => `tel_lothlorien.voice.${pool}`;
 const SCRIPT_POOLS = new Set(POOLS.filter((p) => p !== "trade_positive")); // trade_positive is native haggle.yes (sounds.json)
 // Commits (a taken task, an accepted completion, a combat start) skip the ordinary wait but never start over a playing line.
 export const COMMIT_POOLS = new Set(["task_taken", "completion", "combat_start", "thanks", "thanks_warm"]); // thanks: right after a combat shout

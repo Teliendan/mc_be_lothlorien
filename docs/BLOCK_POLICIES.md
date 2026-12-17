@@ -26,7 +26,7 @@ Elanor, Niphredil and Athelas follow small ground flowers and Golden Fern follow
 - Saplings follow vanilla saplings, Western Corn follows crops, Mallorn Blossom follows petals, Leaf Carpet follows leaf litter: no snowlogging (the vanilla wiki's snowlogging list excludes saplings, crops, petals, litter and hanging blossoms).
 - Nectar Bloom hangs under a block like a spore blossom: not a ground flower.
 - Wood, leaves and furnishings keep their existing precipitation behaviour; do not fill solid blocks with snow. Snow-golem trails are not a snowlogging route.
-- The plants' off-centre state `lothlorien:spot` (`FLORA_BLOCKS.md`) sits beside `on_grass`; the component is in the base components, so it holds in every spot.
+- The plants' off-centre state `tel_lothlorien:spot` (`FLORA_BLOCKS.md`) sits beside `on_grass`; the component is in the base components, so it holds in every spot.
 
 Evidence: the vanilla `red_shrub` block uses `snowlogging` for a non-colliding plant; the component needs format 1.21.120 or later (the blocks use 1.26.70); the creator component reference and the Minecraft Wiki "Snowlogging" page give scope and values. Not seen in game: snow placement and removal in each plant, persistence over a reload, snowfall in a cold biome against a vanilla control (grass-overlay look included).
 

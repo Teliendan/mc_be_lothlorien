@@ -292,7 +292,7 @@ def write_geometry(models_dir):
         for mirror in (False, True):
             name = f"mallorn_door_{part}" + ("_mirror" if mirror else "")
             geo = {"format_version": "1.26.50", "minecraft:geometry": [{
-                "description": {"identifier": f"geometry.lothlorien.{name}", "texture_width": 16, "texture_height": 16},
+                "description": {"identifier": f"geometry.tel_lothlorien.{name}", "texture_width": 16, "texture_height": 16},
                 "bones": [{"name": "door", "pivot": [0, 0, 0], "cubes": [geo_cube(part, mirror)]}],
             }]}
             with open(os.path.join(models_dir, name + ".geo.json"), "w", newline="\n") as f:
@@ -321,7 +321,7 @@ def main():
     a = ap.parse_args()
     here = os.path.dirname(os.path.abspath(__file__))
     rp = os.path.join(here, "..", "lothlorien_rp")
-    out = a.out or os.path.join(rp, "textures")
+    out = a.out or os.path.join(rp, "textures", "tel", "lothlorien")
     for sub in ("blocks", "items"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)
     top, bottom, ic = build()
