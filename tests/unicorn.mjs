@@ -81,7 +81,7 @@ test("unicorn: spawn rule is uncommon and in Lothlorien; art, sounds and names a
 });
 
 
-// The horse's sound events and animations the unicorn lacked (mobs/unicorn.md, "Sounds", "Animations").
+// The horse's sound events and animations the unicorn lacked (mobs/unicorn.md, "Movement, fall damage, animations").
 test("unicorn sounds: horse eat, hooves by ground under the full id, jump and land from the client entity", () => {
   const sounds = readJson("../lothlorien_rp/sounds.json"), defs = readJson("../lothlorien_rp/sounds/sound_definitions.json").sound_definitions;
   assert.equal(sounds.entity_sounds.entities["lothlorien:unicorn"].events.eat.sound, "mob.horse.eat");
