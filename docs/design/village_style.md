@@ -2,7 +2,7 @@
 
 The rules village pieces, dressing and furnishing are judged by; accepted by the owner [in game]. Code comments cite the section numbers: keep them.
 Related: `lothlorien_jigsaw_settlement.md`, `village_central.md`, `../VILLAGE_HOMES.md`, `elven_inhabitants.md` section 5.
-Brief (owner): "the gem of our mod, so people see it and wonder": magical, immortal elves; existing blocks only; hidden light blocks and magic water in the trees allowed; the ground under the village is living forest, no built structures.
+Brief (owner): "the gem of our mod, so people see it and wonder": magical, immortal elves; existing blocks only; hidden light blocks and magic water in the trees allowed; the ground under the village is living forest, no built structures (one exception, owner: the harbour of a central tree in a lake, `VILLAGES.md`).
 
 ## 0. Owner decisions that bind every element
 

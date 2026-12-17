@@ -44,7 +44,7 @@ export function makeWorld(data, seed, fixture = "flat") {
 import { planAndBuild, clearShield } from "../lothlorien_bp/scripts/village_build.js";
 import { PLAN } from "../lothlorien_bp/scripts/village_planner.js";
 import { clearBand } from "../lothlorien_bp/scripts/village_clear.js";
-import { populateGen } from "../lothlorien_bp/scripts/village_populate.js";
+import { populateGen, placeThingsGen } from "../lothlorien_bp/scripts/village_populate.js";
 
 const perm = (id, states) => ({ type: { id }, id, states: { ...(states ?? {}) }, getState(k) { return this.states[k]; }, withState(k, v) { return perm(id, { ...this.states, [k]: v }); } });
 export const nodeEngine = { keepPlans: true, world: null, BlockPermutation: { resolve: (id, states) => perm(id, states) }, BlockVolume: class { constructor(from, to) { this.from = from; this.to = to; } } };
@@ -104,6 +104,7 @@ export function runVillageJob(w, { budget = PLAN.budget, engine = nodeEngine, ex
   };
   const world = { structureManager: { place() { c.structure++; } } };
   const result = run(planAndBuild(dim, w.found, budget, stats, engine));
+  run(placeThingsGen(dim, result.repairs.flatMap((p) => p.things ?? []), { ...engine, world }));
   const popStats = run(populateGen(dim, w.found.rect, [0, 0], { ...engine, world }, () => {}));
   const range = { min: -64, max: 319 }, band = clearBand(w.found.known, range);
   if (band) run(clearShield(dim, w.found.rect, band, { slices: 0, cells: 0, failed: 0, steps: 0, cpu: 0 }, engine, () => {}));

@@ -378,7 +378,7 @@
     "evidence": [
       {
         "path": "docs/VILLAGES.md",
-        "sha256": "2b1450b36f273109d64f0ccc6953fff5fdd73ad58a76f35c3022fb1614905869"
+        "sha256": "efd0d690f0a7af9c057601cfda11f998d43904dea2f77f9740365bc66c4d24ee"
       },
       {
         "path": "lothlorien_bp/scripts/village_clear.js",

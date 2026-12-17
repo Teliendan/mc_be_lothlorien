@@ -266,8 +266,8 @@
  "lake-7": {
   "steps": 5053,
   "plans": {
-   "hash": "8491de01",
-   "cells": 4690
+   "hash": "5852d71",
+   "cells": 4898
   },
   "lights": {
    "bridge": 0,
@@ -278,8 +278,8 @@
  "lake-15": {
   "steps": 7237,
   "plans": {
-   "hash": "732f575b",
-   "cells": 4741
+   "hash": "2eefab8",
+   "cells": 4952
   },
   "lights": {
    "bridge": 0,

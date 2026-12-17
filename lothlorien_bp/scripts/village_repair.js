@@ -19,26 +19,15 @@
 import { hullOf, growRect, drive, layerCells, pace } from "./village_geom.js";
 import { FENCE_IDS, LINKS, POST_IDS } from "./rail_mender_rules.js";
 import { SPOT, spotAt } from "./flora_table.js";
+import { ROPE_ID, LEAF_ID, LOGS, OFFSETS, WET, LAVA, SOFT, TERRAIN, isAir, isGround, isLog } from "./village_blocks.js";
+import { planPondGen, planHarborGen } from "./village_harbor.js";
 
-export const ROPE_ID = "tel_lothlorien:elven_rope_hanging";
+export { ROPE_ID, TERRAIN, isGround };
 // rootReach / flareScan: the whole overworld height (-64..320), so a village on a hilltop still reaches the foot of the hill (a 48-block reach left a pillar hanging at the far edge of a hilltop village).
 export const WORLD_HEIGHT = 384;
 export const REPAIR = { maxHang: 24, minAbove: 2, scanChunk: 512, flareScan: WORLD_HEIGHT, flareStep: 1, PILLAR_LEAF_CLEAR: 4, PILLAR_BED_DROP: 6, rootReach: WORLD_HEIGHT, rootScan: 40 };
-const LEAF_ID = "tel_lothlorien:mallorn_leaves";
-const LOGS = new Set(["tel_lothlorien:mallorn_log", "tel_lothlorien:mallorn_wood"]);
 const FACE_OF = { "1,0": "west", "-1,0": "east", "0,1": "north", "0,-1": "south" }; // wall offset from the piece -> rope face (the wall lies opposite)
-const OFFSETS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-const AIRS = new Set(["minecraft:air", "minecraft:cave_air", "minecraft:void_air"]);
-const WET = (n) => n === "minecraft:water" || n === "minecraft:flowing_water" || n === "minecraft:lava" || n === "minecraft:flowing_lava" || /seagrass|kelp|bubble_column/.test(n ?? "");
-const SOFT = /short_grass|tall_grass|fern|flower|tulip|poppy|dandelion|daisy|orchid|allium|bluet|cornflower|lily|bush|sapling|snow_layer|leaf_litter|petals|vine|mushroom|dead_bush|sweet_berry|azalea/;
-const VILLAGE = /^tel_lothlorien:(mallorn_((heartwood_)?(planks|slab|fence|stairs|trapdoor)|log|wood|stripped_log|stripped_wood|leaves|golden_leaves)|elven_)/;
-// What the rope fit writes in place of a buried rope piece; support_motion.js (ropeRemainder) lets the rope above such a cell hang.
-export const TERRAIN = /^minecraft:(grass_block|dirt|coarse_dirt|podzol|rooted_dirt|mycelium|stone|sand|red_sand|gravel|moss_block|mud|clay|sandstone|red_sandstone|snow|dirt_path|deepslate|andesite|diorite|granite|terracotta|.*_terracotta)$/;
-const isAir = (n) => AIRS.has(n) || /^minecraft:light_block_\d+$/.test(n ?? ""); // a hidden light block (village generator: lights, headroom shield) is air
 const isPlant1 = (n) => n === "minecraft:short_grass" || n === "minecraft:fern" || n === "minecraft:tallgrass";
-
-// ground(n): a block the rope may not occupy because it is the terrain (an undefined read is not ground: the caller errors out first)
-export const isGround = (n) => n !== undefined && n !== null && !isAir(n) && !WET(n) && !SOFT.test(n) && !/leaves/.test(n) && !VILLAGE.test(n);
 
 // Rope pieces of the layer y (the deck cell row) inside the rect. A generator, so the runtime job can yield: yields every REPAIR.scanChunk reads.
 export function* findRopesGen(at, rect, y) {
@@ -79,8 +68,7 @@ export function planRopeFit(at, top) {
 }
 
 // ---- root flare -----------------------------------------------------------------------------------------------------------------------
-const isLog = (n) => LOGS.has(n), PLANK = /^tel_lothlorien:mallorn_(heartwood_)?planks$/;
-const LAVA = (n) => /lava$/.test(n ?? "");
+const PLANK = /^tel_lothlorien:mallorn_(heartwood_)?planks$/;
 const freeForRoot = (n) => isAir(n) || SOFT.test(n ?? "") || (WET(n) && !LAVA(n));
 // The pillar a loop marker belongs to: a plus of mallorn logs (centre + 4 arms, no diagonals: the village trunks are 3x3 or round) just under the deck,
 // 3 (balcony), 4 or 5 (lookout, 9 / 11 wide) cells from the marker along an axis. m = [x, y, z] deck cell. -> { x, z, y } (y = the deck cell) or null.
@@ -674,6 +662,17 @@ export function* repairGen(at, markers, o = {}) {
   const columns = [], due = pace(at); // the top piece of each column only (no rope above it)
   for (const r of ropes) { if (at(r.x, r.y + 1, r.z) !== ROPE_ID) columns.push(r); if (due()) yield "ropeFit"; }
   const feet = columns.map((r) => ({ x: r.x, z: r.z }));
+  // a puddle under the central tree becomes ground before anything stands on it; a lake gets a harbour once the trunk and the rope are in place (village_harbor.js)
+  const lakes = new Map();
+  for (const top of columns) {
+    yield "pond";
+    const pond = yield* planPondGen(at, top);
+    if (!pond) continue;
+    if (pond.lake) { lakes.set(top, pond.water); continue; }
+    const plan = { kind: "pond", x: top.x, z: top.z, area: pond.area, buried: 0, hung: 0, cells: [], rails: [], lanterns: [], blocks: pond.blocks };
+    yield* at.applyGen(plan);
+    out.push(plan);
+  }
   // root down first: the rope fit, the flares and the floor then read the ground the trunks stand on
   const trunks = yield* findTrunksGen(at, rect, y - 1); // not `for (... of yield* ...)`: QuickJS cannot compile it (stack underflow)
   for (const t of trunks) {
@@ -691,6 +690,14 @@ export function* repairGen(at, markers, o = {}) {
     if (fit.error) { o.log?.push(`rope ${top.x},${top.z}: ${fit.error}`); continue; }
     if (!fit.blocks.length) continue;
     const plan = { kind: "rope", x: top.x, z: top.z, buried: fit.buried, hung: fit.hung, cells: [], rails: [], lanterns: [], blocks: fit.blocks };
+    yield* at.applyGen(plan);
+    out.push(plan);
+  }
+  for (const [top, water] of lakes) {
+    yield "harbor";
+    const h = yield* planHarborGen(at, top, water);
+    if (h.skip) { o.log?.push(`harbour ${top.x},${top.z}: ${h.skip}`); continue; }
+    const plan = { kind: "harbor", x: top.x, z: top.z, jetty: h.jetty, things: h.things, buried: 0, hung: 0, cells: [], rails: [], lanterns: [], blocks: h.blocks };
     yield* at.applyGen(plan);
     out.push(plan);
   }
@@ -747,4 +754,4 @@ export function* repairGen(at, markers, o = {}) {
   return out;
 }
 
-export const describeRepair = (p) => p.kind === "rootdown" ? `${p.wet ? "trunk in water" : "trunk"} at ${p.x},${p.z}: ${p.columns} columns carried ${p.drop} down to the ground${p.flare ? ", root flare moved to the ground" : ""}${p.branches ? `, ${p.branches} low branches` : ""}` : p.kind === "railcap" ? `unused exit at ${p.x},${p.z}: ${p.nRails ?? p.rails.length} missing rails closed` : p.kind === "floor" ? `forest floor: ${p.nBlocks ?? p.blocks.length} blocks round ${p.trunks} trunks (${Object.entries(p.counts).map(([k, v]) => `${k.replace(/^.*:/, "")} ${v}`).join(", ")})` : p.kind === "pillarclear" ? `pillar at ${p.x},${p.z}: ${p.leaves} leaves, ${p.twigs} twigs cleared at the foot` : p.kind === "flare" ? `pillar at ${p.x},${p.z}: ${p.roots} roots (${p.nBlocks ?? p.blocks.length} logs)` : `rope at ${p.x},${p.z}: -${p.buried} buried, +${p.hung} hung`;
+export const describeRepair = (p) => p.kind === "pond" ? `pond of ${p.area} at ${p.x},${p.z} filled` : p.kind === "harbor" ? `harbour at ${p.x},${p.z}${p.jetty ? " with jetty and boat" : ", landing only"}` : p.kind === "rootdown" ? `${p.wet ? "trunk in water" : "trunk"} at ${p.x},${p.z}: ${p.columns} columns carried ${p.drop} down to the ground${p.flare ? ", root flare moved to the ground" : ""}${p.branches ? `, ${p.branches} low branches` : ""}` : p.kind === "railcap" ? `unused exit at ${p.x},${p.z}: ${p.nRails ?? p.rails.length} missing rails closed` : p.kind === "floor" ? `forest floor: ${p.nBlocks ?? p.blocks.length} blocks round ${p.trunks} trunks (${Object.entries(p.counts).map(([k, v]) => `${k.replace(/^.*:/, "")} ${v}`).join(", ")})` : p.kind === "pillarclear" ? `pillar at ${p.x},${p.z}: ${p.leaves} leaves, ${p.twigs} twigs cleared at the foot` : p.kind === "flare" ? `pillar at ${p.x},${p.z}: ${p.roots} roots (${p.nBlocks ?? p.blocks.length} logs)` : `rope at ${p.x},${p.z}: -${p.buried} buried, +${p.hung} hung`;

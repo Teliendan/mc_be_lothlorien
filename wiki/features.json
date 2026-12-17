@@ -872,6 +872,12 @@
           "kind": "crafting",
           "text": "Craft it at a crafting table from 5 Mallorn Planks.",
           "related": []
+        },
+        {
+          "id": "tel_lothlorien:mallorn_boat/village-harbor",
+          "kind": "encounter",
+          "text": "Find one at an elven village whose central tree stands in a lake or a river: a Mallorn Boat is often moored at the small jetty below the tree, and you may take it. It does not come back. Only newly generated villages have a harbour.",
+          "related": []
         }
       ],
       "relations": [],
@@ -887,6 +893,10 @@
         {
           "path": "lothlorien_bp/recipes/mallorn_boat.json",
           "sha256": "4c7094b14a239f8102c1f651a9ab9e0a383bd2642779a132ad03185506f7b10c"
+        },
+        {
+          "path": "lothlorien_bp/scripts/village_harbor.js",
+          "sha256": "04fe7e2057a3b651661f6b9703a6df75ae07a11771f778c803e8522f04ebf8d4"
         }
       ]
     },
@@ -2592,7 +2602,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/village_populate.js",
-          "sha256": "96802fb752138c0b85cfa0feedaae6433407392a9791169e6dbecf3329d7d7e0"
+          "sha256": "c4c050ab3244e1ff586443f2edb86c9977ba070dd9aa04742b78195e57da3045"
         }
       ]
     },
@@ -3092,7 +3102,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/loop_marker.js",
-          "sha256": "665ccad21cbb9c4e4e4263719ba5690e31098577a13a845b9edefa0451b33266"
+          "sha256": "b2df0b8551fb155dd863254f25c3d625d097a45fe63a6dc329cdabc2a6eb1294"
         },
         {
           "path": "lothlorien_bp/scripts/loremaster.js",
@@ -3176,11 +3186,11 @@
         },
         {
           "path": "lothlorien_bp/scripts/village_planner.js",
-          "sha256": "0c9576563a146f6eb0baa2b00079da5cf68927dda10060c5abfc7a56a06bf313"
+          "sha256": "11809bc9876b9f9e44262cd7c16cd124b5ce9b14e9a23cf6cd52c42684482388"
         },
         {
           "path": "lothlorien_bp/scripts/village_repair.js",
-          "sha256": "e6902d29e001de8acd7af5dc22070033509cb020418b1aa5b0f8cb509938e009"
+          "sha256": "bfbd456f312cfb57c2f66492caf60d93224e2f96aae70d9856285f0a6d52acec"
         },
         {
           "path": "lothlorien_bp/scripts/warden_replace.js",

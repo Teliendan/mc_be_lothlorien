@@ -589,7 +589,7 @@ export function planLoops(res, world, states, opts = {}) {
     out.lengths.push(p.plan.length); out.offsets.push(Math.abs(p.plan.offset)); out.picks.push({ ...p, plan: undefined, planRef: p.plan });
   }
   // repairs (rope fit): written like links
-  out.repairs = r.repairs.map((p) => ({ kind: p.kind, x: p.x, y: p.y, z: p.z, rails: p.kind === "railcap" ? p.rails.length : undefined, buried: p.buried, hung: p.hung, roots: p.roots, leaves: p.leaves, twigs: p.twigs, logs: p.kind === "flare" ? p.blocks.length : undefined, counts: p.counts, trunks: p.trunks }));
+  out.repairs = r.repairs.map((p) => ({ kind: p.kind, x: p.x, y: p.y, z: p.z, area: p.area, jetty: p.jetty, things: p.things, rails: p.kind === "railcap" ? p.rails.length : undefined, buried: p.buried, hung: p.hung, roots: p.roots, leaves: p.leaves, twigs: p.twigs, logs: p.kind === "flare" ? p.blocks.length : undefined, counts: p.counts, trunks: p.trunks }));
   out.flareLog = (r.log ?? []).filter((l) => l.startsWith("flare"));
   for (const p of r.repairs) applyPlan(world, states, p, rawAt);
   out.ropeFeet = ropeFeet(world, states, rawAt, rect);

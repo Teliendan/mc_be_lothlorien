@@ -52,7 +52,7 @@ export function makeDimension() {
 const MAIN = `
 import { planAndBuild, clearShield } from "./village_build.js";
 import { clearBand } from "./village_clear.js";
-import { populateGen } from "./village_populate.js";
+import { populateGen, placeThingsGen } from "./village_populate.js";
 import { BlockPermutation, BlockVolume, makeDimension, c } from "./mock_server.js";
 const engine = { BlockPermutation, BlockVolume }, found = JSON.parse(globalThis.__found), dim = makeDimension();
 const stats = { steps: 0, cpu: 0, native: 0, reads: () => 0, writeCells: 0 };
@@ -69,6 +69,7 @@ const run = (gen) => {
 };
 const props = new Map(), world = { structureManager: { place() { c.structure++; } }, getDynamicProperty: (k) => props.get(k), setDynamicProperty: (k, v) => props.set(k, v) };
 const res = run(planAndBuild(dim, found, __BUDGET__, stats, engine));
+run(placeThingsGen(dim, res.repairs.flatMap((p) => p.things ?? []), { ...engine, world }));
 run(populateGen(dim, found.rect, [0, 0], { ...engine, world }, () => {}));
 const band = clearBand(found.known, { min: -64, max: 319 });
 if (band) run(clearShield(dim, found.rect, band, { slices: 0, cells: 0, failed: 0, steps: 0, cpu: 0 }, engine, () => {}));

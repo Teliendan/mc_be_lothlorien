@@ -23,6 +23,7 @@ import { isKnownVillageCell, rememberVillageArea } from "./village_area.js";
 import { describeRepair } from "./village_repair.js";
 import { ENGINE as ELF_ENGINE, populateGen } from "./elf_village.js";
 import { clearBand } from "./village_clear.js";
+import { placeThingsGen } from "./village_populate.js";
 import { sliced, stepSummary, planAndBuild, clearShield } from "./village_build.js";
 
 export { sliced, stepSummary }; // tests drive them with a mock clock
@@ -99,6 +100,8 @@ async function planVillageAt(entity, trigger) {
     const tPlan = Date.now(), tick0 = system.currentTick, stats = { steps: 0, cpu: 0, native: 0, reads: () => 0, writeCells: 0 };
     const result = await runJobAsync(sliced(planAndBuild(dimension, found, PLAN.budget, stats, ENGINE), JOB_SLICE_MS, stats));
     dlog(`plan+build ${ms(tPlan)} ms wall, ${system.currentTick - tick0} ticks, ${stats.steps} inner steps, ${stats.cpu} ms inside them, ${stats.reads()} distinct reads, ${stats.writeCells} cells written (${result.blocks} changed), ${stepSummary(stats)}`);
+    const things = result.repairs.flatMap((p) => p.things ?? []); // the harbour's pots, cushions and boat (village_harbor.js)
+    if (things.length) await runJobAsync(sliced(placeThingsGen(dimension, things, ELF_ENGINE), JOB_SLICE_MS));
     // Civilians move in while loaded, as a job of its own steps (village_populate.js: one elf spawn / structure placement / entity query per step, so the elves and
     // the furnishing appear over about a second). Population errors are logged and posts retained; no automatic population retry.
     const tPop = Date.now(), tickP = system.currentTick, ps = { steps: 0, cpu: 0, native: 0 };

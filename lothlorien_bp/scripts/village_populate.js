@@ -95,6 +95,26 @@ export function* furnishHomeGen(dimension, post, profession, engine, count) {
   return n;
 }
 
+// The harbour's things (village_harbor.js planHarborGen): planted pots and cushions as one-cell structures, the boat as an entity; one per step, never twice on the same
+// spot (a village whose first run failed late is planned again). -> number placed
+export function* placeThingsGen(dimension, things, engine) {
+  let n = 0;
+  for (const t of things) {
+    try {
+      const type = t.kind === "boat" ? t.id : t.kind === "cushion" ? "minecraft:cushion" : null;
+      const there = type && dimension.getEntities({ type, location: type === t.id ? t : { x: t.x + 0.5, y: t.y, z: t.z + 0.5 }, maxDistance: type === t.id ? 6 : 0.8 }).length;
+      if (type) yield "thing";
+      if (!there) {
+        if (t.kind === "boat") dimension.spawnEntity(t.id, { x: t.x, y: t.y, z: t.z }, { initialRotation: t.yaw });
+        else engine.world.structureManager.place(t.structure, dimension, { x: t.x, y: t.y, z: t.z }, { includeEntities: t.kind === "cushion" });
+        n++;
+      }
+    } catch (e) { console.warn(`[lothlorien] harbour: ${t.kind} at ${t.x},${t.y},${t.z}: ${e?.message ?? e}`); }
+    yield "thing";
+  }
+  return n;
+}
+
 // -> { spawned, own, reserve, failed }; never throws on a single bad post. at = [x, z] of the village (for the log line). count: optional, called once per native block read.
 export function* populateGen(dimension, rect, at, engine, count) {
   const entities = dimension.getEntities(boxQuery(rect));

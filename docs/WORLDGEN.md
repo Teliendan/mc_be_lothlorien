@@ -96,7 +96,7 @@ Bedrock has no native way to reject a start near another structure (`biome_filte
   Terrain-matching links did not solve slopes; the engine's mixed-projection handling already fixes the one-block sink (no compensating offset).
   Not used (owner, after the survey of other add-ons): deep piles in templates, "Beard" adaptation (conflicts with deep roots), village streets at individual heights.
 - Village supports reach the ground whatever the height: root down, root flare and loop piers search the whole overworld height (`WORLD_HEIGHT` 384 in `village_repair.js`, `LOOP.pierMaxDepth` in `village_loop.js`).
-  In water (owner): roots start on the bed, never at the surface, whatever the depth; trunks and pillars are bare under water.
+  In water (owner): roots start on the bed, never at the surface, whatever the depth; trunks and pillars are bare under water. The central tree gets a harbour, or its pond is filled (`VILLAGES.md` "Harbour").
 - **Trunks on lower ground** (owner): only the trunk section goes down, and the baked root flare moves from its nominal height to the real ground (`planFlareDownGen`; from 2 blocks of drop on), column by column along a slope, onto the bed in water.
   Before, the flare stayed as a thick ring halfway up, its whole footprint was filled to the ground, and the braces under the lowest decks were mistaken for trunk and carried down as log walls.
   The bare part of a stretched trunk (more than 8 blocks) gets short bent branches with leaf tufts every 6-8 blocks on changing sides (`planBareTrunkGen`, `BARE`; owner chose this over ivy, which stays the look of small supports):

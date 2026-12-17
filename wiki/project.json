@@ -382,7 +382,15 @@
     },
     {
       "featureId": "tel_lothlorien:growing",
+      "pattern": "lothlorien_bp/scripts/village_blocks.js"
+    },
+    {
+      "featureId": "tel_lothlorien:growing",
       "pattern": "lothlorien_bp/scripts/village_geom.js"
+    },
+    {
+      "featureId": "tel_lothlorien:mallorn_boat",
+      "pattern": "lothlorien_bp/scripts/village_harbor.js"
     },
     {
       "featureId": "tel_lothlorien:growing",

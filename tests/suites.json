@@ -169,6 +169,9 @@
     "village-repair": [
       "village_repair.mjs"
     ],
+    "village-harbor": [
+      "village_harbor.mjs"
+    ],
     "village-simulation": [
       "village_simulation.mjs",
       "village_loop_sim.mjs"

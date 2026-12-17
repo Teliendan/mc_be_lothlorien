@@ -25,13 +25,25 @@ Changes are one-shot: existing structures do not regenerate.
    - Constants: `PLAN`, `AREA` (`village_planner.js`), `LOOP`, `PLAZA`, `MERGE` (`village_loop.js`).
 4. **Build** (`loop_marker.js`, `village_build.js`): plans (yielding between candidates), builds all picks in one `system.runJob` with 2 ms slices (`JOB_SLICE_MS`, a time check every 16 writes), then mends fence links, removes all markers in the area and writes the done list.
    Trap: `done?.(await planVillageAt(...))` skipped the call when `done` was nullish.
-5. **Repairs** (`village_repair.js`, `repairGen`; plans written like links): *rope fit* (turns buried lowest pieces back into terrain and hangs more pieces to the ground, at most 24, stops at water or leaves);
+5. **Repairs** (`village_repair.js`, `repairGen`; plans written like links): the water under the central tree ("Harbour" below); *rope fit* (turns buried lowest pieces back into terrain and hangs more pieces to the ground, at most 24, stops at water or leaves);
    *root down* (`planRootDown`: the trunk to the real ground, its baked flare moved down with it: `WORLDGEN.md`); the pillars' *root flare* (`findPillar` from the markers, `findPillarsGen` from the logs, so a lost marker costs no pillar; `planFlare`: a plus of logs under the deck, scans four columns to the ground or the bed under water, 2-4 sides chosen by a position hash, no root cell with more than 2 wood neighbours);
    *bare pillar foot* (`planPillarClear`, `REPAIR.PILLAR_LEAF_CLEAR` 4; owner: "the leaves shouldn't start at the ground level, like trees"; in water bare from the bed to 4 above the surface; leaves shut in by a bank stay, else holes); then forest floor and rails.
    Pillar life and crown fit are generator work (`decoratePillar`, `buildCrown(..., fit)`, `bareBranchEnds`: `design/lothlorien_jigsaw_settlement.md`).
 6. **Population** (`village_populate.js`, `elf_village.js` `populateVillage`), still inside the ticking areas, as a job: the posts query, then one elf spawn per step with its pavilion furnished in steps (at most 128 reads, 16 writes, one structure placement or spawn per step),
    so elves and furnishing appear over about a second after the bridges instead of in one frame. The posts go last. Professions: `elf_rules.js` `assignHomes`.
 7. **Shield clear** (`village_clear.js`, last step): see "Beds".
+
+## Harbour (central tree over water; owner)
+
+`village_harbor.js`, pure; run by `repairGen`. A village cannot be kept off water, so the repairs look at the water under the rope:
+
+- **Pond** (`planPond`): at most `POND.area` 150 surface cells, joined also over corners and through roots: filled with grass and dirt (`POND.fill` 8 deep) before the trunk is rooted. Owner: a few blocks of water are better filled in.
+- **Lake or river** (`planHarbor`, after trunk and rope): a rounded landing of silver planks with a heartwood edge one above the water at the foot of the rope, a slab jetty half a block lower on one side, log piles to the bed, lamps, rails, seats, a boat with its bow outward.
+  The table constants are the picture the owner approved. One hidden `light_block_13` over the landing keeps every walk cell at light >= 8.
+- **Fit:** the jetty needs open water on its side, else it is mirrored, else there is only the landing. Roots standing up through the landing in shallow water make way; a log that goes on above the headroom (trunk, pillar) does not.
+  No harbour if the way from the rope to the edge is blocked or the shore takes more than 12 of the 32 landing cells.
+- **Things:** planted pots, cushions (`furnish/` structures) and the boat are placed by `placeThingsGen` (`village_populate.js`), one per step, once: a taken boat does not come back.
+- Boat yaw: the bow lies 90 degrees left of the entity's yaw (yaw 0 = bow east). Untested in game.
 
 ## Rules and owner decisions
 
