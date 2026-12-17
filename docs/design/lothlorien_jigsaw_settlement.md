@@ -50,7 +50,7 @@ Checked by the generator (`checkConnectors`) and `tests/village_structures.mjs`.
 
 - **Trees:** `flet_mallorn.mjs` shapes (`roundFoot`, `bentBranch`, `trimFarLeaves`); trunk 3 x 3 (central round), root flare at nominal ground, logs down to `ROOTS`, woven struts under each deck. Crowns keep the trunk up to 40 % and taper, 7-14 bent branches with blobs.
 - **Bridges:** surface in half blocks `k(z) = min(z, L-1-z, top)` (top 2 for L <= 7, 4 for L >= 9), even k planks, odd k bottom `mallorn_slab`, every step 0.5 block. `scripts/village_bridge.js` `bridgeShape(length, offset, rise)` is shared by generator and runtime planner.
-- **Spiral stair** (towers): the 16 ring cells round the 3 x 3 trunk, one half-step per cell; walkability rules (owner) are enforced by `bedrock-worldgen` `scripts/structure_walk.mjs` inside `build_village.mjs` and a shipped-piece sweep in `tests/village_structures.mjs`.
+- **Spiral stair** (towers): the 16 ring cells round the 3 x 3 trunk, one half-step per cell; walkability rules (owner) are enforced by `.claude/skills/bedrock-worldgen/scripts/structure_walk.mjs` inside `build_village.mjs` and a shipped-piece sweep in `tests/village_structures.mjs`.
 - **Pillars** (`decoratePillar`: ivy, canopy, thin branches; wood is never a mass, the generator throws when an added log has more than 2 wood neighbours). `buildCrown(..., fit)` scales branch-tip blobs 1.0 to 0.5 until nothing lies in the outermost layer.
   `bareBranchEnds` (a horizontal log with at most one log neighbour needs >= 6 leaves within Chebyshev 2) is checked for every piece.
 
