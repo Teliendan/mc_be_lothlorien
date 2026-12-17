@@ -98,7 +98,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/support_motion.js",
-        "sha256": "f566bfb46b07673177c149bb0a07fa1ff8083f7ff93a0935be8ffad82a60834b"
+        "sha256": "c7541fb589aa7776251210d97da71ede63067a7dd360e3172c1d652febddaaba"
       },
       {
         "path": "lothlorien_bp/recipes/elven_chandelier.json",
@@ -535,7 +535,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/support_motion.js",
-        "sha256": "f566bfb46b07673177c149bb0a07fa1ff8083f7ff93a0935be8ffad82a60834b"
+        "sha256": "c7541fb589aa7776251210d97da71ede63067a7dd360e3172c1d652febddaaba"
       }
     ]
   },
@@ -1010,7 +1010,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/support_motion.js",
-        "sha256": "f566bfb46b07673177c149bb0a07fa1ff8083f7ff93a0935be8ffad82a60834b"
+        "sha256": "c7541fb589aa7776251210d97da71ede63067a7dd360e3172c1d652febddaaba"
       }
     ]
   },
@@ -2166,7 +2166,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/support_motion.js",
-        "sha256": "f566bfb46b07673177c149bb0a07fa1ff8083f7ff93a0935be8ffad82a60834b"
+        "sha256": "c7541fb589aa7776251210d97da71ede63067a7dd360e3172c1d652febddaaba"
       },
       {
         "path": "lothlorien_bp/scripts/support_neighbor.js",

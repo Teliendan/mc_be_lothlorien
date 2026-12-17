@@ -100,7 +100,7 @@ def configure_water(block):
     body = block["minecraft:block"]
     name = body["description"]["identifier"].split(":")[1]
     if name not in WATER_POP | WATER_SOLID | WATER_LOGGABLE | {"phial_light"}:
-        raise ValueError(f"No water policy decided for {name}; see docs/WATER.md")
+        raise ValueError(f"No water policy decided for {name}; see docs/BLOCK_POLICIES.md")
     rule = {"liquid_type": "water", "can_contain_liquid": name in WATER_LOGGABLE,
             "on_liquid_touches": "popped" if name in WATER_POP else "blocking"}
     if name == "phial_light":

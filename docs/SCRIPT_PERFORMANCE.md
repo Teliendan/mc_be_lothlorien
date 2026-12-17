@@ -39,7 +39,7 @@ The script is also called on every random tick of: a cover (`lothlorien:dew_cove
 `crop.js`), a sapling (`trees.js`), a Great Mallorn sprout (`great_mallorn.js`), a nectar bloom (`nectar.js`), a fence
 gate (`lothlorien:gate_wall`, `blocks.js`), a decaying Mallorn leaf (`lothlorien:leaf_decaying`, `trees.js`; only the
 two decay permutations, short-lived) and, per unpaused chrysalis, one native `minecraft:tick` every 3-7 minutes (`lothlorien:chrysalis_growth`, `chrysalis.js`): one JS callback, no loop over world content, so no job and no budget test. Paused chrysalises have no timer.
-Calls per second = blocks of that kind in ticking range / mean random-tick interval of one block. Support survival takes no random tick since 1.26.70 (`minecraft:neighbor_change`, `PISTON_SUPPORT.md`): it ran on 13 definitions
+Calls per second = blocks of that kind in ticking range / mean random-tick interval of one block. Support survival takes no random tick since 1.26.70 (`minecraft:neighbor_change`, `BLOCK_SUPPORT.md`): it ran on 13 definitions
 until then, about 240 callbacks per second per player on the 10 list-filtered ones before LW-02 (estimate). The next DIAG build should
 report callbacks per minute per component id, so these estimates can be replaced by numbers.
 
@@ -118,7 +118,7 @@ so those are probably rendering or UI hitches (a new item in the inventory, an i
 she sees them with other add-ons too). With leaf decay off the freezes got shorter and the game "playable".
 
 Changes for the next release (2026-11-08): leaf decay is event-driven, with no random tick and no memo on leaves
-(`TECHNICAL_NOTES.md`); support random ticks keep no records (`PISTON_SUPPORT.md`). Measured in QuickJS (wasm on
+(`TECHNICAL_NOTES.md`); support random ticks keep no records (`BLOCK_SUPPORT.md`). Measured in QuickJS (wasm on
 a PC; relative numbers): a support record cost ~1.7 KB (about 27 MB at the 16,384 cap), a random tick 25 us against
 10 us stateless, and the old leaf memo 11 MB per 100k leaves; the longest call including garbage collection was
 12 ms, so neither cache explains a second-long freeze by itself. Retest with the next DIAG build.

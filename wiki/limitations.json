@@ -105,7 +105,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_fence_gate.json",
@@ -120,7 +120,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_fence_gate.json",
@@ -203,7 +203,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -222,7 +222,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -241,7 +241,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -260,7 +260,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/scripts/blocks.js",
@@ -279,7 +279,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/scripts/nectar.js",
@@ -298,7 +298,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/scripts/dew.js",
@@ -317,7 +317,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/scripts/fireflies.js",
@@ -336,7 +336,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/scripts/bonemeal.js",
@@ -359,7 +359,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/scripts/elven_rope.js",
@@ -480,7 +480,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
+        "sha256": "1991a8fe7830f9d7a1e067d997af743028d2f41d1f2879d10acba52f29e2c6b9"
       },
       {
         "path": "docs/parity/CREATURES.md",
@@ -499,7 +499,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
+        "sha256": "1991a8fe7830f9d7a1e067d997af743028d2f41d1f2879d10acba52f29e2c6b9"
       },
       {
         "path": "docs/parity/CREATURES.md",
@@ -518,7 +518,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
+        "sha256": "1991a8fe7830f9d7a1e067d997af743028d2f41d1f2879d10acba52f29e2c6b9"
       },
       {
         "path": "lothlorien_bp/blocks/western_corn.json",
@@ -537,7 +537,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
+        "sha256": "1991a8fe7830f9d7a1e067d997af743028d2f41d1f2879d10acba52f29e2c6b9"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_planks.json",
@@ -552,7 +552,7 @@
     "evidence": [
       {
         "path": "docs/parity/BLOCKS_ITEMS.md",
-        "sha256": "25a93aa63b3fe8f45bb7f07c01005ae9949dd4ca3c10ec174fb78f0089c8287d"
+        "sha256": "1991a8fe7830f9d7a1e067d997af743028d2f41d1f2879d10acba52f29e2c6b9"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_planks.json",
@@ -567,7 +567,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_door.json",
@@ -586,7 +586,7 @@
     "evidence": [
       {
         "path": "docs/NOT_IMPLEMENTED.md",
-        "sha256": "0939a1e1aff88036271adec7a585f665b2bd8715f314dbbfac8c53fcb0106eca"
+        "sha256": "4ab317d33b71973bf062bc24db2cc5d2517c80d8053be04603a7d80f5a20be92"
       },
       {
         "path": "lothlorien_bp/blocks/mallorn_heartwood_door.json",

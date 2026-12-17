@@ -24,7 +24,7 @@ Target: tester build on the weekend of 2026-10-24/25.
   Accepted results and fixes: `OWNER_CHECKS.md`; remaining focused
   checks: workspace `docs/game-checks.md`. L8 and L9 closed as untestable (owner, 2026-11-22).
 - [x] **Snow on blocks.** Native snowlogging enabled for Elanor, Niphredil, Athelas and Golden Fern
-  (2026-10-25); counterpart scope and remaining game checks: `SNOW.md`.
+  (2026-10-25); counterpart scope and remaining game checks: `BLOCK_POLICIES.md`.
 - [x] **Mob hurt and death sounds.** Owner checked them in game on 2026-10-28 and kept all of them:
   elves and Elven Wardens use the player sounds; the deer, fawn, swan, songbird, unicorn and squirrel
   borrow vanilla sounds (`lothlorien_rp/sounds.json`).

@@ -9,7 +9,7 @@ import { coverSurface, hasCollisionBelow } from "./cover_rules.js";
 import { TERRAIN } from "./village_repair.js";
 
 // Support survival by native neighbour change (Minecraft 1.26.70, minecraft:neighbor_change + onNeighborChanged;
-// docs/PISTON_SUPPORT.md). Every definition in support_policies.js carries `lothlorien:motion_support` and declares the
+// docs/BLOCK_SUPPORT.md). Every definition in support_policies.js carries `lothlorien:motion_support` and declares the
 // directions it listens to (tools/configure_support.py). The shared support_neighbor.js decides: the support cell
 // became a moving block or piston head (even when a valid block replaces it) or is no longer valid -> remove.
 // Named support lists as sets (covers: only Lothlorien's own full blocks; the vanilla list is one shared module, cover_rules.js).

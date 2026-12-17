@@ -89,8 +89,8 @@ Creature groups: [CREATURES.md](CREATURES.md).
   engine's own answer for vanilla leaf litter on the top face (game sweep, `tools/data/vanilla_cover_support.json`: allow list plus state rules for top
   slabs, upside-down stairs and closed upside-down trapdoors), Lothlorien's own full blocks (`tools/cover_surfaces.py`), plus any other add-on's
   block with collision; the block JSON filter is face-only, `support_motion.js` checks the block below. Farmland is refused (worldgen list unchanged).
-- Mallorn leaves (both kinds) give no support to vanilla items, like vanilla leaves (owner 2026-12-13, `minecraft:support` stair shape); our own mounts are unaffected (`docs/PISTON_SUPPORT.md`).
-- Known limit: other add-ons' blocks need only collision, not a geometry test (`docs/PISTON_SUPPORT.md`).
+- Mallorn leaves (both kinds) give no support to vanilla items, like vanilla leaves (owner 2026-12-13, `minecraft:support` stair shape); our own mounts are unaffected (`docs/BLOCK_SUPPORT.md`).
+- Known limit: other add-ons' blocks need only collision, not a geometry test (`docs/BLOCK_SUPPORT.md`).
 
 ## Lights, decor, ropes
 - Lanterns/chandelier: chandelier = 4 lanterns (tag `lothlorien:elven_lantern`, either metal) + antler, stack 64.
