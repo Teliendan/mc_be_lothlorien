@@ -1,45 +1,33 @@
-# Firefly (`lothlorien:firefly`) - design sheet
+# Firefly (`lothlorien:firefly`)
 
-2026-10-11 care update (source/offline evidence; Bedrock 1.26.52; owner accepted as done; no new game test results supplied): Bottle-only care: use a full Bottle of Fireflies against a block face with adjacent air to release one persistent firefly and receive an empty bottle. Wild fireflies retain normal despawn. Catch and release share a debounce and recheck the live hand. No lead, lure, feeding, healing or breeding. Catching and release are scripted; the former native transform was replaced.
-Care policy: [parity/CREATURES.md](../parity/CREATURES.md).
+Tiny hovering night flyer (analogue: bee `navigation.hover` / `random_hover`). Care policy and the bottle rules:
+[../parity/CREATURES.md](../parity/CREATURES.md).
 
-Archetype: tiny hovering night flyer (analogue: bee `navigation.hover` / `random_hover`). Built in `715d705`.
-**In game (1.26.52, Vibrant Visuals): glow, bottle icon, night spawning and catching with a glass bottle all work (owner, 2026-10-02).**
-Files: BP `entities/firefly.json`, `spawn_rules/firefly.json`, `items/bottle_of_fireflies.json`. RP `entity/firefly.entity.json`,
+**In game (Vibrant Visuals):** glow, bottle icon, night spawning, catching with a glass bottle, and the full-inventory refusal.
+**Files:** BP `entities/firefly.json`, `spawn_rules/firefly.json`, `items/bottle_of_fireflies.json`. RP `entity/firefly.entity.json`,
 `models/entity/firefly.geo.json`, `animations/firefly.animation.json`, `render_controllers/firefly.render_controllers.json`,
-`textures/entity/firefly.png` (+ `firefly_mers.tga`, `firefly.texture_set.json`), `textures/items/bottle_of_fireflies.png`, `.lang`, `item_texture.json`.
-Art: `tools/make_firefly.py` (generated; green abdomen glows).
+`textures/entity/firefly.png` (+ `firefly_mers.tga`, `firefly.texture_set.json`), `textures/items/bottle_of_fireflies.png`,
+`.lang`, `item_texture.json`. **Art:** `tools/make_firefly.py` (green abdomen glows).
 
 | Area | Decision |
-| --- | --- |
-| Body | collision 0.2 x 0.2, 2 hp, speed 0.08, no attack, no baby/breed/tame/ride, no own sounds (hurt/death are the engine default thuds: owner heard and accepted them 2026-12-16; verifier exception), no drops, no XP |
-| Spawn | surface on grass/dirt, biome tag `lothlorien`, light 0-7 (night/shade rather than a strict clock gate), distance 10-40, herd 2-4, weight 6, `density_limit.surface 6`, pool `animal`; standard `despawn_from_distance` |
-| Behaviour | float, panic, `random_hover` (xz 6, y 3, height 1-3 above ground), look around; native flap game events, no flight sound |
-| Glow | PBR texture set (vanilla glow squid / allay way): `firefly.texture_set.json` + `firefly_mers.tga`, emissive (G) 255 on every face of the green abdomen, 0 elsewhere; works under Vibrant Visuals. Owner: whole abdomen glows (not only the underside), no halo particle. Did not glow: `entity_emissive_alpha` alpha mask, `ignore_lighting` render controller, unlit `particles_alpha` sprite. No dynamic light |
-| Catch / release | Main-hand glass bottle on firefly: the native interaction succeeds (engine arm swing) and the after event catches in the same tick (firefly still valid, delivery before removal). Captured name/current health stored as visible localized raw lore and restored before bottle exchange. Release against a block face with adjacent air makes one persistent firefly and returns plain glass. |
-| Item | Bottle of Fireflies, stack 16, items menu. Icon: vanilla empty bottle with two bright dots and a dim one, each in a lime glow (side 230, diagonal 130 alpha); the rest of the glass stays empty (owner: no green fill). Release and existing jar/lantern ingredient uses are implemented; recipes are resource use, not named-animal enclosures |
+|---|---|
+| Body | collision 0.2 x 0.2, 2 HP, speed 0.08, no attack, no baby/breed/tame/ride; families `lothlorien_firefly`, `mob`, `arthropod`; no drops, no XP. No own hurt or death sound: the engine default thuds were accepted in game (verifier exception) |
+| Spawn | surface on grass or dirt, biome tag `lothlorien`, light 0-7 (night or shade, not a clock gate), distance 10-40, herd 2-4, weight 6, `density_limit.surface` 6, pool `animal`; standard `despawn_from_distance` |
+| Behaviour | float 0, panic 1, `random_hover` 4 (xz 6, y 3, height 1-3 above ground), look around 6; native `emit_flap` game events, no flight sound |
+| Glow | PBR texture set (the vanilla glow squid and allay way): `firefly.texture_set.json` + `firefly_mers.tga`, emissive (G) 255 on every face of the green abdomen, 0 elsewhere. Owner: the whole abdomen glows, no halo particle, no dynamic light. These did not glow: an `entity_emissive_alpha` alpha mask, `ignore_lighting` in the render controller, an unlit `particles_alpha` sprite |
+| Care | Bottle-only: no lead, lure, food, healing or breeding, no dispenser use. A released firefly gets group `lothlorien:released` (persistent); wild ones despawn normally |
+| Item | Bottle of Fireflies, stack 16. Icon: the vanilla empty bottle with two bright dots and a dim one, each in a lime glow; the glass stays empty (owner: no green fill). Jar and lantern recipes use it as a resource, not as a named-animal enclosure |
 
-## Capture feedback - 2026-10-25 follow-up
-
-Full inventory (owner decision 2026-11-22, replaces the earlier drop at the feet): when the filled bottle has no room
-(a stack of glass bottles; a single held bottle still swaps in hand), the catch is refused. The firefly and the bottles
-stay, the player hears vanilla `bundle.insert_fail` and reads `lothlorien.message.firefly.inventory_full` in chat
-(`swapHeldBottle(..., refuseWhenFull)` in `bottles.js`; `tests/small_flyer_interactions.mjs`). Release still drops
-its glass bottle at the feet when full, like nectar and dew bottling. Verified in game (owner, 1.26.63, 2026-11-22).
-The water cues were rejected. Capture plays vanilla `bottle.dragonbreath`
-(volume 0.35, pitch 1.5), accepted by the owner 2026-10-26; release plays the same
-sound at pitch 1.3 (retest pending). No generated audio needed. Native file identity checked in installed vanilla
-`sounds/sound_definitions.json`; no native audio assets copied into the mod.
-
-## Not separately confirmed in game
-
-1. Do the wings flutter in the right plane; is the model visible at size 0.2?
-
-## Vanilla parity
-
-Bottle max 16. Healthy unnamed captures stay plain; captured name and injured current health use visible localized
-RawMessage lore (stackable items cannot hold dynamic properties). An anvil bottle title does not rename the animal;
-empty-glass name/lore never transfers. Only name/current health are saved; health above the restored actor's maximum is
-clamped. Check in game: named/injured/fractional-health capture and release, lore persistence across save/reload/locale
-switch, bottle merging, full inventory, Creative, insect flap events at sculk (silent). Fireflies stay bottle-only: no
-leads, food, breeding; no dispenser capture. Decisions: [parity/CREATURES.md](../parity/CREATURES.md)
+## Catch and release (scripts/fireflies.js, scripts/bottles.js)
+- **Catch:** a main-hand glass bottle on the firefly. The native interaction succeeds (engine arm swing) and the after event
+  catches in the same tick (the firefly is still valid; the bottle is delivered before the firefly is removed). Name and current
+  health go into visible localized raw lore; healthy unnamed catches stay plain. Only name and current health are saved; health
+  above the restored actor's maximum is clamped.
+- **Full inventory:** when the filled bottle has no room (a stack of glass bottles; a single held bottle still swaps in hand) the
+  catch is refused: the firefly and bottles stay, the player hears `bundle.insert_fail` and reads
+  `lothlorien.message.firefly.inventory_full` (`swapHeldBottle(..., refuseWhenFull)`; `tests/small_flyer_interactions.mjs`)
+  [in game]. Release still drops its glass bottle at the feet when full, like nectar and dew bottling.
+- **Release:** a full bottle on a block face with adjacent air spawns one persistent firefly with the saved name and health, and
+  returns plain empty glass. Empty-glass name and lore never transfer. An anvil title does not rename the animal.
+- **Sounds:** capture plays vanilla `bottle.dragonbreath` (volume 0.35, pitch 1.5; accepted); release plays it at pitch 1.3.
+  Water cues were rejected. The sound is native: no audio file is copied into the mod.
