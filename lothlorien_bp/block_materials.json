@@ -12,7 +12,7 @@
             "redstone_conductor": false
           },
           "reason": "Temporary light deliberately cannot conduct redstone.",
-          "source": "M5 utility-block design, docs/GIFTS.md; source/mock reviewed 2026-10-11, target1.26.52, game acceptance pending."
+          "source": "docs/GIFTS.md (utility-block design); source/mock reviewed; game acceptance untested."
         },
         "minecraft:connection_rule": {
           "counterpart": "minecraft:light_block",
@@ -20,7 +20,7 @@
             "accepts_connections_from": "none"
           },
           "reason": "Invisible temporary light must not offer visible fence, wall or pane connections; this does not remove supplied support faces.",
-          "source": "Owner-approved Group11, docs/parity/BLOCKS_ITEMS.md; current stable component docs/source checked2026-10-19 on1.26.52; native geometry acceptance pending."
+          "source": "Owner-approved, docs/parity/BLOCKS_ITEMS.md; component docs/source checked; native geometry acceptance untested."
         },
         "minecraft:precipitation_interactions": {
           "counterpart": "minecraft:light_block",
@@ -28,7 +28,7 @@
             "precipitation_behavior": "none"
           },
           "reason": "Temporary invisible light ignores precipitation; no snowlogging or inferred default behavior.",
-          "source": "Owner-approved Group11, docs/parity/BLOCKS_ITEMS.md; current stable component docs/source checked2026-10-19 on1.26.52; native rain/snow acceptance pending."
+          "source": "Owner-approved, docs/parity/BLOCKS_ITEMS.md; component docs/source checked; native rain/snow acceptance untested."
         },
         "minecraft:map_color": {
           "counterpart": "minecraft:light_block",
@@ -38,7 +38,7 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:light_block",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -49,14 +49,14 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:poppy",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
     "lothlorien:deer_antler": {
       "profile": "bone",
       "harvest": "Instant mining, one antler through ungated native self-drop; pickaxe tag is only material classification, no collection gate.",
-      "reason": "Owner 2026-10-13: instantly pick up mounted antlers with any tool or by hand; bone blast/fire/sound policy retained.",
+      "reason": "Owner: instantly pick up mounted antlers with any tool or by hand; bone blast/fire/sound policy retained.",
       "overrides": {
         "minecraft:destructible_by_mining": {
           "base_time_to_destroy": 0
@@ -68,7 +68,7 @@
           "expected": {
             "up": "note.xylophone"
           },
-          "source": "minecraft.wiki Note Block instrument table (read 2026-12-16); vanilla blocks set only \"up\" (vanilla 1.26.70 data-driven blocks)"
+          "source": "minecraft.wiki Note Block instrument table; vanilla data-driven blocks set only \"up\"."
         }
       }
     },
@@ -79,7 +79,7 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:poppy",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -92,13 +92,13 @@
           "expected": {
             "sound": "wood"
           },
-          "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
+          "reason": "Owner approved retaining material sound instead of functional counterpart sound.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
         },
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:lantern",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -111,13 +111,13 @@
           "expected": {
             "sound": "wood"
           },
-          "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
+          "reason": "Owner approved retaining material sound instead of functional counterpart sound.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
         },
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:lantern",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -130,13 +130,13 @@
           "expected": {
             "sound": "wood"
           },
-          "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
+          "reason": "Owner approved retaining material sound instead of functional counterpart sound.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
         },
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:lantern",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -157,7 +157,7 @@
           "expected": {
             "sound": "grass"
           },
-          "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
+          "reason": "Owner approved retaining material sound instead of functional counterpart sound.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
         },
         "minecraft:map_color": {
@@ -168,7 +168,7 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:ladder",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -189,7 +189,7 @@
           "expected": {
             "sound": "grass"
           },
-          "reason": "Owner approved retaining material sound instead of functional counterpart sound, 2026-10-10.",
+          "reason": "Owner approved retaining material sound instead of functional counterpart sound.",
           "source": "Owner decision docs/block-property-questions.md; references/remaining-block-properties.md sound comparison."
         },
         "minecraft:map_color": {
@@ -200,21 +200,21 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:ladder",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
     "lothlorien:firefly_jar": {
       "profile": "glass",
-      "harvest": "Owner 2026-10-10: reusable jar, collected with any tool or by hand through native default self-drop; not glass-shatter harvesting.",
-      "reason": "Owner approved any-tool collectible harvesting, 2026-10-10; material hardness/blast/fire and efficient tools remain separate.",
+      "harvest": "Owner: reusable jar, collected with any tool or by hand through native default self-drop; not glass-shatter harvesting.",
+      "reason": "Owner approved any-tool collectible harvesting; material hardness/blast/fire and efficient tools remain separate.",
       "property_checks": {
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:glass",
           "expected": {
             "up": "note.hat"
           },
-          "source": "minecraft.wiki Note Block instrument table (read 2026-12-16); vanilla blocks set only \"up\" (vanilla 1.26.70 data-driven blocks)"
+          "source": "minecraft.wiki Note Block instrument table; vanilla data-driven blocks set only \"up\"."
         }
       }
     },
@@ -225,23 +225,23 @@
         "minecraft:replaceable": {
           "counterpart": "minecraft:fern",
           "absent": true,
-          "reason": "Owner rejects replacement; fern must be broken first, 2026-10-10.",
+          "reason": "Owner rejects replacement; fern must be broken first.",
           "source": "Owner decision docs/block-property-questions.md; omitted replaceable is nonreplaceable."
         },
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:fern",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       },
       "loot_checks": {
         "loot_tables/blocks/golden_fern.json": {
           "counterpart": "minecraft:fern",
           "explosion_decay": true,
-          "source": "Owner decision 2026-10-13, docs/HARVEST.md; flower-like collectible override, not vanilla fern drop parity."
+          "source": "Owner decision, docs/HARVEST.md; flower-like collectible override, not vanilla fern drop parity."
         }
       },
-      "reason": "Owner 2026-10-13: collectible like a flower, overriding vanilla fern shears/seed harvesting. Retain fern material/fire and nonreplaceable placement."
+      "reason": "Owner: collectible like a flower, overriding vanilla fern shears/seed harvesting. Retain fern material/fire and nonreplaceable placement."
     },
     "lothlorien:great_mallorn_nut": {
       "profile": "sapling",
@@ -256,12 +256,12 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:oak_sapling",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         },
         "RP:local_light": {
           "counterpart": "minecraft:oak_sapling",
           "absent": true,
-          "source": "Light level 3, a faint glow: Vibrant Visuals shows it as static light in the standard colour (owner 2026-12-16, 1.26.70)."
+          "source": "Light level 3, a faint glow: Vibrant Visuals shows it as static light in the standard colour (owner)."
         }
       }
     },
@@ -285,7 +285,7 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:pink_petals",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -313,13 +313,13 @@
           "expected": {
             "particle_count": 100
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       },
       "loot_checks": {
         "loot_tables/blocks/mallorn_double_slab.json": {
           "counterpart": "minecraft:oak_slab",
-          "source": "Installed 1.26.50 wool/concrete double-slab loot: set_count 2 then explosion_decay; references/harvest-explosion-loot.md.",
+          "source": "Installed wool/concrete double-slab loot: set_count 2 then explosion_decay; references/harvest-explosion-loot.md.",
           "explosion_decay": true
         }
       }
@@ -346,7 +346,7 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:oak_leaves",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -374,13 +374,13 @@
           "expected": {
             "particle_count": 100
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       },
       "loot_checks": {
         "loot_tables/blocks/mallorn_heartwood_double_slab.json": {
           "counterpart": "minecraft:oak_slab",
-          "source": "Installed 1.26.50 wool/concrete double-slab loot: set_count 2 then explosion_decay; references/harvest-explosion-loot.md.",
+          "source": "Installed wool/concrete double-slab loot: set_count 2 then explosion_decay; references/harvest-explosion-loot.md.",
           "explosion_decay": true
         }
       }
@@ -402,7 +402,7 @@
           "expected": {
             "particle_count": 100
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -431,7 +431,7 @@
           "expected": {
             "particle_count": 48
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -456,7 +456,7 @@
           "expected": {
             "particle_count": 48
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -478,7 +478,7 @@
               16
             ]
           },
-          "source": "references/support-collision-properties.md correction 2026-10-10; Bedrock1.26.30 extracted collision shapes96/98/45/101/103/105: thickness0.1825block=2.92units. Selection follows existing matching recipe; not independently extracted."
+          "source": "references/support-collision-properties.md; extracted collision shapes 96/98/45/101/103/105: thickness 0.1825 block = 2.92 units. Selection follows existing matching recipe; not independently extracted."
         },
         "minecraft:selection_box": {
           "counterpart": "minecraft:trapdoor",
@@ -494,7 +494,7 @@
               16
             ]
           },
-          "source": "references/support-collision-properties.md correction 2026-10-10; Bedrock1.26.30 extracted collision shapes96/98/45/101/103/105: thickness0.1825block=2.92units. Selection follows existing matching recipe; not independently extracted."
+          "source": "references/support-collision-properties.md; extracted collision shapes 96/98/45/101/103/105: thickness 0.1825 block = 2.92 units. Selection follows existing matching recipe; not independently extracted."
         }
       }
     },
@@ -513,7 +513,7 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:leaf_litter",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -531,7 +531,7 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:oak_leaves",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       },
       "loot_checks": {
@@ -551,7 +551,7 @@
           "expected": {
             "particle_count": 100
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -564,7 +564,7 @@
           "expected": {
             "particle_count": 100
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -577,7 +577,7 @@
           "expected": {
             "particle_count": 100
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -592,7 +592,7 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:oak_sapling",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -617,7 +617,7 @@
           "expected": {
             "particle_count": 48
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -642,7 +642,7 @@
           "expected": {
             "particle_count": 48
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -655,7 +655,7 @@
           "expected": {
             "particle_count": 100
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -668,7 +668,7 @@
           "expected": {
             "particle_count": 100
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
@@ -690,7 +690,7 @@
               16
             ]
           },
-          "source": "references/support-collision-properties.md correction 2026-10-10; Bedrock1.26.30 extracted collision shapes96/98/45/101/103/105: thickness0.1825block=2.92units. Selection follows existing matching recipe; not independently extracted."
+          "source": "references/support-collision-properties.md; extracted collision shapes 96/98/45/101/103/105: thickness 0.1825 block = 2.92 units. Selection follows existing matching recipe; not independently extracted."
         },
         "minecraft:selection_box": {
           "counterpart": "minecraft:trapdoor",
@@ -706,7 +706,7 @@
               16
             ]
           },
-          "source": "references/support-collision-properties.md correction 2026-10-10; Bedrock1.26.30 extracted collision shapes96/98/45/101/103/105: thickness0.1825block=2.92units. Selection follows existing matching recipe; not independently extracted."
+          "source": "references/support-collision-properties.md; extracted collision shapes 96/98/45/101/103/105: thickness 0.1825 block = 2.92 units. Selection follows existing matching recipe; not independently extracted."
         }
       }
     },
@@ -719,29 +719,29 @@
           "expected": {
             "particle_count": 100
           },
-          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native measurement pending."
+          "source": "references/particle-parity.md: configured candidate only; custom default100 / data-driven wool-concrete48 do not establish hardcoded oak counts. Owner requests vanilla; native count untested."
         }
       }
     },
     "lothlorien:chrysalis": {
       "profile": "flower",
-      "harvest": "Instant, any tool or hand; native default self-drop at every stage, paused or not (owner 2026-11-28: players move it).",
+      "harvest": "Instant, any tool or hand; native default self-drop at every stage, paused or not (owner: players move it).",
       "property_checks": {
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:poppy",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
     "lothlorien:nectar_bloom": {
       "profile": "flower",
-      "harvest": "Owner exception 2026-10-11: shears or Silk Touch collect exactly one bloom at every nectar stage; hand/other unenchanted tools do not. Exclusive native pools with explosion_decay; nectar filling/bottle interaction and material settings unchanged.",
+      "harvest": "Owner exception: shears or Silk Touch collect exactly one bloom at every nectar stage; hand/other unenchanted tools do not. Exclusive native pools with explosion_decay; nectar filling/bottle interaction and material settings unchanged.",
       "property_checks": {
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:spore_blossom",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
@@ -752,31 +752,31 @@
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:poppy",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     },
     "lothlorien:star_canopy": {
       "profile": "stone_tiles",
-      "harvest": "Owner policy 2026-10-10: any tool or hand collects one tile; pickaxe is the efficient mining tool, not a collection requirement. Native self loot and explosion_decay remain authoritative; no scripted harvest gate. See docs/HARVEST.md.",
+      "harvest": "Owner policy: any tool or hand collects one tile; pickaxe is the efficient mining tool, not a collection requirement. Native self loot and explosion_decay remain authoritative; no scripted harvest gate. See docs/HARVEST.md.",
       "property_checks": {
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:deepslate_tiles",
           "expected": {
             "up": "note.bd"
           },
-          "source": "minecraft.wiki Note Block instrument table (read 2026-12-16); vanilla blocks set only \"up\" (vanilla 1.26.70 data-driven blocks)"
+          "source": "minecraft.wiki Note Block instrument table; vanilla data-driven blocks set only \"up\"."
         }
       }
     },
     "lothlorien:western_corn": {
       "profile": "crop",
-      "harvest": "Wheat counterpart: young crop one custom seed; mature crop one custom grain and Binomial(3+Fortune, 8/15) custom seeds at standard Fortune I-III. Native explosion_decay follows each count. Custom identity and growth unchanged; Wiki-documented recipe, engine acceptance pending.",
+      "harvest": "Wheat counterpart: young crop one custom seed; mature crop one custom grain and Binomial(3+Fortune, 8/15) custom seeds at standard Fortune I-III. Native explosion_decay follows each count. Custom identity and growth unchanged; Wiki-documented recipe, engine acceptance untested.",
       "property_checks": {
         "minecraft:instrument_sound": {
           "counterpart": "minecraft:wheat",
           "absent": true,
-          "source": "minecraft.wiki Note Block, 'Any other blocks, including air' play harp (read 2026-12-16); harp is the component's default"
+          "source": "minecraft.wiki Note Block: any other block plays harp, the component's default."
         }
       }
     }

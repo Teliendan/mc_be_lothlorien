@@ -5,329 +5,329 @@
       "rule": "creative.category_missing",
       "path": "bp/blocks/phial_light.json",
       "subject": "",
-      "reason": "Hidden temporary script-owned airlike light, not a player inventory block. Deliberate category omission: docs/GIFTS.md, reviewed 2026-10-13.",
+      "reason": "Hidden temporary script-owned airlike light, not a player inventory block. Deliberate category omission: docs/GIFTS.md.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "plant.compostable_missing",
       "path": "bp/items/great_mallorn_nut.json",
       "subject": "lothlorien:great_mallorn_nut",
-      "reason": "Owner explicitly confirmed 2026-10-13: Great Mallorn nut must not be compostable. Its rare gift/planting lifecycle is intentional.",
+      "reason": "Owner confirmed: Great Mallorn nut must not be compostable. Its rare gift/planting lifecycle is intentional.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.display_name_missing",
       "path": "rp/texts/en_US.lang",
       "subject": "lothlorien:elf_post",
-      "reason": "Invisible village role/location marker, assigned and replaced by actual elves. No spawn egg or player-facing mob name; deliberate omission, source-reviewed 2026-10-13.",
+      "reason": "Invisible village role/location marker, assigned and replaced by actual elves. No spawn egg or player-facing mob name; deliberate omission.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.display_name_missing",
       "path": "rp/texts/en_US.lang",
       "subject": "lothlorien:loop_marker",
-      "reason": "Invisible marker queues one village loop plan and is removed after completion. No spawn egg or player-facing mob name; deliberate omission, source-reviewed 2026-10-13.",
+      "reason": "Invisible marker queues one village loop plan and is removed after completion. No spawn egg or player-facing mob name; deliberate omission.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.display_name_missing",
       "path": "rp/texts/en_US.lang",
       "subject": "lothlorien:rail_mender",
-      "reason": "Invisible one-shot structure helper repairs missing village rail connections and removes itself. No spawn egg or player-facing mob name; deliberate omission, source-reviewed 2026-10-13.",
+      "reason": "Invisible one-shot structure helper repairs missing village rail connections and removes itself. No spawn egg or player-facing mob name; deliberate omission.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "attachable.geometry_external",
       "path": "rp/attachables/bow.json",
       "subject": "geometry.bow_standby",
-      "reason": "Reuse vanilla bow mesh with local Galadhrim textures and native draw stages. Exact ID verified in installed 1.26.52 RP models/entity/bow.geo.json on 2026-10-13; checker sees this RP only.",
+      "reason": "Reuse vanilla bow mesh with local Galadhrim textures and native draw stages. Exact ID verified in the installed RP models/entity/bow.geo.json; the checker sees this RP only.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "attachable.geometry_external",
       "path": "rp/attachables/bow.json",
       "subject": "geometry.bow_pulling_0",
-      "reason": "Reuse vanilla bow mesh with local Galadhrim textures and native draw stages. Exact ID verified in installed 1.26.52 RP models/entity/bow.geo.json on 2026-10-13; checker sees this RP only.",
+      "reason": "Reuse vanilla bow mesh with local Galadhrim textures and native draw stages. Exact ID verified in the installed RP models/entity/bow.geo.json; the checker sees this RP only.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "attachable.geometry_external",
       "path": "rp/attachables/bow.json",
       "subject": "geometry.bow_pulling_1",
-      "reason": "Reuse vanilla bow mesh with local Galadhrim textures and native draw stages. Exact ID verified in installed 1.26.52 RP models/entity/bow.geo.json on 2026-10-13; checker sees this RP only.",
+      "reason": "Reuse vanilla bow mesh with local Galadhrim textures and native draw stages. Exact ID verified in the installed RP models/entity/bow.geo.json; the checker sees this RP only.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "attachable.geometry_external",
       "path": "rp/attachables/bow.json",
       "subject": "geometry.bow_pulling_2",
-      "reason": "Reuse vanilla bow mesh with local Galadhrim textures and native draw stages. Exact ID verified in installed 1.26.52 RP models/entity/bow.geo.json on 2026-10-13; checker sees this RP only.",
+      "reason": "Reuse vanilla bow mesh with local Galadhrim textures and native draw stages. Exact ID verified in the installed RP models/entity/bow.geo.json; the checker sees this RP only.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/elven_warden.json",
       "subject": "lothlorien:leashed -> lothlorien:village_warden / minecraft:home",
-      "reason": "Leashed warden has no home restriction on purpose: removing village_warden strips the base home too and kept_warden is added. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Leashed warden has no home restriction on purpose: removing village_warden strips the base home too and kept_warden is added.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_boat.json",
       "subject": "minecraft:entered_bubble_column_down -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_boat.json",
       "subject": "minecraft:exited_bubble_column -> minecraft:above_bubble_column_down / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_boat.json",
       "subject": "minecraft:exited_bubble_column -> minecraft:above_bubble_column_up / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_boat.json",
       "subject": "minecraft:entered_bubble_column_up -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_boat.json",
       "subject": "minecraft:sink -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_boat.json",
       "subject": "minecraft:sink -> minecraft:can_ride_default / minecraft:rideable",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_boat.json",
       "subject": "minecraft:sink -> minecraft:above_bubble_column_down / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_boat.json",
       "subject": "minecraft:sink -> minecraft:above_bubble_column_up / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_chest_boat.json",
       "subject": "minecraft:entered_bubble_column_down -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_chest_boat.json",
       "subject": "minecraft:exited_bubble_column -> minecraft:above_bubble_column_down / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_chest_boat.json",
       "subject": "minecraft:exited_bubble_column -> minecraft:above_bubble_column_up / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_chest_boat.json",
       "subject": "minecraft:entered_bubble_column_up -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_chest_boat.json",
       "subject": "minecraft:sink -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_chest_boat.json",
       "subject": "minecraft:sink -> minecraft:can_ride_default / minecraft:rideable",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_chest_boat.json",
       "subject": "minecraft:sink -> minecraft:above_bubble_column_down / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_chest_boat.json",
       "subject": "minecraft:sink -> minecraft:above_bubble_column_up / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_boat.json",
       "subject": "minecraft:entered_bubble_column_down -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_boat.json",
       "subject": "minecraft:exited_bubble_column -> minecraft:above_bubble_column_down / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_boat.json",
       "subject": "minecraft:exited_bubble_column -> minecraft:above_bubble_column_up / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_boat.json",
       "subject": "minecraft:entered_bubble_column_up -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_boat.json",
       "subject": "minecraft:sink -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_boat.json",
       "subject": "minecraft:sink -> minecraft:can_ride_default / minecraft:rideable",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_boat.json",
       "subject": "minecraft:sink -> minecraft:above_bubble_column_down / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_boat.json",
       "subject": "minecraft:sink -> minecraft:above_bubble_column_up / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_chest_boat.json",
       "subject": "minecraft:entered_bubble_column_down -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_chest_boat.json",
       "subject": "minecraft:exited_bubble_column -> minecraft:above_bubble_column_down / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_chest_boat.json",
       "subject": "minecraft:exited_bubble_column -> minecraft:above_bubble_column_up / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_chest_boat.json",
       "subject": "minecraft:entered_bubble_column_up -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_chest_boat.json",
       "subject": "minecraft:sink -> minecraft:floating / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_chest_boat.json",
       "subject": "minecraft:sink -> minecraft:can_ride_default / minecraft:rideable",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_chest_boat.json",
       "subject": "minecraft:sink -> minecraft:above_bubble_column_down / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "entity.group_removal_strips_base",
       "path": "bp/entities/mallorn_heartwood_chest_boat.json",
       "subject": "minecraft:sink -> minecraft:above_bubble_column_up / minecraft:buoyant",
-      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group. Reviewed 2026-11-22, 1.26.63; see docs/VERIFIER_WARNINGS.md.",
+      "reason": "Intended strip: mirrors the vanilla boat's minecraft:sink and bubble-column events, which remove the group to drop the base buoyant/rideable component; the same events add the replacement group.",
       "evidence": "docs/VERIFIER_WARNINGS.md"
     },
     {
       "rule": "block.pick_block_item",
       "path": "bp/blocks/western_corn.json",
       "subject": "lothlorien:western_corn",
-      "reason": "The seeds have another id than the crop and released ids do not change. scripts/pick_block.js turns the raw block item of a Creative pick-block into seeds (tests/pick_block.mjs). 2026-12-16.",
+      "reason": "The seeds have another id than the crop and released ids do not change. scripts/pick_block.js turns the raw block item of a Creative pick-block into seeds (tests/pick_block.mjs)..",
       "evidence": "docs/TECHNICAL_NOTES.md"
     },
     {
       "rule": "entity.hurt_death_sound_missing",
       "path": "bp/entities/butterfly.json",
       "subject": "lothlorien:butterfly",
-      "reason": "No own hurt/death sound: the engine default is kept. The owner heard it in game and accepted the default thuds (2026-12-16, 1.26.70).",
+      "reason": "No own hurt/death sound: the engine default is kept. The owner heard it in game and accepted the default thuds.",
       "evidence": "docs/parity/CREATURES.md"
     },
     {
       "rule": "entity.hurt_death_sound_missing",
       "path": "bp/entities/firefly.json",
       "subject": "lothlorien:firefly",
-      "reason": "No own hurt/death sound: the engine default is kept. The owner heard it in game and accepted the default thuds (2026-12-16, 1.26.70).",
+      "reason": "No own hurt/death sound: the engine default is kept. The owner heard it in game and accepted the default thuds.",
       "evidence": "docs/parity/CREATURES.md"
     },
     {
       "rule": "entity.hurt_death_sound_missing",
       "path": "bp/entities/elf.json",
       "subject": "lothlorien:elf",
-      "reason": "Elves hurt and die with the player sounds: the owner checked them in game and kept them (2026-10-28).",
+      "reason": "Elves hurt and die with the player sounds: the owner checked them in game and kept them.",
       "evidence": "docs/TODO.md"
     },
     {
       "rule": "entity.hurt_death_sound_missing",
       "path": "bp/entities/elven_warden.json",
       "subject": "lothlorien:elven_warden",
-      "reason": "Elven Wardens hurt and die with the player sounds: the owner checked them in game and kept them (2026-10-28).",
+      "reason": "Elven Wardens hurt and die with the player sounds: the owner checked them in game and kept them.",
       "evidence": "docs/TODO.md"
     }
   ]
