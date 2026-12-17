@@ -107,9 +107,10 @@ Every animal needs an explicit decision for transport, food, healing, persistenc
 - `eat` as in vanilla: deer and unicorn `mob.horse.eat`, songbird `mob.parrot.eat`, swan and butterfly `""` (silent, like chicken
   and bee). White deer and squirrel use `random.eat`, which records the acorn munch their scripts play (the engine never feeds
   them, so it does not play twice).
-- Butterfly and firefly have no own hurt or death sound; the default thuds were heard in game and are fine (verifier exception
-  `entity.hurt_death_sound_missing`; elf and warden share it).
-- Cygnets use the adult swan's sounds. Unicorn and squirrel animations and sounds: their sheets.
+- Hurt and death (owner, [in game]): butterfly and firefly keep the engine's thuds, elves and wardens the player sounds (verifier
+  exception `entity.hurt_death_sound_missing`).
+- Hearts only at the unicorn's bond and the squirrel's gift, never for feeding (owner).
+- Cygnets use the adult swan's sounds.
 - Elves and wardens sit in boats and minecarts (vanilla humanoid riding pose; garments fold).
 
 ## Elves and wardens

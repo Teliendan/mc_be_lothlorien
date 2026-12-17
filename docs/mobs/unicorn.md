@@ -37,7 +37,7 @@ texture (edit the generator, not the output; it imports the wariness table from 
 
 ## Taming and riding
 - **Bond in three offers:** right-click with Elanor as a Friend, three times, at least `OFFER_GAP_TICKS` 200 (10 s) apart; each
-  takes one Elanor (not in Creative), hearts after offers 1 and 2, a totem burst at the bond. Each accepted offer heals 2 HP.
+  takes one Elanor (not in Creative) with munching and crumbs; hearts only at the bond (7, like vanilla taming; owner). Each accepted offer heals 2 HP.
   Refusals (item kept): not a Friend ("does not trust you yet"), Harmony below 0 ("restless spirit"), alarmed, too soon. Trust
   (`lothlorien:trust` 0-3) and the pause stay on the unicorn, so offers can be spread over visits.
 - `lothlorien:become_tame` adds group `lothlorien:bonded`, which the state events never remove. No `minecraft:tameable` or

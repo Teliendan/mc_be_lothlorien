@@ -321,14 +321,14 @@
       "path": "bp/entities/elf.json",
       "subject": "lothlorien:elf",
       "reason": "Elves hurt and die with the player sounds: the owner checked them in game and kept them.",
-      "evidence": "docs/TODO.md"
+      "evidence": "docs/parity/CREATURES.md"
     },
     {
       "rule": "entity.hurt_death_sound_missing",
       "path": "bp/entities/elven_warden.json",
       "subject": "lothlorien:elven_warden",
       "reason": "Elven Wardens hurt and die with the player sounds: the owner checked them in game and kept them.",
-      "evidence": "docs/TODO.md"
+      "evidence": "docs/parity/CREATURES.md"
     }
   ]
 }
