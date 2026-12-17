@@ -93,7 +93,7 @@ export function* planAndBuild(dimension, found, budget, stats, engine) {
     plan.nBlocks = plan.blocks?.length ?? 0; plan.nRails = plan.rails?.length ?? 0;
     for (const f of ["cells", "rails", "lights", "lamps", "blocks", "pots", "pier", "shape", "parts", "core"]) plan[f] = null;
   }
-  // every written cell and its four neighbours, each fence mended once (mendAround per cell visited a shared neighbour up to 5 times; a mend reads only
+  // every written cell and its four neighbours, each fence mended once (mending each cell's neighbours separately visited a shared neighbour up to 5 times; a mend reads only
   // neighbour types, which mending never changes, so order and repeats do not matter). The set is built in the write loop, as numeric keys.
   const mend = new Set();
   let n = 0, failedWrites = 0, count = 0;

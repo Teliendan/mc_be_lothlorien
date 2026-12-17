@@ -311,7 +311,6 @@ export const isNewKind = (sideStart, dist, offset) => sideStart || dist < LOOP.l
 const isDeck = (n) => isPlank(n) || n === SLAB;
 const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 // Exits facing A at dist 1..PLAZA.maxDist ahead, |lat| <= PLAZA.maxLat, same height: nearest first. -> [{ B, dist, lat, score }]
-export const findPlazaPartners = (at, A) => drive(findPlazaPartnersGen(at, A, (x, z) => at(x, A.y + 1, z) === FENCE));
 export function* findPlazaPartnersGen(at, A, isFence) { // isFence(x, z): the fence set of the layer A.y + 1 (fenceTest), so only real fence cells are read further
   const d = A.dir, e = [d[1], -d[0]], out = [], due = pace(at);
   for (let dist = 1; dist <= PLAZA.maxDist; dist++) for (let lat = -PLAZA.maxLat; lat <= PLAZA.maxLat; lat++) {
@@ -334,7 +333,6 @@ export function* fenceTest(at, y) {
 
 // A filled, railed plank deck over the bounding rectangle of the two exit rows. -> a plan (kind "plaza", same format as planBridge, plus `pier`)
 // or { error, blocked? }. Frame: t forward from A, o sideways (e = (dir.z, -dir.x)); A at (0, 0), B at (dist, lat).
-export const planPlaza = (at, A, B) => drive(planPlazaGen(at, A, B));
 export function* planPlazaGen(at, A, B) {
   const d = A.dir, e = [d[1], -d[0]], dx = B.x - A.x, dz = B.z - A.z, y = A.y;
   const dist = dx * d[0] + dz * d[1], lat = dx * e[0] + dz * e[1];
@@ -585,7 +583,6 @@ export function planLanding(C, opens) { // C = centre deck cell {x, y, z}; opens
   for (const [i, j] of [[-h, -h], [h, h]]) lights.push({ x: C.x + i, y: C.y + 3, z: C.z + j, row: 1 }); // hidden lights two cells over two diagonal corner posts
   return { cells, rails, lamps, lights };
 }
-export const planL = (...a) => drive(planLGen(...a));
 export function* planLGen(A, B, s, u) {
   const d = A.dir, e = B.dir, h = (LOOP.landing - 1) / 2;
   const C = { x: A.x + d[0] * s, y: A.y, z: A.z + d[1] * s };
@@ -625,7 +622,6 @@ export function* findLsGen(at, A, isFence) {
 //   gate:  on a straight bridge of >= 11 whose arch has a flat crown: the two rail posts at mid-span are lamp posts with gold lanterns (nothing hangs over or spans the walk lanes).
 //   lights: hidden `light_block_14` cells (above the walk strip at deck + 3, or above rail posts) until every walk cell is >= lightTarget by them ALONE.
 // Light model as in skill 11-structure-lighting: a light of 14 passes through air, void, fences and lamps, loses 1 per step, everything else stops it.
-export const planLights = (shape, offset = 0) => drive(planLightsGen(shape, offset));
 export function* planLightsGen(shape, offset = 0) {
   const [W, H, L] = shape.size, k = (x, y, z) => `${x},${y},${z}`;
   const g = new Map();
@@ -731,7 +727,6 @@ export function* findMerges(at, y, rect) {
 
 // The real build of one stretch (re-checks every pair on the current world, so a stretch that an earlier merge changed fails cleanly).
 // -> { plan } in the plaza plan format (cells / rails / lanterns, plan.merge = true) | { error }
-export const planMerge = (at, m) => drive(planMergeGen(at, m));
 export function* planMergeGen(at, m) {
   const { y, d, g, run } = m, n = run.length, K = (x, z) => `${x},${z}`;
   const xs0 = run.map((c) => c[0]), zs0 = run.map((c) => c[1]);

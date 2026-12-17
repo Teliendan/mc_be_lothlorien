@@ -3,7 +3,6 @@
 // Timing: three advances and then the hatch tick = four intervals of U(3600, 8400) ticks: 14400-33600 ticks (12-28 min),
 // mean 24000 ticks = 20 min = one in-game day, standard deviation about 1.6 min. A ready chrysalis at night waits and
 // re-checks every 3-7 min, so it hatches within 7 min after sunrise.
-export const CHRYSALIS_ID = "lothlorien:chrysalis";
 export const BUTTERFLY_ID = "lothlorien:butterfly";
 export const HATCH_EVENT = "lothlorien:hatched";
 export const GOLDEN_DANDELION = "minecraft:golden_dandelion";

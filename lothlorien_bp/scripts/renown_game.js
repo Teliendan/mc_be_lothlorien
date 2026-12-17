@@ -8,7 +8,6 @@ import { message } from "./messages.js";
 import { system, world } from "@minecraft/server";
 import { onDeed, noteDeed } from "./deeds.js";
 import { say } from "./entity_util.js";
-import { PLAYER_ID } from "./ids.js";
 import {
   HARMONY_NEEDED, LESSONS, POINTS, REQUESTS, SAPLING_BLOCK, SAPLING_GROWN,
   addSaplingSpot, deliver, deliveryPlan, lessonTask, nextRank, noteDeed as rulesNoteDeed, openChapter, parse, rankOf, requestById, requestTask, saplingOutsideNotice, saplingProgress,

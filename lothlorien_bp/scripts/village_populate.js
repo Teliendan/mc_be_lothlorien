@@ -12,7 +12,7 @@ import { ELF_ID, HOMES_PROPERTY, HOME_OF_ELF, POST_ID, addHomes, assignHomes, gr
 import { PANEL_AIR } from "./planter_panels.js";
 import { findHomeGen, hasLayout, planFurnishGen, siteOfGen } from "./home_furnish.js";
 import { cellsAround, mendFence } from "./rail_connections.js";
-import { drive, prefetchBox } from "./village_geom.js";
+import { prefetchBox } from "./village_geom.js";
 
 const KIND_PREFIX = "elf_post_";
 export const WRITES_PER_STEP = 16, MENDS_PER_STEP = 3, REMOVES_PER_STEP = 8;
@@ -153,4 +153,3 @@ export function* populateGen(dimension, rect, at, engine, count) {
   if (villageDebug()) console.warn(`[lothlorien] elves: village at ${at[0]},${at[1]}: ${lines.join("; ")}`);
   return result;
 }
-export const populateSync = (dimension, rect, at, engine) => drive(populateGen(dimension, rect, at, engine));
