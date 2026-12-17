@@ -46,7 +46,8 @@ export function buildFlowerGarden() {
   for (let x = -1; x <= 1; x++) put(x, 0, 5, "lothlorien:mallorn_stairs", {
     "minecraft:cardinal_direction": "south", "minecraft:vertical_half": "bottom", "minecraft:corner": "none",
   });
-  for (const [x, facing] of [[-2, "east"], [2, "west"]]) put(x, 0, 5, "lothlorien:mallorn_trapdoor", {
+  // Arms: an open panel stands on the edge opposite its direction, so each arm faces away from the seat it touches.
+  for (const [x, facing] of [[-2, "west"], [2, "east"]]) put(x, 0, 5, "lothlorien:mallorn_trapdoor", {
     "minecraft:cardinal_direction": facing, "minecraft:vertical_half": "bottom", "lothlorien:open": true,
   });
   // An upright barrel beside the planting: lid exposed, reachable from the east

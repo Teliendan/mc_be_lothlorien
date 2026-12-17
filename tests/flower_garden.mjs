@@ -24,6 +24,15 @@ for (const [key, b] of blocks) {
     assert.equal(get(x, y - 1, z)?.name, "minecraft:grass_block", `edging is supported: ${key}`);
   }
 }
+// An open Mallorn trapdoor stands on the edge opposite its direction: each bench arm is flush with the seat.
+const arms = [...blocks].filter(([, b]) => b.name === "lothlorien:mallorn_trapdoor");
+assert.equal(arms.length, 2);
+for (const [key, b] of arms) {
+  const [x, y, z] = key.split(",").map(Number);
+  const [dx, dz] = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] }[b.states["minecraft:cardinal_direction"]];
+  assert.equal(b.states["lothlorien:open"], true);
+  assert.equal(get(x - dx, y, z - dz)?.name, "lothlorien:mallorn_stairs", `bench arm touches the seat: ${key}`);
+}
 assert.deepEqual(garden.entities, []);
 const encoded = toMcstructure(blocks, GARDEN.size, GARDEN.offset);
 assert.equal(encoded.clipped, 0);

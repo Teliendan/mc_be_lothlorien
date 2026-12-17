@@ -58,7 +58,7 @@ Both are native constrained `structure_template_feature`s placed by **one** rule
 ### Flower garden
 
 - Open garden of about 11 blocks: four six-flower beds with low silver Mallorn slab edging, broad grass aisles and a three-stair silver
-  bench with trapdoor arms at the south rim. No walls, roof, residents or planted saplings. Canopy above the four-block clearing height is kept.
+  bench with trapdoor arms at the south rim (an open panel stands on the edge opposite its `cardinal_direction`, so the arms face away from the seat). No walls, roof, residents or planted saplings. Canopy above the four-block clearing height is kept.
 - Beds (each flower on grass): Niphredil + lily of the valley, allium + Niphredil, Elanor + orange tulips, blue orchids + cornflowers.
 - Template: beds and aisles to +-5, one ragged shoulder ring to +-6, no jigsaw anchor, 4 free cells above the grass.
 - Barrel (owner-edited, visible and reachable without digging): 2-5 Mallorn Acorns, 4-8 bone meal, two flower rolls of 1-3
