@@ -8,7 +8,7 @@ lothlorien_rp/animation_controllers/elven_warden.animation_controllers.json,
 lothlorien_rp/render_controllers/elven_warden.render_controllers.json, lothlorien_rp/entity/elven_warden.entity.json.
 --sheet also writes the review sheet to temp/elven_warden/ (software preview from the bedrock-mobs skill, not the game renderer).
 
-Design: docs/mobs/elven_warden.md part B. Vanilla skeleton bone names (body, waist, head, hat, rightArm, rightItem, leftArm,
+Design: docs/mobs/elven_warden.md "Client entity and art". Vanilla skeleton bone names (body, waist, head, hat, rightArm, rightItem, leftArm,
 leftItem, rightLeg, leftLeg) so vanilla humanoid animations drive it; hat = the hood, with a window cut out of its front face
 (alpha test) that shows the face. The bow is the vanilla bow item drawn at rightItem (BP equipment). Quiver, cloak and back hair
 are model parts. Every texture face is painted by rule (colour ramps with hue shift, hand-placed details, no random noise).
