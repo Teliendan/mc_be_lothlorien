@@ -104,14 +104,16 @@ test("root flare: flat ground gives 2-4 thin roots lying on the ground, sideways
   assert.deepEqual(RP.planFlare(w.at, w.pillar).blocks, f.blocks, "deterministic");
 });
 
-test("root flare: on a slope every root lies on the ground of its own column; plants are replaced, water and solid cells are not; a far pit gets no root", () => {
+test("root flare: on a slope every root lies on the ground of its own column; plants and water are replaced, solid cells are not; a far pit gets no root", () => {
   const slope = pillarWorld({ ground: (x) => -1 + Math.floor((x - 5) / 2) }), f = RP.planFlare(slope.at, slope.pillar);
   assert.ok(f.blocks.length >= 2);
   for (const b of f.blocks) assert.equal(b.y, -1 + Math.floor((b.x - 5) / 2) + 1, `root at ${b.x} on the ground of its column`);
   const grass = pillarWorld({ extra: { "7,0,5": "minecraft:short_grass", "3,0,5": "minecraft:stone", "5,0,7": "minecraft:short_grass", "5,0,3": "minecraft:short_grass" } }), g = RP.planFlare(grass.at, grass.pillar);
   assert.ok(!g.blocks.some((b) => b.x === 3 && b.z === 5), "no root into a solid cell");
-  const wet = pillarWorld({ ground: (x, z) => (z > 5 ? -1 : -1), extra: { "5,-1,7": "minecraft:water", "5,-1,3": "minecraft:water" } }), w2 = RP.planFlare(wet.at, wet.pillar);
-  assert.ok(!w2.blocks.some((b) => b.x === 5), "no root over water");
+  const wet = pillarWorld({ extra: { "5,-1,7": "minecraft:water", "5,-1,3": "minecraft:water" } }), w2 = RP.planFlare(wet.at, wet.pillar);
+  assert.ok(w2.blocks.filter((b) => b.x === 5 && Math.abs(b.z - 5) === 2).every((b) => b.y === -1), "a root in a puddle lies on its bottom");
+  const pit = pillarWorld({ ground: (x) => (x === 7 ? -9 : -1) }), p = RP.planFlare(pit.at, pit.pillar);
+  assert.ok(!p.blocks.some((b) => b.x >= 7), "no root into a pit");
 });
 
 test("root flare: a pillar that ends above the ground, unloaded cells and missing ground are skipped, not guessed", () => {
@@ -145,6 +147,29 @@ test("pillar foot: no decoration leaves from the ground up to ground + 4 round t
   for (const [dx, dz] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) assert.ok(ov(5 + dx, 0, 5 + dz) !== LEAF);
   assert.deepEqual(PL.drive(RP.repairGen(ov, [w.marker], { rect })), [], "idempotent: the roots are not taken for twigs");
   assert.equal(RP.planPillarClear(pillarWorld().at, w.pillar, -1).blocks.length, 0, "a bare pillar: nothing to do");
+});
+
+test("pillar in a lake: bare from the bed to 4 above the surface, roots on the bed, no air pocket and no hole in the bed", () => {
+  const LEAF = "tel_lothlorien:mallorn_leaves", WATER = "minecraft:water", rect = { x0: -30, x1: 30, z0: -30, z1: 30 };
+  const RING = [[2, 0], [1, 1], [0, 2], [-1, 1], [-2, 0], [-1, -1], [0, -2], [1, -1], [3, 0], [0, 3], [-3, 0], [0, -3]];
+  for (const [bed, surface] of [[-11, -1], [-30, -1], [-3, -1]]) for (const slope of [0, 1]) { // the pillar ends at -12: root down carries it on where the bed is lower
+    const ground = (x) => bed + (slope ? Math.floor((x - 5) / 2) : 0), extra = {};
+    for (const [a, b] of RING) for (let y = -14; y <= 12; y++) extra[`${5 + a},${y},${5 + b}`] = LEAF; // ivy all the way, also where the bed buries it
+    for (let y = -2; y <= 1; y++) extra[`8,${y},5`] = PILLAR_LOG; // a twig through the surface
+    const dry = pillarWorld({ ground, extra }), at = (x, y, z) => { const n = dry.at(x, y, z); return n === "minecraft:air" && y <= surface ? WATER : n; };
+    const ov = PL.overlay(PL.boundedReader(at, rect)), log = [], out = PL.drive(RP.repairGen(ov, [dry.marker], { rect, log })), name = `bed ${bed}, slope ${slope}`;
+    const flare = out.find((p) => p.kind === "flare");
+    assert.ok(flare?.blocks.length >= 2, `${name}: roots; ${log.join("|")}`);
+    for (const b of flare.blocks) assert.ok(b.y === ground(b.x) + 1 || (slope && b.y === ground(b.x)), `${name}: root at ${b.x},${b.y},${b.z} on the bed (or flush in it, in place of a leaf)`);
+    for (let x = 1; x <= 9; x++) for (let z = 1; z <= 9; z++) {
+      for (let y = ground(x) + 1; y <= surface; y++) assert.ok(ov(x, y, z) === WATER || ov(x, y, z) === PILLAR_LOG, `${name}: ${ov(x, y, z)} at ${x},${y},${z}`);
+      for (let y = surface + 1; y <= surface + 4; y++) assert.ok(ov(x, y, z) === "minecraft:air" || ov(x, y, z) === PILLAR_LOG, `${name}: ${ov(x, y, z)} at ${x},${y},${z}`);
+      for (let y = ground(x) - 4; y < ground(x); y++) assert.notEqual(ov(x, y, z), WATER, `${name}: hole in the bed at ${x},${y},${z}`);
+    }
+    for (let y = Math.max(-2, ground(8) + 1); y <= 1; y++) assert.notEqual(ov(8, y, 5), PILLAR_LOG, `${name}: the twig is gone`);
+    assert.equal(ov(7, surface + 5, 5), LEAF, `${name}: the ivy starts above`);
+    if (!slope) assert.deepEqual(PL.drive(RP.repairGen(ov, [dry.marker], { rect })), [], `${name}: idempotent`);
+  }
 });
 
 test("pillar foot: unloaded cells error; a pillar without ground is left alone", () => {
@@ -193,7 +218,7 @@ test("root down: a trunk whose flare stands on its nominal ground (or one lower)
 
 test("root down: a trunk over lower ground goes down at its own width; the flare leaves its old place and stands on the ground in the same shape; braces stay braces", () => {
   const w = trunkWorld({ bottom: 10 }), r = RP.planRootDown(w.at, w.cells, 30, BAREBARK), f = after(w, r);
-  assert.equal(r.columns, 9, "the trunk only, not the braces or the flare"); assert.equal(r.drop, 9); assert.equal(r.wet, false); assert.equal(r.roots, 0); assert.ok(r.flare > 0);
+  assert.equal(r.columns, 9, "the trunk only, not the braces or the flare"); assert.equal(r.drop, 9); assert.equal(r.wet, false); assert.ok(r.flare > 0);
   for (const [a, b] of TRUNK3) for (let y = 0; y <= 30; y++) assert.ok(isWoodId(f(a, y, b)), `trunk ${a},${b} at ${y}`);
   for (let y = 5; y <= 29; y++) assert.deepEqual(offTrunk(f, y), [], `nothing but the trunk at ${y}`);
   assert.equal(offTrunk(f, 30).length, BRACES.length);
@@ -217,17 +242,16 @@ test("root down: on a slope every flare column ends on its own ground; past a cl
   assert.ok(isWoodId(c(-3, 11, 0)));
 });
 
-test("root down: in deep water the flare stands on the bed and its old place is water or air; prop roots leave the trunk 2 above the water and drop to the bed", () => {
+test("root down: in water of any depth the flare stands on the bed, its old place is water or air, and between bed and surface there is only the bare trunk", () => {
   const w = trunkWorld({ bottom: 10, nominal: 20, ground: () => 0, water: 14 }), r = RP.planRootDown(w.at, w.cells, 30, BAREBARK), f = after(w, r);
-  assert.equal(r.wet, true); assert.equal(r.drop, 9); assert.ok(r.roots >= 4, `roots ${r.roots}`);
+  assert.equal(r.wet, true); assert.equal(r.drop, 9);
   for (const [a, b] of TRUNK3) for (let y = 0; y <= 9; y++) assert.ok(isWoodId(f(a, y, b)), `trunk column ${a},${b} at ${y}`);
   assert.equal(f(2, 20, 2), "minecraft:air"); assert.equal(f(2, 13, 2), "minecraft:water", "no air pocket where the old flare stood in the water"); assert.equal(f(2, 1, 2), BARK);
-  const props = r.blocks.filter((q) => q.id === PILLAR_LOG && Math.max(Math.abs(q.x), Math.abs(q.z)) > 1);
-  assert.ok(props.every((q) => q.y <= 16), "a prop root starts 2 above the water");
-  assert.ok(props.filter((p) => p.y === 1).length >= 4, "prop roots reach the bed");
-  assert.ok(faceLinked(r.blocks.filter((b) => isWoodId(b.id)), trunkBase(10)), "no thin diagonal: every log is face-linked");
-  const shallow = trunkWorld({ bottom: 2, nominal: 20, ground: () => 8, water: 10 }), s = RP.planRootDown(shallow.at, shallow.cells, 30, BAREBARK);
-  assert.equal(s.roots, 0, "in shallow water the flare itself shows"); assert.ok(s.flare > 0);
+  for (const water of [2, 6, 14, 18]) {
+    const d = trunkWorld({ bottom: 10, nominal: 20, ground: () => 0, water }), g = after(d, RP.planRootDown(d.at, d.cells, 30));
+    assert.equal(offTrunk(g, 1).length, FOOT.length, `water ${water}: the flare on the bed`);
+    for (let y = 5; y <= water + 3; y++) assert.deepEqual(offTrunk(g, y), [], `water ${water}: nothing but the trunk at ${y}`);
+  }
 });
 
 test("root down: too deep is skipped, unloaded is an error, a village block under a column keeps that column", () => {

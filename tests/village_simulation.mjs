@@ -96,6 +96,21 @@ test("root flare in the simulator: every pillar of the villages gets roots witho
   assert.ok(r.flareLog.length <= flares.length / 4 + 1, r.flareLog.join("|"));
 });
 
+test("village over a lake: every pillar is rooted on the bed; between the flares on the bed and the surface stand only trunks and water", () => {
+  const row = villages()[0], world = new Map(row.ck.world), states = new Map(row.ck.states), surface = V_ROOTS - 1, bed = surface - 12;
+  const r = planLoops(row.res, world, states, { terrain: () => bed, water: surface, start: 0 }), flares = r.repairs.filter((p) => p.kind === "flare");
+  assert.ok(flares.length >= 1 && flares.every((p) => p.roots >= 2), JSON.stringify(flares)); assert.deepEqual(r.flareLog, []);
+  const odd = new Set(), columns = new Map();
+  for (const [k, n] of world) {
+    const [x, y, z] = wdecode(k);
+    if (y <= bed || y > surface) continue;
+    if (/leaves/.test(n)) odd.add(`${n} at ${x},${y},${z}`);
+    if (y > bed + 5 && n === B.log) columns.set(`${x},${z}`, (columns.get(`${x},${z}`) ?? 0) + 1);
+  }
+  for (const [c, n] of columns) if (n !== surface - bed - 5) odd.add(`log column ${c}: ${n} high`);
+  assert.deepEqual([...odd], []);
+});
+
 test("village: simulated villages have no wrong rope side, no decaying leaf, linked rails across every joint", () => {
   for (const r of villages()) {
     assert.equal(r.ck.info.ropeWrong, 0, `seed ${r.seed}: ropes facing away from the trunk`);

@@ -546,13 +546,13 @@ export function worldLayer(world) {
 export function planLoops(res, world, states, opts = {}) {
   // Terrain (Bedrock rule, verified in the flat world "ET" 2026-10-10): the structure's start jigsaw is placed `start_height` from the TOP SOLID block, and
   // it sits at world y 0 here (the start piece is placed with its anchor at the origin), so the top block is at ROOTS - 1 (start_height -(ROOTS - 1)): tree y 0 = first air cell.
-  // Piece blocks win; structure void keeps the terrain. opts.terrain(x, z) -> top block y overrides it (tests: slopes).
+  // Piece blocks win; structure void keeps the terrain. opts.terrain(x, z) -> top block y overrides it (tests: slopes); opts.water = surface height of a lake over it.
   const topAt = (x, z) => opts.terrain ? opts.terrain(x, z) : ROOTS - 1;
   const rawAt = (x, y, z) => {
     const w = world.get(wkey(x, y, z));
     if (w !== undefined) return w;
     const t = topAt(x, z);
-    return y > t ? AIR : y === t ? "minecraft:grass_block" : y >= t - 3 ? "minecraft:dirt" : "minecraft:stone";
+    return y > t ? (opts.water !== undefined && y <= opts.water ? "minecraft:water" : AIR) : y === t ? "minecraft:grass_block" : y >= t - 3 ? "minecraft:dirt" : "minecraft:stone";
   };
   const all = [...new Map(res.placed.flatMap(markerCells).map((c) => [c.join(","), c])).values()].sort((a, b) => a[0] - b[0] || a[2] - b[2]);
   const out = { merges: 0, mergeCells: [], markers: all.length, found: 0, complete: false, rounds: 0, sizes: [], chunks: 0, stable: false, error: null, nRaw: 0, loops: 0, byKind: {}, landings: 0, lengths: [], offsets: [], picks: [], log: [], bad: [] };
