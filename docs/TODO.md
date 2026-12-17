@@ -14,7 +14,7 @@ Delete an entry when it is done; keep a result only where it still matters, as `
 | Check | How | Why open |
 |---|---|---|
 | (1.0.0) Village roots and rope on slopes | new world; villages on a hillside and over water: roots reach the ground (in water the bed, trunks and balcony pillars bare up to the surface), the rope hangs down to it | generator fix, tested offline only |
-| (1.0.0) Village harbour | new world; a village whose central tree stands in a lake: landing, jetty, lamps, seats; the boat floats in the corner with its bow outward; a small pond is filled with grass instead | tested offline only |
+| (1.0.0) Village harbour jetty and boat | new world; a central tree in a big lake: the jetty and the boat in the corner, bow outward (landing, rope and filled ponds seen in game) | boat yaw computed, never seen |
 | (1.0.0) Coloured lights in Vibrant Visuals | a village at night, also on the tablet: colours of lanterns, chandeliers, canopy, phial; frame rate | point lights cost more than plain ones |
 | Healer does not bless through walls | stand hurt as a Friend behind a wall beside a healer, then step into view | sight test is new |
 | Note block instruments | a note block on wood (bass), jar (hat), antler (xylophone), star canopy (bass drum) | block data only, tested offline |

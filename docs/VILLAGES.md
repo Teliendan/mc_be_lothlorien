@@ -44,7 +44,7 @@ Changes are one-shot: existing structures do not regenerate.
   No harbour if the way from the rope to the edge is blocked or the shore takes more than 12 of the 32 landing cells.
 - **Rope:** the landing plank replaces the rope's lowest piece; `ropeRests` (`village_blocks.js`) keeps the rope above hanging, else `ropeRemainder` (`support_motion.js`) drops all of it [in game].
 - **Things:** planted pots, cushions (`furnish/` structures) and the boat are placed by `placeThingsGen` (`village_populate.js`), one per step, once: a taken boat does not come back.
-- Boat yaw: the bow lies 90 degrees left of the entity's yaw (yaw 0 = bow east). Untested in game.
+- Boat yaw: the bow lies 90 degrees left of the entity's yaw (yaw 0 = bow east). Landing, rope and pond fill [in game]; jetty and boat untested.
 
 ## Rules and owner decisions
 
