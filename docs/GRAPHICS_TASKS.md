@@ -118,7 +118,7 @@ mod's real geometry and textures into `temp/key_art/`; pixel-identical to the sh
 - **Pack icon**: `lothlorien_bp/pack_icon.png` and `lothlorien_rp/pack_icon.png`, one identical 256x256 256-colour PNG. Goal (owner): curiosity through an honest showcase, in-game graphics only. The "night" scene won: white hart,
   Elanor and Niphredil, a lit village fragment, Mallorns. A scene exception to the workspace icon house style
   (`bedrock-art` `references/pack-icons.md`); its look in the game menu: *untested*.
-- **Promo banner**: `docs/media/promo_banner_1280.png` (the README links it); larger versions are not kept. The "moon" variant won
+- **Promo banner**: `docs/media/promo_banner_1280.png` (key art; since 1.0.0 the README shows in-game shots instead: `village_river_1280.jpg`, `bridge_elven_gear_1280.jpg`, and `github_social_preview_1280x640.jpg` is the repo's social preview); larger versions are not kept. The "moon" variant won
   over a plain one and over a title in the vanilla font.
 - **Owner decisions**: no unicorn; the warden only in the banner; more forest; greener night over a day variant; no firefly on a
   figure; elves only inside the railings, doing things ("alive, not a school photo").

@@ -1,6 +1,6 @@
 # Lothlórien for Minecraft Bedrock
 
-![Lothlórien promo banner](docs/media/promo_banner_1280.png)
+![An elven village at night, seen from the river: lantern-lit platforms and bridges high in giant Mallorn trees, swans on the dark water](docs/media/village_river_1280.jpg)
 
 Towering Mallorn woodland, wildlife, elven villages and a forest that remembers how you treat it. Lothlórien is a peaceful biome: golden Mallorn trees reach into the sky, elves live in their crowns, and a skin pack with six elf skins comes with it.
 
@@ -23,6 +23,10 @@ Towering Mallorn woodland, wildlife, elven villages and a forest that remembers 
 - **Items:** the Bow of the Galadhrim and its arrows, the Phial of Galadriel, lembas, Miruvor, Athelas salve, elven cloak and silver belt, firefly jars and more.
 - **Vibrant Visuals:** with Vibrant Visuals on, Mallorn wood shines like pale birch and heartwood like oak, leaves and petals let the light shine through, gold and silver trim gleams, and lanterns, fireflies and the star canopy glow. Elven lanterns and chandeliers cast warm light and shadows, and firefly jars, the star canopy and the Phial light their surroundings in their own colours. Without it nothing changes.
 - **Elf skins:** the skin pack "Elves of Lothlórien" with six skins for your character: Warden, Sentinel, Forester, Pathfinder, Highborn Lady and Highborn Lord.
+
+![Walking a Mallorn bridge into an elven village by day, with the Bow of the Galadhrim in hand](docs/media/bridge_elven_gear_1280.jpg)
+
+More pictures on the [project page](https://teliendan.com/mods/lothlorien/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme).
 
 ## Install
 
