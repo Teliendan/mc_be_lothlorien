@@ -15,12 +15,6 @@
             "version": "0.8.0"
         }
     ],
-    "dependencies": [
-        {
-            "uuid": "f1017fe8-4525-4d1b-9e5d-8e1c13851057",
-            "version": "1.0.0"
-        }
-    ],
     "capabilities": [
         "pbr"
     ],
