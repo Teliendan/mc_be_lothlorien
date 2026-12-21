@@ -1,9 +1,14 @@
 {
-  "format_version": "1.12",
+  "format_version": "1.20.10",
   "minecraft:recipe_furnace": {
     "description": {
       "identifier": "tel_lothlorien:furnace_lembas_cake"
     },
+    "unlock": [
+      {
+        "item": "tel_lothlorien:lembas_dough"
+      }
+    ],
     "tags": [
       "furnace"
     ],

@@ -1,9 +1,14 @@
 {
-  "format_version": "1.12",
+  "format_version": "1.20.10",
   "minecraft:recipe_furnace": {
     "description": {
       "identifier": "tel_lothlorien:furnace_swan_meat"
     },
+    "unlock": [
+      {
+        "item": "tel_lothlorien:swan_meat_raw"
+      }
+    ],
     "tags": [
       "furnace",
       "smoker",

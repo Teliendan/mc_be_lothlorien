@@ -423,7 +423,7 @@
       },
       {
         "path": "lothlorien_bp/recipes/furnace_lembas_cake.json",
-        "sha256": "cb302e4ea85f868e54b1d6339cc7c7dc6a162199960ea0516165b4df0b979bed"
+        "sha256": "25f7d713152a1059821650c9e7b438d35e3dce3d3cc70448a5f8920cb18d35cf"
       },
       {
         "path": "lothlorien_bp/recipes/lembas_wrapped.json",
@@ -431,7 +431,7 @@
       },
       {
         "path": "lothlorien_bp/recipes/smoker_lembas_cake.json",
-        "sha256": "43a85133253fe29efaaeb41042a5effef98c3754a910d976fda4c4076f7ad269"
+        "sha256": "31d0bc40a02619d2dccf1f4db2464efd25752db2128d4af842dbf5e1231978fa"
       }
     ]
   },
@@ -1559,7 +1559,7 @@
       },
       {
         "path": "lothlorien_bp/recipes/furnace_swan_meat.json",
-        "sha256": "20fd09a73a2d09388dfe3611ed974834910fc91f34c0155cb36a242ae65af626"
+        "sha256": "0e57bbfccda759edc2affbe195cf9b92889a3413436a15460257f99c22e31a88"
       }
     ]
   },
@@ -1585,7 +1585,7 @@
       },
       {
         "path": "lothlorien_bp/recipes/furnace_venison.json",
-        "sha256": "fa494bc3f6aa4a2dcfe9026dc4c837c351d813ff86ed9356346dae0a224ed76c"
+        "sha256": "43f5fa0629c71322e9abc9caff881b17dec73b6d58ca44ac4fa1820154532d9c"
       }
     ]
   },
