@@ -21,6 +21,7 @@ Changes are one-shot: existing structures do not regenerate.
    - **Merge joins** (`findMerges`/`planMerge`): two pieces whose decks touch or sit one cell apart are opened into one deck along facing rim pairs. They run first, **cap 6**, outside the budget; skipped when an open walk under 10 steps already joins the decks.
    - **L-joins** (owner: no big L shapes): total length at most 16, each leg at most 10.
    - Builders: arched slab bridge (5..17 between rows); two bridges with a 5 x 5 landing on a log pier for spans up to 30; plaza deck over the rectangle of two facing exits at distance 1..6; L with a landing.
+   - A pier never ends on another deck or its rail (`planPierGen`, `onDeck`): a long span moves its landing off the middle until the pier misses it (`landingSplits`), otherwise the join is refused. Bridges crossing above each other are wanted (owner).
    - A NEW kind of join is refused within 2 cells of another structure's deck; only air and leaves are crossed; every join keeps light >= 8 and the walk rules.
    - Constants: `PLAN`, `AREA` (`village_planner.js`), `LOOP`, `PLAZA`, `MERGE` (`village_loop.js`).
 4. **Build** (`loop_marker.js`, `village_build.js`): plans (yielding between candidates), builds all picks in one `system.runJob` with 2 ms slices (`JOB_SLICE_MS`, a time check every 16 writes), then mends fence links, removes all markers in the area and writes the done list.

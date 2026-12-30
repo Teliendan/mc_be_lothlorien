@@ -10,7 +10,7 @@
 //   4 greedy      take the best, build its real plan, apply it to an overlay world, enumerate and score again; stop at the budget
 import { hullOf, chunkAlign, growRect, inRect, chunksIn, drive, pace, sortXZ } from "./village_geom.js";
 import { repairGen } from "./village_repair.js";
-import { SLAB, FENCE, isPlank, LOOP, exitAt, sideTarget, scanAhead, findPlazaPartnersGen, findLsGen, fenceTest, sideStartsGen, planSpanGen, planPlazaGen, planLGen, planMergeGen, blockedCellsGen, clutterGen, planPierGen, finalBlocks, isNewKind, MERGE, findMerges, finalBlocksGen } from "./village_loop.js";
+import { SLAB, FENCE, isPlank, LOOP, exitAt, sideTarget, scanAhead, findPlazaPartnersGen, findLsGen, fenceTest, sideStartsGen, planSpanGen, landingSplits, planPlazaGen, planLGen, planMergeGen, blockedCellsGen, clutterGen, planPierGen, finalBlocks, isNewKind, MERGE, findMerges, finalBlocksGen } from "./village_loop.js";
 
 export { hullOf, chunkAlign, growRect, inRect, chunksIn, drive }; // their home is village_geom.js; existing importers keep working
 
@@ -156,11 +156,21 @@ export function* realizeGen(at, c) {
       plan.pier = pier.blocks; return { plan };
     }
     const sideStart = c.kind === "sideside", side = c.kind !== "exit";
-    const plan = yield* planSpanGen(c.A, c.B, c.dist, c.offset, side, sideStart), blocked = yield* blockedCellsGen(at, plan);
-    if (blocked.length) return { error: "blocked", blocked };
-    if (isNewKind(sideStart, c.dist, c.offset) && (yield* clutterGen(at, plan))) return { error: "clutter" };
-    if (plan.landing) { const pier = yield* planPierGen(at, plan.landing); if (pier.error) return { error: pier.error }; plan.pier = pier.blocks; }
-    return { plan };
+    const span = function* (d1) {
+      const plan = yield* planSpanGen(c.A, c.B, c.dist, c.offset, side, sideStart, d1), blocked = yield* blockedCellsGen(at, plan);
+      if (blocked.length) return { error: "blocked", blocked };
+      if (isNewKind(sideStart, c.dist, c.offset) && (yield* clutterGen(at, plan))) return { error: "clutter" };
+      if (plan.landing) { const pier = yield* planPierGen(at, plan.landing); if (pier.error) return pier; plan.pier = pier.blocks; }
+      return { plan };
+    };
+    const first = yield* span();
+    if (!first.onDeck) return first;
+    for (const s of landingSplits(c.A, c.dist, c.offset)) { // a deck runs below the middle: move the landing until its pier misses it
+      if ((yield* planPierGen(at, s)).error) continue; // cheap test before the whole span is planned again
+      const r = yield* span(s.d1);
+      if (r.plan) return r;
+    }
+    return first;
   } catch (e) { return { error: String(e.message ?? e) }; }
 }
 

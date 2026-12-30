@@ -299,11 +299,11 @@ test("loop closer (long spans): bridges and landing are lit to >= 8 on every wal
   let worst = 99, count = 0;
   const NORTH = [0, 1], ROTATED = [[1, 0], [0, -1], [-1, 0]], MAXOFF = LOOP.LOOP.maxSpanOffset;
   const lightsOf = new Map(); // `${dist},${lat},${side}` -> sorted light levels of the heading-[0, 1] plan (the rotation reference)
-  const one = (dir, dist, lat) => { // every assertion on one span (both side flags); returns the sorted light levels per flag
+  const one = (dir, dist, lat, d1) => { // every assertion on one span (both side flags); returns the sorted light levels per flag
         const A = E(0, 0, dir), ex = [dir[1], -dir[0]], B = E(dir[0] * dist + ex[0] * lat, dir[1] * dist + ex[1] * lat, [-dir[0], -dir[1]]);
         const out = [];
         for (const side of [false, true]) {
-          const plan = LOOP.planSpan(A, B, dist, lat, side), blocks = LOOP.finalBlocks(plan);
+          const plan = LOOP.planSpan(A, B, dist, lat, side, false, d1), blocks = LOOP.finalBlocks(plan);
           const xs = [...blocks.keys()].map((k) => k.split(",").map(Number)), lo = [0, 1, 2].map((i) => Math.min(...xs.map((c) => c[i]))), hi = [0, 1, 2].map((i) => Math.max(...xs.map((c) => c[i])));
           const get = (x, y, z) => blocks.get(`${x + lo[0]},${y + lo[1]},${z + lo[2]}`)?.id;
           const L = sharedLight(get, [hi[0] - lo[0] + 1, hi[1] - lo[1] + 1, hi[2] - lo[2] + 1], { [LOOP.HIDDEN_LIGHT]: 14 }, passes), levels = [];
@@ -325,7 +325,30 @@ test("loop closer (long spans): bridges and landing are lit to >= 8 on every wal
   for (const dist of [MIN, (MIN + MAX) >> 1, MAX]) for (const lat of [-MAXOFF, 0, MAXOFF]) for (const dir of ROTATED) {
     assert.equal(one(dir, dist, lat), lightsOf.get(`${dist},${lat}`), `heading ${dir} dist ${dist} lat ${lat}: same light levels as the rotated plan`);
   }
+  // a landing moved off the middle (landingSplits: a deck below) is lit as well
+  for (const dist of [MIN, (MIN + MAX) >> 1, MAX]) for (const lat of [-MAXOFF, 0, 5, MAXOFF]) for (const { d1 } of LOOP.landingSplits(E(0, 0, NORTH), dist, lat)) one(NORTH, dist, lat, d1);
   console.log(`loop closer long spans: ${count} walk cells, darkest ${worst}`);
+});
+
+test("loop closer (pier): never stands on a deck below; the landing moves along the span until its pier misses the deck, no free place = no bridge", () => {
+  const lower = (z0, z1) => (x, y, z) => { // a railed bridge 8 below, crossing under the span
+    if (z < z0 || z > z1 || Math.abs(x) > 12) return undefined;
+    return y === 32 ? PLANKS : y === 33 && (z === z0 || z === z1) ? FENCE : undefined;
+  };
+  for (const [dir, lat] of [[[0, 1], 0], [[0, 1], 5]]) {
+    const A = E(0, 0, dir), B = E(lat, 24, [0, -1]), f = fixtureWorld([A, B]);
+    const run = (z0, z1) => LEG.decide(withGround(f.at, 20, lower(z0, z1)), A);
+    const d = run(10, 14); // the middle landing (centre z 12) would stand on it
+    assert.equal(d.action, "build");
+    const L = d.plan.landing, out = LOOP.finalBlocks(d.plan);
+    assert.equal(L.d1 + 4 + L.d2, 24); assert.notEqual(L.d1, 10);
+    assert.ok(!d.plan.pier.some((b) => b.z >= 10 && b.z <= 14 && b.y <= 36), "no log in the walk of the lower bridge");
+    for (const [dx, dz] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) assert.equal(out.get(`${L.x + dx},21,${L.z + dz}`)?.id, LOGN, "every column reaches the ground");
+    assert.equal(run(2, 22).reason, "pier would stand on another deck");
+  }
+  // one arm over the rail is enough to refuse
+  const rail = (x, y, z) => (x === 1 && y === 33 && z === 0 ? FENCE : y <= 20 ? "minecraft:stone" : "minecraft:air");
+  assert.ok(LOOP.planPier(rail, { x: 0, y: 40, z: 0 }).onDeck);
 });
 
 test("loop closer (pier): stands on any ground, goes through leaves and a lake to its bottom, refuses lava, no ground within reach and unloaded columns", () => {

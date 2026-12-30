@@ -135,10 +135,11 @@ export function* planBridgeGen(A, B, length, offset, side = false, sideA = false
 // 5 x 5 landing between them (deck, rim rail, two lamp posts and a hidden light over its middle; the openings are the bridges' own end rows). Same plan format as planBridge;
 // `landing` = { x, y, z (centre deck cell), dir, d1, d2 } and the pier (plan.pier, see planPier) is added by realize() in village_planner.js.
 export const planSpan = (...a) => drive(planSpanGen(...a));
-export function* planSpanGen(A, B, dist, lat, side = false, sideA = false) {
+// d1 = length of the first bridge (default: the landing in the middle; landingSplits gives the other places).
+export function* planSpanGen(A, B, dist, lat, side = false, sideA = false, d1 = Math.floor((dist - LOOP.landing + 1) / 2)) {
   if (dist <= LOOP.maxDist) return yield* planBridgeGen(A, B, dist + 1, lat, side, sideA);
   const d = A.dir, ex = [d[1], -d[0]], N = LOOP.landing, span = N - 1;
-  const d1 = Math.floor((dist - span) / 2), d2 = dist - span - d1, l = Math.trunc(lat / 2);
+  const d2 = dist - span - d1, l = Math.trunc(lat / 2);
   const cell = (k, o) => ({ x: A.x + d[0] * k + ex[0] * o, y: A.y, z: A.z + d[1] * k + ex[1] * o });
   const p1 = yield* planBridgeGen(A, cell(d1, l), d1 + 1, l, true, sideA);
   const p2 = yield* planBridgeGen({ ...cell(d1 + span, l), dir: d }, B, d2 + 1, lat - l, side);
@@ -183,10 +184,25 @@ export function* planSpanGen(A, B, dist, lat, side = false, sideA = false) {
   return { A, B, length: dist + 1, offset: lat, shape: null, cells, rails: [...rails.values()], lights, lamps, blocks, pots, side, landing: { x: c0.x, y: c0.y, z: c0.z, dir: d, d1, d2 }, pier: [] };
 }
 
+// The other places of a long span's landing, nearest to the middle first: [{ d1, x, y, z (centre deck cell) }]. Both bridges keep minLeg..maxDist
+// blocks and a sideways shift they can make.
+export function landingSplits(A, dist, lat) {
+  const d = A.dir, ex = [d[1], -d[0]], rest = dist - LOOP.landing + 1, mid = Math.floor(rest / 2), l = Math.trunc(lat / 2), out = [];
+  const fits = (n, o) => n >= LOOP.minLeg && n <= LOOP.maxDist && Math.abs(o) <= reach(n);
+  for (let d1 = LOOP.minLeg; d1 <= rest - LOOP.minLeg; d1++) {
+    if (d1 === mid || !fits(d1, l) || !fits(rest - d1, lat - l)) continue;
+    const k = d1 + (LOOP.landing - 1) / 2;
+    out.push({ d1, x: A.x + d[0] * k + ex[0] * l, y: A.y, z: A.z + d[1] * k + ex[1] * l });
+  }
+  return out.sort((a, b) => Math.abs(a.d1 - mid) - Math.abs(b.d1 - mid) || a.d1 - b.d1);
+}
+
 // The landing's pier: a plus of log columns (centre + 4 arms) from under the deck down to the ground, and four braces (a log laid out under
 // the deck, two standing up to its rim) like balcony_braced. Columns pass through air, leaves and water (the pier may stand in a lake: logs
 // are fine under water, the same as the balcony's pillar) and stop on the first other block; no ground within pierMaxDepth, lava or an unloaded
-// column = { error }. -> { blocks: [{ x, y, z, id, states }] } | { error }
+// column = { error }. A column that would end on another deck or its rail = { error, onDeck: true } (it would block the walk below).
+// -> { blocks: [{ x, y, z, id, states }] } | { error, onDeck? }
+const isDeckPart = (n) => isPlank(n) || n === SLAB || isRailPost(n) || n === LANTERN || n === LANTERN_GOLD || /_(stairs?|fence|fence_gate)$/.test(n ?? "");
 const WET = (n) => n === "minecraft:water" || n === "minecraft:flowing_water" || /seagrass|kelp|bubble_column/.test(n ?? "");
 export const planPier = (at, L) => drive(planPierGen(at, L));
 export function* planPierGen(at, L) {
@@ -199,6 +215,7 @@ export function* planPierGen(at, L) {
       if (due()) yield "pier";
       if (n === undefined) return { error: "pier column not loaded" };
       if (n === "minecraft:lava" || n === "minecraft:flowing_lava") return { error: "pier over lava" };
+      if (isDeckPart(n)) return { error: "pier would stand on another deck", onDeck: true };
       if (!free(n)) break;
       if (depth >= LOOP.pierMaxDepth) return { error: `no ground within ${LOOP.pierMaxDepth} blocks below the landing` };
       blocks.push({ x: L.x + dx, y, z: L.z + dz, ...logAt("up") });
