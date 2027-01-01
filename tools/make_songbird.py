@@ -105,7 +105,10 @@ def geometry():
         bones.append(b)
     for name, bone, origin, size, _r in CUBES:
         entry = next(b for b in bones if b["name"] == bone)
-        entry.setdefault("cubes", []).append({"origin": origin, "size": size, "uv": list(uvs[name])})
+        cube = {"origin": origin, "size": size, "uv": list(uvs[name])}
+        if name == "head":
+            cube["inflate"] = 0.1  # as wide as the body it sinks into: the shared side planes would flicker
+        entry.setdefault("cubes", []).append(cube)
     geo = {"format_version": "1.12.0", "minecraft:geometry": [{
         "description": {"identifier": "geometry.tel_lothlorien.songbird", "texture_width": TEX, "texture_height": TEX,
                         "visible_bounds_width": 2, "visible_bounds_height": 1.5, "visible_bounds_offset": [0, 0.5, 0]},

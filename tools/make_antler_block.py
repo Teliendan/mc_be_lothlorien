@@ -215,13 +215,33 @@ def cube(c, model):
     return out
 
 
+APART = 0.05  # model units
+
+
+def part_planes(cubes):
+    """Overlapping cubes of the stepped beam share their front and back planes, which flicker: each cube that shares a plane with
+    an earlier one is drawn a step thinner than it (greedy, so touching cubes never have the same step)."""
+    steps = []
+    for n, c in enumerate(cubes):
+        def shares(d):
+            spans = [(min(c["origin"][k] + c["size"][k], d["origin"][k] + d["size"][k]) - max(c["origin"][k], d["origin"][k])) for k in range(3)]
+            planes = [k for k in range(3) if abs(c["origin"][k] - d["origin"][k]) < 1e-6
+                      or abs(c["origin"][k] + c["size"][k] - d["origin"][k] - d["size"][k]) < 1e-6]
+            return any(all(spans[j] > 1e-6 for j in range(3) if j != k) for k in planes)
+        taken = {steps[m] for m in range(n) if shares(cubes[m])}
+        steps.append(next(s for s in range(n + 1) if s not in taken))
+        if steps[-1]:
+            c["inflate"] = round(-APART * steps[-1], 3)
+    return cubes
+
+
 def geo(ident, cubes, model):
     return {
         "format_version": "1.21.0",  # per-face uv_rotation (Blockbench writes 1.21.0 for it)
         "minecraft:geometry": [{
             "description": {"identifier": ident, "texture_width": 16, "texture_height": 16,
                             "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0.5, 0]},
-            "bones": [{"name": "antler", "pivot": [0, 0, 0], "cubes": [cube(c, model) for c in cubes]}],
+            "bones": [{"name": "antler", "pivot": [0, 0, 0], "cubes": part_planes([cube(c, model) for c in cubes])}],
         }],
     }
 

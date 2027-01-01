@@ -84,7 +84,7 @@ CUBES = [
     ("leftArm", "leftArm", [4, 12, -1.5], [3, 12, 3], "arm"),
     ("rightLeg", "rightLeg", [-3.5, 0, -1.5], [3, 12, 3], "leg"),
     ("leftLeg", "leftLeg", [0.5, 0, -1.5], [3, 12, 3], "leg"),
-    ("cloak_back", "cloak", [-5, 6, 2], [10, 19, 2], "cloak"),
+    ("cloak_back", "cloak", [-5, 5.75, 2], [10, 19, 2], "cloak"),  # a quarter unit low: its top would fight with the collar's
     ("edge_r", "body", [-4.5, 7, -3], [1, 14, 1], "cloak_edge"),
     ("edge_l", "body", [3.5, 7, -3], [1, 14, 1], "cloak_edge"),
     ("quiver", "quiver", [2, 9, 4], [3, 11, 3], "quiver"),
@@ -294,7 +294,7 @@ def paint_hood(cv, f):
         fill(cv, f[k], lambda i, j, w, h, k=k: ramp(CLOAK, 1) if j == h - 1
              else cloth(CLOAK, k, i, j, dabs[k], base=2, top_rows=2))
     fill(cv, f["top"], lambda i, j, w, h: cloth(CLOAK, "top", i, j, dabs["top"], base=2))
-    fill(cv, f["bottom"], lambda i, j, w, h: ramp(CLOAK, 0))
+    fill(cv, f["bottom"], lambda i, j, w, h: None)  # open, as the elves' hair cap: the head's underside lies in the same plane (flicker from below)
     fill(cv, f["south"], lambda i, j, w, h: ramp(CLOAK, 1) if i == w // 2 and j > 1
          else cloth(CLOAK, "south", i, j, dabs["south"], base=2, top_rows=2))
 

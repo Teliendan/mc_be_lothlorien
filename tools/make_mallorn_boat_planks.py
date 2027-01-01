@@ -39,7 +39,7 @@ def end_section(e, mid=MID):
     x = e * mid to the tip; a larger stern `mid` gives a longer straight midship and a shorter, steeper stern taper.
 
     Watertight bottom (owner, 2026-10-01: "the floor should have no leaks"): a strip under each turned plank, turned with
-    it, plus an unturned keel down the middle; tiny y offsets keep the overlapping top faces from z-fighting."""
+    it, plus an unturned keel down the middle; tiny y offsets keep the overlapping top faces (strips, planks, stem) from z-fighting."""
     cubes = []
     plank_len = round(math.hypot(TIP - mid, HALF_W))
     turn = round(math.degrees(math.atan2(HALF_W, TIP - mid)))
@@ -48,7 +48,7 @@ def end_section(e, mid=MID):
         rot, piv = [0, e * side * turn, 0], [e * mid, 0, side * HALF_W]
         x0 = mid if e > 0 else -mid - plank_len
         z0 = HALF_W - 1 if side > 0 else -HALF_W
-        cubes.append(("side_end", [x0, 2, z0], [plank_len, SIDE_H, 1], rot, [e * mid, 2, side * HALF_W]))
+        cubes.append(("side_end", [x0, 2 if side > 0 else 1.95, z0], [plank_len, SIDE_H, 1], rot, [e * mid, 2, side * HALF_W]))
         sx0 = mid if e > 0 else -mid - strip_len
         sz0 = HALF_W - STRIP_W if side > 0 else -HALF_W
         cubes.append(("bottom", [sx0, -0.01 if side < 0 else 0, sz0], [strip_len, 2, STRIP_W], rot, piv))
@@ -57,11 +57,11 @@ def end_section(e, mid=MID):
     for x_a, x_b, hw in ((mid - 1, wide_end, 3), (wide_end, stem0, 2)):
         x0 = x_a if e > 0 else -x_b
         cubes.append(("bottom", [x0, -0.02, -hw], [x_b - x_a, 2, 2 * hw], None, None))
-    cubes.append(("stem", [stem0 if e > 0 else -TIP - 1, 0, -1], [STEM_LEN, SIDE_H + 2, 2], None, None))
+    cubes.append(("stem", [stem0 if e > 0 else -TIP - 1, 0.05, -1], [STEM_LEN, SIDE_H + 2, 2], None, None))
     if e > 0:  # swan neck: a post leaning forward a little, a level head reaching forward, a hanging gold tip
-        cubes.append(("neck", [TIP - 1, SIDE_H + 2, -1], [2, 6, 2], [0, 0, -6], [TIP, SIDE_H + 2, 0]))
-        cubes.append(("head", [TIP - 1, SIDE_H + 8, -1], [5, 2, 2], None, None))
-        cubes.append(("finial", [TIP + 2, SIDE_H + 6, -1], [2, 2, 2], None, None))
+        cubes.append(("neck", [TIP - 1, SIDE_H + 2.1, -1], [2, 6, 2], [0, 0, -6], [TIP, SIDE_H + 2, 0]))
+        cubes.append(("head", [TIP - 1, SIDE_H + 8.1, -1], [5, 2, 2], None, None))
+        cubes.append(("finial", [TIP + 2, SIDE_H + 6.1, -1], [2, 2, 2], None, None))
     return cubes
 
 

@@ -198,6 +198,15 @@ test("warden replace: only engine-default movement is replaced", () => {
 });
 
 
+test("elven warden: the hood is open below (its bottom lies in the plane of the head's underside) and the cloak's top is under the collar's", () => {
+  const geo = readJson("../lothlorien_rp/models/entity/elven_warden.geo.json")["minecraft:geometry"][0], cube = (bone, i = 0) => geo.bones.find((b) => b.name === bone).cubes[i];
+  assert.equal(cube("hat").origin[1], cube("head").origin[1]);
+  const py = readFileSync(new URL("../tools/make_elven_warden.py", import.meta.url), "utf8"), hood = py.slice(py.indexOf("def paint_hood"), py.indexOf("def paint_edge"));
+  assert.match(hood, /f\["bottom"\], lambda i, j, w, h: None/);
+  const collar = cube("body", 1), cloak = cube("cloak");
+  assert.ok(cloak.origin[1] + cloak.size[1] < collar.origin[1] + collar.size[1]);
+});
+
 test("elven warden riding: vanilla riding pose before the bow pose; the cloak edges below the waist fold, the cloak is lifted", () => {
   const d = readJson("../lothlorien_rp/entity/elven_warden.entity.json")["minecraft:client_entity"].description;
   assert.equal(d.animations.riding, "controller.animation.humanoid.riding");

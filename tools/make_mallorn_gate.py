@@ -28,6 +28,7 @@ import make_mallorn_fence as fence  # noqa: E402
 MODELS = fence.MODELS
 T22 = fence.T22
 POST_H = (5, 16)  # vanilla gate posts: y 5..16
+THIN = 0.05       # model units taken off every side of a rail
 STRIP = [5, 1]    # leaf-free strip of the post texture (rails, tops), as the fence rails use
 
 
@@ -50,8 +51,14 @@ def end_post(x):
 
 def half_rails(pairs):
     """Rails of the +x half from (u0, y0) to (u1, y1), u = distance from the gate's centre. Built along z by
-    fence.seg (z = -u) and turned onto +x; the -x half is the same turned the other way."""
-    return [fence.turn(fence.seg(-u0, y0, -u1, y1), 1) for u0, y0, u1, y1 in pairs]
+    fence.seg (z = -u) and turned onto +x; the -x half is the same turned the other way. A rail is as thick as the posts
+    it runs into, so it is THIN thinner (same length): equal planes would flicker."""
+    rails = [fence.seg(-u0, y0, -u1, y1) for u0, y0, u1, y1 in pairs]
+    for c in rails:
+        c["inflate"] = -THIN
+        c["origin"][2] -= THIN
+        c["size"][2] += 2 * THIN
+    return [fence.turn(c, 1) for c in rails]
 
 
 def mirror_half(cubes):
