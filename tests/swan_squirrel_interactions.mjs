@@ -5,6 +5,7 @@ import { setup, load, Item } from "./fixtures/wildlife_runtime.mjs";
 import * as Q from "../lothlorien_bp/scripts/squirrel_rules.js";
 import * as W from "../lothlorien_bp/scripts/white_deer_rules.js";
 import * as S from "../lothlorien_bp/scripts/swan_rules.js";
+const json = name => JSON.parse(readFileSync(new URL(`../lothlorien_bp/${name}`, import.meta.url)));
 let scenarios = 0;
 async function test(name, body) { await body(); scenarios++; console.log(`ok   swan/squirrel interactions: ${name}`); }
 async function squirrel() {
@@ -12,7 +13,7 @@ async function squirrel() {
   h.s = h.entity(Q.SQUIRREL_ID); h.s.health.currentValue = h.s.health.effectiveMax = 4;
   h.messages = []; h.player.sendMessage = text => h.messages.push(text); h.deeds = 0; h.rolls = 0;
   h.loot = [new Item("tel_lothlorien:mallorn_leaf_carpet", 3)];
-  h.manager = { getLootTable(path) { assert.equal(path, Q.GIFT_TABLE); return h.table; },
+  h.manager = { getLootTable(path) { json(`loot_tables/${path}.json`); return h.table; },
     generateLootFromTable(table) { assert.equal(table, h.table); h.rolls++; return h.loot; } };
   h.table = {}; h.world.getLootTableManager = () => h.manager;
   h.q = await load("squirrel", { ...h.base, ...Q,
@@ -27,8 +28,7 @@ async function squirrel() {
 }
 
 await test("owner's exact four-entry gift table and native hazard/lead policies", async () => {
-  const json = name => JSON.parse(readFileSync(new URL(`../lothlorien_bp/${name}`, import.meta.url)));
-  const entries = json("loot_tables/tel/lothlorien/gifts/squirrel.json").pools[0]; assert.equal(entries.rolls, 1);
+  const entries = json(`loot_tables/${Q.GIFT_TABLE}.json`).pools[0]; assert.equal(entries.rolls, 1);
   assert.deepEqual(entries.entries.map(e => [e.name, e.weight, e.functions[0].count]), [
     ["tel_lothlorien:chrysalis", 50, 1], ["tel_lothlorien:nectar_bloom", 25, 1],
     ["tel_lothlorien:athelas", 10, { min: 1, max: 2 }], ["tel_lothlorien:western_corn_seeds", 15, { min: 1, max: 3 }],

@@ -7,7 +7,7 @@
 
 import { SQUIRREL_ID } from "./ids.js";
 export { SQUIRREL_ID };
-export const GIFT_TABLE = "gifts/squirrel";
+export const GIFT_TABLE = "tel/lothlorien/gifts/squirrel"; // path below loot_tables/, no extension; a wrong one is undefined and the gift fails
 
 export const SQUIRREL_TICKS = 10; // a session is checked this often
 export const AWAY_DISTS = [14, 12, 10]; // the beacon's away point, tried in this order (blocks from the squirrel)

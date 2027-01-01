@@ -113,12 +113,11 @@ test("squirrel entity: errand group follows the beacon, wolves and monsters stil
 });
 
 test("squirrel gift items exist and the rules point at the table", () => {
-  const entries = readJson("../lothlorien_bp/loot_tables/tel/lothlorien/gifts/squirrel.json").pools[0].entries;
+  const entries = readJson(`../lothlorien_bp/loot_tables/${QR.GIFT_TABLE}.json`).pools[0].entries; // the path the script asks for
   const ids = entries.map((x) => x.name);
   for (const id of ids) assert.ok(existsSync(new URL(`../lothlorien_bp/items/${id.split(":")[1]}.json`, import.meta.url)), `item ${id}`);
   const weight = (n) => entries.find((x) => x.name === n).weight;
   assert.ok(weight("tel_lothlorien:chrysalis") > weight("tel_lothlorien:nectar_bloom"), "the chrysalis is the main gift");
-  assert.equal(QR.GIFT_TABLE, "gifts/squirrel");
 });
 
 test("art, sounds and names are wired for both animals", () => {
