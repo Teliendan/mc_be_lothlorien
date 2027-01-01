@@ -13,7 +13,7 @@ Furnishing of the lookouts and loot: `PLACES.md` "Watch camps". Planted Great Ma
 
 - **Trunk** (owner design): round, the 4 x 4 without its corner cells (12 cells), 30-38 high (the tip narrows to 2 x 2), sunk 5 blocks (`ROOT_DEPTH`). Older square-trunk variants are gone.
 - **Foot** (`roundFoot`): a skirt 2 high plus 5-7 buttress ridges of `mallorn_wood` above ground and logs down to -5.
-- **Platform** (flet): planks, radius 5.5-7, fence rim, on 6-8 level branches 9-12 blocks below the top. An Elven rope runs up the north face through a floor hole (old worlds keep their ladders). A chest sits against the east face (`loot_tables/tel/lothlorien/chests/mallorn_flet.json`).
+- **Platform** (flet): planks, radius 5.5-7, fence rim, on 6-8 level branches 9-12 blocks below the top. An Elven rope runs up the north face through a floor hole (old worlds keep their ladders); no roots grow under it or in front of it, and `rail_mender.js` fits its foot to the real ground (`PLACES.md` "Watch camps"). A chest sits against the east face (`loot_tables/tel/lothlorien/chests/mallorn_flet.json`).
   No leaves from the floor to 3 above it within radius + 4.
 - **Options:** `round` (lookout) and `roundplain` (`flet: false`); `woven` (support branches through the platform) and `lush` (whorls of leafy branches). Plain giants have 3-6 tilted ring branches (`bentBranch`) with leaves along their tops.
 - Leaves further than 8 steps (`LEAF_KEEP`) from a log are dropped at generation, because leaf decay breaks a leaf more than 10 steps from Mallorn wood.

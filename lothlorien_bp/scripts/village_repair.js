@@ -19,7 +19,7 @@
 import { hullOf, growRect, drive, layerCells, pace } from "./village_geom.js";
 import { FENCE_IDS, LINKS, POST_IDS } from "./rail_mender_rules.js";
 import { SPOT, spotAt } from "./flora_table.js";
-import { ROPE_ID, LEAF_ID, LOGS, OFFSETS, WET, LAVA, SOFT, TERRAIN, isAir, isGround, isLog } from "./village_blocks.js";
+import { ROPE_ID, LEAF_ID, LOGS, OFFSETS, WET, LAVA, SOFT, TERRAIN, isAir, isGround, isLog, isOwnPlant } from "./village_blocks.js";
 import { planPondGen, planHarborGen } from "./village_harbor.js";
 
 export { ROPE_ID, TERRAIN, isGround };
@@ -35,10 +35,10 @@ export function* findRopesGen(at, rect, y) {
   return cells.map(([x, z]) => ({ x, y, z }));
 }
 
-// The fit of the rope column that has `top` as its upper piece (in the deck layer). -> { blocks: [{ x, y, z, id, states }], buried, hung, face } | { error }
-export function planRopeFit(at, top) {
+// The fit of the rope column that has `top` as its upper piece (in the deck layer); `side` = [dx, dz] to its wall when the caller knows it. -> { blocks: [{ x, y, z, id, states }], buried, hung, face } | { error }
+export function planRopeFit(at, top, side) {
   const wall = OFFSETS.filter(([a, b]) => LOGS.has(at(top.x + a, top.y, top.z + b)) && LOGS.has(at(top.x + a, top.y - 1, top.z + b)));
-  const w = wall.find(([a, b]) => isAir(at(top.x - a, top.y, top.z - b))) ?? wall[0];
+  const w = side ?? wall.find(([a, b]) => isAir(at(top.x - a, top.y, top.z - b))) ?? wall[0];
   if (!w) return { error: "no wall behind the rope" };
   const [wx, wz] = w, face = FACE_OF[`${wx},${wz}`], fx = -wx, fz = -wz; // front = beyond the rope
   let bottom = top.y;
@@ -49,7 +49,7 @@ export function planRopeFit(at, top) {
   while (bottom < top.y - REPAIR.minAbove) {
     const front = at(top.x + fx, bottom, top.z + fz);
     if (front === undefined) return { error: `unloaded cell at ${top.x + fx},${bottom},${top.z + fz}` };
-    if (!isGround(front)) break;
+    if (!isGround(front) || isOwnPlant(front)) break; // a flower stands on the ground, it is not the ground
     mark(bottom, TERRAIN.test(front) ? front : "minecraft:dirt");
     bottom++; buried++;
   }
@@ -59,7 +59,7 @@ export function planRopeFit(at, top) {
     while (hung < REPAIR.maxHang) {
       const below = at(top.x, y - 1, top.z), wallBelow = at(top.x + wx, y - 1, top.z + wz);
       if (below === undefined || wallBelow === undefined) return { error: `unloaded cell under the rope at ${top.x},${y - 1},${top.z}` };
-      if (!(isAir(below) || isPlant1(below)) || isAir(wallBelow) || WET(wallBelow)) break;
+      if (!(isAir(below) || isPlant1(below) || isOwnPlant(below)) || isAir(wallBelow) || WET(wallBelow)) break;
       mark(y - 1, ROPE_ID, { "minecraft:cardinal_direction": face });
       y--; hung++;
     }

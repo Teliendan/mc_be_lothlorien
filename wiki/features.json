@@ -3142,11 +3142,11 @@
         },
         {
           "path": "lothlorien_bp/scripts/rail_mender.js",
-          "sha256": "4f4ba78d18770078f362b538e4d249792a21ab52b3cbaaa7035a937323702c22"
+          "sha256": "54a20a8cc8c2a7d0faa377e9f522b42803ce03a33e0dc1f9fc2053b1260072cc"
         },
         {
           "path": "lothlorien_bp/scripts/rail_mender_rules.js",
-          "sha256": "623b62fb0d2bc3ccc53802b9d4a2dc6c474f9cbe015bdfd653a224b4060eb6e1"
+          "sha256": "78d14b374484c7f908d73f861515480777779309057cda318d2dc689242ce67f"
         },
         {
           "path": "lothlorien_bp/scripts/support_motion.js",
@@ -3190,7 +3190,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/village_repair.js",
-          "sha256": "bfbd456f312cfb57c2f66492caf60d93224e2f96aae70d9856285f0a6d52acec"
+          "sha256": "dfb2927f4b4f197bdce429c6d958d316c3765a1c3fc051b4d234bc7bdbf8f0ed"
         },
         {
           "path": "lothlorien_bp/scripts/warden_replace.js",
@@ -3496,7 +3496,7 @@
         },
         {
           "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_round_07.mcstructure",
-          "sha256": "cb9931d9aecf8f02971a7d089c5897d770b92464eb791ecdefaf62cae6922a14"
+          "sha256": "08502c9c2ffdc126cc0465c1e9c09756362fc26afb7281b009c3a8e02a1753fb"
         },
         {
           "path": "lothlorien_bp/structures/tel_lothlorien/mallorn_roundplain_02.mcstructure",

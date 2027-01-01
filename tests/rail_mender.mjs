@@ -60,4 +60,16 @@ test("rail mender: script is imported by main.js and removes the marker only aft
   assert.ok(railJs.includes("onEntity(") && railJs.includes("entity.remove()"));
 });
 
+test("lookout rope: found two cells from the marker in both shipped lookout giants, never in a village piece; no root logs under it or in front of it", () => {
+  const giants = new URL("../lothlorien_bp/structures/tel_lothlorien/", import.meta.url);
+  const roped = (p) => p.entities.filter((e) => e.id === MEND.MENDER_ID).map((e) => MEND.lookoutRope({ x: e.pos[0], y: e.pos[1], z: e.pos[2] }, p.at)).filter(Boolean);
+  for (const f of ["mallorn_round_05.mcstructure", "mallorn_round_07.mcstructure"]) {
+    const p = parseMcstructure(readFileSync(new URL(f, giants)), f), [rope, ...more] = roped(p);
+    assert.ok(rope && !more.length, f);
+    assert.deepEqual(rope.side, [0, 1], "the wall is the trunk, south of the rope");
+    for (let y = 0; y < 5; y++) for (const z of [rope.top.z, rope.top.z - 1]) assert.equal(p.at(rope.top.x, y, z), null, `${f}: a root log at ${y} would end the rope above lower ground`);
+  }
+  for (const p of villagePieces()) assert.deepEqual(roped(p), [], `${p.name}: the village planner fits this rope`);
+});
+
 finish();

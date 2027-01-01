@@ -202,7 +202,7 @@ export function buildFletMallorn(random, { woven = false, lush = false, flet = t
 //  - 5-7 buttress ridges fanning out in jittered directions, 1-3 cells beyond the trunk and up to 4 high at the
 //    trunk. A ridge narrows and drops with every step out, so it leaves the ground as a tapering spur, not a column.
 // Below ground the ground-level footprint goes down ROOT_DEPTH as anchor. `ladder` (flet trees) keeps its column
-// and the cell in front of it free. rng is private to the foot, so it cannot disturb the tree's own sequence.
+// and the cell in front of it free, above and below ground; a root that joined the trunk only through them is left out. rng is private to the foot, so it cannot disturb the tree's own sequence.
 // `o` (defaults = the giants' foot, so their trees stay as they were; the village trees pass their own):
 //   C trunk centre (x = z), R0 trunk radius, depth logs below ground, scale ridge reach / skirt multiplier, extra ridge height.
 export function roundFoot(b, rng, ladder, o = {}) {
@@ -232,17 +232,24 @@ export function roundFoot(b, rng, ladder, o = {}) {
     }
     return false;
   };
+  const cells = [], put = (x, y, z, kind) => cells.push([x, y, z, kind]);
   const lo = Math.floor(C) - 8, hi = Math.floor(C) + 9, top = 4 + extra;
   for (let x = lo; x <= hi; x++) {
     for (let z = lo; z <= hi; z++) {
       if (ladder && x === ladder.x && z <= ladder.z && z >= ladder.z - 1) { // ladder column and the cell in front
-        for (let y = -depth; y < 0; y++) if (inFoot(x, z, 0)) b.addLog(x, y, z, "up");
-        continue;
+        continue; // no roots below either: on lower ground the rope is hung down the trunk here (rail_mender.js)
       }
-      for (let y = 0; y < top; y++) if (inFoot(x, z, y)) b.addLog(x, y, z, "wood"); // bark on top too, not log rings
-      if (inFoot(x, z, 0)) for (let y = -depth; y < 0; y++) b.addLog(x, y, z, "up");
+      for (let y = 0; y < top; y++) if (inFoot(x, z, y)) put(x, y, z, "wood"); // bark on top too, not log rings
+      if (inFoot(x, z, 0)) for (let y = -depth; y < 0; y++) put(x, y, z, "up");
     }
   }
+  const at = (x, y, z) => `${x},${y},${z}`, all = new Set(cells.map(([x, y, z]) => at(x, y, z)));
+  const queue = cells.filter(([x, , z]) => Math.hypot(x - C, z - C) <= R0), joined = new Set(queue.map(([x, y, z]) => at(x, y, z)));
+  for (const [x, y, z] of queue) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+    const n = at(x + dx, y + dy, z + dz);
+    if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) <= 2 && all.has(n) && !joined.has(n)) { joined.add(n); queue.push([x + dx, y + dy, z + dz]); }
+  }
+  for (const [x, y, z, kind] of cells) if (joined.has(at(x, y, z))) b.addLog(x, y, z, kind);
 }
 
 // A branch that rises with chance `rise` per step and may turn 45 degrees once or twice on the way (never

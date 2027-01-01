@@ -66,6 +66,14 @@ test("rope fit: ground 3 above (slope) replaces 3 pieces with the blocks in fron
   assert.equal(RP.planRopeFit(noWall.at, noWall.top).hung, 1, "the wall stops ending at -1: hangs only one piece");
 });
 
+test("rope fit: our own flower in front of or under the rope is a plant, not the ground", () => {
+  const flower = "tel_lothlorien:niphredil";
+  const front = ropeWorld("north", { top: 0, ropeBottom: 0, extra: { [`X,1,${5 - 1}`]: flower } }), r = RP.planRopeFit(front.at, front.top);
+  assert.deepEqual(r.blocks.map((b) => [b.y, b.id]), [[0, "minecraft:grass_block"]], "only the piece in the ground");
+  const under = ropeWorld("north", { top: -3, ropeBottom: 0, extra: { "X,-2,Z": flower } });
+  assert.equal(RP.planRopeFit(under.at, under.top).hung, 2, "hangs through the flower down to the ground");
+});
+
 test("rope fit: all four rotations derive the face from the wall; repairGen finds the rope in the deck layer and applies it to the overlay", () => {
   for (const face of ["north", "south", "east", "west"]) {
     const w = ropeWorld(face, { top: -4, ropeBottom: 0 }), r = RP.planRopeFit(w.at, w.top);

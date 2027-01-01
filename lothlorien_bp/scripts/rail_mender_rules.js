@@ -4,6 +4,8 @@
 // runtime repair share this explicit village target policy. Runtime also repairs
 // local edits and furnishing, clears known empty/thin targets, and preserves unknown
 // native behavior. Half-slab links are an intentional extension.
+import { ROPE_ID } from "./village_blocks.js";
+
 export const MENDER_ID = "tel_lothlorien:rail_mender";
 export const FENCE_IDS = ["tel_lothlorien:mallorn_fence", "tel_lothlorien:mallorn_heartwood_fence"];
 export const LINKS = [
@@ -47,6 +49,18 @@ export function connectionChanges(pos, typeAt, stateOf) {
     if (value !== undefined && stateOf(l.state) !== value) out.push([l.state, value]);
   }
   return out;
+}
+
+// The rope of a lookout giant (tools/watch_camp.mjs): the marker stands in the trunk one block above the deck, and the top rope piece
+// hangs in the deck layer two cells away, on the trunk cell between them. A village's rope is three cells from its marker and is
+// fitted by the planner (village_repair.js), so it never matches. -> { top, side: [dx, dz] to the wall } or undefined.
+export function lookoutRope(p, typeAt) {
+  const x = Math.floor(p.x), y = Math.floor(p.y) - 1, z = Math.floor(p.z);
+  for (const { dx, dz } of LINKS) {
+    const top = { x: x + 2 * dx, y, z: z + 2 * dz };
+    if (typeAt(top.x, y, top.z) === ROPE_ID && typeAt(top.x, y + 1, top.z) !== ROPE_ID) return { top, side: [-dx || 0, -dz || 0] };
+  }
+  return undefined;
 }
 
 // The two opposite corners of the scan box around a marker position, rounded to block coordinates.

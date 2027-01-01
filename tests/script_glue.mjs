@@ -273,6 +273,31 @@ await scenario("rail_mender: waits for loaded corners, switches on the dropped f
   assert.equal(e2.isValid, true, "unloaded box: the mender stays for the next load");
 });
 
+await scenario("rail_mender: a lookout giant's rope ends on the real ground: the buried pieces become ground, missing ones are hung, a village rope is left alone", async () => {
+  const ROPE = "tel_lothlorien:elven_rope_hanging", LOG = "tel_lothlorien:mallorn_log", MENDER = "tel_lothlorien:rail_mender";
+  for (const [dx, dz, face] of [[0, -2, "north"], [2, 0, "east"], [0, 2, "south"], [-2, 0, "west"]]) for (const [ground, reach] of [[72, 2], [66, 2], [66, 3]]) {
+    mock.reset(); resetEntityEvents(); runNo++;
+    const sx = Math.sign(dx), sz = Math.sign(dz), rx = sx * reach, rz = sz * reach; // marker in cell 0,0 at y 91; deck row 90; rope from 70 up; grass at `ground`
+    mock.setBlocks((x, y, z) => {
+      if (x === rx && z === rz && y >= 70 && y <= 90) return ROPE;
+      if (Math.abs(x) <= reach - 1 && Math.abs(z) <= reach - 1 && y >= 60 && y < 95) return LOG;
+      return y > ground ? "minecraft:air" : y === ground ? "minecraft:grass_block" : "minecraft:dirt";
+    });
+    const e = mock.addEntity(MENDER, { x: 0.5, y: 91, z: 0.5 });
+    await loadScript("rail_mender.js");
+    mock.fire("entityLoad", { entity: e });
+    await mock.settle();
+    const dim = mock.dimension(), id = (y) => dim.getBlock({ x: rx, y, z: rz }).typeId, where = `${face}, ground ${ground}, reach ${reach}`;
+    assert.equal(e.isValid, false, where);
+    if (reach === 3) { assert.equal(dim.overrides.size, 0, `${where}: the planner's rope`); continue; }
+    if (ground > 69) assert.deepEqual([70, 71, 72, 73].map(id), ["minecraft:dirt", "minecraft:dirt", "minecraft:grass_block", ROPE], where);
+    else {
+      assert.deepEqual([66, 67, 68, 69, 70].map(id), ["minecraft:grass_block", ROPE, ROPE, ROPE, ROPE], where);
+      assert.equal(dim.overrides.get(`${rx},67,${rz}`).states["minecraft:cardinal_direction"], face, where);
+    }
+  }
+});
+
 await scenario("warden_replace: a template warden with engine movement is replaced once, a correct one is left", async () => {
   const W = "tel_lothlorien:elven_warden";
   const wrong = mock.addEntity(W, { x: 5.5, y: 70, z: 5.5 }, { components: { "minecraft:movement": { currentValue: 0.7 } }, nameTag: "Haldir" });

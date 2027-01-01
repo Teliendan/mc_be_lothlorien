@@ -82,12 +82,12 @@ Both are native constrained `structure_template_feature`s placed by **one** rule
 ## Watch camps
 
 The two lookout giants (`mallorn_round_05`, `round_07`) are furnished as camps by `tools/watch_camp.mjs` during `node tools/build_structures.mjs`. Values: `tools/watch_camp_rules.mjs` (arrow values from `gift_rules.js`).
-No runtime script. Plain giants and village pieces keep their bytes; trees already generated are not refurnished; nut-grown `round` trees are furnished too.
+No runtime script except the one-shot marker below. Plain giants and village pieces keep their bytes; trees already generated are not refurnished; nut-grown `round` trees are furnished too.
 
 - Two persistent bow wardens (village group, replacement by structure attribute); four silver elven lanterns on the cardinal rim posts (offline block-light check: every walkable deck cell has light >= 1).
 - Two native straw beds in the west-side nook, heads east against the living trunk, feet toward a small green rug (the north rope entry stays clear; sleepers shelter their heads: owner). Two native cushions (green, light gray) on the south side.
 - One native wall banner on the south trunk face with the **silver** design: `SILVER_WATCH` holds all six layers in order (Bedrock calls light gray `silver` and numbers dyes in reverse; indented edges come from NBT `bts`/`tts`). The blue village variant is a `lightblue` banner in `tools/build_furnish.mjs`.
 - Loot chest (owner-tuned, `loot_tables/tel/lothlorien/chests/mallorn_flet.json`): pool 1 rolls once (miruvor or lembas); pool 2 rolls 3-5 times (provisions, nectar, salve, herbs, corn, acorns, emeralds, antler, Galadhrim arrows weight 6 stacks 4-8, rope 1-4);
   pool 3 gives a 50 % chance of one native silver-pattern shield (shield/empty weights 3/3). No Elanor, Niphredil, dew, bottled fireflies, Great Mallorn nuts or gifts. A chest `LootTable` is filled on first open, so unopened old chests use the current table.
-- One rail-mender marker per lookout repairs fence links after placement and removes itself.
+- One rail-mender marker per lookout runs once, when the tree first loads near a player, and removes itself. It repairs fence links and fits the rope (`lookoutRope`, then the village's `planRopeFit`): the tree stands at one height, so on a slope the rope would end in a hole (buried pieces become the ground in front of them) or in the air (up to 5 more pieces, as deep as the trunk goes). Lookouts visited before this fix have no marker left and keep their hole.
 - Engine knowledge: `bedrock-worldgen` reference `15-native-camp-furnishings.md`. Test: `tests/watch_camp.mjs`.

@@ -14,6 +14,8 @@ export const ropeRests = (id) => TERRAIN.test(id ?? "") || /^tel_lothlorien:mall
 export const isAir = (n) => AIRS.has(n) || /^minecraft:light_block_\d+$/.test(n ?? ""); // a hidden light block (village generator: lights, headroom shield) is air
 // ground(n): a block the rope may not occupy because it is the terrain (an undefined read is not ground: the caller errors out first)
 export const isGround = (n) => n !== undefined && n !== null && !isAir(n) && !WET(n) && !SOFT.test(n) && !/leaves/.test(n) && !VILLAGE.test(n);
+// our own flowers, covers and carpets: a plant on the ground, neither terrain nor part of a build
+export const isOwnPlant = (n) => /^tel_lothlorien:/.test(n ?? "") && !VILLAGE.test(n);
 
 export const LAVA = (n) => /lava$/.test(n ?? "");
 export const isLog = (n) => LOGS.has(n);
