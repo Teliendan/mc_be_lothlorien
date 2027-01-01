@@ -503,10 +503,10 @@ tel_lothlorien.message.lore.lesson.lembas.text=Plant Western Corn and gather its
 tel_lothlorien.message.lore.lesson.fireflies.name=Fireflies
 ## Context: Lesson Fireflies (chapter II, deed). Fireflies drift above the grass after dusk; one caught in a glass bottle is a small light to carry or a gift for the lamplighter. The task goal is shown separately.
 tel_lothlorien.message.lore.lesson.fireflies.text=After dusk, fireflies drift above the grass of the wood. A firefly in a bottle is a small light to carry, or a gift for the lamplighter.
-## Context: Name of the Loremaster lesson "rope". Lesson 9 (chapter II, deed): Elven rope is crafted from one Bottle of morning dew and a golden fern (the dew takes a whole dawn to gather). Used on the side of a block it hangs down; used on a piece it lengthens the rope up or down; it can be climbed. Deed: hang an elven rope.
+## Context: Name of the Loremaster lesson "rope". Lesson 9 (chapter II, deed): Elven rope is crafted from one Bottle of morning dew and a golden fern. Used on the side of a block it hangs down; used on a piece it lengthens the rope up or down; it can be climbed. Deed: hang an elven rope.
 tel_lothlorien.message.lore.lesson.rope.name=Elven rope
-## Context: Lesson Elven rope (chapter II, deed). Made of morning dew and a golden fern; used on the side of a block it runs down or up as far as it reaches and can be lengthened later; it can be climbed. The task goal is shown separately.
-tel_lothlorien.message.lore.lesson.rope.text=Elven rope is made of morning dew and a golden fern, and a whole dawn of gathering goes into one. Use it on the side of a block, and it runs the whole way down or up if you have enough of it; if not, it can be lengthened later. It can be climbed.
+## Context: Lesson Elven rope (chapter II, deed). One rope takes one full Bottle of Morning Dew and one golden fern (one dawn can fill several bottles, so never say a rope takes a whole dawn); used on the side of a block it runs down or up as far as it reaches and can be lengthened later; it can be climbed. The task goal is shown separately.
+tel_lothlorien.message.lore.lesson.rope.text=Each Elven rope is made of one full bottle of morning dew and a golden fern. Use it on the side of a block, and it runs the whole way down or up if you have enough of it; if not, it can be lengthened later. It can be climbed.
 ## Context: Name of the Loremaster lesson "gifts". Lesson 10 (chapter III, deed): gifts of the forest. Deer love Western Corn and a deer fed with it trusts the player; a Friend of Lothlórien (Harmony +10) may offer a Mallorn acorn to a squirrel, which runs on an errand and brings back a gift. Deed: send a squirrel off with an acorn (needs Friend).
 tel_lothlorien.message.lore.lesson.gifts.name=Gifts of the forest
 ## Context: Lesson Gifts of the forest (chapter III, deed). Deer love Western Corn and trust who feeds them; a Friend of Lothlorien may offer a Mallorn acorn to a squirrel, which may bring a gift. The task goal is shown separately.
@@ -591,8 +591,6 @@ tel_lothlorien.message.lore.teach.count=Lessons waiting: %s
 tel_lothlorien.message.lore.teach.busy=Finish your task, and I will teach you more deeds.
 ## Context: Button on a deed lesson screen that makes the lesson the player's current task.
 tel_lothlorien.message.lore.btn.take=Take this task
-## Context: Button on a result screen that returns to the main Loremaster screen.
-tel_lothlorien.message.lore.btn.continue=Continue
 ## Context: Button that lists the lessons the player has already completed, to read them again.
 tel_lothlorien.message.lore.btn.earlier=Earlier lessons
 ## Context: Button that sets the current task aside (asks for confirmation); the task may be asked again later.

@@ -1863,7 +1863,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/loremaster.js",
-        "sha256": "4f72ca5fcc1ffb44feeb35003c9899999021f9c6364cd9f26d3d4f72d5d7663b"
+        "sha256": "caa6be2737826c049f0aa5860433a80d0d1436ed6aa19a9769bf35c127e6dc89"
       },
       {
         "path": "lothlorien_bp/scripts/trade.js",
@@ -1924,7 +1924,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/voice_rules.js",
-        "sha256": "5379cebc1d672bc2f784e49d768fae0a2d5cb958cd9d4171106fcd39c32b392a"
+        "sha256": "f30e0b3c995eb09fc558cf1507bde54a5e85c8996493b1b72bb9f52853a635ac"
       }
     ]
   },
@@ -1950,7 +1950,7 @@
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/loremaster.js",
-        "sha256": "4f72ca5fcc1ffb44feeb35003c9899999021f9c6364cd9f26d3d4f72d5d7663b"
+        "sha256": "caa6be2737826c049f0aa5860433a80d0d1436ed6aa19a9769bf35c127e6dc89"
       },
       {
         "path": "lothlorien_bp/scripts/renown_rules.js",
@@ -1976,11 +1976,11 @@
     "evidence": [
       {
         "path": "lothlorien_bp/scripts/loremaster.js",
-        "sha256": "4f72ca5fcc1ffb44feeb35003c9899999021f9c6364cd9f26d3d4f72d5d7663b"
+        "sha256": "caa6be2737826c049f0aa5860433a80d0d1436ed6aa19a9769bf35c127e6dc89"
       },
       {
         "path": "lothlorien_rp/ui/server_form.json",
-        "sha256": "cbaf87ac95626ba66a67b65bafced40f5988132dfbd72fb898bedd55892dab37"
+        "sha256": "5b4c1ea0cb0ecf86b0c65d3acda09ea256933b1042c40733932786b5dfb6cb67"
       }
     ]
   },
@@ -2122,7 +2122,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/loremaster.js",
-        "sha256": "4f72ca5fcc1ffb44feeb35003c9899999021f9c6364cd9f26d3d4f72d5d7663b"
+        "sha256": "caa6be2737826c049f0aa5860433a80d0d1436ed6aa19a9769bf35c127e6dc89"
       },
       {
         "path": "lothlorien_bp/scripts/main.js",

@@ -14314,7 +14314,7 @@
         "tel_lothlorien.message.lore.lesson.rope.name": {
           "source": "Elven rope",
           "context": {
-            "meaning": "Name of the Loremaster lesson \"rope\". Lesson 9 (chapter II, deed): Elven rope is crafted from one Bottle of morning dew and a golden fern (the dew takes a whole dawn to gather). Used on the side of a block it hangs down; used on a piece it lengthens the rope up or down; it can be climbed. Deed: hang an elven rope.",
+            "meaning": "Name of the Loremaster lesson \"rope\". Lesson 9 (chapter II, deed): Elven rope is crafted from one Bottle of morning dew and a golden fern. Used on the side of a block it hangs down; used on a piece it lengthens the rope up or down; it can be climbed. Deed: hang an elven rope.",
             "location": "lothlorien_rp: lesson button label and lesson list in the Loremaster dialog",
             "trigger": "Player talks to the Loremaster elf.",
             "tone": "Formal, elven, short",
@@ -14328,50 +14328,50 @@
           "translations": {
             "cs_CZ": {
               "text": "Elfí lano",
-              "based_on": "32e643c30fe761590e110d9e6d3369d8ae29996cd52922426e076de6f9f7fb31",
+              "based_on": "aff6ed40cdb2068737e69bc577069e581f04a343eb7a2e485cd977f0e702e4a0",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Soga élfica",
-              "based_on": "32e643c30fe761590e110d9e6d3369d8ae29996cd52922426e076de6f9f7fb31",
+              "based_on": "aff6ed40cdb2068737e69bc577069e581f04a343eb7a2e485cd977f0e702e4a0",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Cuerda élfica",
-              "based_on": "32e643c30fe761590e110d9e6d3369d8ae29996cd52922426e076de6f9f7fb31",
+              "based_on": "aff6ed40cdb2068737e69bc577069e581f04a343eb7a2e485cd977f0e702e4a0",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "A corda élfica",
-              "based_on": "32e643c30fe761590e110d9e6d3369d8ae29996cd52922426e076de6f9f7fb31",
+              "based_on": "aff6ed40cdb2068737e69bc577069e581f04a343eb7a2e485cd977f0e702e4a0",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Corda Élfica",
-              "based_on": "32e643c30fe761590e110d9e6d3369d8ae29996cd52922426e076de6f9f7fb31",
+              "based_on": "aff6ed40cdb2068737e69bc577069e581f04a343eb7a2e485cd977f0e702e4a0",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Das Elbenseil",
-              "based_on": "32e643c30fe761590e110d9e6d3369d8ae29996cd52922426e076de6f9f7fb31",
+              "based_on": "aff6ed40cdb2068737e69bc577069e581f04a343eb7a2e485cd977f0e702e4a0",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "La corde elfique",
-              "based_on": "32e643c30fe761590e110d9e6d3369d8ae29996cd52922426e076de6f9f7fb31",
+              "based_on": "aff6ed40cdb2068737e69bc577069e581f04a343eb7a2e485cd977f0e702e4a0",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Elficka lina",
-              "based_on": "32e643c30fe761590e110d9e6d3369d8ae29996cd52922426e076de6f9f7fb31",
+              "based_on": "aff6ed40cdb2068737e69bc577069e581f04a343eb7a2e485cd977f0e702e4a0",
               "status": "ai-draft"
             }
           }
         },
         "tel_lothlorien.message.lore.lesson.rope.text": {
-          "source": "Elven rope is made of morning dew and a golden fern, and a whole dawn of gathering goes into one. Use it on the side of a block, and it runs the whole way down or up if you have enough of it; if not, it can be lengthened later. It can be climbed.",
+          "source": "Each Elven rope is made of one full bottle of morning dew and a golden fern. Use it on the side of a block, and it runs the whole way down or up if you have enough of it; if not, it can be lengthened later. It can be climbed.",
           "context": {
-            "meaning": "Lesson Elven rope (chapter II, deed). Made of morning dew and a golden fern; used on the side of a block it runs down or up as far as it reaches and can be lengthened later; it can be climbed. The task goal is shown separately.",
+            "meaning": "Lesson Elven rope (chapter II, deed). One rope takes one full Bottle of Morning Dew and one golden fern (one dawn can fill several bottles, so never say a rope takes a whole dawn); used on the side of a block it runs down or up as far as it reaches and can be lengthened later; it can be climbed. The task goal is shown separately.",
             "location": "lothlorien_rp: body of a lesson screen in the Loremaster dialog",
             "trigger": "Player opens a lesson in the Loremaster dialog.",
             "tone": "Formal, elven, Tolkien-flavoured but factual about the mod mechanics",
@@ -14384,43 +14384,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Elfí lano se plete z ranní rosy a zlatého kapradí; na jedno padne celé jitro sbírání. Použijte ho na stěnu bloku a spustí se až dolů, nebo vytáhne nahoru, máte-li ho dost; jinak ho můžete později prodloužit. Dá se po něm šplhat.",
-              "based_on": "3657a357b48d02278b1a24132e31b3b1cc37075084a9e2dba034c3bb4e2b823b",
+              "text": "Každé elfí lano se plete z jedné plné láhve ranní rosy a ze zlatého kapradí. Použijte ho na stěnu bloku a spustí se až dolů, nebo vytáhne nahoru, máte-li ho dost; jinak ho můžete později prodloužit. Dá se po něm šplhat.",
+              "based_on": "680e86aa3ccc9b1fb186a6a7bdf310647fcbc6df1839085ed1ea711a49772f21",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "La soga élfica se hace con rocío matinal y un helecho dorado, y en cada una se va todo un amanecer de recolección. Úsala en el lateral de un bloque y se extenderá hacia abajo o hacia arriba hasta el final, si tienes bastante; si no, podrás alargarla más tarde. Se puede trepar por ella.",
-              "based_on": "3657a357b48d02278b1a24132e31b3b1cc37075084a9e2dba034c3bb4e2b823b",
+              "text": "Cada soga élfica se hace con una botella llena de rocío matinal y un helecho dorado. Úsala en el lateral de un bloque y se extenderá hacia abajo o hacia arriba hasta el final, si tienes bastante; si no, podrás alargarla más tarde. Se puede trepar por ella.",
+              "based_on": "680e86aa3ccc9b1fb186a6a7bdf310647fcbc6df1839085ed1ea711a49772f21",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "La cuerda élfica se hace con rocío matutino y un helecho dorado; cada una lleva todo un amanecer de recolección. Úsala en el costado de un bloque y llegará hasta abajo o hasta arriba si tienes suficiente; si no, puedes alargarla después. Se puede trepar por ella.",
-              "based_on": "3657a357b48d02278b1a24132e31b3b1cc37075084a9e2dba034c3bb4e2b823b",
+              "text": "Cada cuerda élfica se hace con una botella llena de rocío matutino y un helecho dorado. Úsala en el costado de un bloque y llegará hasta abajo o hasta arriba si tienes suficiente; si no, puedes alargarla después. Se puede trepar por ella.",
+              "based_on": "680e86aa3ccc9b1fb186a6a7bdf310647fcbc6df1839085ed1ea711a49772f21",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "A Corda Élfica faz-se com uma Garrafa de Orvalho da Manhã e uma Samambaia Dourada, e cada corda leva um amanhecer inteiro de recolha. Usa-a na face lateral de um bloco, e ela desce ou sobe até ao fim se tiveres corda suficiente; se não, podes prolongá-la mais tarde. Podes subir por ela.",
-              "based_on": "3657a357b48d02278b1a24132e31b3b1cc37075084a9e2dba034c3bb4e2b823b",
+              "text": "Cada Corda Élfica faz-se com uma Garrafa de Orvalho da Manhã cheia e uma Samambaia Dourada. Usa-a na face lateral de um bloco, e ela desce ou sobe até ao fim se tiveres corda suficiente; se não, podes prolongá-la mais tarde. Podes subir por ela.",
+              "based_on": "680e86aa3ccc9b1fb186a6a7bdf310647fcbc6df1839085ed1ea711a49772f21",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "A Corda Élfica é feita de orvalho da manhã e de uma Samambaia Dourada, e cada uma leva um amanhecer inteiro de coleta. Use-a na lateral de um bloco, e ela desce ou sobe até o fim, se você tiver corda suficiente; se não tiver, dá para emendar mais depois. Também dá para escalar por ela.",
-              "based_on": "3657a357b48d02278b1a24132e31b3b1cc37075084a9e2dba034c3bb4e2b823b",
+              "text": "Cada Corda Élfica é feita de um Frasco de Orvalho da Manhã cheio e de uma Samambaia Dourada. Use-a na lateral de um bloco, e ela desce ou sobe até o fim, se você tiver corda suficiente; se não tiver, dá para emendar mais depois. Também dá para escalar por ela.",
+              "based_on": "680e86aa3ccc9b1fb186a6a7bdf310647fcbc6df1839085ed1ea711a49772f21",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Elbenseil fertigt man aus Morgentau und einem Goldenen Farn; für ein einziges Seil sammelt man einen ganzen Morgen lang. Setze es an die Seite eines Blocks, und es reicht ganz hinab oder hinauf, wenn du genug davon hast; sonst kannst du es später verlängern. Man kann daran klettern.",
-              "based_on": "3657a357b48d02278b1a24132e31b3b1cc37075084a9e2dba034c3bb4e2b823b",
+              "text": "Jedes Elbenseil fertigt man aus einer vollen Flasche mit Morgentau und einem Goldenen Farn. Setze es an die Seite eines Blocks, und es reicht ganz hinab oder hinauf, wenn du genug davon hast; sonst kannst du es später verlängern. Man kann daran klettern.",
+              "based_on": "680e86aa3ccc9b1fb186a6a7bdf310647fcbc6df1839085ed1ea711a49772f21",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "La corde elfique se fabrique avec de la rosée matinale et une fougère dorée ; il faut toute une aube de récolte pour une seule corde. Utilisez-la sur le côté d’un bloc : elle descend ou monte jusqu’au bout si vous en avez assez, sinon vous pourrez l’allonger plus tard. On peut y grimper.",
-              "based_on": "3657a357b48d02278b1a24132e31b3b1cc37075084a9e2dba034c3bb4e2b823b",
+              "text": "Chaque corde elfique se fabrique avec une fiole pleine de rosée matinale et une fougère dorée. Utilisez-la sur le côté d’un bloc : elle descend ou monte jusqu’au bout si vous en avez assez, sinon vous pourrez l’allonger plus tard. On peut y grimper.",
+              "based_on": "680e86aa3ccc9b1fb186a6a7bdf310647fcbc6df1839085ed1ea711a49772f21",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Elficką linę splata się z porannej rosy i złotej paproci, a na jedną trzeba zbierać rosę przez cały świt. Użyj jej na boku bloku, a rozwinie się aż do końca w dół lub w górę, jeśli masz jej dość; jeśli nie, możesz ją później przedłużyć. Można się po niej wspinać.",
-              "based_on": "3657a357b48d02278b1a24132e31b3b1cc37075084a9e2dba034c3bb4e2b823b",
+              "text": "Każdą elficką linę splata się z jednej pełnej butelki porannej rosy i złotej paproci. Użyj jej na boku bloku, a rozwinie się aż do końca w dół lub w górę, jeśli masz jej dość; jeśli nie, możesz ją później przedłużyć. Można się po niej wspinać.",
+              "based_on": "680e86aa3ccc9b1fb186a6a7bdf310647fcbc6df1839085ed1ea711a49772f21",
               "status": "ai-draft"
             }
           }
@@ -16860,64 +16860,6 @@
             "pl_PL": {
               "text": "Przyjmij to zadanie",
               "based_on": "2ec215ccc6a122516e5d4e286146dda27978993c92d0b24a59b4bda3b8a7125d",
-              "status": "ai-draft"
-            }
-          }
-        },
-        "tel_lothlorien.message.lore.btn.continue": {
-          "source": "Continue",
-          "context": {
-            "meaning": "Button on a result screen that returns to the main Loremaster screen.",
-            "location": "lothlorien_rp: button of a Loremaster dialog form",
-            "trigger": "Player has just finished, set aside or failed to hand in a task.",
-            "tone": "Concise Minecraft UI",
-            "grammar": "Short imperative or first-person phrase, no final punctuation.",
-            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Keep % tokens in order. No assumed player gender.",
-            "source_paths": [
-              "lothlorien_bp/scripts/loremaster.js",
-              "lothlorien_bp/scripts/renown_game.js"
-            ]
-          },
-          "placeholders": [],
-          "translations": {
-            "cs_CZ": {
-              "text": "Pokračovat",
-              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
-              "status": "ai-draft"
-            },
-            "es_ES": {
-              "text": "Continuar",
-              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
-              "status": "ai-draft"
-            },
-            "es_MX": {
-              "text": "Continuar",
-              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
-              "status": "ai-draft"
-            },
-            "pt_PT": {
-              "text": "Continuar",
-              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
-              "status": "ai-draft"
-            },
-            "pt_BR": {
-              "text": "Continuar",
-              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
-              "status": "ai-draft"
-            },
-            "de_DE": {
-              "text": "Weiter",
-              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
-              "status": "ai-draft"
-            },
-            "fr_FR": {
-              "text": "Continuer",
-              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
-              "status": "ai-draft"
-            },
-            "pl_PL": {
-              "text": "Dalej",
-              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
               "status": "ai-draft"
             }
           }

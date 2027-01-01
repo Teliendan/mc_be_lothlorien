@@ -2936,7 +2936,7 @@
       "evidence": [
         {
           "path": "lothlorien_bp/scripts/loremaster.js",
-          "sha256": "4f72ca5fcc1ffb44feeb35003c9899999021f9c6364cd9f26d3d4f72d5d7663b"
+          "sha256": "caa6be2737826c049f0aa5860433a80d0d1436ed6aa19a9769bf35c127e6dc89"
         },
         {
           "path": "lothlorien_bp/scripts/renown_rules.js",
@@ -3106,7 +3106,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/loremaster.js",
-          "sha256": "4f72ca5fcc1ffb44feeb35003c9899999021f9c6364cd9f26d3d4f72d5d7663b"
+          "sha256": "caa6be2737826c049f0aa5860433a80d0d1436ed6aa19a9769bf35c127e6dc89"
         },
         {
           "path": "lothlorien_bp/scripts/main.js",

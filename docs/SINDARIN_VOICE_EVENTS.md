@@ -28,7 +28,7 @@ Eleven pools (`POOLS` in `voice_rules.js`); each is one sound event `tel_lothlor
 | `opening_neutral` | any eligible elf, all four traders | first handled conversation use or approved native-trade click; Guest or Uneasy band |
 | `opening_warm` | same | same event, Friend band |
 | `trade_positive` | all four traders | native RP sound event `haggle.yes` for `tel_lothlorien:elf` (never played by script) |
-| `explain` | Loremaster | entering a selected lesson screen, or the kin offer screen after a valid request resolves |
+| `explain` | Loremaster | the row of his book that opens a lesson or the kin offer; played by the RP layout as the row's sound (`make_loremaster_book.py`), so without script cooldowns |
 | `task_taken` | Loremaster | successful `takeLesson(...)` or `accept(...)`, after saving state |
 | `completion` | receiving trader or Loremaster | `handOver(...)` or `turnInLesson(...)` returns true; successful `completeLore(...)` ("I understand") |
 | `refuse_speak` | traders, Loremaster | the existing Shunned refusal branch; Hated stays silent |
@@ -53,8 +53,8 @@ Eleven pools (`POOLS` in `voice_rules.js`); each is one sound event `tel_lothlor
 - `trade_positive` is native: `lothlorien_rp/sounds.json`, `tel_lothlorien:elf`, `haggle.yes` -> volume 0.7, pitch 1.0 (no vanilla
   pitch wobble). There is no `haggle` / `haggle.no` binding. The engine gives no trade or trade-close callback to scripts: never
   infer purchases or closure from table pins, distance, inventory diffs or timers.
-- Hooks: `trade.js` (native-trade click opening, refusal), `loremaster.js` (one opening per dialog session, lesson and offer
-  explain, task taken, lesson learned), `renown_game.js` (hand-in completion), `healer.js` (blessing), `elven_warden.js`
+- Hooks: `trade.js` (native-trade click opening, refusal), `loremaster.js` (one opening per dialog session, task taken,
+  lesson learned), `renown_game.js` (hand-in completion), `healer.js` (blessing), `elven_warden.js`
   (target shout, click greeting, thanks). Speaking at the trade click is only an accompaniment of the click, not a screen-open
   callback.
 - Explain once on entering a selected content screen, not on the chapter list, Back/Continue or a UserBusy retry; `task_taken`

@@ -4,22 +4,35 @@ Design: proposal B "Illuminated book", owner's pick 2026-12-14, accepted in game
 
     python -B tools/make_loremaster_book.py        (from the mod folder; writes into lothlorien_rp)
 
-Form contract with loremaster.js: the title starts with the family marker FAMILY, then BOOK (Loremaster) or NOTE
-(trader), then a readable title. Body = the Loremaster's words (left page); buttons = the choices (right page). A
-greeting body starts with CAP + "Mae govannen" (Sindarin, the same in every language, followed by ", " or ". "): the
-book draws the gold initial M with "ae govannen," beside it and sets everything after it below at full width. Any
-other body starts at the top of the page. Without this file the same form reads as a plain dialog (the markers are
-formatting codes, so they never show). Overkill's PDA uses the same FAMILY marker and hide binding, so both packs
-can be active together.
+Form contract with loremaster.js. The title starts with the family marker FAMILY, then BOOK (Loremaster) or NOTE
+(trader), then a readable title. Overkill's PDA uses the same FAMILY marker and hide binding, so both packs can be
+active together.
+
+Book: one form carries every page, so reading never closes it. `page_table()` is the single list of pages and their
+slots; main() also writes it to lothlorien_bp/scripts/loremaster_pages.js for the script. Form entries in order: for
+each page a label (its text; the main page has none, it uses the form body) and one button per slot; an empty text
+hides the slot. A slot with a target page is a UI-only radio toggle, any other slot is a real button that closes the
+form and tells the script. After FAMILY + BOOK the title carries the code of the page to open on (HOMES): the layout
+exists once per such page, with a hidden "home" toggle selected at the start.
+Page turn: each row has its own leaf overlay (a flip book that plays when first drawn) and the page turn sound; a row
+that opens a lesson or an offer plays the Loremaster's "explain" voice instead. The first and last frames are empty, so
+a leaf that does not play is never seen.
+A main page body starts with CAP + "Mae govannen" (Sindarin, the same in every language, followed by ", " or ". "): the
+book draws the gold initial M with "ae govannen," beside it and sets everything after it below at full width; without
+it the body starts at the top of the page.
+
+Note: body, then the buttons.
 """
 import json
 import math
 import random
+import re
 from pathlib import Path
 
 from PIL import Image
 
 RP = Path(__file__).resolve().parents[1] / "lothlorien_rp"
+SCRIPTS = RP.parent / "lothlorien_bp/scripts"
 
 
 # ---- pixel helpers ----
@@ -336,8 +349,51 @@ def icons(out):
     save(back, out, "icon_back")
 
 
+# The turning leaf: angle from the right page (0) to the left page (180) and opacity, frame by frame. It dissolves while it
+# lands, so the words of the new page never blink. Empty first and last frame: see the module text.
+LEAF = [(15, 1), (40, 1), (65, 1), (90, 1), (115, 0.9), (140, 0.6), (165, 0.3)]
+LEAF_RISE = 10                     # the free edge rises above the book
+LEAF_H = BOOK_H + LEAF_RISE
+LEAF_FPS = 24
+
+
+def leaf_frame(page, angle, opacity):
+    im = Image.new("RGBA", (BOOK_W, LEAF_H), (0, 0, 0, 0))
+    w, h = page.size
+    c, lift = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    reach = max(2, round(w * abs(c)))
+    side = 1 if c >= 0 else -1
+    for k in range(reach + 1 + 6):  # columns from the gutter outwards, then the shadow the leaf throws
+        x = GUTTER + side * k
+        u = min(1, k / reach)
+        top = LEAF_RISE + 7 - round(LEAF_RISE * lift * u * u)
+        if k > reach:
+            for y in range(LEAF_RISE + 9, LEAF_RISE + 7 + h):
+                put(im, x, y, (60, 44, 20, round((70 - 11 * (k - reach)) * lift * opacity)))
+            continue
+        light = 1 - 0.22 * lift * (1 - 0.5 * u) if side > 0 else 1 - 0.1 * lift * (1 - u)
+        for y in range(h):
+            col = (122, 98, 58, 255) if k == reach else shade(page.getpixel((min(w - 1, round(u * (w - 1))), y)), light)
+            im.putpixel((x, top + y), col[:3] + (round(255 * opacity),))
+    return im
+
+
+def leaves_sheet(out):
+    page = Image.new("RGBA", (BOOK_W - 10 - GUTTER, BOOK_H - 15), (0, 0, 0, 0))
+    parchment(page, 0, 0, page.width - 1, page.height - 1, hexc("f1e6c6"), hexc("c7ae7a"), random.Random(67), burn=5)
+    frames = [None, *LEAF, None]
+    for name, mirror in (("leaf_next", False), ("leaf_back", True)):
+        sheet = Image.new("RGBA", (BOOK_W * len(frames), LEAF_H), (0, 0, 0, 0))
+        for i, f in enumerate(frames):
+            if f:
+                im = leaf_frame(page, *f)
+                sheet.paste(im.transpose(Image.FLIP_LEFT_RIGHT) if mirror else im, (i * BOOK_W, 0))
+        save(sheet, out, name)
+
+
 def art(out):
     spread(out)
+    leaves_sheet(out)
     note(out)
     initial_m(out)
     lw = LIST[2]
@@ -359,6 +415,50 @@ BOOK = "§m§b§q"     # Lothlorien: the Loremaster's book
 NOTE = "§m§n§q"     # Lothlorien: a trader's note
 CAP = "§r§c§p§r"    # in front of "Mae govannen": the book draws the gold M
 MAE = CAP + "Mae govannen"
+
+HOMES = ["main", "teaching", "task"]   # the pages the book can open on; home n has the title code VARIANT[n]
+VARIANT = ["§0", "§1", "§2"]
+
+
+def page_table():
+    """The book's pages: [(id, [slot])], slot = {name, to?, back?, voice?}; `to` = the page a row turns to."""
+    src = (SCRIPTS / "renown_rules.js").read_text(encoding="utf-8")
+    block = re.search(r"export const LESSONS = \[(.*?)\n\];", src, re.S).group(1)
+    kinds = dict(re.findall(r'\{ id: "(\w+)", chapter: \d, kind: "(\w+)"', block))
+    assert len(kinds) == block.count("{ id:"), "a lesson row this reader does not understand"
+
+    def row(name, to, **more):
+        return {"name": name, "to": to, **more}
+
+    def lesson(i):
+        return row("lesson_" + i, "lesson_" + i, voice=True)
+    tasks, lore = [i for i in kinds if kinds[i] != "lore"], [i for i in kinds if kinds[i] == "lore"]
+    back = row("back", "main", back=True)
+    return [
+        ("main", [row("task", "task"), row("teaching", "teaching"), row("earlier", "earlier"),
+                  row("offer", "offer", voice=True), lesson("harmony"), {"name": "farewell"}]),
+        ("teaching", [*map(lesson, tasks + lore), row("earlier", "earlier"), back]),
+        ("earlier", [*map(lesson, kinds), back]),
+        ("task", [{"name": "done"}, row("set_aside", "abandon"), back]),
+        ("abandon", [row("keep", "task", back=True), {"name": "set_aside"}]),
+        ("offer", [{"name": "accept"}, row("not_now", "main", back=True)]),
+        # a lesson is opened from the chapter, from the earlier lessons or (Uneasy) from the main page; one Back is shown
+        *[("lesson_" + i, [{"name": "take" if i in tasks else "learn"},
+                           *[row("back_" + to, to, back=True) for to in ("teaching", "earlier", "main")]])
+          for i in kinds],
+    ]
+
+
+def pages_js(pages):
+    rows = ["  {{ id: {}, slots: [{}] }},".format(json.dumps(pid), ", ".join(
+        "{ name: " + json.dumps(s["name"]) + (", to: " + json.dumps(s["to"]) if "to" in s else "") + " }"
+        for s in slots)) for pid, slots in pages]
+    return ("// Generated by tools/make_loremaster_book.py: do not edit. The pages of the Loremaster's book in form order.\n"
+            "// A slot with `to` turns the page inside the form; any other slot is a real button (docs/design/elven_inhabitants.md 3).\n"
+            "export const PAGES = [\n" + "\n".join(rows) + "\n];\n"
+            "// The pages the book can open on: title code digit = index.\n"
+            "export const HOMES = " + json.dumps(HOMES) + ";\n")
+
 
 INK = [0.16, 0.11, 0.05]
 TITLE = [0.18, 0.29, 0.16]
@@ -397,6 +497,95 @@ def button_list(button, label="tel_lothlorien_empty"):
             "bindings": [{"binding_name": "#form_button_contents", "binding_name_override": "#collection_length"}]}
 
 
+def shown_if_text():
+    """A slot of the book is there only when the script gave it a text."""
+    return [{"binding_name": "#form_button_text", "binding_name_override": "#tl_slot_text", **COLL},
+            {"binding_type": "view", "source_property_name": "(not (#tl_slot_text = ''))",
+             "target_property_name": "#visible"}]
+
+
+PAGE_SOUND = "item.book.page_turn"                # the vanilla book's page buttons use it the same way
+VOICE_SOUND = "tel_lothlorien.voice.explain"      # volume as voice_rules.js MENU
+TOGGLE_FACES = {"$" + state + "_control": "server_form.tel_lothlorien_row" + ("_hover" if state.endswith("hover") else "")
+                for state in ("unchecked", "checked", "unchecked_hover", "checked_hover", "unchecked_locked",
+                              "checked_locked", "unchecked_locked_hover", "checked_locked_hover")}
+
+
+def toggle(v, name, index, home, **more):
+    """UI-only radio toggle of a variant's page group. The home toggle has its own index (`home`), selected at open."""
+    return {name + "@common.toggle": {
+        "size": ["100%", "100%"], "$toggle_name": "tl_book_pages_{}".format(v), "$radio_toggle_group": True,
+        "$toggle_group_forced_index": index, "$toggle_group_default_selected": home,
+        "$toggle_default_state": index == home, **more}}
+
+
+def any_selected(names):
+    """Visible while any of these toggles is selected (the game tracks the selection per toggle, not per index)."""
+    binds = [{"binding_type": "view", "source_control_name": n, "source_property_name": "#toggle_state",
+              "target_property_name": "#tl_s{}".format(j)} for j, n in enumerate(names)]
+    return binds + [{"binding_type": "view", "target_property_name": "#visible", "source_property_name":
+                     "({})".format(" or ".join("#tl_s{}".format(j) for j in range(len(names))))}]
+
+
+def book_variant(v, pages, defs):
+    """The whole book opening on page HOMES[v]; named parts go into `defs`."""
+    ids = [pid for pid, _ in pages]
+    home, group = len(ids), "tl_book_{}_".format(v)
+    rows = [(pid, s) for pid, slots in pages for s in slots if "to" in s]
+    name = lambda pid, s: group + pid + "__" + s["name"]
+    controls, entry = [{"home": {"type": "panel", "size": [1, 1], **TL, "controls": [toggle(
+        v, group + "home", home, home, **{k: "server_form.tel_lothlorien_empty" for k in TOGGLE_FACES},
+        **{"$default_focus_precedence": 1})]}}], 0
+    for pid, slots in pages:
+        part = "tel_lothlorien_book_{}_{}".format(v, pid)
+        if pid == "main":
+            words = "server_form.tel_lothlorien_book_words"
+        else:
+            words = "server_form." + part + "_words"
+            defs[part + "_words"] = {
+                "type": "stack_panel", "orientation": "vertical", "size": ["100%", "100%c"], **TL,
+                "collection_name": "form_buttons", "controls": [
+                    {"pad_top": {"type": "panel", "size": ["100%", 1]}},
+                    {"text": {"type": "label", "collection_index": entry, "size": ["100% - 2px", "default"], "color": INK,
+                              "shadow": False, "text": "#form_button_text",
+                              "bindings": [{"binding_name": "#form_button_text", **COLL}]}},
+                    {"pad_bottom": {"type": "panel", "size": ["100%", 4]}}]}
+            entry += 1
+        items = []
+        for s in slots:
+            if "to" in s:
+                # Starting focus draws the hover look: at open it stays on the invisible home toggle (precedence 1).
+                items.append({"row_" + s["name"]: {
+                    "type": "panel", "size": [LIST[2], BTN_H], "collection_index": entry, "bindings": shown_if_text(),
+                    "controls": [
+                        toggle(v, name(pid, s), ids.index(s["to"]), home, **TOGGLE_FACES,
+                               sound_name=VOICE_SOUND if s.get("voice") else PAGE_SOUND,
+                               sound_volume=0.7 if s.get("voice") else 1.0,
+                               **{"$default_focus_precedence": 0 if pid == HOMES[v] else 2}),
+                        {"content@server_form.tel_lothlorien_slot_content": {"layer": 3}}]}})
+            else:
+                button = form_button(LIST[2], "button")
+                button["collection_index"] = entry
+                button["bindings"] = button["bindings"] + shown_if_text()
+                items.append({"act_" + s["name"] + "@common.button": button})
+            entry += 1
+        defs[part + "_choices"] = {
+            "type": "stack_panel", "orientation": "vertical", "size": ["100%", "100%c"], **TL,
+            "collection_name": "form_buttons", "controls": items}
+        sources = [name(p, s) for p, s in rows if s["to"] == pid] + ([group + "home"] if pid == HOMES[v] else [])
+        controls.append({"page_" + pid: {
+            "type": "panel", "size": ["100%", "100%"], "bindings": any_selected(sources), "controls": [
+                {"words": scroll(BODY[0], BODY[1], BODY[2], BODY[3], words)},
+                {"choices": scroll(LIST[0], LIST[1], LIST[2] + 5, LIST[3], "server_form." + part + "_choices")}]}})
+    controls.append({"leaves": {"type": "panel", "size": ["100%", "100%"], "layer": 60, "controls": [
+        {"leaf_{}@server_form.tel_lothlorien_leaf".format(i): {
+            "texture": TEX + ("leaf_back" if s.get("back") else "leaf_next"), "bindings": any_selected([name(p, s)])}}
+        for i, (p, s) in enumerate(rows)]}})
+    return {"variant_{}".format(v): {
+        "type": "panel", "size": ["100%", "100%"], "layer": 2,
+        "bindings": visible_if("#title_text", has("#title_text", BOOK + VARIANT[v])), "controls": controls}}
+
+
 def form_button(width, face):
     return {"$pressed_button_name": "button.form_button_click", "size": [width, BTN_H],
             "bindings": [{"binding_type": "collection_details", "binding_collection_name": "form_buttons"}],
@@ -406,7 +595,7 @@ def form_button(width, face):
                 {"pressed@server_form.tel_lothlorien_face": {"$face": TEX + face + "_pressed", "$text_offset": [24, 0]}}]}
 
 
-def build(rp):
+def build(rp, pages):
     out = Path(rp) / "ui/server_form.json"
     # Everything after "Mae govannen" and its punctuation; a body without the greeting stays as it is.
     below = "(((#form_text - '{0}, ') - '{0}. ') - '{0}')".format(MAE)
@@ -421,6 +610,7 @@ def build(rp):
         beside_controls.append({"beside_" + name: {
             "type": "label", "size": [BODY[2] - INITIAL[2] - 8, 10], **TL, "offset": [INITIAL[2] + 3, INITIAL[2] - 7],  # glyph rows 19..25 end on the square's last row (owner, 2026-12-15)
             "color": INK, "shadow": False, "text": text, "bindings": visible_if("#form_text", cond)}})
+    parts = {}
     defs = {
         "namespace": "server_form",
         "long_form": {"modifications": [{"array_name": "bindings", "operation": "insert_back", "value": [
@@ -439,8 +629,7 @@ def build(rp):
             "controls": [
                 {"spread": {"type": "image", "texture": TEX + "spread", "size": [BOOK_W, BOOK_H], "layer": 1}},
                 {"title": title_label(BOOK, size=[GUTTER - 10, 10], offset=[8, 12], **TL)},
-                {"words": scroll(BODY[0], BODY[1], BODY[2], BODY[3], "server_form.tel_lothlorien_book_words")},
-                {"choices": scroll(LIST[0], LIST[1], LIST[2] + 5, LIST[3], "server_form.tel_lothlorien_book_choices")},
+                *[book_variant(v, pages, parts) for v in range(len(HOMES))],
                 {"close@server_form.tel_lothlorien_close": {"anchor_from": "top_right", "anchor_to": "top_right",
                                                          "offset": [-12, 9]}},
             ]},
@@ -458,8 +647,13 @@ def build(rp):
                               {"binding_name": "#form_text"},
                               {"binding_type": "view", "source_property_name": below, "target_property_name": "#text"}]}},
                 {"pad_bottom": {"type": "panel", "size": ["100%", 4]}}]},
-        "tel_lothlorien_book_choices": button_list("tel_lothlorien_book_button"),
-        "tel_lothlorien_book_button@common.button": form_button(LIST[2], "button"),
+        **{"tel_lothlorien_row" + end: {"type": "image", "texture": TEX + "button" + end} for end in ("", "_hover")},
+        "tel_lothlorien_leaf_turn": {"anim_type": "flip_book", "initial_uv": [0, 0], "frame_count": len(LEAF) + 2,
+                                     "frame_step": BOOK_W, "fps": LEAF_FPS, "looping": False, "easing": "linear",
+                                     "wait_until_rendered_to_play": True},
+        "tel_lothlorien_leaf": {"type": "image", "size": [BOOK_W, LEAF_H], "uv_size": [BOOK_W, LEAF_H], **TL,
+                                "offset": [0, -LEAF_RISE], "uv": "@server_form.tel_lothlorien_leaf_turn",
+                                "disable_anim_fast_forward": True},
 
         "tel_lothlorien_note": {
             "type": "panel", "size": [NOTE_W, NOTE_H], "layer": 4,
@@ -485,7 +679,10 @@ def build(rp):
         "tel_lothlorien_note_button@common.button": form_button(NOTE_BTN_W, "note_button"),
 
         "tel_lothlorien_face": {
-            "type": "image", "texture": "$face", "size": ["100%", "100%"], "$text_offset|default": [24, -1],
+            "type": "image", "texture": "$face", "size": ["100%", "100%"],
+            "controls": [{"content@server_form.tel_lothlorien_slot_content": {}}]},
+        "tel_lothlorien_slot_content": {
+            "type": "panel", "size": ["100%", "100%"], "$text_offset|default": [24, -1],
             "controls": [
                 {"icon": {"type": "image", "size": [16, 16], "anchor_from": "left_middle", "anchor_to": "left_middle",
                           "offset": [4, -1], "layer": 1, "bindings": [
@@ -517,13 +714,17 @@ def build(rp):
             "$scroll_box_touch_image_control": "server_form.tel_lothlorien_scroll_handle",
             "$allow_scroll_even_when_content_fits": False},
     }
+    defs.update(parts)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(defs, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    # compact: three copies of the book (one per opening page) would fill megabytes with indents
+    out.write_text(json.dumps(defs, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
     art(RP)
-    build(RP)
+    pages = page_table()
+    build(RP, pages)
+    (SCRIPTS / "loremaster_pages.js").write_text(pages_js(pages), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
