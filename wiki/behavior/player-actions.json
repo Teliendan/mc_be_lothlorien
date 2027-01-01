@@ -1905,7 +1905,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/village_planner.js",
-        "sha256": "11809bc9876b9f9e44262cd7c16cd124b5ce9b14e9a23cf6cd52c42684482388"
+        "sha256": "a62b51eb1d687738c4f2a209be12984eb998a04033a7dfda6c3ff935ec268259"
       }
     ]
   },
@@ -2198,11 +2198,11 @@
       },
       {
         "path": "lothlorien_bp/scripts/village_loop.js",
-        "sha256": "67df180b93d552ac560067c70e9e5f1b82419c1cb35ab16634bef794465f3eb7"
+        "sha256": "7fb784ed16b39df7a77ab7a2bd8bafc807384c95b5913ef4d719b0c8318d5d3b"
       },
       {
         "path": "lothlorien_bp/scripts/village_planner.js",
-        "sha256": "11809bc9876b9f9e44262cd7c16cd124b5ce9b14e9a23cf6cd52c42684482388"
+        "sha256": "a62b51eb1d687738c4f2a209be12984eb998a04033a7dfda6c3ff935ec268259"
       },
       {
         "path": "lothlorien_bp/scripts/village_repair.js",
@@ -2697,7 +2697,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/village_planner.js",
-        "sha256": "11809bc9876b9f9e44262cd7c16cd124b5ce9b14e9a23cf6cd52c42684482388"
+        "sha256": "a62b51eb1d687738c4f2a209be12984eb998a04033a7dfda6c3ff935ec268259"
       }
     ]
   },
