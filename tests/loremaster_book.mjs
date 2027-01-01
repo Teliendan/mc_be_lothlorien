@@ -47,7 +47,7 @@ function readVariant(v) {
     });
     return { id, index, shownBy: sourcesOf(page), label: child(words, "text").collection_index, slots };
   });
-  return { pages, home: named(child(book, "home").controls[0])[0].split("@")[0], leaves: child(book, "leaves").controls.map((c) => Object.values(c)[0]) };
+  return { pages, home: named(child(book, "home").controls[0])[0].split("@")[0] };
 }
 const variants = HOMES.map((_, v) => readVariant(v));
 
@@ -66,7 +66,6 @@ variants.forEach((variant, v) => {
       const target = variant.pages[slot.toggle.$toggle_group_forced_index];
       assert.equal(target.id, spec.to);
       assert.ok(target.shownBy.includes(slot.toggle.name), `${slot.toggle.name} shows ${target.id}`);
-      assert.equal(variant.leaves.filter((l) => sourcesOf(l).includes(slot.toggle.name)).length, 1, "one turning leaf per row");
       const voice = spec.to === "offer" || (spec.to.startsWith("lesson_") && !/^(back|keep)/.test(spec.name));
       assert.equal(slot.toggle.sound_name, voice ? soundIdOf("explain") : "item.book.page_turn");
       if (voice) assert.equal(slot.toggle.sound_volume, VOLUME.explain);
@@ -77,13 +76,6 @@ variants.forEach((variant, v) => {
   for (const page of variant.pages) for (const n of page.shownBy) assert.ok(names.includes(n) || n === variant.home, `${n} exists`);
   assert.deepEqual(variant.pages.filter((p) => p.shownBy.includes(variant.home)).map((p) => p.id), [HOMES[v]], "the home toggle opens one page");
 });
-const turn = ui.tel_lothlorien_leaf_turn;
-const sheet = (name) => readFileSync(new URL(`../lothlorien_rp/textures/tel/lothlorien/book/${name}.png`, import.meta.url));
-for (const name of ["leaf_next", "leaf_back"]) {
-  const png = sheet(name);
-  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [turn.frame_count * turn.frame_step, ui.tel_lothlorien_leaf.uv_size[1]], "the sheet holds every frame");
-  assert.ok(png.readUInt32BE(16) <= 4096, "texture width limit of weak devices");
-}
 console.log("ok   book: layout and page table agree");
 
 // ---- A player reading the book ----

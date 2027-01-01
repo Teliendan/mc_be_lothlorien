@@ -100,9 +100,7 @@ requests). No deferred points for the white animals (owner). Players who had fin
   set aside) close the form; the book opens again on the chapter, the task or the main page, with its news on top. One layout copy per
   opening page (`HOMES`, picked by a title code). Because the script sees no page turns, all pages are built at open: the next kin
   request is pulled then, and answers are checked against the live state and Harmony. Tests: `loremaster_book.mjs`.
-- **Turning leaf**: each row owns a flip-book overlay that shows while its toggle is selected; first and last frame are empty, so a
-  leaf that does not play is invisible. Rows play `item.book.page_turn`; lesson and offer rows the `explain` voice. Untested in game:
-  whether the leaf plays again on a row used a second time.
+- **Sounds**: rows play `item.book.page_turn`; lesson and offer rows the `explain` voice. No page-turn animation: see `guide-books.md`.
 
 ## 4. Gifts and first-join welcome
 - The four gifts (cloak, belt, bow with its arrows, phial) cost 32 emeralds each, need Friend and Elf-friend, and are the final trade of

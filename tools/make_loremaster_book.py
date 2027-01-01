@@ -14,9 +14,7 @@ each page a label (its text; the main page has none, it uses the form body) and 
 hides the slot. A slot with a target page is a UI-only radio toggle, any other slot is a real button that closes the
 form and tells the script. After FAMILY + BOOK the title carries the code of the page to open on (HOMES): the layout
 exists once per such page, with a hidden "home" toggle selected at the start.
-Page turn: each row has its own leaf overlay (a flip book that plays when first drawn) and the page turn sound; a row
-that opens a lesson or an offer plays the Loremaster's "explain" voice instead. The first and last frames are empty, so
-a leaf that does not play is never seen.
+Each row plays the page turn sound; a row that opens a lesson or an offer plays the Loremaster's "explain" voice instead.
 A main page body starts with CAP + "Mae govannen" (Sindarin, the same in every language, followed by ", " or ". "): the
 book draws the gold initial M with "ae govannen," beside it and sets everything after it below at full width; without
 it the body starts at the top of the page.
@@ -349,51 +347,8 @@ def icons(out):
     save(back, out, "icon_back")
 
 
-# The turning leaf: angle from the right page (0) to the left page (180) and opacity, frame by frame. It dissolves while it
-# lands, so the words of the new page never blink. Empty first and last frame: see the module text.
-LEAF = [(15, 1), (40, 1), (65, 1), (90, 1), (115, 0.9), (140, 0.6), (165, 0.3)]
-LEAF_RISE = 10                     # the free edge rises above the book
-LEAF_H = BOOK_H + LEAF_RISE
-LEAF_FPS = 24
-
-
-def leaf_frame(page, angle, opacity):
-    im = Image.new("RGBA", (BOOK_W, LEAF_H), (0, 0, 0, 0))
-    w, h = page.size
-    c, lift = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-    reach = max(2, round(w * abs(c)))
-    side = 1 if c >= 0 else -1
-    for k in range(reach + 1 + 6):  # columns from the gutter outwards, then the shadow the leaf throws
-        x = GUTTER + side * k
-        u = min(1, k / reach)
-        top = LEAF_RISE + 7 - round(LEAF_RISE * lift * u * u)
-        if k > reach:
-            for y in range(LEAF_RISE + 9, LEAF_RISE + 7 + h):
-                put(im, x, y, (60, 44, 20, round((70 - 11 * (k - reach)) * lift * opacity)))
-            continue
-        light = 1 - 0.22 * lift * (1 - 0.5 * u) if side > 0 else 1 - 0.1 * lift * (1 - u)
-        for y in range(h):
-            col = (122, 98, 58, 255) if k == reach else shade(page.getpixel((min(w - 1, round(u * (w - 1))), y)), light)
-            im.putpixel((x, top + y), col[:3] + (round(255 * opacity),))
-    return im
-
-
-def leaves_sheet(out):
-    page = Image.new("RGBA", (BOOK_W - 10 - GUTTER, BOOK_H - 15), (0, 0, 0, 0))
-    parchment(page, 0, 0, page.width - 1, page.height - 1, hexc("f1e6c6"), hexc("c7ae7a"), random.Random(67), burn=5)
-    frames = [None, *LEAF, None]
-    for name, mirror in (("leaf_next", False), ("leaf_back", True)):
-        sheet = Image.new("RGBA", (BOOK_W * len(frames), LEAF_H), (0, 0, 0, 0))
-        for i, f in enumerate(frames):
-            if f:
-                im = leaf_frame(page, *f)
-                sheet.paste(im.transpose(Image.FLIP_LEFT_RIGHT) if mirror else im, (i * BOOK_W, 0))
-        save(sheet, out, name)
-
-
 def art(out):
     spread(out)
-    leaves_sheet(out)
     note(out)
     initial_m(out)
     lw = LIST[2]
@@ -421,7 +376,7 @@ VARIANT = ["§0", "§1", "§2"]
 
 
 def page_table():
-    """The book's pages: [(id, [slot])], slot = {name, to?, back?, voice?}; `to` = the page a row turns to."""
+    """The book's pages: [(id, [slot])], slot = {name, to?, voice?}; `to` = the page a row turns to."""
     src = (SCRIPTS / "renown_rules.js").read_text(encoding="utf-8")
     block = re.search(r"export const LESSONS = \[(.*?)\n\];", src, re.S).group(1)
     kinds = dict(re.findall(r'\{ id: "(\w+)", chapter: \d, kind: "(\w+)"', block))
@@ -433,18 +388,18 @@ def page_table():
     def lesson(i):
         return row("lesson_" + i, "lesson_" + i, voice=True)
     tasks, lore = [i for i in kinds if kinds[i] != "lore"], [i for i in kinds if kinds[i] == "lore"]
-    back = row("back", "main", back=True)
+    back = row("back", "main")
     return [
         ("main", [row("task", "task"), row("teaching", "teaching"), row("earlier", "earlier"),
                   row("offer", "offer", voice=True), lesson("harmony"), {"name": "farewell"}]),
         ("teaching", [*map(lesson, tasks + lore), row("earlier", "earlier"), back]),
         ("earlier", [*map(lesson, kinds), back]),
         ("task", [{"name": "done"}, row("set_aside", "abandon"), back]),
-        ("abandon", [row("keep", "task", back=True), {"name": "set_aside"}]),
-        ("offer", [{"name": "accept"}, row("not_now", "main", back=True)]),
+        ("abandon", [row("keep", "task"), {"name": "set_aside"}]),
+        ("offer", [{"name": "accept"}, row("not_now", "main")]),
         # a lesson is opened from the chapter, from the earlier lessons or (Uneasy) from the main page; one Back is shown
         *[("lesson_" + i, [{"name": "take" if i in tasks else "learn"},
-                           *[row("back_" + to, to, back=True) for to in ("teaching", "earlier", "main")]])
+                           *[row("back_" + to, to) for to in ("teaching", "earlier", "main")]])
           for i in kinds],
     ]
 
@@ -577,10 +532,6 @@ def book_variant(v, pages, defs):
             "type": "panel", "size": ["100%", "100%"], "bindings": any_selected(sources), "controls": [
                 {"words": scroll(BODY[0], BODY[1], BODY[2], BODY[3], words)},
                 {"choices": scroll(LIST[0], LIST[1], LIST[2] + 5, LIST[3], "server_form." + part + "_choices")}]}})
-    controls.append({"leaves": {"type": "panel", "size": ["100%", "100%"], "layer": 60, "controls": [
-        {"leaf_{}@server_form.tel_lothlorien_leaf".format(i): {
-            "texture": TEX + ("leaf_back" if s.get("back") else "leaf_next"), "bindings": any_selected([name(p, s)])}}
-        for i, (p, s) in enumerate(rows)]}})
     return {"variant_{}".format(v): {
         "type": "panel", "size": ["100%", "100%"], "layer": 2,
         "bindings": visible_if("#title_text", has("#title_text", BOOK + VARIANT[v])), "controls": controls}}
@@ -648,12 +599,6 @@ def build(rp, pages):
                               {"binding_type": "view", "source_property_name": below, "target_property_name": "#text"}]}},
                 {"pad_bottom": {"type": "panel", "size": ["100%", 4]}}]},
         **{"tel_lothlorien_row" + end: {"type": "image", "texture": TEX + "button" + end} for end in ("", "_hover")},
-        "tel_lothlorien_leaf_turn": {"anim_type": "flip_book", "initial_uv": [0, 0], "frame_count": len(LEAF) + 2,
-                                     "frame_step": BOOK_W, "fps": LEAF_FPS, "looping": False, "easing": "linear",
-                                     "wait_until_rendered_to_play": True},
-        "tel_lothlorien_leaf": {"type": "image", "size": [BOOK_W, LEAF_H], "uv_size": [BOOK_W, LEAF_H], **TL,
-                                "offset": [0, -LEAF_RISE], "uv": "@server_form.tel_lothlorien_leaf_turn",
-                                "disable_anim_fast_forward": True},
 
         "tel_lothlorien_note": {
             "type": "panel", "size": [NOTE_W, NOTE_H], "layer": 4,
