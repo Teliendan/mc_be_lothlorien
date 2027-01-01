@@ -13457,9 +13457,9 @@
           }
         },
         "tel_lothlorien.message.lore.lesson.harmony.text": {
-          "source": "The forest weighs how you walk in it. Peaceful time among the trees mends your Harmony, while harming its creatures wounds it; the leaf shows where you stand. Those who keep the peace long become Friends of Lothlórien, and one wrong deed loses it again.",
+          "source": "The forest weighs how you walk in it. Peaceful time among the trees mends your Harmony, while harming its creatures wounds it. A leaf shows where you stand when you enter the forest or its mood towards you changes; to see it again, greet a warden or come to me. Those who keep the peace long become Friends of Lothlórien, and one wrong deed loses it again.",
           "context": {
-            "meaning": "Lesson Harmony of the forest (chapter I, Harmony). Peaceful time mends Harmony, harming creatures wounds it, the leaf shows the standing, Friends of Lothlorien lose it by one wrong deed. The task goal is shown separately.",
+            "meaning": "Lesson Harmony of the forest (chapter I, Harmony). Peaceful time mends Harmony, harming creatures wounds it. The leaf (an icon with the band name on the action bar) is shown only for a moment: on entering the forest and when the band changes; interacting with an Elven Warden shows it again, and the Loremaster's window always lists it. Friends of Lothlorien lose it by one wrong deed. The task goal is shown separately.",
             "location": "lothlorien_rp: body of a lesson screen in the Loremaster dialog",
             "trigger": "Player opens a lesson in the Loremaster dialog.",
             "tone": "Formal, elven, Tolkien-flavoured but factual about the mod mechanics",
@@ -13472,43 +13472,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Les pozorně sleduje, jak jím kráčíte. Klidné chvíle mezi stromy váš soulad s lesem posilují, ubližování jeho tvorům ho oslabuje; lístek ukazuje, jak na tom jste. Kdo dlouho zachovává mír, získá přízeň Lothlórienu, ale jediný zlý čin ji zase vezme.",
-              "based_on": "ebef8fbf83c6c11134b6b5e39618f73759a08d0778741f4e931a88b2828c2882",
+              "text": "Les pozorně sleduje, jak jím kráčíte. Klidné chvíle mezi stromy váš soulad s lesem posilují, ubližování jeho tvorům ho oslabuje. Jak na tom jste, vám ukáže lístek, když do lesa vstoupíte nebo když se jeho přízeň změní. Chcete-li ho vidět znovu, pozdravte strážce nebo přijďte za mnou. Kdo dlouho zachovává mír, získá přízeň Lothlórienu, ale jediný zlý čin ji zase vezme.",
+              "based_on": "b1c6a3ddc8b279effddf04a516882fc0c48cf5f5da9e6d156efd3101a0ca2c59",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "El bosque juzga cómo andas por él. El tiempo que pasas en paz entre los árboles cura tu armonía; dañar a sus criaturas la hiere. La hoja te muestra en qué punto estás. Quien guarda la paz mucho tiempo gana la Amistad de Lothlórien, pero la pierde con una sola mala acción.",
-              "based_on": "ebef8fbf83c6c11134b6b5e39618f73759a08d0778741f4e931a88b2828c2882",
+              "text": "El bosque juzga cómo andas por él. El tiempo que pasas en paz entre los árboles cura tu armonía; dañar a sus criaturas la hiere. Una hoja te muestra en qué punto estás cuando entras en el bosque o cuando cambia su ánimo hacia ti; para verla de nuevo, saluda a un guardián o ven a verme. Quien guarda la paz mucho tiempo gana la Amistad de Lothlórien, pero la pierde con una sola mala acción.",
+              "based_on": "b1c6a3ddc8b279effddf04a516882fc0c48cf5f5da9e6d156efd3101a0ca2c59",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "El bosque se fija en cómo andas por él. El tiempo en paz entre los árboles sana tu armonía; dañar a sus criaturas la hiere. La hoja te muestra en qué punto estás. Quien guarda la paz mucho tiempo se gana la Amistad de Lothlórien, pero la pierde con una sola mala acción.",
-              "based_on": "ebef8fbf83c6c11134b6b5e39618f73759a08d0778741f4e931a88b2828c2882",
+              "text": "El bosque se fija en cómo andas por él. El tiempo en paz entre los árboles sana tu armonía; dañar a sus criaturas la hiere. Una hoja te muestra en qué punto estás cuando entras al bosque o cuando cambia su ánimo hacia ti; para verla otra vez, saluda a un guardián o ven a verme. Quien guarda la paz mucho tiempo se gana la Amistad de Lothlórien, pero la pierde con una sola mala acción.",
+              "based_on": "b1c6a3ddc8b279effddf04a516882fc0c48cf5f5da9e6d156efd3101a0ca2c59",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "A floresta pesa a forma como nela caminhas. O tempo passado em paz entre as árvores sara a tua harmonia; ferir as suas criaturas abre-lhe feridas. A folha mostra em que ponto estás. Quem mantém a paz por muito tempo ganha a Amizade de Lothlórien, mas basta um ato errado para a perder.",
-              "based_on": "ebef8fbf83c6c11134b6b5e39618f73759a08d0778741f4e931a88b2828c2882",
+              "text": "A floresta pesa a forma como nela caminhas. O tempo passado em paz entre as árvores sara a tua harmonia; ferir as suas criaturas abre-lhe feridas. Uma folha mostra em que ponto estás quando entras na floresta ou quando muda o que ela sente por ti; para a veres de novo, saúda um guardião ou vem ter comigo. Quem mantém a paz por muito tempo ganha a Amizade de Lothlórien, mas basta um ato errado para a perder.",
+              "based_on": "b1c6a3ddc8b279effddf04a516882fc0c48cf5f5da9e6d156efd3101a0ca2c59",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "A floresta observa como você anda por ela. O tempo em paz entre as árvores restaura sua harmonia, e ferir as criaturas daqui a abala; a folha mostra em que ponto você está. Quem mantém a paz por muito tempo conquista a Amizade de Lothlórien, mas basta um ato errado para perdê-la.",
-              "based_on": "ebef8fbf83c6c11134b6b5e39618f73759a08d0778741f4e931a88b2828c2882",
+              "text": "A floresta observa como você anda por ela. O tempo em paz entre as árvores restaura sua harmonia, e ferir as criaturas daqui a abala. Uma folha mostra em que ponto você está quando entra na floresta ou quando muda o que ela sente por você; para vê-la de novo, cumprimente um guardião ou venha falar comigo. Quem mantém a paz por muito tempo conquista a Amizade de Lothlórien, mas basta um ato errado para perdê-la.",
+              "based_on": "b1c6a3ddc8b279effddf04a516882fc0c48cf5f5da9e6d156efd3101a0ca2c59",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Der Wald achtet darauf, wie du in ihm wandelst. Friedliche Zeit unter den Bäumen heilt deine Harmonie; schadest du seinen Geschöpfen, verletzt du sie. Das Blatt zeigt dir, wo du stehst. Wer lange Frieden hält, gewinnt die Freundschaft mit Lothlórien, doch eine einzige böse Tat kostet sie wieder.",
-              "based_on": "ebef8fbf83c6c11134b6b5e39618f73759a08d0778741f4e931a88b2828c2882",
+              "text": "Der Wald achtet darauf, wie du in ihm wandelst. Friedliche Zeit unter den Bäumen heilt deine Harmonie; schadest du seinen Geschöpfen, verletzt du sie. Ein Blatt zeigt dir, wo du stehst, wenn du den Wald betrittst oder sich seine Gunst wandelt. Willst du es wieder sehen, grüße einen Wächter oder komm zu mir. Wer lange Frieden hält, gewinnt die Freundschaft mit Lothlórien, doch eine einzige böse Tat kostet sie wieder.",
+              "based_on": "b1c6a3ddc8b279effddf04a516882fc0c48cf5f5da9e6d156efd3101a0ca2c59",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "La forêt juge la façon dont vous la parcourez. Le temps passé en paix parmi les arbres renforce votre harmonie ; blesser ses créatures l’entame. La feuille vous montre où vous en êtes. Qui garde longtemps la paix obtient l’Amitié de Lothlórien, et un seul mauvais acte suffit à la perdre.",
-              "based_on": "ebef8fbf83c6c11134b6b5e39618f73759a08d0778741f4e931a88b2828c2882",
+              "text": "La forêt juge la façon dont vous la parcourez. Le temps passé en paix parmi les arbres renforce votre harmonie ; blesser ses créatures l’entame. Une feuille vous montre où vous en êtes quand vous entrez dans la forêt ou quand son regard sur vous change ; pour la revoir, saluez un gardien ou venez me trouver. Qui garde longtemps la paix obtient l’Amitié de Lothlórien, et un seul mauvais acte suffit à la perdre.",
+              "based_on": "b1c6a3ddc8b279effddf04a516882fc0c48cf5f5da9e6d156efd3101a0ca2c59",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Las baczy, jak po nim stąpasz. Spokojny czas wśród drzew przywraca ci harmonię, a krzywda wyrządzona jego stworzeniom ją rani; liść pokazuje, na czym stoisz. Kto długo dochowuje pokoju, zyskuje Przyjaźń Lothlórien, lecz wystarczy jeden zły czyn, by ją stracić.",
-              "based_on": "ebef8fbf83c6c11134b6b5e39618f73759a08d0778741f4e931a88b2828c2882",
+              "text": "Las baczy, jak po nim stąpasz. Spokojny czas wśród drzew przywraca ci harmonię, a krzywda wyrządzona jego stworzeniom ją rani. Liść pokazuje, na czym stoisz, gdy wchodzisz do lasu albo gdy zmienia się jego przychylność. Chcesz ujrzeć go znowu? Pozdrów strażnika albo przyjdź do mnie. Kto długo dochowuje pokoju, zyskuje Przyjaźń Lothlórien, lecz wystarczy jeden zły czyn, by ją stracić.",
+              "based_on": "b1c6a3ddc8b279effddf04a516882fc0c48cf5f5da9e6d156efd3101a0ca2c59",
               "status": "ai-draft"
             }
           }
