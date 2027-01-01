@@ -6,7 +6,7 @@ Towering Mallorn woodland, wildlife, elven villages and a forest that remembers 
 
 > **Status: Released.** Complete: I'll keep fixing bugs and updating it for new Minecraft versions. Download: [Releases page](https://github.com/Teliendan/mc_be_lothlorien/releases).
 
-**Project page:** [teliendan.com](https://teliendan.com/mods/lothlorien/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [blocks, items, creatures, recipes and how everything works](https://teliendan.com/wiki/lothlorien/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
+**Project page:** [teliendan.com](https://teliendan.com/mods/lothlorien/?utm_source=github&utm_medium=referral&utm_campaign=lothlorien&utm_content=readme) · **Wiki:** [blocks, items, creatures, recipes and how everything works](https://teliendan.com/wiki/lothlorien/?utm_source=github&utm_medium=referral&utm_campaign=lothlorien&utm_content=readme)
 
 ## Features
 
@@ -26,7 +26,7 @@ Towering Mallorn woodland, wildlife, elven villages and a forest that remembers 
 
 ![Walking a Mallorn bridge into an elven village by day, with the Bow of the Galadhrim in hand](docs/media/bridge_elven_gear_1280.jpg)
 
-More pictures on the [project page](https://teliendan.com/mods/lothlorien/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme).
+More pictures on the [project page](https://teliendan.com/mods/lothlorien/?utm_source=github&utm_medium=referral&utm_campaign=lothlorien&utm_content=readme).
 
 ## Install
 
@@ -34,7 +34,7 @@ More pictures on the [project page](https://teliendan.com/mods/lothlorien/?utm_s
 2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports all three packs. The skins then appear in the Dressing Room.
 3. Create a world and turn on the Lothlórien **behavior pack** (its resource pack comes with it).
 
-**Updating a world from before the December 2026 update?** The add-on's internal names changed then, so convert the world with the [world converter](https://teliendan.com/world-converter/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) before you update; otherwise what the add-on added to it disappears.
+**Updating a world from before the December 2026 update?** The add-on's internal names changed then, so convert the world with the [world converter](https://teliendan.com/world-converter/?utm_source=github&utm_medium=referral&utm_campaign=lothlorien&utm_content=readme) before you update; otherwise what the add-on added to it disappears.
 
 The biome and its buildings appear only in **newly generated chunks**. Start a new world, or explore areas you have not visited yet. Back up an existing world before you add the pack to it.
 
@@ -52,18 +52,18 @@ Requirements: needs Minecraft Bedrock 1.26.70 or newer (tested on 1.26.70). No e
 
 ## Feedback
 
-Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?project=lothlorien&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report). Note your Minecraft version, device, and whether the world was new.
+Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?project=lothlorien&utm_source=github&utm_medium=referral&utm_campaign=lothlorien&utm_content=readme#report). Note your Minecraft version, device, and whether the world was new.
 
 ## Credits
 
-Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme).
+Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral&utm_campaign=lothlorien&utm_content=readme).
 
 - Code written with the AI coding agents **Claude Code** (Anthropic) and **Codex** (OpenAI), directed and tested by Teliendan.
 - Textures, models and key art are made with scripts written for this project.
 - The **music**, the **shrine and memorial sounds** and the **Sindarin voice lines**, including the reference voice, are AI-generated with locally run models and then edited: music with ACE-Step 1.5, sounds with MOSS-SoundEffect, voices with Chatterbox multilingual and MOSS-TTS / MOSS-VoiceGenerator. No real person's voice was recorded or cloned. The voice lines speak phrases checked against published Sindarin sources.
 - Sindarin words and phrases rest on Tolkien's published works as compiled in [Eldamo: An Elvish Lexicon](https://eldamo.org) by Paul Strack. Some phrases are Neo-Sindarin constructions, not Tolkien's own.
 - The forest rustles in the biome are Minecraft's own vanilla sounds.
-- **Translations** into Czech, German, French, Polish, Spanish and Portuguese are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language, and new names follow vanilla patterns: the Mallorn Log is *Mallornové poleno* in Czech, like the game's *Třešňové poleno* (Cherry Log). The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=lothlorien&type=translation&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
+- **Translations** into Czech, German, French, Polish, Spanish and Portuguese are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language, and new names follow vanilla patterns: the Mallorn Log is *Mallornové poleno* in Czech, like the game's *Třešňové poleno* (Cherry Log). The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=lothlorien&type=translation&utm_source=github&utm_medium=referral&utm_campaign=lothlorien&utm_content=readme#report).
 
 ## Disclaimer
 
