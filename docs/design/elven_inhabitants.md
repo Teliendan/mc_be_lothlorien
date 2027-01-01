@@ -100,7 +100,8 @@ requests). No deferred points for the white animals (owner). Players who had fin
   set aside) close the form; the book opens again on the chapter, the task or the main page, with its news on top. One layout copy per
   opening page (`HOMES`, picked by a title code). Because the script sees no page turns, all pages are built at open: the next kin
   request is pulled then, and answers are checked against the live state and Harmony. Tests: `loremaster_book.mjs`.
-- **Sounds**: every row plays `item.book.page_turn` (owner: a voice on some rows was confusing). No page-turn animation: see `guide-books.md`.
+- **Sounds**: every row plays `tel_lothlorien.book.page_turn`, one vanilla paper rustle (owner: a voice on some rows, or vanilla's random pick
+  of three recordings, was confusing). No page-turn animation: see `guide-books.md`.
 
 ## 4. Gifts and first-join welcome
 - The four gifts (cloak, belt, bow with its arrows, phial) cost 32 emeralds each, need Friend and Elf-friend, and are the final trade of

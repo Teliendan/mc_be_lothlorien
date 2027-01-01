@@ -459,7 +459,8 @@ def shown_if_text():
              "target_property_name": "#visible"}]
 
 
-PAGE_SOUND = "item.book.page_turn"                # the vanilla book's page buttons use it the same way
+# One vanilla recording: the event item.book.page_turn picks one of three at random, and the first is a loud thump.
+PAGE_SOUND = "tel_lothlorien.book.page_turn"
 TOGGLE_FACES = {"$" + state + "_control": "server_form.tel_lothlorien_row" + ("_hover" if state.endswith("hover") else "")
                 for state in ("unchecked", "checked", "unchecked_hover", "checked_hover", "unchecked_locked",
                               "checked_locked", "unchecked_locked_hover", "checked_locked_hover")}

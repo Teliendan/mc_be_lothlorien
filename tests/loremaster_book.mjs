@@ -65,7 +65,7 @@ variants.forEach((variant, v) => {
       const target = variant.pages[slot.toggle.$toggle_group_forced_index];
       assert.equal(target.id, spec.to);
       assert.ok(target.shownBy.includes(slot.toggle.name), `${slot.toggle.name} shows ${target.id}`);
-      assert.equal(slot.toggle.sound_name, "item.book.page_turn", "every row sounds the same (owner)");
+      assert.equal(slot.toggle.sound_name, "tel_lothlorien.book.page_turn", "every row sounds the same (owner)");
     }
   }
   const names = toggles.map((s) => s.toggle.name);
@@ -73,6 +73,8 @@ variants.forEach((variant, v) => {
   for (const page of variant.pages) for (const n of page.shownBy) assert.ok(names.includes(n) || n === variant.home, `${n} exists`);
   assert.deepEqual(variant.pages.filter((p) => p.shownBy.includes(variant.home)).map((p) => p.id), [HOMES[v]], "the home toggle opens one page");
 });
+const sounds = JSON.parse(readFileSync(new URL("../lothlorien_rp/sounds/sound_definitions.json", import.meta.url), "utf8")).sound_definitions;
+assert.equal(sounds["tel_lothlorien.book.page_turn"].sounds.length, 1, "one recording, never a random pick");
 console.log("ok   book: layout and page table agree");
 
 // ---- A player reading the book ----
