@@ -2,6 +2,15 @@
 
 Player-facing changes of each published release, newest first.
 
+## 1.0.1 (2027-01-01)
+
+> Changes marked 🌱 appear only in newly generated chunks: explore new areas or start a new world.
+
+### Fixed
+
+- Lembas Cake, Cooked Swan Meat, Cooked Venison and charcoal from Mallorn wood no longer show in the furnace recipe book from the start. Each recipe unlocks when you first get the item you put in, like vanilla smelting recipes.
+- Where two bridges of an elven village cross above each other, the support of the upper one no longer stands in the middle of the lower one and blocks the way. 🌱
+
 ## 1.0.0 (2026-12-17)
 
 > ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
