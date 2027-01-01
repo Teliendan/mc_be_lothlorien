@@ -2,7 +2,7 @@
 
 ![An elven village at night, seen from the river: lantern-lit platforms and bridges high in giant Mallorn trees, swans on the dark water](docs/media/village_river_1280.jpg)
 
-Towering Mallorn woodland, wildlife, elven villages and a forest that remembers how you treat it. Lothlórien is a peaceful biome: golden Mallorn trees reach into the sky, elves live in their crowns, and a skin pack with six elf skins comes with it.
+A new biome: towering Mallorn woodland, wildlife, elven villages and a forest that remembers how you treat it. It's a peaceful place: golden Mallorn trees reach into the sky, elves live in their crowns, and a skin pack with six elf skins comes with it.
 
 > **Status: Released.** Complete: I'll keep fixing bugs and updating it for new Minecraft versions. Download: [Releases page](https://github.com/Teliendan/mc_be_lothlorien/releases).
 
