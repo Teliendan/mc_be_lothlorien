@@ -2,6 +2,20 @@
 
 Player-facing changes of each published release, newest first.
 
+## 1.0.2 (2027-01-01)
+
+> Changes marked 🌱 appear only in newly generated chunks: explore new areas or start a new world.
+
+### Fixed
+
+- **Bottle of Fireflies**: Chests, crafting tables, doors and other blocks now work while you hold a Bottle of Fireflies. Sneak to release the firefly beside them. Grass, carpets and hidden lights no longer stop a release.
+- **Elven Rope**: The Loremaster no longer says that one Elven Rope takes a whole dawn of gathering. His lesson now names what it needs: one full Bottle of Morning Dew and a Golden Fern.
+- **Elven Warden**: The underside of the head no longer flickers when you look up at a warden aiming down from a deck. The top edge of the cloak is steady too.
+- **Ground Squirrel**: A ground squirrel that took your Mallorn Acorn gives you its gift again. It came back and then said it had lost its way.
+- **Harmony**: The Loremaster's first lesson no longer speaks of a leaf that shows your standing. It now says when the forest's judgement appears on your screen, and that a warden or the Loremaster can show it again.
+- **Great Mallorn**: The rope of a lookout platform now ends at ground level on slopes too, instead of in a hole at the foot of the trunk or above lower ground. 🌱
+- Small flickering spots are gone from Mallorn fence gates, deer antlers on a wall, floor or ceiling, the bow and stern of Mallorn Boats and the neck of songbirds.
+
 ## 1.0.1 (2027-01-01)
 
 > Changes marked 🌱 appear only in newly generated chunks: explore new areas or start a new world.
