@@ -28,7 +28,7 @@ Eleven pools (`POOLS` in `voice_rules.js`); each is one sound event `tel_lothlor
 | `opening_neutral` | any eligible elf, all four traders | first handled conversation use or approved native-trade click; Guest or Uneasy band |
 | `opening_warm` | same | same event, Friend band |
 | `trade_positive` | all four traders | native RP sound event `haggle.yes` for `tel_lothlorien:elf` (never played by script) |
-| `explain` | Loremaster | the row of his book that opens a lesson or the kin offer; played by the RP layout as the row's sound (`make_loremaster_book.py`), so without script cooldowns |
+| `explain` | Loremaster | not used now: the script does not see page turns in his book, and a voice on some rows was confusing (owner) |
 | `task_taken` | Loremaster | successful `takeLesson(...)` or `accept(...)`, after saving state |
 | `completion` | receiving trader or Loremaster | `handOver(...)` or `turnInLesson(...)` returns true; successful `completeLore(...)` ("I understand") |
 | `refuse_speak` | traders, Loremaster | the existing Shunned refusal branch; Hated stays silent |
@@ -57,7 +57,7 @@ Eleven pools (`POOLS` in `voice_rules.js`); each is one sound event `tel_lothlor
   lesson learned), `renown_game.js` (hand-in completion), `healer.js` (blessing), `elven_warden.js`
   (target shout, click greeting, thanks). Speaking at the trade click is only an accompaniment of the click, not a screen-open
   callback.
-- Explain once on entering a selected content screen, not on the chapter list, Back/Continue or a UserBusy retry; `task_taken`
+- `task_taken`
   only after a successful acceptance, never on a preview. One owner per result: no caller sound plus a `celebrate` sound.
 - Wardens greet on a click (silent for Hated, a player they fight, lead and name-tag use). If the engine does not dispatch the
   click for the warden, they stay silent: no proximity sensors.

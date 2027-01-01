@@ -17,7 +17,7 @@ export const THANKS_GAP_TICKS = 200; // 10 s per warden (a stream of kills)
 export const PRUNE_TICKS = 1200;
 export const PRUNE_SIZE = 64;
 export const VOICE_HEIGHT = 1.6; // mouth height above the feet
-const MENU = 0.7; // menu chatter quieter than world speech; `explain` is played by the book's rows (tools/make_loremaster_book.py)
+const MENU = 0.7; // menu chatter quieter than world speech; `explain` is not used now
 export const VOLUME = {
   opening_neutral: MENU, opening_warm: MENU, trade_positive: MENU, explain: MENU, task_taken: MENU,
   completion: MENU, refuse_speak: MENU, healing: 0.8, combat_start: 1.0, thanks: 1.0, thanks_warm: 1.0,

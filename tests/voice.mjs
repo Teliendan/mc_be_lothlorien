@@ -102,7 +102,7 @@ test("voice: hooks sit at the accepted actions, no timers", () => {
   assert.ok(src("trade.js").includes("greet(target, player, band); // a refusal"));
   const lore = src("loremaster.js");
   assert.ok(lore.includes("greetOnce(player, elf);"));
-  assert.ok(!lore.includes('"explain"'), "the book's rows play it (tests/loremaster_book.mjs)");
+  assert.ok(!lore.includes('"explain"'), "the script does not see page turns, so nothing plays it");
   assert.equal((lore.match(/speak\(elf, "task_taken", player\)/g) ?? []).length, 2);
   assert.ok(lore.includes('speak(elf, "completion", player)'));
   assert.equal((src("renown_game.js").match(/celebrate\(player, \[result\], at\);\s*speak\(at, "completion", player\)/g) ?? []).length, 2);

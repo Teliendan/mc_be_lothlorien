@@ -22,7 +22,6 @@ const S = "../lothlorien_bp/scripts/";
 const { ELF_ID, PROFESSIONS } = await import(`${S}elf_rules.js`);
 const { LESSONS, isTaskLesson, lessonDone } = await import(`${S}renown_rules.js`);
 const { HOMES, PAGES } = await import(`${S}loremaster_pages.js`);
-const { VOLUME, soundIdOf } = await import(`${S}voice_rules.js`);
 const { renownOf } = await import(`${S}renown_game.js`);
 const { harmonyOf } = await import(`${S}harmony_game.js`);
 const { startLoremaster } = await import(`${S}loremaster.js`);
@@ -66,9 +65,7 @@ variants.forEach((variant, v) => {
       const target = variant.pages[slot.toggle.$toggle_group_forced_index];
       assert.equal(target.id, spec.to);
       assert.ok(target.shownBy.includes(slot.toggle.name), `${slot.toggle.name} shows ${target.id}`);
-      const voice = spec.to === "offer" || (spec.to.startsWith("lesson_") && !/^(back|keep)/.test(spec.name));
-      assert.equal(slot.toggle.sound_name, voice ? soundIdOf("explain") : "item.book.page_turn");
-      if (voice) assert.equal(slot.toggle.sound_volume, VOLUME.explain);
+      assert.equal(slot.toggle.sound_name, "item.book.page_turn", "every row sounds the same (owner)");
     }
   }
   const names = toggles.map((s) => s.toggle.name);

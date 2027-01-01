@@ -14,7 +14,7 @@ each page a label (its text; the main page has none, it uses the form body) and 
 hides the slot. A slot with a target page is a UI-only radio toggle, any other slot is a real button that closes the
 form and tells the script. After FAMILY + BOOK the title carries the code of the page to open on (HOMES): the layout
 exists once per such page, with a hidden "home" toggle selected at the start.
-Each row plays the page turn sound; a row that opens a lesson or an offer plays the Loremaster's "explain" voice instead.
+Every row plays the page turn sound.
 A main page body starts with CAP + "Mae govannen" (Sindarin, the same in every language, followed by ", " or ". "): the
 book draws the gold initial M with "ae govannen," beside it and sets everything after it below at full width; without
 it the body starts at the top of the page.
@@ -376,22 +376,22 @@ VARIANT = ["§0", "§1", "§2"]
 
 
 def page_table():
-    """The book's pages: [(id, [slot])], slot = {name, to?, voice?}; `to` = the page a row turns to."""
+    """The book's pages: [(id, [slot])], slot = {name, to?}; `to` = the page a row turns to."""
     src = (SCRIPTS / "renown_rules.js").read_text(encoding="utf-8")
     block = re.search(r"export const LESSONS = \[(.*?)\n\];", src, re.S).group(1)
     kinds = dict(re.findall(r'\{ id: "(\w+)", chapter: \d, kind: "(\w+)"', block))
     assert len(kinds) == block.count("{ id:"), "a lesson row this reader does not understand"
 
-    def row(name, to, **more):
-        return {"name": name, "to": to, **more}
+    def row(name, to):
+        return {"name": name, "to": to}
 
     def lesson(i):
-        return row("lesson_" + i, "lesson_" + i, voice=True)
+        return row("lesson_" + i, "lesson_" + i)
     tasks, lore = [i for i in kinds if kinds[i] != "lore"], [i for i in kinds if kinds[i] == "lore"]
     back = row("back", "main")
     return [
         ("main", [row("task", "task"), row("teaching", "teaching"), row("earlier", "earlier"),
-                  row("offer", "offer", voice=True), lesson("harmony"), {"name": "farewell"}]),
+                  row("offer", "offer"), lesson("harmony"), {"name": "farewell"}]),
         ("teaching", [*map(lesson, tasks + lore), row("earlier", "earlier"), back]),
         ("earlier", [*map(lesson, kinds), back]),
         ("task", [{"name": "done"}, row("set_aside", "abandon"), back]),
@@ -460,7 +460,6 @@ def shown_if_text():
 
 
 PAGE_SOUND = "item.book.page_turn"                # the vanilla book's page buttons use it the same way
-VOICE_SOUND = "tel_lothlorien.voice.explain"      # volume as voice_rules.js MENU
 TOGGLE_FACES = {"$" + state + "_control": "server_form.tel_lothlorien_row" + ("_hover" if state.endswith("hover") else "")
                 for state in ("unchecked", "checked", "unchecked_hover", "checked_hover", "unchecked_locked",
                               "checked_locked", "unchecked_locked_hover", "checked_locked_hover")}
@@ -514,8 +513,7 @@ def book_variant(v, pages, defs):
                     "type": "panel", "size": [LIST[2], BTN_H], "collection_index": entry, "bindings": shown_if_text(),
                     "controls": [
                         toggle(v, name(pid, s), ids.index(s["to"]), home, **TOGGLE_FACES,
-                               sound_name=VOICE_SOUND if s.get("voice") else PAGE_SOUND,
-                               sound_volume=0.7 if s.get("voice") else 1.0,
+                               sound_name=PAGE_SOUND,
                                **{"$default_focus_precedence": 0 if pid == HOMES[v] else 2}),
                         {"content@server_form.tel_lothlorien_slot_content": {"layer": 3}}]}})
             else:

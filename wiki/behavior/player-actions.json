@@ -1924,7 +1924,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/voice_rules.js",
-        "sha256": "f30e0b3c995eb09fc558cf1507bde54a5e85c8996493b1b72bb9f52853a635ac"
+        "sha256": "63c3c11cdd4722145f11e5ce61ebae70a29ae53c0052ddadad3f82f6f61d4a6e"
       }
     ]
   },
@@ -1980,7 +1980,7 @@
       },
       {
         "path": "lothlorien_rp/ui/server_form.json",
-        "sha256": "09cff33c613b5d23754a73d8a5405e5d4e6c11cc955d9599bcd558282821b764"
+        "sha256": "042633bf15d13f9e7b96e9ef4db63b259e5084d4dd4895c048a5d128928dc34d"
       }
     ]
   },
