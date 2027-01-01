@@ -32,19 +32,31 @@ await scenario('capture needs a glass bottle in hand and leaves the native swing
 await scenario('release consumes filled source once per hand snapshot, returns glass and Creative keeps source', e => {
   const b = e.block('minecraft:stone'), p = e.player(BOTTLE, 2), other = e.player(BOTTLE);
   // Entity spawning does not occupy the air block: separate players may release
-  // their own bottles there. Same-player queued duplicate uses must consume once.
-  e.click(p,b); e.click(p,b); e.flush(); assert.equal(e.spawned.length, 1); assert.equal(p.held.amount, 1); assert.equal(p.inventory[0].typeId, GLASS);
-  e.click(other,b); e.flush(); assert.equal(e.spawned.length, 2); assert.equal(other.held.typeId, GLASS);
+  // their own bottles there. Repeated uses of a held button must consume once.
+  e.release(p,b); e.release(p,b); e.flush(); assert.equal(e.spawned.length, 1); assert.equal(p.held.amount, 1); assert.equal(p.inventory[0].typeId, GLASS);
+  e.release(other,b); e.flush(); assert.equal(e.spawned.length, 2); assert.equal(other.held.typeId, GLASS);
   const creative = e.player(BOTTLE), c = e.block('minecraft:stone', {}, { x: 1,y: 64,z: 0 }); creative.mode = 'creative'; creative.full = true;
-  e.click(creative,c); e.flush(); assert.equal(creative.held.typeId, BOTTLE); assert.equal(e.drops.at(-1).item.typeId, GLASS);
+  e.release(creative,c); e.flush(); assert.equal(creative.held.typeId, BOTTLE); assert.equal(e.drops.at(-1).item.typeId, GLASS);
   assert.equal(e.spawned[0].options.spawnEvent, 'tel_lothlorien:released');
 });
-await scenario('release rejects a changed hand item, changed clicked block, blocked air and unload', e => {
-  for (const change of [p => p.held = stack('minecraft:diamond'), p => p.isValid = false,
-    (p,b) => b.setType('minecraft:dirt'), () => e.block('minecraft:stone', {}, { x: 0,y: 65,z: 0 })]) {
-    const b = e.block('minecraft:stone'), p = e.player(BOTTLE, 3), count = e.spawned.length; e.click(p,b); change(p,b); e.flush(); assert.equal(e.spawned.length, count);
+await scenario('a bottle never cancels a click: chests, crafting tables and doors stay usable', e => {
+  for (const id of ['minecraft:chest', 'minecraft:crafting_table', 'minecraft:wooden_door', 'minecraft:stone']) {
+    const p = e.player(BOTTLE), event = e.click(p, e.block(id)); e.flush();
+    assert.equal(event.cancel, undefined); assert.equal(p.held.typeId, BOTTLE); assert.equal(e.spawned.length, 0);
   }
-  const b = e.block('minecraft:stone'), p = e.player(BOTTLE); e.click(p,b); e.unreadable(() => true); e.flush(); assert.equal(p.held.typeId, BOTTLE);
+  const item = JSON.parse(readFileSync(new URL('../lothlorien_bp/items/bottle_of_fireflies.json', import.meta.url)));
+  for (const id of ['tel_lothlorien:release_firefly']) { assert.ok(id in item['minecraft:item'].components); assert.ok(e.components.has(id)); }
+});
+await scenario('release needs a cell without water or collision; thin things do not block it', e => {
+  const beside = { x: 0, y: 65, z: 0 };
+  for (const [id, fits] of [['minecraft:air', true], ['minecraft:light_block_14', true], ['minecraft:short_grass', true], ['minecraft:white_carpet', true],
+    ['tel_lothlorien:mallorn_leaf_carpet', true], ['minecraft:stone', false], ['minecraft:water', false]]) {
+    e.block(id, {}, beside); const b = e.block('minecraft:crafting_table'), p = e.player(BOTTLE), count = e.spawned.length;
+    e.release(p, b); e.flush(); assert.equal(e.spawned.length - count, fits ? 1 : 0, id); assert.equal(p.held.typeId, fits ? GLASS : BOTTLE, id);
+  }
+  e.block('minecraft:short_grass', {}, beside).isWaterlogged = true; const b = e.block('minecraft:stone'), p = e.player(BOTTLE), count = e.spawned.length;
+  e.release(p, b); e.flush(); assert.equal(e.spawned.length, count);
+  e.unreadable(() => true); e.release(p, b); assert.equal(p.held.typeId, BOTTLE);
 });
 await scenario('nectar/dew callers still accept glass, reject filled firefly source and progress guarded partial dew', e => {
   e.block('tel_lothlorien:mallorn_leaves', {}, { x: 0,y: 65,z: 0 });

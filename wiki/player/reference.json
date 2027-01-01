@@ -294,7 +294,7 @@
         }
       ],
       "production": [
-        "Use an empty glass bottle on a living firefly to obtain a Bottle of Fireflies. Use it against a block face with air beside it to release the firefly and recover the glass bottle. A named firefly keeps its name. Released fireflies do not ordinarily despawn."
+        "Use an empty glass bottle on a living firefly to obtain a Bottle of Fireflies. Use it on a block with free space beside it to release the firefly and recover the glass bottle; on a chest, door or other block you can use, sneak first. A named firefly keeps its name. Released fireflies do not ordinarily despawn."
       ],
       "dropNotes": []
     },
@@ -309,7 +309,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/fireflies.js",
-        "sha256": "fb5e7336e37d230f826530cd50e067f61919dcb11c28bef14e3cd9d9455b230f"
+        "sha256": "b1ab9cad882b2c719b04d66c9694f46788833f6d06ea111dc0e0bb0080efaf58"
       }
     ]
   },

@@ -1,4 +1,5 @@
 // Exercise the real interaction handlers with inventory, health and biome changes.
+import { COLLISION_SEARCH } from "../lothlorien_bp/scripts/cover_rules.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as foods from "../lothlorien_bp/scripts/animal_food_rules.js";
@@ -13,7 +14,7 @@ import * as swanRules from "../lothlorien_bp/scripts/swan_rules.js";
 import * as unicornRules from "../lothlorien_bp/scripts/unicorn_rules.js";
 import { message as localizedMessage } from "../lothlorien_bp/scripts/messages.js";
 
-const ACORN = guideRules.ACORN_ID, BOTTLE = "tel_lothlorien:bottle_of_fireflies";
+const ACORN = guideRules.ACORN_ID, BOTTLE = "tel_lothlorien:bottle_of_fireflies", RELEASE = "tel_lothlorien:release_firefly";
 const EMPTY = "minecraft:glass_bottle";
 const entityJson = name => JSON.parse(readFileSync(new URL(`../lothlorien_bp/entities/${name}.json`, import.meta.url)))["minecraft:entity"];
 let serial = 0;
@@ -25,7 +26,7 @@ class TestItem {
   setLore(lines) { this.lore = structuredClone(lines); }
 }
 async function load(name, bindings) {
-  bindings = { ...ids, ...worldUtil, ...entityUtilFake(bindings), ...bindings };
+  bindings = { ...ids, ...worldUtil, COLLISION_SEARCH, ...entityUtilFake(bindings), ...bindings };
   if (name === "fireflies" && !bindings.captureUse) bindings = { ...bindings, ...await load("deferred_use", bindings) };
   if (name === "fireflies") bindings = { ...bindings, ...await load("firefly_bottle",{...bindings,message:localizedMessage}) };
   globalThis.__animalHome = bindings;
@@ -37,7 +38,7 @@ async function load(name, bindings) {
 }
 
 function engine() {
-  const callbacks = new Map(), timers = new Map(), entities = new Map(), deeds = [];
+  const components = new Map(), callbacks = new Map(), timers = new Map(), entities = new Map(), deeds = [];
   let tick = 0, nextId = 0;
   const events = phase => new Proxy({}, { get: (_, name) => ({ subscribe(fn) {
     const key = `${phase}:${name}`;
@@ -55,13 +56,15 @@ function engine() {
   };
   const system = { get currentTick() { return tick; }, run: fn => schedule(fn, 1),
     runTimeout: (fn, delay) => schedule(fn, delay), runInterval: (fn, delay) => schedule(fn, delay, true),
-    clearRun: id => timers.delete(id) };
+    clearRun: id => timers.delete(id),
+    beforeEvents: { startup: { subscribe(fn) { fn({ itemComponentRegistry: { registerCustomComponent: (id, hooks) => components.set(id, hooks) } }); } } } };
   const dimension = { id: "overworld", spawned: [], drops: [], blocked: false,
     getBlock(location) {
       const typeId = dimension.blocked ? "minecraft:stone" : "minecraft:air";
       return { dimension, location, typeId, isAir: typeId === "minecraft:air", isWaterlogged: false,
         permutation: { matches: id => id === typeId, getAllStates: () => ({}) } };
     },
+    getBlockBelow: at => dimension.blocked ? { ...at, y: at.y - 1 } : undefined,
     getEntities: ({ type }) => [...entities.values()].filter(e => e.typeId === type),
     particles: [], sounds: [], spawnParticle(id) { dimension.particles.push(id); }, playSound(id) { dimension.sounds.push(id); },
     spawnItem(item) { dimension.drops.push(item); },
@@ -121,7 +124,7 @@ function engine() {
       if (previous !== undefined && tick - previous < 10) return true;
       last.set(key, tick); return false;
     } };
-  return { world, system, dimension, entity, player, fire, advance, bindings, deeds, timers };
+  return { world, system, dimension, entity, player, fire, advance, bindings, deeds, timers, components };
 }
 
 // Native contracts: healing only non-breeders; lures use requested grain/flowers;
@@ -159,8 +162,9 @@ for (const [amount, creative, full] of [[1,false,false], [3,false,false], [3,fal
   const h = engine(), bottles = await load("bottles", h.bindings);
   await load("fireflies", { ...h.bindings, ...bottles });
   const p = h.player(BOTTLE, amount, creative, full);
-  const release = () => { const ev = { player:p, itemStack:{ typeId:BOTTLE }, block:{ dimension:h.dimension, location:{x:4,y:64,z:2} }, blockFace:"Up" };
-    h.fire("before", "playerInteractWithBlock", ev); assert.equal(ev.cancel, true); };
+  const release = () => { const block = { dimension:h.dimension, location:{x:4,y:64,z:2} }, ev = { player:p, itemStack:{ typeId:BOTTLE }, block, blockFace:"Up" };
+    h.fire("before", "playerInteractWithBlock", ev); assert.equal(ev.cancel, undefined, "the click stays with the block");
+    h.components.get(RELEASE).onUseOn({ source:p, block, blockFace:"Up" }); };
   release(); release(); h.advance(1);
   assert.equal(h.dimension.spawned.length, 1); assert.equal(h.dimension.spawned[0].spawnEvent, "tel_lothlorien:released");
   assert.deepEqual(h.dimension.spawned[0].location, {x:4.5,y:65.4,z:2.5});
@@ -172,20 +176,9 @@ for (const [amount, creative, full] of [[1,false,false], [3,false,false], [3,fal
 for (const blocked of [false,true]) {
   const h=engine(), bottles=await load("bottles",h.bindings); await load("fireflies",{...h.bindings,...bottles});
   const p=h.player(BOTTLE); h.dimension.blocked=blocked;
-  h.fire("before","playerInteractWithBlock",{player:p,itemStack:{typeId:BOTTLE},block:{dimension:h.dimension,location:{x:0,y:64,z:0}},blockFace:"Up"});
   if (!blocked) p.slot.setItem({typeId:"minecraft:diamond",amount:1});
+  h.components.get(RELEASE).onUseOn({source:p,block:{dimension:h.dimension,location:{x:0,y:64,z:0}},blockFace:"Up"});
   h.advance(1); assert.equal(h.dimension.spawned.length,0); assert.equal(p.slot.amount,1);
-}
-{
-  const h=engine(), bottles=await load("bottles",h.bindings); await load("fireflies",{...h.bindings,...bottles});
-  const p=h.player(BOTTLE), read=h.dimension.getBlock.bind(h.dimension);
-  const destination=read({x:0,y:65,z:0});
-  h.fire("before","playerInteractWithBlock",{player:p,itemStack:{typeId:BOTTLE},block:{dimension:h.dimension,location:{x:0,y:64,z:0}},blockFace:"Up"});
-  h.dimension.blocked=true;
-  h.dimension.getBlock=at=>at.y===65?destination:read(at);
-  h.advance(1);
-  assert.equal(h.dimension.spawned.length,0,"changed clicked block rejects release even while destination remains air");
-  assert.equal(p.slot.typeId,BOTTLE,"changed clicked block preserves the full bottle");
 }
 {
   const h=engine(), bottles=await load("bottles",h.bindings); await load("fireflies",{...h.bindings,...bottles});

@@ -25,7 +25,7 @@ Every animal needs an explicit decision for transport, food, healing, persistenc
 | Swan | Lead; wheat or Western Corn grain | Breeds anywhere; cygnets grow in 20 min, food speeds it |
 | Songbird | Lead (native anchor); wheat or grain | No breeding; feeding keeps it |
 | Butterfly | Lead (native anchor); vanilla and Lothlorien flowers | No breeding; feeding keeps it |
-| Firefly | Empty bottle catches it, full bottle on a block face releases one | Released firefly is persistent; wild ones despawn normally |
+| Firefly | Empty bottle catches it, full bottle on a block face releases one (on a chest or door: while sneaking) | Released firefly is persistent; wild ones despawn normally |
 
 ## Shared decisions
 - **Wary types** (deer, white deer, swan, squirrel, unicorn): native per-player flight. One `avoid_mob_type` in `state_wild`
@@ -96,7 +96,7 @@ Every animal needs an explicit decision for transport, food, healing, persistenc
 - A butterfly hatched from a Chrysalis is persistent with `minecraft:home` radius 12 and `random_hover`; a lead release moves its
   home, a flower lure does not (it returns when the lure ends). Wild butterflies are unchanged.
 - Omitted on purpose: parrot pet/shoulder/cookie rules, bee hive/pollination/poison, a butterfly bottle.
-- **Firefly bottle:** the script owns catch and release (before event, next tick). A bottled firefly keeps its name and injured
+- **Firefly bottle:** the script owns catch (after event) and release (item `onUseOn`: chests and doors take the click first). A bottled firefly keeps its name and injured
   health in localized RawMessage lore, because stackable items cannot hold dynamic properties; a healthy unnamed catch stays plain.
   Name parts split at 24 UTF-16 units to fit the 50-character lore line. Release spawns the `released` variant, restores name and
   health, then swaps the bottle for glass. Bottles stack only when name and health lore match. The script does not validate lore it

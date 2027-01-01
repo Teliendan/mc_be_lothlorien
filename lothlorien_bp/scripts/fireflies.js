@@ -1,9 +1,9 @@
 import { world, system } from "@minecraft/server";
-import { FULL, GLASS_BOTTLE, swapHeldBottle, newItem } from "./bottles.js";
+import { FULL, GLASS_BOTTLE, mainhandSlot, swapHeldBottle, newItem } from "./bottles.js";
 import { message } from "./messages.js";
 import { repeatedUse } from "./use_guard.js";
 import { noteDeed } from "./deeds.js";
-import { captureUse, liveUse } from "./deferred_use.js";
+import { COLLISION_SEARCH } from "./cover_rules.js";
 import { FACE_OFFSET } from "./world_util.js";
 import { swingArm } from "./swing.js";
 import { bottleFirefly, fireflyInBottle, restoreFirefly } from "./firefly_bottle.js";
@@ -39,29 +39,37 @@ world.afterEvents.playerInteractWithEntity.subscribe(({ player, target, beforeIt
   } catch { /* player/target unloaded or disconnected */ }
 });
 
-// Use a full bottle against a block face. No crafting recipe or feeding is needed.
-// Cancellation prevents opening a chest/door on the same use. Mutations run next tick.
-world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
-  const { player, itemStack, block, blockFace } = event;
-  if (itemStack?.typeId !== FIREFLY_BOTTLE) return;
-  event.cancel = true;
-  if (repeatedUse(player, "firefly")) return;
+// Releasing: the item's own "use on block" hook, like the Elven Rope. The engine gives the click to an interactive block first (chest,
+// crafting table, door, also of other packs; sneaking skips the block), so a before event that cancels is wrong here.
+// The firefly needs a cell without water or collision beside the clicked face: air, a hidden light, plants, a thin carpet.
+const THIN = /^minecraft:light_block|carpet$/;
+function hasRoom(dimension, at) {
+  const cell = dimension.getBlock(at);
+  if (!cell || cell.isLiquid || cell.isWaterlogged) return false;
+  if (cell.isAir || THIN.test(cell.typeId)) return true;
+  const solid = dimension.getBlockBelow({ x: at.x, y: at.y + 1, z: at.z }, COLLISION_SEARCH); // the first block with collision below the cell above
+  return !solid || solid.y !== at.y;
+}
+function release(player, block, blockFace) {
   const offset = FACE_OFFSET[blockFace];
   if (!offset) return;
   const { dimension, location } = block;
-  const use = captureUse(block, itemStack);
   const at = { x: location.x + offset[0], y: location.y + offset[1], z: location.z + offset[2] };
-  system.run(() => {
-    try {
-      const live = liveUse(use, player);
-      if (!live || !dimension.getBlock(at)?.isAir) return;
-      const state = fireflyInBottle(live.slot.getItem());
-      const firefly = dimension.spawnEntity(FIREFLY, { x: at.x + 0.5, y: at.y + 0.4, z: at.z + 0.5 },
-        { spawnEvent: "tel_lothlorien:released" });
-      restoreFirefly(firefly, state);
-      swapHeldBottle(player, newItem(GLASS_BOTTLE), FIREFLY_BOTTLE);
-      swingArm(player);
-      try { dimension.playSound("bottle.dragonbreath", firefly.location, { volume: 0.35, pitch: 1.3 }); } catch { /* optional sound */ }
-    } catch { /* placement became unloaded or out of bounds */ }
+  const held = mainhandSlot(player)?.getItem();
+  if (held?.typeId !== FIREFLY_BOTTLE || !hasRoom(dimension, at)) return;
+  const firefly = dimension.spawnEntity(FIREFLY, { x: at.x + 0.5, y: at.y + 0.4, z: at.z + 0.5 },
+    { spawnEvent: "tel_lothlorien:released" });
+  restoreFirefly(firefly, fireflyInBottle(held));
+  swapHeldBottle(player, newItem(GLASS_BOTTLE), FIREFLY_BOTTLE);
+  swingArm(player); // a custom onUseOn has no native swing
+  try { dimension.playSound("bottle.dragonbreath", firefly.location, { volume: 0.35, pitch: 1.3 }); } catch { /* optional sound */ }
+}
+
+system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
+  itemComponentRegistry.registerCustomComponent("tel_lothlorien:release_firefly", {
+    onUseOn({ source, block, blockFace }) {
+      if (repeatedUse(source, "firefly")) return;
+      try { release(source, block, blockFace); } catch { /* the cell is unloaded or outside the world: the firefly stays in the bottle */ }
+    },
   });
 });

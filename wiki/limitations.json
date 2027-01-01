@@ -321,7 +321,7 @@
       },
       {
         "path": "lothlorien_bp/scripts/fireflies.js",
-        "sha256": "fb5e7336e37d230f826530cd50e067f61919dcb11c28bef14e3cd9d9455b230f"
+        "sha256": "b1ab9cad882b2c719b04d66c9694f46788833f6d06ea111dc0e0bb0080efaf58"
       },
       {
         "path": "lothlorien_bp/scripts/swing.js",
@@ -484,7 +484,7 @@
       },
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "e34db8a30cf3586cef0b0b76b157e28fbf97a3958b7d5058fb6efb1b2a77707c"
+        "sha256": "92b50c259641ed6619907e1a1f6284e56289144658a794c9a1faa2834de45857"
       },
       {
         "path": "lothlorien_bp/entities/firefly.json",
@@ -503,11 +503,11 @@
       },
       {
         "path": "docs/parity/CREATURES.md",
-        "sha256": "e34db8a30cf3586cef0b0b76b157e28fbf97a3958b7d5058fb6efb1b2a77707c"
+        "sha256": "92b50c259641ed6619907e1a1f6284e56289144658a794c9a1faa2834de45857"
       },
       {
         "path": "lothlorien_bp/items/bottle_of_fireflies.json",
-        "sha256": "370703d817b8fc5c3f8f223c4a66b04a2449bdc0aa994453a7e3118e778931b9"
+        "sha256": "38b1f6bbc3aee269baea7292b2570a3cdd2b6b7f915df7b618a836e0d0f910d6"
       }
     ]
   },

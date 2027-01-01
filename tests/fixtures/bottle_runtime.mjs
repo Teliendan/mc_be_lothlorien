@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import * as ropeRules from '../../lothlorien_bp/scripts/elven_rope_rules.js';
 import * as dewRules from '../../lothlorien_bp/scripts/dew_rules.js';
 import * as nectarRules from '../../lothlorien_bp/scripts/nectar_rules.js';
+import { COLLISION_SEARCH } from '../../lothlorien_bp/scripts/cover_rules.js';
 import * as worldUtil from '../../lothlorien_bp/scripts/world_util.js';
 import { SUPPORT_POLICIES } from '../../lothlorien_bp/scripts/support_policies.js';
 import { message } from '../../lothlorien_bp/scripts/messages.js';
@@ -47,6 +48,9 @@ async function createWorld() {
           (this.maxInclusive ? p.y > this.heightRange.max : p.y >= this.heightRange.max)) throw Error('unloaded/boundary');
       return cells.get(key(p)) ?? block('minecraft:air', {}, p);
     },
+    // first block with collision below `at`; plants and hidden lights are passable, a carpet is not
+    getBlockBelow(at, { maxDistance }) { for (let y = at.y - 1; y >= at.y - maxDistance; y--) { const b = this.getBlock({ ...at, y });
+      if (!b.isAir && !b.isLiquid && !/light_block|short_grass|leaf_carpet/.test(b.typeId)) return b; } },
     spawnItem(item, at) { if (this.failDrop) throw Error('drop failed'); drops.push({ item: item.clone(), at }); },
     playSound() { if (soundFails) throw Error('sound'); },
     spawnParticle(id, at) { particles.push({ id, at }); },
@@ -92,7 +96,7 @@ async function createWorld() {
       } };
     players.push(p); return p;
   }
-  const context = { ...worldUtil, ...ropeRules, ...dewRules, ...nectarRules, SUPPORT_POLICIES, message,
+  const context = { COLLISION_SEARCH, ...worldUtil, ...ropeRules, ...dewRules, ...nectarRules, SUPPORT_POLICIES, message,
     EquipmentSlot: { Mainhand: 'main' }, GameMode: { Creative: 'creative', Spectator: 'spectator' }, ItemStack: function(id, n) { return stack(id, n); },
     BlockPermutation: { resolve: permutation },
     // a held use button repeats within a tick: the second call of the same player and action is refused until the next flush
@@ -117,6 +121,8 @@ async function createWorld() {
     // The native interaction succeeded (glass bottle, use_item false): the after event sees the unchanged hand.
     catch(p, target) { const event = { player: p, beforeItemStack: p.held.clone(), itemStack: p.held.clone(), target };
       subscribers.entity.forEach(fn => fn(event)); subscribers.afterEntity.forEach(fn => fn(event)); return event; },
+    // the engine calls this only when the clicked block did not take the click itself
+    release(p, target, face = 'Up') { components.get('tel_lothlorien:release_firefly').onUseOn({ source: p, block: target, blockFace: face, itemStack: p.held.clone() }); },
     useRope(p, target, face = 'North', item = p.held.clone()) { components.get('tel_lothlorien:rope').onUseOn({ source: p, block: target, blockFace: face, itemStack: item }); },
     flush() { repeats.clear(); while (queue.length) queue.shift()(); },
     unreadable(fn) { unreadable = fn; }, failWrite(fn) { failWrite = fn; }, badSound() { soundFails = true; }, badDeed() { deedFails = true; },

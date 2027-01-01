@@ -7,7 +7,7 @@ const read=path=>JSON.parse(readFileSync(new URL('../lothlorien_bp/'+path,import
 let cases=0;
 async function test(name,fn){await fn(await createWorld());cases++;console.log('ok   small flyers: '+name);}
 const captured=(e,p)=>p.held.typeId===BOTTLE?p.held:p.inventory.at(-1)??e.drops.at(-1).item;
-function release(e,item){const p=e.player(BOTTLE);p.held=item.clone();const b=e.block('minecraft:stone');e.click(p,b);e.flush();return {player:p,animal:e.spawned.at(-1)};}
+function release(e,item){const p=e.player(BOTTLE);p.held=item.clone();const b=e.block('minecraft:stone');e.release(p,b);e.flush();return {player:p,animal:e.spawned.at(-1)};}
 
 await test('independent songbirds, native lead anchors and insect flap events preserve species scope',()=>{
   const bird=read('entities/songbird.json')['minecraft:entity'].components;
@@ -62,7 +62,7 @@ await test('stacked/full-inventory and Creative capture/release preserve metadat
     e.catch(p,f);e.flush();const item=captured(e,p);assert.equal(item.typeId,BOTTLE);
     if(creative||amount>1)assert.equal(p.held.amount,creative?amount:amount-1);
     const q=e.player(BOTTLE);q.held=item.clone();q.held.amount=3;q.mode=p.mode;q.full=full;
-    e.click(q,e.block('minecraft:stone'));e.flush();const animal=e.spawned.at(-1);
+    e.release(q,e.block('minecraft:stone'));e.flush();const animal=e.spawned.at(-1);
     assert.equal(animal.nameTag,'Carried');assert.equal(animal.health.currentValue,1);assert.equal(q.held.amount,creative?3:2);
     const empty=full?e.drops.at(-1).item:q.inventory.at(-1);assert.equal(empty.typeId,GLASS);assert.deepEqual(empty.getRawLore(),[]);
   }

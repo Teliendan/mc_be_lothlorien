@@ -27,7 +27,9 @@ Tiny hovering night flyer (analogue: bee `navigation.hover` / `random_hover`). C
   catch is refused: the firefly and bottles stay, the player hears `bundle.insert_fail` and reads
   `tel_lothlorien.message.firefly.inventory_full` (`swapHeldBottle(..., refuseWhenFull)`; `tests/small_flyer_interactions.mjs`)
   [in game]. Release still drops its glass bottle at the feet when full, like nectar and dew bottling.
-- **Release:** a full bottle on a block face with adjacent air spawns one persistent firefly with the saved name and health, and
+- **Release:** item component `tel_lothlorien:release_firefly` (`onUseOn`), so an interactive block takes the click first and sneaking
+  uses the bottle on it; never a cancelling before event. The cell beside the clicked face must have no water or collision (air, hidden
+  light, plants and carpets are fine), else the bottle stays full. Spawns one persistent firefly with the saved name and health and
   returns plain empty glass. Empty-glass name and lore never transfer. An anvil title does not rename the animal.
 - **Sounds:** capture plays vanilla `bottle.dragonbreath` (volume 0.35, pitch 1.5; accepted); release plays it at pitch 1.3.
   Water cues were rejected. The sound is native: no audio file is copied into the mod.

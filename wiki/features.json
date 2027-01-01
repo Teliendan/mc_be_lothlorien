@@ -112,11 +112,11 @@
       "evidence": [
         {
           "path": "lothlorien_bp/items/bottle_of_fireflies.json",
-          "sha256": "370703d817b8fc5c3f8f223c4a66b04a2449bdc0aa994453a7e3118e778931b9"
+          "sha256": "38b1f6bbc3aee269baea7292b2570a3cdd2b6b7f915df7b618a836e0d0f910d6"
         },
         {
           "path": "lothlorien_bp/scripts/fireflies.js",
-          "sha256": "fb5e7336e37d230f826530cd50e067f61919dcb11c28bef14e3cd9d9455b230f"
+          "sha256": "b1ab9cad882b2c719b04d66c9694f46788833f6d06ea111dc0e0bb0080efaf58"
         }
       ]
     },
@@ -3054,7 +3054,7 @@
         },
         {
           "path": "lothlorien_bp/scripts/fireflies.js",
-          "sha256": "fb5e7336e37d230f826530cd50e067f61919dcb11c28bef14e3cd9d9455b230f"
+          "sha256": "b1ab9cad882b2c719b04d66c9694f46788833f6d06ea111dc0e0bb0080efaf58"
         },
         {
           "path": "lothlorien_bp/scripts/flora_table.js",

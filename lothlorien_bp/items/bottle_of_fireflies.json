@@ -10,7 +10,8 @@
     },
     "components": {
       "minecraft:icon": "tel_lothlorien:bottle_of_fireflies",
-      "minecraft:max_stack_size": 16
+      "minecraft:max_stack_size": 16,
+      "tel_lothlorien:release_firefly": {}
     }
   }
 }
