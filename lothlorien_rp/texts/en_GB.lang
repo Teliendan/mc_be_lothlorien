@@ -296,6 +296,7 @@ tel_lothlorien.message.lore.chapter.3=Chapter III
 tel_lothlorien.message.lore.teach.count=Lessons waiting: %s
 tel_lothlorien.message.lore.teach.busy=Finish your task, and I will teach you more deeds.
 tel_lothlorien.message.lore.btn.take=Take this task
+tel_lothlorien.message.lore.btn.continue=Continue
 tel_lothlorien.message.lore.btn.earlier=Earlier lessons
 tel_lothlorien.message.lore.btn.set_aside=Set this aside
 tel_lothlorien.message.lore.req.prof.gardener=The gardener's request

@@ -81,7 +81,8 @@ requests). No deferred points for the white animals (owner). Players who had fin
   prompts in `entities/elf.json`, tests `tests/renown.mjs`. Texts: keys `tel_lothlorien.message.lore.*`.
 - **Interaction:** `beforeEvents.playerInteractWithEntity` on `tel_lothlorien:elf` cancels and a `system.run` opens the form (lead and name
   tag return early). `elf.json` has a prompt-only "Speak" in the loremaster group and a conditional "Hand over" prompt per trader
-  group. The Loremaster's book is one `ActionFormData` with every page (below); `UserBusy` is retried 10 times every 10 ticks; answers apply only within `MAX_DISTANCE` 12 blocks.
+  group. The forms are an `ActionFormData` loop (the set-aside confirm is a two-button `ActionFormData`, not `MessageFormData`, whose
+  button order is a trap); `UserBusy` is retried 10 times every 10 ticks; answers apply only within `MAX_DISTANCE` 12 blocks.
   The sapling request listens to `afterEvents.playerPlaceBlock`. Firefly catch: [../mobs/firefly.md](../mobs/firefly.md).
 - **Debug** (`/scriptevent tel_lothlorien:renown`): shows the state; `points N`, `reset`, `deed <id>`, `take <lesson id>`, `chapter N`,
   `offer <request id>`; bands via `harmony <value>`. Others: `../DEVELOPMENT.md`.
@@ -89,19 +90,14 @@ requests). No deferred points for the white animals (owner). Players who had fin
   of four proposals). `tools/make_loremaster_book.py` draws `textures/tel/lothlorien/book/*` and writes
   `lothlorien_rp/ui/server_form.json`; `loremaster.js` adds title markers (`BOOK_TITLE`, `NOTE_TITLE`, invisible formatting codes) and
   `CAP`. Method (title marker picks the layout, shared family marker hides the vanilla form): `.claude/skills/bedrock-scripting/references/guide-books.md`.
-  Left page = text (scrolls), right = choices (scroll), close button top right for touch. Friend and guest greetings start with "Mae govannen" in every locale; `CAP` lets the layout cut that prefix into a gold initial
+  Left page = body (scrolls), right = buttons (scroll), close button top right for touch; label, header and divider elements are not
+  drawn. Friend and guest greetings start with "Mae govannen" in every locale; `CAP` lets the layout cut that prefix into a gold initial
   (one rule for all languages, no per-language splits; no emblem on other screens). Text sits on cream, so form colour codes are dark
   (info `§8`, ready/done `§2`); the two chat lines `lore.saplings.counted` and `lore.chapter.opened` get `§7` / `§f` from
   `renown_game.js`. Icons are game items (teaching = enchanted book, kin task = bundle, lessons = book / book and quill, farewell =
-  Nether Star).
-- **Reading never closes the book** (owner). One form carries all pages: `page_table()` in `make_loremaster_book.py` is the only list of
-  pages and slots; it writes the layout and `scripts/loremaster_pages.js`. A row that leads to a page is a UI-only toggle; an empty text
-  hides a slot, so the script only fills what the player may see. Only buttons that change something (take, I understand, done, accept,
-  set aside) close the form; the book opens again on the chapter, the task or the main page, with its news on top. One layout copy per
-  opening page (`HOMES`, picked by a title code). Because the script sees no page turns, all pages are built at open: the next kin
-  request is pulled then, and answers are checked against the live state and Harmony. Tests: `loremaster_book.mjs`.
-- **Sounds**: every row plays `tel_lothlorien.book.page_turn`, one vanilla paper rustle (owner: a voice on some rows, or vanilla's random pick
-  of three recordings, was confusing). No page-turn animation: see `guide-books.md`.
+  Nether Star). Without the RP layout the forms read as plain dialogs [in game].
+- **Every click closes and reopens the form** (owner): one form with pages that turn inside it made reading smooth, but decisions still
+  closed it, and the mix was worse than one consistent way. Ways without closing: `guide-books.md`.
 
 ## 4. Gifts and first-join welcome
 - The four gifts (cloak, belt, bow with its arrows, phial) cost 32 emeralds each, need Friend and Elf-friend, and are the final trade of

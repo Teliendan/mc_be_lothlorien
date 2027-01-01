@@ -591,6 +591,8 @@ tel_lothlorien.message.lore.teach.count=Lessons waiting: %s
 tel_lothlorien.message.lore.teach.busy=Finish your task, and I will teach you more deeds.
 ## Context: Button on a deed lesson screen that makes the lesson the player's current task.
 tel_lothlorien.message.lore.btn.take=Take this task
+## Context: Button on a result screen that returns to the main Loremaster screen.
+tel_lothlorien.message.lore.btn.continue=Continue
 ## Context: Button that lists the lessons the player has already completed, to read them again.
 tel_lothlorien.message.lore.btn.earlier=Earlier lessons
 ## Context: Button that sets the current task aside (asks for confirmation); the task may be asked again later.

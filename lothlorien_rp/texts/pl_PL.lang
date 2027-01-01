@@ -295,6 +295,7 @@ tel_lothlorien.message.lore.chapter.3=Rozdział III
 tel_lothlorien.message.lore.teach.count=Lekcje do odbycia: %s
 tel_lothlorien.message.lore.teach.busy=Dokończ zadanie, a nauczę cię kolejnych czynów.
 tel_lothlorien.message.lore.btn.take=Przyjmij to zadanie
+tel_lothlorien.message.lore.btn.continue=Dalej
 tel_lothlorien.message.lore.btn.earlier=Wcześniejsze lekcje
 tel_lothlorien.message.lore.btn.set_aside=Odłóż zadanie
 tel_lothlorien.message.lore.req.prof.gardener=Prośba ogrodnika

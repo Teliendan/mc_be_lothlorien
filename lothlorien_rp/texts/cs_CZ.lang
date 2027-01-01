@@ -295,6 +295,7 @@ tel_lothlorien.message.lore.chapter.3=Kapitola III
 tel_lothlorien.message.lore.teach.count=Zbývá lekcí: %s
 tel_lothlorien.message.lore.teach.busy=Nejdřív dokončete svůj úkol, potom vás naučím další.
 tel_lothlorien.message.lore.btn.take=Přijmout úkol
+tel_lothlorien.message.lore.btn.continue=Pokračovat
 tel_lothlorien.message.lore.btn.earlier=Dřívější lekce
 tel_lothlorien.message.lore.btn.set_aside=Odložit
 tel_lothlorien.message.lore.req.prof.gardener=Prosba zahradníka

@@ -315,15 +315,6 @@
         }
       ]
     },
-    "tel_lothlorien.book.page_turn": {
-      "category": "ui",
-      "sounds": [
-        {
-          "name": "sounds/item/book/open_flip2",
-          "volume": 2
-        }
-      ]
-    },
     "tel_lothlorien.voice.opening_neutral": {
       "category": "neutral",
       "sounds": [

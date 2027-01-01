@@ -129,9 +129,6 @@
     "healer": [
       "healer.mjs"
     ],
-    "loremaster-book": [
-      "loremaster_book.mjs"
-    ],
     "voice": [
       "voice.mjs",
       "voice_glue.mjs"

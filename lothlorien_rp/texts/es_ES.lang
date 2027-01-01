@@ -295,6 +295,7 @@ tel_lothlorien.message.lore.chapter.3=Capítulo III
 tel_lothlorien.message.lore.teach.count=Lecciones pendientes: %s
 tel_lothlorien.message.lore.teach.busy=Cuando termines tu tarea, te enseñaré otras hazañas.
 tel_lothlorien.message.lore.btn.take=Aceptar esta tarea
+tel_lothlorien.message.lore.btn.continue=Continuar
 tel_lothlorien.message.lore.btn.earlier=Lecciones anteriores
 tel_lothlorien.message.lore.btn.set_aside=Dejar a un lado
 tel_lothlorien.message.lore.req.prof.gardener=El encargo del jardinero

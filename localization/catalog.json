@@ -16864,6 +16864,64 @@
             }
           }
         },
+        "tel_lothlorien.message.lore.btn.continue": {
+          "source": "Continue",
+          "context": {
+            "meaning": "Button on a result screen that returns to the main Loremaster screen.",
+            "location": "lothlorien_rp: button of a Loremaster dialog form",
+            "trigger": "Player has just finished, set aside or failed to hand in a task.",
+            "tone": "Concise Minecraft UI",
+            "grammar": "Short imperative or first-person phrase, no final punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Keep % tokens in order. No assumed player gender.",
+            "source_paths": [
+              "lothlorien_bp/scripts/loremaster.js",
+              "lothlorien_bp/scripts/renown_game.js"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Pokračovat",
+              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Continuar",
+              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Continuar",
+              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Continuar",
+              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Continuar",
+              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Weiter",
+              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Continuer",
+              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Dalej",
+              "based_on": "df08323cfbbcba563e26c64cd0c34d0284f3b24c5ac67443535fd833b6a0e221",
+              "status": "ai-draft"
+            }
+          }
+        },
         "tel_lothlorien.message.lore.btn.earlier": {
           "source": "Earlier lessons",
           "context": {

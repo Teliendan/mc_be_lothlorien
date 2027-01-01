@@ -295,6 +295,7 @@ tel_lothlorien.message.lore.chapter.3=Kapitel III
 tel_lothlorien.message.lore.teach.count=Offene Lektionen: %s
 tel_lothlorien.message.lore.teach.busy=Erfülle erst deine Aufgabe, dann lehre ich dich weitere Taten.
 tel_lothlorien.message.lore.btn.take=Diese Aufgabe annehmen
+tel_lothlorien.message.lore.btn.continue=Weiter
 tel_lothlorien.message.lore.btn.earlier=Frühere Lektionen
 tel_lothlorien.message.lore.btn.set_aside=Beiseitelegen
 tel_lothlorien.message.lore.req.prof.gardener=Die Bitte des Gärtners

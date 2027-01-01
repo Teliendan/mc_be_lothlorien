@@ -102,9 +102,9 @@ test("voice: hooks sit at the accepted actions, no timers", () => {
   assert.ok(src("trade.js").includes("greet(target, player, band); // a refusal"));
   const lore = src("loremaster.js");
   assert.ok(lore.includes("greetOnce(player, elf);"));
-  assert.ok(!lore.includes('"explain"'), "the script does not see page turns, so nothing plays it");
-  assert.equal((lore.match(/speak\(elf, "task_taken", player\)/g) ?? []).length, 2);
-  assert.ok(lore.includes('speak(elf, "completion", player)'));
+  assert.equal((lore.match(/speak\(ctx\.elf, "explain", player\)/g) ?? []).length, 2);
+  assert.equal((lore.match(/speak\(ctx\.elf, "task_taken", player\)/g) ?? []).length, 2);
+  assert.ok(lore.includes('speak(ctx.elf, "completion", player)'));
   assert.equal((src("renown_game.js").match(/celebrate\(player, \[result\], at\);\s*speak\(at, "completion", player\)/g) ?? []).length, 2);
   assert.ok(src("healer.js").includes('speak(healer, "healing")'));
   assert.ok(/dataDrivenEntityTrigger\.subscribe\([\s\S]*entityTypes: \[WARDEN_ID\], eventTypes: \[ANGRY_EVENT\]/.test(src("elven_warden.js")));

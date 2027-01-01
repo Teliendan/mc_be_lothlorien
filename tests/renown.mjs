@@ -323,7 +323,7 @@ test("every translation key the dialog uses exists in the resource catalog", () 
     "lore.where.dir", "lore.where.near", "lore.btn.handover",
     ...["title", "greet.friend", "greet.guest", "greet.uneasy", "rank.line", "rank.next", "rank.max", "requests.locked", "requests.none", "requests.paused",
       "task.header", "status.active", "status.ready", "status.done", "ready.chat", "harmony.ready_chat", "btn.teaching", "teach.count", "teach.busy",
-      "btn.take", "btn.earlier", "btn.set_aside", "btn.request_new", "btn.farewell", "btn.understand", "btn.done", "btn.back", "btn.accept", "btn.notnow",
+      "btn.take", "btn.continue", "btn.earlier", "btn.set_aside", "btn.request_new", "btn.farewell", "btn.understand", "btn.done", "btn.back", "btn.accept", "btn.notnow",
       "btn.keep", "remind.body", "result.renown", "result.learned", "too_far", "busy", "harmony.not_yet", "abandon.ask", "abandon.done", "lesson.task",
       "deliver.ok", "deliver.missing", "saplings.counted", "saplings.outside", "saplings.missing", "req.have", "done.lesson", "chapter.opened", "shunned", "debug.state"].map((k) => `lore.${k}`),
   ];
@@ -353,6 +353,12 @@ test("goal lines: one sentence each, deed lesson texts end without the goal sent
   assert.equal(cat["tel_lothlorien.message.lore.lesson.nectar.goal"].source, "Fill a glass bottle from a full bloom.");
   assert.ok(cat["tel_lothlorien.message.lore.lesson.nectar.text"].source.includes("Fill a glass bottle from a full bloom: the bloom empties and begins to fill again."));
   assert.ok(cat["tel_lothlorien.message.lore.lesson.dew.text"].source.includes("Fill a glass bottle from each dewy patch"));
+});
+
+test("script glue: the Loremaster form does not use header / label / divider (selection maps through actions[] of button() calls)", () => {
+  const src = text("../lothlorien_bp/scripts/loremaster.js");
+  assert.ok(!/\.(header|label|divider)\(/.test(src.replace(/\/\/.*$/gm, "")), "no non-button elements in the form");
+  assert.ok(/MAX_DISTANCE = 12/.test(src));
 });
 
 // ---- Round 2: delivery to the traders ----
